@@ -1,0 +1,44 @@
+---
+title: "Runtimes e computadores"
+sidebarTitle: "Runtimes e computadores"
+description: "Como escolher e conectar runtimes de IA (Claude Code, Codex, OpenCode, Grok Build, Antigravity e Hermes) em máquinas locais ou remotas."
+---
+
+No Mexerica Power, **computador** e **runtime** são conceitos separados:
+
+- **Computador** é a máquina onde arquivos existem e comandos rodam (seu notebook macOS/Windows/Linux ou um servidor próprio).
+- **Runtime** é o agente de código instalado nessa máquina que executa os turnos dos seus Bots.
+
+## Runtimes suportados
+
+O Mexerica trabalha com adaptadores de runtime que usam a assinatura ou credencial que você já mantém no provedor escolhido:
+
+| Runtime | Como funciona |
+| :--- | :--- |
+| **Claude Code** | Executa via adaptador ACP usando sua própria conta Claude, sem cobrança extra de modelo pelo Mexerica. |
+| **Codex** | Executa via adaptador ACP usando sua própria conta ChatGPT/OpenAI. |
+| **OpenCode** | Suportado como runtime local ou em contêiner. |
+| **Grok Build** | Suportado como runtime local ou em contêiner. |
+| **Antigravity** | Suportado como runtime local ou em contêiner. |
+| **Hermes** | Disponível nas imagens de runtime do projeto. |
+
+Dentro da conversa, você pode escolher o modelo e o nível de esforço oferecidos pelo runtime selecionado.
+
+## Imagens oficiais de runtime
+
+As imagens multi-arquitetura (`linux/amd64` e `linux/arm64`) para servidores e contêineres são publicadas no GitHub Container Registry:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+As variantes publicadas cobrem `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` e `dsh`.
+
+## Computador local vs. servidor próprio
+
+- **Computador local:** ideal para trabalhar direto nos repositórios já clonados na sua máquina. Quando o computador dorme ou desliga, o turno pausa até a máquina voltar.
+- **Servidor remoto próprio:** mantém o runtime disponível 24/7 para turnos longos, automações agendadas e acompanhamento pelo celular. Você pode mover uma conversa entre máquinas e continuar de onde parou.
+
+<Tip>
+  Se nenhum computador estiver conectado na equipe ao criar um Bot, o aplicativo avisará que o Bot precisa de um runtime online antes de começar.
+</Tip>

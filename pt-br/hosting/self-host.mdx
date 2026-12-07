@@ -1,0 +1,35 @@
+---
+title: "Auto-hospedagem"
+sidebarTitle: "Auto-hospedagem"
+description: "Como rodar o servidor do Mexerica Power em sua própria infraestrutura Ubuntu com Docker Compose e túnel da Cloudflare."
+---
+
+O Mexerica Power é open source (Apache-2.0) e pode ser hospedado integralmente na sua própria infraestrutura, sem depender de servidores de terceiros.
+
+## Arquitetura recomendada
+
+O repositório traz duas camadas complementares:
+
+1. **Base de desenvolvimento (`deploy/compose/`):** pilha completa com Docker Compose.
+2. **Receita de produção da Mexerica (`deploy/mexerica/`):** ajustes específicos para rodar em uma máquina Ubuntu com **contêineres sem root**, **Redis**, perfil de produção e exposição segura pela **Cloudflare Tunnel** (sem abrir portas diretas do servidor para a internet).
+
+## Principais arquivos em `deploy/mexerica/`
+
+| Arquivo | Finalidade |
+| :--- | :--- |
+| `docker-compose.override.yml` | Ativa o perfil de produção, Redis, reinício automático pós-boot, e-mail, conectores e túnel. |
+| `env.exemplo` | Modelo das variáveis adicionais que entram no seu `.env` local (nunca commite o `.env` real). |
+| `cloudflared/config.example.yml` | Modelo de roteamento do túnel da Cloudflare sem credenciais. |
+| `producao.md` | Passo a passo seguro para migrar uma instância do perfil de desenvolvimento para produção, com plano de reversão. |
+| `arquivos-r2.md` e `arquivos-r2.sh` | Migração opcional de arquivos e skills entre armazenamento local (RustFS) e Cloudflare R2. |
+| `backup/README.md` | Rotina de backup cifrado enviado a um bucket compatível com S3 e ensaio de restauração. |
+
+## Variáveis e cuidados essenciais
+
+- **Endereço público explícito:** o `docker-compose.override.yml` exige a variável `NUPHOS_PUBLIC_BACKEND_URL` configurada no `.env` com o endereço público do seu backend (por exemplo, `https://api.example.com`).
+- **Chave de criptografia de runtime:** ao migrar de desenvolvimento para produção, siga `producao.md` para preservar `OPENAB_RUNTIME_TOKEN_ENCRYPTION_KEY`; sem a mesma chave, credenciais de runtime já gravadas ficam ilegíveis.
+- **Segredos fora do Git:** guarde o arquivo `.env` e a credencial do túnel em um cofre de senhas e apenas no servidor.
+
+<Warning>
+  A receita base não ativa backups automaticamente. Antes de colocar dados reais de produção, configure a rotina em `deploy/mexerica/backup/README.md` e realize ao menos um teste completo de restauração.
+</Warning>

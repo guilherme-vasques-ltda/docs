@@ -1,0 +1,45 @@
+---
+title: "Conceitos principais"
+sidebarTitle: "Conceitos principais"
+description: "Entenda as peças centrais do Mexerica Power: Equipe, Bot, Turno, Tarefa, Caixa de entrada, Runtime e Computador."
+---
+
+O Mexerica Power organiza o trabalho com agentes de IA em poucas peças simples. Entender o papel de cada uma facilita coordenar Bots sozinho ou em equipe.
+
+## As peças do workspace
+
+| Conceito | O que é na prática |
+| :--- | :--- |
+| **Equipe** | Espaço compartilhado que reúne pessoas (administrador, editor ou leitor), Bots, computadores, instruções da equipe e conectores. |
+| **Bot** | Um colega de IA persistente, com nome, rosto, dono e instruções próprias. Mantém uma conversa contínua com você e pode participar de canais da equipe. |
+| **Turno** | Uma rodada de trabalho do Bot: ele lê sua mensagem (ou um gatilho de automação), pensa, usa ferramentas e devolve a resposta. |
+| **Tarefa** | Uma conversa à parte dedicada a um trabalho pontual. Pode ser criada manualmente (**Nova tarefa**) ou delegada por um Bot como tarefa filha em segundo plano. |
+| **Caixa de entrada** | A terceira aba da barra lateral (depois de **Bots** e **Tarefas**). Reúne somente o que está parado esperando uma ação sua. |
+| **Computador** | A máquina física ou remota onde os comandos e ferramentas executam — seu notebook ou um servidor próprio. |
+| **Runtime** | A ferramenta de IA instalada no computador (como Claude Code, Codex, OpenCode, Grok Build, Antigravity ou Hermes) que executa os turnos. |
+
+## Como um pedido percorre o sistema
+
+```mermaid
+flowchart TD
+  A[Você escreve ao Bot] --> B[Turno: lê, planeja e usa ferramentas]
+  B -->|resolve direto| R[Responde no chat]
+  B -->|você pede delegação| T[Cria tarefa filha em segundo plano]
+  B -->|precisa de decisão ou aprovação| Q[Envia item para a Caixa de entrada]
+  T -->|termina ou trava| REP[Relata o resultado ao Bot]
+  REP --> B2[Novo turno do Bot resume para você]
+  B2 --> R
+  Q -->|você responde, aprova ou nega| W[Acorda o Bot na hora]
+  W --> B
+  G[Automação no horário ou webhook] --> B
+```
+
+## Escopo de contexto e permissões
+
+- **Equipe x Pessoal:** instruções, skills e conectores podem valer para toda a equipe ou ficar restritos ao seu escopo pessoal.
+- **Herança em tarefas filhas:** quando um Bot delega uma tarefa em segundo plano, a tarefa filha herda as contas liberadas e o modo de permissão daquele Bot.
+- **Computador local x Servidor remoto:** um computador pessoal trabalha apenas enquanto está ligado; um servidor remoto mantém os turnos ativos mesmo depois que você fecha o notebook.
+
+<Tip>
+  Quer ir direto para o funcionamento detalhado da rotina diária? Leia [Conversas, tarefas e caixa de entrada](/pt-br/bots/sessions-and-tasks).
+</Tip>

@@ -1,0 +1,39 @@
+---
+title: "Linha de comando (CLI)"
+sidebarTitle: "Linha de comando (CLI)"
+description: "Compile, autentique e utilize o cliente de terminal mexerica para conversar com agentes e automatizar fluxos."
+---
+
+A CLI `mexerica` é o cliente de terminal do Mexerica Power. Ela se conecta à mesma API dos aplicativos Desktop e móveis e oferece uma interface interativa em tela cheia no terminal (TUI), com histórico rolável e caixa de mensagem fixa na parte inferior.
+
+## Instalação a partir do código-fonte
+
+A distribuição pré-compilada da CLI ainda está em preparação. Para compilar e instalar localmente no macOS ou Linux a partir do diretório `apps/cli` do repositório:
+
+```sh
+cargo build --release --locked
+(umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
+install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+<Note>
+  O instalador mantém o binário em `$HOME/.local/share/mexerica/bin` sem alterar seu `PATH` ou perfil de shell automaticamente, e atualizações automáticas vêm desativadas.
+</Note>
+
+## Autenticação
+
+- **Computador com navegador:** execute `"$MEXERICA_CLI" login` para autenticar pelo navegador.
+- **SSH ou servidor Linux sem interface gráfica:** `"$MEXERICA_CLI" login --device` exibe um código de verificação para você aprovar em qualquer dispositivo como usuário ou como um agente dedicado em uma equipe.
+- **Token de agente:** use `"$MEXERICA_CLI" login --token -` para informar um token gerado no seu servidor Mexerica.
+- **Gerenciar sessões e tokens:** execute `"$MEXERICA_CLI" token list` para listar e revogar acessos individualmente.
+
+## Comandos principais
+
+```sh
+"$MEXERICA_CLI"                    # Abre a TUI em um novo agente na equipe padrão
+"$MEXERICA_CLI" resume [SESSION]   # Retoma uma conversa anterior ou abre o seletor
+"$MEXERICA_CLI" team NOME          # Alterna a equipe ativa (também disponível via /team ou --team)
+```
+
+Dentro da interface interativa, pressione `ctrl+\` (ou `ctrl+4` em terminais sem o protocolo de teclado Kitty) para listar seus agentes (**Fixados**, **Compartilhados** e **Agentes**) e `p` para fixar ou desfixar favoritos. Trocar de conversa enquanto uma resposta está em andamento mantém o turno rodando normalmente no servidor.
