@@ -1,0 +1,45 @@
+---
+title: "Core concepts"
+sidebarTitle: "Core concepts"
+description: "Understand the building blocks of Mexerica Power: Team, Bot, Turn, Task, Inbox, Runtime, and Computer."
+---
+
+Mexerica Power organizes AI agent workflows around a small set of concepts so you can coordinate Bots solo or with a team.
+
+## Workspace building blocks
+
+| Concept | What it does |
+| :--- | :--- |
+| **Team** | Shared workspace holding members (admin, editor, or viewer), Bots, computers, team instructions, and connectors. |
+| **Bot** | A persistent AI teammate with a name, avatar, owner, and standing instructions. Maintains an ongoing direct chat with you and can join team channels. |
+| **Turn** | One work cycle for a Bot: it reads your message (or an automation trigger), reasons, uses tools, and replies. |
+| **Task** | A separate conversation dedicated to one piece of work. Created manually (**New task**) or delegated by a Bot as a child background task. |
+| **Inbox** | The third sidebar tab (after **Bots** and **Tasks**). Holds only items waiting for your input or approval. |
+| **Computer** | The local or remote machine where files live and commands execute — your laptop or a server you own. |
+| **Runtime** | The AI agent tool installed on that computer (Claude Code, Codex, OpenCode, Grok Build, Antigravity, or Hermes) that executes turns. |
+
+## How a request flows
+
+```mermaid
+flowchart TD
+  A[You message a Bot] --> B[Turn: reads, plans, and runs tools]
+  B -->|handles directly| R[Replies in chat]
+  B -->|you ask to delegate| T[Creates child task in background]
+  B -->|needs decision or approval| Q[Sends item to Inbox]
+  T -->|finishes or hits blocker| REP[Reports back to parent Bot]
+  REP --> B2[New Bot turn summarizes for you]
+  B2 --> R
+  Q -->|you reply, approve, or deny| W[Wakes the Bot immediately]
+  W --> B
+  G[Scheduled or webhook automation] --> B
+```
+
+## Context scope and boundaries
+
+- **Team vs. personal scope:** instructions, skills, and connectors can be shared with the team or kept private to your personal scope.
+- **Child task inheritance:** when a Bot delegates a background task, the child task inherits the enabled connections and permission mode of that parent Bot.
+- **Local computer vs. remote server:** a personal laptop only runs while awake; a remote server keeps turns running even after you close your laptop.
+
+<Tip>
+  Want the practical daily workflow? Read [Sessions, tasks & inbox](/en/bots/sessions-and-tasks).
+</Tip>

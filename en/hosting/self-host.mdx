@@ -1,0 +1,35 @@
+---
+title: "Self-hosting"
+sidebarTitle: "Self-hosting"
+description: "Run the Mexerica Power server on your own Ubuntu host with Docker Compose and Cloudflare Tunnel."
+---
+
+Mexerica Power is open source (Apache-2.0) and can be self-hosted end to end on infrastructure you control.
+
+## Recommended layout
+
+The repository provides two complementary deployment layers:
+
+1. **Development base (`deploy/compose/`):** full Docker Compose stack.
+2. **Mexerica production recipe (`deploy/mexerica/`):** Ubuntu setup with **rootless containers**, **Redis**, production profile, and ingress through **Cloudflare Tunnel** so no host ports need to be exposed directly to the public internet.
+
+## Key files in `deploy/mexerica/`
+
+| File | Purpose |
+| :--- | :--- |
+| `docker-compose.override.yml` | Enables the production profile, Redis, boot-time restart, email, connectors, and tunnel. |
+| `env.exemplo` | Template for additional variables added to your local `.env` (never commit the live `.env`). |
+| `cloudflared/config.example.yml` | Cloudflare Tunnel routing template without credentials. |
+| `producao.md` | Step-by-step migration guide from development profile to production, including rollback steps. |
+| `arquivos-r2.md` & `arquivos-r2.sh` | Optional migration of uploaded files and skills between local RustFS storage and Cloudflare R2. |
+| `backup/README.md` | Encrypted S3-compatible backup routine and restore verification procedure. |
+
+## Essential variables and precautions
+
+- **Explicit public URL:** `docker-compose.override.yml` requires `NUPHOS_PUBLIC_BACKEND_URL` in `.env` set to your public backend URL (for example, `https://api.example.com`).
+- **Runtime encryption key:** when switching from development to production, follow `producao.md` so `OPENAB_RUNTIME_TOKEN_ENCRYPTION_KEY` is preserved; otherwise stored runtime credentials become unreadable.
+- **Keep secrets out of Git:** store `.env` and tunnel credentials only in your secrets manager and on the host.
+
+<Warning>
+  The base recipe does not enable backups automatically. Before storing production data, configure `deploy/mexerica/backup/README.md` and complete a full restore drill.
+</Warning>

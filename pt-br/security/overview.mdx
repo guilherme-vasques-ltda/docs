@@ -1,0 +1,37 @@
+---
+title: "Segurança e permissões"
+sidebarTitle: "Segurança e permissões"
+description: "Modelo de autenticação, papéis de equipe, aprovações de ações de risco, licença e relato privado de vulnerabilidades."
+---
+
+A segurança no Mexerica Power é organizada em camadas para que equipes possam usar agentes de IA com visibilidade e limites claros.
+
+## Autenticação
+
+- **Código por e-mail:** login sem senha fixa, usando código temporário enviado ao e-mail da conta.
+- **Conta Google (OAuth):** autenticação realizada no navegador do sistema (Desktop, iOS, Android e CLI), entregando apenas um código descartável ao cliente.
+- **Tokens de CLI e agentes:** cada sessão de terminal ou token de agente aparece listado no servidor e pode ser revogado individualmente sem derrubar os demais acessos.
+
+## Papéis de equipe e escopo de conectores
+
+Todo recurso vive dentro de uma **Equipe**, com papéis distintos:
+
+- **Administrador:** gerencia membros, configurações da equipe e conectores compartilhados.
+- **Editor:** cria e opera Bots, tarefas e fluxos com os acessos liberados.
+- **Leitor:** acompanha conversas e resultados sem alterar configurações críticas.
+
+Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões explicitamente liberadas para ele.
+
+## Modo automático vs. Acesso total
+
+- **Modo automático (padrão):** antes de executar ações potencialmente destrutivas ou de maior risco, o Bot pausa e cria um pedido de aprovação na sua **Caixa de entrada**.
+- **Acesso total:** opção por conversa/Bot que permite executar sem pedir confirmação passo a passo — use apenas quando o ambiente e os acessos estiverem bem delimitados.
+
+## Licença e relato de vulnerabilidades
+
+- O código do Mexerica Power é distribuído sob licença **Apache-2.0** (a marca, logo e ícones possuem direitos reservados conforme `brand/LICENCA-DA-ARTE.md`).
+- Contribuições no repositório seguem assinatura **DCO 1.1**.
+
+<Warning>
+  Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga as instruções do arquivo `SECURITY.md` no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
+</Warning>

@@ -1,0 +1,39 @@
+---
+title: "Command line (CLI)"
+sidebarTitle: "Command line (CLI)"
+description: "Build, sign in, and use the mexerica terminal client to work with agents from any shell."
+---
+
+The `mexerica` CLI is the terminal client for Mexerica Power. It connects to the same API as the Desktop and mobile apps and provides a full-screen interactive terminal UI (TUI) with a scrollable conversation above a pinned composer.
+
+## Build from source
+
+Pre-built CLI distribution is not published yet. To compile and install locally on macOS or Linux from the `apps/cli` directory:
+
+```sh
+cargo build --release --locked
+(umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
+install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+<Note>
+  The installer keeps the binary under `$HOME/.local/share/mexerica/bin` without modifying your `PATH` or shell profile, and automatic updates are disabled.
+</Note>
+
+## Authentication
+
+- **Machine with a browser:** run `"$MEXERICA_CLI" login` to sign in through your browser.
+- **SSH or headless Linux server:** run `"$MEXERICA_CLI" login --device` to display a verification code you can approve from any device as yourself or as a dedicated agent in one team.
+- **Agent token:** pipe a token minted on your Mexerica server with `"$MEXERICA_CLI" login --token -`.
+- **Manage tokens:** run `"$MEXERICA_CLI" token list` to view and individually revoke device logins and agent tokens.
+
+## Common commands
+
+```sh
+"$MEXERICA_CLI"                    # Launch the TUI with a new agent in the default team
+"$MEXERICA_CLI" resume [SESSION]   # Resume a previous conversation or open the picker
+"$MEXERICA_CLI" team NAME          # Switch the active team (also /team in the TUI or --team)
+```
+
+Inside the TUI, press `ctrl+\` (or `ctrl+4` in terminals without the Kitty keyboard protocol) to list your agents (**Pinned**, **Shared**, and **Agents**), and press `p` to pin or unpin favorites. Switching away while a reply is streaming keeps the turn running on the server.

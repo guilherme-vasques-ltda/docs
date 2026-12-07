@@ -1,0 +1,44 @@
+---
+title: "Runtimes & computers"
+sidebarTitle: "Runtimes & computers"
+description: "Choose and connect AI runtimes (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Hermes) on local or remote machines."
+---
+
+In Mexerica Power, **computer** and **runtime** are distinct layers:
+
+- **Computer** is the machine where files live and commands execute (your macOS, Windows, or Linux computer, or a remote server you manage).
+- **Runtime** is the AI coding agent installed on that machine that executes turns for your Bots.
+
+## Supported runtimes
+
+Mexerica runs behind runtime adapters that use the subscription or credentials you already have with your chosen provider:
+
+| Runtime | How it runs |
+| :--- | :--- |
+| **Claude Code** | Runs via an ACP adapter using your own Claude account, with no extra model fee from Mexerica. |
+| **Codex** | Runs via an ACP adapter using your own ChatGPT/OpenAI account. |
+| **OpenCode** | Supported locally or inside runtime containers. |
+| **Grok Build** | Supported locally or inside runtime containers. |
+| **Antigravity** | Supported locally or inside runtime containers. |
+| **Hermes** | Available in the project runtime images. |
+
+Inside any conversation, you can pick the model and effort level exposed by the active runtime.
+
+## Official runtime images
+
+Multi-architecture images (`linux/amd64` and `linux/arm64`) for remote hosts and containers are published to GitHub Container Registry:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+Published variants include `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes`, and `dsh`.
+
+## Local computer vs. remote server
+
+- **Local computer:** great for working directly on repositories already checked out on your machine. When your laptop sleeps or shuts down, active turns pause until it returns.
+- **Self-hosted remote server:** keeps runtimes online 24/7 for long tasks, scheduled automations, and mobile follow-ups. You can move conversations between machines and continue from where you left off.
+
+<Tip>
+  If your team has no connected computer when creating a Bot, the app prompts you to attach an online runtime before starting.
+</Tip>
