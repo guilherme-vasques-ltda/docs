@@ -24,8 +24,23 @@ Connectors can live at the **team** level or as a **personal** account, and each
 
 ## Auto mode vs. Full access
 
-- **Auto mode (default):** before executing potentially destructive or high-risk actions, the Bot pauses and sends an approval request to your **Inbox**.
+- **Auto mode:** before executing potentially destructive or high-risk actions, the Bot pauses and sends an approval request to your **Inbox**.
 - **Full access:** per-conversation/Bot toggle that allows execution without step-by-step confirmation — use only in tightly scoped environments.
+
+On Desktop, each new conversation starts in the mode you picked last. If you never picked one, it starts in **Full access**.
+
+### How approvals work
+
+- In **Auto mode**, when the Bot asks permission to use a tool, the conversation shows a card to approve or deny it. Only the card for the latest request stays active.
+- Only the person the request is waiting for can answer it, whether in the app, in the Bot chat, or with the Slack and Discord buttons.
+- If you send a new message while a request is waiting, the request is denied and the Bot continues with your message.
+- In automatic turns (triggers and schedules), the Bot may read and reply in the channel that woke it without asking. Other actions still need approval and do not run if nobody approves them. To let them run on their own, use **Full access** for that Bot.
+
+## Data privacy
+
+- **Privacy policy:** use of the managed server follows the [privacy policy](https://www.mexerica.app/privacy) and the [terms of use](https://www.mexerica.app/terms).
+- **Shared computers:** whoever administers the machine a Bot runs on, and other processes under the same OS account, can read what is sent there, including conversation context, files, and credentials. Only send work to machines and operators you trust.
+- **WhatsApp:** received messages are stored on the server for the period you choose, and each number's session is encrypted. See [WhatsApp](/en/integrations/whatsapp).
 
 ## License and vulnerability reporting
 
