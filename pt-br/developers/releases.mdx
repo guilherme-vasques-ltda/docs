@@ -1,0 +1,68 @@
+---
+title: "Versões e lançamentos"
+sidebarTitle: "Versões e lançamentos"
+description: "Como o Mexerica versiona seus componentes e publica as imagens de runtime de agente no GHCR."
+---
+
+Desktop, Backend, CLI, iOS e o runtime de agente têm versões independentes. Os lançamentos publicam software para download ou auto-hospedagem. Eles não fazem deploy do serviço hospedado.
+
+<Note>
+  Hoje o Mexerica publica só as imagens de runtime de agente, em `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. Ainda não há instaladores nem apps publicados nas lojas. Compile o Desktop, a CLI e os apps de celular a partir do código-fonte, e auto-hospede o servidor com os guias desta documentação.
+</Note>
+
+## Onde fica cada versão
+
+| Componente | Origem da versão | Tag de lançamento |
+| --- | --- | --- |
+| Desktop | `apps/desktop/package.json` | `vX.Y.Z` |
+| Backend | `apps/backend/package.json` | `backend-vX.Y.Z` |
+| CLI | `apps/cli/Cargo.toml` | `cli-vX.Y.Z` |
+| iOS | `apps/ios/package.json` | `ios-vX.Y.Z` |
+| Runtime de agente | `apps/runtime/package.json` | `runtime-vX.Y.Z` |
+
+Lançamentos automáticos só geram versões Patch ou Minor. Uma versão Major precisa de uma decisão explícita de um mantenedor e de uma base `X.0.0`.
+
+## Imagens de runtime de agente
+
+As imagens de runtime são multi-arquitetura (`linux/amd64` e `linux/arm64`) e vêm nestas variantes: `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` e `dsh`.
+
+Cada variante publicada recebe três tags:
+
+- `<versão>-<variante>`, por exemplo `0.1.89-claude-code`
+- `latest-<variante>`
+- `commit-<sha>-<variante>`
+
+Confira uma imagem com o Docker:
+
+```sh
+docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+```
+
+Com o pacote público, o `docker pull` funciona sem login. Num registro privado, ou para aumentar o limite de taxa, rode `docker login ghcr.io` com um token só de leitura (`read:packages`).
+
+No servidor, use sempre o digest imutável (`ghcr.io/guilherme-vasques-ltda/mexerica-runtime@sha256:...`) ou confira o digest depois do `pull`. As imagens não são assinadas. A integridade vem do digest, e cada imagem leva a proveniência e a lista de componentes que o BuildKit gera.
+
+Cada versão do runtime também ganha uma release `runtime-vX.Y.Z` no GitHub, que lista as imagens. O backend lê essas releases de `MEXERICA_RELEASES_REPOSITORY` para oferecer atualizações do runtime. Num repositório público isso funciona sem token. `MEXERICA_RELEASES_TOKEN`, um token fine-grained com Contents só de leitura, é opcional e ajuda a evitar limites de taxa da API do GitHub ou a ler um fork privado.
+
+## Processo de lançamento dos outros componentes
+
+Os workflows de lançamento do GitHub Actions para Desktop, Backend, CLI e iOS são modelos herdados. Eles precisam de ambientes e destinos configurados no repositório antes de rodar em `guilherme-vasques-ltda/mexerica-power`. Depois de configurados, um lançamento funciona assim:
+
+<Steps>
+  <Step title="Faça merge de um pull request só de versão">
+    Suba a versão do componente depois que as verificações de CI obrigatórias passarem. Use Patch para correções e Minor para funcionalidades novas.
+  </Step>
+  <Step title="Crie a tag no commit do merge">
+    Crie a tag nesse commit da `main` com o prefixo do componente. A versão precisa ser exatamente a do pacote do componente. Enviar a tag não dispara nada.
+  </Step>
+  <Step title="Dispare o workflow de lançamento a partir da main">
+    Passe a tag como entrada, por exemplo `gh workflow run release-backend.yml --ref main -f tag=backend-vX.Y.Z`. O primeiro job confere se o commit da tag foi colocado na `main` pela fila de merge. Uma tag em qualquer outro commit falha antes de qualquer build.
+  </Step>
+</Steps>
+
+Não mova uma tag de lançamento existente. Publique uma versão nova quando o código mudar.
+
+## Atualizando uma instalação auto-hospedada
+
+Atualize primeiro o backend e depois o Desktop. Um Desktop mais novo ainda consegue criar um Bot e terminar o onboarding num servidor mais antigo, mas a escolha de papel do Bot precisa de um servidor que anuncie suporte a ela.

@@ -1,0 +1,108 @@
+---
+title: "Como contribuir"
+sidebarTitle: "Como contribuir"
+description: "Monte um ambiente local de desenvolvimento do Mexerica, rode as verificações e assine seus commits pelo DCO."
+---
+
+Contribuições são bem-vindas em [guilherme-vasques-ltda/mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power). Para qualquer coisa além de uma correção pequena, abra uma issue antes. Para dúvidas de uso, ajuda com auto-hospedagem ou discussões iniciais de design, use o [GitHub Discussions](https://github.com/guilherme-vasques-ltda/mexerica-power/discussions).
+
+<Warning>
+  Não abra pull request para uma vulnerabilidade de segurança. Relate pelo [relato privado de vulnerabilidades](https://github.com/guilherme-vasques-ltda/mexerica-power/security/advisories/new).
+</Warning>
+
+## Pré-requisitos
+
+- Bun para `apps/backend`.
+- Node.js 22 e pnpm 10 para `apps/desktop`.
+- `jq` para `bun run test` na raiz do repositório.
+- Docker (Docker Desktop, ou Docker Engine com Compose v2.24 ou mais novo) e `openssl` para a stack local.
+- Rust, instalado com [rustup](https://rustup.rs), para compilar o binário `openab` do runtime local. A compilação instala sozinha o toolchain fixado.
+- Credenciais OAuth do Google e `NUPHOS_JWT_SECRET` para os fluxos de autenticação.
+
+## Rode localmente
+
+Na raiz do repositório:
+
+```bash
+bun run dev
+```
+
+Isso sobe a stack local (MongoDB, RustFS e um runtime), o backend, o runtime e o app Desktop em Electron, cada um com configuração isolada. Não inicie o Desktop sozinho nem use o servidor Vite só da web como ciclo de desenvolvimento.
+
+Cada clone ou worktree pode rodar `bun run dev` ao mesmo tempo. Todos compartilham uma stack, e cada instância ganha as próprias portas, perfil do Desktop, login e logs, com o nome do diretório do checkout ou de `NUPHOS_DEV_INSTANCE`.
+
+```bash
+bun run dev:instances           # lista as instâncias com estado, portas e uso de disco
+bun run dev:instances rm <name> # para uma instância e apaga perfil, login e logs dela
+bun run dev:reset               # apaga a stack compartilhada
+```
+
+Para trabalhar só na API, rode o backend sozinho:
+
+```bash
+cd apps/backend
+bun install
+cp .env.example .env   # preencha os segredos locais obrigatórios
+bun run dev
+```
+
+## Testes de ponta a ponta
+
+```bash
+bun run e2e scripts/e2e/chains/1.ts
+```
+
+O e2e sobe o próprio MongoDB, backend, OpenAB e app Desktop em portas livres. Ele percorre os fluxos mais usados: entrar, enviar uma mensagem e ler a resposta, enfileirar uma mensagem e apertar Parar, e responder à pergunta de um agente pelo cartão e pela Caixa de entrada. Um agente roteirizado substitui o modelo, então não precisa de conta de modelo nem de acesso à rede.
+
+## Verificações antes de abrir um pull request
+
+Pull requests para `main` rodam o workflow **Mexerica PR checks**: assinatura DCO, uma catraca de formatação Prettier nos arquivos alterados, testes e lint dos scripts, e typecheck e lint do backend e do Desktop quando esses apps mudam. O CodeQL também roda em todo pull request.
+
+Essas verificações não rodam as suítes completas de testes unitários, então rode as verificações locais de cada workspace que você mexer:
+
+```sh
+bun run test                                                         # testes da raiz
+bun run lint                                                         # lint da raiz
+bun run check:cycles                                                 # ciclos de import
+bun run format:check                                                 # Prettier
+(cd apps/backend && bun run typecheck && bun run lint && bun test)   # backend
+(cd apps/desktop && pnpm typecheck && pnpm lint && pnpm test)        # desktop
+(cd apps/runtime && node --test test/*.test.mjs)                     # runtime
+(cd apps/whatsapp-bridge && bun run typecheck && bun test)           # ponte do WhatsApp
+(cd apps/cli && cargo test --locked)                                 # CLI
+```
+
+Se você mudar `apps/runtime/openab`, rode também `cargo test --locked` nesse diretório.
+
+## Convenções
+
+- **Títulos de pull request** seguem Semantic Commit Messages, por exemplo `fix(agent): improve agent chat traces`.
+- **Mudanças de contrato** que afetam o backend e o Desktop entram num único pull request, para a API e o cliente continuarem compatíveis.
+- **Comentários** têm no máximo três linhas seguidas, por uma regra de lint. O histórico de decisões fica no pull request.
+- **Sem ternários aninhados.** As funções também têm limites de complexidade. As duas regras são avisos de lint.
+- **Variáveis de ambiente do backend** são lidas só pelos helpers de `apps/backend/src/config/env.ts`. Adicionar, remover ou renomear uma atualiza `apps/backend/.env.example` no mesmo pull request.
+- **Textos da interface** chamam um time do Mexerica de time, nunca de workspace.
+- **Versões novas de dependências** só são usadas depois de sete dias publicadas. Os gerenciadores de pacotes garantem isso para Bun, pnpm e npm.
+
+## Verifique antes do merge
+
+Todo pull request preenche **How this was verified** na descrição: o fluxo que você testou no app de verdade, o build e o ambiente, o resultado que você viu (com captura de tela ou gravação quando a mudança é visível) e o que você não verificou. Uma correção de bug vem com um teste que falha sem a correção.
+
+## Assine seus commits (DCO)
+
+O Mexerica usa o [Developer Certificate of Origin 1.1](https://github.com/guilherme-vasques-ltda/mexerica-power/blob/main/DCO). Assine cada commit:
+
+```sh
+git commit -s
+```
+
+Isso adiciona a linha `Signed-off-by: Seu Nome <voce@exemplo.com>` a partir do `user.name` e do `user.email` do Git. O nome e o e-mail precisam ser exatamente os do autor do commit. Assine só por você, e mantenha as linhas `Signed-off-by` de outras pessoas quando levar os commits delas adiante.
+
+## Licenças
+
+As contribuições ficam sob Apache-2.0, exceto:
+
+- `apps/whatsapp-bridge` é GPL-3.0-only. Nunca importe código dela nos apps e pacotes Apache-2.0.
+- `apps/runtime/openab` está incluído sob MIT.
+
+O nome Mexerica, o logo, o mascote, o símbolo e o ícone do app são marcas protegidas. Se você distribuir um fork como produto seu, troque o nome e substitua esses elementos.

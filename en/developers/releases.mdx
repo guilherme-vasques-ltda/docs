@@ -1,0 +1,68 @@
+---
+title: "Versions and releases"
+sidebarTitle: "Versions and releases"
+description: "How Mexerica versions its components and publishes the agent runtime images on GHCR."
+---
+
+Desktop, Backend, CLI, iOS and the agent runtime each have their own version. Releases publish software for download or self-hosting. They do not deploy the hosted service.
+
+<Note>
+  Today Mexerica publishes only the agent runtime images, to `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. There are no published installers or app-store apps yet. Build the Desktop, CLI and mobile apps from source, and self-host the server with the guides in this documentation.
+</Note>
+
+## Where each version lives
+
+| Component | Version source | Release tag |
+| --- | --- | --- |
+| Desktop | `apps/desktop/package.json` | `vX.Y.Z` |
+| Backend | `apps/backend/package.json` | `backend-vX.Y.Z` |
+| CLI | `apps/cli/Cargo.toml` | `cli-vX.Y.Z` |
+| iOS | `apps/ios/package.json` | `ios-vX.Y.Z` |
+| Agent runtime | `apps/runtime/package.json` | `runtime-vX.Y.Z` |
+
+Automated releases only produce Patch or Minor versions. A Major version needs an explicit maintainer decision and an `X.0.0` baseline.
+
+## Agent runtime images
+
+The runtime images are multi-arch (`linux/amd64` and `linux/arm64`) and come in these variants: `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` and `dsh`.
+
+Each published variant gets three tags:
+
+- `<version>-<variant>`, for example `0.1.89-claude-code`
+- `latest-<variant>`
+- `commit-<sha>-<variant>`
+
+Inspect an image with Docker:
+
+```sh
+docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+```
+
+When the package is public, `docker pull` works without signing in. For a private registry, or to raise the rate limit, run `docker login ghcr.io` with a read-only (`read:packages`) token.
+
+For a server, always pin the immutable digest (`ghcr.io/guilherme-vasques-ltda/mexerica-runtime@sha256:...`) or check the digest after you pull. The images are not signed. Their integrity comes from the digest, and each image carries the provenance and component list BuildKit generates.
+
+Each runtime version also gets a `runtime-vX.Y.Z` GitHub release that lists its images. The backend reads these releases from `MEXERICA_RELEASES_REPOSITORY` to offer runtime updates. On a public repository this works without a token. `MEXERICA_RELEASES_TOKEN`, a fine-grained token with read-only Contents access, is optional and helps avoid GitHub API rate limits or read a private fork.
+
+## Release process for the other components
+
+The GitHub Actions release workflows for Desktop, Backend, CLI and iOS are inherited templates. They need repository environments and targets configured before they can run on `guilherme-vasques-ltda/mexerica-power`. When configured, a release works like this:
+
+<Steps>
+  <Step title="Merge a version-only pull request">
+    Bump the component's version after the required CI checks pass. Use a Patch for fixes and a Minor for new features.
+  </Step>
+  <Step title="Tag the merged commit">
+    Tag that commit on `main` with the component's tag prefix. The version must match the component's package version exactly. Pushing the tag does not start anything.
+  </Step>
+  <Step title="Dispatch the release workflow from main">
+    Pass the tag as input, for example `gh workflow run release-backend.yml --ref main -f tag=backend-vX.Y.Z`. The first job checks that the tagged commit was put on `main` by the merge queue. A tag on any other commit fails before anything builds.
+  </Step>
+</Steps>
+
+Do not move an existing release tag. Publish a new version when the source changes.
+
+## Updating a self-hosted deployment
+
+Update the backend first, then Desktop. A newer Desktop can still create a Bot and finish onboarding on an older server, but Bot role selection needs a server that advertises support for it.

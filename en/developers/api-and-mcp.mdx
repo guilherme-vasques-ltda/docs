@@ -1,0 +1,85 @@
+---
+title: "Backend API and MCP server"
+sidebarTitle: "API and MCP"
+description: "Reach the Mexerica backend through its OpenAPI-described HTTP API and its MCP server at /mcp."
+---
+
+The Mexerica backend serves an HTTP and WebSocket API and an MCP server from the same address. The hosted server is `https://api.mexerica.app`. A self-hosted backend serves the same routes on its own address.
+
+## HTTP API
+
+The backend publishes its OpenAPI specification at `GET /openapi.json`. The specification is generated from the route definitions in `apps/backend`.
+
+To regenerate it after you change a route, run these commands from `apps/backend`:
+
+```bash
+bun run generate:api   # regenerate the OpenAPI specification
+bun run check:api      # verify the committed specification is up to date
+```
+
+## MCP server
+
+Connect an MCP client to `POST /mcp`. The server accepts three kinds of credentials:
+
+- **An authenticated session or MCP OAuth token.** Unauthenticated requests get an MCP OAuth challenge.
+- **A personal CLI token.** It acts as you.
+- **A Bot's agent token.** It acts as that Bot and is held to the Bot's team. Prompts it sends are attributed to the Bot.
+
+A token bound to a single Bot (`nuphos bots NAME --token`) can only drive that Bot's own Tasks. It can ask, check, follow events, stop, manage the waiting queue and list sessions. It cannot change sessions, credentials or webhooks, archive sessions, or read files. The token stops working when its Bot is archived.
+
+Tools never grant access the caller does not already have.
+
+### Tools
+
+| Tool | What it does |
+| --- | --- |
+| `nuphos_list_teams` | Lists the teams you can access |
+| `nuphos_list_runtimes` | Lists the agents you can start a session on in a team: the team's agents and your own computers |
+| `nuphos_list_sessions` | Lists the Tasks you can work with in a team, newest first, with search and a filter for Tasks waiting for a person |
+| `nuphos_ask` | Sends a prompt to an agent and returns its response. With `wait: false`, it returns as soon as the turn is accepted |
+| `nuphos_check` | Shows where a session stands: `running`, `waiting_for_input`, `completed` or `failed`, with the answer or open requests |
+| `nuphos_events` | Reads what a running turn streams (text, reasoning and tool events) after a cursor |
+| `nuphos_stop` | Stops the session's running turn, like the Stop button in the app |
+| `nuphos_list_queue` | Lists the messages waiting to run in a session |
+| `nuphos_remove_queued` | Takes back one of your own waiting messages |
+| `nuphos_update_session` | Changes the model, reasoning effort or Full Access of a session you own, from the next turn |
+| `nuphos_archive_session` | Archives one of your sessions, or restores it with `archived: false` |
+| `nuphos_list_credentials` | Lists the credentials available to a session and the current selection |
+| `nuphos_update_credentials` | Changes the GitHub installations, personal credentials and team identity a session uses |
+| `nuphos_files` | Lists files a Task published through file transfer, with short-lived download URLs |
+| `nuphos_find_pr_sessions` | Finds the Tasks bound to a GitHub pull request |
+| `nuphos_webhooks` | Lists, creates, updates, deletes or tests a team's webhooks. Team administrators only |
+| `nuphos_capabilities` | Describes the supported task types and limits |
+
+### Follow a Task without polling
+
+After `nuphos_ask` with `wait: false` returns a `session_id`, open `GET /mcp?session_id=<id>` with the same `Authorization: Bearer ...` header. The server answers with `text/event-stream`. Each `message` event carries a JSON-RPC `notifications/nuphos/session` notification with the session status, message count, saved answer, errors, pending questions and the latest `task_report`.
+
+- Save each event `id` and send it as `Last-Event-ID` when you reconnect. Delivery is at least once, so deduplicate by ID.
+- The server rotates connections after about 55 seconds so it can check authentication again. Reconnect after EOF.
+- Each user can hold up to three subscriptions at once. An extra connection receives HTTP `429` with `Retry-After: 5`.
+- A missing or private session returns `404`. An invalid cursor returns `400`.
+
+### Download Task files
+
+Call `nuphos_files` with a readable `session_id`. It returns the Task's ready, unexpired download groups with file names, sizes, content types and presigned `downloadUrl` values. Fetch each URL directly to download the file. The default response holds the newest 50 groups. Set `limit` to a value from 1 to 100 to change it.
+
+### Find Tasks for a pull request
+
+Call `nuphos_find_pr_sessions` with `team_id`, `repository` (`owner/repo`) and `number`. The result lists the readable sessions bound to that pull request and a `next_cursor` for the next page. The default page size is 30, and `limit` accepts 1 to 100.
+
+### Choose GitHub credentials for a session
+
+Call `nuphos_list_credentials(team_id, session_id)` to see the options, then `nuphos_update_credentials` with the same IDs:
+
+```json
+{
+  "team_id": "<team-id>",
+  "session_id": "<session-id>",
+  "github_installation_ids": ["<installation-id>"],
+  "personal_credential_ids": ["github"],
+  "team_identity": []
+}
+```
+
+A field you omit keeps its stored value. An explicit `[]` clears it. The effective selection is returned in `enabled_for_session` and applies to the next run.
