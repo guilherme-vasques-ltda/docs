@@ -33,3 +33,116 @@ O repositório traz duas camadas complementares:
 <Warning>
   A receita base não ativa backups automaticamente. Antes de colocar dados reais de produção, configure a rotina em `deploy/mexerica/backup/README.md` e realize ao menos um teste completo de restauração.
 </Warning>
+
+Para rodar em um cluster Kubernetes ou no Railway, veja [Kubernetes com Helm](/pt-br/hosting/kubernetes) e [Railway](/pt-br/hosting/railway).
+
+## Pilha base com Docker Compose
+
+Um único `docker compose up` em `deploy/compose/` sobe um Mexerica completo e mínimo:
+
+| Serviço | Imagem | Finalidade |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | Replica set de nó único (`rs0`), exigido pelas transações. |
+| `rustfs` | `rustfs/rustfs:1.0.0` | Armazenamento compatível com S3; cria os buckets na inicialização. |
+| `backend` | construída a partir de `apps/backend/Dockerfile` | Backend do Mexerica, uma réplica. |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Runtime Claude Code, que entra na sua equipe como computador. |
+
+Todos os dados ficam em volumes locais. Não há Redis: o backend roda em modo de réplica única em memória. O Mongo fica apenas na rede interna `data`, e o `runtime`, que executa código do agente, não está nessa rede.
+
+### Pré-requisitos
+
+- Docker Desktop, ou Docker Engine com Compose v2.24 ou mais recente.
+- `openssl`.
+- As portas `127.0.0.1:3000` (backend) e `127.0.0.1:9000` (RustFS) livres no host. Se não estiverem, altere `BACKEND_PORT` e `RUSTFS_PORT` no `.env`.
+
+### Iniciar
+
+```sh
+cd deploy/compose
+./init-env.sh                 # grava o .env com segredos recém-gerados
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # aguarde rustfs e backend ficarem healthy
+```
+
+Sem o `init-env.sh`, copie `.env.example` para `.env` e preencha cada valor com o comando `openssl` indicado na linha. Para trocar a versão do runtime, edite `RUNTIME_TAG` no `.env` e rode `docker compose up -d runtime`.
+
+| Variável do `.env` | Uso |
+| :--- | :--- |
+| `NUPHOS_JWT_SECRET` | Segredo de assinatura das sessões. O backend também deriva dele a chave que cifra senhas de runtime e tokens do Claude, então mantenha-o estável. |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Credenciais root do RustFS, reutilizadas pelo backend. |
+| `RUNTIME_TAG` | Tag da imagem do runtime (variante Claude Code). |
+| `BACKEND_PORT` | Porta do backend no host (ligada a `127.0.0.1`). |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | Porta do RustFS e a origem que o Desktop e o runtime usam para alcançá-lo. |
+| `NUPHOS_JOIN_TOKEN` | Token de entrada do runtime na equipe. |
+
+### Primeiro acesso
+
+Não há serviço de e-mail na pilha local. O backend roda com `NUPHOS_DEV_EMAIL_OTP_LOG=true` e grava os códigos de login no log em vez de enviá-los (sem efeito quando `NODE_ENV=production`):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+Você também pode criar o usuário e a equipe direto no contêiner do backend, o que funciona igual em uma pilha de produção sem e-mail:
+
+```sh
+docker compose exec backend nuphos-admin bootstrap --email me@example.com --team Local
+```
+
+O comando imprime o id da equipe, um código de login válido por 10 minutos e uma linha `ATLAS_ADMIN_TEAM_ID=<id>`. Adicione essa linha ao `.env` e rode `docker compose up -d backend` para ativar o `/admin` dessa equipe. Para outras pessoas, `nuphos-admin sign-in-code --email <email>` imprime um código.
+
+### Apontar o Desktop para a pilha
+
+Na tela de login do Mexerica Desktop, clique em **Autohospedado? Defina o endpoint da API**, informe `http://localhost:3000` e salve. O Desktop aceita http simples em localhost e lembra o endereço até você voltar ao servidor padrão.
+
+### Conectar o runtime
+
+O serviço `runtime` executa `nuphos agent --join` e aparece em **Configurações → Computadores** como qualquer servidor. Ele não publica porta.
+
+1. Gere um token de entrada para a equipe:
+
+   ```sh
+   docker compose exec backend nuphos-admin join-token --team <team-id> --label compose-runtime
+   ```
+
+2. Coloque o token `nbj_…` no `.env` como `NUPHOS_JOIN_TOKEN=` e inicie o runtime com `docker compose up -d runtime`. Mantenha o token no `.env`: sem ele, o runtime descarta a credencial salva e inicia fora da equipe.
+3. Faça login no Claude uma vez:
+
+   ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   O login fica no volume `runtime-home` e sobrevive a reinícios.
+
+Para conectar outro servidor, rode no servidor o comando que `nuphos-admin join-token` imprime (`NUPHOS_API_URL=<backend-url> nuphos agent --join -`) e cole o token.
+
+### Verificar
+
+Com Python 3 instalado, rode `python3 smoke.py` depois que a pilha estiver saudável. O teste cria um usuário e uma equipe, faz login por código, conecta o runtime e envia e baixa um arquivo pelo RustFS, sem chamar modelos pagos. Para uma checagem rápida, `curl -s localhost:3000/health/ready` deve responder.
+
+### Transferência de arquivos
+
+Uploads e downloads usam URLs pré-assinadas com o host `rustfs`. Quando o Desktop roda na mesma máquina, adicione uma entrada de hosts:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+Quando o Desktop roda em outra máquina, defina `RUSTFS_PUBLIC_URL` no `.env` com uma origem que ele alcance (por exemplo `http://mexerica-host.lan:9000`), publique o RustFS além de `127.0.0.1` e rode `docker compose up -d backend`.
+
+### Telemetria de saúde (opcional)
+
+A instância pode enviar um relatório de saúde a cada 5 minutos para um coletor que você configurar. Não há coletor padrão: nada é enviado sem `NUPHOS_TELEMETRY_KEY` e `MEXERICA_TELEMETRY_URL` definidos. O relatório contém apenas números (versão, estado do Mongo, contagens e latências de requisições) e nunca ids de usuário ou equipe, e-mails, conteúdo de conversas ou prompts. Use `docker compose exec backend nuphos-admin telemetry` para ver o último envio, e `telemetry off` ou `telemetry on` para desligar ou religar.
+
+### Reiniciar do zero
+
+```sh
+docker compose down -v        # remove contêineres e todos os volumes
+rm .env                       # recomeça também com novos segredos
+```
+
+### Limitações da pilha base
+
+- Sem Redis: agendamentos por cron, filas de threads em segundo plano e selagem do diário de auditoria ficam desativados.
+- Sem chaves Bedrock: as chamadas de modelo do próprio backend (títulos de conversa, sugestões iniciais) ficam indisponíveis. O chat no runtime não é afetado.
+- É uma pilha de desenvolvimento: `NODE_ENV=development`, segredos em `.env` local e portas ligadas apenas a `127.0.0.1`. Não a exponha publicamente; para produção, use a receita de `deploy/mexerica/` descrita acima.

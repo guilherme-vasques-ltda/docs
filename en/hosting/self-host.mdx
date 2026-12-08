@@ -33,3 +33,116 @@ The repository provides two complementary deployment layers:
 <Warning>
   The base recipe does not enable backups automatically. Before storing production data, configure `deploy/mexerica/backup/README.md` and complete a full restore drill.
 </Warning>
+
+To run on a Kubernetes cluster or on Railway, see [Kubernetes with Helm](/en/hosting/kubernetes) and [Railway](/en/hosting/railway).
+
+## Docker Compose base stack
+
+A single `docker compose up` in `deploy/compose/` brings up a complete, minimal Mexerica:
+
+| Service | Image | Purpose |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | Single-node replica set (`rs0`), required by transactions. |
+| `rustfs` | `rustfs/rustfs:1.0.0` | S3-compatible storage; creates its buckets on boot. |
+| `backend` | built from `apps/backend/Dockerfile` | Mexerica backend, one replica. |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Claude Code runtime, which joins your team as a computer. |
+
+All data lives in local volumes. There is no Redis: the backend runs in single-replica in-memory mode. Mongo sits only on the internal `data` network, and the `runtime`, which executes agent code, is not on that network.
+
+### Prerequisites
+
+- Docker Desktop, or Docker Engine with Compose v2.24 or newer.
+- `openssl`.
+- Ports `127.0.0.1:3000` (backend) and `127.0.0.1:9000` (RustFS) free on the host. If they are not, change `BACKEND_PORT` and `RUSTFS_PORT` in `.env`.
+
+### Start
+
+```sh
+cd deploy/compose
+./init-env.sh                 # writes .env with freshly generated secrets
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # wait until rustfs and backend are healthy
+```
+
+Without `init-env.sh`, copy `.env.example` to `.env` and fill each value with the `openssl` command noted on its line. To change the runtime version, edit `RUNTIME_TAG` in `.env` and run `docker compose up -d runtime`.
+
+| `.env` variable | Purpose |
+| :--- | :--- |
+| `NUPHOS_JWT_SECRET` | Session signing secret. The backend also derives the key that encrypts runtime passwords and Claude tokens from it, so keep it stable. |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | RustFS root credentials, reused by the backend. |
+| `RUNTIME_TAG` | Runtime image tag (Claude Code variant). |
+| `BACKEND_PORT` | Host port for the backend (bound to `127.0.0.1`). |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | RustFS port and the origin Desktop and the runtime use to reach it. |
+| `NUPHOS_JOIN_TOKEN` | Token the runtime uses to join your team. |
+
+### First sign-in
+
+The local stack has no mail service. The backend runs with `NUPHOS_DEV_EMAIL_OTP_LOG=true` and writes sign-in codes to its log instead of emailing them (no effect when `NODE_ENV=production`):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+You can also create the user and team from the backend container, which works the same on a production stack with no mail service:
+
+```sh
+docker compose exec backend nuphos-admin bootstrap --email me@example.com --team Local
+```
+
+The command prints the team id, a sign-in code valid for 10 minutes and an `ATLAS_ADMIN_TEAM_ID=<id>` line. Add that line to `.env` and run `docker compose up -d backend` to turn on `/admin` for the team. For other people, `nuphos-admin sign-in-code --email <email>` prints a code.
+
+### Point Desktop at the stack
+
+On the Mexerica Desktop sign-in screen, click **Self-hosted? Set API endpoint**, enter `http://localhost:3000` and save. Desktop accepts plain http on localhost and remembers the endpoint until you reset to the default server.
+
+### Connect the runtime
+
+The `runtime` service runs `nuphos agent --join` and appears under **Settings → Computers** like any server. It publishes no port.
+
+1. Create a join token for your team:
+
+   ```sh
+   docker compose exec backend nuphos-admin join-token --team <team-id> --label compose-runtime
+   ```
+
+2. Put the `nbj_…` token in `.env` as `NUPHOS_JOIN_TOKEN=` and start the runtime with `docker compose up -d runtime`. Keep the token in `.env`: without it, the runtime discards its saved credential and starts unjoined.
+3. Sign the runtime in to Claude once:
+
+   ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   The login lives on the `runtime-home` volume and survives restarts.
+
+To join another server, run the command `nuphos-admin join-token` prints on that server (`NUPHOS_API_URL=<backend-url> nuphos agent --join -`) and paste the token.
+
+### Verify
+
+With Python 3 installed, run `python3 smoke.py` once the stack is healthy. The test creates a user and team, signs in with a code, joins the runtime and uploads and downloads a file through RustFS, without calling paid models. For a quick check, `curl -s localhost:3000/health/ready` should respond.
+
+### File transfers
+
+Uploads and downloads use presigned URLs with the host `rustfs`. When Desktop runs on the same machine, add a hosts entry:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+When Desktop runs on another machine, set `RUSTFS_PUBLIC_URL` in `.env` to an origin it can reach (for example `http://mexerica-host.lan:9000`), publish RustFS beyond `127.0.0.1` and run `docker compose up -d backend`.
+
+### Health telemetry (optional)
+
+An instance can send a health report every 5 minutes to a collector you configure. There is no default collector: nothing is sent unless both `NUPHOS_TELEMETRY_KEY` and `MEXERICA_TELEMETRY_URL` are set. The report holds numbers only (version, Mongo status, request counts and latencies) and never user or team ids, emails, conversation content or prompts. Run `docker compose exec backend nuphos-admin telemetry` to see the last report, and `telemetry off` or `telemetry on` to stop or resume it.
+
+### Reset
+
+```sh
+docker compose down -v        # remove the containers and every volume
+rm .env                       # start over with new secrets too
+```
+
+### Base stack limitations
+
+- No Redis: cron scheduling, background thread queues and audit journal sealing are disabled.
+- No Bedrock keys: the backend's own model calls (conversation titles, starter suggestions) are unavailable. Chat on the runtime is unaffected.
+- This is a development stack: `NODE_ENV=development`, secrets in a local `.env`, and every port bound to `127.0.0.1` only. Do not expose it publicly; for production, use the `deploy/mexerica/` recipe described above.
