@@ -37,3 +37,117 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ```
 
 Inside the TUI, press `ctrl+\` (or `ctrl+4` in terminals without the Kitty keyboard protocol) to list your agents (**Pinned**, **Shared**, and **Agents**), and press `p` to pin or unpin favorites. Switching away while a reply is streaming keeps the turn running on the server.
+
+## Global options
+
+These options work with every command:
+
+| Option | What it does |
+| :--- | :--- |
+| `--team TEAM` | Uses the given team (id or name). Without it, the CLI uses the team you used last. The `NUPHOS_TEAM` variable has the same effect. |
+| `--json` | Prints JSON instead of text, for scripts and other agents. |
+| `--account ACCOUNT` | Runs as a Mexerica Desktop account (its email, or its key from `auth list`) for this command only. |
+
+## Command reference
+
+Every action in the interactive TUI is also a command that needs no interactive terminal.
+
+### Conversations and tasks
+
+| Command | What it does |
+| :--- | :--- |
+| `exec [PROMPT]` | Sends a message without the TUI and prints the reply. Without `PROMPT`, it reads the message from stdin. |
+| `exec --session ID` | Continues an existing task instead of starting one. |
+| `exec --agent RUNTIME` | Picks the runtime (id or label) for a new task. |
+| `exec --approve` | Approves commands that need approval. Without it, they are denied. |
+| `resume [SESSION]` | Opens the TUI on a task, or shows the picker. |
+| `conversations [QUERY]` | Lists recent tasks, or finds them by a word in the title or first message. |
+| `model` | Lists the runtime's models. |
+| `model [VALUE] [--effort E] --session ID` | Shows or sets a task's model and reasoning effort. |
+| `stop --session ID` | Stops the reply in progress. |
+
+`exec` writes the reply to stdout and tool activity to stderr. It exits with status `0` on success, `1` on error, and `2` when an approval was denied. New tasks use the mode last picked in `/full-access` (Full Access by default). In Full Access, nothing asks for approval.
+
+### Teams, runtimes, and Bots
+
+| Command | What it does |
+| :--- | :--- |
+| `team [NAME]` | Lists teams, or makes `NAME` the default team. |
+| `team NAME --create` | Creates a team and makes it the default. |
+| `agents` | Lists the team's runtimes (Claude Code, Codex, and others). |
+| `agents NAME --session ID` | Moves a task to the runtime `NAME`. |
+| `agents NAME --default` | Starts every new task in the team on the runtime `NAME`. |
+| `agents NAME --login` | Signs the runtime `NAME` in to its provider account. |
+| `bots` | Lists your Bots in the team. |
+| `bots NAME --create [--avatar A] [--agent RUNTIME]` | Creates a Bot, optionally with a chosen avatar and runtime. |
+| `bots NAME --token` | Mints a token a script uses to read and post as Bot `NAME`, in its channels only. The token is shown once. |
+| `triggers [SESSION]` | Lists a task's Triggers (schedules and webhooks) with their last and next run. Without `SESSION`, lists your own Triggers in the team. |
+| `triggers usage TRIGGER` | Shows what a Trigger spent over the last 7 days. |
+
+### Files, voice, and transcription
+
+| Command | What it does |
+| :--- | :--- |
+| `files list BOT [--folder FOLDER]` | Lists one of the Bot's folders (`recebidos` by default). Folders are `recebidos`, `gerados` (and its subfolders), `whatsapp`, `conversas`, `backups`, and `exportacoes`. |
+| `files usage BOT` | Shows the space used by folder and trash, and your limit when there is one. |
+| `files download BOT FILE [--out PATH]` | Saves a file (id or name) without overwriting an existing file. |
+| `files trash BOT [FILE]` | Lists the Bot's trash, or moves a file to it. |
+| `files restore BOT FILE` | Takes a file back out of the trash. |
+| `voice keys` | Lists your saved voice keys (provider and last four characters). |
+| `voice remove PROVIDER` | Removes your saved key for a provider (`openai`, `google`, or `xai`). |
+| `transcription status` | Shows what the server offers, your minutes this month, and your own key. |
+| `transcription key set \| test \| remove` | Saves (read from stdin, never echoed), tests, or removes your own transcription key. |
+
+The `files` and `transcription` commands only work on servers that offer those features. Voice calls and voice settings live in the app.
+
+### Vault
+
+| Command | What it does |
+| :--- | :--- |
+| `vault enroll [--name N]` | Adds this device to your end-to-end encrypted vault. The first device joins at once; later ones wait for approval. |
+| `vault devices` | Lists your devices with their fingerprints. `*` marks this one. |
+| `vault approve ID [--yes]` | Lets a pending device read your vault after you check its fingerprint. |
+| `vault remove-device ID` | Removes a device. Items are not re-keyed. |
+| `vault set NAME` | Saves an item. The value is read from stdin. |
+| `vault get NAME` | Prints an item's value. |
+| `vault list` | Lists item names. |
+| `vault rm NAME` | Deletes an item. |
+
+### Sign-in, tokens, and computer
+
+| Command | What it does |
+| :--- | :--- |
+| `login` | Signs in from Mexerica Desktop's sign-in when there is one, otherwise through the browser. |
+| `login --device` | Signs in with a code approved on another device. |
+| `login --token -` | Signs in with an agent token read from stdin. |
+| `logout` | Signs out of the CLI. Mexerica Desktop stays signed in. |
+| `auth status` | Shows who is signed in and where the session token is kept. |
+| `auth list` | Lists the accounts signed in to Mexerica Desktop and which one the CLI uses. |
+| `auth switch ACCOUNT` | Uses a Mexerica Desktop account (its email or key) as the CLI's sign-in. |
+| `token list` | Lists device sign-ins and agent tokens, newest first. |
+| `token revoke ID` | Revokes a token. Whatever uses it is signed out. |
+| `agent-profile --name NAME --avatar FILE\|URL` | Changes the name or avatar an agent token's messages show (agent tokens only). |
+| `agent` | Runs this computer's local runtimes (Claude Code and Codex), as the desktop app does. Requires Node.js 22 or later. |
+| `agent --join -` | Joins Mexerica with a one-time token read from stdin, then runs the runtimes. |
+| `update` | In this build, automatic updates are off and the command only tells you to rebuild the CLI from source. |
+
+On Linux with systemd, `agent` installs and starts the user service `mexerica-agent.service`, which starts again after a crash or a reboot. On macOS, it installs the LaunchAgent `computer.mexerica.agent`.
+
+## TUI shortcuts
+
+| Key or command | Action |
+| :--- | :--- |
+| `enter` | Send. |
+| `alt+enter` / `ctrl+j` | New line. |
+| `esc` | Stop the reply, or go back to the latest. |
+| `↑` / `↓`, mouse wheel | Scroll the conversation. |
+| `pgup` / `pgdn` | Scroll a page. |
+| `ctrl+\` | Switch to another agent. |
+| `y` / `n` | Answer a command waiting for approval. |
+| `/model` | Model and reasoning effort. |
+| `/full-access` | Toggle Full Access. New agents start with the last pick. |
+| `/agents` | The team's runtimes: choose one, or press `l` to sign one in. |
+| `/team` | Switch team. |
+| `/new`, `/resume` | Start or continue an agent. |
+| `/archive` | Archive this agent and start a new one. |
+| `/logout`, `/quit` | Sign out, exit. |

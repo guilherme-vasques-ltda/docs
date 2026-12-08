@@ -17,11 +17,27 @@ O aplicativo Desktop suporta **macOS**, **Windows** e **Linux** e reúne, ao lad
 
 ### Como obter o Desktop
 
-Os instaladores para usuários finais são publicados em `download.mexerica.app` conforme cada versão é liberada. Como o projeto está em desenvolvimento aberto, você também pode compilar o aplicativo diretamente a partir do repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Ainda não há instaladores publicados do Mexerica Desktop. Como o projeto está em desenvolvimento aberto, você compila e executa o aplicativo a partir do repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
-<Note>
-  Em versões de desenvolvimento no macOS, o instalador ainda pode ser distribuído sem notarização da Apple — verifique sempre a origem oficial antes de instalar.
-</Note>
+Para rodar o ambiente de desenvolvimento completo, você precisa de:
+
+- Bun (para o backend).
+- Node.js 22 e pnpm 10 (para o Desktop).
+- Docker (Docker Desktop, ou Docker Engine com Compose v2.24 ou mais recente) e `openssl`.
+- Rust, instalado com [rustup](https://rustup.rs), para o runtime local.
+- Credenciais OAuth do Google e `NUPHOS_JWT_SECRET` para os fluxos de login.
+
+Na raiz do repositório, execute:
+
+```bash
+bun run dev
+```
+
+Esse comando sobe a stack local, o backend, um runtime e o Desktop em Electron, já apontando o Desktop para o backend local.
+
+### Escolher o servidor
+
+O Desktop e os aplicativos móveis se conectam ao servidor do Mexerica (`https://api.mexerica.app`), a menos que você escolha outro. Para usar seu próprio servidor, informe o endereço dele na tela de login do aplicativo antes de entrar. Veja [Auto-hospedagem](/pt-br/hosting/self-host).
 
 ## Aplicativos móveis (iOS e Android)
 
@@ -30,3 +46,17 @@ Quando seus Bots rodam em um servidor remoto, você pode fechar o notebook e aco
 - Receba alertas quando um Bot fizer uma pergunta ou pedir aprovação.
 - Responda itens da **Caixa de entrada** e continue conversas de onde parou.
 - Autentique-se com o mesmo fluxo seguro de código por e-mail ou conta Google (usando o retorno nativo `mexerica://` no iOS).
+
+### Compilar os aplicativos móveis
+
+Os aplicativos iOS e Android ainda não estão publicados na App Store nem no Google Play. Para testá-los, compile a partir do repositório:
+
+- **iOS:** abra `apps/ios/nuphos-ios.xcodeproj` no Xcode 26.2 ou mais recente.
+- **Android:** o aplicativo roda no Android 14 (API 34) ou mais recente e compila com o JDK 21 e o Android SDK platform 37. Em `apps/android`, execute:
+
+```sh
+./gradlew :app:assembleDebug
+adb -s DEVICE_SERIAL install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+O APK de depuração usa uma chave de assinatura local de desenvolvimento e não é uma versão assinada para a loja.

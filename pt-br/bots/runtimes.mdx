@@ -21,6 +21,7 @@ O Mexerica trabalha com adaptadores de runtime que usam a assinatura ou credenci
 | **Grok Build** | Suportado como runtime local ou em contêiner. |
 | **Antigravity** | Suportado como runtime local ou em contêiner. |
 | **Hermes** | Disponível nas imagens de runtime do projeto. |
+| **DeepSeek Harness** | Disponível nas imagens de runtime do projeto (variante `dsh`). Entra com uma chave de API ou uma conta DeepSeek. |
 
 Dentro da conversa, você pode escolher o modelo e o nível de esforço oferecidos pelo runtime selecionado.
 
@@ -33,6 +34,55 @@ ghcr.io/guilherme-vasques-ltda/mexerica-runtime
 ```
 
 As variantes publicadas cobrem `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` e `dsh`.
+
+### Tags das imagens
+
+Cada variante é publicada com três tags:
+
+| Tag | Exemplo |
+| :--- | :--- |
+| `<versão>-<variante>` | `0.1.89-claude-code` |
+| `latest-<variante>` | `latest-codex` |
+| `commit-<sha>-<variante>` | Marca o commit do monorepo que gerou a imagem. |
+
+A versão vem de `apps/runtime/package.json` e cada versão é lançada como `runtime-vX.Y.Z`. Uma versão publicada nunca é sobrescrita. As imagens não são assinadas, então a integridade vem do digest: no servidor, use sempre a referência imutável `ghcr.io/guilherme-vasques-ltda/mexerica-runtime@sha256:...` ou confira o digest depois do `pull`.
+
+```sh
+docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+```
+
+### Executar uma imagem
+
+Dê ao contêiner um volume persistente para `/home/node` e inicie a variante desejada:
+
+```sh
+docker run -d --name nuphos-runtime -p 8080:8080 \
+  -v nuphos-runtime-home:/home/node \
+  ghcr.io/guilherme-vasques-ltda/mexerica-runtime:<versão>-codex
+```
+
+Depois, abra o endereço do contêiner no navegador (`http://<host>:8080/`). Em um volume novo, a página de configuração pede uma senha do console com 12 caracteres ou mais, ou gera uma para você. A configuração fica aberta por 30 minutos depois de cada início, então defina a senha logo depois de subir o contêiner.
+
+### Login do provedor em cada variante
+
+Cada runtime guarda o próprio login dentro do contêiner. O Mexerica nunca armazena a conta do provedor.
+
+| Variante | Login no host | Credencial |
+| :--- | :--- | :--- |
+| `claude-code` | `docker exec -it nuphos-runtime claude auth login` | `/home/node/.claude/.credentials.json` |
+| `codex` | `docker exec -it nuphos-runtime codex login --device-auth` | `/home/node/.codex/auth.json` |
+| `grok` | `docker exec -it nuphos-runtime grok login --device-auth` | `/home/node/.grok/auth.json` |
+| `antigravity` | Pelo aplicativo | Chaveiro da CLI oficial |
+| `opencode` | Nenhum para os modelos gratuitos; `docker exec -it nuphos-runtime opencode providers login` para os demais | `/home/node/.local/share/opencode/auth.json` |
+| `hermes` | Pelo aplicativo | `/home/node/.hermes/auth.json` |
+| `dsh` | Pelo aplicativo | `/home/node/.dsh/.credentials.yaml` |
+
+Você também pode entrar pelo aplicativo depois que o runtime estiver conectado. Mantenha o volume de `/home/node` para não perder a credencial.
+
+### Conectar o runtime ao Mexerica
+
+O runtime entra em uma equipe como um computador e se conecta ao backend do Mexerica, então o Mexerica não precisa saber o endereço dele. Gere um token de uso único com `nuphos-admin join-token` no servidor e inicie o runtime com `mexerica agent --join`. Veja [Auto-hospedagem](/pt-br/hosting/self-host).
 
 ## Computador local vs. servidor próprio
 
