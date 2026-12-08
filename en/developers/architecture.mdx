@@ -1,0 +1,87 @@
+---
+title: "Architecture"
+sidebarTitle: "Architecture"
+description: "How the Mexerica monorepo is organized: the backend, clients, agent runtimes, WhatsApp bridge and shared packages."
+---
+
+Mexerica is an open source (Apache-2.0) monorepo. All of its apps and shared packages live in [guilherme-vasques-ltda/mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+## How the pieces connect
+
+Every client talks to one backend. The backend stores data in MongoDB and object storage, and talks to agent runtimes over the Agent Client Protocol (ACP).
+
+```mermaid
+flowchart LR
+  subgraph Clients["Clients and channels"]
+    Desktop["Desktop (apps/desktop)"]
+    Web["Web (web.mexerica.app)"]
+    Mobile["Mobile (apps/ios, apps/android)"]
+    CLI["CLI (apps/cli)"]
+    Chat["Slack, Discord"]
+  end
+
+  subgraph Core["Backend (apps/backend)"]
+    API["Bun / Hono API and WebSockets"]
+    Mongo[("MongoDB")]
+    Storage[("S3 / Cloudflare R2 / RustFS")]
+    Redis[("Redis / Valkey (optional)")]
+  end
+
+  subgraph Runtimes["Agent runtimes (apps/runtime)"]
+    Gateway["OpenAB ACP gateway"]
+    Providers["Claude Code, Codex, OpenCode, Grok Build, Antigravity"]
+  end
+
+  WA["apps/whatsapp-bridge (GPL-3.0-only)"]
+
+  Desktop --> API
+  Web --> API
+  Mobile --> API
+  CLI --> API
+  Chat --> API
+  API --> Mongo
+  API --> Storage
+  API --> Redis
+  API <-->|"ACP over WebSocket / tunnel"| Gateway
+  Gateway --> Providers
+  API <-->|"Local Unix socket"| WA
+```
+
+## Apps and packages
+
+| Path | License | What it is |
+| --- | --- | --- |
+| `apps/backend` | Apache-2.0 | Bun and Hono API and WebSocket server: accounts, teams, sessions, runtime registry, integrations and schedulers |
+| `apps/desktop` | Apache-2.0 | Electron, Vite and React client. This is the workspace itself |
+| `apps/runtime` | Apache-2.0 (`openab`: MIT) | Agent container images, ACP adapters and the vendored OpenAB gateway |
+| `apps/ios` | Apache-2.0 | SwiftUI client |
+| `apps/android` | Apache-2.0 | Jetpack Compose client |
+| `apps/cli` | Apache-2.0 | Rust terminal client (`mexerica`) |
+| `apps/whatsapp-bridge` | GPL-3.0-only | Separate WhatsApp Web bridge process |
+| `packages/design-tokens` | Apache-2.0 | Shared semantic design tokens |
+| `packages/mexeriquinhas` | Apache-2.0 | Shared catalog of 119 Bot roles and 22 3D art sets |
+
+## Backend
+
+The backend runs on Bun with Hono for HTTP and WebSockets, and Zod for validation. It uses:
+
+- **MongoDB** as a replica set (`rs0`), so it can use transactions.
+- **S3-compatible object storage**: RustFS locally, Cloudflare R2 or S3 in production.
+- **Redis or Valkey** through Sentinel, optionally, for cron triggers, background thread queues and audit journal sealing.
+- **OpenTelemetry** for observability.
+
+All backend environment variables are read in `apps/backend/src/config.ts` and the section files under `apps/backend/src/config/`, and are documented in `apps/backend/.env.example`. Inherited variable names such as `NUPHOS_*`, `ATLAS_*` and `OPENAB_*` are kept on purpose for compatibility.
+
+The production image is built from `apps/backend/Dockerfile`. It runs as the unprivileged `bun` user on port `3000` and includes the `nuphos-admin` operations tool.
+
+## Agent runtimes
+
+Each Bot runs on an agent runtime. The runtime runs the OpenAB gateway, which speaks ACP to the backend over a WebSocket or tunnel, and an ACP adapter for the agent you chose: Claude Code, Codex, OpenCode, Grok Build or Antigravity. A runtime can be a remote machine you own or your own laptop. See [Runtimes](/en/bots/runtimes).
+
+## WhatsApp bridge
+
+`apps/whatsapp-bridge` connects a Bot to WhatsApp Web. Its WhatsApp library depends on GPL-3.0 code, so it is licensed GPL-3.0-only and runs as a separate process. The backend talks to it only over a local Unix socket. Never import code from `apps/whatsapp-bridge` into the Apache-2.0 apps or packages.
+
+## Inherited names
+
+Mexerica is a derivative of [Nuphos](https://github.com/nuphos/nuphos) (Apache-2.0). Some technical identifiers keep the original name: the backend package is `nuphos-backend`, the MCP tools are named `nuphos_*`, and many environment variables start with `NUPHOS_`. User-facing surfaces use the Mexerica name.

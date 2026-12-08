@@ -1,0 +1,87 @@
+---
+title: "Arquitetura"
+sidebarTitle: "Arquitetura"
+description: "Como o monorepo do Mexerica é organizado: backend, clientes, runtimes de agente, ponte do WhatsApp e pacotes compartilhados."
+---
+
+O Mexerica é um monorepo open source (Apache-2.0). Todos os apps e pacotes compartilhados ficam em [guilherme-vasques-ltda/mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+## Como as peças se conectam
+
+Todos os clientes falam com um único backend. O backend guarda os dados no MongoDB e num armazenamento de objetos, e conversa com os runtimes de agente pelo Agent Client Protocol (ACP).
+
+```mermaid
+flowchart LR
+  subgraph Clients["Clientes e canais"]
+    Desktop["Desktop (apps/desktop)"]
+    Web["Web (web.mexerica.app)"]
+    Mobile["Celular (apps/ios, apps/android)"]
+    CLI["CLI (apps/cli)"]
+    Chat["Slack, Discord"]
+  end
+
+  subgraph Core["Backend (apps/backend)"]
+    API["API e WebSockets em Bun / Hono"]
+    Mongo[("MongoDB")]
+    Storage[("S3 / Cloudflare R2 / RustFS")]
+    Redis[("Redis / Valkey (opcional)")]
+  end
+
+  subgraph Runtimes["Runtimes de agente (apps/runtime)"]
+    Gateway["Gateway ACP OpenAB"]
+    Providers["Claude Code, Codex, OpenCode, Grok Build, Antigravity"]
+  end
+
+  WA["apps/whatsapp-bridge (GPL-3.0-only)"]
+
+  Desktop --> API
+  Web --> API
+  Mobile --> API
+  CLI --> API
+  Chat --> API
+  API --> Mongo
+  API --> Storage
+  API --> Redis
+  API <-->|"ACP por WebSocket / túnel"| Gateway
+  Gateway --> Providers
+  API <-->|"Socket Unix local"| WA
+```
+
+## Apps e pacotes
+
+| Caminho | Licença | O que é |
+| --- | --- | --- |
+| `apps/backend` | Apache-2.0 | Servidor de API e WebSocket em Bun e Hono: contas, times, sessões, registro de runtimes, integrações e agendadores |
+| `apps/desktop` | Apache-2.0 | Cliente Electron, Vite e React. É o próprio espaço de trabalho |
+| `apps/runtime` | Apache-2.0 (`openab`: MIT) | Imagens de contêiner dos agentes, adaptadores ACP e o gateway OpenAB incluído no repositório |
+| `apps/ios` | Apache-2.0 | Cliente em SwiftUI |
+| `apps/android` | Apache-2.0 | Cliente em Jetpack Compose |
+| `apps/cli` | Apache-2.0 | Cliente de terminal em Rust (`mexerica`) |
+| `apps/whatsapp-bridge` | GPL-3.0-only | Processo separado de ponte com o WhatsApp Web |
+| `packages/design-tokens` | Apache-2.0 | Tokens de design semânticos compartilhados |
+| `packages/mexeriquinhas` | Apache-2.0 | Catálogo compartilhado de 119 papéis de Bot e 22 conjuntos de arte 3D |
+
+## Backend
+
+O backend roda em Bun, com Hono para HTTP e WebSockets e Zod para validação. Ele usa:
+
+- **MongoDB** como replica set (`rs0`), para poder usar transações.
+- **Armazenamento de objetos compatível com S3**: RustFS localmente, Cloudflare R2 ou S3 em produção.
+- **Redis ou Valkey** via Sentinel, opcional, para gatilhos cron, filas de threads em segundo plano e selagem do diário de auditoria.
+- **OpenTelemetry** para observabilidade.
+
+Todas as variáveis de ambiente do backend são lidas em `apps/backend/src/config.ts` e nos arquivos de seção em `apps/backend/src/config/`, e são documentadas em `apps/backend/.env.example`. Nomes herdados como `NUPHOS_*`, `ATLAS_*` e `OPENAB_*` são mantidos de propósito, por compatibilidade.
+
+A imagem de produção é montada a partir de `apps/backend/Dockerfile`. Ela roda como o usuário sem privilégios `bun` na porta `3000` e inclui a ferramenta de operação `nuphos-admin`.
+
+## Runtimes de agente
+
+Cada Bot roda num runtime de agente. O runtime executa o gateway OpenAB, que fala ACP com o backend por WebSocket ou túnel, e um adaptador ACP para o agente escolhido: Claude Code, Codex, OpenCode, Grok Build ou Antigravity. Um runtime pode ser uma máquina remota sua ou o seu próprio notebook. Veja [Runtimes](/pt-br/bots/runtimes).
+
+## Ponte do WhatsApp
+
+`apps/whatsapp-bridge` liga um Bot ao WhatsApp Web. A biblioteca de WhatsApp que ela usa depende de código GPL-3.0, então a ponte tem licença GPL-3.0-only e roda como processo separado. O backend fala com ela só por um socket Unix local. Nunca importe código de `apps/whatsapp-bridge` nos apps e pacotes Apache-2.0.
+
+## Nomes herdados
+
+O Mexerica é derivado do [Nuphos](https://github.com/nuphos/nuphos) (Apache-2.0). Alguns identificadores técnicos mantêm o nome original: o pacote do backend se chama `nuphos-backend`, as ferramentas MCP se chamam `nuphos_*` e muitas variáveis de ambiente começam com `NUPHOS_`. As telas para o usuário usam o nome Mexerica.
