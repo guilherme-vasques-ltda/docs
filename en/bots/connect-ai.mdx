@@ -1,0 +1,67 @@
+---
+title: "Connect your AI"
+sidebarTitle: "Connect your AI"
+description: "Sign a runtime in with your Claude or ChatGPT account, or give your Bots an API key from Maritaca AI, Fireworks, Kimi, GLM, OpenRouter, or another compatible AI."
+---
+
+Every Bot works through a runtime, and every runtime uses an AI that you connect yourself. Mexerica gives you two ways to do it:
+
+- **Sign in with your subscription** on a runtime such as Claude Code or Codex.
+- **Paste an API key** in **Connect your AI** to use providers such as Maritaca AI, Fireworks, Kimi, GLM, or OpenRouter.
+
+## Sign in with your subscription
+
+Claude Code and Codex run on the account you already have (Claude or ChatGPT), with no extra model fee from Mexerica. The runtime signs in to the provider once, from the computer view in **Settings**. There is no key to configure on the server.
+
+When you connect the runtime, pick one of these options:
+
+- **Continue with** (followed by the account name, such as Claude or ChatGPT): opens the provider's sign-in page in your browser. If the provider asks for it, enter the one-time code the app shows.
+- **Sign in with an API key:** uses a provider key instead of the subscription.
+
+When the runtime is ready, the app shows **Signed in and ready to use**. See the available runtimes in [Runtimes & computers](/en/bots/runtimes).
+
+## Use an API key in Connect your AI
+
+**Connect your AI** lives in **Settings** > **This computer**. It shows one card per AI:
+
+| Card | API address |
+| :--- | :--- |
+| **Maritaca AI** | `https://chat.maritaca.ai/api` |
+| **Fireworks** | `https://api.fireworks.ai/inference/v1` |
+| **Kimi** | `https://api.moonshot.ai/v1` |
+| **GLM** | `https://api.z.ai/api/paas/v4` |
+| **OpenRouter** | `https://openrouter.ai/api/v1` |
+| **Other compatible AI** | The address you enter |
+
+<Steps>
+  <Step title="Pick the AI">
+    Open **Settings** > **This computer** > **Connect your AI** and click the AI's card. Cards without a key show **Needs a key**.
+  </Step>
+
+  <Step title="Paste the API key">
+    Paste the key into **API key**. If you do not have one yet, click **Where do I get the key?** to open the provider's key page.
+
+    For **Other compatible AI**, also enter the API **Address** as the AI's documentation shows it. Leave **Model (optional)** empty to use the models the AI lists.
+  </Step>
+
+  <Step title="Wait for the key test">
+    Mexerica tests the key as you type. When it works, you see **Key accepted. {count} models ready to use.**
+  </Step>
+
+  <Step title="Save">
+    Click **Save**. The card now shows **Key set**.
+  </Step>
+</Steps>
+
+When you save, Mexerica adds an OpenCode runtime for that card on this computer, named after the AI, with its own folder, key, and sessions. Any OpenCode you set up yourself stays as it was. Then pick that runtime as a Bot's runtime.
+
+<Note>
+  The key is tested before it is saved and is kept only in this computer's secure credential store. It applies only to Bots that run on this computer.
+</Note>
+
+## Replace or remove a key
+
+Click a connected card to see which Bots use that AI (**Used by**).
+
+- **Replace:** paste a new key. The Bots that use the card switch to the new key as soon as you save.
+- **Remove:** deletes the card's runtime and its key from this computer. If any Bot uses that AI, the app lists those Bots, because they will need another AI.

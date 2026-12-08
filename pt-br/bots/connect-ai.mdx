@@ -1,0 +1,67 @@
+---
+title: "Conecte sua IA"
+sidebarTitle: "Conecte sua IA"
+description: "Como ligar sua conta Claude ou ChatGPT a um runtime e como usar uma chave de API de Maritaca AI, Fireworks, Kimi, GLM, OpenRouter ou outra IA compatível com seus Bots."
+---
+
+Todo Bot trabalha por meio de um runtime, e cada runtime usa uma IA que você mesmo conecta. O Mexerica oferece dois caminhos:
+
+- **Entrar com a sua assinatura** em um runtime como Claude Code ou Codex.
+- **Colar uma chave de API** em **Conecte sua IA**, para usar provedores como Maritaca AI, Fireworks, Kimi, GLM ou OpenRouter.
+
+## Entrar com a sua assinatura
+
+Claude Code e Codex rodam com a conta que você já tem (Claude ou ChatGPT), sem cobrança extra de modelo pelo Mexerica. O runtime faz o login no provedor uma única vez, pela visão do computador em **Configurações**. Não há chave para configurar no servidor.
+
+Ao conectar o runtime, você escolhe uma das opções:
+
+- **Continuar com** (seguido do nome da conta, como Claude ou ChatGPT): abre a página de login do provedor no navegador. Se o provedor pedir, digite o código de uso único que o aplicativo mostra.
+- **Entrar com uma chave de API:** usa uma chave do provedor no lugar da assinatura.
+
+Quando o runtime está pronto, o aplicativo mostra **Conectado e pronto para usar**. Veja os runtimes disponíveis em [Runtimes e computadores](/pt-br/bots/runtimes).
+
+## Usar uma chave de API em Conecte sua IA
+
+**Conecte sua IA** fica em **Configurações** > **Este computador**. A seção mostra um cartão para cada IA:
+
+| Cartão | Endereço da API |
+| :--- | :--- |
+| **Maritaca AI** | `https://chat.maritaca.ai/api` |
+| **Fireworks** | `https://api.fireworks.ai/inference/v1` |
+| **Kimi** | `https://api.moonshot.ai/v1` |
+| **GLM** | `https://api.z.ai/api/paas/v4` |
+| **OpenRouter** | `https://openrouter.ai/api/v1` |
+| **Outra IA compatível** | O endereço que você informar |
+
+<Steps>
+  <Step title="Escolha a IA">
+    Abra **Configurações** > **Este computador** > **Conecte sua IA** e clique no cartão da IA. Cartões ainda sem chave mostram **Precisa de chave**.
+  </Step>
+
+  <Step title="Cole a chave de API">
+    Cole a chave no campo **Chave de API**. Se você ainda não tem uma, clique em **Onde pego a chave?** para abrir a página de chaves do provedor.
+
+    Para **Outra IA compatível**, informe também o **Endereço** da API, como a documentação da IA mostra. O campo **Modelo (opcional)** pode ficar vazio para usar os modelos que a IA lista.
+  </Step>
+
+  <Step title="Aguarde o teste da chave">
+    O Mexerica testa a chave enquanto você digita. Quando ela funciona, aparece **Chave aceita. {count} modelos prontos para usar.**
+  </Step>
+
+  <Step title="Salve">
+    Clique em **Salvar**. O cartão passa a mostrar **Chave definida**.
+  </Step>
+</Steps>
+
+Ao salvar, o Mexerica adiciona neste computador um runtime OpenCode próprio para o cartão, com o nome da IA, sua própria pasta, chave e sessões. Um OpenCode que você já tinha configurado continua como estava. Depois, escolha esse runtime como o runtime de um Bot.
+
+<Note>
+  A chave é testada antes de ser salva e fica guardada apenas no cofre de credenciais seguro deste computador. Ela vale só para os Bots que rodam neste computador.
+</Note>
+
+## Trocar ou remover uma chave
+
+Clique no cartão conectado para ver os Bots que usam aquela IA (**Usada por**).
+
+- **Substituir:** cole uma nova chave. Os Bots que usam o cartão passam para a nova chave assim que você salva.
+- **Remover:** apaga o runtime do cartão e a chave deste computador. Se algum Bot usar essa IA, o aplicativo lista esses Bots, porque eles vão precisar de outra IA.

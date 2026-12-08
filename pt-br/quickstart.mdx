@@ -16,19 +16,32 @@ Este guia leva você da instalação até o primeiro turno completo com um Bot e
 
 <Steps>
   <Step title="Instale ou compile o aplicativo">
-    Obtenha o **Mexerica Desktop** pelo canal oficial de distribuição em `download.mexerica.app` quando disponível, ou compile a partir do código-fonte no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+    Ainda não há instaladores publicados do **Mexerica Desktop** nem apps nas lojas. Você pode usar o aplicativo web em [web.mexerica.app](https://web.mexerica.app) ou compilar o Desktop a partir do código-fonte no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+    Para compilar o Desktop, instale o Node.js 22 e o pnpm 10 e rode:
+
+    ```bash
+    git clone https://github.com/guilherme-vasques-ltda/mexerica-power.git
+    cd mexerica-power/apps/desktop
+    pnpm install
+    pnpm electron:build
+    ```
+
+    No macOS, abra o aplicativo gerado em `release/mac-arm64/Mexerica.app`. Esse build não é assinado: ele funciona na máquina onde foi compilado, mas o Gatekeeper do macOS bloqueia o aplicativo em outros computadores.
 
     Se preferir rodar sua própria infraestrutura de backend, siga primeiro o guia de [Auto-hospedagem](/pt-br/hosting/self-host).
   </Step>
 
   <Step title="Entre na sua conta e escolha sua equipe">
     Abra o aplicativo e entre usando **código por e-mail** ou **conta Google** (no navegador do sistema). Depois de autenticado, selecione ou crie a **Equipe** onde seus Bots, computadores e integrações ficarão organizados.
+
+    Para usar um servidor próprio, clique em **Autohospedado? Defina o endpoint da API** antes de entrar. Veja os detalhes em [Conta e login](/pt-br/account).
   </Step>
 
   <Step title="Conecte um computador e um runtime">
     Todo Bot precisa de um runtime online para executar trabalho. Vincule seu próprio computador ou um servidor remoto com uma das ferramentas suportadas (**Claude Code**, **Codex**, **OpenCode**, **Grok Build**, **Antigravity** ou **Hermes**) autenticada na sua conta.
 
-    Veja detalhes em [Runtimes e computadores](/pt-br/bots/runtimes).
+    Veja detalhes em [Runtimes e computadores](/pt-br/bots/runtimes). Para usar uma chave de API de outra IA, veja [Conecte sua IA](/pt-br/bots/connect-ai).
   </Step>
 
   <Step title="Crie seu primeiro Bot">
