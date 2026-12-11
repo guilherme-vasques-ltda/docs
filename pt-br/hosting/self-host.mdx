@@ -26,8 +26,12 @@ O repositório traz duas camadas complementares:
 
 ## Variáveis e cuidados essenciais
 
-- **Endereço público explícito:** o `docker-compose.override.yml` exige a variável `NUPHOS_PUBLIC_BACKEND_URL` configurada no `.env` com o endereço público do seu backend (por exemplo, `https://api.example.com`).
+- **Endereço público explícito:** o `docker-compose.override.yml` exige a variável `MEXERICA_PUBLIC_BACKEND_URL` configurada no `.env` com o endereço público do seu backend (por exemplo, `https://api.example.com`).
+- **IP do visitante:** defina `CLIENT_IP_SOURCE=cloudflare` no `.env` antes de recriar o backend. Assim os limites de tentativas usam o endereço do visitante informado pela Cloudflare, e não o do túnel. Nesse modo, mantenha o backend acessível apenas pelo túnel e nunca publique a porta dele diretamente.
+- **Servidor instalado antes da troca de nome:** o projeto do Compose passou de `nuphos-local` para `mexerica-local`. Os volumes continuam com os nomes físicos antigos (`nuphos-local_*`), então nenhum dado muda de lugar. Em um servidor que já rodava, adicione `COMPOSE_PROJECT_NAME=nuphos-local` ao `.env` para o `docker compose` encontrar os contêineres e as redes em execução. Sem essa linha, um backend recriado sobe em uma rede nova, sem acesso ao banco, ao Redis e ao túnel.
 - **Chave de criptografia de runtime:** ao migrar de desenvolvimento para produção, siga `producao.md` para preservar `OPENAB_RUNTIME_TOKEN_ENCRYPTION_KEY`; sem a mesma chave, credenciais de runtime já gravadas ficam ilegíveis.
+- **Nomes dos buckets:** com `ARQUIVOS_S3_ENDPOINT` preenchido, transferências e skills vão para o Cloudflare R2 nos buckets padrão `nuphos-file-transfers` e `nuphos-skills`. Use os nomes `mexerica-file-transfers` e `mexerica-skills` (em `ARQUIVOS_TRANSFERENCIAS_BUCKET` e `ARQUIVOS_SKILLS_BUCKET`) somente depois de copiar os objetos, como descreve `arquivos-r2.md`. Cada transferência guarda no banco o nome do bucket, então trocar o nome sem copiar faz os arquivos sumirem. O diário de auditoria continua no RustFS, no bucket `nuphos-journal`.
+- **Transferências temporárias:** o bucket de transferências guarda cada arquivo só de passagem. Quando o computador do bot confirma que baixou o arquivo, o backend apaga o objeto. Crie no bucket uma regra de ciclo de vida que apague objetos com mais de 1 dia, como rede de segurança para o que nunca foi confirmado.
 - **Segredos fora do Git:** guarde o arquivo `.env` e a credencial do túnel em um cofre de senhas e apenas no servidor.
 
 <Warning>
@@ -47,7 +51,7 @@ Um único `docker compose up` em `deploy/compose/` sobe um Mexerica completo e m
 | `backend` | construída a partir de `apps/backend/Dockerfile` | Backend do Mexerica, uma réplica. |
 | `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Runtime Claude Code, que entra na sua equipe como computador. |
 
-Todos os dados ficam em volumes locais. Não há Redis: o backend roda em modo de réplica única em memória. O Mongo fica apenas na rede interna `data`, e o `runtime`, que executa código do agente, não está nessa rede.
+O projeto do Compose se chama `mexerica-local`, e os volumes mantêm os nomes físicos `nuphos-local_*`, então uma instalação existente continua com os mesmos dados. Todos os dados ficam em volumes locais. Não há Redis: o backend roda em modo de réplica única em memória. O Mongo fica apenas na rede interna `data`, e o `runtime`, que executa código do agente, não está nessa rede.
 
 ### Pré-requisitos
 
@@ -68,12 +72,16 @@ Sem o `init-env.sh`, copie `.env.example` para `.env` e preencha cada valor com 
 
 | Variável do `.env` | Uso |
 | :--- | :--- |
-| `NUPHOS_JWT_SECRET` | Segredo de assinatura das sessões. O backend também deriva dele a chave que cifra senhas de runtime e tokens do Claude, então mantenha-o estável. |
+| `MEXERICA_JWT_SECRET` | Segredo de assinatura das sessões. O backend também deriva dele a chave que cifra senhas de runtime e tokens do Claude, então mantenha-o estável. |
 | `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Credenciais root do RustFS, reutilizadas pelo backend. |
 | `RUNTIME_TAG` | Tag da imagem do runtime (variante Claude Code). |
 | `BACKEND_PORT` | Porta do backend no host (ligada a `127.0.0.1`). |
 | `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | Porta do RustFS e a origem que o Desktop e o runtime usam para alcançá-lo. |
-| `NUPHOS_JOIN_TOKEN` | Token de entrada do runtime na equipe. |
+| `MEXERICA_JOIN_TOKEN` | Token de entrada do runtime na equipe. |
+| `CLIENT_IP_SOURCE` | De onde o backend lê o IP do cliente, usado nos limites por IP. O padrão `socket` usa a conexão direta. Atrás de proxies confiáveis, use `cloudflare` ou `forwarded:<N>` (o N-ésimo endereço da direita em `X-Forwarded-For`) e não exponha o backend diretamente. |
+| `MEXERICA_SKILLS_BUCKET` / `MEXERICA_JOURNAL_BUCKET` | Nomes opcionais dos buckets de skills e do diário. O padrão é `nuphos-skills` e `nuphos-journal`, os únicos que o RustFS da pilha cria. Troque apenas depois que os buckets com o nome novo existirem. |
+
+As variáveis `MEXERICA_*` são os nomes atuais. Os nomes antigos `NUPHOS_*` continuam aceitos, e o novo vale quando os dois estão definidos. Da mesma forma, o comando `nuphos-admin` continua funcionando como apelido de `mexerica-admin`.
 
 ### Primeiro acesso
 
@@ -86,10 +94,10 @@ docker compose logs backend | grep auth.email_otp.dev_code
 Você também pode criar o usuário e a equipe direto no contêiner do backend, o que funciona igual em uma pilha de produção sem e-mail:
 
 ```sh
-docker compose exec backend nuphos-admin bootstrap --email me@example.com --team Local
+docker compose exec backend mexerica-admin bootstrap --email me@example.com --team Local
 ```
 
-O comando imprime o id da equipe, um código de login válido por 10 minutos e uma linha `ATLAS_ADMIN_TEAM_ID=<id>`. Adicione essa linha ao `.env` e rode `docker compose up -d backend` para ativar o `/admin` dessa equipe. Para outras pessoas, `nuphos-admin sign-in-code --email <email>` imprime um código.
+O comando imprime o id da equipe, um código de login válido por 10 minutos e uma linha `ATLAS_ADMIN_TEAM_ID=<id>`. Adicione essa linha ao `.env` e rode `docker compose up -d backend` para ativar o `/admin` dessa equipe. Para outras pessoas, `mexerica-admin sign-in-code --email <email>` imprime um código.
 
 ### Apontar o Desktop para a pilha
 
@@ -97,15 +105,15 @@ Na tela de login do Mexerica Desktop, clique em **Autohospedado? Defina o endpoi
 
 ### Conectar o runtime
 
-O serviço `runtime` executa `nuphos agent --join` e aparece em **Configurações → Computadores** como qualquer servidor. Ele não publica porta.
+O serviço `runtime` entra na equipe como computador e aparece em **Configurações → Computadores** como qualquer servidor. Ele não publica porta.
 
 1. Gere um token de entrada para a equipe:
 
    ```sh
-   docker compose exec backend nuphos-admin join-token --team <team-id> --label compose-runtime
+   docker compose exec backend mexerica-admin join-token --team <team-id> --label compose-runtime
    ```
 
-2. Coloque o token `nbj_…` no `.env` como `NUPHOS_JOIN_TOKEN=` e inicie o runtime com `docker compose up -d runtime`. Mantenha o token no `.env`: sem ele, o runtime descarta a credencial salva e inicia fora da equipe.
+2. Coloque o token `nbj_…` no `.env` como `MEXERICA_JOIN_TOKEN=` e inicie o runtime com `docker compose up -d runtime`. Mantenha o token no `.env`: sem ele, o runtime descarta a credencial salva e inicia fora da equipe.
 3. Faça login no Claude uma vez:
 
    ```sh
@@ -114,7 +122,7 @@ O serviço `runtime` executa `nuphos agent --join` e aparece em **Configuraçõe
 
    O login fica no volume `runtime-home` e sobrevive a reinícios.
 
-Para conectar outro servidor, rode no servidor o comando que `nuphos-admin join-token` imprime (`NUPHOS_API_URL=<backend-url> nuphos agent --join -`) e cole o token.
+Para conectar outro servidor, rode nele o comando que `mexerica-admin join-token` imprime e cole o token.
 
 ### Verificar
 
@@ -122,17 +130,19 @@ Com Python 3 instalado, rode `python3 smoke.py` depois que a pilha estiver saud�
 
 ### Transferência de arquivos
 
-Uploads e downloads usam URLs pré-assinadas com o host `rustfs`. Quando o Desktop roda na mesma máquina, adicione uma entrada de hosts:
+Uploads e downloads usam URLs pré-assinadas que o Desktop, os apps e o runtime buscam diretamente. O backend alcança o RustFS pelo nome interno `http://rustfs:9000` e só assina URLs quando `RUSTFS_PUBLIC_URL` informa a origem que os clientes usam. Sem ela, as transferências de arquivo respondem 503 (`file_transfer_unconfigured`).
+
+Quando o Desktop roda na mesma máquina, defina `RUSTFS_PUBLIC_URL=http://rustfs:9000` no `.env`, adicione uma entrada de hosts e rode `docker compose up -d backend`:
 
 ```sh
 echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
 ```
 
-Quando o Desktop roda em outra máquina, defina `RUSTFS_PUBLIC_URL` no `.env` com uma origem que ele alcance (por exemplo `http://mexerica-host.lan:9000`), publique o RustFS além de `127.0.0.1` e rode `docker compose up -d backend`.
+Quando o Desktop roda em outra máquina, defina `RUSTFS_PUBLIC_URL` com uma origem que ele alcance (por exemplo `http://mexerica-host.lan:9000`), publique o RustFS além de `127.0.0.1` e rode `docker compose up -d backend`.
 
 ### Telemetria de saúde (opcional)
 
-A instância pode enviar um relatório de saúde a cada 5 minutos para um coletor que você configurar. Não há coletor padrão: nada é enviado sem `NUPHOS_TELEMETRY_KEY` e `MEXERICA_TELEMETRY_URL` definidos. O relatório contém apenas números (versão, estado do Mongo, contagens e latências de requisições) e nunca ids de usuário ou equipe, e-mails, conteúdo de conversas ou prompts. Use `docker compose exec backend nuphos-admin telemetry` para ver o último envio, e `telemetry off` ou `telemetry on` para desligar ou religar.
+A instância pode enviar um relatório de saúde a cada 5 minutos para um coletor que você configurar. Não há coletor padrão: nada é enviado sem `MEXERICA_TELEMETRY_KEY` e `MEXERICA_TELEMETRY_URL` definidos. O relatório contém apenas números (versão, estado do Mongo, contagens e latências de requisições) e nunca ids de usuário ou equipe, e-mails, conteúdo de conversas ou prompts. Use `docker compose exec backend mexerica-admin telemetry` para ver o último envio, e `telemetry off` ou `telemetry on` para desligar ou religar.
 
 ### Reiniciar do zero
 
