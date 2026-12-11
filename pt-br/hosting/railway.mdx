@@ -1,0 +1,114 @@
+---
+title: "Railway"
+sidebarTitle: "Railway"
+description: "Implante o Mexerica no Railway com os templates de Infrastructure as Code do repositório: um projeto de dados e um projeto de runtime separado."
+---
+
+O diretório `deploy/railway/` traz duas especificações de [Infrastructure as Code do Railway](https://docs.railway.com/infrastructure-as-code), sem Redis:
+
+- `.railway/railway.ts`: backend, replica set MongoDB de nó único com autenticação e RustFS, com volumes de dados persistentes.
+- `.railway/runtime.ts`: um runtime Claude Code em um **projeto diferente**. Ele entra na sua equipe como computador com `nuphos agent --join` e não expõe porta nem domínio.
+
+## Implantar o projeto de dados
+
+### Pré-requisitos
+
+- Node 22.18 ou mais recente.
+- A versão atual da CLI do Railway, com suporte a `railway config`.
+- Uma conta Railway com capacidade para volumes.
+- Dois domínios próprios cujo DNS você controla (API e armazenamento).
+- Opcional: uma chave de API do Resend com remetente verificado. Sem ela, o login por e-mail fica desligado.
+
+Os volumes de dados padrão têm 10 GiB cada, em `us-west2`, e os serviços ficam na mesma região. Mantenha as regiões de serviços e volumes alinhadas ao personalizar. Revise capacidade e preços do Railway antes de aplicar.
+
+### Configurar e aplicar
+
+```sh
+cd deploy/railway
+npm ci
+cp .env.example .env
+chmod 600 .env
+```
+
+Edite o `.env`:
+
+| Variável | Valor |
+| :--- | :--- |
+| `API_DOMAIN` | Domínio do backend, apenas o hostname (por exemplo `api.example.com`). |
+| `STORAGE_DOMAIN` | Domínio do armazenamento, apenas o hostname. |
+| `MONGO_PASSWORD`, `STORAGE_SECRET`, `JWT_SECRET` | Três segredos aleatórios independentes. `openssl rand -hex 32` gera um valor adequado. |
+| `RESEND_API_KEY`, `NUPHOS_EMAIL_FROM` | Opcionais. Deixe como estão para manter o login por e-mail desligado. |
+
+Mantenha esse arquivo privado e estável entre planos e reimplantações. Trocar a senha root do Mongo no ambiente não altera a senha em um banco já existente, e o segredo JWT do backend também precisa continuar o mesmo.
+
+No mesmo shell, carregue as variáveis, autentique e vincule um **projeto de dados vazio**:
+
+```sh
+set -a
+. ./.env
+set +a
+railway login
+railway link
+railway config plan --file .railway/railway.ts
+railway config apply --file .railway/railway.ts
+```
+
+Revise o plano antes de aprovar. Depois, configure os registros DNS que o Railway informar para os dois domínios.
+
+### Primeiro acesso
+
+Aguarde `https://<API_DOMAIN>/health/ready` responder 200 e confirme que `/health/redis` informa Redis desativado. No Mexerica Desktop, escolha **Autohospedado? Defina o endpoint da API**, informe a origem HTTPS do backend, faça login por e-mail e crie uma equipe.
+
+Sem Resend, crie o primeiro usuário e a equipe com o `nuphos-admin`, que também imprime o código de login:
+
+```sh
+railway ssh --service backend -- nuphos-admin bootstrap --email <email> --team <name>
+```
+
+Os demais comandos do `nuphos-admin` estão em [Kubernetes com Helm](/pt-br/hosting/kubernetes).
+
+## Implantar o projeto de runtime
+
+Use um **shell e um projeto Railway separados**, sem compartilhar banco, armazenamento, e-mail ou credenciais administrativas do backend. A separação também mantém o agente fora da rede privada do projeto de dados.
+
+1. No **projeto de dados**, gere um token de entrada:
+
+   ```sh
+   railway ssh --service backend -- nuphos-admin join-token --team <team-id> --label railway-runtime
+   ```
+
+2. Prepare o `runtime.env` com a origem HTTPS do backend em `NUPHOS_API_URL` e o token em `NUPHOS_JOIN_TOKEN`, e aplique a especificação:
+
+   ```sh
+   cd deploy/railway
+   cp runtime.env.example runtime.env
+   chmod 600 runtime.env
+   # Edite runtime.env: NUPHOS_API_URL e NUPHOS_JOIN_TOKEN
+   set -a
+   . ./runtime.env
+   set +a
+   railway link
+   railway config plan --file .railway/runtime.ts
+   railway config apply --file .railway/runtime.ts
+   ```
+
+   Antes de aplicar, confira se a CLI mostra o **projeto de runtime**, e não o de dados.
+
+O Dockerfile é buscado por padrão em `guilherme-vasques-ltda/mexerica-power` na branch `main` e parte da imagem `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. Para testar uma branch ou um fork, defina `NUPHOS_GITHUB_REPO` e `NUPHOS_GITHUB_BRANCH` no shell antes do plano.
+
+O runtime aparece em **Configurações → Computadores** assim que inicia. Faça login na sua conta Claude por lá. Mantenha `NUPHOS_JOIN_TOKEN` definido: sem ele, o runtime descarta a credencial salva e inicia fora da equipe. Preserve o volume home ao reimplantar, porque ele guarda a credencial, o login do Claude e os workspaces.
+
+## Limitações
+
+- Mantenha uma única réplica do backend. Cron, filas de threads em segundo plano e selagem do diário, que dependem de Redis, ficam desativados.
+- Recursos de modelo do próprio backend exigem configuração separada.
+- Snapshots e backups dos volumes são responsabilidade de quem opera a instância.
+
+## Validar os templates
+
+```sh
+npm ci
+npm run check
+npm test
+python3 smoke.py   # requer Docker
+```

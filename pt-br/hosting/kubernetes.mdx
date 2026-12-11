@@ -1,0 +1,125 @@
+---
+title: "Kubernetes com Helm"
+sidebarTitle: "Kubernetes com Helm"
+description: "Instale o Mexerica em qualquer cluster Kubernetes com o chart Helm do repositório: backend, MongoDB, RustFS e runtime opcional."
+---
+
+O chart em `deploy/helm/nuphos` instala o Mexerica em qualquer cluster Kubernetes: MongoDB de nó único com autenticação, RustFS, o backend publicado e um runtime Claude Code opcional. Não há Redis, então o backend roda com uma réplica em modo em memória.
+
+## Pré-requisitos
+
+- Kubernetes 1.27 ou mais recente, com uma StorageClass padrão e um Ingress controller.
+- Dois nomes DNS com TLS: um para o backend e outro para o armazenamento. As URLs pré-assinadas de arquivos apontam para o host de armazenamento, então o Desktop e o runtime precisam alcançá-lo diretamente.
+- Opcional: uma chave de API do Resend e um remetente em domínio verificado no Resend, para enviar códigos de login por e-mail. Sem eles, o login por e-mail fica desligado e um operador gera os códigos com `nuphos-admin`.
+- Imagem do backend v0.119.0 ou mais recente, que inclui o `nuphos-admin`.
+
+## Instalar
+
+```sh
+cat > values.local.yaml <<'VALUES'
+backend:
+  url: https://api.mexerica.example.com
+storage:
+  url: https://storage.mexerica.example.com
+ingress:
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: '3600'
+    nginx.ingress.kubernetes.io/proxy-send-timeout: '3600'
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+  tls:
+    - secretName: nuphos-tls
+      hosts:
+        - api.mexerica.example.com
+        - storage.mexerica.example.com
+VALUES
+helm install nuphos deploy/helm/nuphos -n nuphos --create-namespace -f values.local.yaml
+```
+
+As notas da instalação mostram os próximos passos.
+
+## Primeiro usuário e equipe
+
+O `nuphos-admin`, incluído na imagem do backend, cria o usuário e a equipe sem precisar de e-mail:
+
+```sh
+kubectl -n nuphos exec deploy/nuphos-backend -- \
+  nuphos-admin bootstrap --email you@example.com --team Ops
+```
+
+O comando imprime o id da equipe, uma linha `ATLAS_ADMIN_TEAM_ID=<id>` e um código de login válido por 10 minutos. Rodá-lo de novo reutiliza o mesmo usuário e a mesma equipe.
+
+No Mexerica Desktop, escolha **Autohospedado? Defina o endpoint da API**, informe a URL do backend e use **Continuar com e-mail** com esse endereço e o código impresso.
+
+Para ativar o `/admin` da equipe, adicione a linha em `backend.extraEnv` e rode `helm upgrade`:
+
+```yaml
+backend:
+  extraEnv:
+    - name: ATLAS_ADMIN_TEAM_ID
+      value: '<id>'
+```
+
+Sem Resend, as outras pessoas entram com um código gerado por `nuphos-admin sign-in-code --email <email>`. Gere o código logo antes de a pessoa clicar em **Continuar com e-mail**. Depois de cinco tentativas erradas o código é bloqueado e você precisa gerar outro.
+
+## Conectar o runtime
+
+O pod do runtime executa `nuphos agent --join` e aparece em **Configurações → Computadores** como qualquer servidor. Ele não escuta em nenhuma porta e alcança o backend pelo endereço interno do cluster. Depois que a primeira equipe existir, gere um token de entrada e grave-o no release:
+
+```sh
+kubectl -n nuphos exec deploy/nuphos-backend -- \
+  nuphos-admin join-token --team <team-id> --label k8s-runtime
+helm upgrade nuphos deploy/helm/nuphos -n nuphos --reuse-values \
+  --set secrets.runtimeJoinToken=<nbj_...>
+```
+
+Mantenha o valor definido. O token é de uso único e o runtime guarda a própria credencial no volume home, mas sem token ele descarta essa credencial e inicia fora da equipe. Faça login no Claude em **Configurações → Computadores**.
+
+## Login por e-mail, Google e SSO
+
+| Opção | Como ativar |
+| :--- | :--- |
+| Códigos por e-mail | Defina `email.resendApiKey` e `email.from` (remetente em domínio verificado no Resend), ou adicione `RESEND_API_KEY` a `secrets.existingSecret`. |
+| Continuar com Google | Crie um cliente OAuth do Google do tipo Web application com o redirect URI `<backend.url>/auth/social/google/callback` e defina `google.clientId` e `google.clientSecret` (ou `GOOGLE_OAUTH_CLIENT_SECRET` em `secrets.existingSecret`). |
+| SSO com OpenID Connect | Com um provedor como o Logto, use o redirect URI `<backend.url>/auth/social/oidc/callback` e defina `oidc.issuer`, `oidc.clientId`, `oidc.clientSecret` (ou `OIDC_CLIENT_SECRET` em `secrets.existingSecret`) e `oidc.name`, o rótulo do botão. |
+
+O Desktop e os apps móveis só mostram o botão do Google quando o servidor o oferece. O botão de SSO aparece no Desktop e no iOS; o Android ainda não oferece OIDC.
+
+## Segredos
+
+Na primeira instalação, o chart gera o segredo JWT, a senha do Mongo, a chave secreta do armazenamento e a chave de criptografia de tokens do runtime. Ele mantém esses valores em upgrades e deixa o Secret no cluster ao desinstalar.
+
+Ferramentas que renderizam sem acesso ao cluster (`helm template`, Argo CD, Flux com `--dry-run`) geram segredos novos a cada renderização. Nesses casos, defina `secrets.existingSecret` com um Secret que você gerencia, contendo as chaves `NUPHOS_JWT_SECRET`, `MONGO_PASSWORD`, `STORAGE_SECRET_KEY`, `RUNTIME_TOKEN_ENCRYPTION_KEY` e, opcionalmente, `RUNTIME_JOIN_TOKEN`, `RESEND_API_KEY` e `GOOGLE_OAUTH_CLIENT_SECRET`.
+
+- Use uma senha do Mongo apenas alfanumérica: ela entra na URI de conexão como está.
+- `RUNTIME_TOKEN_ENCRYPTION_KEY` é o base64 de 32 bytes aleatórios (`openssl rand -base64 32`). Ela sela as credenciais de runtime guardadas pelo backend, então trocá-la desconecta todos os runtimes.
+- `extraObjects` renderiza qualquer manifesto junto com o release, como um `ExternalSecret` que preenche o Secret a partir de um cofre. O backend lê apenas variáveis de ambiente e nunca chama um cofre de segredos diretamente.
+
+## Imagem do runtime
+
+A imagem do runtime é, por padrão, `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. Se você puxar a imagem de um registro privado ou espelho, crie um Secret de pull com um token `read:packages` somente leitura e referencie-o em `runtime.imagePullSecrets`:
+
+```yaml
+runtime:
+  imagePullSecrets:
+    - name: ghcr-runtime
+```
+
+## Isolamento
+
+O runtime executa código do agente. O pod dele não recebe token de service account e lê apenas o próprio token de entrada no Secret. Uma NetworkPolicy permite que só o backend acesse o MongoDB, o que exige um CNI que aplique NetworkPolicy.
+
+Para uma separação mais forte, defina `runtime.enabled=false` e rode o runtime em outra infraestrutura, por exemplo no [projeto de runtime do Railway](/pt-br/hosting/railway#implantar-o-projeto-de-runtime).
+
+O contêiner do Mongo roda como root para ser dono do próprio keyfile. Por isso, o namespace do release não pode aplicar o Pod Security Standard `restricted`.
+
+## Não incluído
+
+O chart não inclui Redis (cron, filas de threads em segundo plano e selagem do diário) nem credenciais de modelo para o backend.
+
+## Validar o chart
+
+```sh
+helm lint deploy/helm/nuphos -f deploy/helm/ci-values.yaml --strict
+helm template nuphos deploy/helm/nuphos -f deploy/helm/ci-values.yaml | kubeconform -strict -summary
+```
