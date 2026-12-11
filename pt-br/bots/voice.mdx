@@ -1,0 +1,47 @@
+---
+title: "Voz"
+sidebarTitle: "Voz"
+description: "Como ditar mensagens para seus Bots com a entrada por voz do Mexerica no Desktop e no celular."
+---
+
+Com a **Entrada por voz**, você fala em vez de digitar. O Mexerica grava sua fala, transforma em texto e coloca o texto na caixa de mensagem da conversa.
+
+## Ditar uma mensagem
+
+<Steps>
+  <Step title="Comece a gravar">
+    Na caixa de mensagem, clique no botão de microfone (**Entrada por voz**) ou use o atalho `Cmd+Shift+U` no macOS (`Ctrl+Shift+U` no Windows e no Linux).
+
+    Na primeira vez, o sistema pede permissão para usar o microfone.
+  </Step>
+
+  <Step title="Fale">
+    Enquanto você fala, a barra de gravação mostra o nível do microfone. Cada gravação pode durar até 10 minutos.
+  </Step>
+
+  <Step title="Termine a gravação">
+    Escolha o que fazer com a gravação:
+
+    - **Parar e inserir texto:** transcreve e coloca o texto no ponto onde está o cursor, para você revisar antes de enviar.
+    - **Parar e enviar:** transcreve e envia a mensagem direto ao Bot.
+    - **Descartar gravação:** apaga a gravação sem transcrever.
+  </Step>
+</Steps>
+
+O aplicativo mostra **Transcrevendo…** enquanto o texto é gerado. A entrada por voz também funciona no campo de resposta das perguntas que os Bots fazem.
+
+## Como a transcrição funciona
+
+O servidor do Mexerica envia a gravação para o Whisper da OpenAI, usando a chave de API do próprio servidor, e devolve o texto. Os aplicativos de iOS e Android usam a mesma transcrição.
+
+## Problemas comuns
+
+| Mensagem | O que fazer |
+| :--- | :--- |
+| **Não foi possível iniciar a entrada por voz** | Permita o uso do microfone nas configurações do sistema e tente de novo. A mensagem também aparece quando nenhum microfone é encontrado. |
+| **Nenhuma fala foi detectada** | Tente de novo mais perto do microfone. |
+| **Falha na entrada por voz** | O servidor não conseguiu transcrever. Se você usa um servidor próprio, confira a seção abaixo. |
+
+## Em um servidor auto-hospedado
+
+A entrada por voz só funciona quando o backend tem a variável `OPENAI_API_KEY` configurada. Sem ela, o servidor responde que a entrada por voz não está disponível. Veja como configurar o backend em [Auto-hospedagem](/pt-br/hosting/self-host).

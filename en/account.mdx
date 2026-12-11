@@ -1,0 +1,100 @@
+---
+title: "Account and sign-in"
+sidebarTitle: "Account and sign-in"
+description: "Sign in to Mexerica with an email code or Google, manage signed-in devices, and protect your account with two-factor authentication and passkeys."
+---
+
+Your Mexerica account gives you access to your teams, Bots, and connectors on Desktop, mobile, web, and the CLI.
+
+## Sign in
+
+On the sign-in screen, choose one of these options:
+
+- **Continue with email:** enter your email and type the 6-digit code that arrives in your inbox. If the code does not arrive, use **Resend code**.
+- **Continue with Google:** opens Google's sign-in page in your system browser. Provider buttons appear only when the server offers that sign-in.
+
+<Note>
+  Google sign-in does not work on a self-hosted server, because it goes through a hosted web page that your own backend does not have. Use the email code instead.
+</Note>
+
+### Use your own server
+
+By default, the apps connect to the Mexerica server (`https://api.mexerica.app`). To use your own server, set its address on the sign-in screen before you sign in:
+
+- **Desktop and iOS:** click **Self-hosted? Set API endpoint**.
+- **Android:** use **Server settings** on the welcome screen.
+
+See how to run the server in [Self-hosting](/en/hosting/self-host).
+
+### Several accounts on one computer
+
+On Desktop, use **Add account** in the account menu in the sidebar to sign in with another account. You stay signed in to the others and can switch back any time.
+
+## Sign-in methods
+
+In **Settings** > **Account** > **Authentication**, you see every way you can sign in to your account:
+
+- **Email code:** always available. The code is sent to the account's email.
+- Each sign-in method the server offers, such as Google, Apple, or an OIDC provider, marked **Connected** or **Not connected**.
+
+### Connect a sign-in method
+
+<Steps>
+  <Step title="Click Connect">
+    In **Authentication**, click **Connect** next to the sign-in method. The app opens your browser.
+  </Step>
+
+  <Step title="Sign in with the provider">
+    Sign in to the provider account, such as Google or Apple, on the page that opened in your browser.
+  </Step>
+
+  <Step title="Confirm the code sent to your email">
+    Mexerica sends a code to your account's email. Enter the code on the browser page. The code expires in five minutes. Once you confirm it, the sign-in method shows as **Connected**.
+  </Step>
+</Steps>
+
+### Remove a sign-in method
+
+Click **Remove** next to a connected sign-in method and confirm. You can connect it again whenever you want.
+
+- Removing a sign-in method needs a recent sign-in. If you signed in more than 10 minutes ago, the app asks you to sign out and sign in again.
+- The server does not let you remove the last way you have to sign in to the account.
+- For Apple and OIDC, **Remove** appears only when the server allows removing those sign-in methods.
+
+## Signed-in devices
+
+Every sign-in starts a session on the server. A session expires after 14 days without use or 30 days after sign-in, whichever comes first.
+
+In **Settings** > **Account** > **Signed-in devices**, you see where your account is signed in, with **This device** marking the current one. Use **Sign out** to sign one device out, or **Sign out all other devices** to sign out everything except the current device.
+
+When someone signs in to your account from an IP address your sessions have not used before, Mexerica sends an alert email with the time, the IP, and an approximate location.
+
+## Two-factor authentication
+
+Two-factor authentication is optional and set per account. When it is on, every sign-in also asks for a code from your authenticator app.
+
+<Steps>
+  <Step title="Turn it on">
+    Open **Settings** > **Account** > **Authentication** and, in the **Two-factor authentication** block, click **Turn on**. For your security, this needs a sign-in from the last 10 minutes.
+  </Step>
+
+  <Step title="Scan the QR code">
+    Scan the QR code with an authenticator app such as 1Password, Google Authenticator, or Authy. If you cannot scan it, enter the key shown instead.
+  </Step>
+
+  <Step title="Confirm the code">
+    Enter the 6-digit code your authenticator app shows.
+  </Step>
+
+  <Step title="Save your recovery codes">
+    Mexerica shows 10 recovery codes only once. Each code signs you in once if you lose your authenticator. Store them and click **I saved them**.
+  </Step>
+</Steps>
+
+With two-factor authentication on, some sensitive actions need a recent sign-in or code, such as connecting a credential or tool, creating a CLI token, changing a member's role, and deleting a team or the account.
+
+If you lose both your authenticator and your recovery codes, contact support.
+
+### Passkeys
+
+After you turn on two-factor authentication, you can add passkeys in **Settings** > **Account** > **Authentication** with **Add a passkey**. You then confirm sign-in with Touch ID, Windows Hello, or a security key instead of typing a code.

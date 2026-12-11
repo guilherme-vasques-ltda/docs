@@ -1,0 +1,100 @@
+---
+title: "Conta e login"
+sidebarTitle: "Conta e login"
+description: "Como entrar no Mexerica com código por e-mail ou Google, gerenciar dispositivos conectados e proteger a conta com autenticação em duas etapas e chaves de acesso."
+---
+
+Sua conta do Mexerica dá acesso às suas equipes, Bots e conectores no Desktop, no celular, na web e na CLI.
+
+## Entrar na conta
+
+Na tela de login, escolha uma das formas:
+
+- **Continuar com e-mail:** informe seu e-mail e digite o código de 6 dígitos que chega na caixa de entrada. Se o código não chegar, use **Reenviar código**.
+- **Continuar com Google:** abre a página de login do Google no navegador do sistema. Os botões de provedor aparecem apenas quando o servidor oferece esse login.
+
+<Note>
+  O login com Google não funciona em um servidor auto-hospedado, porque ele passa por uma página hospedada que um backend próprio não tem. Nesse caso, use o código por e-mail.
+</Note>
+
+### Usar um servidor próprio
+
+Por padrão, os aplicativos se conectam ao servidor do Mexerica (`https://api.mexerica.app`). Para usar o seu próprio servidor, defina o endereço na tela de login antes de entrar:
+
+- **Desktop e iOS:** clique em **Autohospedado? Defina o endpoint da API**.
+- **Android:** use **Server settings** na tela de boas-vindas.
+
+Veja como subir o servidor em [Auto-hospedagem](/pt-br/hosting/self-host).
+
+### Várias contas no mesmo computador
+
+No Desktop, use **Adicionar conta** no menu da conta, na barra lateral, para entrar com outra conta. Você continua conectado nas outras e pode voltar para qualquer uma quando quiser.
+
+## Formas de entrar
+
+Em **Configurações** > **Conta** > **Autenticação**, você vê todas as formas de entrar na sua conta:
+
+- **Código por e-mail:** sempre disponível. O código é enviado para o e-mail da conta.
+- Cada forma de entrar que o servidor oferece, como Google, Apple ou um provedor OIDC, com o estado **Conectado** ou **Não conectado**.
+
+### Conectar uma forma de entrar
+
+<Steps>
+  <Step title="Clique em Conectar">
+    Em **Autenticação**, clique em **Conectar** ao lado da forma de entrar. O aplicativo abre o navegador.
+  </Step>
+
+  <Step title="Entre no provedor">
+    Entre na conta do provedor, como Google ou Apple, na página que abriu no navegador.
+  </Step>
+
+  <Step title="Confirme o código enviado ao seu e-mail">
+    O Mexerica envia um código para o e-mail da sua conta. Digite o código na página do navegador. O código expira em cinco minutos. Depois de confirmar, a forma de entrar aparece como **Conectado**.
+  </Step>
+</Steps>
+
+### Remover uma forma de entrar
+
+Clique em **Remover** ao lado de uma forma de entrar conectada e confirme. Depois, você pode conectá-la de novo quando quiser.
+
+- Remover uma forma de entrar exige um login recente. Se o seu login for mais antigo que 10 minutos, o aplicativo pede para você sair e entrar de novo.
+- O servidor não deixa remover a última forma que você tem para entrar na conta.
+- Para Apple e OIDC, **Remover** só aparece quando o servidor permite remover essas formas de entrar.
+
+## Dispositivos conectados
+
+Cada login cria uma sessão no servidor. Uma sessão expira depois de 14 dias sem uso ou 30 dias depois do login, o que vier primeiro.
+
+Em **Configurações** > **Conta** > **Dispositivos conectados**, você vê onde sua conta está conectada, com **Este dispositivo** marcando o atual. Use **Sair** para desconectar um dispositivo ou **Sair de todos os outros dispositivos** para desconectar todos menos o atual.
+
+Quando alguém entra na sua conta a partir de um endereço IP que suas sessões ainda não usaram, o Mexerica envia um e-mail de alerta com o horário, o IP e uma localização aproximada.
+
+## Autenticação em duas etapas
+
+A autenticação em duas etapas é opcional e vale por conta. Com ela ativa, todo login pede também um código do seu aplicativo autenticador.
+
+<Steps>
+  <Step title="Ative">
+    Abra **Configurações** > **Conta** > **Autenticação** e, no bloco **Autenticação em duas etapas**, clique em **Ativar**. Por segurança, é preciso ter feito login nos últimos 10 minutos.
+  </Step>
+
+  <Step title="Escaneie o QR code">
+    Escaneie o QR code com um aplicativo autenticador, como 1Password, Google Authenticator ou Authy. Se não conseguir escanear, digite a chave mostrada.
+  </Step>
+
+  <Step title="Confirme o código">
+    Digite o código de 6 dígitos que o aplicativo autenticador mostra.
+  </Step>
+
+  <Step title="Guarde os códigos de recuperação">
+    O Mexerica mostra 10 códigos de recuperação uma única vez. Cada código serve para entrar uma vez se você perder o autenticador. Guarde-os e clique em **Já salvei**.
+  </Step>
+</Steps>
+
+Com a autenticação em duas etapas ativa, algumas ações sensíveis pedem um login ou um código recente, como conectar uma credencial ou ferramenta, criar um token da CLI, mudar a função de um membro e excluir uma equipe ou a conta.
+
+Se você perder o autenticador e os códigos de recuperação, fale com o suporte.
+
+### Chaves de acesso
+
+Depois de ativar a autenticação em duas etapas, você pode adicionar chaves de acesso (passkeys) em **Configurações** > **Conta** > **Autenticação**, com **Adicionar uma passkey**. Assim, você confirma o login com Touch ID, Windows Hello ou uma chave de segurança em vez de digitar um código.

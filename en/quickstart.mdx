@@ -16,19 +16,32 @@ This guide takes you from installation to your first completed Bot turn and conn
 
 <Steps>
   <Step title="Install or build the app">
-    Download **Mexerica Desktop** from `download.mexerica.app` when release installers are published, or build from source in the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository.
+    There are no published **Mexerica Desktop** installers or app-store apps yet. Use the web app at [web.mexerica.app](https://web.mexerica.app), or build Desktop from source in the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository.
+
+    To build Desktop, install Node.js 22 and pnpm 10, then run:
+
+    ```bash
+    git clone https://github.com/guilherme-vasques-ltda/mexerica-power.git
+    cd mexerica-power/apps/desktop
+    pnpm install
+    pnpm electron:build
+    ```
+
+    On macOS, open the generated app at `release/mac-arm64/Mexerica.app`. This build is unsigned: it works on the machine that built it, but macOS Gatekeeper blocks it on other computers.
 
     If you want to run your own backend infrastructure, follow [Self-hosting](/en/hosting/self-host) first.
   </Step>
 
   <Step title="Sign in and select your team">
     Open the app and sign in with an **email code** or **Google account** (via your system browser). After signing in, select or create the **Team** that holds your Bots, computers, and integrations.
+
+    To use your own server, click **Self-hosted? Set API endpoint** before you sign in. See [Account and sign-in](/en/account) for details.
   </Step>
 
   <Step title="Connect a computer and runtime">
     Every Bot needs an online runtime to do work. Link your local computer or a remote server running one of the supported tools (**Claude Code**, **Codex**, **OpenCode**, **Grok Build**, **Antigravity**, or **Hermes**) signed in with your own provider account.
 
-    See [Runtimes & computers](/en/bots/runtimes) for details.
+    See [Runtimes & computers](/en/bots/runtimes) for details. To use an API key from another AI, see [Connect your AI](/en/bots/connect-ai).
   </Step>
 
   <Step title="Create your first Bot">
