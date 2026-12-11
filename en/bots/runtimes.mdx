@@ -1,7 +1,7 @@
 ---
 title: "Runtimes & computers"
 sidebarTitle: "Runtimes & computers"
-description: "Choose and connect AI runtimes (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Hermes) on local or remote machines."
+description: "Choose and connect AI runtimes (Claude Code, Codex, OpenCode, Grok Build, Antigravity, Hermes, and MiniMax Code) on local or remote machines."
 ---
 
 In Mexerica Power, **computer** and **runtime** are distinct layers:
@@ -22,8 +22,27 @@ Mexerica runs behind runtime adapters that use the subscription or credentials y
 | **Antigravity** | Supported locally or inside runtime containers. |
 | **Hermes** | Available in the project runtime images. |
 | **DeepSeek Harness** | Available in the project runtime images (`dsh` variant). Signs in with a DeepSeek API key or account. |
+| **MiniMax Code** | Desktop local runtime on macOS and Linux (not offered on Windows). Signs in with `mcode login` on the MiniMax page. There is no container image for it. |
 
 Inside any conversation, you can pick the model and effort level exposed by the active runtime.
+
+### MiniMax Code
+
+When you add MiniMax Code to a computer that does not have the `mcode` CLI yet, the Desktop app installs the `@minimax-ai/code` package with npm. The package requires Node.js 22.19 or later in the 22 line, or Node.js 24 to 26. With any other version, the Desktop app stops before running npm and shows the version it found. To install it manually:
+
+```sh
+npm install -g @minimax-ai/code
+```
+
+### Custom ACP
+
+In the new runtime menu of the computer the Desktop app runs on, the **Custom ACP** option runs any program that speaks ACP over stdio. It is available on macOS and Linux. Enter:
+
+- **Command:** the absolute path of the program.
+- **Arguments:** one per line.
+- **Environment:** variables as `NAME=value`, one per line.
+
+Mexerica runs this program on your computer, as your user, whenever a task uses it. Set only programs you trust. The program starts with an empty home folder, so pass any keys it needs as environment variables. The setting is saved only on that computer, in a file only you can read, and is never sent to the team. Custom ACP cannot be created as a remote runtime.
 
 ## Official runtime images
 
@@ -82,7 +101,7 @@ You can also sign in from the app once the runtime is connected. Keep the `/home
 
 ### Connecting the runtime to Mexerica
 
-A runtime joins a team as a computer and connects out to the Mexerica backend, so Mexerica never needs its address. Create a one-time token with `nuphos-admin join-token` on your server, then start the runtime with `mexerica agent --join`. See [Self-hosting](/en/hosting/self-host).
+A runtime joins a team as a computer and connects out to the Mexerica backend, so Mexerica never needs its address. Create a one-time token with `mexerica-admin join-token` on your server (the old `nuphos-admin` name still works), then start the runtime with `mexerica agent --join`. See [Self-hosting](/en/hosting/self-host).
 
 ## Local computer vs. remote server
 

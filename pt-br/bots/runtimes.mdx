@@ -1,7 +1,7 @@
 ---
 title: "Runtimes e computadores"
 sidebarTitle: "Runtimes e computadores"
-description: "Como escolher e conectar runtimes de IA (Claude Code, Codex, OpenCode, Grok Build, Antigravity e Hermes) em máquinas locais ou remotas."
+description: "Como escolher e conectar runtimes de IA (Claude Code, Codex, OpenCode, Grok Build, Antigravity, Hermes e MiniMax Code) em máquinas locais ou remotas."
 ---
 
 No Mexerica Power, **computador** e **runtime** são conceitos separados:
@@ -22,8 +22,27 @@ O Mexerica trabalha com adaptadores de runtime que usam a assinatura ou credenci
 | **Antigravity** | Suportado como runtime local ou em contêiner. |
 | **Hermes** | Disponível nas imagens de runtime do projeto. |
 | **DeepSeek Harness** | Disponível nas imagens de runtime do projeto (variante `dsh`). Entra com uma chave de API ou uma conta DeepSeek. |
+| **MiniMax Code** | Runtime local do Desktop no macOS e no Linux (não é oferecido no Windows). Entra com `mcode login` na página da MiniMax. Não há imagem de contêiner para ele. |
 
 Dentro da conversa, você pode escolher o modelo e o nível de esforço oferecidos pelo runtime selecionado.
+
+### MiniMax Code
+
+Quando você adiciona o MiniMax Code a um computador que ainda não tem a CLI `mcode`, o Desktop instala o pacote `@minimax-ai/code` pelo npm. O pacote exige Node.js 22.19 ou mais recente na linha 22, ou Node.js 24 a 26. Com outra versão, o Desktop para antes de rodar o npm e mostra a versão encontrada. Para instalar manualmente:
+
+```sh
+npm install -g @minimax-ai/code
+```
+
+### Custom ACP
+
+No menu de novo runtime do computador em que o Desktop está rodando, a opção **Custom ACP** executa qualquer programa que fale ACP por stdio. Ela está disponível no macOS e no Linux. Informe:
+
+- **Comando:** o caminho absoluto do programa.
+- **Argumentos:** um por linha.
+- **Ambiente:** variáveis no formato `NOME=valor`, uma por linha.
+
+O Mexerica executa esse programa no seu computador, com o seu usuário, sempre que uma tarefa o usa. Configure apenas programas em que você confia. O programa começa com uma pasta pessoal vazia, então passe as chaves de que ele precisa como variáveis de ambiente. A configuração fica salva só nesse computador, em um arquivo que apenas você pode ler, e não é enviada para a equipe. O Custom ACP não pode ser criado como runtime remoto.
 
 ## Imagens oficiais de runtime
 
@@ -82,7 +101,7 @@ Você também pode entrar pelo aplicativo depois que o runtime estiver conectado
 
 ### Conectar o runtime ao Mexerica
 
-O runtime entra em uma equipe como um computador e se conecta ao backend do Mexerica, então o Mexerica não precisa saber o endereço dele. Gere um token de uso único com `nuphos-admin join-token` no servidor e inicie o runtime com `mexerica agent --join`. Veja [Auto-hospedagem](/pt-br/hosting/self-host).
+O runtime entra em uma equipe como um computador e se conecta ao backend do Mexerica, então o Mexerica não precisa saber o endereço dele. Gere um token de uso único com `mexerica-admin join-token` no servidor (o nome antigo `nuphos-admin` continua funcionando) e inicie o runtime com `mexerica agent --join`. Veja [Auto-hospedagem](/pt-br/hosting/self-host).
 
 ## Computador local vs. servidor próprio
 

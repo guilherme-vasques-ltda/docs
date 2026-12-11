@@ -44,9 +44,21 @@ These options work with every command:
 
 | Option | What it does |
 | :--- | :--- |
-| `--team TEAM` | Uses the given team (id or name). Without it, the CLI uses the team you used last. The `NUPHOS_TEAM` variable has the same effect. |
+| `--team TEAM` | Uses the given team (id or name). Without it, the CLI uses the team you used last. The `MEXERICA_TEAM` variable has the same effect. |
 | `--json` | Prints JSON instead of text, for scripts and other agents. |
 | `--account ACCOUNT` | Runs as a Mexerica Desktop account (its email, or its key from `auth list`) for this command only. |
+
+### Environment variables
+
+| Variable | What it does |
+| :--- | :--- |
+| `MEXERICA_API_URL` | The server the CLI connects to. It outranks the saved sign-in and the address saved on the Desktop sign-in screen. |
+| `MEXERICA_LOGIN_URL` | The browser sign-in page. Leave it unset unless it points at your own server. |
+| `MEXERICA_CLI_TOKEN` | An agent token used without saving it. |
+| `MEXERICA_JOIN_TOKEN` | A one-time token for `agent`, as an alternative to `--join`. |
+| `MEXERICA_TEAM` | The team to use, like `--team`. |
+
+The old names with the `NUPHOS_` prefix (for example, `NUPHOS_API_URL`) are still accepted. When both are set, the `MEXERICA_` name wins.
 
 ## Command reference
 
