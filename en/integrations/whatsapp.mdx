@@ -1,0 +1,102 @@
+---
+title: "WhatsApp"
+sidebarTitle: "WhatsApp"
+description: "Connect a WhatsApp number to a Bot, choose when it checks messages, and decide what it may reply."
+---
+
+**WhatsApp by bot** links a Bot's WhatsApp number to Mexerica as a linked device, the same way WhatsApp Web does. The Bot then reads the messages that number receives and, if you allow it, replies.
+
+<Warning>
+  This connection is **not an official** WhatsApp or Meta integration. WhatsApp may limit or block the number. Use a number dedicated to the Bot that you can afford to lose, never your main number.
+</Warning>
+
+<Note>
+  WhatsApp is still in testing. The section only appears in the apps when the server has it turned on. On self-hosted servers it is off by default (see [Turn it on for your server](#turn-it-on-for-your-server)).
+</Note>
+
+## Connect a number
+
+<Steps>
+  <Step title="Open the Bot's WhatsApp section">
+    In the Bot's details, open the **WhatsApp** section.
+  </Step>
+  <Step title="Accept the notice">
+    Read and accept the risk notice. Received messages are stored on the server so the Bot can read them.
+  </Step>
+  <Step title="Pair the phone">
+    Choose one of the options:
+
+    - **QR code:** on the phone, open **WhatsApp > Linked devices > Link a device** and scan the code.
+    - **Code:** enter the number with its country code, digits only (for example, `5511912345678`). On the phone with that number, open **WhatsApp > Linked devices > Link a device > Link with phone number instead** and type the 8-character code.
+  </Step>
+</Steps>
+
+Each Bot has one number at a time. To switch numbers, disconnect the current one first.
+
+## Settings
+
+Once connected, you choose how the Bot uses the number. The defaults are the cautious ones.
+
+| Setting | Options | Default |
+| :--- | :--- | :--- |
+| When the Bot checks WhatsApp | Only when asked in the chat, on every new message, or at regular intervals (15 to 1440 minutes) | Only when asked in the chat |
+| What the Bot may do | Only read, reply in private chats, or reply in private chats and groups | Only read |
+| Before sending | Ask before each message, or send without asking | Ask before each message |
+| How long to keep received messages | 7, 30, or 90 days | 30 days |
+
+In the contact list, mark who may wake the Bot. Only marked contacts wake the Bot. A contact shows up in the list after they send a message to the number.
+
+When you pair, Mexerica imports recent history from the phone. The Bot reads that history only if you turn on the matching option. When it is off, only you see those messages.
+
+### Reply pace
+
+The Bot keeps a sending pace that you adjust per Bot:
+
+| Limit | Default | Range |
+| :--- | :--- | :--- |
+| Wait since the contact's last message | 20 seconds | 0 to 600 seconds |
+| Replies per minute | 3 | 1 to 20 |
+| Gap between replies in the same chat | 30 seconds | 0 to 3600 seconds |
+| Gap between replies in any chat | 10 seconds | 0 to 600 seconds |
+
+## Where the Bot must run
+
+To reply when WhatsApp wakes it, the Bot must run in the cloud with **Claude Code**, not on your computer. If something prevents the reply, the app tells you the Bot could not answer on WhatsApp and shows the reason.
+
+## Disconnect
+
+When you disconnect, the Bot stops reading and answering the number. If the phone still lists the device, remove it in **WhatsApp > Linked devices**.
+
+## Turn it on for your server
+
+On a self-hosted Docker Compose instance, the WhatsApp bridge runs as a separate container. It talks to the server only over a local Unix socket and writes nothing to disk. The server keeps each number's session encrypted in MongoDB.
+
+<Steps>
+  <Step title="Generate the secrets">
+    Generate a shared token and a session key:
+
+    ```bash
+    openssl rand -hex 32
+    ```
+  </Step>
+  <Step title="Fill in .env">
+    ```bash
+    MEXERICA_WHATSAPP=true
+    MEXERICA_WHATSAPP_BRIDGE_TOKEN=   # 32 characters or more, the same on the server and the bridge
+    MEXERICA_WHATSAPP_SESSION_KEY=    # key that encrypts each number's session
+    ```
+
+    To rotate the key, move the old one to `MEXERICA_WHATSAPP_SESSION_KEY_PREVIOUS`. `MEXERICA_WHATSAPP_KEEP_GROUPS` (default `true`) keeps group messages for you to read, even when the Bot may not reply in groups.
+  </Step>
+  <Step title="Start the stack with the WhatsApp file">
+    ```bash
+    cd deploy/compose
+    docker compose -f docker-compose.yml -f docker-compose.override.yml \
+      -f ../mexerica/whatsapp.compose.yml up -d
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  The bridge (`apps/whatsapp-bridge`) is a separate program licensed **GPL-3.0-only**. The rest of the repository stays Apache-2.0, and the server never imports the bridge.
+</Note>
