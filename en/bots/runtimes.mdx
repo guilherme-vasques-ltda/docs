@@ -44,6 +44,17 @@ In the new runtime menu of the computer the Desktop app runs on, the **Custom AC
 
 Mexerica runs this program on your computer, as your user, whenever a task uses it. Set only programs you trust. The program starts with an empty home folder, so pass any keys it needs as environment variables. The setting is saved only on that computer, in a file only you can read, and is never sent to the team. Custom ACP cannot be created as a remote runtime.
 
+### Automatic runtime updates
+
+The installed Desktop app keeps the runtimes it finds on your computer up to date. It checks when the app opens and every few hours, and only updates while no task is running on that computer, so no conversation is cut off.
+
+- Claude Code, Codex, OpenCode, Grok Build, and CodeBuddy are updated with the runtime's own update command, which follows the way it was installed.
+- OpenCode stays on its installed major version: 1.x stays on 1.x, and 2.x updates within 2.x.
+- Pi, DeepSeek Harness, and MiniMax Code are reinstalled with npm only when the app installed them (not on Windows).
+- Other runtimes, and copies kept by another app or package manager, show as **Updated outside this app** and are left alone.
+
+In **Settings > Updates**, the **Engines** card shows each runtime's version and the date of its last update or check. The **Update engines automatically** switch is on by default and turns these updates off. When an update fails, the app shows a notice with a **Try again** button, which also appears next to that runtime in the card.
+
 ## Official runtime images
 
 Multi-architecture images (`linux/amd64` and `linux/arm64`) for remote hosts and containers are published to GitHub Container Registry:

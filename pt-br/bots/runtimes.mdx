@@ -44,6 +44,17 @@ No menu de novo runtime do computador em que o Desktop está rodando, a opção 
 
 O Mexerica executa esse programa no seu computador, com o seu usuário, sempre que uma tarefa o usa. Configure apenas programas em que você confia. O programa começa com uma pasta pessoal vazia, então passe as chaves de que ele precisa como variáveis de ambiente. A configuração fica salva só nesse computador, em um arquivo que apenas você pode ler, e não é enviada para a equipe. O Custom ACP não pode ser criado como runtime remoto.
 
+### Atualização automática dos runtimes
+
+O aplicativo Desktop instalado mantém atualizados os runtimes que encontra no computador. Ele confere quando o app abre e a cada poucas horas, e só atualiza quando nenhuma tarefa está rodando nesse computador, então nenhuma conversa é interrompida.
+
+- Claude Code, Codex, OpenCode, Grok Build e CodeBuddy são atualizados com o comando de atualização do próprio runtime, que respeita a forma como ele foi instalado.
+- O OpenCode continua na versão principal instalada: a 1.x fica na 1.x e a 2.x atualiza dentro da 2.x.
+- Pi, DeepSeek Harness e MiniMax Code são reinstalados pelo npm só quando foram instalados pelo próprio app (fora do Windows).
+- Os demais runtimes, e as cópias mantidas por outro app ou gerenciador de pacotes, aparecem como **Atualizado fora deste app** e não são alterados.
+
+Em **Configurações > Atualizações**, o cartão **Motores** mostra a versão de cada runtime e a data da última atualização ou verificação. A chave **Atualizar os motores automaticamente** vem ligada e desliga essas atualizações. Quando uma atualização falha, o app mostra um aviso com o botão **Tentar de novo**, que também aparece no runtime no cartão.
+
 ## Imagens oficiais de runtime
 
 As imagens multi-arquitetura (`linux/amd64` e `linux/arm64`) para servidores e contêineres são publicadas no GitHub Container Registry:
