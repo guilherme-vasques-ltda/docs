@@ -1,7 +1,7 @@
 ---
 title: "Runtimes e computadores"
 sidebarTitle: "Runtimes e computadores"
-description: "Como escolher e conectar runtimes de IA (Claude Code, Codex, OpenCode, Grok Build, Antigravity e Hermes) em máquinas locais ou remotas."
+description: "Como escolher e conectar runtimes de IA (Claude Code, Codex, OpenCode, Grok Build, Antigravity, Hermes e MiniMax Code) em máquinas locais ou remotas."
 ---
 
 No Mexerica Power, **computador** e **runtime** são conceitos separados:
@@ -21,8 +21,39 @@ O Mexerica trabalha com adaptadores de runtime que usam a assinatura ou credenci
 | **Grok Build** | Suportado como runtime local ou em contêiner. |
 | **Antigravity** | Suportado como runtime local ou em contêiner. |
 | **Hermes** | Disponível nas imagens de runtime do projeto. |
+| **DeepSeek Harness** | Disponível nas imagens de runtime do projeto (variante `dsh`). Entra com uma chave de API ou uma conta DeepSeek. |
+| **MiniMax Code** | Runtime local do Desktop no macOS e no Linux (não é oferecido no Windows). Entra com `mcode login` na página da MiniMax. Não há imagem de contêiner para ele. |
 
 Dentro da conversa, você pode escolher o modelo e o nível de esforço oferecidos pelo runtime selecionado.
+
+### MiniMax Code
+
+Quando você adiciona o MiniMax Code a um computador que ainda não tem a CLI `mcode`, o Desktop instala o pacote `@minimax-ai/code` pelo npm. O pacote exige Node.js 22.19 ou mais recente na linha 22, ou Node.js 24 a 26. Com outra versão, o Desktop para antes de rodar o npm e mostra a versão encontrada. Para instalar manualmente:
+
+```sh
+npm install -g @minimax-ai/code
+```
+
+### Custom ACP
+
+No menu de novo runtime do computador em que o Desktop está rodando, a opção **Custom ACP** executa qualquer programa que fale ACP por stdio. Ela está disponível no macOS e no Linux. Informe:
+
+- **Comando:** o caminho absoluto do programa.
+- **Argumentos:** um por linha.
+- **Ambiente:** variáveis no formato `NOME=valor`, uma por linha.
+
+O Mexerica executa esse programa no seu computador, com o seu usuário, sempre que uma tarefa o usa. Configure apenas programas em que você confia. O programa começa com uma pasta pessoal vazia, então passe as chaves de que ele precisa como variáveis de ambiente. A configuração fica salva só nesse computador, em um arquivo que apenas você pode ler, e não é enviada para a equipe. O Custom ACP não pode ser criado como runtime remoto.
+
+### Atualização automática dos runtimes
+
+O aplicativo Desktop instalado mantém atualizados os runtimes que encontra no computador. Ele confere quando o app abre e a cada poucas horas, e só atualiza quando nenhuma tarefa está rodando nesse computador, então nenhuma conversa é interrompida.
+
+- Claude Code, Codex, OpenCode, Grok Build e CodeBuddy são atualizados com o comando de atualização do próprio runtime, que respeita a forma como ele foi instalado.
+- O OpenCode continua na versão principal instalada: a 1.x fica na 1.x e a 2.x atualiza dentro da 2.x.
+- Pi, DeepSeek Harness e MiniMax Code são reinstalados pelo npm só quando foram instalados pelo próprio app (fora do Windows).
+- Os demais runtimes, e as cópias mantidas por outro app ou gerenciador de pacotes, aparecem como **Atualizado fora deste app** e não são alterados.
+
+Em **Configurações > Atualizações**, o cartão **Motores** mostra a versão de cada runtime e a data da última atualização ou verificação. A chave **Atualizar os motores automaticamente** vem ligada e desliga essas atualizações. Quando uma atualização falha, o app mostra um aviso com o botão **Tentar de novo**, que também aparece no runtime no cartão.
 
 ## Imagens oficiais de runtime
 
@@ -33,6 +64,55 @@ ghcr.io/guilherme-vasques-ltda/mexerica-runtime
 ```
 
 As variantes publicadas cobrem `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` e `dsh`.
+
+### Tags das imagens
+
+Cada variante é publicada com três tags:
+
+| Tag | Exemplo |
+| :--- | :--- |
+| `<versão>-<variante>` | `0.1.89-claude-code` |
+| `latest-<variante>` | `latest-codex` |
+| `commit-<sha>-<variante>` | Marca o commit do monorepo que gerou a imagem. |
+
+A versão vem de `apps/runtime/package.json` e cada versão é lançada como `runtime-vX.Y.Z`. Uma versão publicada nunca é sobrescrita. As imagens não são assinadas, então a integridade vem do digest: no servidor, use sempre a referência imutável `ghcr.io/guilherme-vasques-ltda/mexerica-runtime@sha256:...` ou confira o digest depois do `pull`.
+
+```sh
+docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+```
+
+### Executar uma imagem
+
+Dê ao contêiner um volume persistente para `/home/node` e inicie a variante desejada:
+
+```sh
+docker run -d --name nuphos-runtime -p 8080:8080 \
+  -v nuphos-runtime-home:/home/node \
+  ghcr.io/guilherme-vasques-ltda/mexerica-runtime:<versão>-codex
+```
+
+Depois, abra o endereço do contêiner no navegador (`http://<host>:8080/`). Em um volume novo, a página de configuração pede uma senha do console com 12 caracteres ou mais, ou gera uma para você. A configuração fica aberta por 30 minutos depois de cada início, então defina a senha logo depois de subir o contêiner.
+
+### Login do provedor em cada variante
+
+Cada runtime guarda o próprio login dentro do contêiner. O Mexerica nunca armazena a conta do provedor.
+
+| Variante | Login no host | Credencial |
+| :--- | :--- | :--- |
+| `claude-code` | `docker exec -it nuphos-runtime claude auth login` | `/home/node/.claude/.credentials.json` |
+| `codex` | `docker exec -it nuphos-runtime codex login --device-auth` | `/home/node/.codex/auth.json` |
+| `grok` | `docker exec -it nuphos-runtime grok login --device-auth` | `/home/node/.grok/auth.json` |
+| `antigravity` | Pelo aplicativo | Chaveiro da CLI oficial |
+| `opencode` | Nenhum para os modelos gratuitos; `docker exec -it nuphos-runtime opencode providers login` para os demais | `/home/node/.local/share/opencode/auth.json` |
+| `hermes` | Pelo aplicativo | `/home/node/.hermes/auth.json` |
+| `dsh` | Pelo aplicativo | `/home/node/.dsh/.credentials.yaml` |
+
+Você também pode entrar pelo aplicativo depois que o runtime estiver conectado. Mantenha o volume de `/home/node` para não perder a credencial.
+
+### Conectar o runtime ao Mexerica
+
+O runtime entra em uma equipe como um computador e se conecta ao backend do Mexerica, então o Mexerica não precisa saber o endereço dele. Gere um token de uso único com `mexerica-admin join-token` no servidor (o nome antigo `nuphos-admin` continua funcionando) e inicie o runtime com `mexerica agent --join`. Veja [Auto-hospedagem](/pt-br/hosting/self-host).
 
 ## Computador local vs. servidor próprio
 

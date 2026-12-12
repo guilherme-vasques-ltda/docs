@@ -37,3 +37,129 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ```
 
 Dentro da interface interativa, pressione `ctrl+\` (ou `ctrl+4` em terminais sem o protocolo de teclado Kitty) para listar seus agentes (**Fixados**, **Compartilhados** e **Agentes**) e `p` para fixar ou desfixar favoritos. Trocar de conversa enquanto uma resposta está em andamento mantém o turno rodando normalmente no servidor.
+
+## Opções globais
+
+Estas opções valem para qualquer comando:
+
+| Opção | O que faz |
+| :--- | :--- |
+| `--team EQUIPE` | Usa a equipe informada (id ou nome). Sem ela, a CLI usa a última equipe usada. A variável `MEXERICA_TEAM` tem o mesmo efeito. |
+| `--json` | Imprime JSON em vez de texto, para scripts e outros agentes. |
+| `--account CONTA` | Usa uma conta do Mexerica Desktop (e-mail ou chave listada em `auth list`) só neste comando. |
+
+### Variáveis de ambiente
+
+| Variável | O que faz |
+| :--- | :--- |
+| `MEXERICA_API_URL` | Servidor a que a CLI se conecta. Tem prioridade sobre o login salvo e sobre o endereço salvo na tela de login do Desktop. |
+| `MEXERICA_LOGIN_URL` | Página de login no navegador. Deixe sem valor, a menos que aponte para o seu próprio servidor. |
+| `MEXERICA_CLI_TOKEN` | Token de agente usado sem ser salvo. |
+| `MEXERICA_JOIN_TOKEN` | Token de uso único para `agent`, como alternativa a `--join`. |
+| `MEXERICA_TEAM` | Equipe usada, como `--team`. |
+
+Os nomes antigos com o prefixo `NUPHOS_` (por exemplo, `NUPHOS_API_URL`) continuam aceitos. Quando os dois estão definidos, o nome `MEXERICA_` vence.
+
+## Referência de comandos
+
+Toda ação da interface interativa também existe como comando, sem precisar de terminal interativo.
+
+### Conversas e tarefas
+
+| Comando | O que faz |
+| :--- | :--- |
+| `exec [PROMPT]` | Envia uma mensagem sem abrir a TUI e imprime a resposta. Sem `PROMPT`, lê a mensagem do stdin. |
+| `exec --session ID` | Continua uma tarefa existente em vez de começar outra. |
+| `exec --agent RUNTIME` | Escolhe o runtime (id ou nome) de uma tarefa nova. |
+| `exec --approve` | Aprova comandos que pedem aprovação. Sem essa opção, eles são negados. |
+| `resume [SESSION]` | Abre a TUI em uma tarefa, ou mostra o seletor. |
+| `conversations [QUERY]` | Lista as tarefas recentes, ou busca por uma palavra no título ou na primeira mensagem. |
+| `model` | Lista os modelos do runtime. |
+| `model [VALOR] [--effort E] --session ID` | Mostra ou define o modelo e o nível de esforço de uma tarefa. |
+| `stop --session ID` | Para a resposta em andamento. |
+
+O `exec` escreve a resposta no stdout e a atividade das ferramentas no stderr. Ele termina com status `0` em caso de sucesso, `1` em caso de erro e `2` quando uma aprovação foi negada. Tarefas novas usam o modo escolhido por último em `/full-access` (Full Access por padrão). No Full Access, nada pede aprovação.
+
+### Equipes, runtimes e Bots
+
+| Comando | O que faz |
+| :--- | :--- |
+| `team [NOME]` | Lista as equipes, ou torna `NOME` a equipe padrão. |
+| `team NOME --create` | Cria uma equipe e a torna padrão. |
+| `agents` | Lista os runtimes da equipe (Claude Code, Codex e outros). |
+| `agents NOME --session ID` | Move uma tarefa para o runtime `NOME`. |
+| `agents NOME --default` | Faz toda tarefa nova da equipe começar no runtime `NOME`. |
+| `agents NOME --login` | Conecta o runtime `NOME` à conta do provedor. |
+| `bots` | Lista seus Bots na equipe. |
+| `bots NOME --create [--avatar A] [--agent RUNTIME]` | Cria um Bot, opcionalmente com um avatar e um runtime escolhidos. |
+| `bots NOME --token` | Gera um token que um script usa para ler e postar como o Bot `NOME`, só nos canais dele. O token aparece uma única vez. |
+| `triggers [SESSION]` | Lista os gatilhos (agendamentos e webhooks) de uma tarefa com a última e a próxima execução. Sem `SESSION`, lista os seus gatilhos na equipe. |
+| `triggers usage GATILHO` | Mostra quanto um gatilho gastou nos últimos 7 dias. |
+
+### Arquivos, voz e transcrição
+
+| Comando | O que faz |
+| :--- | :--- |
+| `files list BOT [--folder PASTA]` | Lista uma pasta dos arquivos do Bot (`recebidos` por padrão). As pastas são `recebidos`, `gerados` (e subpastas), `whatsapp`, `conversas`, `backups` e `exportacoes`. |
+| `files usage BOT` | Mostra o espaço usado por pasta e lixeira, e o seu limite quando houver. |
+| `files download BOT ARQUIVO [--out CAMINHO]` | Salva um arquivo (id ou nome) sem sobrescrever um arquivo existente. |
+| `files trash BOT [ARQUIVO]` | Lista a lixeira do Bot, ou move um arquivo para ela. |
+| `files restore BOT ARQUIVO` | Tira um arquivo da lixeira. |
+| `voice keys` | Lista as chaves de voz salvas (provedor e últimos quatro caracteres). |
+| `voice remove PROVEDOR` | Remove a chave salva de um provedor (`openai`, `google` ou `xai`). |
+| `transcription status` | Mostra o que o servidor oferece, seus minutos do mês e sua chave própria. |
+| `transcription key set \| test \| remove` | Salva (lida do stdin, sem eco), testa ou remove sua chave de transcrição. |
+
+Os comandos `files` e `transcription` só funcionam em servidores que oferecem esses recursos. Chamadas de voz e configurações de voz ficam no aplicativo.
+
+### Cofre
+
+| Comando | O que faz |
+| :--- | :--- |
+| `vault enroll [--name N]` | Adiciona este dispositivo ao seu cofre com criptografia de ponta a ponta. O primeiro dispositivo entra na hora; os seguintes aguardam aprovação. |
+| `vault devices` | Lista seus dispositivos com as impressões digitais. `*` marca o dispositivo atual. |
+| `vault approve ID [--yes]` | Libera um dispositivo pendente depois de conferir a impressão digital. |
+| `vault remove-device ID` | Remove um dispositivo. Os itens não são recriptografados. |
+| `vault set NOME` | Salva um item. O valor é lido do stdin. |
+| `vault get NOME` | Imprime o valor de um item. |
+| `vault list` | Lista os nomes dos itens. |
+| `vault rm NOME` | Apaga um item. |
+
+### Login, tokens e computador
+
+| Comando | O que faz |
+| :--- | :--- |
+| `login` | Entra a partir do login do Mexerica Desktop, quando existe, ou pelo navegador. |
+| `login --device` | Entra com um código aprovado em outro dispositivo. |
+| `login --token -` | Entra com um token de agente lido do stdin. |
+| `logout` | Sai da CLI. O Mexerica Desktop continua conectado. |
+| `auth status` | Mostra quem está conectado e onde o token da sessão fica guardado. |
+| `auth list` | Lista as contas conectadas no Mexerica Desktop e qual delas a CLI usa. |
+| `auth switch CONTA` | Usa uma conta do Mexerica Desktop (e-mail ou chave) como login da CLI. |
+| `token list` | Lista os logins de dispositivo e os tokens de agente, do mais novo para o mais antigo. |
+| `token revoke ID` | Revoga um token. Quem o usa é desconectado. |
+| `agent-profile --name NOME --avatar ARQUIVO\|URL` | Muda o nome ou o avatar exibidos nas mensagens de um token de agente (só para tokens de agente). |
+| `agent` | Executa os runtimes locais deste computador (Claude Code e Codex), como o aplicativo Desktop faz. Precisa do Node.js 22 ou mais recente. |
+| `agent --join -` | Conecta o computador ao Mexerica com um token de uso único lido do stdin e depois executa os runtimes. |
+| `update` | Nesta versão, as atualizações automáticas estão desativadas e o comando só avisa para recompilar a CLI a partir do código-fonte. |
+
+No Linux com systemd, `agent` instala e inicia o serviço de usuário `mexerica-agent.service`, que volta a rodar depois de uma falha ou reinicialização. No macOS, ele instala o LaunchAgent `computer.mexerica.agent`.
+
+## Atalhos da interface interativa
+
+| Tecla ou comando | Ação |
+| :--- | :--- |
+| `enter` | Envia a mensagem. |
+| `alt+enter` / `ctrl+j` | Nova linha. |
+| `esc` | Para a resposta, ou volta para a mais recente. |
+| `↑` / `↓`, roda do mouse | Rola a conversa. |
+| `pgup` / `pgdn` | Rola uma página. |
+| `ctrl+\` | Troca de agente. |
+| `y` / `n` | Responde a um comando que aguarda aprovação. |
+| `/model` | Modelo e nível de esforço. |
+| `/full-access` | Liga ou desliga o Full Access. Agentes novos começam com a última escolha. |
+| `/agents` | Runtimes da equipe: escolha um, ou pressione `l` para conectar um deles. |
+| `/team` | Troca de equipe. |
+| `/new`, `/resume` | Começa ou continua um agente. |
+| `/archive` | Arquiva este agente e começa um novo. |
+| `/logout`, `/quit` | Sai da conta, fecha a CLI. |

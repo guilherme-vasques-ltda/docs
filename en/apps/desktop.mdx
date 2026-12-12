@@ -17,11 +17,27 @@ The desktop app supports **macOS**, **Windows**, and **Linux** and puts operatio
 
 ### Getting the Desktop app
 
-End-user installers are distributed at `download.mexerica.app` as releases ship. Because the project is under active open-source development, you can also build from source using the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository.
+There are no published Mexerica Desktop installers yet. Because the project is under active open-source development, you build and run the app from the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository.
 
-<Note>
-  Early macOS development builds may be distributed without Apple notarization — always verify you are downloading from the official source.
-</Note>
+To run the full development environment, you need:
+
+- Bun (for the backend).
+- Node.js 22 and pnpm 10 (for the Desktop app).
+- Docker (Docker Desktop, or Docker Engine with Compose v2.24 or later) and `openssl`.
+- Rust, installed with [rustup](https://rustup.rs), for the local runtime.
+- Google OAuth credentials and `MEXERICA_JWT_SECRET` (the old `NUPHOS_JWT_SECRET` name is still accepted) for the sign-in flows.
+
+From the repository root, run:
+
+```bash
+bun run dev
+```
+
+This command starts the local stack, the backend, a runtime, and the Electron Desktop app, with Desktop already pointed at the local backend.
+
+### Choosing a server
+
+The Desktop and mobile apps connect to the Mexerica server (`https://api.mexerica.app`) unless you choose another. To use your own server, enter its address on the app's sign-in screen before you sign in. See [Self-hosting](/en/hosting/self-host).
 
 ## Mobile apps (iOS & Android)
 
@@ -29,4 +45,19 @@ When your Bots run on a remote host, you can close your laptop and follow progre
 
 - Receive notifications when a Bot asks a question or requests approval.
 - Answer **Inbox** items and continue active conversations on the go.
+- On servers that support it, use the bottom bar (Bots, Tasks, Inbox, account, and Search) to group Bots into sessions, search across Bots, Tasks, and Inbox, and see the automations agenda by month or by day.
 - Sign in with the same email-code or Google OAuth flow (using the native `mexerica://` callback on iOS).
+
+### Building the mobile apps
+
+The iOS and Android apps are not published on the App Store or Google Play yet. To try them, build from the repository:
+
+- **iOS:** open `apps/ios/nuphos-ios.xcodeproj` in Xcode 26.2 or later.
+- **Android:** the app runs on Android 14 (API 34) or later and builds with JDK 21 and Android SDK platform 37. From `apps/android`, run:
+
+```sh
+./gradlew :app:assembleDebug
+adb -s DEVICE_SERIAL install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+The debug APK uses a local development signing key and is not a signed store release.
