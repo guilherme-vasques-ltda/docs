@@ -72,13 +72,14 @@ Every action in the interactive TUI is also a command that needs no interactive 
 | `exec --session ID` | Continues an existing task instead of starting one. |
 | `exec --agent RUNTIME` | Picks the runtime (id or label) for a new task. |
 | `exec --approve` | Approves commands that need approval. Without it, they are denied. |
+| `exec --project PROJECT` | Opens the new task inside a team project (name or id). Cannot be combined with `--session`. |
 | `resume [SESSION]` | Opens the TUI on a task, or shows the picker. |
 | `conversations [QUERY]` | Lists recent tasks, or finds them by a word in the title or first message. |
 | `model` | Lists the runtime's models. |
 | `model [VALUE] [--effort E] --session ID` | Shows or sets a task's model and reasoning effort. |
 | `stop --session ID` | Stops the reply in progress. |
 
-`exec` writes the reply to stdout and tool activity to stderr. It exits with status `0` on success, `1` on error, and `2` when an approval was denied. New tasks use the mode last picked in `/full-access` (Full Access by default). In Full Access, nothing asks for approval.
+`exec` writes the reply to stdout and tool activity to stderr. It exits with status `0` on success, `1` on error, and `2` when an approval was denied. New tasks use the mode last picked in `/full-access`. With no saved choice, they start in Auto Mode, without Full Access. In Full Access, nothing asks for approval.
 
 ### Teams, runtimes, and Bots
 
@@ -94,6 +95,8 @@ Every action in the interactive TUI is also a command that needs no interactive 
 | `bots NAME --create [--avatar A] [--agent RUNTIME]` | Creates a Bot, optionally with a chosen avatar and runtime. |
 | `bots NAME --token` | Mints a token a script uses to read and post as Bot `NAME`, in its channels only. The token is shown once. |
 | `triggers [SESSION]` | Lists a task's Triggers (schedules and webhooks) with their last and next run. Without `SESSION`, lists your own Triggers in the team. |
+| `projects` | Lists the team projects you can see, with their number of repositories and who sees each one. |
+| `projects PROJECT` | Shows the project's folder on each computer (`~/Mexerica/<project>`), each repository with its branch, and the project instructions. Accepts a name or id. |
 | `triggers usage TRIGGER` | Shows what a Trigger spent over the last 7 days. |
 
 ### Files, voice, and transcription
@@ -110,7 +113,7 @@ Every action in the interactive TUI is also a command that needs no interactive 
 | `transcription status` | Shows what the server offers, your minutes this month, and your own key. |
 | `transcription key set \| test \| remove` | Saves (read from stdin, never echoed), tests, or removes your own transcription key. |
 
-The `files` and `transcription` commands only work on servers that offer those features. Voice calls and voice settings live in the app.
+The `files`, `transcription`, and `projects` commands only work on servers that offer those features. Voice calls and voice settings live in the app.
 
 ### Vault
 
@@ -157,7 +160,7 @@ On Linux with systemd, `agent` installs and starts the user service `mexerica-ag
 | `ctrl+\` | Switch to another agent. |
 | `y` / `n` | Answer a command waiting for approval. |
 | `/model` | Model and reasoning effort. |
-| `/full-access` | Toggle Full Access. New agents start with the last pick. |
+| `/full-access` | Toggle Full Access. New agents start with the last pick, or without Full Access when there is no saved choice. |
 | `/agents` | The team's runtimes: choose one, or press `l` to sign one in. |
 | `/team` | Switch team. |
 | `/new`, `/resume` | Start or continue an agent. |

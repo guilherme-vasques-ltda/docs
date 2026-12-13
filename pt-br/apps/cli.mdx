@@ -72,13 +72,14 @@ Toda ação da interface interativa também existe como comando, sem precisar de
 | `exec --session ID` | Continua uma tarefa existente em vez de começar outra. |
 | `exec --agent RUNTIME` | Escolhe o runtime (id ou nome) de uma tarefa nova. |
 | `exec --approve` | Aprova comandos que pedem aprovação. Sem essa opção, eles são negados. |
+| `exec --project PROJETO` | Abre a tarefa nova dentro de um projeto da equipe (nome ou id). Não pode ser combinado com `--session`. |
 | `resume [SESSION]` | Abre a TUI em uma tarefa, ou mostra o seletor. |
 | `conversations [QUERY]` | Lista as tarefas recentes, ou busca por uma palavra no título ou na primeira mensagem. |
 | `model` | Lista os modelos do runtime. |
 | `model [VALOR] [--effort E] --session ID` | Mostra ou define o modelo e o nível de esforço de uma tarefa. |
 | `stop --session ID` | Para a resposta em andamento. |
 
-O `exec` escreve a resposta no stdout e a atividade das ferramentas no stderr. Ele termina com status `0` em caso de sucesso, `1` em caso de erro e `2` quando uma aprovação foi negada. Tarefas novas usam o modo escolhido por último em `/full-access` (Full Access por padrão). No Full Access, nada pede aprovação.
+O `exec` escreve a resposta no stdout e a atividade das ferramentas no stderr. Ele termina com status `0` em caso de sucesso, `1` em caso de erro e `2` quando uma aprovação foi negada. Tarefas novas usam o modo escolhido por último em `/full-access`. Sem uma escolha salva, elas começam no Auto Mode, sem Full Access. No Full Access, nada pede aprovação.
 
 ### Equipes, runtimes e Bots
 
@@ -94,6 +95,8 @@ O `exec` escreve a resposta no stdout e a atividade das ferramentas no stderr. E
 | `bots NOME --create [--avatar A] [--agent RUNTIME]` | Cria um Bot, opcionalmente com um avatar e um runtime escolhidos. |
 | `bots NOME --token` | Gera um token que um script usa para ler e postar como o Bot `NOME`, só nos canais dele. O token aparece uma única vez. |
 | `triggers [SESSION]` | Lista os gatilhos (agendamentos e webhooks) de uma tarefa com a última e a próxima execução. Sem `SESSION`, lista os seus gatilhos na equipe. |
+| `projects` | Lista os projetos da equipe que você vê, com o número de repositórios e quem vê cada um. |
+| `projects PROJETO` | Mostra a pasta do projeto em cada computador (`~/Mexerica/<projeto>`), cada repositório com a branch e as instruções do projeto. Aceita nome ou id. |
 | `triggers usage GATILHO` | Mostra quanto um gatilho gastou nos últimos 7 dias. |
 
 ### Arquivos, voz e transcrição
@@ -110,7 +113,7 @@ O `exec` escreve a resposta no stdout e a atividade das ferramentas no stderr. E
 | `transcription status` | Mostra o que o servidor oferece, seus minutos do mês e sua chave própria. |
 | `transcription key set \| test \| remove` | Salva (lida do stdin, sem eco), testa ou remove sua chave de transcrição. |
 
-Os comandos `files` e `transcription` só funcionam em servidores que oferecem esses recursos. Chamadas de voz e configurações de voz ficam no aplicativo.
+Os comandos `files`, `transcription` e `projects` só funcionam em servidores que oferecem esses recursos. Chamadas de voz e configurações de voz ficam no aplicativo.
 
 ### Cofre
 
@@ -157,7 +160,7 @@ No Linux com systemd, `agent` instala e inicia o serviço de usuário `mexerica-
 | `ctrl+\` | Troca de agente. |
 | `y` / `n` | Responde a um comando que aguarda aprovação. |
 | `/model` | Modelo e nível de esforço. |
-| `/full-access` | Liga ou desliga o Full Access. Agentes novos começam com a última escolha. |
+| `/full-access` | Liga ou desliga o Full Access. Agentes novos começam com a última escolha, ou sem Full Access quando não há escolha salva. |
 | `/agents` | Runtimes da equipe: escolha um, ou pressione `l` para conectar um deles. |
 | `/team` | Troca de equipe. |
 | `/new`, `/resume` | Começa ou continua um agente. |
