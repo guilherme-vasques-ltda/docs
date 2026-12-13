@@ -27,6 +27,19 @@ Conecte um cliente MCP em `POST /mcp`. O servidor aceita três tipos de credenci
 
 Um token vinculado a um único Bot (`nuphos bots NAME --token`) só controla as Tarefas desse Bot. Ele pode perguntar, conferir, acompanhar eventos, parar, gerenciar a fila de espera e listar sessões. Ele não pode mudar sessões, credenciais ou webhooks, arquivar sessões nem ler arquivos. O token deixa de funcionar quando o Bot é arquivado.
 
+### Decisões que ficam com a pessoa
+
+Aprovar chamadas de ferramenta, ligar o Acesso total e escolher as credenciais de uma sessão são decisões da pessoa. O token de agente de um Bot, qualquer outro token da CLI que não seja pessoal e a execução de agente de uma Tarefa não podem tomá-las. A sua sessão, um token OAuth do MCP e um token pessoal da CLI não mudam.
+
+Pelo MCP, quem chama como agente tem estes limites:
+
+- `nuphos_ask` recusa `request_id` e `full_access: true`. Uma sessão nova que ele inicia recebe `full_access: false`.
+- `nuphos_update_session` recusa `full_access`.
+- `nuphos_update_credentials` é recusado.
+- `nuphos_check` lista os pedidos pendentes sem o `request_id`.
+
+Na API REST, os mesmos chamadores não podem aprovar uma chamada de ferramenta, responder a um cartão de pergunta, definir o bypass do modo automático, mudar as credenciais de uma conversa nem aplicar uma importação de Bots. Eles também não podem gerenciar a conta, os tokens dela, os computadores, os agentes do time, os membros do time nem a cobrança.
+
 As ferramentas nunca dão acesso que quem chama ainda não tem.
 
 ### Ferramentas

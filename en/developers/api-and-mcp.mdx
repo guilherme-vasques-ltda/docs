@@ -27,6 +27,19 @@ Connect an MCP client to `POST /mcp`. The server accepts three kinds of credenti
 
 A token bound to a single Bot (`nuphos bots NAME --token`) can only drive that Bot's own Tasks. It can ask, check, follow events, stop, manage the waiting queue and list sessions. It cannot change sessions, credentials or webhooks, archive sessions, or read files. The token stops working when its Bot is archived.
 
+### Decisions that stay with the person
+
+Approving tool calls, turning on Full Access and choosing a session's credentials are the person's decisions. A Bot's agent token, any other non-personal CLI token and a Task's own agent run cannot make them. Your session, an MCP OAuth token and a personal CLI token are not affected.
+
+Over MCP, an agent caller gets these limits:
+
+- `nuphos_ask` refuses `request_id` and `full_access: true`. A new session it starts gets `full_access: false`.
+- `nuphos_update_session` refuses `full_access`.
+- `nuphos_update_credentials` is refused.
+- `nuphos_check` lists pending requests without their `request_id`.
+
+On the REST API, the same callers cannot approve a tool call, answer a question card, set the auto-mode bypass, change a conversation's credentials or apply a Bot import. They also cannot manage the account, its tokens, computers, the team's agents, team membership or billing.
+
 Tools never grant access the caller does not already have.
 
 ### Tools
