@@ -25,7 +25,7 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 
 - **Computador com navegador:** execute `"$MEXERICA_CLI" login` para autenticar pelo navegador.
 - **SSH ou servidor Linux sem interface gráfica:** `"$MEXERICA_CLI" login --device` exibe um código de verificação para você aprovar em qualquer dispositivo como usuário ou como um agente dedicado em uma equipe.
-- **Token de agente:** use `"$MEXERICA_CLI" login --token -` para informar um token gerado no seu servidor Mexerica.
+- **Token de agente:** use `"$MEXERICA_CLI" login --token -` para informar um token de agente criado com `"$MEXERICA_CLI" bots NOME --token` em uma CLI já conectada (o token aparece uma única vez).
 - **Gerenciar sessões e tokens:** execute `"$MEXERICA_CLI" token list` para listar e revogar acessos individualmente.
 
 ## Comandos principais
@@ -134,7 +134,7 @@ Os comandos `files`, `transcription` e `projects` só funcionam em servidores qu
 | :--- | :--- |
 | `login` | Entra a partir do login do Mexerica Desktop, quando existe, ou pelo navegador. |
 | `login --device` | Entra com um código aprovado em outro dispositivo. |
-| `login --token -` | Entra com um token de agente lido do stdin. |
+| `login --token -` | Entra com um token de agente lido do stdin, criado com `bots NOME --token`. |
 | `logout` | Sai da CLI. O Mexerica Desktop continua conectado. |
 | `auth status` | Mostra quem está conectado e onde o token da sessão fica guardado. |
 | `auth list` | Lista as contas conectadas no Mexerica Desktop e qual delas a CLI usa. |

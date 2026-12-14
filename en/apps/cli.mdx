@@ -25,7 +25,7 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 
 - **Machine with a browser:** run `"$MEXERICA_CLI" login` to sign in through your browser.
 - **SSH or headless Linux server:** run `"$MEXERICA_CLI" login --device` to display a verification code you can approve from any device as yourself or as a dedicated agent in one team.
-- **Agent token:** pipe a token minted on your Mexerica server with `"$MEXERICA_CLI" login --token -`.
+- **Agent token:** pipe an agent token made with `"$MEXERICA_CLI" bots NAME --token` from a signed-in CLI (shown once) to `"$MEXERICA_CLI" login --token -`.
 - **Manage tokens:** run `"$MEXERICA_CLI" token list` to view and individually revoke device logins and agent tokens.
 
 ## Common commands
@@ -134,7 +134,7 @@ The `files`, `transcription`, and `projects` commands only work on servers that 
 | :--- | :--- |
 | `login` | Signs in from Mexerica Desktop's sign-in when there is one, otherwise through the browser. |
 | `login --device` | Signs in with a code approved on another device. |
-| `login --token -` | Signs in with an agent token read from stdin. |
+| `login --token -` | Signs in with an agent token read from stdin, made with `bots NAME --token`. |
 | `logout` | Signs out of the CLI. Mexerica Desktop stays signed in. |
 | `auth status` | Shows who is signed in and where the session token is kept. |
 | `auth list` | Lists the accounts signed in to Mexerica Desktop and which one the CLI uses. |
