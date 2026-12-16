@@ -1,0 +1,90 @@
+---
+title: "Meetings"
+sidebarTitle: "Meetings"
+description: "Ask a Bot to join a Google Meet, Zoom or Teams call, transcribe it and reply in the chat or by voice."
+---
+
+A Bot can join a Google Meet, Zoom or Microsoft Teams call under its own name, listen to what people say and keep the transcript. Mexerica uses [Recall.ai](https://www.recall.ai) to bring the Bot into the call.
+
+## Before you start
+
+Meeting tools only show up for a Bot when one of these is true:
+
+- Your workspace connected its own Recall.ai account (see [Use your own Recall.ai account](#use-your-own-recall-ai-account)).
+- The Mexerica server has a Recall.ai account set up and allowed for your team (see [Self-hosted setup](#self-hosted-setup)).
+
+## Ask a Bot to join a call
+
+1. In the conversation with the Bot, ask it to join the meeting and paste the link. For example: "Join this meeting and note the decisions: https://meet.google.com/abc-defg-hij".
+2. Approve the request. Joining a meeting always needs your approval, even with **Full Access** on. The approval covers only that one join.
+3. The Bot starts a Task for the call and joins under its name. If the meeting has a waiting room, the host has to admit the Bot.
+
+When it joins, the Bot pins a notice in the call chat, in your account's language. The notice says it transcribes the call live, saves the transcript to the inviter's Drive and records no audio or video. It also says anyone can ask it to leave.
+
+The meeting Task does not see the conversation where you made the request. Say in the request what the Bot should do in the call. The Bot can send the Task new instructions later.
+
+## What the Bot does during the call
+
+- **Passive mode:** by default, the Bot stays silent and keeps speech and chat in the transcript. It acts only when someone calls it by name, or when the meeting ends, to write the minutes.
+- **Chat replies:** when called, the Bot replies by typing in the call chat.
+- **Voice replies:** if you ask it to answer out loud, the Bot stays mute until called and then replies aloud, in about 20 seconds at most. If audio fails, the reply goes to the chat.
+- **Restricted profile:** during the call, the Bot uses only your instructions, the transcript and public web search. Participant names can be spoofed, so nobody in the call counts as the Bot's owner. Reading email, files or the Drive, or taking any external action, needs an approval card in the app.
+- **No commitments from speech:** the Bot does not create external tasks or commitments from what was said in the meeting without your confirmation.
+
+## Leave the call
+
+Ask the Bot to leave, or stop the meeting Task. The Task stays available with the transcript after the call ends.
+
+The Bot also leaves on its own when:
+
+- It spent 5 minutes in the waiting room without being admitted.
+- It spent 5 minutes in a call nobody joined.
+- It spent 2 hours in the call.
+
+Each workspace can have 1 Bot in a call at a time.
+
+## Transcripts
+
+When the meeting ends, Mexerica saves the transcript to the inviter's Mexerica Drive, in the `/transcriptions` folder, when Drive is on for the server. Transcription recognizes several languages in the same conversation, including Portuguese and English.
+
+## Use your own Recall.ai account
+
+A workspace administrator can connect the team's Recall.ai account. Meeting bots then run directly on that account, with no webhooks to set up in the Recall.ai dashboard.
+
+1. In Mexerica Desktop, open **Settings** > **Team** > **General**.
+2. On the **Meeting bots (Recall.ai BYOK)** card, pick your account's **Recall.ai region**: `us-west-2`, `us-east-1`, `eu-central-1` or `ap-northeast-1`.
+3. Pick the **Transcription provider**: **Deepgram Nova-3 (multilingual)** or **Recall.ai Streaming**.
+4. Paste the **Recall.ai API key** and click **Save**.
+5. Click **Test connection** to check the key.
+
+Once saved, the key is not shown again. The card shows only its last four characters. To disconnect, click **Remove**. Members who are not administrators see only the connection status.
+
+With the account connected, the workspace's meetings always use it. If Recall.ai rejects the key, the card shows **Recall.ai key was rejected** and the Bot does not join meetings until you update the key or top up your Recall.ai account. Mexerica never switches to another account silently.
+
+## Self-hosted setup
+
+On your own server, set the server's Recall.ai account in the backend `.env`. Without `RECALL_API_KEY` and `RECALL_WEBHOOK_SECRET`, meetings stay off unless a workspace connects its own account.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `RECALL_API_KEY` | | API key of the server's Recall.ai account. |
+| `RECALL_WEBHOOK_SECRET` | | Verification secret (`whsec_...`) that signs Recall.ai webhooks. |
+| `RECALL_REGION` | `us-west-2` | Account region: `us-west-2`, `us-east-1`, `eu-central-1` or `ap-northeast-1`. |
+| `RECALL_ALLOWED_TEAMS` | empty | Comma-separated team IDs allowed to use the server's account. Empty allows nobody. Use `*` to allow every team. |
+| `RECALL_STT_PROVIDER` | `deepgram` | Real-time transcription provider: `deepgram` or `recallai`. Deepgram needs a Deepgram key added in the Recall.ai dashboard. |
+| `RECALL_DEEPGRAM_MODEL` | `nova-3` | Deepgram streaming model. |
+| `RECALL_STT_LANGUAGE` | `multi` | Default transcription language. `multi` handles mixed Portuguese and English. Use a code such as `pt-BR` to pin one language. |
+| `RECALL_TRANSCRIPT_PROVIDER` | | Recall.ai `transcript.provider` JSON. When set, it overrides `RECALL_STT_PROVIDER`. |
+| `RECALL_SEPARATE_STREAMS` | `false` | Transcribes each participant's audio separately, at about 1.8 times the transcription cost. |
+| `RECALL_MAX_BOTS_PER_TEAM_PER_DAY` | `20` | Bots a team can send into calls in any 24 hours. |
+| `RECALL_MAX_CONCURRENT_BOTS_PER_TEAM` | `1` | Bots a team can keep in calls at the same time. |
+| `RECALL_WAITING_ROOM_TIMEOUT_SECONDS` | `300` | Seconds in a waiting room before leaving. |
+| `RECALL_NOONE_JOINED_TIMEOUT_SECONDS` | `300` | Seconds in an empty call before leaving. |
+| `RECALL_MAX_DURATION_SECONDS` | `7200` | Maximum time, in seconds, a Bot stays in one call. |
+| `MEETING_GOOGLE_TTS_API_KEY` | | Google Cloud TTS key for spoken replies in meetings. |
+
+In the Recall.ai dashboard, point a webhook at `<public API URL>/meetings/recall/webhook` for the `transcript.failed`, `bot.call_ended` and `bot.fatal` events. This tells the meeting Task when transcription fails or when the Bot leaves the call on its own.
+
+<Note>
+  Without `MEXERICA_BILLING_URL`, the server does not check credits before sending a Bot to a meeting. The limits above still apply.
+</Note>
