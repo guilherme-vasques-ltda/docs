@@ -1,0 +1,89 @@
+---
+title: "Skyberga: ajuda na tela do Mac"
+sidebarTitle: "Skyberga"
+description: "Use o Skyberga no Mexerica Desktop para macOS: aponte para a tela e pergunte, veja onde clicar e, se você permitir, deixe o Bot agir por você no Mac."
+---
+
+O Skyberga mostra na sua tela onde clicar e, se você deixar, age por você neste Mac. Ele aparece como um painel flutuante sobre os seus apps e fala com a conversa ativa do Mexerica. O controle é sempre seu.
+
+## Requisitos
+
+- Mexerica Desktop no **macOS**. O Skyberga não aparece no Windows nem no Linux.
+- Um servidor Mexerica com o Skyberga ligado. Ele vem ligado por padrão.
+- Para o **Modo Live**, as permissões de **Microfone** e **Gravação de Tela** do Mexerica em **Ajustes do Sistema › Privacidade e Segurança**.
+
+## Ligar e desligar
+
+Abra **Configurações › Skyberga** no Desktop. O interruptor **Usar o Skyberga neste Mac** liga o painel flutuante e o atalho de apontar. A escolha fica salva para a sua conta neste Mac.
+
+Mesmo ligado, o Skyberga só começa uma sessão quando você pede: pelo botão **Skyberga** ao lado da conversa ou pelo atalho de apontar.
+
+Na mesma página você também encontra:
+
+- **Permitir os modos que agem:** desligado por padrão. Desligado, o Skyberga só mostra.
+- **Ouvir enquanto você aponta:** com o atalho pressionado, o que você fala vira o texto da pergunta. Nada é enviado antes de você conferir.
+- **Atalhos:** **Apontar e Pedir** (padrão `⌃⇧`, segurar) e **Trazer o foco para o Skyberga** (padrão `⌃⇧Espaço`). **Parar tudo** é sempre `Esc` duas vezes, de qualquer app, e não pode ser alterado.
+
+## Modos
+
+Toda sessão começa em **Mostre-me**. Os outros dois modos só ficam disponíveis com **Permitir os modos que agem** ligado, e você escolhe um deles em cada sessão.
+
+| Modo | O que faz |
+| --- | --- |
+| **Mostre-me** | Aponta o próximo passo. Quem faz é você. |
+| **Segundo plano** | Age na janela escolhida sem mexer no seu mouse nem tomar o seu teclado. Você pode seguir trabalhando em outro lugar. |
+| **Agir** | Mexe o mouse e digita por você. Você assume mexendo o mouse ou teclando. |
+
+Antes de cada ação, o painel mostra um pedido de aprovação com o app, a janela, o alvo e a ação. Escolha **Aprovar uma vez** ou **Recusar**. Nada acontece sem o seu sim. Depois da ação, o Skyberga confere o resultado e avisa quando não conseguiu confirmar o que mudou.
+
+Para interromper a qualquer momento, clique em **Parar** ou aperte `Esc` duas vezes. Uma sessão pausada nunca retoma sozinha.
+
+## Apontar e Pedir
+
+1. Segure o atalho **Apontar e Pedir** e aponte para o que você quer perguntar.
+2. Use Shift+clique para fixar mais alvos, até cinco, ou arraste para recortar uma área.
+3. Solte as teclas, confira o recorte e escreva ou fale a pergunta.
+
+O recorte só vai para a conversa ativa depois que você confirma. A resposta aparece no cartão **Resposta do Skyberga**, com as opções **Copiar**, **Colar no app** e **Abrir na conversa**.
+
+## Decisões rápidas (Jev)
+
+Quando a tela tem alvos parecidos, o Skyberga pode consultar o Jev para desempatar. O Jev pode pedir mais cuidado ou se abster, mas nunca liberar o que é proibido.
+
+Em **Configurações › Skyberga › Decisões rápidas (Jev)**, escolha uma origem:
+
+- **Mexerica Cloud**, com o gasto do mês mostrado na página.
+- **TypeSafe**, com a sua chave.
+- **OpenRouter**, com a sua chave e o modelo **Jev (TypeSafe)** ou **Gemini Decision 2**.
+- **Gemini Decisions**, com uma chave do Google AI Studio.
+- **OpenAI Decisions**, com uma chave da OpenAI Platform.
+
+Se o Mexerica já tem uma chave Gemini ou OpenAI salva, você pode escolher **Usar chave já salva no Mexerica**. Logins de assinatura (Antigravity ou Codex) não incluem a API Decisions.
+
+As chaves próprias ficam nas Chaves do macOS. Você digita a chave numa janela própria do Mexerica, e ela nunca chega aos Bots nem ao chat. Use **Testar conexão** para conferir a origem escolhida.
+
+O Jev só recebe algo depois que você liga **Enviar rótulos da tela ao Jev**. O envio inclui só nomes de botões e campos, com dados pessoais e segredos cobertos antes de sair do Mac, e nunca o que você digitou. Sem essa permissão, o Skyberga decide só com o que resolve neste Mac. Se a origem escolhida falhar, o Skyberga avisa no painel e segue sem o Jev. Ele nunca troca de origem por conta própria.
+
+## Modo Live
+
+O Modo Live é uma conversa por voz em tempo real, com a sua tela enviada a até 1 quadro por segundo, só quando muda.
+
+Configure em **Configurações › Skyberga**:
+
+- **Provedor do Live:** **Gemini Live** ou **OpenAI Realtime**.
+- **Credencial do Live:** **Mexerica Cloud**, que emite uma credencial temporária, ou **Chave própria**, guardada nas Chaves do macOS e separada da chave de Decisões.
+- O que vai ao vivo: **Voz**, **Tela** ou os dois.
+- **Permitir o Modo Live:** vale só para o que está escolhido. Se você mudar o provedor, a credencial ou o que vai ao vivo, o Skyberga pede de novo. A permissão do Jev não vale aqui.
+
+Com uma sessão aberta, ligue o Modo Live no painel. `Esc` interrompe a fala, e **Parar** ou `Esc` duas vezes encerra tudo. Se o provedor falhar, o Live para e avisa, sem trocar de provedor nem de credencial.
+
+## Privacidade e segurança
+
+- **Apps protegidos:** nesses apps o Skyberga não lê a tela, não aponta e não age, em nenhum modo. A lista **Sempre protegidos** vem com o Mexerica e não pode ser editada. Em **Protegidos por você**, use **Adicionar app** para incluir outros.
+- **Campos de senha:** com um campo de senha em foco, o Skyberga não olha nem digita, e o Modo Live pausa.
+- **Uma conversa por vez:** se outra conversa já está usando o Skyberga neste Mac, ele não tira a vez dela.
+- **Sem troca silenciosa:** o Skyberga nunca troca de origem, provedor ou chave sem você escolher.
+
+## Para quem hospeda o servidor
+
+O Skyberga vem ligado no backend. Defina `MEXERICA_SKYBERGA_ENABLED=false` (ou `0`) para desligá-lo mesmo quando a pessoa o ligou no Desktop. As variáveis opcionais `MEXERICA_SKYBERGA_GEMINI_LIVE_API_KEY` e `MEXERICA_SKYBERGA_OPENAI_REALTIME_API_KEY` são as credenciais do servidor para criar as sessões temporárias do Modo Live.

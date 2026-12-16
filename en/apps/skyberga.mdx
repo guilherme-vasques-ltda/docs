@@ -1,0 +1,89 @@
+---
+title: "Skyberga: on-screen help on your Mac"
+sidebarTitle: "Skyberga"
+description: "Use Skyberga in Mexerica Desktop for macOS: point at your screen and ask, see where to click and, if you allow it, let it act for you on your Mac."
+---
+
+Skyberga shows on your screen where to click and, if you allow it, acts for you on this Mac. It appears as a floating panel over your apps and talks to the active Mexerica conversation. You are always in control.
+
+## Requirements
+
+- Mexerica Desktop on **macOS**. Skyberga does not appear on Windows or Linux.
+- A Mexerica server with Skyberga turned on. It is on by default.
+- For **Live mode**, the **Microphone** and **Screen Recording** permissions for Mexerica in **System Settings › Privacy & Security**.
+
+## Turn it on or off
+
+Open **Settings › Skyberga** in Desktop. The **Use Skyberga on this Mac** switch turns on the floating panel and the pointing shortcut. Your choice is saved for your account on this Mac.
+
+Even when it is on, Skyberga only starts a session when you ask: with the **Skyberga** button beside the conversation or with the pointing shortcut.
+
+The same page also has:
+
+- **Allow the modes that act:** off by default. When it is off, Skyberga only shows.
+- **Listen while you point:** with the shortcut held, what you say becomes the text of the question. Nothing is sent before you check it.
+- **Shortcuts:** **Point and Ask** (default `⌃⇧`, hold) and **Bring focus to Skyberga** (default `⌃⇧Space`). **Stop everything** is always `Esc` twice, from any app, and cannot be changed.
+
+## Modes
+
+Every session starts in **Show me**. The other two modes are only available with **Allow the modes that act** turned on, and you pick one in each session.
+
+| Mode | What it does |
+| --- | --- |
+| **Show me** | Points at the next step. You do it. |
+| **Background** | Acts in the chosen window without moving your mouse or taking your keyboard. You can keep working elsewhere. |
+| **Act** | Moves the mouse and types for you. Move the mouse or type to take over. |
+
+Before each action, the panel shows an approval request with the app, window, target and action. Choose **Approve once** or **Decline**. Nothing happens without your yes. After the action, Skyberga checks the result and tells you when it could not confirm what changed.
+
+To stop at any time, click **Stop** or press `Esc` twice. A paused session never resumes on its own.
+
+## Point and Ask
+
+1. Hold the **Point and Ask** shortcut and point at what you want to ask about.
+2. Shift+click to pin more targets, up to five, or drag to crop an area.
+3. Release the keys, check the crop, and type or say your question.
+
+The crop only goes to the active conversation after you confirm it. The answer appears in the **Answer from Skyberga** card, with **Copy**, **Paste into the app** and **Open in the conversation**.
+
+## Quick decisions (Jev)
+
+When the screen has similar targets, Skyberga can ask Jev to break the tie. Jev can ask for more care or abstain, but never allow what is forbidden.
+
+In **Settings › Skyberga › Quick decisions (Jev)**, choose a source:
+
+- **Mexerica Cloud**, with this month's spending shown on the page.
+- **TypeSafe**, with your own key.
+- **OpenRouter**, with your own key and the **Jev (TypeSafe)** or **Gemini Decision 2** model.
+- **Gemini Decisions**, with a Google AI Studio key.
+- **OpenAI Decisions**, with an OpenAI Platform key.
+
+If Mexerica already has a Gemini or OpenAI key saved, you can choose **Use the key already saved in Mexerica**. Subscription sign-ins (Antigravity or Codex) do not include the Decisions API.
+
+Your own keys are kept in the macOS Keychain. You type the key in a separate Mexerica window, and it never reaches the Bots or the chat. Use **Test connection** to check the chosen source.
+
+Jev receives nothing until you turn on **Send screen labels to Jev**. Only names of buttons and fields are sent, with personal data and secrets covered before they leave the Mac, and never what you typed. Without this permission, Skyberga decides only with what this Mac resolves. If the chosen source fails, Skyberga says so in the panel and carries on without Jev. It never switches sources on its own.
+
+## Live mode
+
+Live mode is a real-time voice conversation, with your screen sent at up to 1 frame per second, only when it changes.
+
+Set it up in **Settings › Skyberga**:
+
+- **Live provider:** **Gemini Live** or **OpenAI Realtime**.
+- **Live credential:** **Mexerica Cloud**, which issues a temporary credential, or **Own key**, kept in the macOS Keychain separately from the Decisions key.
+- What goes live: **Voice**, **Screen** or both.
+- **Allow Live mode:** covers only what is chosen. If you change the provider, the credential or what goes live, Skyberga asks again. The Jev permission does not count here.
+
+With a session open, turn Live mode on in the panel. `Esc` interrupts the speech, and **Stop** or `Esc` twice ends everything. If the provider fails, Live stops and tells you, without switching providers or credentials.
+
+## Privacy and safety
+
+- **Protected apps:** in these apps Skyberga does not read the screen, point or act, in any mode. The **Always protected** list comes with Mexerica and cannot be edited. Under **Protected by you**, use **Add app** to include others.
+- **Password fields:** with a password field in focus, Skyberga does not look or type, and Live mode pauses.
+- **One conversation at a time:** if another conversation is already using Skyberga on this Mac, it does not take that conversation's turn.
+- **No silent switching:** Skyberga never changes source, provider or key without your choice.
+
+## For self-hosters
+
+Skyberga is on by default in the backend. Set `MEXERICA_SKYBERGA_ENABLED=false` (or `0`) to turn it off even when a person turned it on in Desktop. The optional `MEXERICA_SKYBERGA_GEMINI_LIVE_API_KEY` and `MEXERICA_SKYBERGA_OPENAI_REALTIME_API_KEY` variables are the server credentials used to create temporary Live mode sessions.
