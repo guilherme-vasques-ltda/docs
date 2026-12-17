@@ -21,6 +21,8 @@ As ferramentas de reunião só aparecem para um Bot quando uma destas condiçõe
 
 Ao entrar, o Bot fixa um aviso no chat da chamada, no idioma da sua conta. O aviso diz que ele transcreve a reunião ao vivo, salva a transcrição no Drive de quem o convidou e não grava áudio nem vídeo. Também diz que qualquer pessoa pode pedir para ele sair.
 
+Quando o servidor suspende novas entradas para manutenção, o Bot não entra em novas chamadas e o pedido falha com a mensagem "Novas entradas em reuniões estão suspensas para manutenção." As chamadas em andamento continuam.
+
 A Tarefa da reunião não vê a conversa em que você fez o pedido. Diga no pedido o que o Bot deve fazer na chamada. O Bot pode mandar novas instruções para a Tarefa depois.
 
 ## O que o Bot faz durante a chamada
@@ -71,6 +73,7 @@ Em um servidor próprio, configure a conta Recall.ai do servidor no `.env` do ba
 | `RECALL_WEBHOOK_SECRET` | | Segredo de verificação (`whsec_...`) que assina os webhooks do Recall.ai. |
 | `RECALL_REGION` | `us-west-2` | Região da conta: `us-west-2`, `us-east-1`, `eu-central-1` ou `ap-northeast-1`. |
 | `RECALL_ALLOWED_TEAMS` | vazio | IDs de equipe separados por vírgula que podem usar a conta do servidor. Vazio não libera ninguém. Use `*` para liberar todas as equipes. |
+| `MEETING_NEW_JOINS_PAUSED` | desligado | Qualquer valor diferente de vazio, `false` ou `0` suspende novas entradas em reuniões, na conta do servidor e nas contas próprias dos espaços de trabalho. As chamadas em andamento continuam. O backend lê o valor ao iniciar. A receita `deploy/mexerica` vem com `true`: defina `false` em cada réplica do backend para liberar novas entradas. |
 | `RECALL_STT_PROVIDER` | `deepgram` | Provedor de transcrição em tempo real: `deepgram` ou `recallai`. O Deepgram exige uma chave Deepgram adicionada no painel do Recall.ai. |
 | `RECALL_DEEPGRAM_MODEL` | `nova-3` | Modelo de streaming do Deepgram. |
 | `RECALL_STT_LANGUAGE` | `multi` | Idioma padrão da transcrição. `multi` reconhece português e inglês misturados. Use um código como `pt-BR` para fixar um idioma. |

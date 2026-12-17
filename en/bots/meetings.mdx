@@ -21,6 +21,8 @@ Meeting tools only show up for a Bot when one of these is true:
 
 When it joins, the Bot pins a notice in the call chat, in your account's language. The notice says it transcribes the call live, saves the transcript to the inviter's Drive and records no audio or video. It also says anyone can ask it to leave.
 
+When the server pauses new joins for maintenance, the Bot cannot join new calls and the request fails with "New meeting joins are paused for maintenance." Calls already in progress continue.
+
 The meeting Task does not see the conversation where you made the request. Say in the request what the Bot should do in the call. The Bot can send the Task new instructions later.
 
 ## What the Bot does during the call
@@ -71,6 +73,7 @@ On your own server, set the server's Recall.ai account in the backend `.env`. Wi
 | `RECALL_WEBHOOK_SECRET` | | Verification secret (`whsec_...`) that signs Recall.ai webhooks. |
 | `RECALL_REGION` | `us-west-2` | Account region: `us-west-2`, `us-east-1`, `eu-central-1` or `ap-northeast-1`. |
 | `RECALL_ALLOWED_TEAMS` | empty | Comma-separated team IDs allowed to use the server's account. Empty allows nobody. Use `*` to allow every team. |
+| `MEETING_NEW_JOINS_PAUSED` | off | Any value other than empty, `false` or `0` pauses new meeting joins, on the server's account and on workspaces' own accounts. Calls already in progress continue. The backend reads it at startup. The `deploy/mexerica` recipe ships it as `true`: set `false` on each backend replica to allow new joins. |
 | `RECALL_STT_PROVIDER` | `deepgram` | Real-time transcription provider: `deepgram` or `recallai`. Deepgram needs a Deepgram key added in the Recall.ai dashboard. |
 | `RECALL_DEEPGRAM_MODEL` | `nova-3` | Deepgram streaming model. |
 | `RECALL_STT_LANGUAGE` | `multi` | Default transcription language. `multi` handles mixed Portuguese and English. Use a code such as `pt-BR` to pin one language. |
