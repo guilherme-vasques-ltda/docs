@@ -74,3 +74,44 @@ Every TUI action also exists as a command without an interface, and `--json` pri
 - To stop, use `systemctl --user disable --now mexerica-agent.service` on Linux or `launchctl bootout gui/$(id -u)/computer.mexerica.agent` on macOS.
 - On a Mac with a display, `agent` can also serve the computer's screen to Desktop and iPhone. Linux uses a shared Xvnc desktop; Windows only shares the screen through the Desktop app.
 - The command passes through the model-provider variables you already set (such as your own cloud keys or gateways), without showing them in logs. On a shared machine, use a dedicated, narrowly scoped key.
+
+## Global options
+
+These options work with every command:
+
+| Option | What it does |
+| :--- | :--- |
+| `--team TEAM` | Uses the given team (id or name). Without it, the CLI uses the team you used last. The `MEXERICA_TEAM` variable has the same effect. |
+| `--json` | Prints JSON instead of text, for scripts and other agents. |
+| `--account ACCOUNT` | Runs as a Mexerica Desktop account (its email, or its key from `auth list`) for this command only. |
+
+### Environment variables
+
+| Variable | What it does |
+| :--- | :--- |
+| `MEXERICA_API_URL` | The server the CLI connects to. It outranks the saved sign-in and the address saved on the Desktop sign-in screen. |
+| `MEXERICA_LOGIN_URL` | The browser sign-in page. Leave it unset unless it points at your own server. |
+| `MEXERICA_CLI_TOKEN` | An agent token used without saving it. |
+| `MEXERICA_JOIN_TOKEN` | A one-time token for `agent`, as an alternative to `--join`. |
+| `MEXERICA_TEAM` | The team to use, like `--team`. |
+
+The old names with the `NUPHOS_` prefix (for example, `NUPHOS_API_URL`) are still accepted. When both are set, the `MEXERICA_` name wins.
+
+## TUI shortcuts
+
+| Key or command | Action |
+| :--- | :--- |
+| `enter` | Send. |
+| `alt+enter` / `ctrl+j` | New line. |
+| `esc` | Stop the reply, or go back to the latest. |
+| `↑` / `↓`, mouse wheel | Scroll the conversation. |
+| `pgup` / `pgdn` | Scroll a page. |
+| `ctrl+\` | Switch to another agent. |
+| `y` / `n` | Answer a command waiting for approval. |
+| `/model` | Model and reasoning effort. |
+| `/full-access` | Toggle Full Access. New agents start with the last pick, or without Full Access when there is no saved choice. |
+| `/agents` | The team's runtimes: choose one, or press `l` to sign one in. |
+| `/team` | Switch team. |
+| `/new`, `/resume` | Start or continue an agent. |
+| `/archive` | Archive this agent and start a new one. |
+| `/logout`, `/quit` | Sign out, exit. |
