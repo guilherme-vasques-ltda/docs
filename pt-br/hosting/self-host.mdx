@@ -1,35 +1,39 @@
 ---
 title: "Auto-hospedagem"
 sidebarTitle: "Auto-hospedagem"
-description: "Como rodar o servidor do Mexerica Power em sua própria infraestrutura Ubuntu com Docker Compose e túnel da Cloudflare."
+description: "Rode o servidor do Mexerica Power na sua própria infraestrutura Ubuntu com Docker Compose, Redis, Cloudflare Tunnel e backup."
 ---
 
-O Mexerica Power é open source (Apache-2.0) e pode ser hospedado integralmente na sua própria infraestrutura, sem depender de servidores de terceiros.
+O Mexerica Power é aberto (Apache-2.0) e pode ser hospedado integralmente na sua própria infraestrutura, sem depender de servidores de terceiros.
 
-## Arquitetura recomendada
+## Estrutura recomendada
 
 O repositório traz duas camadas complementares:
 
 1. **Base de desenvolvimento (`deploy/compose/`):** pilha completa com Docker Compose.
-2. **Receita de produção da Mexerica (`deploy/mexerica/`):** ajustes específicos para rodar em uma máquina Ubuntu com **contêineres sem root**, **Redis**, perfil de produção e exposição segura pela **Cloudflare Tunnel** (sem abrir portas diretas do servidor para a internet).
+2. **Receita de produção (`deploy/mexerica/`):** preparada para uma máquina Ubuntu com **contêineres sem root**, **Redis**, perfil de produção e exposição pela **Cloudflare Tunnel**, sem abrir portas do servidor diretamente para a internet.
 
 ## Principais arquivos em `deploy/mexerica/`
 
-| Arquivo | Finalidade |
+| Arquivo | Para que serve |
 | :--- | :--- |
-| `docker-compose.override.yml` | Ativa o perfil de produção, Redis, reinício automático pós-boot, e-mail, conectores e túnel. |
-| `env.exemplo` | Modelo das variáveis adicionais que entram no seu `.env` local (nunca commite o `.env` real). |
-| `cloudflared/config.example.yml` | Modelo de roteamento do túnel da Cloudflare sem credenciais. |
-| `producao.md` | Passo a passo seguro para migrar uma instância do perfil de desenvolvimento para produção, com plano de reversão. |
-| `arquivos-r2.md` e `arquivos-r2.sh` | Migração opcional de arquivos e skills entre armazenamento local (RustFS) e Cloudflare R2. |
-| `backup/README.md` | Rotina de backup cifrado enviado a um bucket compatível com S3 e ensaio de restauração. |
+| `docker-compose.override.yml` | Ativa o perfil de produção, Redis, reinício após o boot, e-mail, conectores e túnel. |
+| `env.exemplo` | Modelo das variáveis adicionais que entram no seu `.env` local (nunca faça commit do `.env` real). |
+| `cloudflared/config.example.yml` | Modelo de roteamento do túnel da Cloudflare, sem credenciais. |
+| `producao.md` | Passo a passo para migrar de desenvolvimento para produção, com plano de reversão. |
+| `arquivos-r2.md` e `arquivos-r2.sh` | Migração opcional de arquivos e skills entre o armazenamento local e o Cloudflare R2. |
+| `backup/README.md` | Rotina de backup cifrado para um bucket compatível com S3 e teste de restauração. |
+| `README.md` | Visão geral da receita e o que conferir antes de expor o servidor. |
+
+As variáveis de ambiente do Mexerica usam o prefixo `MEXERICA_` e estão listadas, com descrição, em `deploy/mexerica/env.exemplo`.
 
 ## Variáveis e cuidados essenciais
 
-- **Endereço público explícito:** o `docker-compose.override.yml` exige a variável `NUPHOS_PUBLIC_BACKEND_URL` configurada no `.env` com o endereço público do seu backend (por exemplo, `https://api.example.com`).
-- **Chave de criptografia de runtime:** ao migrar de desenvolvimento para produção, siga `producao.md` para preservar `OPENAB_RUNTIME_TOKEN_ENCRYPTION_KEY`; sem a mesma chave, credenciais de runtime já gravadas ficam ilegíveis.
-- **Segredos fora do Git:** guarde o arquivo `.env` e a credencial do túnel em um cofre de senhas e apenas no servidor.
+- **Endereço público explícito:** o `docker-compose.override.yml` exige `MEXERICA_PUBLIC_BACKEND_URL` no `.env`, com o endereço público do seu backend (por exemplo, `https://api.example.com`).
+- **Chave de criptografia do runtime:** ao migrar de desenvolvimento para produção, siga `producao.md` para preservar a chave de criptografia de runtime; sem a mesma chave, credenciais de runtime já gravadas ficam ilegíveis.
+- **Segredos fora do Git:** guarde o `.env`, a chave de criptografia e a credencial do túnel num cofre de senhas e apenas no servidor.
+- **Recursos opcionais:** Drive e armazenamento compartilhado, Cofre, conectores e outras funções dependem das variáveis e das composições adicionais descritas em `deploy/mexerica/` e `env.exemplo`. Ligue uma função por vez, depois de conferir o que está habilitado.
 
 <Warning>
-  A receita base não ativa backups automaticamente. Antes de colocar dados reais de produção, configure a rotina em `deploy/mexerica/backup/README.md` e realize ao menos um teste completo de restauração.
+  A receita base não ativa backups automaticamente. Antes de guardar dados reais de produção, configure a rotina em `deploy/mexerica/backup/README.md` e faça ao menos um teste completo de restauração.
 </Warning>
