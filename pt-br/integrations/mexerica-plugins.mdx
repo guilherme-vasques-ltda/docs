@@ -1,35 +1,53 @@
 ---
-title: "Mexerica Plugins e MCP"
-sidebarTitle: "Mexerica Plugins e MCP"
-description: "Conecte serviços externos pelo catálogo Mexerica Plugins ou cadastre servidores MCP próprios com controle bot por bot."
+title: "Conectores: Mexerica Plugins e MCP"
+sidebarTitle: "Conectores e Mexerica Plugins"
+description: "Conecte serviços pelo catálogo Mexerica Plugins ou cadastre servidores MCP próprios, com acesso controlado Bot por Bot."
 ---
 
-Para que seus Bots interajam com as ferramentas da empresa sem espalhar chaves de API nas máquinas de cada pessoa, o Mexerica unifica integrações em dois caminhos: **Mexerica Plugins** e **servidores MCP**.
+Para que os Bots usem as ferramentas da empresa sem espalhar chaves de API pelas máquinas de cada pessoa, o Mexerica reúne as integrações em **Conectores**, com dois caminhos: **Mexerica Plugins** e **servidores MCP** próprios. Você abre **Conectores** pela barra lateral ou pelas Configurações da equipe.
 
 ## Mexerica Plugins
 
-O catálogo **Mexerica Plugins** reúne conectores gerenciados para ferramentas de engenharia, produto e operação — como **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, provedores de nuvem e bancos de dados.
+O catálogo **Mexerica Plugins** reúne conectores gerenciados para ferramentas de engenharia, produto e operação — como **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, provedores de nuvem, bancos de dados e contas **Google** (Gmail e Agenda).
 
-- **Conecte uma vez, sincronize na equipe:** um administrador autoriza a conexão no painel de **Conectores** e escolhe quais Bots podem utilizá-la.
-- **Múltiplas conexões do mesmo serviço:** você pode manter mais de uma conta ou organização do mesmo serviço (por exemplo, dois workspaces do Linear ou duas organizações do GitHub), cada uma com nome próprio e liberação independente por Bot.
-- **Separação entre equipe e pessoal:** contas compartilhadas ficam no escopo da equipe, enquanto credenciais individuais ficam separadas na sua área pessoal.
-
-## Servidores MCP customizados
-
-Quando sua equipe usa uma ferramenta interna ou um serviço fora do catálogo, você pode cadastrar qualquer servidor **MCP (Model Context Protocol)** diretamente em **Conectores**:
+### Conectar um serviço
 
 <Steps>
-  <Step title="Abra Conectores na barra lateral">
-    Acesse a aba de conectores da sua equipe (ou a aba pessoal, para uso individual).
+  <Step title="Abra Conectores">
+    Escolha o escopo: a equipe (a conexão fica disponível para os Bots liberados) ou a sua área pessoal (só você usa).
   </Step>
-  <Step title="Cadastre o servidor MCP">
-    Informe o endereço ou comando do servidor MCP e configure os cabeçalhos ou credenciais necessários.
+  <Step title="Escolha o serviço e autorize">
+    Entre com a conta do serviço ou informe a chave de API pedida. O serviço mostra as permissões que concede; leia antes de confirmar.
   </Step>
-  <Step title="Libere bot por bot">
-    Escolha exatamente quais Bots ou conversas podem chamar as ferramentas expostas por esse servidor.
+  <Step title="Dê um nome à conexão">
+    Use um nome curto que identifique a conta ou a organização, por exemplo “Loja Bling” ou “GitHub da empresa”. Você pode manter mais de uma conexão do mesmo serviço, cada uma com nome e liberação próprios.
+  </Step>
+  <Step title="Libere para os Bots">
+    Escolha exatamente quais Bots podem usar aquela conexão. Um Bot novo começa sem acesso.
   </Step>
 </Steps>
 
+### O que controlar
+
+- **Acesso por Bot:** só os Bots liberados enxergam as ferramentas daquela conexão. Você pode mudar a liberação a qualquer momento.
+- **Equipe x pessoal:** conexões da equipe ficam no escopo da equipe; conexões pessoais ficam separadas na sua área e não aparecem para outras pessoas.
+- **Permissões do serviço:** o que o Bot consegue fazer é o que a conta autorizou no serviço. Aplique o menor privilégio: escolha contas e escopos adequados ao trabalho.
+- **Revogar ou remover:** remover uma conexão apaga a credencial guardada no Mexerica e corta o acesso dos Bots. Para invalidar o acesso no próprio serviço, revogue também nas configurações dele.
+
 <Tip>
-  Aplique sempre o princípio do menor privilégio: dê ao Bot de produto acesso apenas ao Linear e ao Notion, e ao Bot de engenharia acesso apenas aos repositórios e ferramentas de código que ele realmente precisa.
+  Dê ao Bot de produto acesso só ao Linear e ao Notion, e ao Bot de engenharia só aos repositórios e ferramentas de código que ele realmente precisa.
 </Tip>
+
+## Servidores MCP
+
+Quando a equipe usa uma ferramenta interna ou um serviço fora do catálogo, cadastre qualquer servidor **MCP (Model Context Protocol)** em **Conectores**:
+
+1. Informe o endereço remoto ou o comando local do servidor e os cabeçalhos ou credenciais necessários.
+2. Escolha o escopo: equipe ou pessoal.
+3. Libere exatamente quais Bots podem chamar as ferramentas expostas por esse servidor.
+
+O servidor pode exigir credenciais próprias; elas ficam guardadas no Mexerica e não aparecem no chat nem nas instruções dos Bots.
+
+<Note>
+  O catálogo e os conectores disponíveis dependem do servidor. Em uma instalação auto-hospedada, o operador escolhe quais conexões e provedores habilita.
+</Note>
