@@ -1,0 +1,40 @@
+---
+title: "Loops"
+sidebarTitle: "Loops"
+description: "Let a Bot check back on a matter later, follow what is still open and see what each Loop costs."
+---
+
+A **Loop** is a check a Bot schedules on itself when it must come back to something later — waiting for a pull request review, a deployment to finish or a reply to arrive.
+
+The Bot creates the Loop during a conversation. You do not configure anything: when the work depends on something that has not happened yet, it schedules the check with a reason, what to check and a deadline.
+
+## How it works
+
+- Each check wakes the original conversation with the reason and what to check.
+- If the matter is not settled yet, the next check is scheduled with growing waits: **15 minutes**, then **1 hour**, **4 hours** and then daily, until the check limit or the Loop deadline.
+- Once the matter is settled, the Bot resolves the Loop. A check turn cannot start new Loops.
+- From the Loops list you can **pause**, **resume** or **remove** a Loop. Removing cannot be undone.
+
+## The Loops panel
+
+The panel shows this person's Loops in the team and this week's spending:
+
+- **Open loops**, **spent this week** in tokens and **possibly forgotten**.
+- The Bots that spent the most this week.
+- Each Loop shows the Bot, the reason, what will be checked, how many checks ran and the limit, the next check, the deadline and this week's and total spending.
+
+A Loop can be:
+
+| State | Meaning |
+| :--- | :--- |
+| **Active** | It will check again at the scheduled time. |
+| **Paused** | It does not check while paused; you can resume it. |
+| **Settled** | The expected matter was settled and the Bot resolved the Loop. |
+| **Gave up** | Checks ran out or the deadline passed without resolution. |
+| **Removed** | You or the Bot cancelled the Loop. |
+
+Finished Loops remain in the list for a while so you can see what happened.
+
+<Note>
+  Loops depend on the server announcing the feature. On an older server the panel and the Loop tools do not appear.
+</Note>
