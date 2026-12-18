@@ -1,37 +1,60 @@
 ---
 title: "Security & permissions"
 sidebarTitle: "Security & permissions"
-description: "Authentication, team roles, high-risk action approvals, licensing, and private vulnerability reporting."
+description: "Understand sign-in, two-factor authentication, team roles, action approvals, the Vault, data privacy and how to report a vulnerability."
 ---
 
-Mexerica Power layers authentication, team roles, connector scopes, and action approvals so teams can adopt AI agents with clear boundaries.
+Mexerica layers security so teams can use AI agents with clear visibility and limits.
 
 ## Authentication
 
-- **Email code sign-in:** passwordless login using a one-time code sent to the account email address.
-- **Google OAuth:** system-browser authentication across Desktop, iOS, Android, and CLI, passing only a one-time delivery code back to the client.
-- **CLI and agent tokens:** every terminal login and agent token is listed on the server and can be revoked individually.
+- **Email code:** passwordless sign-in with a temporary 6-digit code sent to the account's email address.
+- **Google and Apple:** authentication in the system browser; the app only receives a one-time delivery code. On iPhone, the login callback uses the `mexerica://` link.
+- **Account password:** when the account has a password, the Android app offers sign-in with email and password.
+- **Two-factor authentication:** you can protect the account with an authenticator app and recovery codes; on iPhone, passkeys are supported.
+- **Sessions and tokens:** every CLI login, agent token and connected device appears in the access list and can be revoked individually without signing the others out.
 
-## Team roles and connector scopes
+## Roles and scopes
 
-Every resource belongs to a **Team** with distinct member roles:
+Every resource lives inside a **Team**, with three roles:
 
-- **Admin:** manages members, team settings, and shared connectors.
-- **Editor:** creates and operates Bots, tasks, and workflows using granted access.
-- **Viewer:** follows conversations and outputs without modifying critical settings.
+- **Administrator:** manages members, team settings and shared connectors.
+- **Editor:** creates and operates Bots, tasks and workflows with the granted access.
+- **Viewer:** follows conversations and results without changing critical settings.
 
-Connectors can live at the **team** level or as a **personal** account, and each Bot only accesses connections explicitly enabled for it.
+Connectors can be configured at the **team** level or as a **personal** account, and each Bot only gets access to the connections enabled for it. Personal connections remain private to the owner.
 
-## Auto mode vs. Full access
+## Approvals and Full access
 
-- **Auto mode (default):** before executing potentially destructive or high-risk actions, the Bot pauses and sends an approval request to your **Inbox**.
-- **Full access:** per-conversation/Bot toggle that allows execution without step-by-step confirmation — use only in tightly scoped environments.
+- **Auto mode (default):** before executing higher-risk or potentially destructive actions, the Bot pauses and asks for approval in the conversation itself or in the **Inbox**. The controls let you **Approve**, **Decline**, **Stop** and **Continue**.
+- **Full access:** a per-conversation/Bot option that runs without asking for confirmation step by step. Use it only when the machine and access are well bounded.
+- Tools and permissions can be granted one by one per Bot. Not every action a runtime can take is covered by an approval: review what you allow.
+
+## Vault
+
+The **Vault** keeps secrets encrypted on your own devices. The server stores only encrypted data and can never open an item. Bots use a secret by name, and tool output shows `[vault:NAME]` instead of the value.
+
+- Adding a new device needs approval from a device already in the Vault, checking a code.
+- A Vault password lets you open the Vault on a new device without relying on another device.
+- Removing a device re-keys your private notes; what that device already read stays with it. If it was lost or stolen, also end its sessions in **Signed-in devices**.
+
+## Reporting a problem from chat
+
+On the hosted server, you can report a problem straight from a conversation. Before the report card appears, the server masks secrets and obvious personal data such as emails, phone numbers, tax ids, card numbers and credentials in links. A screenshot attachment is kept only until the report is sent, and you can add a follow-up to your own report later. Support reports may go to an external tracker configured by the operator.
+
+## Data, privacy and deletion
+
+- **Know what is kept:** memories, channel notebooks and documents can be viewed, corrected, paused or forgotten in **Settings → Memories** and in the corresponding areas.
+- **Export:** administrators can export the team's data as a ZIP package.
+- **Team deletion:** when you delete a team, access and connections start being removed immediately and the remaining data is kept for 30 days for recovery or export before being permanently destroyed.
+- **Account deletion:** the account and associated personal data are deleted within 30 days; records required by law or held by the team may be retained where necessary.
+- See the [privacy policy](https://www.mexerica.app/privacy) for how the Mexerica team handles data.
 
 ## License and vulnerability reporting
 
-- Mexerica Power source code is licensed under **Apache-2.0** (the brand logo and app icons remain all-rights-reserved as detailed in `brand/LICENCA-DA-ARTE.md`).
+- Mexerica Power source code is licensed under **Apache-2.0**; the brand, logo and icons have their own license in `brand/LICENCA-DA-ARTE.md`.
 - Contributions follow **DCO 1.1** sign-off.
 
 <Warning>
-  Found a security issue? **Do not open a public GitHub issue.** Follow `SECURITY.md` in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) to submit a private report.
+  Found a security issue? **Do not open a public issue.** Follow the instructions in `SECURITY.md` in the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository to send a private report.
 </Warning>

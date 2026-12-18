@@ -1,26 +1,36 @@
 ---
 title: "Automations & triggers"
 sidebarTitle: "Automations & triggers"
-description: "Schedule recurring routines and trigger Bots via webhooks using the Automations Calendar."
+description: "Schedule routines, fire Bots from webhooks or connected-account events and follow everything in the Automations Calendar."
 ---
 
-**Automations** (shown as **Triggers** in the app) let a Bot execute recurring or event-driven work without waiting for a manual prompt.
+**Automations** (the **triggers**) let a Bot do work without you typing a message at that moment. You create and manage triggers on the automations page and follow what is about to run in the **Automations Calendar**.
 
 ## Trigger types
 
-- **Scheduled (time-based):** runs a Bot on a recurring schedule — for example, triaging open pull requests each morning, reviewing observability alerts, or checking overdue issues in Linear.
-- **Webhook:** wakes a Bot automatically when an external system sends an HTTP notification to the trigger endpoint.
+- **Scheduled:** runs a Bot on a recurring schedule, with a schedule expression and time zone — for example, reviewing open pull requests in the morning, consolidating alerts or checking overdue tasks.
+- **Webhook:** wakes a Bot when an external service sends an HTTP notification to the trigger URL. The trigger has a webhook secret and may filter the payload; it also honors a minimum interval between fires to avoid floods.
+- **Connected-account event:** when the team has a connected email or calendar account, a trigger can wake on each new message or when an event starts. Filter rules decide which events start a turn.
+
+## How a fire reaches the Bot
+
+- The fire can land in an existing conversation or create a new conversation tagged as created by automation.
+- The trigger text is delivered as a message for the Bot to act on. A simple **reminder** without a Bot only records the message in the conversation at the scheduled time, without starting an agent turn or calling a model.
+- Each trigger can be switched on and off, edited and deleted. History keeps who created or changed each trigger.
+- A scheduled run that did not happen (for example, with the computer off) appears as missed. Anomalies from recent runs are also visible so you can check what happened.
+- Scheduled triggers depend on the server scheduler; webhooks work without it.
 
 ## Automations Calendar
 
-Click the calendar icon in the left sidebar to open the **Automations Calendar**, where you can monitor:
+The calendar icon opens the **Automations Calendar** with month, week and day views. It gathers:
 
-- Recent completed runs.
-- Upcoming scheduled triggers.
-- Paused triggers or missed schedules (for instance, when the assigned computer was offline).
+- automation runs and upcoming times;
+- upcoming **Loop** checks;
+- reminders;
+- personal tasks, when the area is on.
 
-Each trigger starts a new turn in the target conversation — or creates a conversation tagged as created by automation. Plain reminders without a Bot post a note in the chat without starting an agent turn.
+You can filter by source (team, personal or each source) and hide layers to see only what matters.
 
 <Note>
-  For routines that must run reliably on schedule without keeping your laptop open, attach the Bot to a runtime on an always-on server.
+  For routines that must always run on time without your laptop open, keep the Bot on a server runtime or a Box. See also **Loops** for checks the Bot schedules on itself while waiting for something.
 </Note>
