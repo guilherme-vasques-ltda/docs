@@ -1,0 +1,61 @@
+---
+title: "Cofre"
+sidebarTitle: "Cofre"
+description: "Guarde segredos cifrados nos seus próprios aparelhos, compartilhe itens com os seus Bots e recupere ou remova um aparelho do Cofre."
+---
+
+O **Cofre** guarda seus segredos — tokens, chaves de API, senhas — cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Bots usam um item pelo nome, e o valor aparece mascarado como `[vault:NAME]` quando o agente o usa.
+
+O Cofre fica em **Configurações → Cofre**.
+
+## Adicionar um aparelho
+
+1. Abra **Configurações → Cofre** no computador.
+2. Clique em **Adicionar este computador**.
+3. O primeiro aparelho do Cofre é confiado assim que você o adiciona. Os próximos esperam aprovação: abra o Cofre em um aparelho que já está no cofre, confira se os dois mostram o mesmo código e aprove.
+4. Ao remover um aparelho, os demais deixam de confiar nele quando abrirem o Cofre. Se ele foi perdido ou roubado, encerre também as sessões dele em **Dispositivos conectados**.
+
+## Senha do Cofre
+
+Em **Configurações → Cofre**, você pode criar uma **senha do Cofre** para abrir o Cofre em um aparelho novo sem depender de outro aparelho do cofre.
+
+- Escolha uma senha que só você conheça, ou use uma chave gerada (mais segura) e guarde-a em um gerenciador de senhas ou no papel. O servidor nunca vê a senha nem a chave.
+- Em um aparelho novo, digite a senha do Cofre para abrir o Cofre.
+- É possível trocar a senha. Se alguém pode ter visto a senha antiga, troque-a e remova os aparelhos que não reconhece.
+
+## Itens
+
+Em **Itens**, dê um nome e um valor ao segredo e escolha com quem compartilhar.
+
+- O valor é cifrado neste computador antes de sair dele.
+- Salvar um item com o mesmo nome substitui o valor.
+- Na lista, use **Mostrar** e **Ocultar** para conferir um valor.
+- **Excluir** apaga o item de todos os aparelhos e não pode ser desfeito.
+- Um segredo enviado direto no chat é visto pela IA. Para que os Bots usem o segredo sem conhecê-lo, guarde-o no Cofre e mande o agente usá-lo pelo nome.
+
+## Usar com Bots e runtimes
+
+- Os Bots precisam de acesso ao item no computador onde rodam.
+- Um runtime Claude Code pode ser conectado com um token do Cofre: o runtime lê o item do Cofre a cada início. Use **Adicionar ao Cofre…** para guardar o token e depois escolhe-lo no seletor.
+- O agente confere o valor pelo nome; a saída das ferramentas mostra `[vault:NAME]` no lugar do segredo.
+
+## Pela CLI
+
+```bash
+mexerica vault enroll                  # adiciona o aparelho ao Cofre
+mexerica vault devices                 # lista os aparelhos
+mexerica vault list                    # lista os itens
+mexerica vault set                    # grava um valor lido da entrada padrão
+mexerica vault get NOME                # mostra um item
+mexerica vault rm NOME                 # apaga um item
+```
+
+## Se perder os aparelhos
+
+Se um aparelho saiu do Cofre, os itens anteriores continuam guardados, mas não abrem mais nele: adicione o aparelho de novo para usar o Cofre ali.
+
+Se não sobrou nenhum aparelho no Cofre, é possível começar um **Cofre novo e vazio** depois de confirmar de novo quem você é. O Cofre novo não decifra itens do antigo; quem tiver a senha do Cofre pode abrir o Cofre em um aparelho novo.
+
+<Warning>
+  Sem nenhum aparelho do Cofre e sem a senha do Cofre, os itens antigos não podem ser recuperados. Guarde a senha ou a chave gerada em um lugar seguro.
+</Warning>

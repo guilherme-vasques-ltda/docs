@@ -1,0 +1,62 @@
+---
+title: "Memórias"
+sidebarTitle: "Memórias"
+description: "Veja, corrija, pause e esqueça o que os Bots podem lembrar sobre você, sua equipe, seus Bots e seus canais."
+---
+
+Em **Configurações → Memórias**, você vê o que o agente pode consultar e escolhe o que guardar. A memória ajuda os Bots a lembrarem decisões e preferências entre tarefas, mas integra o contexto enviado ao modelo — vale revisar o que fica guardado.
+
+## Escopos
+
+| Aba | O que guarda |
+| :--- | :--- |
+| **Pessoal** | Fatos sobre você dentro da equipe selecionada. Uma nova equipe começa com um conjunto separado. |
+| **Equipe** | Fatos compartilhados e **Playbooks** da equipe. O agente deve verificar a vigência antes usar um registro. |
+| **Cadernos** | Notas dos **Bots** (do bot e do dono, privadas ao dono) e dos **canais** internos (decisões, resumos, prazos, responsáveis e pendências). |
+| **Revisões** | Sugestões da revisão periódica das memórias pessoais (começa desligada). |
+| **Métodos** | Playbooks e procedimentos que podem virar uma Skill pessoal depois de confirmados. |
+| **Preferências** | Pausa, bloqueio de fontes, tarefas temporárias e a própria revisão periódica. |
+
+## Busca automática nas tarefas privadas
+
+Cada registro da memória pessoal tem um controle de **busca automática em tarefas privadas**:
+
+- **Somente na busca** é o padrão: o registro só é usado quando o agente o consulta.
+- **Quando for relevante** permite que o agente o traga sozinho quando a pergunta combinar com o conteúdo.
+- **Incluir no meu perfil** mantém fatos selecionados junto das tarefas privadas elegíveis.
+
+Ao corrigir ou remover um registro, o uso automático é desfeito; para voltar a usá-lo, você precisa escolher de novo.
+
+## Corrigir, pausar e esquecer
+
+- Abra um fato para conferir sua origem, histórico e validade. Ao **corrigir**, o servidor guarda as versões anteriores e desliga a seleção automática daquele fato.
+- Marque um fato como **incorreto** para tirá-lo da recuperação; uma **validade** vencida tem o mesmo efeito.
+- Em **Preferências**, **Pausar memória pessoal** interrompe a memória naquela equipe, e **tarefas temporárias** impedem que uma tarefa específica use memória.
+- **Bloquear uma fonte** exclui da busca os fatos e Playbooks com qualquer caso daquela origem. O bloqueio é individual.
+- **Esquecer** retira um item de forma reversível; em um caderno, ele vai para **Esquecidos**. **Apagar para sempre** remove o texto, as revisões e as referências derivadas.
+- Uma informação já compartilhada com outras pessoas precisa ser corrigida ou retirada no escopo compartilhado.
+
+## Cadernos de canais
+
+Cadernos de canais guardam decisões, resumos, prazos, responsáveis e pendências de um canal interno. Uma pessoa com permissão de escrita registra os dados, e o servidor recusa textos com sinais de credenciais.
+
+- O bot só consulta o caderno do canal interno que originou aquele turno, e uma pessoa que entra depois não recebe o histórico anterior à sua entrada.
+- Se o público do canal mudar, o autor ou dono do canal com permissão de escrita pode usar **Compartilhar com os membros atuais**, conferindo a quantidade de leitores, inclusive bots.
+- Em canais com convidados externos, bots públicos ou bots cujo dono não participe do canal, o caderno inteiro fica indisponível.
+
+## Revisões e métodos
+
+- A **revisão periódica** começa desligada. Quando ligada, o servidor procura duplicatas, fatos vencidos ou em desuso, divergências e correções repetidas nas tarefas privadas e mostra as evidências em **Revisões**. Só você aplica uma correção, retira um item ou propõe um método.
+- Em **Métodos**, um Playbook ativo ou procedimento recorrente pode virar uma Skill pessoal. Copie as etapas e use o procedimento em três tarefas privadas distintas, conferindo o resultado; o servidor exige a confirmação manual em cada uma antes de aprovar a busca privada.
+- Uma Skill pessoal de método guarda só a referência à versão vigente; o texto privado não entra no pacote.
+
+## Privacidade
+
+- A memória pessoal só vale para tarefas privadas suas abertas pelo app. Canais, tarefas compartilhadas, webhooks, automações e origens externas têm regras próprias e ficam sem ela.
+- Uma automação individual ativa do dono pode consultar a memória da equipe, sem acesso à memória pessoal e sem gravar aprendizados.
+- Uma lembrança nunca aprova despesas, publicações ou ações externas.
+- O esquecimento vale para novas consultas; conversas, documentos, textos já enviados ao modelo e backups anteriores têm o próprio ciclo.
+
+<Note>
+  Cada aba depende de o servidor anunciar o recurso. Em servidor antigo, a página mostra apenas o que já suporta.
+</Note>
