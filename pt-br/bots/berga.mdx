@@ -4,7 +4,7 @@ sidebarTitle: "Berga e Torre de controle"
 description: "Peça um resultado ao Berga no Desktop e acompanhe na Torre de controle as tarefas que ele distribui entre os Bots especialistas."
 ---
 
-O **Berga** fica fixo no topo da lista de Bots no Mexerica Desktop, no iPhone e no Android. No Desktop, ele também aparece na barra de ícones, acima da Torre de controle. Você diz o resultado que quer obter, e o Berga divide o trabalho em tarefas para os Bots especialistas da equipe. A **Torre de controle** mostra o andamento de tudo em um só lugar.
+O **Berga** fica fixo no topo da lista de Bots no Mexerica Desktop, no iPhone e no Android. Você diz o resultado que quer obter, e o Berga divide o trabalho em tarefas para os Bots especialistas da equipe. No Desktop, a **Torre de controle** mostra o andamento de tudo em um só lugar. Ela abre em um painel ao lado da conversa privada com o Berga, pelo botão **Torre de controle** dessa conversa. Você pode redimensionar, expandir, restaurar ou fechar o painel.
 
 Cada pessoa tem uma conversa privada com o Berga por equipe. Trocar de equipe troca o histórico, os especialistas disponíveis e as permissões. Um Bot que você já tenha chamado de Berga continua independente.
 
@@ -22,7 +22,7 @@ Para interromper, clique em **Parar pedido**. Nenhuma etapa nova começa, e as q
 
 ## O que a Torre de controle mostra
 
-A Torre reúne os pedidos e as tarefas que você já pode ver, as perguntas da Caixa de entrada e as aprovações pendentes. Cada tarefa delegada continua sob o Bot que a executa, na mesma sessão, e aparece uma vez dentro do pedido. O estado **Estado a confirmar** indica que faltam informações sobre a execução.
+A Torre reúne os pedidos e as tarefas que você já pode ver, as perguntas da Caixa de entrada e as aprovações pendentes. Cada linha mostra quem pediu e, nas suas linhas, o projeto e os pull requests. Cada tarefa delegada continua sob o Bot que a executa, na mesma sessão, e aparece uma vez dentro do pedido. O estado **Estado a confirmar** indica que faltam informações sobre a execução.
 
 Se uma etapa para sem relatar, o Berga tenta de novo uma vez. Se ela parar outra vez, a etapa fecha como falha e a Torre mostra o motivo. Uma ferramenta recusada aparece como falha na conversa, e as etapas que falharam também aparecem na **Caixa de entrada**.
 
@@ -50,7 +50,19 @@ Na Torre, **Tarefas paradas** lista as suas tarefas privadas que pararam sem exe
 - Com as verificações automáticas ligadas, você pode ativar as **Respostas automáticas limitadas** depois de confirmar o aviso de consentimento. Elas valem só para continuações simples ou novas tentativas de alta confiança. O servidor envia uma mensagem fixa e segura, nunca um texto escrito pela IA. Tarefas compartilhadas, delegadas ou com Acesso total continuam esperando sua revisão, e cada resposta fica registrada em **Atividade**.
 - Em **Regras**, clique em **Aprender das minhas tarefas** para o Berga sugerir regras a partir das suas mensagens dos últimos 30 dias em tarefas privadas. Cada sugestão mostra as citações de origem, e você escolhe **Ativar** ou **Dispensar**. O Berga nunca ativa uma regra sozinho. Você pode ter até 12 regras ativas por equipe e revogar qualquer uma.
 
-Em servidor próprio, `MEXERICA_BERGA_AUTOPILOT_SCHEDULER=false` e `MEXERICA_BERGA_AUTOPILOT_AUTO=false` desligam cada recurso para todo o servidor. A receita de deploy já vem com `MEXERICA_BERGA_AUTOPILOT_AUTO=false`.
+## Modo Diretor
+
+O **Modo Diretor** amplia as Tarefas paradas. Ele já vem ligado para cada membro, no modo **Só me contar**, e olha suas tarefas a cada 60 minutos. Na janela **Modo Diretor**, você pode mudar o intervalo em **Olhar a cada** (de 5 minutos a 1 dia) ou desligar o modo. O modo **Resolver sozinho quando puder** funciona como **Só me contar** por enquanto.
+
+- O Diretor considera as tarefas que você vê na Torre que estão paradas há pelo menos 3 minutos e tiveram atividade nos últimos 7 dias. Se nada mudou desde a última olhada, nenhum modelo é chamado.
+- A cada vez, ele toma no máximo uma decisão com modelo, e só para uma tarefa privada sua. O resultado é uma **Resposta sugerida**, e o envio depende de você.
+- O resto aparece no cartão **Resumo do Diretor**, na Torre, com até 5 itens. O cartão respeita o horário de silêncio, o modo **Foco** e o limite diário de avisos (3 por padrão).
+- Em **Modelos**, o padrão é **Igual ao Berga**, com até 3 reservas para quando um modelo atinge o limite. O Diretor chama o modelo no máximo 12 vezes por dia por padrão.
+- O Diretor nunca age sozinho: ele não faz o trabalho, não arquiva, não para, não apaga nem inicia tarefas, e não responde a pedidos de permissão.
+
+Você também pode pedir ao Berga, na conversa privada, para ver ou mudar os ajustes do Diretor e para listar, ensinar ou editar lições. O Berga mostra o antes e o depois de cada mudança, e tudo aparece em **Atividade**.
+
+Em servidor próprio, `MEXERICA_BERGA_AUTOPILOT_SCHEDULER=false`, `MEXERICA_BERGA_AUTOPILOT_AUTO=false` e `MEXERICA_BERGA_DIRECTOR=false` desligam cada recurso para todo o servidor. A receita de deploy já vem com `MEXERICA_BERGA_AUTOPILOT_AUTO=false` e `MEXERICA_BERGA_DIRECTOR=true`.
 
 ## Regras e limites
 

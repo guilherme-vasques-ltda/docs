@@ -4,7 +4,7 @@ sidebarTitle: "Berga and Control tower"
 description: "Ask Berga for an outcome in the Desktop and follow the tasks it hands to specialist Bots in the Control tower."
 ---
 
-**Berga** is pinned at the top of the Bots list in the Mexerica Desktop, on iPhone and on Android. In the Desktop, it also appears on the icon rail, above the Control tower. You describe the outcome you want, and Berga splits the work into tasks for your team's specialist Bots. The **Control tower** shows the progress of everything in one place.
+**Berga** is pinned at the top of the Bots list in the Mexerica Desktop, on iPhone and on Android. You describe the outcome you want, and Berga splits the work into tasks for your team's specialist Bots. In the Desktop, the **Control tower** shows the progress of everything in one place. It opens as a side panel next to Berga's private chat, using the **Control tower** button in that chat. You can resize, expand, restore or close the panel.
 
 Each person has one private conversation with Berga per team. Switching teams switches the history, the available specialists and the permissions. A Bot you already named Berga stays independent.
 
@@ -22,7 +22,7 @@ To interrupt, click **Stop request**. No new step starts, and steps already runn
 
 ## What the Control tower shows
 
-The Control tower gathers the requests and tasks you can already see, Inbox questions and pending approvals. Each delegated task stays under the Bot that runs it, in the same session, and appears once inside the request. **Status to confirm** means information about the run is missing.
+The Control tower gathers the requests and tasks you can already see, Inbox questions and pending approvals. Each row shows who asked and, on your own rows, the project and pull requests. Each delegated task stays under the Bot that runs it, in the same session, and appears once inside the request. **Status to confirm** means information about the run is missing.
 
 If a step stops without reporting, Berga retries it once. If it stops again, the step closes as failed and the Control tower shows the reason. A refused tool shows as failed in the conversation, and failed steps also appear in the **Inbox**.
 
@@ -50,7 +50,19 @@ In the Control tower, **Stalled tasks** lists your private tasks that stopped wi
 - With automatic checks on, you can turn on **Bounded automatic replies** after confirming the consent dialog. They only cover simple, high-confidence continuations or retries. The server sends a fixed safe message, never AI-written text. Shared, delegated or Full Access tasks still wait for your review, and each reply is logged in **Activity**.
 - In **Rules**, click **Learn from my tasks** to have Berga suggest rules from your messages in private tasks over the last 30 days. Each suggestion shows its source quotes, and you choose **Enable** or **Dismiss**. Berga never enables a rule on its own. You can have up to 12 active rules per team and revoke any of them.
 
-On a self-hosted server, `MEXERICA_BERGA_AUTOPILOT_SCHEDULER=false` and `MEXERICA_BERGA_AUTOPILOT_AUTO=false` turn each feature off server-wide. The deploy recipe ships with `MEXERICA_BERGA_AUTOPILOT_AUTO=false`.
+## Director mode
+
+**Director mode** extends Stalled tasks. It is on by default for each member, in **Just tell me** mode, and looks at your tasks every 60 minutes. In the **Director mode** window, you can change the interval in **Check every** (5 minutes to 1 day) or turn the mode off. **Handle it when possible** behaves like **Just tell me** for now.
+
+- The Director considers tasks you can see in the Control tower that have been stalled for at least 3 minutes and had activity in the last 7 days. If nothing changed since the last look, no model is called.
+- Each time, it makes at most one model decision, and only for one of your private tasks. The result is a **Suggested reply**, and sending it is up to you.
+- Everything else appears in the **Director summary** card in the Control tower, with up to 5 items. The card respects quiet hours, **Focus** mode and the daily notice limit (3 by default).
+- In **Models**, the default is **Same as Berga**, with up to 3 fallbacks for when a model hits its limit. By default, the Director calls a model at most 12 times a day.
+- The Director never acts on its own: it does not do the work, does not archive, stop, delete or start tasks, and does not answer permission requests.
+
+You can also ask Berga, in its private chat, to show or change the Director settings and to list, teach or edit lessons. Berga shows the before and after of each change, and everything appears in **Activity**.
+
+On a self-hosted server, `MEXERICA_BERGA_AUTOPILOT_SCHEDULER=false`, `MEXERICA_BERGA_AUTOPILOT_AUTO=false` and `MEXERICA_BERGA_DIRECTOR=false` turn each feature off server-wide. The deploy recipe ships with `MEXERICA_BERGA_AUTOPILOT_AUTO=false` and `MEXERICA_BERGA_DIRECTOR=true`.
 
 ## Rules and limits
 
