@@ -1,0 +1,114 @@
+---
+title: "Railway"
+sidebarTitle: "Railway"
+description: "Deploy Mexerica on Railway with the repository's Infrastructure as Code templates: a data project and a separate runtime project."
+---
+
+The `deploy/railway/` directory contains two [Railway Infrastructure as Code](https://docs.railway.com/infrastructure-as-code) specifications, with no Redis:
+
+- `.railway/railway.ts`: backend, authenticated single-node MongoDB replica set and RustFS, with persistent data volumes.
+- `.railway/runtime.ts`: one Claude Code runtime in a **different project**. It joins your team as a computer with `nuphos agent --join` and exposes no port or domain.
+
+## Deploy the data project
+
+### Prerequisites
+
+- Node 22.18 or newer.
+- The current Railway CLI, with `railway config` support.
+- A Railway account with volume capacity.
+- Two custom domains whose DNS you control (API and storage).
+- Optional: a Resend API key with a verified sender. Without one, email sign-in is off.
+
+The default data volumes are 10 GiB each in `us-west2`, and services are placed in the same region. Keep service and volume regions aligned when customizing. Review Railway capacity and pricing before applying.
+
+### Configure and apply
+
+```sh
+cd deploy/railway
+npm ci
+cp .env.example .env
+chmod 600 .env
+```
+
+Edit `.env`:
+
+| Variable | Value |
+| :--- | :--- |
+| `API_DOMAIN` | Backend domain, hostname only (for example `api.example.com`). |
+| `STORAGE_DOMAIN` | Storage domain, hostname only. |
+| `MONGO_PASSWORD`, `STORAGE_SECRET`, `JWT_SECRET` | Three independent random secrets. `openssl rand -hex 32` generates a suitable value. |
+| `RESEND_API_KEY`, `NUPHOS_EMAIL_FROM` | Optional. Leave them as is to keep email sign-in off. |
+
+Keep this file private and stable across plans and redeploys. Replacing Mongo's root password in the environment does not change the password of an existing database, and the backend JWT secret must also stay the same.
+
+In the same shell, load the variables, authenticate and link an **empty data project**:
+
+```sh
+set -a
+. ./.env
+set +a
+railway login
+railway link
+railway config plan --file .railway/railway.ts
+railway config apply --file .railway/railway.ts
+```
+
+Review the plan before approving it. Then configure the DNS records Railway provides for both domains.
+
+### First sign-in
+
+Wait for `https://<API_DOMAIN>/health/ready` to return 200 and confirm that `/health/redis` reports Redis disabled. In Mexerica Desktop, choose **Self-hosted? Set API endpoint**, enter the backend HTTPS origin, sign in by email and create a team.
+
+Without Resend, create the first user and team with `nuphos-admin`, which also prints their sign-in code:
+
+```sh
+railway ssh --service backend -- nuphos-admin bootstrap --email <email> --team <name>
+```
+
+The other `nuphos-admin` commands are in [Kubernetes with Helm](/en/hosting/kubernetes#first-user-and-team).
+
+## Deploy the runtime project
+
+Use a **separate shell and Railway project**, with no shared database, storage, email or backend administrative credentials. The separation also keeps the agent out of the data project's private network.
+
+1. In the **data project**, create a join token:
+
+   ```sh
+   railway ssh --service backend -- nuphos-admin join-token --team <team-id> --label railway-runtime
+   ```
+
+2. Prepare `runtime.env` with the backend HTTPS origin in `NUPHOS_API_URL` and the token in `NUPHOS_JOIN_TOKEN`, then apply the spec:
+
+   ```sh
+   cd deploy/railway
+   cp runtime.env.example runtime.env
+   chmod 600 runtime.env
+   # Edit runtime.env: NUPHOS_API_URL and NUPHOS_JOIN_TOKEN
+   set -a
+   . ./runtime.env
+   set +a
+   railway link
+   railway config plan --file .railway/runtime.ts
+   railway config apply --file .railway/runtime.ts
+   ```
+
+   Before applying, check that the CLI names the **runtime project**, not the data project.
+
+The Dockerfile source defaults to `guilherme-vasques-ltda/mexerica-power` on `main` and builds from `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. To test a branch or a fork, set `NUPHOS_GITHUB_REPO` and `NUPHOS_GITHUB_BRANCH` in the shell before planning.
+
+The runtime appears under **Settings → Computers** once it starts. Sign in to your Claude account from there. Keep `NUPHOS_JOIN_TOKEN` set: without it, the runtime discards its saved credential and starts unjoined. Keep the home volume when redeploying, because it holds the credential, the Claude login and workspaces.
+
+## Limitations
+
+- Keep one backend replica. Redis-backed cron, background thread queues and journal sealing are disabled.
+- Backend model features need separate configuration.
+- Volume snapshots and backups are the operator's responsibility.
+
+## Validate the templates
+
+```sh
+npm ci
+npm run check
+npm test
+python3 smoke.py   # requires Docker
+```
