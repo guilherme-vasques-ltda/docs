@@ -1,0 +1,59 @@
+---
+title: "Vault"
+sidebarTitle: "Vault"
+description: "Keep secrets encrypted on your own devices, share items with your Bots, and recover or remove a device from the Vault."
+---
+
+The **Vault** keeps your secrets — tokens, API keys, passwords — encrypted on your own devices. The server stores only encrypted data and can never open an item. Bots use an item by name, and the value is masked as `[vault:NAME]` when the agent uses it.
+
+The Vault lives in **Settings → Vault**.
+
+## Add a device
+
+1. Open **Settings → Vault** on the computer.
+2. Click **Add this computer**.
+3. The first device in the Vault is trusted as soon as you add it. Later devices wait for approval: open the Vault on a device already in the Vault, check that both show the same code and approve.
+4. When you remove a device, the others stop trusting it when they open the Vault. If it was lost or stolen, also end its sessions in **Signed-in devices**.
+
+## Vault password
+
+In **Settings → Vault** you can create a **Vault password** to open the Vault on a new device without relying on another device in the Vault.
+
+- Choose a password only you know, or use a generated key (more secure) and save it in a password manager or on paper. The server never sees the password or the key.
+- On a new device, type the Vault password to open the Vault.
+- You can change the password. If someone may have seen the old password, change it and remove any device you do not recognize.
+
+## Items
+
+In **Items**, give the secret a name and a value and choose who to share it with.
+
+- The value is encrypted on this computer before it leaves it.
+- Saving an item with the same name replaces its value.
+- In the list, use **Show** and **Hide** to check a value.
+- **Delete** removes the item from every device and cannot be undone.
+- A secret sent directly in chat is seen by the AI. To let Bots use a secret without knowing it, save it in the Vault and tell the agent to use it by name.
+
+## Using it with Bots and runtimes
+
+- Bots need access to the item on the computer where they run.
+- A Claude Code runtime can be signed in with a Vault token: the runtime reads the item from the Vault each time it starts. Use **Add to Vault…** to save the token and then pick it in the selector.
+- The agent checks the value by name; tool output shows `[vault:NAME]` instead of the secret.
+
+## From the CLI
+
+```bash
+mexerica vault enroll                  # adds the computer to the Vault
+mexerica vault devices                 # lists the devices
+mexerica vault list                    # lists the items
+mexerica vault set                    # stores a value read from standard input
+mexerica vault get NAME                # shows an item
+mexerica vault rm NAME                 # deletes an item
+```
+
+## If you lose your devices
+
+If a device left the Vault, earlier items stay stored but no longer open on it: add the device again to use the Vault there.
+
+<Warning>
+  Without any device in the Vault and without the Vault password, old items cannot be recovered. Keep the password or generated key somewhere safe.
+</Warning>
