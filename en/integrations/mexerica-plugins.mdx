@@ -1,55 +1,53 @@
 ---
-title: "Mexerica Plugins & MCP"
-sidebarTitle: "Mexerica Plugins & MCP"
-description: "Connect external services through the Mexerica Plugins catalog or register custom MCP servers with per-Bot access control."
+title: "Connectors: Mexerica Plugins & MCP"
+sidebarTitle: "Connectors and Mexerica Plugins"
+description: "Connect services through the Mexerica Plugins catalog or register your own MCP servers, with access controlled Bot by Bot."
 ---
 
-Instead of scattering API keys across individual laptops, Mexerica unifies external integrations through two paths: **Mexerica Plugins** and custom **MCP** servers.
+So Bots can use company tools without scattering API keys across everyone's computers, Mexerica gathers integrations in **Connectors**, with two paths: **Mexerica Plugins** and custom **MCP** servers. Open **Connectors** from the sidebar or the team settings.
 
 ## Mexerica Plugins
 
-The **Mexerica Plugins** catalog provides managed connectors for engineering, product, and operations tools — such as **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, cloud providers, and databases.
+The **Mexerica Plugins** catalog gathers managed connectors for engineering, product and operations tools — such as **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, cloud providers, databases and **Google** accounts (Gmail and Calendar).
 
-- **Connect once, sync across the team:** an admin authorizes the connection in **Connectors** and selects which Bots may use it.
-- **Multiple connections per service:** keep more than one account or organization for the same service (for example, two Linear workspaces or two GitHub organizations), each named clearly and enabled independently per Bot.
-- **Team vs. personal separation:** shared team accounts stay in team scope while personal accounts remain private to the owner.
-
-### Available connectors
-
-In **Add connector**, the catalog groups services by category. The **Connectors** screen shows the cards in the **All**, **Connected**, and **Shared** tabs, with the **Categories** list beside them. Each card shows where it comes from: **Mexerica Native** or **Mexerica Plugins**.
-
-| Category | Services |
-| :--- | :--- |
-| **Communication** | Slack, Discord, Lark (Feishu), Resend |
-| **Projects & tasks** | Linear, Jira, Asana, Trello |
-| **Docs & knowledge** | Notion, Plaud |
-| **Design** | Figma, Canva |
-| **Code** | GitHub, GitLab |
-| **Cloud** | Google Cloud / Firebase, Cloudflare, Linode, Hetzner Cloud, Tencent Cloud, Alibaba Cloud, Volcengine, Huawei Cloud, Microsoft Azure, Zeabur, Kubernetes |
-| **Monitoring** | Better Stack, Uptime Kuma, Grafana, Sentry, PostHog |
-| **Databases** | MongoDB, Upstash |
-| **Network** | Tailscale |
-| **Security & compliance** | Vanta, Secureframe, SonarQube |
-| **Custom** | Custom MCP server |
-
-Some services you connect with your own account, and they appear in the same categories: Gmail, Outlook, and Microsoft Teams under **Communication**, Google Calendar and Outlook Calendar under **Projects & tasks**, and Google Drive and OneDrive under **Docs & knowledge**. Microsoft Teams needs a work or school account.
-
-## Custom MCP servers
-
-For internal services or tools outside the catalog, register any **MCP (Model Context Protocol)** server directly inside **Connectors**:
+### Connect a service
 
 <Steps>
-  <Step title="Open Connectors in the sidebar">
-    Navigate to your team Connectors tab (or personal tab for individual credentials).
+  <Step title="Open Connectors">
+    Choose the scope: the team (the connection is available to the Bots you allow) or your personal area (only you use it).
   </Step>
-  <Step title="Register the MCP server">
-    Enter the server endpoint or command along with any required headers or credentials.
+  <Step title="Pick the service and authorize">
+    Sign in with the service account or enter the requested API key. The service shows the permissions it grants; read them before confirming.
   </Step>
-  <Step title="Grant access per Bot">
-    Pick exactly which Bots or conversations are allowed to invoke tools from that server.
+  <Step title="Name the connection">
+    Use a short name that identifies the account or organization, such as “Bling Store” or “Company GitHub”. You can keep more than one connection to the same service, each with its own name and grants.
+  </Step>
+  <Step title="Allow Bots">
+    Pick exactly which Bots may use that connection. A new Bot starts with no access.
   </Step>
 </Steps>
 
+### What you control
+
+- **Per-Bot access:** only allowed Bots see the tools of that connection. You can change the grant at any time.
+- **Team vs. personal:** team connections live in the team scope; personal connections stay in your own area and are not shown to other people.
+- **Service permissions:** what a Bot can do is what the account authorized at the service. Follow least privilege: choose accounts and scopes suited to the work.
+- **Revoke or remove:** removing a connection deletes the credential stored in Mexerica and cuts off Bot access. To invalidate access at the service itself, revoke it in the service settings too.
+
 <Tip>
-  Follow least privilege: give a product Bot access only to Linear and Notion, and give an engineering Bot access only to the repositories and developer tools it needs.
+  Give the product Bot access only to Linear and Notion, and the engineering Bot only to the repositories and code tools it really needs.
 </Tip>
+
+## MCP servers
+
+When the team uses an internal tool or a service outside the catalog, register any **MCP (Model Context Protocol)** server in **Connectors**:
+
+1. Enter the server's remote address or local command and the required headers or credentials.
+2. Choose the scope: team or personal.
+3. Allow exactly which Bots may call the tools exposed by that server.
+
+The server may require its own credentials; they are stored in Mexerica and never appear in chat or in Bot instructions.
+
+<Note>
+  The catalog and available connectors depend on the server. In a self-hosted installation, the operator chooses which connections and providers to enable.
+</Note>

@@ -1,52 +1,42 @@
 ---
 title: "Segurança e permissões"
 sidebarTitle: "Segurança e permissões"
-description: "Modelo de autenticação, papéis de equipe, aprovações de ações de risco, licença e relato privado de vulnerabilidades."
+description: "Entenda login, verificação em duas etapas, papéis da equipe, aprovações de ações, Cofre, privacidade dos dados e como relatar uma vulnerabilidade."
 ---
 
-A segurança no Mexerica Power é organizada em camadas para que equipes possam usar agentes de IA com visibilidade e limites claros.
+O Mexerica organiza a segurança em camadas para que a equipe tenha visibilidade e limites claros ao usar agentes de IA.
 
 ## Autenticação
 
-- **Código por e-mail:** login sem senha fixa, usando código temporário enviado ao e-mail da conta.
-- **Conta Google (OAuth):** autenticação realizada no navegador do sistema (Desktop, iOS, Android e CLI), entregando apenas um código descartável ao cliente.
-- **Tokens de CLI e agentes:** cada sessão de terminal ou token de agente aparece listado no servidor e pode ser revogado individualmente sem derrubar os demais acessos.
+- **Código por e-mail:** login sem senha fixa, com um código temporário de 6 dígitos enviado ao e-mail da conta.
+- **Google e Apple:** autenticação pelo navegador do sistema; o aplicativo recebe só um código descartável. No iPhone, o retorno do login usa o link `mexerica://`.
+- **Senha da conta:** quando a conta tem senha, o aplicativo Android oferece entrar com e-mail e senha.
+- **Verificação em duas etapas:** você pode proteger a conta com um aplicativo autenticador e códigos de recuperação; no iPhone há suporte a chaves de acesso (passkeys).
+- **Sessões e tokens:** cada login de CLI, token de agente e dispositivo conectado aparece na lista de acessos e pode ser revogado individualmente sem derrubar os outros.
 
-## Papéis de equipe e escopo de conectores
+## Papéis e escopos
 
-Todo recurso vive dentro de uma **Equipe**, com papéis distintos:
+Todo recurso vive dentro de uma **Equipe**, com três papéis:
 
 - **Administrador:** gerencia membros, configurações da equipe e conectores compartilhados.
 - **Editor:** cria e opera Bots, tarefas e fluxos com os acessos liberados.
 - **Leitor:** acompanha conversas e resultados sem alterar configurações críticas.
 
-Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões explicitamente liberadas para ele.
+Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões liberadas para ele. Conexões pessoais ficam privadas para o dono.
 
-## Modo automático vs. Acesso total
+## Aprovações e Acesso total
 
-- **Modo automático:** antes de executar ações potencialmente destrutivas ou de maior risco, o Bot pausa e cria um pedido de aprovação na sua **Caixa de entrada**.
-- **Acesso total:** opção por conversa/Bot que permite executar sem pedir confirmação passo a passo — use apenas quando o ambiente e os acessos estiverem bem delimitados.
+- **Modo automático (padrão):** antes de executar ações de maior risco ou potencialmente destrutivas, o Bot pausa e pede aprovação na própria conversa ou na **Caixa de entrada**. Os controles permitem **Aprovar**, **Recusar**, **Parar** e **Continuar**.
+- **Acesso total:** opção por conversa/Bot que executa sem pedir confirmação passo a passo. Use só quando a máquina e os acessos estiverem bem delimitados.
+- Ferramentas e permissões podem ser liberadas uma a uma por Bot. Nem toda ação que um runtime consegue executar é coberta por aprovação: revise o que você libera.
 
-No Desktop, no iPhone e no Android, cada conversa nova começa no último modo que você escolheu. Se você nunca escolheu um modo, ela começa em **Modo automático**.
+## Cofre
 
-Uma tarefa ou um token de agente não pode responder aprovações nem ligar o **Acesso total**. Essas decisões ficam com a pessoa.
+O **Cofre** guarda segredos cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Bots usam o segredo pelo nome e a saída das ferramentas mostra `[vault:NAME]` no lugar do valor.
 
-### Como funcionam as aprovações
-
-- No **Modo automático**, quando o Bot pede permissão para usar uma ferramenta, a conversa mostra um cartão com as opções de aprovar ou recusar. Só o cartão do pedido mais recente fica ativo.
-- Só a pessoa para quem o pedido foi feito pode respondê-lo, seja no app, no chat do Bot ou nos botões do Slack e do Discord.
-- Se você mandar uma nova mensagem enquanto um pedido espera, o pedido é recusado e o Bot segue com a sua mensagem.
-- Em turnos automáticos (gatilhos e agendamentos), o Bot pode ler e responder no canal que o acordou sem pedir aprovação. Outras ações continuam precisando de aprovação e não rodam se ninguém aprovar. Para que rodem sozinhas, use **Acesso total** nesse Bot.
-
-### Segredos e o Cofre
-
-- Quando um Bot precisa de uma chave, token ou senha, o chat mostra o cartão **Guardar segredo no Cofre**. O valor vai direto para o seu Cofre, criptografado neste computador, e nunca aparece no chat nem para a IA. O Bot recebe só o nome.
-- Se já existe um segredo com esse nome, o cartão avisa e o botão vira **Substituir**. Se o Cofre ainda não está ligado neste computador, o cartão oferece **Ligar o Cofre**.
-- O mesmo cartão aparece no iPhone e no Android.
-- Antes de enviar uma mensagem, o Desktop confere se ela parece conter uma chave ou senha e oferece **Guardar no Cofre**, **Enviar mesmo assim** ou **Cancelar**. Essa conferência roda só neste computador.
-- Num aparelho novo, você pode abrir o Cofre com a **Senha do cofre**, sem esperar a aprovação de outro aparelho. Num aparelho que já está no Cofre, crie a senha em **Configurações > Privacidade e segurança > Cofre**, em **Criar uma senha do cofre**. A aprovação por outro aparelho continua em **Outras formas**. Isso vale no Desktop, no iPhone, no Android e na CLI.
-- O servidor guarda só a senha embrulhada, cifrada no aparelho, e não consegue abri-la. Em um servidor auto-hospedado, `MEXERICA_VAULT_PASSWORD` vem como `true`. Com `false`, o Cofre volta a abrir só com a aprovação de outro aparelho.
-- No runtime local, os valores que um Bot abre do Cofre aparecem como `[vault:NOME]` na saída dos comandos e no que vai para o chat.
+- Adicionar um aparelho novo pede aprovação de um aparelho que já está no Cofre, com conferência do código.
+- Uma senha do Cofre permite abrir o Cofre num aparelho novo sem depender de outro aparelho.
+- Remover um aparelho troca a chave das suas notas privadas; o que aquele aparelho já leu continua com ele. Se ele foi perdido ou roubado, encerre também as sessões em **Dispositivos conectados**.
 
 ## Acesso ao computador
 
@@ -65,18 +55,24 @@ Só quem gerencia o computador (o dono e os gestores nomeados) pode mudar esses 
 
 Enquanto você segura a tela pelo celular, o bot pausa. Parar uma resposta corta na hora o acesso dele ao computador, e desligar um interruptor fecha o que estiver aberto.
 
-## Privacidade dos dados
+## Relato de problema pelo chat
 
-- **Política de privacidade:** o uso do servidor gerenciado segue a [política de privacidade](https://www.mexerica.app/privacy) e os [termos de uso](https://www.mexerica.app/terms).
-- **Computadores compartilhados:** quem administra a máquina em que um Bot roda, e outros processos da mesma conta do sistema, podem ler o que é enviado para lá, incluindo contexto da conversa, arquivos e credenciais. Só envie trabalho para máquinas e operadores em que você confia.
-- **Relatórios de falhas e dados de uso:** no Desktop, o interruptor **Enviar relatórios de falhas e dados de uso**, em **Configurações > Privacidade e segurança**, fica desligado até você ligá-lo. Ao desligar, os dados de uso param na hora, e os relatórios de falhas param depois que o app reinicia. De cada relatório de falha, o servidor guarda só a versão do app e do Electron, o sistema, a arquitetura, o tipo de processo, o uso de memória e o tempo de execução. O despejo de memória em si não é guardado.
+No servidor oficial, você pode relatar um problema direto de uma conversa. Antes de o cartão aparecer, o servidor mascara segredos e dados pessoais óbvios, como e-mails, telefones, documentos, cartões e credenciais em links. Um anexo de captura fica guardado só até o envio do relato, e você pode acrescentar depois uma resposta ao seu próprio relato. Relatos de suporte podem seguir para um sistema externo configurado pelo operador.
+
+## Dados, privacidade e exclusão
+
+- **Saiba o que fica guardado:** memórias, notas de canais e documentos podem ser vistos, corrigidos, pausados ou esquecidos em **Configurações → Memórias** e nas áreas correspondentes.
+- **Exportação:** administradores podem exportar os dados da equipe em um pacote ZIP.
+- **Exclusão da equipe:** ao apagar uma equipe, os acessos e conexões começam a ser removidos na hora e o restante dos dados fica guardado por 30 dias para recuperação ou exportação antes de ser destruído.
+- **Exclusão da conta:** a conta e os dados pessoais associados são apagados em até 30 dias; registros exigidos por lei ou mantidos pela equipe podem ser preservados quando necessário.
+- **Relatórios de falhas e dados de uso:** no Desktop, o interruptor **Enviar relatórios de falhas e dados de uso**, em **Configurações → Privacidade e segurança**, fica desligado até você ligá-lo. Ao desligar, os dados de uso param na hora, e os relatórios de falhas param depois que o app reinicia. De cada relatório de falha, o servidor guarda só a versão do app e do Electron, o sistema, a arquitetura, o tipo de processo, o uso de memória e o tempo de execução. O despejo de memória em si não é guardado.
 - **Imagens externas:** o Desktop, o iPhone e o Android não carregam sozinhos as imagens de outros sites nas mensagens. No lugar, aparece um cartão, e a imagem só carrega quando você clica (no Desktop, **Clique para carregar imagem de** seguido do domínio).
-- **WhatsApp:** as mensagens recebidas ficam guardadas no servidor pelo prazo que você escolher, e a sessão de cada número fica cifrada. Veja [WhatsApp](/pt-br/integrations/whatsapp).
+- Veja a [política de privacidade](https://www.mexerica.app/privacy) para o tratamento de dados pela equipe do Mexerica.
 
-## Licença e relato de vulnerabilidades
+## Licença e relato de vulnerabilidade
 
-- O código do Mexerica Power é distribuído sob licença **Apache-2.0** (a marca, logo e ícones possuem direitos reservados conforme `brand/LICENCA-DA-ARTE.md`).
-- Contribuições no repositório seguem assinatura **DCO 1.1**.
+- O código do Mexerica Power é distribuído sob licença **Apache-2.0**; a marca, o logotipo e os ícones têm licença própria em `brand/LICENCA-DA-ARTE.md`.
+- Contribuições no repositório seguem a assinatura **DCO 1.1**.
 
 <Warning>
   Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga as instruções do arquivo `SECURITY.md` no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
