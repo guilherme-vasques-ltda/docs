@@ -10,8 +10,8 @@ The chart in `deploy/helm/nuphos` installs Mexerica on any Kubernetes cluster: a
 
 - Kubernetes 1.27 or newer, with a default StorageClass and an Ingress controller.
 - Two DNS names with TLS: one for the backend and one for storage. Presigned file URLs name the storage host, so Desktop and the runtime must reach it directly.
-- Optional: a Resend API key and a sender on a domain verified in Resend, to email sign-in codes. Without them, email sign-in is off and an operator issues codes with `nuphos-admin`.
-- Backend image v0.119.0 or newer, which ships `nuphos-admin`.
+- Optional: a Resend API key and a sender on a domain verified in Resend, to email sign-in codes. Without them, email sign-in is off and an operator issues codes with `mexerica-admin`.
+- Backend image v0.119.0 or newer, which ships `mexerica-admin`.
 
 ## Install
 
@@ -40,11 +40,11 @@ The install notes print the next steps.
 
 ## First user and team
 
-`nuphos-admin`, included in the backend image, creates the user and team with no email involved:
+`mexerica-admin`, included in the backend image, creates the user and team with no email involved:
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
-  nuphos-admin bootstrap --email you@example.com --team Ops
+  mexerica-admin bootstrap --email you@example.com --team Ops
 ```
 
 The command prints the team id, an `ATLAS_ADMIN_TEAM_ID=<id>` line and a sign-in code valid for 10 minutes. Running it again reuses the same user and team.
@@ -60,7 +60,7 @@ backend:
       value: '<id>'
 ```
 
-Without Resend, other people sign in with a code from `nuphos-admin sign-in-code --email <email>`. Issue the code just before they press **Continue with email**. After five wrong tries a code is locked and you need to issue a new one.
+Without Resend, other people sign in with a code from `mexerica-admin sign-in-code --email <email>`. Issue the code just before they press **Continue with email**. After five wrong tries a code is locked and you need to issue a new one.
 
 ## Join the runtime
 
@@ -68,7 +68,7 @@ The runtime pod runs `nuphos agent --join` and appears under **Settings → Comp
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
-  nuphos-admin join-token --team <team-id> --label k8s-runtime
+  mexerica-admin join-token --team <team-id> --label k8s-runtime
 helm upgrade nuphos deploy/helm/nuphos -n nuphos --reuse-values \
   --set secrets.runtimeJoinToken=<nbj_...>
 ```

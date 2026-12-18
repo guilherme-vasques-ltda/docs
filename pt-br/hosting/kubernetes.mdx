@@ -10,8 +10,8 @@ O chart em `deploy/helm/nuphos` instala o Mexerica em qualquer cluster Kubernete
 
 - Kubernetes 1.27 ou mais recente, com uma StorageClass padrão e um Ingress controller.
 - Dois nomes DNS com TLS: um para o backend e outro para o armazenamento. As URLs pré-assinadas de arquivos apontam para o host de armazenamento, então o Desktop e o runtime precisam alcançá-lo diretamente.
-- Opcional: uma chave de API do Resend e um remetente em domínio verificado no Resend, para enviar códigos de login por e-mail. Sem eles, o login por e-mail fica desligado e um operador gera os códigos com `nuphos-admin`.
-- Imagem do backend v0.119.0 ou mais recente, que inclui o `nuphos-admin`.
+- Opcional: uma chave de API do Resend e um remetente em domínio verificado no Resend, para enviar códigos de login por e-mail. Sem eles, o login por e-mail fica desligado e um operador gera os códigos com `mexerica-admin`.
+- Imagem do backend v0.119.0 ou mais recente, que inclui o `mexerica-admin`.
 
 ## Instalar
 
@@ -40,11 +40,11 @@ As notas da instalação mostram os próximos passos.
 
 ## Primeiro usuário e equipe
 
-O `nuphos-admin`, incluído na imagem do backend, cria o usuário e a equipe sem precisar de e-mail:
+O `mexerica-admin`, incluído na imagem do backend, cria o usuário e a equipe sem precisar de e-mail:
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
-  nuphos-admin bootstrap --email you@example.com --team Ops
+  mexerica-admin bootstrap --email you@example.com --team Ops
 ```
 
 O comando imprime o id da equipe, uma linha `ATLAS_ADMIN_TEAM_ID=<id>` e um código de login válido por 10 minutos. Rodá-lo de novo reutiliza o mesmo usuário e a mesma equipe.
@@ -60,7 +60,7 @@ backend:
       value: '<id>'
 ```
 
-Sem Resend, as outras pessoas entram com um código gerado por `nuphos-admin sign-in-code --email <email>`. Gere o código logo antes de a pessoa clicar em **Continuar com e-mail**. Depois de cinco tentativas erradas o código é bloqueado e você precisa gerar outro.
+Sem Resend, as outras pessoas entram com um código gerado por `mexerica-admin sign-in-code --email <email>`. Gere o código logo antes de a pessoa clicar em **Continuar com e-mail**. Depois de cinco tentativas erradas o código é bloqueado e você precisa gerar outro.
 
 ## Conectar o runtime
 
@@ -68,7 +68,7 @@ O pod do runtime executa `nuphos agent --join` e aparece em **Configurações �
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
-  nuphos-admin join-token --team <team-id> --label k8s-runtime
+  mexerica-admin join-token --team <team-id> --label k8s-runtime
 helm upgrade nuphos deploy/helm/nuphos -n nuphos --reuse-values \
   --set secrets.runtimeJoinToken=<nbj_...>
 ```

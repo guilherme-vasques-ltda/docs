@@ -1,38 +1,38 @@
 ---
 title: "Self-hosting"
 sidebarTitle: "Self-hosting"
-description: "Run the Mexerica Power server on your own Ubuntu host with Docker Compose and Cloudflare Tunnel."
+description: "Run the Mexerica Power server on your own Ubuntu host with Docker Compose, Redis, Cloudflare Tunnel and backups."
 ---
 
-Mexerica Power is open source (Apache-2.0) and can be self-hosted end to end on infrastructure you control.
+Mexerica Power is open source (Apache-2.0) and can be self-hosted end to end on infrastructure you control, without relying on third-party servers.
 
 ## Recommended layout
 
-The repository provides two complementary deployment layers:
+The repository provides two complementary layers:
 
 1. **Development base (`deploy/compose/`):** full Docker Compose stack.
-2. **Mexerica production recipe (`deploy/mexerica/`):** Ubuntu setup with **rootless containers**, **Redis**, production profile, and ingress through **Cloudflare Tunnel** so no host ports need to be exposed directly to the public internet.
+2. **Production recipe (`deploy/mexerica/`):** prepared for an Ubuntu machine with **rootless containers**, **Redis**, production profile and exposure through **Cloudflare Tunnel**, with no host ports exposed directly to the public internet.
 
 ## Key files in `deploy/mexerica/`
 
 | File | Purpose |
 | :--- | :--- |
-| `docker-compose.override.yml` | Enables the production profile, Redis, boot-time restart, email, connectors, and tunnel. |
-| `env.exemplo` | Template for additional variables added to your local `.env` (never commit the live `.env`). |
+| `docker-compose.override.yml` | Enables the production profile, Redis, restart after boot, email, connectors and tunnel. |
+| `env.exemplo` | Template for additional variables added to your local `.env` (never commit the real `.env`). |
 | `cloudflared/config.example.yml` | Cloudflare Tunnel routing template without credentials. |
-| `producao.md` | Step-by-step migration guide from development profile to production, including rollback steps. |
-| `arquivos-r2.md` & `arquivos-r2.sh` | Optional migration of uploaded files and skills between local RustFS storage and Cloudflare R2. |
-| `backup/README.md` | Encrypted S3-compatible backup routine and restore verification procedure. |
+| `producao.md` | Step-by-step migration from development to production, with rollback steps. |
+| `arquivos-r2.md` and `arquivos-r2.sh` | Optional migration of files and skills between local storage and Cloudflare R2. |
+| `backup/README.md` | Encrypted backup routine to an S3-compatible bucket and a restore drill. |
+| `README.md` | Recipe overview and what to check before exposing the server. |
+
+Mexerica environment variables use the `MEXERICA_` prefix and are listed, with descriptions, in `deploy/mexerica/env.exemplo`.
 
 ## Essential variables and precautions
 
 - **Explicit public URL:** `docker-compose.override.yml` requires `MEXERICA_PUBLIC_BACKEND_URL` in `.env` set to your public backend URL (for example, `https://api.example.com`).
-- **Client IP:** set `CLIENT_IP_SOURCE=cloudflare` in `.env` before recreating the backend. Rate limits then use the visitor address Cloudflare reports instead of the tunnel's. In this mode, keep the backend reachable only through the tunnel and never publish its port directly.
-- **Servers installed before the rename:** the Compose project changed from `nuphos-local` to `mexerica-local`. Volumes keep their old physical names (`nuphos-local_*`), so no data moves. On a server that was already running, add `COMPOSE_PROJECT_NAME=nuphos-local` to `.env` so `docker compose` finds the running containers and networks. Without it, a recreated backend lands on a new network with no access to the database, Redis or the tunnel.
-- **Runtime encryption key:** when switching from development to production, follow `producao.md` so `OPENAB_RUNTIME_TOKEN_ENCRYPTION_KEY` is preserved; otherwise stored runtime credentials become unreadable.
-- **Bucket names:** with `ARQUIVOS_S3_ENDPOINT` set, transfers and skills go to Cloudflare R2 in the default buckets `nuphos-file-transfers` and `nuphos-skills`. Switch to `mexerica-file-transfers` and `mexerica-skills` (in `ARQUIVOS_TRANSFERENCIAS_BUCKET` and `ARQUIVOS_SKILLS_BUCKET`) only after copying the objects, as `arquivos-r2.md` describes. Each transfer stores its bucket name in the database, so renaming without copying loses the files. The audit journal stays on RustFS, in the `nuphos-journal` bucket.
-- **Temporary transfers:** the transfer bucket only holds each file in passing. When the bot's computer confirms it downloaded a file, the backend deletes the object. Add a lifecycle rule to the bucket that deletes objects older than 1 day, as a safety net for files never confirmed.
-- **Keep secrets out of Git:** store `.env` and tunnel credentials only in your secrets manager and on the host.
+- **Runtime encryption key:** when switching from development to production, follow `producao.md` to preserve the runtime encryption key; without the same key, stored runtime credentials become unreadable.
+- **Keep secrets out of Git:** store `.env`, the encryption key and tunnel credentials only in your secrets manager and on the host.
+- **Optional features:** Drive and shared storage, the Vault, connectors and other features depend on the variables and additional compose files described in `deploy/mexerica/` and `env.exemplo`. Turn on one feature at a time after checking what is enabled.
 
 <Warning>
   The base recipe does not enable backups automatically. Before storing production data, configure `deploy/mexerica/backup/README.md` and complete a full restore drill.

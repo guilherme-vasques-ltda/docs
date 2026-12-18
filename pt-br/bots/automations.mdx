@@ -1,26 +1,36 @@
 ---
 title: "Automações e gatilhos"
 sidebarTitle: "Automações e gatilhos"
-description: "Agende rotinas recorrentes e dispare Bots por webhook usando o Calendário de automações."
+description: "Agende rotinas, dispare Bots por webhook ou por evento de uma conta conectada e acompanhe tudo no Calendário de automações."
 ---
 
-As **Automações** (exibidas como **Gatilhos** no aplicativo) permitem que um Bot execute trabalho de forma autônoma sem esperar você mandar mensagem manualmente.
+As **Automações** (os **gatilhos**) deixam um Bot executar trabalho sem você escrever uma mensagem na hora. Você cria e gerencia os gatilhos na página de automações e acompanha o que vai rodar no **Calendário de automações**.
 
 ## Tipos de gatilho
 
-- **Por horário (agenda):** executa o Bot em horários recorrentes definidos por você — por exemplo, revisar pull requests abertos pela manhã, consolidar alertas de observabilidade ou checar tarefas atrasadas no Linear.
-- **Por webhook:** acorda o Bot automaticamente quando um serviço externo envia uma notificação HTTP para o endpoint do gatilho.
+- **Por horário (agenda):** executa o Bot em horários recorrentes, com expressão de agenda e fuso horário — por exemplo, revisar pull requests abertos pela manhã, consolidar alertas ou conferir tarefas atrasadas.
+- **Por webhook:** acorda o Bot quando um serviço externo envia uma notificação HTTP para o endereço do gatilho. O gatilho tem um segredo de webhook e pode filtrar o conteúdo enviado; também respeita um intervalo mínimo entre disparos para evitar enxurradas.
+- **Por evento de conta conectada:** quando a equipe tem uma conta de e-mail ou calendário conectada, um gatilho pode acordar com cada nova mensagem ou com o início de um evento. As regras de filtro decidem quais eventos iniciam um turno.
+
+## Como um disparo chega ao Bot
+
+- O disparo pode acontecer em uma conversa existente ou criar uma conversa nova identificada como criada por automação.
+- O texto do gatilho é entregue como uma mensagem para o Bot agir. Um **lembrete** simples, sem Bot, apenas registra a mensagem na conversa no horário marcado, sem iniciar turno de agente nem chamar modelo.
+- Cada gatilho pode ser ligado, desligado, editado e apagado. O histórico guarda quem criou ou mudou cada gatilho.
+- Uma execução agendada que não rodou (por exemplo, com o computador desligado) aparece como perdida. Anomalias das últimas execuções também ficam visíveis para você conferir o que houve.
+- Gatilhos agendados dependem do agendador do servidor; webhooks funcionam sem ele.
 
 ## Calendário de automações
 
-Na barra lateral esquerda, o ícone de calendário abre o **Calendário de automações**, onde você acompanha:
+O ícone de calendário abre o **Calendário de automações**, com visão de mês, semana e dia. Ele reúne:
 
-- Execuções concluídas recentemente.
-- Próximos disparos agendados.
-- Gatilhos pausados ou horários perdidos (por exemplo, se o computador vinculado estava desligado).
+- as execuções das automações e os próximos horários;
+- as próximas verificações dos **Loops**;
+- lembretes;
+- tarefas pessoais, quando a área está ligada.
 
-Cada disparo inicia um novo turno na conversa configurada — ou cria uma conversa identificada como criada por automação. Lembretes simples sem Bot apenas registram a mensagem na conversa sem iniciar um turno de agente.
+Você pode filtrar por origem (equipe, pessoal ou cada fonte) e ocultar camadas para ver só o que interessa.
 
 <Note>
-  Para rotinas que precisam rodar em horários fixos sem depender do seu notebook aberto, vincule o Bot a um runtime em um servidor sempre ligado.
+  Para rotinas que precisam rodar sempre no horário, sem depender do seu notebook aberto, deixe o Bot em um runtime de servidor ou Box. Veja também **Loops** para verificações que o próprio Bot agenda enquanto espera algo.
 </Note>

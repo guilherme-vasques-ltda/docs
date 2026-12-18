@@ -1,44 +1,51 @@
 ---
 title: "Runtimes & computers"
 sidebarTitle: "Runtimes & computers"
-description: "Choose and connect AI runtimes (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Hermes) on local or remote machines."
+description: "Choose where a Bot runs (your computer, a self-hosted server or a Box) and which AI runtime executes its turns."
 ---
 
-In Mexerica Power, **computer** and **runtime** are distinct layers:
+In Mexerica, **computer** and **runtime** are different things:
 
-- **Computer** is the machine where files live and commands execute (your macOS, Windows, or Linux computer, or a remote server you manage).
-- **Runtime** is the AI coding agent installed on that machine that executes turns for your Bots.
+- **Computer** is the machine where files live and commands run: your Mac, Windows or Linux machine, a server you manage or a cloud **Box**.
+- **Runtime** is the AI coding agent installed on that machine that executes the Bot's turns.
 
 ## Supported runtimes
 
-Mexerica runs behind runtime adapters that use the subscription or credentials you already have with your chosen provider:
+Mexerica uses adapters that run with the account or credentials you already have at the chosen provider:
 
 | Runtime | How it runs |
 | :--- | :--- |
-| **Claude Code** | Runs via an ACP adapter using your own Claude account, with no extra model fee from Mexerica. |
-| **Codex** | Runs via an ACP adapter using your own ChatGPT/OpenAI account. |
-| **OpenCode** | Supported locally or inside runtime containers. |
-| **Grok Build** | Supported locally or inside runtime containers. |
-| **Antigravity** | Supported locally or inside runtime containers. |
+| **Claude Code** | Runs through an ACP adapter using your own Claude account. |
+| **Codex** | Runs through an ACP adapter using your own ChatGPT/OpenAI account. |
+| **OpenCode** | Supported locally or inside runtime images. |
+| **Grok Build** | Supported locally or inside runtime images. |
+| **Antigravity** | Supported locally or inside runtime images. |
 | **Hermes** | Available in the project runtime images. |
 
-Inside any conversation, you can pick the model and effort level exposed by the active runtime.
+Inside a conversation you choose the **model** and **effort** offered by the active runtime. In **Connect your AI** you connect providers with your own key; the same provider can have several numbered profiles, and an idle Bot can switch profiles without losing its conversation history.
 
 ## Official runtime images
 
-Multi-architecture images (`linux/amd64` and `linux/arm64`) for remote hosts and containers are published to GitHub Container Registry:
+Multi-architecture images (`linux/amd64` and `linux/arm64`) for servers and containers are published to GitHub Container Registry:
 
 ```text
 ghcr.io/guilherme-vasques-ltda/mexerica-runtime
 ```
 
-Published variants include `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes`, and `dsh`.
+Published variants include `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` and `dsh`.
 
-## Local computer vs. remote server
+## Local computer, self-hosted server and Box
 
-- **Local computer:** great for working directly on repositories already checked out on your machine. When your laptop sleeps or shuts down, active turns pause until it returns.
-- **Self-hosted remote server:** keeps runtimes online 24/7 for long tasks, scheduled automations, and mobile follow-ups. You can move conversations between machines and continue from where you left off.
+- **Local computer:** great for working in repositories already on your machine. When the computer sleeps or shuts down, the turn pauses until it returns.
+- **Self-hosted server:** keeps the runtime available around the clock for long tasks, scheduled automations and mobile follow-ups.
+- **Box:** a cloud Linux computer with its own desktop that runs Bots and tasks 24 hours a day while your laptop is closed. Each Box has its desktop shared with everyone who has access to it; a paused Box does not consume the team's resources.
+
+## Moving between computers or runtimes
+
+You can move a conversation from one computer or runtime to another. The conversation history moves with it; files in the old machine's working directory may stay behind.
+
+When a runtime is low on usage, offline or fails a turn, its conversations can move to the alternative runtime chosen in the settings and then to that runtime's fallback. History always moves; files in the working directory stay where they were.
 
 <Tip>
-  If your team has no connected computer when creating a Bot, the app prompts you to attach an online runtime before starting.
+  If the team has no connected computer when you create a Bot, the app tells you to connect an online runtime before starting.
 </Tip>
