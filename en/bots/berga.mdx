@@ -1,0 +1,76 @@
+---
+title: "Berga and the Control Tower"
+sidebarTitle: "Berga and Control Tower"
+description: "Ask Berga for an outcome, follow specialists in the Control Tower, and use automatic approvals, stalled tasks and Director mode."
+---
+
+**Berga** is the team's coordinator. It lives in the Desktop sidebar in a private conversation per person and per team, and it uses no computer, files or tools: when something must be executed, it hands steps to **specialists** (the team's Bots) and follows the result.
+
+Switching teams switches Berga's history, specialists and permissions. A Bot already named Berga stays independent.
+
+## Making the first request
+
+<Steps>
+  <Step title="State the outcome you want">
+    Open Berga and describe what you need, for example: “Check whether the API returned the contract, set aside two slots for a meeting and leave the answer for me to review.”
+  </Step>
+  <Step title="Review the specialists">
+    Berga checks the available Bots. If one is missing, it proposes creating the specialist in the **Control Tower**. A specialist starts with no connections; grant only what the work requires.
+  </Step>
+  <Step title="Follow the steps in the Tower">
+    Each request becomes a sequence of steps, one task per specialist. Steps that depend on another wait for its report. Questions appear in the **Inbox**, and tool approvals appear in the work conversation itself.
+  </Step>
+  <Step title="Read the result">
+    The consolidated result returns to the original conversation. **Stop request** prevents new steps and asks running ones to stop; actions already completed remain valid.
+  </Step>
+</Steps>
+
+The Tower gathers the requests and tasks you can already see. A delegated task stays under the Bot that runs it, in its own session, and appears once inside the request. **State to confirm** means execution information is missing.
+
+If a request falls outside a Bot's specialty, it may offer a **handoff** to another Bot. Check the recipient and the text before confirming. The reply only returns to the original private chat while it stays private; to involve a colleague's Bot, use a group conversation.
+
+## Automatic approvals
+
+After **five consecutive manual approvals** of identical handoffs within 30 days, Berga suggests a rule in the Tower. The fifth approval only creates the suggestion: until you accept, Berga keeps asking.
+
+1. In **Automatic approvals**, click **Review**.
+2. Check the source, destination, title, full instructions and decision dates.
+3. Confirm to automate the same handoff in the same private conversation.
+
+The rule lasts **10 uses or 30 days**, whichever comes first, and can be revoked at any time in the Tower. Changing the title or instructions, connection permissions or the specialist's settings makes Berga ask again. A refusal resets the streak; after dismissing the suggestion or revoking the rule, five new manual approvals are required for another suggestion.
+
+Authorizing a handoff allows starting the task, but grants no full access, payment authorization, publishing nor external messaging. Tool permissions still apply.
+
+## Stalled tasks
+
+In **Stalled tasks**, Berga helps unblock your private tasks that have been idle for more than 3 minutes with no active run, queued work or open question. Shared tasks, tasks delegated from elsewhere or in Full access are left out.
+
+- **Check now** creates proposals in the Tower — **Suggested reply** or **Needs your decision** — without changing Berga's history and without sending anything on its own.
+- Where assisted mode is available, each **Suggested reply** can be edited and sent with **Send reply** right in the Tower. The server refuses the task if it is busy, queued, has an open question, newer activity or an uncertain state.
+- In **Schedule**, you can enable **Automatic checks** every 15, 30, 60 or 120 minutes. They respect quiet hours, Focus mode and the daily check limit.
+- In **Limited automatic replies**, after confirming the consent notice, the server may continue tasks or retry temporary failures of high confidence. It only sends a fixed, safe server message — never AI-written text — and records every send in **Activity**.
+- In **Rules**, Berga suggests operational rules from your messages of the last 30 days in private tasks. Each suggestion shows its citations and an **Open task** link; you choose **Enable** or **Dismiss**. Berga never enables a rule by itself, and there is a limit of 12 active rules per person in each team.
+
+## Director mode
+
+**Director mode** extends stalled tasks and is already on in **Learning**. It wakes every **60 minutes** (you can change the interval from 5 minutes to 1 day or turn it off in **Director mode**) and keeps working with the app closed.
+
+On each wake, the server first filters tasks in code, without calling a model. It considers tasks you see in the Tower — including delegated, shared with you, failed, awaiting a decision and finished ones — that have been idle for at least 3 minutes and had activity in the last 7 days. If nothing changed since the last look, no model is called.
+
+On each wake the Director makes at most one model decision. The result appears in a single **Director summary** card with up to 5 items: **Unblocked**, **Needs you**, **Finished** or **Skipped**. The card only notifies when there is a decision, a failure or a task idle for more than 2 hours, and respects quiet hours, Focus mode and the daily notification limit (default: 3).
+
+- The model comes from your choice in **Models** (the default is “Same as Berga”) and can have up to 3 fallbacks, used when a model or plan reaches its limit.
+- There is a daily limit of model wakes (default: 12) and a brake that pauses the Director when daily AI usage passes 80% or 90%.
+- **Role**, the **Wake message** and **Lessons** (task, project or general) only constrain judgment; the Director never acts on its own. It does not do the work nor archive, stop, delete or start tasks, and it does not answer permission requests.
+- You can view and adjust the Director by talking to Berga in the private chat. Berga shows before and after for each change, and everything appears in **Activity**.
+- **Sweep tasks** ignores the Director's memory once; **Restart conversation** clears that memory.
+
+## Limits
+
+- Up to **5 simultaneous requests** per person and team, with up to **6 steps** per request.
+- An open question renews the two-hour deadline. A request without an answer holds a slot until you reply or stop it.
+- Coordinated tasks do not inherit the specialist's Full access. Use a machine and account suited to the work.
+
+<Note>
+  Berga tells you in the chat when AI is not available yet: connecting a computer with a runtime enables the conversation, and the Tower still shows existing work without AI.
+</Note>
