@@ -1,36 +1,59 @@
 ---
 title: "Segurança e permissões"
 sidebarTitle: "Segurança e permissões"
-description: "Modelo de autenticação, papéis de equipe, aprovações de ações de risco, licença e relato privado de vulnerabilidades."
+description: "Entenda login, verificação em duas etapas, papéis da equipe, aprovações de ações, Cofre, privacidade dos dados e como relatar uma vulnerabilidade."
 ---
 
-A segurança no Mexerica Power é organizada em camadas para que equipes possam usar agentes de IA com visibilidade e limites claros.
+O Mexerica organiza a segurança em camadas para que a equipe tenha visibilidade e limites claros ao usar agentes de IA.
 
 ## Autenticação
 
-- **Código por e-mail:** login sem senha fixa, usando código temporário enviado ao e-mail da conta.
-- **Conta Google (OAuth):** autenticação realizada no navegador do sistema (Desktop, iOS, Android e CLI), entregando apenas um código descartável ao cliente.
-- **Tokens de CLI e agentes:** cada sessão de terminal ou token de agente aparece listado no servidor e pode ser revogado individualmente sem derrubar os demais acessos.
+- **Código por e-mail:** login sem senha fixa, com um código temporário de 6 dígitos enviado ao e-mail da conta.
+- **Google e Apple:** autenticação pelo navegador do sistema; o aplicativo recebe só um código descartável. No iPhone, o retorno do login usa o link `mexerica://`.
+- **Senha da conta:** quando a conta tem senha, o aplicativo Android oferece entrar com e-mail e senha.
+- **Verificação em duas etapas:** você pode proteger a conta com um aplicativo autenticador e códigos de recuperação; no iPhone há suporte a chaves de acesso (passkeys).
+- **Sessões e tokens:** cada login de CLI, token de agente e dispositivo conectado aparece na lista de acessos e pode ser revogado individualmente sem derrubar os outros.
 
-## Papéis de equipe e escopo de conectores
+## Papéis e escopos
 
-Todo recurso vive dentro de uma **Equipe**, com papéis distintos:
+Todo recurso vive dentro de uma **Equipe**, com três papéis:
 
 - **Administrador:** gerencia membros, configurações da equipe e conectores compartilhados.
 - **Editor:** cria e opera Bots, tarefas e fluxos com os acessos liberados.
 - **Leitor:** acompanha conversas e resultados sem alterar configurações críticas.
 
-Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões explicitamente liberadas para ele.
+Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões liberadas para ele. Conexões pessoais ficam privadas para o dono.
 
-## Modo automático vs. Acesso total
+## Aprovações e Acesso total
 
-- **Modo automático (padrão):** antes de executar ações potencialmente destrutivas ou de maior risco, o Bot pausa e cria um pedido de aprovação na sua **Caixa de entrada**.
-- **Acesso total:** opção por conversa/Bot que permite executar sem pedir confirmação passo a passo — use apenas quando o ambiente e os acessos estiverem bem delimitados.
+- **Modo automático (padrão):** antes de executar ações de maior risco ou potencialmente destrutivas, o Bot pausa e pede aprovação na própria conversa ou na **Caixa de entrada**. Os controles permitem **Aprovar**, **Recusar**, **Parar** e **Continuar**.
+- **Acesso total:** opção por conversa/Bot que executa sem pedir confirmação passo a passo. Use só quando a máquina e os acessos estiverem bem delimitados.
+- Ferramentas e permissões podem ser liberadas uma a uma por Bot. Nem toda ação que um runtime consegue executar é coberta por aprovação: revise o que você libera.
 
-## Licença e relato de vulnerabilidades
+## Cofre
 
-- O código do Mexerica Power é distribuído sob licença **Apache-2.0** (a marca, logo e ícones possuem direitos reservados conforme `brand/LICENCA-DA-ARTE.md`).
-- Contribuições no repositório seguem assinatura **DCO 1.1**.
+O **Cofre** guarda segredos cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Bots usam o segredo pelo nome e a saída das ferramentas mostra `[vault:NAME]` no lugar do valor.
+
+- Adicionar um aparelho novo pede aprovação de um aparelho que já está no Cofre, com conferência do código.
+- Uma senha do Cofre permite abrir o Cofre num aparelho novo sem depender de outro aparelho.
+- Remover um aparelho troca a chave das suas notas privadas; o que aquele aparelho já leu continua com ele. Se ele foi perdido ou roubado, encerre também as sessões em **Dispositivos conectados**.
+
+## Relato de problema pelo chat
+
+No servidor oficial, você pode relatar um problema direto de uma conversa. Antes de o cartão aparecer, o servidor mascara segredos e dados pessoais óbvios, como e-mails, telefones, documentos, cartões e credenciais em links. Um anexo de captura fica guardado só até o envio do relato, e você pode acrescentar depois uma resposta ao seu próprio relato. Relatos de suporte podem seguir para um sistema externo configurado pelo operador.
+
+## Dados, privacidade e exclusão
+
+- **Saiba o que fica guardado:** memórias, notas de canais e documentos podem ser vistos, corrigidos, pausados ou esquecidos em **Configurações → Memórias** e nas áreas correspondentes.
+- **Exportação:** administradores podem exportar os dados da equipe em um pacote ZIP.
+- **Exclusão da equipe:** ao apagar uma equipe, os acessos e conexões começam a ser removidos na hora e o restante dos dados fica guardado por 30 dias para recuperação ou exportação antes de ser destruído.
+- **Exclusão da conta:** a conta e os dados pessoais associados são apagados em até 30 dias; registros exigidos por lei ou mantidos pela equipe podem ser preservados quando necessário.
+- Veja a [política de privacidade](https://www.mexerica.app/privacy) para o tratamento de dados pela equipe do Mexerica.
+
+## Licença e relato de vulnerabilidade
+
+- O código do Mexerica Power é distribuído sob licença **Apache-2.0**; a marca, o logotipo e os ícones têm licença própria em `brand/LICENCA-DA-ARTE.md`.
+- Contribuições no repositório seguem a assinatura **DCO 1.1**.
 
 <Warning>
   Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga as instruções do arquivo `SECURITY.md` no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
