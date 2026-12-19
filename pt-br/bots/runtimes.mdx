@@ -1,28 +1,28 @@
 ---
-title: "Runtimes e computadores"
-sidebarTitle: "Runtimes e computadores"
-description: "Escolha onde o Bot executa (seu computador, um servidor próprio ou uma Box) e qual runtime de IA executa os turnos."
+title: "Motores e computadores"
+sidebarTitle: "Motores e computadores"
+description: "Escolha onde o Bot executa (seu computador, um servidor próprio ou uma Box) e qual motor de IA executa os turnos."
 ---
 
-No Mexerica, **computador** e **runtime** são coisas diferentes:
+No Mexerica, **computador** e **motor** são coisas diferentes:
 
 - **Computador** é a máquina onde os arquivos existem e os comandos rodam: seu Mac, Windows ou Linux, um servidor seu ou uma **Box** na nuvem.
-- **Runtime** é o agente de código instalado nessa máquina que executa os turnos do Bot.
+- **Motor** é a IA de código instalada nessa máquina (Claude Code, Codex e outras) que executa os turnos do Bot. No app, ele aparece como **Motor deste bot** e em **Motores**.
 
-## Runtimes suportados
+## Motores suportados
 
 O Mexerica usa adaptadores que rodam com a conta ou a credencial que você já tem no provedor escolhido:
 
-| Runtime | Como funciona |
+| Motor | Como funciona |
 | :--- | :--- |
 | **Claude Code** | Roda por um adaptador ACP usando a sua própria conta Claude. |
 | **Codex** | Roda por um adaptador ACP usando a sua própria conta ChatGPT/OpenAI. |
-| **OpenCode** | Suportado localmente ou dentro das imagens de runtime. |
-| **Grok Build** | Suportado localmente ou dentro das imagens de runtime. |
-| **Antigravity** | Suportado localmente ou dentro das imagens de runtime. |
-| **Hermes** | Disponível nas imagens de runtime do projeto. |
+| **OpenCode** | Suportado localmente ou dentro das imagens oficiais. |
+| **Grok Build** | Suportado localmente ou dentro das imagens oficiais. |
+| **Antigravity** | Suportado localmente ou dentro das imagens oficiais. |
+| **Hermes** | Disponível nas imagens oficiais do projeto. |
 
-Dentro da conversa, você escolhe o **modelo** e o **esforço** oferecidos pelo runtime ativo. No **Conecte sua IA**, você conecta os provedores com chave própria; um mesmo provedor pode ter mais de um perfil numerado, e um Bot parado pode ser trocado de perfil sem perder o histórico da conversa.
+Dentro da conversa, você escolhe o **modelo** e o **esforço** oferecidos pelo motor ativo. No **Conecte sua IA**, você conecta os provedores com chave própria; um mesmo provedor pode ter mais de um perfil numerado, e um Bot parado pode ser trocado de perfil sem perder o histórico da conversa.
 
 ### Modelo padrão para Bots novos
 
@@ -32,7 +32,7 @@ Abaixo da lista em **Conecte sua IA**, o bloco **Modelo padrão para Bots novos*
 - Só um administrador da equipe muda; os outros membros veem o valor escolhido.
 - O padrão vale quando o Bot novo é criado nessa conexão. Depois, você troca o modelo na conversa como sempre.
 
-## Imagens oficiais de runtime
+## Imagens oficiais para servidor
 
 As imagens multi-arquitetura (`linux/amd64` e `linux/arm64`) para servidores e contêineres são publicadas no GitHub Container Registry:
 
@@ -45,15 +45,15 @@ As variantes publicadas cobrem `claude-code`, `codex`, `grok`, `antigravity`, `o
 ## Computador local, servidor próprio e Box
 
 - **Computador local:** ideal para trabalhar nos repositórios que já estão na sua máquina. Quando o computador dorme ou desliga, o turno pausa até ele voltar.
-- **Servidor próprio:** mantém o runtime disponível o tempo todo para tarefas longas, automações agendadas e acompanhamento pelo celular.
+- **Servidor próprio:** mantém o motor disponível o tempo todo para tarefas longas, automações agendadas e acompanhamento pelo celular.
 - **Box:** é um computador Linux na nuvem, com desktop próprio, que roda os Bots e tarefas 24 horas por dia enquanto o seu notebook está fechado. Cada Box tem o seu desktop, compartilhado com quem tem acesso a ele; uma Box pausada não consome recursos da equipe.
 
-## Trocar de computador ou runtime
+## Trocar de computador ou motor
 
-Você pode mover uma conversa de um computador ou runtime para outro. O histórico da conversa vai junto; arquivos que estão no diretório de trabalho da máquina antiga podem ficar para trás.
+Você pode mover uma conversa de um computador ou motor para outro. O histórico da conversa vai junto; arquivos que estão no diretório de trabalho da máquina antiga podem ficar para trás.
 
-Quando um runtime está com pouco uso, offline ou falha em um turno, as conversas dele podem ir para o runtime alternativo escolhido nas configurações e, depois, para o fallback desse runtime. O histórico sempre se move; os arquivos do diretório de trabalho ficam onde estavam.
+Quando um motor está sem cota, offline ou falha em um turno, as conversas dele podem ir para o motor alternativo escolhido nas configurações e, depois, para o reserva desse motor. O histórico sempre se move; os arquivos do diretório de trabalho ficam onde estavam.
 
 <Tip>
-  Se a equipe não tiver nenhum computador conectado ao criar um Bot, o aplicativo avisa que é preciso conectar um runtime online antes de começar.
+  Se a equipe não tiver nenhum computador conectado ao criar um Bot, o aplicativo avisa que é preciso conectar um motor online antes de começar.
 </Tip>
