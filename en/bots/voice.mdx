@@ -1,0 +1,47 @@
+---
+title: "Voice"
+sidebarTitle: "Voice"
+description: "Dictate messages to your Bots with Mexerica voice input on Desktop and mobile."
+---
+
+With **Voice input**, you speak instead of typing. Mexerica records your speech, turns it into text, and puts the text in the conversation's message box.
+
+## Dictate a message
+
+<Steps>
+  <Step title="Start recording">
+    In the message box, click the microphone button (**Voice input**) or press `Cmd+Shift+U` on macOS (`Ctrl+Shift+U` on Windows and Linux).
+
+    The first time, your system asks for permission to use the microphone.
+  </Step>
+
+  <Step title="Speak">
+    While you speak, the recording bar shows the microphone level. Each recording can last up to 10 minutes.
+  </Step>
+
+  <Step title="Finish the recording">
+    Choose what to do with the recording:
+
+    - **Stop and insert text:** transcribes and inserts the text at the cursor, so you can review it before sending.
+    - **Stop and send:** transcribes and sends the message to the Bot right away.
+    - **Discard recording:** deletes the recording without transcribing it.
+  </Step>
+</Steps>
+
+The app shows **Transcribing…** while the text is generated. Voice input also works in the answer field for questions your Bots ask.
+
+## How transcription works
+
+The Mexerica server sends the recording to OpenAI Whisper, using the server's own API key, and returns the text. The iOS and Android apps use the same transcription.
+
+## Common problems
+
+| Message | What to do |
+| :--- | :--- |
+| **Voice input could not start** | Allow microphone access in your system settings and try again. This message also appears when no microphone is found. |
+| **No speech was heard** | Try again closer to the microphone. |
+| **Voice input failed** | The server could not transcribe the recording. If you run your own server, see the section below. |
+
+## On a self-hosted server
+
+Voice input works only when the backend has the `OPENAI_API_KEY` variable set. Without it, the server answers that voice input is not available. See how to configure the backend in [Self-hosting](/en/hosting/self-host).
