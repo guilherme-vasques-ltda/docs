@@ -1,0 +1,70 @@
+---
+title: "Linear"
+sidebarTitle: "Linear"
+description: "Conecte o Linear, escolha o que cada Bot pode fazer e deixe os Bots lerem, criarem, editarem e comentarem issues por você."
+---
+
+O Mexerica se conecta direto ao Linear. Os seus Bots leem, criam, editam e comentam issues por você, e você escolhe, Bot por Bot, o que cada um pode fazer. Nenhum Bot apaga nem arquiva issues.
+
+<Info>
+  O Linear fica em **Conectores → Linear**. Ele vem ligado; o administrador do servidor pode desligar.
+</Info>
+
+## Como conectar
+
+A página mostra os jeitos de conectar que o seu servidor oferece:
+
+- **Entrar**: você entra com a sua conta do Linear pelo navegador. É o jeito mais simples, quando o servidor tem esse acesso ligado.
+- **Linear da equipe**: o administrador conecta o Linear da empresa para toda a equipe. Quem não é administrador vê "Peça ao administrador da equipe".
+- **Chave pessoal**: funciona em qualquer servidor, inclusive num servidor próprio.
+
+### Como conseguir a chave pessoal
+
+<Steps>
+  <Step title="Abra a página de chaves do Linear">
+    Na página do Linear no Mexerica, clique em **Abrir o Linear**. A página fica em **Settings › Security & access** no Linear.
+  </Step>
+  <Step title="Crie uma chave">
+    Clique em **New API key**, dê um nome fácil de reconhecer (por exemplo "Mexerica") e copie a chave.
+  </Step>
+  <Step title="Cole no Mexerica">
+    Cole a chave no campo e clique em **Conectar**. O Mexerica confere a chave com o Linear antes de mostrar a conta.
+  </Step>
+</Steps>
+
+<Warning>
+  Trate a chave como uma senha. O Mexerica guarda a chave cifrada no servidor e nunca mostra de novo; na tela aparecem só os 4 últimos caracteres. Os Bots nunca recebem a chave. Ao desconectar, a chave continua existindo no Linear até você apagá-la lá.
+</Warning>
+
+## Contas e Bots
+
+- Você pode conectar até **10 contas** por chave, cada uma com um nome que você escolhe ("Linear", "Linear 2").
+- Cada conta mostra os seus Bots numa tabela com quatro ações:
+  - **Ler**: procurar issues, ver detalhes, comentários, projetos e ciclos.
+  - **Criar**: criar issues, etiquetas e atualizações de projeto.
+  - **Editar**: mudar título, descrição, responsável, situação, etiquetas, ciclo e projeto, ligar um PR e relacionar issues.
+  - **Comentar**: comentar e responder comentários.
+- **Tudo começa ligado:** ao conectar, os seus Bots já podem ler, criar, editar e comentar. Desligue o que não quiser, Bot por Bot, com a chave **Pode usar** / **Não pode usar** ou marcando só as ações que quiser.
+- **Liberar para Bots novos**: decide se um Bot criado depois já começa com acesso a essa conta.
+- Só os seus próprios Bots aparecem. O Bot de outra pessoa nunca usa a sua conta.
+
+## Onde o Bot usa o Linear
+
+- **Conta pessoal** (sua conta ou sua chave): só quando **você** conversa direto com o Bot. Em grupo, canal ou automação, ela não é usada.
+- **Linear da equipe**: numa conversa com mais gente, só quando todas as pessoas da conversa podem usar essa conexão.
+- Fora de uma conversa direta, o Bot pode criar issues e comentar, sempre com uma assinatura dizendo que foi ele. Mudar situação, etiquetas, ciclo, relações ou anexos só acontece em conversa direta.
+
+## O que o Bot faz no Linear
+
+- Procura issues por texto, time, projeto, ciclo, responsável, situação, etiqueta ou prioridade, e lista as suas issues.
+- Lê uma issue com descrição, comentários, filhas, relações e anexos.
+- Cria issues já ligadas à conversa, comenta, muda a situação, as etiquetas, o ciclo e o projeto.
+- Liga um PR do GitHub ou do GitLab à issue e liga a issue à conversa nos dois sentidos.
+
+<Note>
+  Para não pesar no seu Linear, cada conversa faz no máximo 30 ações no Linear por resposta e cada conta, 300 por hora. Se o Linear pedir para esperar, o Bot avisa e tenta de novo depois.
+</Note>
+
+<Note>
+  Em breve: issues do Linear ao lado do Projeto e criar issue a partir de uma mensagem.
+</Note>
