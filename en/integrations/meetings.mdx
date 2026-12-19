@@ -1,0 +1,20 @@
+---
+title: "Meetings (Recall.ai)"
+sidebarTitle: "Meetings"
+description: "Send a meeting bot to video calls to capture accurate transcripts, participate when called, and deliver structured follow-ups."
+---
+
+Mexerica integrates with **Recall.ai** (server-managed or with your own key configured by a team administrator under **Settings → Billing → Tool credits**) so a Bot can join video calls, capture the transcript, and deliver structured summaries and action items back to your conversation.
+
+## How it works
+
+- **Live transcription:** uses **Deepgram (`nova-3`)** for accurate meeting transcripts. When using your own Recall.ai key, Deepgram requires a key registered in your Recall.ai dashboard.
+- **Bring your own key (BYOK):** only **team administrators** can configure a Recall.ai key in the **Tool credits** card under **Billing**.
+- **Participating in the call:** during the meeting, the Bot can post messages in the **meeting chat** and, when **voice mode** is enabled, give concise **spoken replies** when directly called (falling back to the call chat if audio fails).
+- **Scoped delivery:** transcripts and summaries are posted only to the destination Bot or conversation authorized by the owner.
+
+## Default limits and safety
+
+- **Maximum meeting duration:** **2 hours** (7,200 seconds).
+- **Concurrency:** up to **1 concurrent meeting bot per team** by default.
+- **Restricted call profile:** inside a call, the Bot is limited to call-scoped actions (meeting chat, spoken reply when enabled, and leaving the call) — private tools and external actions remain gated or wait for your approval in **Inbox**.

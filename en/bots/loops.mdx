@@ -1,40 +1,34 @@
 ---
 title: "Loops"
 sidebarTitle: "Loops"
-description: "Let a Bot check back on a matter later, follow what is still open and see what each Loop costs."
+description: "Let a Bot check back on an open matter automatically, track token spend, and review exact Loop limits."
 ---
 
-A **Loop** is a check a Bot schedules on itself when it must come back to something later — waiting for a pull request review, a deployment to finish or a reply to arrive.
+A **Loop** is a follow-up check a Bot schedules on itself when waiting on something unfinished — a pull request under review, a deployment, or an external reply.
 
-The Bot creates the Loop during a conversation. You do not configure anything: when the work depends on something that has not happened yet, it schedules the check with a reason, what to check and a deadline.
+The Bot creates the Loop during conversation with a reason (up to 200 chars), check instructions (up to 1,000 chars), and a deadline (**1 hour to 30 days**).
 
-## How it works
+## How it works and limits
 
-- Each check wakes the original conversation with the reason and what to check.
-- If the matter is not settled yet, the next check is scheduled with growing waits: **15 minutes**, then **1 hour**, **4 hours** and then daily, until the check limit or the Loop deadline.
-- Once the matter is settled, the Bot resolves the Loop. A check turn cannot start new Loops.
-- From the Loops list you can **pause**, **resume** or **remove** a Loop. Removing cannot be undone.
+- **Progressive backoff:** if unresolved, checks back off at **15 minutes → 1 hour → 4 hours → 1 day** until resolved, expired, or out of checks (minimum interval 10 minutes).
+- **Checks per Loop:** **1 to 20 checks** (default: **8**).
+- **Active caps:** up to **10 active Loops per Bot** and **30 active Loops per person**.
+- **Maybe forgotten:** active Loops reaching **3 or more checks** without resolving are flagged **Maybe forgotten** for your review.
+- **Safety:** waking a Loop **never approves new actions** — all tool permissions still apply. On the final unresolved check, the Bot closes it as **Gave up** (outcome up to 300 chars).
+- **Retention:** finished Loops stay visible for **30 days** before automatic cleanup.
 
 ## The Loops panel
 
-The panel shows this person's Loops in the team and this week's spending:
+The panel lists active and ended Loops along with **This week** token spend and **Top spenders this week**. You can **Pause**, **Resume**, or **Remove** any Loop (removal cannot be undone).
 
-- **Open loops**, **spent this week** in tokens and **possibly forgotten**.
-- The Bots that spent the most this week.
-- Each Loop shows the Bot, the reason, what will be checked, how many checks ran and the limit, the next check, the deadline and this week's and total spending.
-
-A Loop can be:
-
-| State | Meaning |
+| Status | Meaning |
 | :--- | :--- |
-| **Active** | It will check again at the scheduled time. |
-| **Paused** | It does not check while paused; you can resume it. |
-| **Settled** | The expected matter was settled and the Bot resolved the Loop. |
-| **Gave up** | Checks ran out or the deadline passed without resolution. |
-| **Removed** | You or the Bot cancelled the Loop. |
-
-Finished Loops remain in the list for a while so you can see what happened.
+| **Active** | Scheduled to check again at the next wake time. |
+| **Paused** | Stopped until you resume it. |
+| **Resolved** | The expected condition completed and the Bot closed the Loop. |
+| **Gave up** | Ran out of checks or reached its deadline unresolved. |
+| **Removed** | Cancelled by you or the Bot. |
 
 <Note>
-  Loops depend on the server announcing the feature. On an older server the panel and the Loop tools do not appear.
+  Loops depend on server capability. On older servers, the Loops panel and tools are hidden.
 </Note>

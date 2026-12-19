@@ -1,0 +1,28 @@
+---
+title: "Incognito (Private E2E chat)"
+sidebarTitle: "Incognito"
+description: "Chat end-to-end encrypted in plain text with a single Bot — outside history, with zero tools and no memory writes."
+---
+
+**Incognito** opens a parallel end-to-end encrypted side chat between **you and one Bot**, built for sensitive topics that should stay out of conversation history and team memories.
+
+<Note>
+  Incognito is a pilot feature and starts **disabled by default on the server**. When the server does not offer it, the **Incognito** button is hidden. [Vault](/en/areas/vault) must also be active on both your device and the Bot's computer.
+</Note>
+
+## How privacy works
+
+- **End-to-end encryption:** messages are encrypted solely for your device and the Bot's computer using **Vault** device keys.
+- **First-time code verification:** before the first message is sent, verify the device code in **Settings → Vault**. If that code ever changes unexpectedly, sending is blocked automatically.
+- **Outside history and memory:** the server stores only sealed payloads and never opens or indexes them. Nothing enters **Memories** or normal history.
+- **Text only, zero tools:** inside Incognito, the Bot replies in plain text only and **cannot run tools** or access connectors.
+
+## How to use it
+
+### On Desktop
+1. Open the Bot's conversation.
+2. In the conversation header, click the **Incognito** icon.
+3. On first use, confirm the Vault code and chat normally. Click **New incognito chat** to start a fresh thread, and close the panel when finished.
+
+### On the CLI
+Run `mexerica private --bot NAME` to start a private conversation (or `mexerica private --room ID` to continue an existing one) over `stdin` / `stdout` — nothing is written to disk.

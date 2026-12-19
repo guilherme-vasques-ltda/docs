@@ -1,39 +1,36 @@
 ---
 title: "Mobile (iOS and Android)"
-sidebarTitle: "Mobile (iOS and Android)"
-description: "Follow conversations, approvals and tasks from your iPhone, iPad or Android, with the same server and account as Desktop."
+sidebarTitle: "Mobile (iOS & Android)"
+description: "Follow Berga, your Bots, approvals, and tasks on iPhone, iPad, or Android by signing in with the same Desktop account."
 ---
 
-Mexerica's mobile apps use the same account and server as Desktop. They let you follow work when you are away from the computer — answer a question, approve an action, continue a conversation or use a computer's terminal and screen.
+Mexerica mobile apps sync automatically with Desktop: simply **sign in with the same account** (and same server if self-hosting) to access your teams, **Berga**, your Bots, and **Inbox** anywhere.
+
+<Note>
+  Mobile is a companion management client — it does **not** run local AI runtimes. Your Bots keep running on the computers or Linux VPS linked to your account.
+</Note>
 
 ## Availability
 
-- **iPhone and iPad:** beta through TestFlight, with limited seats. The invitation is at [mexerica.app/download](https://mexerica.app/download).
-- **Android:** in internal testing, not publicly distributed at the moment.
+- **iPhone & iPad:** TestFlight beta at [mexerica.app/download](https://mexerica.app/download).
+- **Android:** internal testing (not yet publicly distributed).
 
-## Sign in
+## Welcome and sign-in
 
-- Sign in with your email and 6-digit code, **Continue with Google** or **Continue with Apple**, or the account password when the app offers that login. If your account has two-factor authentication, the app asks for your authenticator code.
-- To use a self-hosted server, enter the address starting with `https://` in the server settings. On Android, sign out before changing servers; the session stays pinned to the server that issued it.
-- On iPhone, the login callback uses the `mexerica://` link.
+- On the official Cloud server, signed-out users see the welcome screen with a **language selector** first, then sign in with **email (6-digit code)**, **Google**, **Apple** (iOS), or password where enabled. Self-hosted servers (`https://`) open directly to sign-in.
+- The legacy post-login free cloud-computer claim tour is **disabled** on current iOS and Android builds: after sign-in, the app enters your synced workspace directly.
+- If 2FA is enabled, the app asks for your authenticator code. On iOS, OAuth returns via `mexerica://`.
 
-## What you can do
+## What you can do on mobile
 
-- **Conversations and channels.** Talk to Bots, join team channels, see shared history, react to messages and create Bots and tasks.
-- **Tasks, questions and approvals.** Follow progress, answer questions and approve or decline actions in the **Inbox**.
-- **Attachments and media.** Send and receive files and images, zoom images, share content from another app into a conversation.
-- **Berga and Control Tower.** Talk to Berga and follow requests and specialists.
-- **Projects, Skills and Vault.** Create tasks in Projects, use Skills and manage the Vault — approve devices, use the Vault password and confirm devices.
-- **Computers and runtimes.** See the team's computers and runtimes and their usage and, where allowed, open a computer's or Box's terminal and remote screen.
-- **Monitoring and triggers.** On Android, view monitoring and trigger runs you can already access, in read-only mode.
+- **Berga, Bots, channels and tasks:** chat with Berga and your Bots, inspect the Control Tower, participate in group channels, and launch tasks.
+- **Inbox:** answer questions and approve or deny sensitive actions in real time.
+- **Attachments and sharing:** send files/images or share content from other apps (iOS Share Extension).
+- **Projects, Skills and Vault:** launch Project tasks, approve new Vault devices, and unlock with your Vault Password.
+- **Computers, terminal and remote desktop (VNC):** check runtime status and, when permitted, open a terminal or remote screen of a computer/Box.
+- **Platform extras:** **iOS** adds **Widgets**, **Live Activity** for running turns, and **Device apps**; **Android** includes read-only monitoring and trigger execution views.
 
-## Notifications and widgets
+## Notifications and security
 
-- The app notifies you when a question, approval or task needs you. On iPhone there are also widgets and a **Live Activity** for a running turn.
-- On the hosted server, remote notifications use the system push service. On a self-hosted server, cloud push is off and local notifications remain.
-- Notification permission is asked once; if you deny it, you can change it later in the system settings.
-
-## Device security
-
-- The session token lives in the system secure store (Apple Keychain on iOS and encrypted storage on Android), never in plain-text preferences.
-- Signing out clears the device session; in the Vault, remove a device you lost or sold so it can no longer open your items.
+- Session tokens are stored in OS-protected storage (**iOS Keychain** and Android encrypted storage).
+- Signing out clears the device session. If a phone is lost or sold, revoke it in **Settings → Signed-in devices** and remove it from **Vault**.

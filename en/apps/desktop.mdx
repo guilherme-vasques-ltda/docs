@@ -1,53 +1,67 @@
 ---
 title: "Desktop"
 sidebarTitle: "Desktop"
-description: "Use Mexerica Desktop on macOS, Windows or Linux: conversations, workspace areas, operational panels and settings."
+description: "Use Mexerica Desktop on Mac, Windows, or Linux: Berga, workspace tabs, Drive, Incognito, GitHub PRs, and settings."
 ---
 
-**Mexerica Desktop** brings Bot conversations and everyday tools into one window on **macOS (Apple Silicon)**, **Windows** and **Linux**.
+**Mexerica Desktop** brings **Berga**, your specialist Bots, and everyday engineering and operations tools into a single window on **macOS (Apple Silicon)**, **Windows**, and **Linux**.
 
-## Install and update
+## Install, sync and update
 
-Download the installer from the official channel at [mexerica.app/download](https://mexerica.app/download). The app can look for and install updates automatically; in **Settings → Updates** you choose automatic installation and check the version. Since the project is open source, you can also build from the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository.
+Download the installer at [mexerica.app/download](https://mexerica.app/download). To connect another computer or your phone, install the app and **sign in with the same account** — your teams, Berga, Bots, and history sync automatically. Manage updates under **Settings → Updates** or build from source in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
-## What is in the sidebar
+## What lives in the rail
 
-- **Bots and Tasks.** Talk to a Bot, join channels, create tasks and follow running tasks.
-- **Inbox.** Only what is waiting for you to act: questions, approvals, mentions and colleagues' requests to use your computer.
-- **Projects.** Groups tasks and Bots by the GitHub repositories of a system.
-- **Berga's Tower.** Follow requests, specialists, stalled tasks and Director mode.
-- **Automations Calendar.** Automation runs, upcoming Loop checks, reminders and personal tasks.
-- **My tasks, People and Notes.** The personal areas, private per person and team.
-- **Stats.** A summary of team usage and activity.
-- **Plans and Archived.** Work plans and archived conversations.
-- **Connectors.** In the quick access and the settings to connect **Mexerica Plugins** and MCP servers.
+- **Berga, Bots and Tasks:** chat with Berga (CEO pinned on top), specialist Bots, group channels, tasks, and **Incognito** (end-to-end encrypted side chat).
+- **Inbox:** only items waiting on your decision — questions, approvals, Vault secret cards, mentions, and computer-access requests.
+- **Drive, Documents and Wiki:** team Markdown library with revision snapshots and **Ask about selection** (see [Drive & Files](/en/areas/drive)).
+- **Projects and Shared tasks:** GitHub repos grouped per system plus 1:1 teammate tasks.
+- **Automation calendar:** scheduled triggers, Loops, reminders, and personal tasks.
+- **My tasks, People and Notes:** private personal areas per person and team.
+- **Plugins and Connectors:** toggle personal areas, install the on-demand **WhatsApp** bridge, and enable coding plugins. **Connectors** opens as a page in the main area, like **Plugins**, with **Manage connections** at the top; each connector's detail opens in place of the list, with the **← Connectors** trail. That is where you grant team connectors Bot by Bot.
 
-## Workspace areas
+## Workspace tabs (**New tab**)
 
-The workspace opens tabs and split panes beside the conversation. The new-tab button opens:
+Beside any conversation, open integrated workspace tabs:
 
-- **Browser**, with its own navigation tabs inside the app;
-- **Files**, to see the project files;
-- **Terminal**, for a local terminal;
-- **Architecture**, to draw and check the system architecture;
-- **Designs**, to follow screens and prototypes;
-- **Monitoring**, to follow system health;
-- **Custom boards**, the team's own dashboards;
-- **Desktop**, to view and control the screen of a remote computer or Box.
+- **Projects** — active project overview and tasks.
+- **Browser** — built-in web tabs with **pin annotations** directly on the page and extension support.
+- **Files** — Bot/storage files with Trash (up to 100 permanent deletions per request).
+- **Local terminal** — PTY running on your own computer.
+- **AI terminal** — terminal on the computer where the active conversation runs.
+- **Maps** (`/mapa` / `/map`) — flow and architecture diagrams (including isometric 3D mode).
+- **Screens** (`/tela` / `/screen`) — clickable screen sets and prototypes.
+- **Monitoring** — uptime and health checks from connected providers (Better Stack, Grafana, etc.).
+- **Desktop** — watch or click **Take over** on a connected computer or Box screen while a Bot works on it.
 
-## Operational panels
+## Maps in chat
 
-Beside the conversation, Desktop shows the systems the team already connected: **GitHub** and **GitLab** repositories and pull requests, **Linear** issues, **Kubernetes** clusters and their workloads, logs, port-forwards and pod shells, **Grafana** dashboards and alerts, cloud providers, databases and connections.
+When a Bot answers with places (addresses, stores, stops on a route), the message can include a **map** with numbered pins, the list of places, and an **Open in map** button that opens OpenStreetMap in your browser.
 
-## Settings
+- The map is drawn by the Mexerica server with OpenStreetMap images as soon as the message appears. Your device only opens OpenStreetMap when you click **Open in map**.
+- An administrator can turn maps off for the team under **Settings → General → Maps in chat**. When off, or when the map cannot be drawn, the message shows only the list.
 
-- **Team:** **General**, **Computers** (runtimes, Boxes and, on macOS, **Skyberga**), **Members**, **Billing**, **Instructions**, **Skills**, **Memories**, **Webhooks**, **Archived** and **Audit log**.
-- **My preferences:** **Personal instructions** and **Sync my setup**.
-- **Account:** **Profile**, **Signed-in devices**, **Authentication** and **Vault**.
-- **This computer:** **Appearance** (theme and language), **Updates**, **Local exec** and **Privacy** (crash reports and usage data).
+## Broadcast mode
 
-The app follows the language chosen in the settings. In any conversation, `⌘I` on macOS (or `Ctrl+I` on other systems) opens the turn summary, with what changed and what waits for you.
+Sharing your screen or recording? Turn on **Broadcast mode**: it hides emails, IP addresses, keys, tokens, and money amounts on screen.
 
-<Note>
-  Desktop works with Mexerica's official server or a self-hosted server. On an older server, features the server does not announce yet stay hidden.
-</Note>
+- Turn it on under **Settings → Privacy**, in the **View** menu, from the command palette (**Cmd/Ctrl+K**), or with **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows and Linux). While it is on, a **Broadcast mode on** badge shows in the corner of the window.
+- It starts off and is saved on this computer.
+
+<Warning>
+  Broadcast mode is **visual only**. It does not change the text you copy, type, or send, and it does not replace server-side protection. It also does not cover the terminal, pages open in the built-in browser, or very large blocks. Close anything sensitive before sharing.
+</Warning>
+
+## GitHub and operations panels
+
+Alongside Kubernetes, Grafana, Linear, GitLab, and databases, Desktop shows changed-file trees, diffs, check status, and **GitHub** PR actions (**Approve**, **Request changes**, **Comment**, and **Merge** via `merge`, `squash`, or `rebase`) using your local `gh auth login` session.
+
+## Voice, Skyberga and Settings
+
+- **Voice & Mamute:** dictation, **Live** voice, Berga by voice, and media transcription in [Voice & Mamute](/en/apps/voice).
+- **Skyberga (macOS):** floating bar and Point & Ask screen pins in [Skyberga](/en/apps/skyberga).
+- **Settings:**
+  - **Team:** **General**, **Computers**, **Members**, **Billing**, **Instructions**, **Skills**, **Memories**, **Webhooks**, **Archived**, and **Audit log**.
+  - **My preferences:** **Personal instructions**, **Voice**, and **Sync my setup**.
+  - **Account:** **Profile**, **Signed-in devices**, **Authentication**, and **Vault**.
+  - **This computer:** **Appearance** (Mexerica/Classic style, System/Light/Dark theme, language), **Updates**, **Local runtime**, and **Privacy** (crash & usage reports — OFF by default — and **Broadcast mode**).
