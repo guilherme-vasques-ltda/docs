@@ -1,15 +1,35 @@
 ---
 title: "WhatsApp per Bot"
 sidebarTitle: "WhatsApp"
-description: "Collega un numero WhatsApp dedicato a un Bot con impostazioni prudenti, approvazione prima dell'invio e limiti di invio."
+description: "Collega un numero WhatsApp dedicato a un Bot con impostazioni prudenti, approvazione prima dell'invio e limiti di frequenza delle risposte."
 ---
 
-Collega un numero **WhatsApp** a un Bot specifico tramite il bridge WhatsApp (installato da **Plugin** su Desktop o sul server).
+Mexerica ti permette di collegare un numero **WhatsApp** direttamente a un Bot specifico tramite il bridge WhatsApp (installato su richiesta da **Plugin** su Desktop oppure ospitato sul server).
 
 <Warning>
-  Usa un client WhatsApp Web non ufficiale: usa sempre un **numero dedicato**.
+  Questa connessione usa WhatsApp Web tramite un client non ufficiale — **non** è un prodotto ufficiale di WhatsApp. WhatsApp può limitare o bloccare il numero. Usa sempre un **numero dedicato** che puoi permetterti di perdere e leggi l'avviso di rischio prima dell'associazione.
 </Warning>
 
-- **Esecuzione:** locale e sigillata sul computer del Bot (default Desktop) oppure cifrata sul server.
-- **Predefiniti prudenti:** risveglio **Solo su richiesta in chat**, **Solo lettura**, **Chiedi prima di inviare**, ritenzione **30 giorni**.
-- **Limiti risposta:** attesa **20 s**, max **3 messaggi/min**, pausa stessa chat **30 s**, pausa qualsiasi chat **10 s**.
+## Dove gira la connessione
+
+- **Sul computer del Bot (predefinito su Desktop):** installata dalla pagina **Plugin** di Desktop. La sessione WhatsApp e la posta in arrivo restano **locali e sigillate** sul tuo computer; il server riceve solo minime notifiche di risveglio con un identificatore di chat anonimizzato.
+- **Sul server:** la connessione gira accanto al server, che conserva la sessione cifrata a riposo.
+
+## Associazione e impostazioni prudenti
+
+Associa il numero tramite **codice QR** o **codice di associazione**. Ogni Bot collegato parte con impostazioni conservative:
+
+- **Quando il Bot si attiva:** **Solo quando gli viene chiesto in chat** (predefinito), **A ogni nuovo messaggio** oppure **A intervallo fisso** (da 15 a 1.440 min, predefinito 60 min).
+- **Cosa può fare il Bot:** **Solo lettura** (predefinito), **Rispondere nelle chat dirette** oppure **Rispondere nelle chat dirette e nei gruppi**.
+- **Invio:** **Chiedi prima di inviare** (predefinito, in attesa del tuo OK in Posta in arrivo) oppure **Invia da solo**.
+- **Conservazione posta in arrivo:** 7, **30 (predefinito)** o 90 giorni. I messaggi più vecchi importati dal telefono vengono mostrati al Bot solo se attivi la lettura della cronologia.
+- **Trascrizione audio e video:** quando è attiva, gli audio e i video ricevuti vengono trascritti e salvati sigillati accanto al messaggio.
+
+## Limiti di invio delle risposte
+
+Per mantenere scambi naturali ed evitare blocchi, Mexerica applica limiti di ritmo configurabili:
+
+- **Attesa dopo l'ultimo messaggio del contatto:** 0–600 s (**predefinito: 20 s**).
+- **Messaggi per minuto mobile:** 1–20 (**predefinito: 3**).
+- **Pausa tra risposte nella stessa chat:** 0–3.600 s (**predefinito: 30 s**).
+- **Pausa tra risposte in qualsiasi chat:** 0–600 s (**predefinito: 10 s**).

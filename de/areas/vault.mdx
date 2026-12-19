@@ -1,15 +1,59 @@
 ---
 title: "Vault"
 sidebarTitle: "Vault"
-description: "Bewahre Geheimnisse verschlüsselt auf deinen eigenen Geräten auf und teile sie sicher mit deinen Bots."
+description: "Bewahre Geheimnisse verschlüsselt auf deinen eigenen Geräten auf, teile Einträge mit deinen Bots und stelle Geräte im Vault wieder her oder entferne sie."
 ---
 
-Der **Vault** (**Einstellungen → Vault**) speichert Tokens, API-Keys und Passwörter verschlüsselt auf deinen Geräten. Bots nutzen Einträge per Namen; die Ausgabe zeigt `[vault:NAME]`.
+Der **Vault** verwahrt deine Geheimnisse — Tokens, API-Schlüssel, Passwörter — verschlüsselt auf deinen eigenen Geräten. Der Server speichert nur verschlüsselte Daten und kann einen Eintrag niemals öffnen. Bots nutzen einen Eintrag über seinen Namen, und der Wert wird als `[vault:NAME]` maskiert, sobald die KI ihn verwendet.
 
-- **Gerät hinzufügen:** **Diesen Computer hinzufügen** (ab dem zweiten Gerät Freigabe durch ein bestätigtes Gerät).
-- **Vault-Passwort:** öffnet den Vault auf neuen Geräten ohne anderes Gerät.
-- **CLI:** `mexerica vault enroll | devices | list | set | get NAME | rm NAME`.
+Den Vault findest du unter **Einstellungen → Vault**.
+
+## Ein Gerät hinzufügen
+
+1. Öffne **Einstellungen → Vault** auf dem Computer.
+2. Klicke auf **Diesen Computer hinzufügen**.
+3. Das erste Gerät im Vault ist sofort vertrauenswürdig. Weitere Geräte warten auf Freigabe: Öffne den Vault auf einem bereits vertrauten Gerät, prüfe, ob beide denselben Code anzeigen, und gib es frei.
+4. Wenn du ein Gerät entfernst, vertrauen ihm die anderen beim nächsten Öffnen des Vaults nicht mehr. Falls es verloren oder gestohlen wurde, beende zusätzlich seine Sitzungen unter **Angemeldete Geräte**.
+
+## Vault-Passwort
+
+Unter **Einstellungen → Vault** kannst du ein **Vault-Passwort** festlegen, um den Vault auf einem neuen Gerät ohne ein anderes bereits verbundenes Gerät zu öffnen.
+
+- Wähle ein Passwort, das nur du kennst, oder nutze einen erzeugten Schlüssel (noch sicherer) und bewahre ihn in einem Passwortmanager oder auf Papier auf. Der Server sieht weder Passwort noch Schlüssel.
+- Auf einem neuen Gerät gibst du das Vault-Passwort ein, um den Vault zu öffnen.
+- Du kannst das Passwort ändern. Falls jemand das alte gesehen haben könnte, ändere es und entferne jedes unbekannte Gerät.
+
+## Einträge
+
+Unter **Einträge** gibst du dem Geheimnis einen Namen und einen Wert und wählst aus, mit wem du es teilen möchtest.
+
+- Der Wert wird auf diesem Computer verschlüsselt, bevor er ihn verlässt.
+- Speichern unter demselben Namen ersetzt den bisherigen Wert.
+- In der Liste prüfst du einen Wert mit **Anzeigen** und **Verbergen**.
+- **Löschen** entfernt den Eintrag auf jedem Gerät und kann nicht rückgängig gemacht werden.
+- Ein direkt im Chat gesendetes Geheimnis ist für die KI sichtbar. Damit Bots ein Geheimnis nutzen können, ohne es zu sehen, speichere es im Vault und nenne der KI nur den Namen.
+
+## Nutzung mit Bots und Motoren
+
+- Bots brauchen Zugriff auf den Eintrag auf dem Computer, auf dem sie laufen.
+- Der Motor Claude Code lässt sich mit einem Vault-Token anmelden: Der Motor liest den Eintrag bei jedem Start aus dem Vault. Nutze **Zum Vault hinzufügen…**, um das Token zu speichern, und wähle es dann in der Auswahl.
+- Die KI ruft den Wert per Namen ab; die Werkzeugausgabe zeigt `[vault:NAME]` statt des Geheimnisses.
+
+## Über die CLI
+
+```bash
+mexerica vault enroll                  # fügt den Computer dem Vault hinzu
+mexerica vault devices                 # listet die Geräte auf
+mexerica vault list                    # listet die Einträge auf
+mexerica vault set                    # speichert einen Wert von der Standardeingabe
+mexerica vault get NAME                # zeigt einen Eintrag
+mexerica vault rm NAME                 # löscht einen Eintrag
+```
+
+## Wenn du deine Geräte verlierst
+
+Wenn ein Gerät den Vault verlässt, bleiben frühere Einträge gespeichert, lassen sich dort aber nicht mehr öffnen: Füge das Gerät erneut hinzu, um den Vault dort wieder zu nutzen.
 
 <Warning>
-  Ohne bestätigtes Gerät und ohne Vault-Passwort können alte Einträge nicht wiederhergestellt werden.
+  Ohne ein einziges Gerät im Vault und ohne das Vault-Passwort lassen sich alte Einträge nicht wiederherstellen. Bewahre das Passwort oder den erzeugten Schlüssel sicher auf.
 </Warning>

@@ -1,9 +1,51 @@
 ---
 title: "Cloudflare R2"
 sidebarTitle: "Cloudflare R2"
-description: "Cloudflare R2 बकेट और अलग API token बनाकर Mexerica से जोड़ें।"
+description: "एक Cloudflare R2 बकेट और केवल उसी के लिए एक कुंजी बनाएँ, और उसे Mexerica से जोड़ें।"
 ---
 
-[dash.cloudflare.com](https://dash.cloudflare.com) → **R2 Object Storage** में बकेट और केवल उसके लिए **Object Read & Write** token बनाएँ। **Access Key ID**, **Secret Access Key** और `https://<account-id>.r2.cloudflarestorage.com` (**बिना** `/<bucket-name>`) कॉपी करें।
+R2 आपकी फ़ाइलें डाउनलोड होने पर कोई शुल्क नहीं लेता, जो बार-बार खुलने वाली कई फ़ाइलों के लिए अच्छा है। आपको एक ऐसा Cloudflare खाता चाहिए जिसमें R2 चालू हो (R2 मुफ़्त स्तर में भी कार्ड जोड़ने को कहता है)।
 
-[परिचय पर वापस जाएँ](/hi/storage/overview)
+<Steps>
+  <Step title="बकेट बनाएँ">
+    1. [dash.cloudflare.com](https://dash.cloudflare.com) पर Cloudflare डैशबोर्ड में साइन इन करें।
+    2. मेनू में **R2 Object Storage** खोलें और **Create bucket** पर क्लिक करें।
+    3. इसे `team-files` जैसा नाम दें (केवल छोटे अक्षर, संख्याएँ और डैश)। स्थान को स्वचालित पर रहने दें और **Create bucket** पर क्लिक करें।
+  </Step>
+  <Step title="केवल इस बकेट के लिए कुंजी बनाएँ">
+    1. **R2 Object Storage** पेज पर **Manage API tokens** (यह **API Tokens** भी दिख सकता है) पर क्लिक करें, फिर **Create API token** (या **Create Account API token**) पर।
+    2. **Permissions** में **Object Read & Write** चुनें।
+    3. **Specify bucket(s)** में **Apply to specific buckets only** चुनें और अपना बकेट चुनें।
+    4. **Create API Token** पर क्लिक करें।
+  </Step>
+  <Step title="मान कॉपी करें">
+    अगली स्क्रीन मान **केवल एक बार** दिखाती है। उन्हें अभी कॉपी कर लें:
+    - **Access Key ID**
+    - **Secret Access Key**
+    - **Use jurisdiction-specific endpoints for S3 clients** के नीचे का पता, जैसे `https://<account-id>.r2.cloudflarestorage.com`।
+  </Step>
+  <Step title="Mexerica में पेस्ट करें">
+    **मेरा स्टोरेज जोड़ें** में **Cloudflare R2** चुनें और नीचे तालिका की मदद से फ़ील्ड भरें। फिर **जाँचें और सहेजें** पर क्लिक करें।
+  </Step>
+</Steps>
+
+## किस फ़ील्ड में क्या भरना है
+
+| ऐप में फ़ील्ड | क्या पेस्ट करें | उदाहरण |
+| --- | --- | --- |
+| बकेट का नाम | बकेट का नाम | `team-files` |
+| पता | अंत में बकेट के नाम के **बिना** S3 पता | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| एक्सेस कुंजी | Access Key ID | `a1b2c3d4e5…` |
+| गुप्त एक्सेस कुंजी | Secret Access Key | (जो सीक्रेट आपने कॉपी किया) |
+
+<Tip>
+  पता **R2 → आपका बकेट → Settings** में **S3 API** के नीचे भी दिखता है। अगर यह `/<bucket-name>` पर समाप्त हो, तो पेस्ट करने से पहले उस हिस्से को हटा दें।
+</Tip>
+
+## अगर कुछ गलत हो जाए
+
+- **बकेट नहीं मिला:** बकेट का नाम और यह जाँचें कि पता उसी खाते का है।
+- **कुंजियाँ अस्वीकार हुईं:** बिना स्पेस के दोनों कुंजियाँ फिर से कॉपी करें। अगर सीक्रेट खो गया हो, तो दूसरा token बनाएँ।
+- **इस बकेट तक पहुँच नहीं:** token में **Object Read & Write** होना चाहिए और उसमें यह बकेट शामिल होना चाहिए।
+
+[अवलोकन पर वापस जाएँ](/hi/storage/overview)

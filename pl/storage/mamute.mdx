@@ -1,9 +1,44 @@
 ---
 title: "Mamute Cloud"
 sidebarTitle: "Mamute Cloud"
-description: "Utwórz bucket Mamute Cloud i klucz dostępu, a następnie połącz go z Mexerica."
+description: "Utwórz bucket Mamute Cloud oraz klucz dostępu dla niego i połącz go z Mexerica."
 ---
 
-Na [mamutecloud.com](https://mamutecloud.com) → **Object Storage** utwórz bucket, zanotuj region i utwórz klucz dostępu. Adres: `https://s3-<region>.mamutecloud.com`.
+Mamute Cloud oferuje tanie dostarczanie plików w dowolne miejsce na infrastrukturze AWS z dostępem zgodnym z S3.
 
-[Powrót do przeglądu](/pl/storage/overview)
+<Steps>
+  <Step title="Utwórz bucket">
+    1. Zaloguj się do panelu Mamute Cloud na [mamutecloud.com](https://mamutecloud.com) i otwórz **Object Storage**.
+    2. Utwórz bucket i nadaj mu nazwę, np. `team-files`.
+    3. Zanotuj **region** bucketu, np. `us-east-1`.
+  </Step>
+  <Step title="Utwórz klucz dostępu">
+    W panelu utwórz klucz dostępu dla tego bucketu z odczytem i zapisem. Ekran pokaże klucz dostępu i tajny klucz. Sekret jest widoczny **tylko raz**: skopiuj oba od razu.
+  </Step>
+  <Step title="Zbuduj adres">
+    Adres to `https://s3-` + region + `.mamutecloud.com`, np. `https://s3-us-east-1.mamutecloud.com`.
+  </Step>
+  <Step title="Wklej do Mexerica">
+    W **Podłącz mój magazyn** wybierz **Mamute Cloud** i wypełnij pola według tabeli poniżej. Następnie kliknij **Testuj i zapisz**.
+  </Step>
+</Steps>
+
+## Co wpisać w każde pole
+
+| Pole w aplikacji | Co wkleić | Przykład |
+| --- | --- | --- |
+| Nazwa bucketu | Nazwa bucketu | `team-files` |
+| Adres | Adres S3 regionu | `https://s3-us-east-1.mamutecloud.com` |
+| Klucz dostępu | Klucz dostępu | `MAMU…` |
+| Tajny klucz dostępu | Tajny klucz | (skopiowany sekret) |
+
+<Note>
+  Nazwy menu w panelu Mamute Cloud mogą się nieznacznie różnić. Jeśli nie możesz znaleźć opcji, poszukaj „Object Storage” lub „access keys”.
+</Note>
+
+## Jeśli coś pójdzie nie tak
+
+- **Nie znaleziono bucketu:** sprawdź nazwę i czy region w adresie zgadza się z regionem bucketu.
+- **Klucze odrzucone:** skopiuj oba klucze ponownie bez spacji.
+
+[Wróć do przeglądu](/pl/storage/overview)

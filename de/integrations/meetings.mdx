@@ -1,10 +1,20 @@
 ---
 title: "Meetings (Recall.ai)"
 sidebarTitle: "Meetings"
-description: "Schicke einen Bot in Videokonferenzen für Transkripte, Teilnahme auf Zuruf und strukturierte Zusammenfassungen."
+description: "Schicke einen Meeting-Bot in Videoanrufe, um genaue Transkripte zu erfassen, auf Zuruf mitzureden und strukturierte Nachbereitungen zu liefern."
 ---
 
-Integriert **Recall.ai** (serververwaltet oder eigener **BYOK**-Key für Admins unter **Einstellungen → Abrechnung → Tool-Guthaben**) mit **Deepgram (`nova-3`)**.
+Mexerica integriert sich mit **Recall.ai** (serverseitig verwaltet oder mit deinem eigenen Schlüssel, den ein Team-Admin unter **Einstellungen → Abrechnung → Werkzeug-Guthaben** einträgt), damit ein Bot Videoanrufen beitreten, das Transkript erfassen und strukturierte Zusammenfassungen und Aufgaben zurück in deinen Chat liefern kann.
 
-- Max. **2 Stunden** pro Meeting, **1 gleichzeitiger Meeting-Bot pro Team**.
-- Eingeschränktes Anrufprofil: private Tools warten im **Posteingang** auf deine Freigabe.
+## So funktioniert es
+
+- **Live-Transkription:** nutzt **Deepgram (`nova-3`)** für präzise Meeting-Transkripte. Wenn du deinen eigenen Recall.ai-Schlüssel verwendest, benötigt Deepgram einen im Recall.ai-Dashboard hinterlegten Schlüssel.
+- **Eigener Schlüssel (BYOK):** nur **Team-Admins** können einen Recall.ai-Schlüssel in der Karte **Werkzeug-Guthaben** unter **Abrechnung** einrichten.
+- **Im Anruf mitwirken:** während des Meetings kann der Bot Nachrichten in den **Meeting-Chat** schreiben und bei aktiviertem **Sprachmodus** kurze **gesprochene Antworten** geben, wenn er direkt angesprochen wird (mit Fallback auf den Chat, falls Audio fehlschlägt).
+- **Gezielte Zustellung:** Transkripte und Zusammenfassungen werden nur an den Bot oder Chat geliefert, den der Eigentümer freigegeben hat.
+
+## Standardgrenzen und Sicherheit
+
+- **Maximale Meeting-Dauer:** **2 Stunden** (7.200 Sekunden).
+- **Gleichzeitigkeit:** standardmäßig bis zu **1 gleichzeitiger Meeting-Bot pro Team**.
+- **Eingeschränktes Anrufprofil:** im Anruf darf der Bot nur anrufbezogene Aktionen ausführen (Meeting-Chat, gesprochene Antwort falls aktiviert und Anruf verlassen) — private Werkzeuge und externe Aktionen bleiben gesperrt oder warten im **Posteingang** auf deine Freigabe.

@@ -1,15 +1,48 @@
 ---
-title: "Seguridad ha permisos"
-sidebarTitle: "Seguridad"
-description: "Acceso, 2FA ha Passkeys, roles, aprobaciones, Vault, Incognito E2E ha privacidad."
+title: "Seguridad ha permiso"
+sidebarTitle: "Seguridad ha permiso"
+description: "Autenticación, 2FA ha Passkeys, rol equipo-pe, aprobación, Vault, Incógnito E2E, nota sellada ha privacidad."
 ---
 
-- **Acceso:** email OTP (6 número, 10 min), Google/Apple/OIDC, **2FA (TOTP)** + 10 códigos recuperación, **10 Passkeys** (2FA oikotevẽ).
-- **Sesiones:** **14 ára ojeiporu'ỹre / 30 ára máximo**.
-- **Roles:** **Admin**, **Editor**, **Viewer**. Bots pyahu oñepyrũ conexión okapegua'ỹre.
-- **Cifrado E2E:** [Vault](/gn/areas/vault), [Incognito](/gn/bots/incognito) ha notas privadas de proyecto (`A256GCM`).
-- **Privacidad:** telemetría oguéva default, **Broadcast mode** [Desktop](/gn/apps/desktop)-pe.
+Mexerica omohenda seguridad heta capa-pe ereko hag̃ua control directo credencial, conexión ha acción externa Bot rehe.
+
+## Autenticación, 2FA ha Passkeys
+
+- **Email OTP:** código 6 dígito oikóva **10 minuto** (60 s espera emondo jey hag̃ua, máx. 5 intento, 10/ára correo-pe, 30/aravo IP-pe). Oiko registro ha inicio de sesión-pe.
+- **Google, Apple ha OIDC:** registro pyahu Google rupive oñepermiti `@gmail.com` / `@googlemail.com`-pe g̃uarã; ambue dominio oike raẽ email OTP rupive ha ikatu ombojuaju Google **Configuración → Seguridad**-pe.
+- **Verificación dos pasos (2FA TOTP):** código 6 dígito 30 s aplicación autenticador-gui + **10 código recuperación peteĩ jeýnte**.
+- **Passkeys:** **10 passkeys** peve cada cuenta versión oficial Desktop ha iOS-pe. **Oikotevẽ 2FA (TOTP) hendy raẽ** — passkeys oiko segundo factor extra ramo, ndaha'éi inicio contraseña'ỹre.
+- **Sesión ha dispositivo conectado:** token opa **14 ára actividad'ỹre** térã **30 ára absoluto**. Eipe'a dispositivo peteĩteĩ térã esẽ opavavégui **Dispositivo conectado**-pe.
+
+## Rol, aprobación ha trigger seguro
+
+- **Rol equipo-pe:** **Administrador** (miembro, conector, webhooks, MCP propio, motor), **Editor** (Bots, tembiapo, proyecto, Skills, mandu'a, trigger) ha **Viewer** (ñemongeta ha consulta ñemoñe'ẽ añónte).
+- **Acceso conector peteĩteĩ Bot-pe:** cada Bot pyahu oñepyrũ **conexión externa'ỹre**; eme'ẽ cada conector **Mba'eve**, **Personalizado** térã **Opavave** ramo.
+- **Modo aprobación (predeterminado) vs Acceso kompleto:** predeterminado-pe, acción sensible opyta ne autorización-pe **Inbox**-pe. Tembiapo omondóva Berga araka'eve ndoguerahái Acceso kompleto.
+- **Trigger ojapóva Bot:** akóinte oñepyrũ **MBOGUE (borrador)** — Bot araka'eve ndaikatúi omyendy trigger ijehegui.
+
+## Cifrado extremo a extremo: Vault, Incógnito ha Nota sellada
+
+- **Vault:** oñongatu secreto ha llave cifrado extremo a extremo ne dispositivo confirmado-pe g̃uarã añónte (servidor araka'eve ndomoñe'ẽi valor; salida herramienta ohechauka `[vault:NAME]`). Item araka'eve ndaikatúi oñeme'ẽ Bots térã Box-pe añónte — peteĩ dispositivo personal confirmado oĩva'erã lector. Ehecha [Vault](/gn/areas/vault).
+- **Incógnito:** chat paralelo texto añónte cifrado extremo a extremo ne dispositivo ha Bot computadora mbytépe — herramienta'ỹre, historia okápe, araka'eve ndoikéi Mandu'ápe. Ehecha [Incógnito](/gn/bots/incognito).
+- **Nota privada proyecto (“Che añónte”):** cifrado extremo a extremo Vault rupive (iñambuéva **Nota** personal-gui, oñeñongatúva servidor-pe cifrado extremo a extremo'ỹre).
+
+<Accordion title="Detalle técnico criptografía">
+  - **Vault:** llave **X25519** cada dispositivo-pe (llave privada oñeñongatu llavero OS-pe), envoltura **HPKE (RFC 9180)** ha dato **AES-256-GCM** (máx. **64 KiB** cada item; téra item ndojecifrái).
+  - **Incógnito:** llave simétrica 32 byte cada ñemongetápe oñembotýva **HPKE** ndive ne dispositivo ha Bot computadóra-pe g̃uarã.
+  - **Nota privada proyecto (“Che añónte”):** cifrado **`A256GCM`** llave Vault rupive.
+</Accordion>
+
+## Privacidad, telemetría ha mbogue
+
+- **Privacidad (`Configuración → Privacidad`):** **“Emondo reporte error ha dato uso”**, **MBOGUE predeterminado (opt-in)**, ha **Modo transmisión**, okañýva correo, IP, llave, token ha pirapire pantalla ári recomparti aja pantalla (ehecha [Desktop](/gn/apps/desktop)).
+- **Reporte problema chat-pe:** omokañy automáticamente secreto ha dato personal evidente ohechauka mboyve tarjeta borrador.
+- **Exportación ha mbogue:** admin ikatu oexporta dato equipo ZIP ramo (credencial, sesión activa ha archivo'ỹre); mbogue equipo ha cuenta oguereko 30 ára ventana. Ehecha [política privacidad](https://www.mexerica.app/privacy).
+
+## Licencia ha reporte vulnerabilidad
+
+- Código Mexerica Power ha'e **Apache-2.0**; recurso marca osegi `brand/LICENCA-DA-ARTE.md`. Contribución oikotevẽ firma **DCO 1.1**.
 
 <Warning>
-  Retopárõ fallo de seguridad, **ani eipe'a issue público**. Emoñe'ẽ `SECURITY.md` [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power)-pe.
+  Ejuhúpa vulnerabilidad seguridad? **Ani eipe'a issue público.** Esegi `SECURITY.md` [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power)-pe emombe'u hag̃ua privadamente.
 </Warning>

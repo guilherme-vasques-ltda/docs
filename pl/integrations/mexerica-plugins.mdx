@@ -1,7 +1,53 @@
 ---
-title: "Łączniki: Mexerica Plugins i MCP"
-sidebarTitle: "Łączniki i Plugins"
-description: "Łącz usługi przez Mexerica Plugins lub własne serwery MCP z kontrolą dostępu dla każdego Bota."
+title: "Konektory: Mexerica Plugins i MCP"
+sidebarTitle: "Konektory i Mexerica Plugins"
+description: "Łącz usługi przez katalog Mexerica Plugins lub rejestruj własne serwery MCP z kontrolą dostępu Bot po Bocie."
 ---
 
-W **Łącznikach** podłączysz **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, chmury, bazy danych i **Google** przez **Mexerica Plugins** lub własne serwery **MCP**. Wybierz zakres (**zespół** lub **osobisty**) i przyznaj dostęp konkretnym **Botom**.
+Aby Boty mogły korzystać z firmowych narzędzi bez rozsyłania kluczy API po komputerach wszystkich osób, Mexerica zbiera integracje w **Konektorach**, oferując dwie drogi: **Mexerica Plugins** i własne serwery **MCP**. Otwórz **Konektory** z paska bocznego lub ustawień zespołu.
+
+## Mexerica Plugins
+
+Katalog **Mexerica Plugins** zbiera zarządzane konektory dla narzędzi programistycznych, produktowych i operacyjnych — takich jak **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, dostawcy chmurowi, bazy danych i konta **Google** (Gmail i Kalendarz).
+
+### Połącz usługę
+
+<Steps>
+  <Step title="Otwórz Konektory">
+    Wybierz zakres: zespół (połączenie jest dostępne dla wskazanych Botów) albo obszar osobisty (korzystasz tylko Ty).
+  </Step>
+  <Step title="Wybierz usługę i autoryzuj">
+    Zaloguj się kontem usługi lub wpisz wymagany klucz API. Usługa pokaże przyznawane uprawnienia; przeczytaj je przed potwierdzeniem.
+  </Step>
+  <Step title="Nazwij połączenie">
+    Użyj krótkiej nazwy identyfikującej konto lub firmę, np. „Sklep Bling” albo „GitHub Firmowy”. Możesz mieć wiele połączeń do tej samej usługi, każde z własną nazwą i uprawnieniami.
+  </Step>
+  <Step title="Zezwól Botom">
+    Wskaż dokładnie, które Boty mogą używać tego połączenia. Nowy Bot startuje bez żadnego dostępu.
+  </Step>
+</Steps>
+
+### Co kontrolujesz
+
+- **Dostęp per Bot:** tylko dopuszczone Boty widzą narzędzia tego połączenia. Zgodę możesz zmienić w każdej chwili.
+- **Zespół vs osobiste:** połączenia zespołowe należą do zespołu; osobiste zostają w Twoim obszarze i nie są widoczne dla innych.
+- **Uprawnienia usługi:** Bot może robić tylko to, na co zezwala konto w danej usłudze. Stosuj zasadę najmniejszych uprawnień: wybieraj konta i zakresy dopasowane do zadania.
+- **Odwołanie lub usunięcie:** usunięcie połączenia kasuje dane logowania w Mexerica i odcina dostęp Botom. Aby unieważnić dostęp także w samej usłudze, cofnij go w jej ustawieniach.
+
+<Tip>
+  Daj Botowi produktowemu dostęp tylko do Lineara i Notiona, a Botowi programistycznemu wyłącznie do repozytoriów i narzędzi kodu, których faktycznie potrzebuje.
+</Tip>
+
+## Serwery MCP
+
+Gdy zespół używa wewnętrznego narzędzia lub usługi spoza katalogu, zarejestruj dowolny serwer **MCP (Model Context Protocol)** w **Konektorach**:
+
+1. Wpisz zdalny adres lub lokalne polecenie serwera oraz wymagane nagłówki lub dane logowania.
+2. Wybierz zakres: zespół lub osobisty.
+3. Wskaż dokładnie, które Boty mogą wywoływać narzędzia udostępniane przez ten serwer.
+
+Serwer może wymagać własnych poświadczeń; są one przechowywane w Mexerica i nigdy nie pojawiają się w czacie ani w instrukcjach Bota.
+
+<Note>
+  Katalog i dostępne konektory zależą od serwera. W instalacji na własnym serwerze administrator decyduje, które połączenia i dostawcy są włączeni.
+</Note>

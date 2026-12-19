@@ -1,29 +1,88 @@
 ---
 title: "Mein Drive: eigenen Speicher nutzen"
-sidebarTitle: "Übersicht"
-description: "Speichere neue Dateien deiner Bots in deinem eigenen Bucket bei Cloudflare R2, Amazon S3, Backblaze B2, Bunny oder Mamute Cloud."
+sidebarTitle: "Überblick"
+description: "Speichere die neuen Dateien deiner Bots in deinem eigenen Bucket bei Cloudflare R2, Amazon S3, Backblaze B2, Bunny oder Mamute Cloud."
 ---
 
-Mit **Meinen Speicher verbinden** landen neue Bot-Dateien in deinem eigenen **Bucket**.
+Standardmäßig werden Dateien, die deine Bots empfangen und erstellen, im Mexerica-Speicher abgelegt. Mit **Meinen Speicher verbinden** landen neue Dateien in einem eigenen **Bucket** in deinem Konto bei einem Speicherdienst. Ein Bucket ist sozusagen der „Hauptordner“ des Dienstes, in dem die Dateien liegen.
+
+<Note>
+  Diese Option erscheint nur, wenn der genutzte Mexerica-Server sie anbietet. Falls du **Meinen Speicher verbinden** nicht findest, frag den Betreiber deines Servers.
+</Note>
+
+## Warum es sinnvoll ist
+
+- **Deine Dateien bleiben in deinem Konto.** Du kannst sie direkt im Panel des Dienstes ansehen, herunterladen und kopieren.
+- **Du zahlst direkt beim Anbieter** für deinen Verbrauch. Speicherplatz in deinem Bucket zählt nicht gegen dein Mexerica-Kontingent.
+- **Du kannst jederzeit trennen.** Durch das Trennen wird nichts in deinem Bucket gelöscht.
+
+## Welchen Dienst wählen
+
+| Dienst | Für wen geeignet | Anleitung |
+| --- | --- | --- |
+| Cloudflare R2 | Keine Gebühren beim Herunterladen deiner Dateien. Gut für viele Dateien, die oft geöffnet werden. | [R2-Anleitung](/de/storage/r2) |
+| Amazon S3 | Am weitesten verbreitet. Gut, wenn deine Firma bereits Amazon nutzt. | [Amazon-S3-Anleitung](/de/storage/aws-s3) |
+| Backblaze B2 | Niedriger Preis pro GB. Gut für Backups und große Dateien. | [Backblaze-B2-Anleitung](/de/storage/backblaze-b2) |
+| Bunny Storage | Einfach und günstig, mit Servern weltweit. **Im Test**: Bunny führt seinen S3-Zugang noch als Vorschau. | [Bunny-Anleitung](/de/storage/bunny) |
+| Mamute Cloud | Günstige Dateiauslieferung weltweit auf AWS-Infrastruktur. | [Mamute-Cloud-Anleitung](/de/storage/mamute) |
+
+Wenn du noch nirgends ein Konto hast, ist **Cloudflare R2** meist der einfachste Einstieg.
 
 <CardGroup cols={2}>
   <Card title="Cloudflare R2" icon="/images/storage/cloudflare.svg" href="/de/storage/r2">
-    Bucket und eigenen API-Token anlegen.
+    Erstelle den Bucket und ein API token nur für ihn.
   </Card>
   <Card title="Amazon S3" icon="/images/storage/aws.svg" href="/de/storage/aws-s3">
-    Bucket, IAM-Nutzer und Zugangsschlüssel erstellen.
+    Erstelle den Bucket, einen IAM-Benutzer und seinen Zugriffsschlüssel.
   </Card>
   <Card title="Backblaze B2" icon="/images/storage/backblaze.svg" href="/de/storage/backblaze-b2">
-    Privaten Bucket und Application Key erstellen.
+    Erstelle einen privaten Bucket und einen Application Key.
   </Card>
   <Card title="Bunny Storage" icon="/images/storage/bunny.svg" href="/de/storage/bunny">
-    S3-fähige Storage Zone anlegen (im Test).
+    Erstelle eine Storage Zone mit aktiviertem S3 und nutze ihr Passwort.
   </Card>
   <Card title="Mamute Cloud" icon="/images/storage/mamute.png" href="/de/storage/mamute">
-    Bucket und Zugangsschlüssel anlegen.
+    Erstelle den Bucket und einen Zugriffsschlüssel.
   </Card>
 </CardGroup>
 
-1. **Desktop:** **Einstellungen → Dateien und Speicher → Meinen Speicher verbinden**.
-2. Dienst wählen, **Bucket-Name**, **Adresse** (oder **Region** bei S3), **Zugangsschlüssel** und **Geheimen Schlüssel** einfügen und **Testen und speichern** klicken.
-3. Trennen löscht niemals Dateien in deinem Bucket.
+## Was du in die App kopierst
+
+Jeder Dienst fragt nach denselben vier Angaben. Die jeweilige Anleitung zeigt, wo du sie findest.
+
+| Feld in der App | Was es ist |
+| --- | --- |
+| **Bucket-Name** | Der Name, den du dem Bucket gegeben hast. Nur Kleinbuchstaben, Zahlen, Punkte und Bindestriche. |
+| **Adresse** (oder **Region** bei Amazon S3) | Die S3-Adresse des Dienstes mit `https://` am Anfang. Bei Amazon S3 nur die Region, z. B. `us-east-1`. |
+| **Zugriffsschlüssel** | Die Kennung des Schlüssels, manchmal Access Key ID oder keyID genannt. |
+| **Geheimer Zugriffsschlüssel** | Das Geheimnis des Schlüssels, manchmal Secret Access Key, applicationKey oder Passwort genannt. Wird fast immer **nur einmal** angezeigt: sofort kopieren. |
+
+## In der App verbinden
+
+<Steps>
+  <Step title="Seite öffnen">
+    - **Desktop:** **Einstellungen → Dateien und Speicher → Meinen Speicher verbinden**.
+    - **iPhone und Android:** in den **Dateien** eines Bots auf der Karte „Wohin neue Dateien gehen“ auf **Meinen Speicher verbinden** tippen.
+  </Step>
+  <Step title="Dienst auswählen">
+    Tippe auf die Karte des Dienstes. Die Seite zeigt die 3 Schritte dieses Dienstes und den Link **So bekommst du die Schlüssel**, der hier die passende Anleitung öffnet.
+  </Step>
+  <Step title="Ausfüllen und testen">
+    Füge Bucket-Name, Adresse (oder Region), Zugriffsschlüssel und geheimen Schlüssel ein und klicke auf **Testen und speichern**. Mexerica schreibt, liest und löscht eine kleine Testdatei in deinem Bucket, bevor gespeichert wird.
+  </Step>
+</Steps>
+
+Wenn der Test fehlschlägt, sagt dir die Meldung genau, was zu korrigieren ist: Bucket nicht gefunden, Schlüssel abgelehnt, Schlüssel ohne Zugriff auf diesen Bucket oder Adresse, die nicht zum gewählten Dienst passt.
+
+## Sobald verbunden
+
+- Die Seite zeigt den aktiven Bucket und nur das Ende des Schlüssels („Schlüssel endend auf 7Q2K“). **Der geheime Schlüssel kommt nie zurück in die App.**
+- **Ändern** ersetzt den Bucket oder die Schlüssel. Der geheime Schlüssel muss erneut eingegeben werden.
+- **Trennen** leitet neue Dateien wieder in den Mexerica-Speicher um. Bereits in deinem Bucket liegende Dateien bleiben dort und lassen sich weiterhin in der App öffnen. Nichts in deinem Bucket wird gelöscht.
+- Lehnt der Dienst die Schlüssel später ab (etwa weil du den Schlüssel im Panel gelöscht hast), meldet die App, dass der Bucket erneut verbunden werden muss.
+
+## Sicherheitstipps
+
+- Erstelle einen Schlüssel **nur für diesen Bucket** mit Lese- und Schreibrecht. Nutze nicht den Hauptschlüssel deines Kontos.
+- Halte den Bucket **privat**. Mexerica braucht keinen öffentlichen Zugriff.
+- Wenn ein Schlüssel geleakt wird, lösche ihn im Panel des Dienstes, erstelle einen neuen und nutze **Ändern** in der App.

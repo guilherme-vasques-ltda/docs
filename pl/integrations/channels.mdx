@@ -1,10 +1,40 @@
 ---
-title: "Kanały, GitHub i Komunikatory"
+title: "Kanały, GitHub i wiadomości"
 sidebarTitle: "Kanały i GitHub"
-description: "Połącz GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Spotkania, Grok Bot i wzmianki na X."
+description: "Połącz GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Spotkania, Grok Bot i wzmianki na X ze swoimi Botami."
 ---
 
-- **GitHub:** **Mexerica GitHub App** w [Projektach](/pl/areas/projects) oraz PR-y w Desktop przez `gh auth login`.
-- **Komunikatory:** kanały wewnętrzne, Slack, Discord, Telegram, Lark, [WhatsApp](/pl/integrations/whatsapp), [Spotkania (Recall.ai)](/pl/integrations/meetings).
-- **Grok Bot:** przez **+ → Połącz zewnętrznego Bota** (Remote HTTPS + nagłówek `Authorization`, 24 godz.).
-- **Wzmianki na X:** przez [rozszerzenie Chrome](/pl/apps/chrome) (`@mexericabot`).
+Poza [Mexerica Plugins](/pl/integrations/mexerica-plugins) i własnymi serwerami MCP Mexerica łączy Twoje Boty z procesami kodowania oraz komunikatorami, których zespół już używa.
+
+## GitHub
+
+Gdy administrator zespołu zainstaluje **Mexerica GitHub App**, Boty mogą pracować bezpośrednio na autoryzowanych repozytoriach i pull requestach:
+
+- klonować i przeglądać repozytoria w [Projektach](/pl/areas/projects);
+- otwierać i aktualizować pull requesty, odpowiadać na komentarze z przeglądu i śledzić testy;
+- przeglądać diffy i scalać PR-y w Desktop za pomocą lokalnej sesji `gh auth login`.
+
+## Kanały wewnętrzne i komunikatory zewnętrzne
+
+- **Wewnętrzne kanały zespołu:** pokoje w Mexerica dla współpracowników i wielu Botów, ze wspólną historią, załącznikami, wzmiankami w Skrzynce i dostępem według ról (**Administrator**, **Edytor**, **Obserwator**).
+- **Slack, Discord, Telegram i Lark (Feishu):** połącz w sekcji **Konektory** (Komunikacja) i przyznawaj dostęp Bot po Bocie.
+- **WhatsApp dla Bota:** sparuj osobny numer WhatsApp z Botem z domyślnym pytaniem przed wysłaniem i limitami tempa — zobacz [WhatsApp](/pl/integrations/whatsapp).
+- **Spotkania (Recall.ai):** wyślij bota do transkrypcji i podsumowania rozmów wideo — zobacz [Spotkania](/pl/integrations/meetings).
+
+## Grok Bot
+
+Połącz swojego oryginalnego **Grok Bota** z rozmową w Mexerica. Nadal działa w Groku z własnymi narzędziami i kontem; Mexerica tylko przekazuje mu rozmowę. Dostępne na Desktop.
+
+1. Pod przyciskiem **+** (nowy czat) wybierz **Połącz zewnętrznego Bota**. Rozmowa otworzy się na stronie **Połączenie z Grokiem** z instrukcją.
+2. Kliknij **Otwórz Groka** i przejdź do **Connect apps → Add a custom connector**.
+3. Wybierz **Remote HTTPS** i wklej adres (przycisk **Kopiuj adres**).
+4. W sekcji **Headers** wpisz `Authorization` jako nazwę i wklej wartość pokazaną na stronie. Jest widoczna tylko zaraz po połączeniu: wklej ją wyłącznie w Groku, nigdy w czacie. Aby uzyskać nową, rozłącz i połącz ponownie.
+5. Zapisz. Wyślij wiadomość w Mexerica, a potem powiedz Grokowi: **„sprawdź moje wiadomości w Mexerica”** (przycisk **Kopiuj frazę**).
+
+Odpowiedź wróci do tej samej rozmowy pod nazwą połączenia. Każda wiadomość czeka na Groka do 30 minut, a połączenie działa 24 godziny; potem połącz się ponownie.
+
+Na górze rozmowy i na stronie stan jest opisany prosto: **Jeszcze nie połączono w Groku**, **Połączono — czekam, aż Grok odbierze wiadomość**, **Ostatni kontakt z Groka** lub **Połączenie wygasło — połącz ponownie**. Gdy rozłączasz, usuń konektor również w Groku.
+
+## Wzmianki na X przez rozszerzenie Chrome
+
+Gdy [rozszerzenie Mexerica dla Chrome](/pl/apps/chrome) jest włączone (można wyłączyć w Ustawieniach), wzmianka `@mexericabot` na `x.com`/`twitter.com` pobiera kontekst wątku do panelu bocznego, aby Bot przygotował szkic odpowiedzi — publikujesz ręcznie na X; rozszerzenie nigdy nie publikuje samo.

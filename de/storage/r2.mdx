@@ -1,9 +1,51 @@
 ---
 title: "Cloudflare R2"
 sidebarTitle: "Cloudflare R2"
-description: "Erstelle einen Cloudflare R2-Bucket mit eigenem API-Token und verbinde ihn mit Mexerica."
+description: "Erstelle einen Cloudflare-R2-Bucket und einen Schlüssel nur für ihn und verbinde ihn mit Mexerica."
 ---
 
-R2 berechnet keine Download-Gebühren. Lege unter [dash.cloudflare.com](https://dash.cloudflare.com) → **R2 Object Storage** einen Bucket und einen Token mit **Object Read & Write** nur für diesen Bucket an. Kopiere **Access Key ID**, **Secret Access Key** und den S3-Endpoint (`https://<account-id>.r2.cloudflarestorage.com` **ohne** `/<bucket-name>`).
+R2 erhebt keine Gebühren beim Herunterladen deiner Dateien — ideal für viele Dateien, die oft geöffnet werden. Du brauchst ein Cloudflare-Konto mit aktiviertem R2 (R2 fragt auch im kostenlosen Tarif nach einer hinterlegten Karte).
 
-[Zurück zur Übersicht](/de/storage/overview)
+<Steps>
+  <Step title="Bucket erstellen">
+    1. Melde dich im Cloudflare-Dashboard unter [dash.cloudflare.com](https://dash.cloudflare.com) an.
+    2. Öffne im Menü **R2 Object Storage** und klicke auf **Create bucket**.
+    3. Vergib einen Namen, z. B. `team-files` (nur Kleinbuchstaben, Zahlen und Bindestriche). Lasse den Standort auf automatisch und klicke auf **Create bucket**.
+  </Step>
+  <Step title="Schlüssel nur für diesen Bucket erstellen">
+    1. Klicke auf der Seite **R2 Object Storage** auf **Manage API tokens** (kann auch **API Tokens** heißen) und dann auf **Create API token** (oder **Create Account API token**).
+    2. Wähle unter **Permissions** **Object Read & Write**.
+    3. Wähle unter **Specify bucket(s)** **Apply to specific buckets only** und markiere deinen Bucket.
+    4. Klicke auf **Create API Token**.
+  </Step>
+  <Step title="Werte kopieren">
+    Der nächste Bildschirm zeigt die Werte **nur einmal**. Kopiere sie sofort:
+    - **Access Key ID**
+    - **Secret Access Key**
+    - Die Adresse unter **Use jurisdiction-specific endpoints for S3 clients**, z. B. `https://<account-id>.r2.cloudflarestorage.com`.
+  </Step>
+  <Step title="In Mexerica einfügen">
+    Wähle unter **Meinen Speicher verbinden** **Cloudflare R2** aus und fülle die Felder anhand der Tabelle unten aus. Klicke dann auf **Testen und speichern**.
+  </Step>
+</Steps>
+
+## Was in welches Feld kommt
+
+| Feld in der App | Was einzufügen ist | Beispiel |
+| --- | --- | --- |
+| Bucket-Name | Name des Buckets | `team-files` |
+| Adresse | S3-Adresse **ohne** Bucket-Namen am Ende | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| Zugriffsschlüssel | Access Key ID | `a1b2c3d4e5…` |
+| Geheimer Zugriffsschlüssel | Secret Access Key | (das kopierte Geheimnis) |
+
+<Tip>
+  Die Adresse steht auch unter **R2 → dein Bucket → Settings** bei **S3 API**. Endet sie auf `/<bucket-name>`, entferne diesen Teil vor dem Einfügen.
+</Tip>
+
+## Wenn etwas schiefgeht
+
+- **Bucket nicht gefunden:** prüfe den Bucket-Namen und dass die Adresse aus demselben Konto stammt.
+- **Schlüssel abgelehnt:** kopiere beide Schlüssel noch einmal ohne Leerzeichen. Wenn du das Geheimnis verloren hast, erstelle ein neues Token.
+- **Kein Zugriff auf diesen Bucket:** das Token benötigt **Object Read & Write** und muss diesen Bucket einschließen.
+
+[Zurück zum Überblick](/de/storage/overview)

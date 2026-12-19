@@ -1,33 +1,45 @@
 ---
-title: "Grundbegriffe"
-sidebarTitle: "Grundbegriffe"
-description: "Verstehe die Bausteine von Mexerica Power: Team, Bot, Runde, Aufgabe, Posteingang, Motor und Computer."
+title: "Grundkonzepte"
+sidebarTitle: "Grundkonzepte"
+description: "Verstehe die Bausteine von Mexerica Power: Team, Bot, Durchlauf, Aufgabe, Posteingang, Motor und Computer."
 ---
 
-| Begriff | Bedeutung |
+Mexerica Power ordnet KI-Arbeitsabläufe rund um einige wenige klare Begriffe, damit du Bots allein oder im Team steuern kannst.
+
+## Bausteine des Arbeitsbereichs
+
+| Begriff | Was er macht |
 | :--- | :--- |
-| **Team** | Gemeinsamer Arbeitsbereich mit Mitgliedern (Admin, Editor, Leser), Bots, Computern, Team-Anweisungen und Konnektoren. |
-| **Bot** | Ein fester KI-Kollege mit Name, Avatar, Besitzer und Anweisungen. |
-| **Runde** | Ein Arbeitszyklus eines Bots: Nachricht lesen, nachdenken, Tools nutzen und antworten. |
-| **Aufgabe** | Eine eigene Unterhaltung für ein konkretes Thema (**Neue Aufgabe** oder delegiert). |
-| **Posteingang** | Der dritte Seitenleisten-Tab mit allem, was auf deine Antwort oder Freigabe wartet. |
-| **Computer** | Der lokale oder entfernte Rechner, auf dem Dateien liegen und Befehle laufen. |
-| **Motor** | Das installierte KI-Tool (Claude Code, Codex, OpenCode, Grok Build, Antigravity oder Hermes). |
+| **Team** | Gemeinsamer Arbeitsbereich mit Mitgliedern (Admin, Editor oder Betrachter), Bots, Computern, Team-Anweisungen und Connectors. |
+| **Bot** | Ein dauerhafter KI-Kollege mit Name, Avatar, Eigentümer und festen Anweisungen. Hält einen laufenden Direktchat mit dir und kann Teamkanälen beitreten. |
+| **Durchlauf** | Ein Arbeitszyklus für einen Bot: er liest deine Nachricht (oder einen Automatisierungs-Auslöser), denkt nach, nutzt Werkzeuge und antwortet. |
+| **Aufgabe** | Ein eigener Chat für eine konkrete Arbeit. Manuell erstellt (**Neue Aufgabe**) oder von einem Bot als Unteraufgabe im Hintergrund delegiert. |
+| **Posteingang** | Der dritte Tab in der Seitenleiste (nach **Bots** und **Aufgaben**). Enthält nur Punkte, die auf deine Eingabe oder Freigabe warten. |
+| **Computer** | Das lokale oder entfernte Gerät, auf dem Dateien liegen und Befehle laufen — dein Laptop oder ein eigener Server. |
+| **Motor** | Das auf diesem Computer installierte KI-Werkzeug (Claude Code, Codex, OpenCode, Grok Build, Antigravity oder Hermes), das die Durchläufe ausführt. |
+
+## Wie eine Anfrage abläuft
 
 ```mermaid
 flowchart TD
-  A[Du schreibst einem Bot] --> B[Runde: liest, plant und nutzt Tools]
-  B -->|direkt erledigt| R[Antwortet im Chat]
-  B -->|Delegation| T[Erstellt Unteraufgabe im Hintergrund]
-  B -->|braucht Freigabe| Q[Sendet Eintrag in den Posteingang]
-  T -->|fertig oder blockiert| REP[Meldet an Haupt-Bot zurück]
-  REP --> B2[Bot fasst für dich zusammen]
+  A[Du schreibst einem Bot] --> B[Durchlauf: liest, plant und nutzt Werkzeuge]
+  B -->|erledigt es direkt| R[Antwortet im Chat]
+  B -->|du bittest zu delegieren| T[Erstellt Unteraufgabe im Hintergrund]
+  B -->|braucht Entscheidung oder Freigabe| Q[Sendet Eintrag in den Posteingang]
+  T -->|fertig oder blockiert| REP[Meldet sich beim Haupt-Bot zurück]
+  REP --> B2[Neuer Bot-Durchlauf fasst für dich zusammen]
   B2 --> R
-  Q -->|du antwortest oder gibst frei| W[Weckt den Bot sofort]
+  Q -->|du antwortest, gibst frei oder lehnst ab| W[Weckt den Bot sofort auf]
   W --> B
-  G[Zeitplan oder Webhook] --> B
+  G[Geplante oder Webhook-Automatisierung] --> B
 ```
 
+## Umfang und Grenzen
+
+- **Team vs. persönlicher Bereich:** Anweisungen, Skills und Connectors können mit dem Team geteilt oder privat gehalten werden.
+- **Vererbung an Unteraufgaben:** delegiert ein Bot eine Hintergrundaufgabe, erbt diese die aktivierten Verbindungen und den Freigabemodus des Haupt-Bots.
+- **Lokaler Computer vs. Server:** ein Laptop läuft nur, solange er wach ist; ein entfernter Server hält Durchläufe auch nach dem Zuklappen am Laufen.
+
 <Tip>
-  Für den täglichen Ablauf lies [Chats, Aufgaben und Posteingang](/de/bots/sessions-and-tasks).
+  Du möchtest den praktischen Alltag kennenlernen? Lies [Chats, Aufgaben & Posteingang](/de/bots/sessions-and-tasks).
 </Tip>

@@ -1,21 +1,39 @@
 ---
 title: "Self-hosting"
 sidebarTitle: "Self-hosting"
-description: "Esegui il server Mexerica Power sul tuo host Ubuntu con Docker Compose, Redis, Cloudflare Tunnel e backup."
+description: "Esegui il server di Mexerica Power sul tuo host Ubuntu con Docker Compose, Redis, Cloudflare Tunnel e backup."
 ---
 
-Mexerica Power è open source (Apache-2.0) e può essere ospitato interamente sulla tua infrastruttura.
+Mexerica Power è open source (Apache-2.0) e può essere ospitato interamente su un'infrastruttura sotto il tuo controllo, senza dipendere da server di terze parti.
 
 ## Struttura consigliata
 
-1. **Base sviluppo (`deploy/compose/`):** stack completo Docker Compose.
-2. **Ricetta produzione (`deploy/mexerica/`):** Ubuntu con **container rootless**, **Redis** e **Cloudflare Tunnel**.
+Il repository fornisce due livelli complementari:
+
+1. **Base di sviluppo (`deploy/compose/`):** stack completo Docker Compose.
+2. **Ricetta di produzione (`deploy/mexerica/`):** pronta per una macchina Ubuntu con **container rootless**, **Redis**, profilo di produzione ed esposizione tramite **Cloudflare Tunnel**, senza porte esposte direttamente su Internet pubblico.
 
 ## File principali in `deploy/mexerica/`
 
-- `docker-compose.override.yml`, `env.exemplo`, `cloudflared/config.example.yml`, `producao.md`, `arquivos-r2.md`, `backup/README.md`, `README.md`.
-- Variabili principali: prefisso `MEXERICA_`, in particolare `MEXERICA_PUBLIC_BACKEND_URL`.
+| File | Scopo |
+| :--- | :--- |
+| `docker-compose.override.yml` | Abilita il profilo di produzione, Redis, riavvio dopo l'avvio del sistema, email, connettori e tunnel. |
+| `env.exemplo` | Modello delle variabili aggiuntive da aggiungere al tuo `.env` locale (non fare mai commit del `.env` reale). |
+| `cloudflared/config.example.yml` | Modello di routing per Cloudflare Tunnel senza credenziali. |
+| `producao.md` | Passaggi dettagliati per migrare da sviluppo a produzione, con istruzioni di rollback. |
+| `arquivos-r2.md` e `arquivos-r2.sh` | Migrazione opzionale di file e skills tra archiviazione locale e Cloudflare R2. |
+| `backup/README.md` | Procedura di backup cifrato verso un bucket compatibile S3 e prova di ripristino. |
+| `README.md` | Panoramica della ricetta e cosa controllare prima di esporre il server. |
+
+Le variabili d'ambiente di Mexerica usano il prefisso `MEXERICA_` e sono elencate, con descrizione, in `deploy/mexerica/env.exemplo`.
+
+## Variabili e precauzioni essenziali
+
+- **URL pubblico esplicito:** `docker-compose.override.yml` richiede `MEXERICA_PUBLIC_BACKEND_URL` nel `.env` impostato sul tuo URL backend pubblico (ad esempio `https://api.example.com`).
+- **Chiave di cifratura dei motori:** quando passi da sviluppo a produzione, segui `producao.md` per conservare la chiave di cifratura dei motori; senza la stessa chiave, le credenziali dei motori salvate diventano illeggibili.
+- **Tieni i segreti fuori da Git:** conserva `.env`, la chiave di cifratura e le credenziali del tunnel solo nel tuo gestore di segreti e sull'host.
+- **Funzioni opzionali:** Drive e archiviazione condivisa, Vault, connettori e altre funzioni dipendono dalle variabili e dai file compose aggiuntivi descritti in `deploy/mexerica/` e `env.exemplo`. Attiva una funzione alla volta dopo aver verificato cosa è abilitato.
 
 <Warning>
-  Configura `deploy/mexerica/backup/README.md` ed esegui un test completo di ripristino prima di caricare dati di produzione.
+  La ricetta base non attiva i backup automaticamente. Prima di salvare dati di produzione, configura `deploy/mexerica/backup/README.md` ed esegui una prova completa di ripristino.
 </Warning>

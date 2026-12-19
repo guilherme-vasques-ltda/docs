@@ -1,38 +1,40 @@
 ---
 title: "Voix, Live et Mamute"
 sidebarTitle: "Voix et Mamute"
-description: "Dictez vos messages, parlez en direct avec Berga ou vos Bots et transcrivez audio et vidéo avec Mamute ou Deepgram."
+description: "Dictez vos messages, tenez des conversations vocales en direct avec Berga ou vos Bots, et transcrivez les audios et vidéos reçus avec Mamute ou Deepgram."
 ---
 
-Mexerica réunit **dictée**, **synthèse vocale (TTS)**, **voix en direct** et **transcription audio/vidéo** dans **Paramètres → Voix**.
+Mexerica réunit la **dictée**, la **synthèse vocale (TTS)**, la **voix en direct** et la **transcription des audios et vidéos reçus** dans **Réglages → Voix**.
 
 <Note>
-  Sur **Mexerica Cloud**, la voix est activée. Sur un **serveur auto-hébergé**, ces fonctions restent désactivées tant que l'administrateur ne les active pas.
+  Sur **Mexerica Cloud**, la voix est activée. Sur un **serveur auto-hébergé**, les fonctions vocales (dictée, synthèse vocale, voix **Live**, **Gemini Live** et actions vocales de Berga) restent désactivées jusqu'à ce que l'administrateur les active. Dans **Réglages → Voix**, vous ne voyez que les options proposées par votre serveur.
 </Note>
 
 ## Dictée et synthèse vocale (votre propre clé)
 
-- **Voix vers texte (dictée) :** sous **Paramètres → Voix → Dictée**, choisissez parmi **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** et **Muse (Meta)** selon ce que votre serveur propose. Mexerica ne conserve pas l'audio sur son serveur.
-  - **Deepgram :** réutilise la clé enregistrée pour la transcription.
-  - **ElevenLabs :** utilise votre clé ElevenLabs enregistrée dans Voix.
-  - **Muse (Meta) :** nécessite une clé Meta et l'acceptation d'un avis (enregistrements jusqu'à 10 minutes).
-- **Synthèse vocale (TTS) :** **ElevenLabs**, **Google** et **xAI (Grok)** (OpenAI TTS est désactivé par défaut).
-- **Outils ElevenLabs :** génèrent de l'audio directement depuis les tâches autorisées.
+Lorsque la fonction est activée sur le serveur, apportez vos propres clés API pour parler à vos Bots et écouter leurs réponses :
 
-## Voix Live et Berga vocal
+- **Reconnaissance vocale (dictée) :** dans **Réglages → Voix → Dictée**, le bloc **Qui transforme votre voix en texte** liste **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** et **Muse (Meta)**, selon ce que le serveur propose. Chaque fournisseur affiche son état (**Inclus**, **Facturé par le fournisseur, avec votre clé** ou **À connecter**) et une phrase sur l'usage de l'audio. Mexerica ne conserve pas l'audio sur le serveur.
+  - **Deepgram :** utilise la même clé enregistrée pour la transcription audio et vidéo ; une seule clé sert aux deux.
+  - **ElevenLabs :** utilise la clé ElevenLabs enregistrée dans Voix. ElevenLabs peut conserver l'audio et le texte selon ses propres conditions.
+  - **Muse (Meta) :** utilisez une clé Meta (**Obtenir une clé Meta**). Avant la première utilisation, vous lisez et acceptez un avis : votre audio est envoyé à Meta, qui peut le conserver sans limite de temps définie et, si votre clé provient d'un abonnement de code Meta, Meta peut utiliser vos données pour l'entraînement. Chaque enregistrement Muse peut durer jusqu'à 10 minutes.
+- **Synthèse vocale (TTS) :** prend en charge **ElevenLabs**, **Google** et **xAI (Grok)** (la TTS d'OpenAI est désactivée par défaut).
+- **Outils ElevenLabs :** une fois connectés, les tâches autorisées peuvent générer de l'audio directement.
 
-- **Live :** conversation vocale continue à faible latence (dont **Gemini Live** si activé).
-- **Berga vocal :** consultez l'avancement des tâches et, si activé, déléguez avec **confirmation vocale** (voir [Avant de conduire](/fr/apps/carplay)).
-- **Session mains libres :** fenêtre préautorisée de **15, 30 ou 60 minutes** (jusqu'à 12 Bots).
+## Voix en direct et Berga à la voix
 
-## Transcription média (Mamute et Deepgram)
+- **Live :** conversation vocale continue à faible latence (y compris **Gemini Live**, lorsqu'il est activé sur le serveur et après acceptation des conditions du fournisseur).
+- **Berga à la voix :** vérifiez l'avancement de vos tâches (résumé en lecture seule sans identifiants ni titres sensibles) et, lorsque les actions vocales sont activées sur le serveur, déléguez du travail avec **confirmation vocale** (voir [Avant de conduire](/fr/apps/carplay)).
+- **Fenêtre vocale mains libres :** session pré-autorisée de **15, 30 ou 60 minutes** (jusqu'à 12 Bots, connexion récente requise) pour coordonner Berga à la voix sans regarder l'écran.
 
-Transforme les audios et vidéos reçus (comme les vocaux **WhatsApp**) en texte à côté du message.
+## Transcription de médias (Mamute et Deepgram)
 
-- **Mamute (standard) :** minutes incluses ou votre propre clé.
-- **Deepgram :** avec votre propre clé Deepgram ; audio conservé uniquement pendant la transcription.
-- **CLI :** `mexerica transcription status` et `mexerica transcription key set | test | remove`.
+La transcription transforme les audios et vidéos reçus par un Bot (comme les notes vocales **WhatsApp**) en texte à côté du message, et peut aussi être activée comme outil de transcription par Bot (désactivé par défaut).
+
+- **Mamute (fournisseur standard) :** peut utiliser les minutes incluses par le serveur ou votre propre clé d'accès.
+- **Deepgram :** disponible avec votre propre clé Deepgram ; ne conserve l'audio que pendant la transcription, et Mexerica lui demande de ne pas l'utiliser pour améliorer son service.
+- **Depuis la CLI :** lancez `mexerica transcription status` pour voir ce que le serveur propose et vos minutes mensuelles, et `mexerica transcription key set | test | remove` pour gérer votre propre clé (la CLI ne transcrit pas directement de fichiers locaux).
 
 <Note>
-  **Confidentialité Mamute :** Mamute conserve l'audio et le texte pendant **7 jours** puis les supprime automatiquement sans suppression anticipée possible.
+  **Confidentialité de Mamute :** Mamute conserve l'audio et le texte pendant **7 jours**, puis les supprime automatiquement ; il n'est pas possible de les supprimer plus tôt.
 </Note>

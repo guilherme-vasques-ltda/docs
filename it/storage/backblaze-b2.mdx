@@ -1,21 +1,51 @@
 ---
 title: "Backblaze B2"
 sidebarTitle: "Backblaze B2"
-description: "Crea un bucket privato Backblaze B2 e una Application Key dedicata e collegalo a Mexerica."
+description: "Crea un bucket privato Backblaze B2 e una Application Key solo per esso, poi collegalo a Mexerica."
 ---
 
-Backblaze B2 offre un prezzo basso per GB per backup e file grandi.
+Backblaze B2 ha un prezzo basso per GB ed è ottimo per backup e file di grandi dimensioni.
 
 <Steps>
-  <Step title="Crea il bucket privato">
-    Su [backblaze.com](https://www.backblaze.com) → **B2 Cloud Storage → Buckets → Create a Bucket** (lascia **Private**).
+  <Step title="Crea il bucket">
+    1. Accedi su [backblaze.com](https://www.backblaze.com) e apri **B2 Cloud Storage → Buckets**.
+    2. Fai clic su **Create a Bucket**.
+    3. Dai un nome, come `team-files-2026` (il nome deve essere unico al mondo).
+    4. Sotto **Files in Bucket are**, lascia **Private**. Lascia disattivato **Object Lock**.
+    5. Fai clic su **Create a Bucket**.
   </Step>
-  <Step title="Copia Endpoint e crea Application Key">
-    Aggiungi `https://` davanti all'**Endpoint** e crea una chiave **Read and Write** solo per quel bucket (non usare la Master Application Key).
+  <Step title="Copia l'indirizzo">
+    Sulla scheda del bucket nell'elenco **Buckets**, copia il valore **Endpoint**, ad esempio `s3.us-west-004.backblazeb2.com`. Nell'app metti `https://` davanti.
+  </Step>
+  <Step title="Crea una chiave solo per questo bucket">
+    1. Nel menu apri **Application Keys** e fai clic su **Add a New Application Key**.
+    2. Dai un nome, come `mexerica-files`.
+    3. Sotto **Allow access to Bucket(s)**, scegli il tuo bucket (non **All**).
+    4. Sotto **Type of Access**, scegli **Read and Write**.
+    5. Fai clic su **Create New Key**. Lo schermo mostra **keyID** e **applicationKey** **una sola volta**. Copiali subito entrambi.
   </Step>
   <Step title="Incolla in Mexerica">
-    Inserisci nome bucket, indirizzo, **keyID** e **applicationKey**, poi clicca **Testa e salva**.
+    In **Collega il mio archivio**, scegli **Backblaze B2** e compila i campi usando la tabella qui sotto. Poi fai clic su **Testa e salva**.
   </Step>
 </Steps>
+
+## Cosa inserire in ogni campo
+
+| Campo nell'app | Cosa incollare | Esempio |
+| --- | --- | --- |
+| Nome del bucket | Il nome del bucket | `team-files-2026` |
+| Indirizzo | `https://` + Endpoint del bucket | `https://s3.us-west-004.backblazeb2.com` |
+| Chiave di accesso | keyID | `004a1b2c3d4e…` |
+| Chiave segreta di accesso | applicationKey | (il segreto copiato) |
+
+<Note>
+  La chiave principale dell'account (**Master Application Key**) non funziona con l'accesso S3. Usa una chiave creata con **Add a New Application Key**.
+</Note>
+
+## Se qualcosa va storto
+
+- **Bucket non trovato:** l'indirizzo deve appartenere allo stesso bucket. Ogni bucket mostra l'Endpoint della propria regione.
+- **Chiavi rifiutate:** controlla di aver usato **keyID** come chiave di accesso e **applicationKey** come segreto.
+- **Nessun accesso a questo bucket:** la chiave richiede **Read and Write** e deve includere questo bucket.
 
 [Torna alla panoramica](/it/storage/overview)

@@ -1,12 +1,28 @@
 ---
-title: "Incognito (Prywatny czat E2E)"
+title: "Incognito (prywatny czat E2E)"
 sidebarTitle: "Incognito"
-description: "Rozmawiaj z pełnym szyfrowaniem wyłącznie tekstem z jednym Botem — bez historii, narzędzi i pamięci."
+description: "Rozmawiaj w szyfrowanym end-to-end zwykłym tekście z jednym Botem — poza historią, bez narzędzi i bez zapisywania w pamięci."
 ---
 
+**Incognito** otwiera równoległy, szyfrowany end-to-end czat poboczny między **Tobą a jednym Botem**, stworzony do wrażliwych tematów, które powinny pozostać poza historią rozmów i wspomnieniami zespołu.
+
 <Note>
-  Funkcja pilotażowa, domyślnie **wyłączona na serwerze**. Wymaga aktywnego [Vault](/pl/areas/vault) na obu urządzeniach.
+  Incognito to funkcja pilotażowa i startuje **domyślnie wyłączona na serwerze**. Gdy serwer jej nie udostępnia, przycisk **Incognito** jest ukryty. [Vault](/pl/areas/vault) musi być również aktywny zarówno na Twoim urządzeniu, jak i na komputerze Bota.
 </Note>
 
-- Szyfrowanie E2E kluczami **Vault**, **tylko tekst**, **zero narzędzi**, brak zapisu w **Pamięci**.
-- **Desktop:** ikona **Incognito** w nagłówku czatu. **CLI:** `mexerica private --bot NAME` (lub `--room ID`).
+## Jak działa prywatność
+
+- **Szyfrowanie end-to-end:** wiadomości są szyfrowane wyłącznie dla Twojego urządzenia i komputera Bota za pomocą kluczy urządzeń z **Vaultu**.
+- **Weryfikacja kodu przy pierwszym użyciu:** przed wysłaniem pierwszej wiadomości sprawdź kod urządzenia w **Ustawienia → Vault**. Jeśli kod kiedykolwiek zmieni się nieoczekiwanie, wysyłanie jest automatycznie blokowane.
+- **Poza historią i pamięcią:** serwer przechowuje tylko zapieczętowane paczki i nigdy ich nie otwiera ani nie indeksuje. Nic nie trafia do **Wspomnień** ani zwykłej historii.
+- **Tylko tekst, zero narzędzi:** w Incognito Bot odpowiada wyłącznie zwykłym tekstem i **nie może uruchamiać narzędzi** ani korzystać z konektorów.
+
+## Jak korzystać
+
+### Na Desktopie
+1. Otwórz rozmowę z Botem.
+2. W nagłówku rozmowy kliknij ikonę **Incognito**.
+3. Przy pierwszym użyciu potwierdź kod Vault i rozmawiaj normalnie. Kliknij **Nowy czat incognito**, aby rozpocząć nowy wątek, i zamknij panel po zakończeniu.
+
+### W CLI
+Uruchom `mexerica private --bot NAME`, aby rozpocząć prywatną rozmowę (albo `mexerica private --room ID`, aby kontynuować istniejącą) przez `stdin` / `stdout` — nic nie jest zapisywane na dysk.

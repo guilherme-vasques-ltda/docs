@@ -1,14 +1,28 @@
 ---
-title: "Incognito (Privater E2E-Chat)"
-sidebarTitle: "Incognito"
-description: "Ende-zu-Ende-verschlüsselter Nur-Text-Chat mit einem Bot — ohne Verlauf, ohne Tools und ohne Speicherung in Erinnerungen."
+title: "Inkognito (Privater E2E-Chat)"
+sidebarTitle: "Inkognito"
+description: "Chatte Ende-zu-Ende verschlüsselt in Klartext mit einem einzelnen Bot — außerhalb des Verlaufs, ohne Werkzeuge und ohne Einträge in den Erinnerungen."
 ---
 
-**Incognito** öffnet einen Ende-zu-Ende-verschlüsselten Nebenchat zwischen **dir und einem Bot**.
+**Inkognito** öffnet einen parallelen, Ende-zu-Ende verschlüsselten Nebenchat zwischen **dir und einem einzelnen Bot** — gedacht für sensible Themen, die nicht im Chatverlauf oder in Team-Erinnerungen landen sollen.
 
 <Note>
-  Pilotfunktion, standardmäßig **auf dem Server deaktiviert**. Erfordert einen aktiven [Vault](/de/areas/vault) auf beiden Geräten.
+  Inkognito ist eine Pilotfunktion und startet **standardmäßig auf dem Server deaktiviert**. Wenn dein Server sie nicht anbietet, ist die Schaltfläche **Inkognito** ausgeblendet. Außerdem muss der [Vault](/de/areas/vault) sowohl auf deinem Gerät als auch auf dem Computer des Bots aktiv sein.
 </Note>
 
-- **Datenschutz:** verschlüsselt mit **Vault**-Geräteschlüsseln, **nur Text**, **null Tools**, kein Eintrag in **Erinnerungen**.
-- **Nutzung:** Desktop → **Incognito**-Symbol im Chat-Header. CLI → `mexerica private --bot NAME` (oder `--room ID`) über `stdin`/`stdout`.
+## Wie der Datenschutz funktioniert
+
+- **Ende-zu-Ende-Verschlüsselung:** Nachrichten werden ausschließlich für dein Gerät und den Computer des Bots mit den **Vault**-Geräteschlüsseln verschlüsselt.
+- **Code-Prüfung beim ersten Mal:** prüfe vor der ersten Nachricht den Gerätecode unter **Einstellungen → Vault**. Ändert sich dieser Code unerwartet, wird das Senden automatisch blockiert.
+- **Außerhalb von Verlauf und Erinnerung:** der Server speichert nur versiegelte Pakete und öffnet oder indiziert sie niemals. Nichts landet in den **Erinnerungen** oder im normalen Verlauf.
+- **Nur Text, null Werkzeuge:** in Inkognito antwortet der Bot nur als reiner Text und **kann keine Werkzeuge ausführen** oder auf Connectors zugreifen.
+
+## So nutzt du es
+
+### Auf Desktop
+1. Öffne den Chat des Bots.
+2. Klicke in der Kopfzeile des Chats auf das **Inkognito**-Symbol.
+3. Bestätige beim ersten Mal den Vault-Code und chatte ganz normal. Klicke auf **Neuer Inkognito-Chat** für ein neues Thema und schließe das Panel, wenn du fertig bist.
+
+### Über die CLI
+Führe `mexerica private --bot NAME` aus, um einen privaten Chat zu starten (oder `mexerica private --room ID`, um einen bestehenden fortzusetzen) über `stdin` / `stdout` — nichts wird auf die Festplatte geschrieben.

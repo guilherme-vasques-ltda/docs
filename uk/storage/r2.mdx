@@ -1,9 +1,51 @@
 ---
 title: "Cloudflare R2"
 sidebarTitle: "Cloudflare R2"
-description: "Створіть bucket Cloudflare R2 з окремим токеном API та підключіть до Mexerica."
+description: "Створіть бакет Cloudflare R2 і ключ лише для нього, та підключіть до Mexerica."
 ---
 
-На [dash.cloudflare.com](https://dash.cloudflare.com) → **R2 Object Storage** створіть bucket і токен **Object Read & Write** лише для нього. Скопіюйте **Access Key ID**, **Secret Access Key** і адресу `https://<account-id>.r2.cloudflarestorage.com` (**без** `/<bucket-name>`).
+R2 не стягує плату за завантаження ваших файлів, тому це хороший вибір для великої кількості файлів, які часто відкривають. Вам потрібен акаунт Cloudflare з увімкненим R2 (R2 просить прив’язати картку навіть у безкоштовному тарифі).
+
+<Steps>
+  <Step title="Створіть бакет">
+    1. Увійдіть у панель Cloudflare на [dash.cloudflare.com](https://dash.cloudflare.com).
+    2. У меню відкрийте **R2 Object Storage** і натисніть **Create bucket**.
+    3. Дайте йому назву, наприклад `team-files` (лише малі літери, цифри й дефіси). Залиште розташування автоматичним і натисніть **Create bucket**.
+  </Step>
+  <Step title="Створіть ключ лише для цього бакета">
+    1. На сторінці **R2 Object Storage** натисніть **Manage API tokens** (може називатися **API Tokens**), а потім **Create API token** (або **Create Account API token**).
+    2. У розділі **Permissions** виберіть **Object Read & Write**.
+    3. У розділі **Specify bucket(s)** виберіть **Apply to specific buckets only** і позначте свій бакет.
+    4. Натисніть **Create API Token**.
+  </Step>
+  <Step title="Скопіюйте значення">
+    Наступний екран показує значення **лише один раз**. Скопіюйте їх одразу:
+    - **Access Key ID**
+    - **Secret Access Key**
+    - Адресу в розділі **Use jurisdiction-specific endpoints for S3 clients**, наприклад `https://<account-id>.r2.cloudflarestorage.com`.
+  </Step>
+  <Step title="Вставте в Mexerica">
+    У розділі **Підключити моє сховище** виберіть **Cloudflare R2** і заповніть поля за таблицею нижче. Потім натисніть **Перевірити і зберегти**.
+  </Step>
+</Steps>
+
+## Що вставляти в кожне поле
+
+| Поле в застосунку | Що вставити | Приклад |
+| --- | --- | --- |
+| Назва бакета | Назва бакета | `team-files` |
+| Адреса | S3-адреса, **без** назви бакета в кінці | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| Ключ доступу | Access Key ID | `a1b2c3d4e5…` |
+| Секретний ключ доступу | Secret Access Key | (секрет, який ви скопіювали) |
+
+<Tip>
+  Адреса також відображається у **R2 → ваш бакет → Settings**, у розділі **S3 API**. Якщо вона закінчується на `/<bucket-name>`, видаліть цю частину перед вставленням.
+</Tip>
+
+## Якщо щось пішло не так
+
+- **Бакет не знайдено:** перевірте назву бакета й переконайтеся, що адреса взята з того самого акаунта.
+- **Ключі відхилено:** скопіюйте обидва ключі знову, без пробілів. Якщо ви втратили секрет, створіть інший token.
+- **Немає доступу до цього бакета:** token потребує **Object Read & Write** і має включати цей бакет.
 
 [Назад до огляду](/uk/storage/overview)

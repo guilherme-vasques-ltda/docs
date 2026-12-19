@@ -1,13 +1,46 @@
 ---
 title: "Bunny Storage"
 sidebarTitle: "Bunny Storage"
-description: "Erstelle eine S3-kompatible Bunny Storage Zone und verbinde sie mit Mexerica."
+description: "Erstelle eine Bunny-Storage-Zone mit aktivierter S3-Kompatibilität und verbinde sie mit dem Passwort der Zone mit Mexerica."
 ---
 
+Bunny ist einfach und günstig, mit Servern rund um die Welt.
+
 <Warning>
-  **Im Test.** Bunny führt den S3-Zugang noch als Vorschau. Bewahre wichtige Dateien zusätzlich an einem anderen Ort auf.
+  **Im Test.** Bunny führt seinen S3-Zugang noch als Vorschau, und er funktioniert nur in Storage Zones, die mit S3-Kompatibilität erstellt wurden. Bewahre wichtige Dateien zusätzlich an einem anderen Ort auf.
 </Warning>
 
-Erstelle unter [dash.bunny.net](https://dash.bunny.net) eine Storage Zone mit aktivierter **S3 compatibility**. Adresse: `https://<region>-s3.storage.bunnycdn.com` (`de`, `ny`, `uk`, `sg`, `se`, `la`, `jh`, `syd`). Der Zonenname ist Bucket-Name und Zugangsschlüssel, das **Password** ist der geheime Schlüssel.
+<Steps>
+  <Step title="Storage Zone mit S3 erstellen">
+    1. Melde dich bei [dash.bunny.net](https://dash.bunny.net) an und öffne **Storage**.
+    2. Klicke auf **Add Storage Zone**.
+    3. Vergib einen Namen, z. B. `team-files`. Bei Bunny übernimmt dieser Name die Rolle des Buckets.
+    4. Aktiviere **S3 compatibility** und wähle die **Hauptregion**, z. B. Frankfurt (DE).
+    5. Schließe die Erstellung ab. S3-Kompatibilität lässt sich nachträglich nicht aktivieren.
+  </Step>
+  <Step title="Passwort der Zone holen">
+    Öffne die Zone und gehe zu **FTP & API Access** (kann auch **Access** heißen). Kopiere das **Password**. Es ist der geheime Schlüssel; der Name der Zone ist der Zugriffsschlüssel.
+  </Step>
+  <Step title="Adresse zusammensetzen">
+    Die Adresse lautet `https://` + Regionscode + `-s3.storage.bunnycdn.com`. Codes: `de` Frankfurt, `ny` New York, `uk` London, `sg` Singapur, `se` Stockholm, `la` Los Angeles, `jh` Johannesburg, `syd` Sydney.
+  </Step>
+  <Step title="In Mexerica einfügen">
+    Wähle unter **Meinen Speicher verbinden** **Bunny Storage** aus und fülle die Felder anhand der Tabelle unten aus. Klicke dann auf **Testen und speichern**.
+  </Step>
+</Steps>
 
-[Zurück zur Übersicht](/de/storage/overview)
+## Was in welches Feld kommt
+
+| Feld in der App | Was einzufügen ist | Beispiel |
+| --- | --- | --- |
+| Bucket-Name | Name der Storage Zone | `team-files` |
+| Adresse | S3-Adresse der Zonenregion | `https://de-s3.storage.bunnycdn.com` |
+| Zugriffsschlüssel | Name der Storage Zone | `team-files` |
+| Geheimer Zugriffsschlüssel | Password der Zone | (das kopierte Passwort) |
+
+## Wenn etwas schiefgeht
+
+- **Bucket nicht gefunden:** prüfe, ob die Zone mit S3-Kompatibilität erstellt wurde und ob der Regionscode in der Adresse zur Hauptregion passt.
+- **Schlüssel abgelehnt:** nutze das **Password** der Zone (nicht den Schlüssel deines Bunny-Kontos) und den Namen der Zone als Zugriffsschlüssel.
+
+[Zurück zum Überblick](/de/storage/overview)

@@ -1,9 +1,44 @@
 ---
 title: "Mamute Cloud"
 sidebarTitle: "Mamute Cloud"
-description: "Erstelle einen Mamute Cloud-Bucket und Zugangsschlüssel und verbinde ihn mit Mexerica."
+description: "Erstelle einen Mamute-Cloud-Bucket samt Zugriffsschlüssel und verbinde ihn mit Mexerica."
 ---
 
-Erstelle unter [mamutecloud.com](https://mamutecloud.com) → **Object Storage** einen Bucket, notiere die Region und erstelle einen Zugangsschlüssel. Adresse: `https://s3-<region>.mamutecloud.com`. Trage alles unter **Meinen Speicher verbinden** ein.
+Mamute Cloud bietet günstige Dateiauslieferung weltweit auf AWS-Infrastruktur mit S3-kompatiblem Zugriff.
 
-[Zurück zur Übersicht](/de/storage/overview)
+<Steps>
+  <Step title="Bucket erstellen">
+    1. Melde dich im Panel von Mamute Cloud unter [mamutecloud.com](https://mamutecloud.com) an und öffne **Object Storage**.
+    2. Erstelle einen Bucket und gib ihm einen Namen, z. B. `team-files`.
+    3. Notiere die **Region** des Buckets, z. B. `us-east-1`.
+  </Step>
+  <Step title="Zugriffsschlüssel erstellen">
+    Erstelle im Panel einen Zugriffsschlüssel für diesen Bucket mit Lese- und Schreibrecht. Der Bildschirm zeigt Zugriffsschlüssel und geheimen Schlüssel. Das Geheimnis wird **nur einmal** angezeigt: kopiere beide sofort.
+  </Step>
+  <Step title="Adresse zusammensetzen">
+    Die Adresse lautet `https://s3-` + Region + `.mamutecloud.com`, z. B. `https://s3-us-east-1.mamutecloud.com`.
+  </Step>
+  <Step title="In Mexerica einfügen">
+    Wähle unter **Meinen Speicher verbinden** **Mamute Cloud** aus und fülle die Felder anhand der Tabelle unten aus. Klicke dann auf **Testen und speichern**.
+  </Step>
+</Steps>
+
+## Was in welches Feld kommt
+
+| Feld in der App | Was einzufügen ist | Beispiel |
+| --- | --- | --- |
+| Bucket-Name | Name des Buckets | `team-files` |
+| Adresse | S3-Adresse der Region | `https://s3-us-east-1.mamutecloud.com` |
+| Zugriffsschlüssel | Der Zugriffsschlüssel | `MAMU…` |
+| Geheimer Zugriffsschlüssel | Der geheime Schlüssel | (das kopierte Geheimnis) |
+
+<Note>
+  Menünamen im Panel von Mamute Cloud können leicht abweichen. Wenn du eine Option nicht findest, suche nach „Object Storage“ oder „access keys“.
+</Note>
+
+## Wenn etwas schiefgeht
+
+- **Bucket nicht gefunden:** prüfe den Namen und dass die Region in der Adresse zum Bucket passt.
+- **Schlüssel abgelehnt:** kopiere beide Schlüssel noch einmal ohne Leerzeichen.
+
+[Zurück zum Überblick](/de/storage/overview)

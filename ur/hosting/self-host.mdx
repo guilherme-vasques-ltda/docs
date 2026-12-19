@@ -1,13 +1,39 @@
 ---
 title: "سیلف ہوسٹنگ"
 sidebarTitle: "سیلف ہوسٹنگ"
-description: "Docker Compose، Redis، Cloudflare Tunnel اور بیک اپ کے ساتھ اپنے Ubuntu سرور پر Mexerica چلائیں۔"
+description: "Docker Compose، Redis، Cloudflare Tunnel اور بیک اپ کے ساتھ اپنے Ubuntu سرور پر Mexerica Power سرور چلائیں۔"
 ---
 
-- **ڈیولپمنٹ:** `deploy/compose/`
-- **پروڈکشن:** `deploy/mexerica/` (Ubuntu، **rootless کنٹینرز**، **Redis**، **Cloudflare Tunnel**)
-- اہم ویری ایبل: `MEXERICA_PUBLIC_BACKEND_URL`۔
+Mexerica Power اوپن سورس (Apache-2.0) ہے اور تیسرے فریق کے سرورز پر انحصار کیے بغیر مکمل طور پر آپ کے زیرِ کنٹرول انفراسٹرکچر پر سیلف ہوسٹ کیا جا سکتا ہے۔
+
+## تجویز کردہ ترتیب
+
+ریپوزٹری دو تکمیلی تہیں فراہم کرتی ہے:
+
+1. **ڈیولپمنٹ بیس (`deploy/compose/`):** مکمل Docker Compose اسٹیک۔
+2. **پروڈکشن ریسیپی (`deploy/mexerica/`):** **روٹ لیس کنٹینرز**، **Redis**، پروڈکشن پروفائل اور **Cloudflare Tunnel** کے ذریعے رسائی کے ساتھ Ubuntu مشین کے لیے تیار — کسی ہوسٹ پورٹ کو براہِ راست عوامی انٹرنیٹ پر کھولے بغیر۔
+
+## `deploy/mexerica/` کی اہم فائلیں
+
+| فائل | مقصد |
+| :--- | :--- |
+| `docker-compose.override.yml` | پروڈکشن پروفائل، Redis، بوٹ کے بعد ری اسٹارٹ، ای میل، کنیکٹرز اور ٹنل آن کرتا ہے۔ |
+| `env.exemplo` | آپ کی لوکل `.env` میں شامل اضافی متغیرات کا ٹیمپلیٹ (اصل `.env` کبھی کمٹ نہ کریں)۔ |
+| `cloudflared/config.example.yml` | اسناد کے بغیر Cloudflare Tunnel روٹنگ ٹیمپلیٹ۔ |
+| `producao.md` | رول بیک مراحل کے ساتھ ڈیولپمنٹ سے پروڈکشن میں منتقلی کا مرحلہ وار طریقہ۔ |
+| `arquivos-r2.md` اور `arquivos-r2.sh` | لوکل اسٹوریج اور Cloudflare R2 کے درمیان فائلوں اور Skills کی اختیاری منتقلی۔ |
+| `backup/README.md` | S3 سے ہم آہنگ بکٹ میں انکرپٹڈ بیک اپ اور بحالی کی مشق۔ |
+| `README.md` | ریسیپی کا جائزہ اور سرور کو ظاہر کرنے سے پہلے چیک لسٹ۔ |
+
+Mexerica کے ماحولیاتی متغیرات `MEXERICA_` سابقہ استعمال کرتے ہیں اور تفصیل کے ساتھ `deploy/mexerica/env.exemplo` میں درج ہیں۔
+
+## ضروری متغیرات اور احتیاطیں
+
+- **واضح عوامی URL:** `docker-compose.override.yml` کے لیے `.env` میں `MEXERICA_PUBLIC_BACKEND_URL` کو اپنے عوامی بیک اینڈ URL پر سیٹ کرنا ضروری ہے (مثلاً `https://api.example.com`)۔
+- **انجن انکرپشن کلید:** ڈیولپمنٹ سے پروڈکشن میں جاتے وقت انجن انکرپشن کلید محفوظ رکھنے کے لیے `producao.md` پر عمل کریں؛ اسی کلید کے بغیر محفوظ کردہ انجن اسناد ناقابلِ خواندگی ہو جاتی ہیں۔
+- **راز Git سے باہر رکھیں:** `.env`، انکرپشن کلید اور ٹنل اسناد صرف اپنے سیکرٹ مینیجر اور ہوسٹ پر رکھیں۔
+- **اختیاری سہولیات:** Drive اور مشترکہ اسٹوریج، Vault، کنیکٹرز اور دیگر سہولیات `deploy/mexerica/` اور `env.exemplo` میں بیان کردہ متغیرات اور اضافی compose فائلوں پر منحصر ہیں۔ جانچ کر کے ایک ایک آن کریں۔
 
 <Warning>
-  پروڈکشن ڈیٹا سے پہلے `deploy/mexerica/backup/README.md` سیٹ کریں اور بحالی کی جانچ کریں۔
+  بنیادی ریسیپی بیک اپ کو خود بخود آن نہیں کرتی۔ پروڈکشن ڈیٹا رکھنے سے پہلے `deploy/mexerica/backup/README.md` ترتیب دیں اور مکمل بحالی کی جانچ کر لیں۔
 </Warning>

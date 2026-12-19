@@ -1,38 +1,39 @@
 ---
 title: "Progetti"
 sidebarTitle: "Progetti"
-description: "Raggruppa repository GitHub, istruzioni del team, memoria condivisa, note private cifrate Vault e connettori per progetto."
+description: "Raggruppa repository GitHub, istruzioni del team, memoria condivisa di progetto, note private cifrate col Vault e connettori di progetto."
 ---
 
-Un **Progetto** raggruppa repository GitHub (ciascuno sul proprio branch), istruzioni del team, memoria condivisa, note private cifrate Vault e connettori dedicati.
+Un **Progetto** raggruppa i repository GitHub di un sistema (ciascuno sul proprio branch), le istruzioni del team, le note e decisioni condivise, le note private cifrate col Vault e i connettori dedicati al progetto.
 
 ## Creazione, modifica e limiti
 
-- **Desktop:** **Attività → Aggiungi progetto → Progetto GitHub** (o **Progetti** nella barra).
-- **Mobile:** **Attività → Progetti**.
+- **Desktop:** vai su **Attività → Aggiungi progetto → Progetto GitHub** (oppure **Progetti** nella barra laterale).
+- **Mobile:** vai su **Attività → Progetti**.
 
-| Campo | Limite |
+| Campo | Limite e comportamento |
 | :--- | :--- |
-| **Nome e cartella** | Max **80 caratteri** (`~/Mexerica/<nome>`). |
-| **Repository GitHub** | Max **20 repository** per progetto. |
-| **Istruzioni progetto** | Max **8.000 caratteri**. |
-| **Visibilità** | **Tutto il team**, **Solo io** o **Persone scelte**. |
+| **Nome e cartella** | Fino a **80 caratteri**. Corrisponde a `~/Mexerica/<nome>` su ogni computer (la cartella viene fissata alla creazione e non cambia se rinomini). |
+| **Repository GitHub** | Fino a **20 repository** per progetto, ciascuno con il proprio branch validato. |
+| **Istruzioni del progetto** | Fino a **8.000 caratteri**, applicate insieme alle istruzioni del team e al file `AGENTS.md` di ogni repository. |
+| **Visibilità** | **Tutto il team**, **Solo io** oppure **Persone che scelgo**. |
 
-## Memoria, Note private (Vault) e Connettori
+## Memoria di progetto, Note private (Vault) e Connettori
 
-- **Memoria condivisa:** fino a **24 note** (800 caratteri) e **24 decisioni** (500 caratteri).
-- **Note private (“Solo io”):** cifrate end-to-end con **AES-256-GCM (`A256GCM`)** via [Vault](/it/areas/vault).
-- **Connettori di progetto:** es. **Sentry** e **PostHog**.
-- **Area Progetti:** max **50 gruppi** e **2.000 elementi** personali.
+- **Memoria condivisa del progetto:** salva fino a **24 note** (max 800 caratteri ciascuna) e **24 decisioni** (max 500 caratteri ciascuna) con ricerca ibrida. Le credenziali in chiaro vengono rifiutate automaticamente.
+- **Note private («Solo io»):** cifrate end-to-end con **AES-256-GCM (`A256GCM`)** tramite [Vault](/it/areas/vault) — il server non le legge né le indicizza mai. Richiede un computer registrato nel Vault.
+- **Connettori di progetto:** alcuni kit supportati (come **Sentry** e **PostHog**) possono essere associati direttamente a un progetto (`organization`, `region`, `projectId`).
+- **Area Progetti:** raggruppamento visivo personale visibile solo a te — fino a **50 gruppi** (nomi fino a 80 caratteri) e **2.000 elementi**; gli elementi non raggruppati compaiono sotto **Non ordinati**.
 
-## Da CLI
+## Dalla CLI
 
 ```bash
-mexerica projects
-mexerica projects "Store API"
+mexerica projects                        # elenca i progetti visibili
+mexerica projects "Store API"            # mostra cartella, repository, branch e istruzioni
 mexerica exec --project "Store API" "Run API tests"
 ```
 
-<Note>
-  Non salvare mai segreti nelle istruzioni: usa [Vault](/it/areas/vault) o **Note private (“Solo io”)**.
-</Note>
+## Privacy
+
+- Non inserire mai segreti nelle istruzioni o nella memoria condivisa del progetto — usa [Vault](/it/areas/vault) o le **Note private («Solo io»)**.
+- Eliminare un progetto lascia intatti le attività esistenti, i Bot e i cloni locali.

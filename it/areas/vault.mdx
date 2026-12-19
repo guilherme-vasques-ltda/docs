@@ -1,24 +1,59 @@
 ---
 title: "Vault"
 sidebarTitle: "Vault"
-description: "Conserva segreti cifrati sui tuoi dispositivi, condividili con i Bot e recupera o rimuovi un dispositivo dal Vault."
+description: "Conserva i segreti cifrati sui tuoi dispositivi, condividi le voci con i tuoi Bot e recupera o rimuovi un dispositivo dal Vault."
 ---
 
-Il **Vault** custodisce segreti — token, chiavi API, password — cifrati sui tuoi dispositivi. Il server salva solo dati cifrati. I Bot li usano per nome e il valore compare mascherato come `[vault:NAME]`.
+Il **Vault** custodisce i tuoi segreti — token, chiavi API, password — cifrati sui tuoi dispositivi. Il server salva solo dati cifrati e non può mai aprire una voce. I Bot usano un elemento per nome e il valore viene mascherato come `[vault:NAME]` quando l'IA lo usa.
 
-Lo trovi in **Impostazioni → Vault**.
+Il Vault si trova in **Impostazioni → Vault**.
 
-## Dispositivi e password del Vault
+## Aggiungi un dispositivo
 
-1. Clicca **Aggiungi questo computer** per registrare il dispositivo (dal secondo in poi serve l'approvazione di un dispositivo già affidabile).
-2. Crea una **password del Vault** (o chiave generata) per sbloccare il Vault su nuovi dispositivi senza dipendere dagli altri.
+1. Apri **Impostazioni → Vault** sul computer.
+2. Fai clic su **Aggiungi questo computer**.
+3. Il primo dispositivo nel Vault è considerato attendibile appena lo aggiungi. I dispositivi successivi aspettano approvazione: apri il Vault su un dispositivo già autorizzato, controlla che entrambi mostrino lo stesso codice e approva.
+4. Quando rimuovi un dispositivo, gli altri smettono di fidarsi di lui alla successiva apertura del Vault. Se è stato perso o rubato, chiudi anche le sue sessioni in **Dispositivi collegati**.
 
-## Elementi e uso con i Bot
+## Password del Vault
 
-- Valori cifrati localmente prima dell'invio; **Elimina** rimuove l'elemento ovunque.
-- Un segreto inviato in chat è visibile all'IA: salvalo nel Vault e fallo usare per nome.
-- **CLI:** `mexerica vault enroll | devices | list | set | get NAME | rm NAME`.
+In **Impostazioni → Vault** puoi creare una **password del Vault** per aprire il Vault su un nuovo dispositivo senza dipendere da un altro dispositivo già presente.
+
+- Scegli una password che conosci solo tu, oppure usa una chiave generata (più sicura) e salvala in un gestore di password o su carta. Il server non vede mai la password né la chiave.
+- Su un nuovo dispositivo, digita la password del Vault per aprirlo.
+- Puoi cambiare la password. Se qualcuno potrebbe aver visto la vecchia password, cambiala e rimuovi ogni dispositivo che non riconosci.
+
+## Voci
+
+In **Voci**, dai al segreto un nome e un valore e scegli con chi condividerlo.
+
+- Il valore viene cifrato su questo computer prima di lasciarlo.
+- Salvare una voce con lo stesso nome ne sostituisce il valore.
+- Nell'elenco usa **Mostra** e **Nascondi** per controllare un valore.
+- **Elimina** rimuove la voce da ogni dispositivo e non può essere annullato.
+- Un segreto inviato direttamente in chat è visibile all'IA. Per far usare un segreto ai Bot senza che lo conoscano, salvalo nel Vault e di' all'IA di usarlo per nome.
+
+## Usarlo con Bot e motori
+
+- I Bot devono avere accesso alla voce sul computer su cui girano.
+- Il motore Claude Code può essere autenticato con un token del Vault: il motore legge la voce dal Vault ogni volta che si avvia. Usa **Aggiungi al Vault…** per salvare il token e poi sceglilo nel selettore.
+- L'IA richiama il valore per nome; l'output degli strumenti mostra `[vault:NAME]` al posto del segreto.
+
+## Dalla CLI
+
+```bash
+mexerica vault enroll                  # aggiunge il computer al Vault
+mexerica vault devices                 # elenca i dispositivi
+mexerica vault list                    # elenca le voci
+mexerica vault set                    # salva un valore letto dallo standard input
+mexerica vault get NAME                # mostra una voce
+mexerica vault rm NAME                 # elimina una voce
+```
+
+## Se perdi i tuoi dispositivi
+
+Se un dispositivo è uscito dal Vault, le voci precedenti restano salvate ma non si aprono più su di esso: aggiungilo di nuovo per usare il Vault lì.
 
 <Warning>
-  Senza alcun dispositivo nel Vault e senza password del Vault, i vecchi elementi non sono recuperabili.
+  Senza alcun dispositivo nel Vault e senza la password del Vault, le vecchie voci non possono essere recuperate. Conserva la password o la chiave generata in un luogo sicuro.
 </Warning>

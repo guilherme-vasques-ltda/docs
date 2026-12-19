@@ -1,9 +1,51 @@
 ---
 title: "Backblaze B2"
 sidebarTitle: "Backblaze B2"
-description: "Utwórz prywatny bucket Backblaze B2 i Application Key, a następnie połącz go z Mexerica."
+description: "Utwórz prywatny bucket Backblaze B2 oraz klucz Application Key tylko dla niego i połącz go z Mexerica."
 ---
 
-Na [backblaze.com](https://www.backblaze.com) utwórz prywatny bucket, dodaj `https://` przed **Endpoint** i wygeneruj klucz **Read and Write** tylko dla niego (nie używaj Master Application Key).
+Backblaze B2 ma niską cenę za GB i świetnie sprawdza się przy kopiach zapasowych oraz dużych plikach.
 
-[Powrót do przeglądu](/pl/storage/overview)
+<Steps>
+  <Step title="Utwórz bucket">
+    1. Zaloguj się na [backblaze.com](https://www.backblaze.com) i otwórz **B2 Cloud Storage → Buckets**.
+    2. Kliknij **Create a Bucket**.
+    3. Nadaj nazwę, np. `team-files-2026` (nazwa musi być unikalna na świecie).
+    4. W **Files in Bucket are** zostaw **Private**. Zostaw wyłączony **Object Lock**.
+    5. Kliknij **Create a Bucket**.
+  </Step>
+  <Step title="Skopiuj adres">
+    Na karcie bucketu na liście **Buckets** skopiuj wartość **Endpoint**, np. `s3.us-west-004.backblazeb2.com`. W aplikacji dopisz przed nią `https://`.
+  </Step>
+  <Step title="Utwórz klucz tylko dla tego bucketu">
+    1. W menu otwórz **Application Keys** i kliknij **Add a New Application Key**.
+    2. Nadaj nazwę, np. `mexerica-files`.
+    3. W **Allow access to Bucket(s)** wybierz swój bucket (nie **All**).
+    4. W **Type of Access** wybierz **Read and Write**.
+    5. Kliknij **Create New Key**. Ekran pokaże **keyID** i **applicationKey** **tylko raz**. Skopiuj oba od razu.
+  </Step>
+  <Step title="Wklej do Mexerica">
+    W **Podłącz mój magazyn** wybierz **Backblaze B2** i wypełnij pola według tabeli poniżej. Następnie kliknij **Testuj i zapisz**.
+  </Step>
+</Steps>
+
+## Co wpisać w każde pole
+
+| Pole w aplikacji | Co wkleić | Przykład |
+| --- | --- | --- |
+| Nazwa bucketu | Nazwa bucketu | `team-files-2026` |
+| Adres | `https://` + Endpoint bucketu | `https://s3.us-west-004.backblazeb2.com` |
+| Klucz dostępu | keyID | `004a1b2c3d4e…` |
+| Tajny klucz dostępu | applicationKey | (skopiowany sekret) |
+
+<Note>
+  Główny klucz konta (**Master Application Key**) nie działa z dostępem S3. Użyj klucza utworzonego przez **Add a New Application Key**.
+</Note>
+
+## Jeśli coś pójdzie nie tak
+
+- **Nie znaleziono bucketu:** adres musi należeć do tego samego bucketu. Każdy bucket pokazuje Endpoint swojego regionu.
+- **Klucze odrzucone:** sprawdź, czy jako klucz dostępu podałeś **keyID**, a jako sekret **applicationKey**.
+- **Brak dostępu do tego bucketu:** klucz potrzebuje **Read and Write** i musi obejmować ten bucket.
+
+[Wróć do przeglądu](/pl/storage/overview)

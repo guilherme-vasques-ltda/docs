@@ -1,11 +1,59 @@
 ---
-title: "Motoren und Computer"
+title: "Motoren & Computer"
 sidebarTitle: "Motoren & Computer"
-description: "Wähle, wo ein Bot läuft (dein Computer, eigener Server oder Box) und welcher KI-Motor seine Runden ausführt."
+description: "Wähle, wo ein Bot läuft (dein Computer, ein selbst gehosteter Server oder eine Box) und welcher KI-Motor seine Durchläufe ausführt."
 ---
 
-- **Computer:** dein Mac, Windows, Linux, eigener Server oder eine Cloud-**Box**.
-- **Motor:** Claude Code, Codex, OpenCode, Grok Build, Antigravity oder Hermes.
-- **Standardmodell für neue Bots:** von Team-Admins unter **Deine KI verbinden** festlegbar.
-- **Offizielle Server-Images (`linux/amd64`, `linux/arm64`):** `ghcr.io/guilherme-vasques-ltda/mexerica-runtime` (`claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes`, `dsh`).
-- **Wechsel & Ausfallsicherung:** Gesprächsverlauf zieht bei Wechsel von Computer oder Motor immer mit um.
+In Mexerica sind **Computer** und **Motor** zwei verschiedene Dinge:
+
+- **Computer** ist das Gerät, auf dem Dateien liegen und Befehle laufen: dein Mac, Windows- oder Linux-Rechner, ein eigener Server oder eine Cloud-**Box**.
+- **Motor** ist das dort installierte KI-Werkzeug (Claude Code, Codex und andere), das die Durchläufe des Bots ausführt. In der App heißt es **Motor für diesen Bot** und steht unter **Motoren**.
+
+## Unterstützte Motoren
+
+Mexerica nutzt Adapter, die mit dem Konto oder den Zugangsdaten laufen, die du beim gewählten Anbieter bereits besitzt:
+
+| Motor | Wie er läuft |
+| :--- | :--- |
+| **Claude Code** | Läuft über einen ACP-Adapter mit deinem eigenen Claude-Konto. |
+| **Codex** | Läuft über einen ACP-Adapter mit deinem eigenen ChatGPT/OpenAI-Konto. |
+| **OpenCode** | Lokal oder in den offiziellen Images unterstützt. |
+| **Grok Build** | Lokal oder in den offiziellen Images unterstützt. |
+| **Antigravity** | Lokal oder in den offiziellen Images unterstützt. |
+| **Hermes** | In den offiziellen Projekt-Images verfügbar. |
+
+Im Chat wählst du **Modell** und **Aufwand**, die der aktive Motor anbietet. Unter **Deine KI verbinden** verknüpfst du Anbieter mit eigenem Schlüssel; derselbe Anbieter kann mehrere nummerierte Profile haben, und ein pausierender Bot kann das Profil wechseln, ohne seinen Chatverlauf zu verlieren.
+
+### Standardmodell für neue Bots
+
+Unterhalb der Liste in **Deine KI verbinden** legt der Block **Standardmodell für neue Bots** fest, mit welcher Verbindung und welchem Modell ein neuer Bot startet, wenn niemand eines auswählt. Das gilt für das ganze Team.
+
+- Wähle eine Option **Verbindung · Modell** oder **Kein Standard**.
+- Nur ein Team-Admin kann dies ändern; andere Mitglieder sehen den gewählten Wert.
+- Der Standard gilt beim Erstellen des neuen Bots auf dieser Verbindung. Danach änderst du das Modell wie gewohnt im Chat.
+
+## Offizielle Server-Images
+
+Multi-Architektur-Images (`linux/amd64` und `linux/arm64`) für Server und Container werden in der GitHub Container Registry veröffentlicht:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+Veröffentlichte Varianten umfassen `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` und `dsh`.
+
+## Lokaler Computer, selbst gehosteter Server und Box
+
+- **Lokaler Computer:** ideal für Repositories, die schon auf deinem Rechner liegen. Schläft oder schaltet sich der Computer aus, pausiert der Durchlauf, bis er zurück ist.
+- **Selbst gehosteter Server:** hält den Motor rund um die Uhr für lange Aufgaben, geplante Automatisierungen und mobile Kontrolle verfügbar.
+- **Box:** ein Cloud-Linux-Computer mit eigenem Desktop, der Bots und Aufgaben 24 Stunden am Tag ausführt, während dein Laptop zugeklappt ist. Jede Box teilt ihren Desktop mit allen Berechtigten; eine pausierte Box verbraucht keine Team-Ressourcen.
+
+## Zwischen Computern oder Motoren wechseln
+
+Du kannst einen Chat von einem Computer oder Motor auf einen anderen verschieben. Der Chatverlauf zieht mit um; Dateien im Arbeitsordner der alten Maschine bleiben gegebenenfalls dort.
+
+Wenn ein Motor kein Kontingent mehr hat, offline ist oder ein Durchlauf fehlschlägt, können seine Chats auf den in den Einstellungen gewählten Alternativmotor und danach auf dessen Reserve wechseln. Der Verlauf zieht immer mit; Dateien im Arbeitsordner bleiben dort, wo sie waren.
+
+<Tip>
+  Hat das Team beim Erstellen eines Bots keinen verbundenen Computer, weist dich die App darauf hin, zuerst einen Online-Motor zu verbinden.
+</Tip>

@@ -1,10 +1,39 @@
 ---
 title: "Projekty"
 sidebarTitle: "Projekty"
-description: "Grupuj repozytoria GitHub, instrukcje zespołu, wspólną pamięć, prywatne notatki Vault i łączniki projektowe."
+description: "Grupuj repozytoria GitHub, instrukcje zespołu, wspólną pamięć projektu, prywatne notatki szyfrowane Vaultem i konektory projektowe."
 ---
 
-- **Desktop:** **Zadania → Dodaj projekt → Projekt GitHub**. **Mobile:** **Zadania → Projekty**.
-- **Limity:** nazwa do **80 znaków** (`~/Mexerica/<nazwa>`), do **20 repozytoriów**, instrukcje do **8 000 znaków**.
-- **Pamięć:** **24 notatki** i **24 decyzje** wspólne; **Prywatne notatki („Tylko ja”)** szyfrowane E2E (`A256GCM`) przez [Vault](/pl/areas/vault).
-- **CLI:** `mexerica projects`, `mexerica exec --project "Store API" "Run API tests"`.
+**Projekt** grupuje repozytoria GitHub jednego systemu (każde na swojej gałęzi), instrukcje zespołu, wspólne notatki i decyzje, prywatne notatki szyfrowane Vaultem oraz konektory przypisane do projektu.
+
+## Tworzenie, edycja i limity
+
+- **Desktop:** przejdź do **Zadania → Dodaj projekt → Projekt GitHub** (lub **Projekty** na pasku bocznym).
+- **Mobile:** przejdź do **Zadania → Projekty**.
+
+| Pole | Limit i zachowanie |
+| :--- | :--- |
+| **Nazwa i folder** | Do **80 znaków**. Odpowiada `~/Mexerica/<nazwa>` na każdym komputerze (folder jest ustalany przy tworzeniu i nie zmienia się po zmianie nazwy). |
+| **Repozytoria GitHub** | Do **20 repozytoriów** na projekt, każde ze sprawdzoną gałęzią. |
+| **Instrukcje projektu** | Do **8 000 znaków**, łączone z instrukcjami zespołu oraz plikiem `AGENTS.md` każdego repozytorium. |
+| **Widoczność** | **Cały zespół**, **Tylko ja** lub **Wybrane osoby**. |
+
+## Pamięć projektu, Prywatne notatki (Vault) i Konektory
+
+- **Wspólna pamięć projektu:** mieści do **24 notatek** (maks. 800 znaków każda) i **24 decyzji** (maks. 500 znaków każda) z wyszukiwaniem hybrydowym. Jawne dane logowania są automatycznie odrzucane.
+- **Prywatne notatki („Tylko ja”):** szyfrowane end-to-end za pomocą **AES-256-GCM (`A256GCM`)** przez [Vault](/pl/areas/vault) — serwer nigdy ich nie czyta ani nie indeksuje. Wymaga komputera dodanego do Vaultu.
+- **Konektory projektowe:** obsługiwane zestawy narzędzi (np. **Sentry** i **PostHog**) można przypisać bezpośrednio do projektu (`organization`, `region`, `projectId`).
+- **Obszar Projektów:** osobiste grupowanie wizualne widoczne tylko dla Ciebie — do **50 grup** (nazwy do 80 znaków) i **2 000 umieszczonych pozycji**; niepogrupowane pojawiają się w **Nieposortowane**.
+
+## Z CLI
+
+```bash
+mexerica projects                        # lista widocznych projektów
+mexerica projects "Store API"            # pokaż folder, repozytoria, gałęzie i instrukcje
+mexerica exec --project "Store API" "Run API tests"
+```
+
+## Prywatność
+
+- Nigdy nie wpisuj sekretów do instrukcji ani wspólnej pamięci projektu — użyj [Vaultu](/pl/areas/vault) lub **Prywatnych notatek („Tylko ja”)**.
+- Usunięcie projektu nie narusza istniejących zadań, Botów ani lokalnych klonów.

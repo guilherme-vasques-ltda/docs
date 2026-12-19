@@ -1,9 +1,51 @@
 ---
 title: "Backblaze B2"
 sidebarTitle: "Backblaze B2"
-description: "Создайте приватный bucket Backblaze B2 и Application Key, затем подключите к Mexerica."
+description: "Создайте приватный bucket Backblaze B2 и ключ Application Key только для него, затем подключите его к Mexerica."
 ---
 
-На [backblaze.com](https://www.backblaze.com) создайте приватный bucket, добавьте `https://` перед **Endpoint** и создайте ключ **Read and Write** только для него (не используйте Master Application Key).
+Backblaze B2 отличается низкой ценой за ГБ и хорошо подходит для резервных копий и больших файлов.
+
+<Steps>
+  <Step title="Создайте bucket">
+    1. Войдите на [backblaze.com](https://www.backblaze.com) и откройте **B2 Cloud Storage → Buckets**.
+    2. Нажмите **Create a Bucket**.
+    3. Задайте имя, например `team-files-2026` (имя должно быть уникальным во всём мире).
+    4. В **Files in Bucket are** оставьте **Private**. Оставьте **Object Lock** выключенным.
+    5. Нажмите **Create a Bucket**.
+  </Step>
+  <Step title="Скопируйте адрес">
+    На карточке bucket в списке **Buckets** скопируйте значение **Endpoint**, например `s3.us-west-004.backblazeb2.com`. В приложении добавьте перед ним `https://`.
+  </Step>
+  <Step title="Создайте ключ только для этого bucket">
+    1. В меню откройте **Application Keys** и нажмите **Add a New Application Key**.
+    2. Задайте имя, например `mexerica-files`.
+    3. В **Allow access to Bucket(s)** выберите свой bucket (не **All**).
+    4. В **Type of Access** выберите **Read and Write**.
+    5. Нажмите **Create New Key**. Экран покажет **keyID** и **applicationKey** **только один раз**. Скопируйте оба сразу.
+  </Step>
+  <Step title="Вставьте в Mexerica">
+    В **Подключить своё хранилище** выберите **Backblaze B2** и заполните поля по таблице ниже. Затем нажмите **Проверить и сохранить**.
+  </Step>
+</Steps>
+
+## Что вводить в каждое поле
+
+| Поле в приложении | Что вставить | Пример |
+| --- | --- | --- |
+| Имя bucket | Имя bucket | `team-files-2026` |
+| Адрес | `https://` + Endpoint bucket | `https://s3.us-west-004.backblazeb2.com` |
+| Ключ доступа | keyID | `004a1b2c3d4e…` |
+| Секретный ключ доступа | applicationKey | (скопированный секрет) |
+
+<Note>
+  Главный ключ аккаунта (**Master Application Key**) не работает с доступом S3. Используйте ключ, созданный через **Add a New Application Key**.
+</Note>
+
+## Если что-то пошло не так
+
+- **Bucket не найден:** адрес должен относиться к тому же bucket. Каждый bucket показывает Endpoint своего региона.
+- **Ключи отклонены:** проверьте, что указали **keyID** как ключ доступа и **applicationKey** как секрет.
+- **Нет доступа к этому bucket:** ключу нужны права **Read and Write**, и он должен включать этот bucket.
 
 [Назад к обзору](/ru/storage/overview)

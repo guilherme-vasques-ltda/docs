@@ -1,13 +1,59 @@
 ---
 title: "Vault"
 sidebarTitle: "Vault"
-description: "Przechowuj zaszyfrowane sekrety na własnych urządzeniach i bezpiecznie udostępniaj je Botom."
+description: "Przechowuj sekrety zaszyfrowane na własnych urządzeniach, udostępniaj wpisy Botom i odzyskuj lub usuwaj urządzenia z Vaultu."
 ---
 
-**Vault** (**Ustawienia → Vault**) szyfruje tokeny, klucze API i hasła na Twoich urządzeniach. Boty używają ich po nazwie jako `[vault:NAME]`.
+**Vault** przechowuje Twoje sekrety — tokeny, klucze API, hasła — zaszyfrowane na Twoich własnych urządzeniach. Serwer trzyma wyłącznie zaszyfrowane dane i nigdy nie może otworzyć wpisu. Boty korzystają z wpisu po nazwie, a wartość jest maskowana jako `[vault:NAME]`, gdy AI jej używa.
 
-- **CLI:** `mexerica vault enroll | devices | list | set | get NAME | rm NAME`.
+Vault znajdziesz w **Ustawienia → Vault**.
+
+## Dodawanie urządzenia
+
+1. Otwórz **Ustawienia → Vault** na komputerze.
+2. Kliknij **Dodaj ten komputer**.
+3. Pierwsze urządzenie w Vaulcie jest od razu zaufane. Kolejne czekają na zatwierdzenie: otwórz Vault na już zaufanym urządzeniu, sprawdź, czy oba pokazują ten sam kod, i zatwierdź.
+4. Gdy usuniesz urządzenie, pozostałe przestaną mu ufać przy kolejnym otwarciu Vaultu. Jeśli zostało zgubione lub skradzione, zakończ też jego sesje w **Zalogowane urządzenia**.
+
+## Hasło Vault
+
+W **Ustawienia → Vault** możesz utworzyć **hasło Vault**, aby otwierać Vault na nowym urządzeniu bez polegania na innym już dodanym urządzeniu.
+
+- Wybierz hasło znane tylko Tobie albo użyj wygenerowanego klucza (bezpieczniejsze) i zapisz go w menedżerze haseł lub na papierze. Serwer nigdy nie widzi hasła ani klucza.
+- Na nowym urządzeniu wpisz hasło Vault, aby go otworzyć.
+- Możesz zmienić hasło. Jeśli ktoś mógł zobaczyć stare, zmień je i usuń wszystkie nieznane urządzenia.
+
+## Wpisy
+
+W sekcji **Wpisy** nadaj sekretowi nazwę i wartość oraz wybierz, komu go udostępnić.
+
+- Wartość jest szyfrowana na tym komputerze przed wysłaniem.
+- Zapisanie wpisu pod tą samą nazwą zastępuje jego wartość.
+- Na liście użyj **Pokaż** i **Ukryj**, aby sprawdzić wartość.
+- **Usuń** kasuje wpis ze wszystkich urządzeń i nie można tego cofnąć.
+- Sekret wysłany wprost na czacie jest widoczny dla AI. Aby Boty używały sekretu bez jego poznawania, zapisz go w Vaulcie i podaj AI tylko nazwę.
+
+## Używanie z Botami i silnikami
+
+- Boty muszą mieć dostęp do wpisu na komputerze, na którym działają.
+- Silnik Claude Code można zalogować tokenem z Vaultu: silnik odczytuje wpis przy każdym starcie. Użyj **Dodaj do Vault…**, aby zapisać token, i wybierz go na liście.
+- AI odwołuje się do wartości po nazwie; wynik narzędzia pokazuje `[vault:NAME]` zamiast sekretu.
+
+## Z CLI
+
+```bash
+mexerica vault enroll                  # dodaje komputer do Vaultu
+mexerica vault devices                 # lista urządzeń
+mexerica vault list                    # lista wpisów
+mexerica vault set                     # zapisuje wartość ze standardowego wejścia
+mexerica vault get NAME                # pokazuje wpis
+mexerica vault rm NAME                 # usuwa wpis
+```
+
+## Jeśli zgubisz urządzenia
+
+Jeśli urządzenie opuściło Vault, wcześniejsze wpisy zostają zapisane, ale nie otwierają się już na nim: dodaj je ponownie, aby dalej tam korzystać z Vaultu.
 
 <Warning>
-  Bez żadnego urządzenia w Vault i bez hasła Vault starych wpisów nie da się odzyskać.
+  Bez żadnego urządzenia w Vaulcie i bez hasła Vault starych wpisów nie da się odzyskać. Trzymaj hasło lub wygenerowany klucz w bezpiecznym miejscu.
 </Warning>

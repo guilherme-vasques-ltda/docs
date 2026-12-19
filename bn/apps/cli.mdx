@@ -1,8 +1,14 @@
 ---
 title: "কমান্ড লাইন (CLI)"
-sidebarTitle: "CLI"
-description: "mexerica CLI দিয়ে টার্মিনালে সাইন ইন, চ্যাট, অটোমেশন ও Vault পরিচালনা করুন।"
+sidebarTitle: "কমান্ড লাইন (CLI)"
+description: "mexerica CLI দিয়ে টার্মিনাল থেকে সাইন ইন করুন, চ্যাট করুন, অটোমেশন চালান এবং Vault পরিচালনা করুন — ইন্টারঅ্যাক্টিভ বা কমান্ডে।"
 ---
+
+`mexerica` CLI হলো Mexerica-র টার্মিনাল ক্লায়েন্ট। এটি Desktop ও মোবাইল অ্যাপের একই API-র সাথে কথা বলে এবং একটি ফুল-স্ক্রিন ইন্টারফেস (TUI) দেয়, যেখানে কথোপকথন নিচে পিন করা ইনপুট বক্সের ওপরে স্ক্রল হয়।
+
+## ইনস্টল করুন
+
+আগে থেকে তৈরি CLI এখনো প্রকাশিত হয়নি। এটি ব্যবহার করতে `apps/cli`-তে সোর্স থেকে বিল্ড করুন (macOS বা Linux):
 
 ```sh
 cargo build --release --locked
@@ -11,4 +17,65 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ```
 
-মূল কমান্ড: `login`, `login --device`, `exec`, `conversations`, `triggers`, `agents`, `bots`, `model`, `stop`, `projects`, `files`, `voice`, `transcription`, `private`, `auth`, `vault`, `agent`, `logout`।
+<Note>
+  ইনস্টলারটি বাইনারিটি `$HOME/.local/share/mexerica/bin`-এ রাখে, আপনার `PATH` বা শেল প্রোফাইল বদলায় না, এবং স্বয়ংক্রিয় আপডেট বন্ধ থাকে।
+</Note>
+
+## সাইন ইন করুন
+
+- **ব্রাউজার থাকা মেশিন:** `"$MEXERICA_CLI" login` ব্রাউজার খোলে; Desktop খোলা থাকলে CLI তার সাইন-ইন পুনরায় ব্যবহার করে।
+- **SSH বা হেডলেস সার্ভার:** `"$MEXERICA_CLI" login --device` একটি কোড দেখায় যা অন্য ডিভাইসে নিজের হিসেবে বা কোনো টিমের নির্দিষ্ট Bot হিসেবে অনুমোদন করতে হয়।
+- **Bot token:** `"$MEXERICA_CLI" bots NAME --token` একটি token তৈরি করে এবং `"$MEXERICA_CLI" login --token -` তা স্ট্যান্ডার্ড ইনপুট থেকে পড়ে। নিজস্ব token থাকা Bot শুধু তার বার্তায় দেখানো নাম ও অ্যাভাটার বদলাতে পারে।
+- **অ্যাক্সেস পরিচালনা:** `"$MEXERICA_CLI" token list` এই ডিভাইসের লগইন ও Bot token তালিকা দেখায়; `token revoke ID` একে একে বাতিল করে।
+
+## ইন্টারঅ্যাক্টিভ ইন্টারফেস
+
+```sh
+"$MEXERICA_CLI"                    # ডিফল্ট টিমে নতুন Bot-এ TUI খোলে
+"$MEXERICA_CLI" resume [SESSION]   # কথোপকথন আবার শুরু করে বা বাছাই তালিকা খোলে
+"$MEXERICA_CLI" team NAME          # সক্রিয় টিম বদলায় (বা TUI-র ভেতরে /team)
+```
+
+TUI-র ভেতরে `ctrl+\` (অথবা Kitty কিবোর্ড প্রোটোকলহীন টার্মিনালে `ctrl+4`) আপনার Bots-কে **পিন করা**, **শেয়ার করা** ও **Bots**-এর নিচে দেখায় এবং `p` পছন্দেরগুলো পিন বা আনপিন করে। উত্তর আসার সময় অন্য চ্যাটে গেলেও টার্ন সার্ভারে চলতে থাকে।
+
+## স্ক্রিপ্টের জন্য কমান্ড
+
+TUI-র প্রতিটি কাজ ইন্টারফেস ছাড়াও কমান্ড হিসেবে রয়েছে, আর `--json` মেশিন-পঠনযোগ্য আউটপুট দেয়:
+
+```sh
+"$MEXERICA_CLI" exec "list the EKS clusters"          # পাঠান, উত্তর দেখান ও বের হন
+"$MEXERICA_CLI" exec --session ID "continue"          # কথোপকথন চালিয়ে যান
+"$MEXERICA_CLI" exec --approve --agent Codex "..."    # অনুমোদন চাওয়া কাজের অনুমতি দিন
+"$MEXERICA_CLI" exec --project "Store" "run the tests" # প্রজেক্টে নতুন কাজ
+"$MEXERICA_CLI" conversations [QUERY]                 # সাম্প্রতিক কথোপকথন বা শিরোনাম অনুসন্ধান
+"$MEXERICA_CLI" triggers [SESSION]                    # কোনো কাজের ট্রিগার বা আপনার নিজের
+"$MEXERICA_CLI" triggers usage TRIGGER                # গত ৭ দিনের ট্রিগার খরচ
+"$MEXERICA_CLI" team [NAME] [--create]                # তালিকা দেখুন, ডিফল্ট সেট করুন বা টিম তৈরি করুন
+"$MEXERICA_CLI" agents                                # টিমের ইঞ্জিনগুলোর তালিকা
+"$MEXERICA_CLI" agents NAME --session ID              # কাজটিকে NAME ইঞ্জিনে নিন
+"$MEXERICA_CLI" agents NAME --default                 # নতুন কাজের জন্য ডিফল্ট ইঞ্জিন
+"$MEXERICA_CLI" agents NAME --login                   # ইঞ্জিনে আবার সাইন ইন করুন
+"$MEXERICA_CLI" bots                                  # টিমে আপনার Bots-এর তালিকা
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE]   # একটি Bot তৈরি করুন
+"$MEXERICA_CLI" model                                 # ইঞ্জিনের মডেলগুলোর তালিকা
+"$MEXERICA_CLI" model MODEL --effort E --session ID   # কাজে মডেল ও প্রচেষ্টা বেছে নিন
+"$MEXERICA_CLI" stop --session ID                     # চলমান উত্তর থামান
+"$MEXERICA_CLI" projects [NAME]                       # GitHub রিপোজিটরিসহ প্রজেক্ট
+"$MEXERICA_CLI" files list | usage | download | trash | restore  # Bot ফাইল ও ট্র্যাশ
+"$MEXERICA_CLI" voice keys | remove                         # ভয়েস BYOK কী
+"$MEXERICA_CLI" transcription status | key set | test | remove  # ট্রান্সক্রিপশন অবস্থা, মিনিট ও কী
+"$MEXERICA_CLI" private --bot NAME | --room ID             # এন্ড-টু-এন্ড ইনকগনিটো চ্যাট (stdin/stdout)
+"$MEXERICA_CLI" auth status | list | switch            # সাইন ইন করা CLI অ্যাকাউন্ট পরিচালনা
+"$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NAME | set NAME | rm NAME
+"$MEXERICA_CLI" logout                                # টার্মিনালে সাইন আউট (Desktop সাইন ইন থাকে)
+```
+
+## এই কম্পিউটারের ইঞ্জিন চালান
+
+`"$MEXERICA_CLI" agent` Desktop-এর মতো কম্পিউটারটিকে একটি Mexerica ডিভাইস বানিয়ে দেয়: `agent` চালু থাকাকালীন আগে থেকে ইনস্টল করা Claude Code ও Codex আপনার প্রতিটি টিমে দেখা যায়।
+
+- কেউ সাইন ইন নেই এমন সার্ভারে অন্য ডিভাইস বা সেল্ফ-হোস্টেড সার্ভারের অ্যাডমিনের দেওয়া ওয়ান-টাইম token দিয়ে `"$MEXERICA_CLI" agent --join -` ব্যবহার করুন।
+- systemd থাকা Linux-এ এই কমান্ডটি `mexerica-agent.service` ইউজার সার্ভিস ইনস্টল ও চালু করে; macOS-এ এটি `computer.mexerica.agent` LaunchAgent ইনস্টল করে। সার্ভিস ম্যানেজার না থাকলে (কন্টেইনারে) এটি ফোরগ্রাউন্ডে চলে।
+- বন্ধ করতে Linux-এ `systemctl --user disable --now mexerica-agent.service` বা macOS-এ `launchctl bootout gui/$(id -u)/computer.mexerica.agent` চালান।
+- ডিসপ্লে থাকা Mac-এ `agent` কম্পিউটারের স্ক্রিন Desktop ও iPhone-এও দেখাতে পারে। Linux শেয়ার করা Xvnc ডেস্কটপ ব্যবহার করে; Windows কেবল Desktop অ্যাপের মাধ্যমে স্ক্রিন শেয়ার করে।
+- কমান্ডটি আপনার আগে সেট করা মডেল-প্রোভাইডার ভ্যারিয়েবল (যেমন নিজের ক্লাউড কী বা গেটওয়ে) লগে না দেখিয়ে পাস করে। শেয়ার করা মেশিনে সীমিত অধিকারযুক্ত আলাদা কী ব্যবহার করুন।

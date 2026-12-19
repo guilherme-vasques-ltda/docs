@@ -1,9 +1,51 @@
 ---
 title: "Backblaze B2"
 sidebarTitle: "Backblaze B2"
-description: "پرائیویٹ Backblaze B2 بکٹ اور Application Key بنا کر Mexerica سے جوڑیں۔"
+description: "ایک نجی Backblaze B2 بکٹ اور صرف اس کے لیے Application Key بنائیں، اور اسے Mexerica سے جوڑیں۔"
 ---
 
-[backblaze.com](https://www.backblaze.com) پر پرائیویٹ بکٹ بنائیں، **Endpoint** سے پہلے `https://` لگائیں اور صرف اس کے لیے **Read and Write** کی بنائیں۔
+Backblaze B2 کی فی GB قیمت کم ہے اور یہ بیک اپ اور بڑی فائلوں کے لیے اچھا ہے۔
 
-[جائزہ پر واپس جائیں](/ur/storage/overview)
+<Steps>
+  <Step title="بکٹ بنائیں">
+    1. [backblaze.com](https://www.backblaze.com) پر سائن ان کریں اور **B2 Cloud Storage → Buckets** کھولیں۔
+    2. **Create a Bucket** پر کلک کریں۔
+    3. ایک نام دیں، جیسے `team-files-2026` (نام دنیا بھر میں منفرد ہونا چاہیے)۔
+    4. **Files in Bucket are** میں **Private** رہنے دیں۔ **Object Lock** بند رہنے دیں۔
+    5. **Create a Bucket** پر کلک کریں۔
+  </Step>
+  <Step title="پتہ کاپی کریں">
+    **Buckets** فہرست میں بکٹ کے کارڈ پر **Endpoint** قدر کاپی کریں، جیسے `s3.us-west-004.backblazeb2.com`۔ ایپ میں اس سے پہلے `https://` لگائیں۔
+  </Step>
+  <Step title="صرف اس بکٹ کے لیے کلید بنائیں">
+    1. مینو میں **Application Keys** کھولیں اور **Add a New Application Key** پر کلک کریں۔
+    2. `mexerica-files` جیسا نام دیں۔
+    3. **Allow access to Bucket(s)** میں اپنا بکٹ چنیں (**All** نہیں)۔
+    4. **Type of Access** میں **Read and Write** چنیں۔
+    5. **Create New Key** پر کلک کریں۔ اسکرین پر **keyID** اور **applicationKey** **صرف ایک بار** دکھتے ہیں۔ دونوں ابھی کاپی کریں۔
+  </Step>
+  <Step title="Mexerica میں پیسٹ کریں">
+    **میرا اسٹوریج جوڑیں** میں **Backblaze B2** چنیں اور نیچے جدول کے مطابق فیلڈز پُر کریں۔ پھر **ٹیسٹ اور محفوظ کریں** پر کلک کریں۔
+  </Step>
+</Steps>
+
+## ہر فیلڈ میں کیا لکھنا ہے
+
+| ایپ میں فیلڈ | کیا پیسٹ کریں | مثال |
+| --- | --- | --- |
+| بکٹ کا نام | بکٹ کا نام | `team-files-2026` |
+| پتہ | `https://` + بکٹ کا Endpoint | `https://s3.us-west-004.backblazeb2.com` |
+| رسائی کلید | keyID | `004a1b2c3d4e…` |
+| خفیہ رسائی کلید | applicationKey | (جو راز آپ نے کاپی کیا) |
+
+<Note>
+  اکاؤنٹ کی مرکزی کلید (**Master Application Key**) S3 رسائی کے ساتھ کام نہیں کرتی۔ **Add a New Application Key** سے بنائی گئی کلید استعمال کریں۔
+</Note>
+
+## اگر کچھ غلط ہو جائے
+
+- **بکٹ نہیں ملا:** پتہ اسی بکٹ کا ہونا چاہیے۔ ہر بکٹ اپنے علاقے کا Endpoint دکھاتا ہے۔
+- **کلیدیں مسترد:** چیک کریں کہ آپ نے رسائی کلید میں **keyID** اور راز میں **applicationKey** استعمال کیا۔
+- **اس بکٹ تک رسائی نہیں:** کلید کو **Read and Write** کی ضرورت ہے اور اس میں یہ بکٹ شامل ہونا چاہیے۔
+
+[جائزے پر واپس جائیں](/ur/storage/overview)

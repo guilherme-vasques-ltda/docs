@@ -1,12 +1,40 @@
 ---
-title: "Canali, GitHub e Messaggistica"
+title: "Canali, GitHub e messaggistica"
 sidebarTitle: "Canali e GitHub"
-description: "Collega GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Riunioni, Grok Bot e menzioni su X ai tuoi Bot."
+description: "Collega GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Riunioni, Grok Bot e le menzioni su X ai tuoi Bot."
 ---
 
-Oltre a [Mexerica Plugins](/it/integrations/mexerica-plugins) e MCP:
+Oltre ai [Plugin Mexerica](/it/integrations/mexerica-plugins) e ai server MCP personalizzati, Mexerica collega i tuoi Bot ai flussi di codice e ai canali di messaggistica che il tuo team usa già.
 
-- **GitHub:** con **Mexerica GitHub App** i Bot lavorano in [Progetti](/it/areas/projects), aprono/aggiornano PR e usi `gh auth login` su Desktop.
-- **Canali interni ed esterni:** Slack, Discord, Telegram, Lark (Feishu), [WhatsApp](/it/integrations/whatsapp) e [Riunioni (Recall.ai)](/it/integrations/meetings).
-- **Grok Bot:** collega il tuo Grok Bot da **+ → Collega Bot esterno** (connettore Remote HTTPS + header `Authorization`, durata 24 h).
-- **Menzioni su X:** via [estensione Mexerica per Chrome](/it/apps/chrome) (`@mexericabot`).
+## GitHub
+
+Con la **Mexerica GitHub App** installata da un amministratore del team, i Bot possono lavorare direttamente sui repository e sulle pull request autorizzate:
+
+- clonare ed esaminare repository in [Progetti](/it/areas/projects);
+- aprire e aggiornare pull request, rispondere ai commenti di revisione e controllare gli esiti dei check;
+- esaminare i diff e fare merge delle PR in Desktop usando la tua sessione locale `gh auth login`.
+
+## Canali interni e messaggistica esterna
+
+- **Canali interni del team:** stanze dentro Mexerica con colleghi e più Bot, cronologia condivisa, allegati, menzioni in Posta in arrivo e accessi per ruolo (**Amministratore**, **Editor**, **Visualizzatore**).
+- **Slack, Discord, Telegram e Lark (Feishu):** collegali in **Connettori** (Comunicazione) e concedi l'accesso Bot per Bot.
+- **WhatsApp per Bot:** associa un numero WhatsApp dedicato a un Bot con approvazione prima dell'invio predefinita e limiti di frequenza — vedi [WhatsApp](/it/integrations/whatsapp).
+- **Riunioni (Recall.ai):** manda un bot a trascrivere e riassumere le videochiamate — vedi [Riunioni](/it/integrations/meetings).
+
+## Grok Bot
+
+Collega il tuo **Grok Bot** originale a una conversazione Mexerica. Continua a funzionare in Grok con i suoi strumenti e il suo account; Mexerica trasmette solo la conversazione. Disponibile su Desktop.
+
+1. Sotto **+** (nuova chat), scegli **Collega Bot esterno**. La conversazione si apre direttamente sulla pagina **Connessione con Grok**, con i passaggi.
+2. Fai clic su **Apri Grok** e vai su **Connect apps → Add a custom connector**.
+3. Scegli **Remote HTTPS** e incolla l'indirizzo (pulsante **Copia indirizzo**).
+4. Sotto **Headers**, digita `Authorization` come nome e incolla il valore mostrato nella pagina. Viene mostrato solo subito dopo il collegamento: incollalo solo in Grok, mai in una chat. Per ottenerne uno nuovo, scollega e ricollega.
+5. Salva. Invia il tuo messaggio in Mexerica, poi dì a Grok: **«controlla i miei messaggi su Mexerica»** (pulsante **Copia frase**).
+
+La risposta torna nella stessa conversazione con il nome della connessione. Ogni messaggio attende Grok fino a 30 minuti e la connessione dura 24 ore; dopodiché ricollegati.
+
+In alto nella conversazione e nella pagina lo stato è indicato in chiaro: **Non ancora collegato in Grok**, **Collegato — in attesa che Grok recuperi il messaggio**, **Ultimo contatto da Grok** o **Connessione scaduta — ricollega**. Quando scolleghi, rimuovi anche il connettore in Grok.
+
+## Menzioni su X tramite l'estensione Chrome
+
+Con l'[estensione Mexerica per Chrome](/it/apps/chrome) attiva (disattivabile nelle Impostazioni), menzionare `@mexericabot` su `x.com`/`twitter.com` porta il contesto del thread nel pannello laterale così il tuo Bot prepara una bozza di risposta — pubblichi manualmente su X; l'estensione non pubblica mai da sola.

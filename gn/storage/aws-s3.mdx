@@ -1,9 +1,67 @@
 ---
 title: "Amazon S3"
 sidebarTitle: "Amazon S3"
-description: "Ejapo Amazon S3 bucket ha usuario IAM ejoaju hag̃ua Mexerica-pe."
+description: "Ejapo peteĩ bucket Amazon S3, peteĩ usuario IAM ikatúva oipuru upe bucket añónte ha illave acceso, ha embojuaju Mexerica-pe."
 ---
 
-[AWS consola](https://console.aws.amazon.com)-pe ejapo S3 bucket, política IAM ha usuario, upéi emboja téra, **region** (`us-east-1`), Access Key ha Secret Key.
+Amazon S3 ha'e servicio almacenamiento ojeipuruveva. Oporã ne empresa oipurúmarõ Amazon (AWS). S3-pe g̃uarã, aplicación ojerure **región** bucket-gui dirección rendaguépe.
 
-[Ejevy ñemombykýpe](/gn/storage/overview)
+<Steps>
+  <Step title="Ejapo bucket">
+    1. Eike [consola AWS](https://console.aws.amazon.com)-pe ha eipe'a **S3**.
+    2. Ehesakã **Create bucket**.
+    3. **AWS Region** guýpe eiporavo moõpa eñongatu archivo, ejemplo **US East (N. Virginia) us-east-1**. Eñongatu código región (`us-east-1`).
+    4. Embohéra bucket, ejemplo `team-files-2026` (téra único va'erã opa mundo-pe).
+    5. Eheja hendy **Block all public access** ha ehesakã **Create bucket**.
+  </Step>
+  <Step title="Ejapo permiso ko bucket-pe g̃uarã añónte">
+    1. Eipe'a **IAM → Policies → Create policy** ha eiporavo pestaña **JSON**.
+    2. Emboja política guýpe, emyengoviávo `team-files-2026` ne bucket rérare mokõive línea `Resource`-pe.
+    3. Ehesakã **Next**, embohéra `mexerica-files`-icha ha ehesakã **Create policy**.
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Ejapo usuario ha illave acceso">
+    1. **IAM → Users → Create user**-pe, embohéra `mexerica-files`-icha. Ani eme'ẽ chupe acceso consola-pe.
+    2. **Permissions options** guýpe, eiporavo **Attach policies directly**, eiporavo política `mexerica-files` ha embopa.
+    3. Eipe'a usuario, eho **Security credentials → Access keys → Create access key**.
+    4. Eiporavo **Application running outside AWS** ha embopa.
+    5. Pantalla ohechauka **Access key** ha **Secret access key** **peteĩ jey añónte**. Ecopia mokõive ko'ág̃a.
+  </Step>
+  <Step title="Emboja Mexerica-pe">
+    **Embojuaju che almacenamiento**-pe, eiporavo **Amazon S3** ha emyenyhẽ campo tabla guýpe. Upéi ehesakã **Eproba ha eñongatu**.
+  </Step>
+</Steps>
+
+## Mba'épa oho cada campo-pe
+
+| Campo aplicación-pe | Mba'épa emboja | Ejemplo |
+| --- | --- | --- |
+| Téra bucket | Bucket réra | `team-files-2026` |
+| Región | Código región bucket-gui | `us-east-1` |
+| Llave acceso | Access key | `AKIA…` |
+| Llave secreta | Secret access key | (secreto ecopiáva) |
+
+## Oikórõ mba'e vai
+
+- **Bucket ndojejuhúi:** ehecha téra ha región. Región osẽ bucket yképe lista S3-pe.
+- **Llave oñerechaza:** ecopia jey mokõive llave. Okañýrõ secreto, ejapo ambue llave acceso upe usuario-pe g̃uarã.
+- **Ndaipóri acceso ko bucket-pe:** ehecha bucket réra política-pe ojoajúpa téra añetegua ndive mokõive línea `Resource`-pe.
+
+[Ejevy resumen-pe](/gn/storage/overview)

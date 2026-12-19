@@ -1,15 +1,48 @@
 ---
 title: "Bezpieczeństwo i uprawnienia"
-sidebarTitle: "Bezpieczeństwo"
-description: "Logowanie, 2FA i Passkeys, role zespołowe, zatwierdzenia, Vault, Incognito E2E i prywatność."
+sidebarTitle: "Bezpieczeństwo i uprawnienia"
+description: "Logowanie, 2FA i Passkeys, role w zespole, zatwierdzenia, Vault, Incognito E2E, szyfrowane notatki i prywatność."
 ---
 
-- **Logowanie:** OTP e-mail (6 cyfr, 10 min), Google/Apple/OIDC, **2FA (TOTP)** + 10 kodów odzyskiwania, do **10 Passkeys** (wymaga 2FA).
-- **Sesje:** **14 dni bezczynności / 30 dni maksimum**.
-- **Role:** **Administrator**, **Edytor**, **Przeglądający**. Nowe Boty startują bez połączeń zewnętrznych.
-- **Szyfrowanie E2E:** [Vault](/pl/areas/vault), [Incognito](/pl/bots/incognito) i prywatne notatki projektu (`A256GCM`).
-- **Prywatność:** telemetria domyślnie WYŁĄCZONA, **Tryb prezentacji** w [Desktop](/pl/apps/desktop).
+Mexerica układa zabezpieczenia warstwami, abyś zawsze miał bezpośrednią kontrolę nad danymi logowania, połączeniami i zewnętrznymi działaniami Botów.
+
+## Logowanie, 2FA i Passkeys
+
+- **E-mail OTP:** 6-cyfrowy kod ważny **10 minut** (60 s przerwy na ponowne wysłanie, maks. 5 prób, 10/dzień na e-mail, 30/godz. na IP). Działa przy rejestracji i logowaniu.
+- **Google, Apple i OIDC:** nowe rejestracje przez Google są dozwolone dla `@gmail.com` / `@googlemail.com`; inne domeny logują się najpierw kodem e-mail i mogą połączyć Google w **Ustawienia → Bezpieczeństwo**.
+- **Weryfikacja dwuetapowa (2FA TOTP):** standardowa aplikacja uwierzytelniająca (6 cyfr / 30 s) + **10 jednorazowych kodów odzyskiwania**.
+- **Passkeys:** do **10 kluczy Passkey** na konto w oficjalnych wersjach Desktop i iOS. **Wymaga najpierw włączonego 2FA (TOTP)** — Passkeys działają jako dodatkowy drugi składnik, a nie samodzielne logowanie bez hasła.
+- **Sesje i zalogowane urządzenia:** tokeny wygasają po **14 dniach bezczynności** lub **30 dniach łącznie**. Unieważniaj pojedyncze urządzenia lub wyloguj pozostałe w **Zalogowane urządzenia**.
+
+## Role, zatwierdzenia i bezpieczne wyzwalacze
+
+- **Role w zespole:** **Administrator** (członkowie, konektory, webhooks, własne MCP, silniki), **Edytor** (Boty, zadania, projekty, skills, wspomnienia, wyzwalacze) i **Obserwator** (rozmowy i odczyt).
+- **Dostęp do konektorów dla Bota:** każdy nowy Bot startuje **bez zewnętrznych połączeń**; ustaw każdy konektor jako **Nic**, **Własne** lub **Wszystko**.
+- **Tryb zatwierdzania (domyślny) vs Pełny dostęp:** domyślnie wrażliwe akcje czekają na Twoje OK w **Skrzynce**. Zadania delegowane przez Berga nigdy nie dziedziczą Pełnego dostępu.
+- **Wyzwalacze tworzone przez Boty:** zawsze startują **WYŁĄCZONE (szkic)** — Bot nigdy sam nie włączy wyzwalacza.
+
+## Szyfrowanie end-to-end: Vault, Incognito i szyfrowane notatki
+
+- **Vault:** przechowuje sekrety i klucze szyfrowane end-to-end wyłącznie dla Twoich potwierdzonych urządzeń (serwer nigdy nie czyta wartości; wyniki narzędzi pokazują `[vault:NAME]`). Wpis nie może należeć tylko do Botów lub Boxów — co najmniej jedno potwierdzone urządzenie osobiste musi pozostać czytelnikiem. Zobacz [Vault](/pl/areas/vault).
+- **Incognito:** tekstowy czat poboczny szyfrowany end-to-end między Twoim urządzeniem a komputerem Bota — zero narzędzi, poza historią, nigdy nie trafia do Wspomnień. Zobacz [Incognito](/pl/bots/incognito).
+- **Prywatne notatki projektu („Tylko ja”):** szyfrowane end-to-end przez Vault (w przeciwieństwie do osobistych **Notatek**, zapisanych na serwerze bez szyfrowania end-to-end).
+
+<Accordion title="Techniczne szczegóły kryptografii">
+  - **Vault:** klucze **X25519** na urządzenie (klucz prywatny w pęku kluczy systemu), otaczanie klucza **HPKE (RFC 9180)** i dane **AES-256-GCM** (maks. **64 KiB** na wpis; nazwy wpisów nie są szyfrowane).
+  - **Incognito:** 32-bajtowy klucz symetryczny na rozmowę opakowany przez **HPKE** dla Twojego urządzenia i komputera Bota.
+  - **Prywatne notatki projektu („Tylko ja”):** szyfrowane za pomocą **`A256GCM`** kluczami Vaultu.
+</Accordion>
+
+## Prywatność, telemetria i usuwanie
+
+- **Prywatność (`Ustawienia → Prywatność`):** **„Wysyłaj raporty o awariach i dane użycia”**, **domyślnie WYŁĄCZONE (opt-in)**, oraz **Tryb transmisji**, który ukrywa e-maile, adresy IP, klucze, tokeny i kwoty na ekranie podczas udostępniania ekranu (zobacz [Desktop](/pl/apps/desktop)).
+- **Zgłaszanie problemów w czacie:** automatycznie ukrywa oczywiste sekrety i dane osobowe przed pokazaniem szkicu.
+- **Eksport i usuwanie:** administratorzy mogą eksportować dane zespołu do ZIP (bez poświadczeń, aktywnych sesji i plików); usuwanie zespołu i konta ma 30-dniowe okno. Zobacz [politykę prywatności](https://www.mexerica.app/privacy).
+
+## Licencja i zgłaszanie podatności
+
+- Kod źródłowy Mexerica Power ma licencję **Apache-2.0**; zasoby marki podlegają `brand/LICENCA-DA-ARTE.md`. Zgłoszenia wymagają podpisu **DCO 1.1**.
 
 <Warning>
-  Znalazłeś lukę bezpieczeństwa? **Nie otwieraj publicznego issue.** Użyj `SECURITY.md` w [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+  Znalazłeś lukę bezpieczeństwa? **Nie otwieraj publicznego zgłoszenia (issue).** Postępuj zgodnie z `SECURITY.md` w [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power), aby zgłosić ją prywatnie.
 </Warning>

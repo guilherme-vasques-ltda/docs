@@ -1,12 +1,62 @@
 ---
 title: "Berga und der Kontrollturm"
 sidebarTitle: "Berga & Kontrollturm"
-description: "Chatte mit Berga (deinem CEO), gib Spezialisten im Chat frei, verfolge Schritte im Turm und nutze Stockende Aufgaben sowie den Direktor-Modus."
+description: "Chatte mit Berga (dem CEO deines Teams), gib Spezialisten direkt im Chat frei, verfolge Arbeit im Kontrollturm und stelle Stockende Aufgaben sowie den Director-Modus ein."
 ---
 
-**Berga** ist der CEO und Koordinator deines Bot-Teams (oben unter **Bots** angepinnt). Er kann Aufgaben direkt mit Tools lösen oder an bis zu **4 vorgeschlagene Bots pro Runde** und **6 Schritte pro Anfrage** delegieren.
+**Berga** ist der CEO und Koordinator deines Bot-Teams. Es bleibt oben in **Bots** in Mexerica Desktop angeheftet — in einem privaten Chat pro Person und Team.
 
-- **Automatische Freigaben:** nach **5 manuellen Freigaben** derselben privaten Übergabe in 30 Tagen (gültig für **10 Nutzungen oder 30 Tage**, jederzeit widerrufbar).
-- **Stockende Aufgaben (Autopilot):** überwacht private Aufgaben ab 3 Min. Inaktivität (Prüfung alle **15, 30, 60 oder 120 Min.**; max. **12 aktive Regeln**; automatische Antworten senden nur feste sichere Server-Texte).
-- **Direktor-Modus:** startet in **Nur Bescheid sagen**, wacht alle **60 Minuten** auf (max. 48 Modell-Aufrufe/Tag, 10 Hinweise/Tag, 30 Lektionen, Bremse bei **80% gratis / 90% bezahlt**).
-- **Allgemeine Limits:** max. **5 gleichzeitige Anfragen**, **2 Stunden** Frist je Anfrage; delegierte Aufgaben erben nie **Vollzugriff**.
+Standardmäßig auf dem Server kann Berga sowohl **direkte Aufgaben mit Werkzeugen erledigen** als auch **mehrstufige Arbeit an Spezialisten delegieren** (deine Bots) und dir das gebündelte Ergebnis zurückbringen. Außerdem liest es das eingebaute Produkthandbuch von Mexerica und `docs.mexerica.app`, um Produktfragen genau zu beantworten. Auf Servern im reinen Koordinationsmodus delegiert Berga ausschließlich an Spezialisten ohne direkten Computer- oder Dateizugriff.
+
+Ein Teamwechsel wechselt auch Verlauf, Spezialisten, Regeln und Berechtigungen von Berga. Ein normaler Bot namens Berga bleibt unabhängig.
+
+## Anfragen stellen und Spezialisten freigeben
+
+<Steps>
+  <Step title="Beschreibe das gewünschte Ergebnis">
+    Öffne Berga und beschreibe, was du brauchst — zum Beispiel: „Hilf mir, die heutigen Kundenanfragen zu ordnen“ oder „Prüfe, ob die API zum Vertrag passt, schlage zwei Termine vor und erstelle einen Entwurf für mich.“
+  </Step>
+  <Step title="Vorgeschlagene Spezialisten direkt freigeben">
+    Fehlt ein Spezialist, kann Berga bis zu **4 Bots pro Durchlauf** direkt in einer Karte im Chat vorschlagen (sowie im **Kontrollturm**). Klappe **Anweisungen** auf, um den genauen Text zu prüfen, bevor du auf **Erstellen** oder **Nicht jetzt** klickst. Jeder Bot startet **ohne externe Verbindungen**, bis du sie erlaubst.
+  </Step>
+  <Step title="Schritte im Kontrollturm verfolgen">
+    Jede Anfrage wird zu bis zu **6 Schritten**, eine Aufgabe pro Spezialist. Abhängige Schritte warten auf den Bericht des vorherigen Schritts. Fragen erscheinen im **Posteingang**, Werkzeugfreigaben direkt im Aufgaben-Chat.
+  </Step>
+  <Step title="Ergebnis lesen">
+    Die gebündelte Antwort landet zurück im Chat mit Berga. **Anfrage stoppen** blockiert weitere Schritte und bittet laufende zu stoppen; bereits erledigte Aktionen bleiben gültig.
+  </Step>
+</Steps>
+
+Fällt Arbeit außerhalb des Rahmens eines Bots, kann er eine **Übergabe** an einen anderen Bot vorschlagen. Prüfe Empfänger und Text vor dem Bestätigen. Um den Bot eines Teamkollegen einzubeziehen, nutze einen Gruppenchat.
+
+## Automatische Freigaben
+
+Nach **5 manuellen Freigaben in Folge** für dieselbe private Übergabe innerhalb von 30 Tagen schlägt Berga eine Regel im Turm vor. Solange du nicht annimmst, fragt es weiter.
+
+- Regeln gelten für **10 Nutzungen oder 30 Tage** (je nachdem, was zuerst eintritt) und lassen sich jederzeit widerrufen.
+- Änderungen an Titel, Anweisungen, Verbindungsrechten oder Spezialisten-Setup sorgen dafür, dass Berga erneut fragt.
+- Übergaberegeln vergeben niemals Vollzugriff und erlauben weder Zahlungen noch Veröffentlichungen oder externe Nachrichten von allein.
+
+## Stockende Aufgaben (Autopilot)
+
+Unter **Stockende Aufgaben** beobachtet Berga deine privaten Aufgaben, die länger als 3 Minuten ruhen (ausgenommen aktive Läufe, eingereihte Durchläufe, offene Fragen, geteilte Aufgaben und Aufgaben mit Vollzugriff):
+
+- **Jetzt prüfen** erstellt Vorschläge im Turm (**Antwortvorschlag** oder **Braucht deine Entscheidung**), ohne selbst etwas zu senden.
+- **Zeitplan:** automatische Prüfungen alle **15, 30 (Standard), 60 oder 120 Minuten** (1–24 Prüfungen/Tag, Standard **8**), unter Beachtung von Ruhezeiten und Fokusmodus.
+- **Begrenzte automatische Antworten:** nach ausdrücklicher Zustimmung sind **1–10 Sendungen/Tag** (Standard **3**) mit einer Pause je Aufgabe von **15, 30, 60 (Standard), 120 oder 360 Min.** erlaubt — nach **3 Erinnerungen in Folge** ohne menschliche Antwort ist Schluss. Gesendet wird nur eine feste sichere Servernachricht (bis 280 Zeichen), niemals KI-generierter Text.
+- **Betriebsregeln:** vorgeschlagen aus deinen privaten Nachrichten der letzten 30 Tage mit Zitaten und einem Link **Aufgabe öffnen**; max. **12 aktive Regeln** pro Person und Team.
+
+## Director-Modus, Hinweise und Fokus
+
+Der **Director-Modus** steht standardmäßig auf **Sag es mir einfach** (handelt nie allein) und wacht alle **60 Minuten** auf (einstellbar von 5 Minuten bis 1 Tag oder aus), selbst bei geschlossener App.
+
+- **Code-basierter Vorfilter:** prüft sichtbare Turm-Aufgaben, die ≥ 3 Min. ruhen und in den letzten 7 Tagen aktiv waren; hat sich nichts geändert, wird kein Modell aufgerufen.
+- **Director-Grenzen:** bis zu **48 Modell-Aufwacher/Tag** (Standard **12**), bis zu **10 Hinweise/Tag** (Standard **3**), bis zu **30 Lektionen** (Aufgabe, Projekt oder allgemein), eigene Modellwahl mit bis zu **3 Ausweichmodellen** und automatischer Bremse bei **80 % im Gratis-Tarif** bzw. **90 % in bezahlten Tarifen** des täglichen KI-Verbrauchs.
+- **Turm-Aktionen:** **Alle Aufgaben erneut ansehen** umgeht das Director-Gedächtnis einmalig; **Unterhaltung neu starten** löscht es.
+- **Hinweise, Ruhezeiten und Fokus:** Hinweisquellen starten ausgeschaltet; Standard-Ruhezeiten sind **22:00–08:00** (`America/Sao_Paulo`), mit täglicher Zusammenfassung ohne KI (steigende Abstände 1, 1, 2, 4, 7 Tage). Der **Fokusmodus** hält normale Hinweise zurück und lässt nur dringende Alarme durch (z. B. ein Meeting in ≤ 4 Minuten).
+
+## Allgemeine Grenzen
+
+- Bis zu **5 gleichzeitige Anfragen** pro Person und Team, bis zu **6 Schritte** pro Anfrage.
+- **2 Stunden** Frist je Anfrage (wird erneuert, sobald eine offene Frage beantwortet wird).
+- Delegierte Aufgaben erben niemals den **Vollzugriff** des Spezialisten.

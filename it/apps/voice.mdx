@@ -1,13 +1,40 @@
 ---
 title: "Voce, Live e Mamute"
 sidebarTitle: "Voce e Mamute"
-description: "Detta messaggi, parla dal vivo con Berga o i Bot e trascrivi audio e video con Mamute o Deepgram."
+description: "Detta messaggi, fai conversazioni vocali dal vivo con Berga o i tuoi Bot e trascrivi audio e video ricevuti con Mamute o Deepgram."
 ---
 
-In **Impostazioni → Voce** trovi **dettatura**, **sintesi vocale (TTS)**, **voce Live** e **trascrizione media**.
+Mexerica riunisce **dettatura**, **sintesi vocale (TTS)**, **voce dal vivo** e **trascrizione di audio e video ricevuti** in **Impostazioni → Voce**.
 
-- **Provider dettatura:** **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**.
-- **TTS:** **ElevenLabs**, **Google**, **xAI (Grok)**.
-- **Berga vocale e mani libere:** conferma parlata per delegare (vedi [Prima di guidare](/it/apps/carplay)).
-- **Trascrizione:** **Mamute** (conserva audio/testo per **7 giorni**, eliminazione automatica) o **Deepgram** con chiave propria.
-- **CLI:** `mexerica transcription status | key set | test | remove`.
+<Note>
+  Su **Mexerica Cloud** la voce è attiva. Su un **server self-hosted**, le funzioni vocali (dettatura, sintesi vocale, voce **Live**, **Gemini Live** e azioni vocali di Berga) restano disattivate finché l'amministratore non le abilita. In **Impostazioni → Voce** vedi solo le opzioni offerte dal tuo server.
+</Note>
+
+## Dettatura e sintesi vocale (con la tua chiave)
+
+Quando il server le abilita, collega le tue chiavi API per parlare ai tuoi Bot e ascoltare le risposte:
+
+- **Da voce a testo (dettatura):** in **Impostazioni → Voce → Dettatura**, il blocco **Chi trasforma la tua voce in testo** elenca **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** e **Muse (Meta)**, in base a ciò che il server offre. Ogni fornitore mostra lo stato (**Incluso**, **Pagato al fornitore, con la tua chiave** o **Da collegare**) e una frase su cosa fa con l'audio. Mexerica non conserva l'audio sul server.
+  - **Deepgram:** usa la stessa chiave salvata per la trascrizione audio e video; una sola chiave serve a entrambe.
+  - **ElevenLabs:** usa la chiave ElevenLabs salvata in Voce. ElevenLabs può conservare audio e testo secondo i propri termini.
+  - **Muse (Meta):** usa una chiave Meta (**Ottieni una chiave Meta**). Prima del primo uso leggi e accetti un avviso: l'audio va a Meta, che può conservarlo senza scadenza definita e, se la chiave arriva da un abbonamento coding di Meta, può usare i dati per l'addestramento. Ogni registrazione Muse può durare fino a 10 minuti.
+- **Da testo a voce (TTS):** supporta **ElevenLabs**, **Google** e **xAI (Grok)** (il TTS di OpenAI è disattivato per impostazione predefinita).
+- **Strumenti ElevenLabs:** una volta collegati, le attività autorizzate possono generare audio direttamente.
+
+## Voce dal vivo e Berga a voce
+
+- **Live:** conversazione vocale continua a bassa latenza (incluso **Gemini Live**, quando abilitato sul server e dopo aver accettato i termini del fornitore).
+- **Berga a voce:** controlla lo stato delle tue attività (riepilogo di sola lettura senza ID né titoli sensibili) e, quando le azioni vocali sono attive sul server, delega lavoro con **conferma vocale** (vedi [Prima di guidare](/it/apps/carplay)).
+- **Finestra vocale a mani libere:** sessione pre-autorizzata di **15, 30 o 60 minuti** (fino a 12 Bot, accesso recente richiesto) per coordinare Berga a voce senza guardare lo schermo.
+
+## Trascrizione media (Mamute e Deepgram)
+
+La trascrizione trasforma in testo audio e video ricevuti da un Bot (come le note vocali di **WhatsApp**) accanto al messaggio, e può essere attivata anche come strumento di trascrizione per singolo Bot (spento per impostazione predefinita).
+
+- **Mamute (fornitore standard):** può usare i minuti inclusi dal server o la tua chiave di accesso.
+- **Deepgram:** disponibile con la tua chiave Deepgram; conserva l'audio solo durante la trascrizione e Mexerica gli chiede di non usarlo per migliorare il servizio.
+- **Dalla CLI:** esegui `mexerica transcription status` per vedere cosa offre il server e i tuoi minuti mensili, e `mexerica transcription key set | test | remove` per gestire la tua chiave (la CLI non trascrive direttamente file locali).
+
+<Note>
+  **Privacy di Mamute:** Mamute conserva audio e testo per **7 giorni** e poi li elimina automaticamente; non è possibile eliminarli prima.
+</Note>
