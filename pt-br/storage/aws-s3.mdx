@@ -4,20 +4,20 @@ sidebarTitle: "Amazon S3"
 description: "Crie um bucket no Amazon S3, um usuário do IAM que só usa esse bucket e a chave de acesso dele, e conecte ao Mexerica."
 ---
 
-O Amazon S3 é o serviço de armazenamento mais usado. É uma boa escolha se a sua empresa já usa a Amazon (AWS). No S3, o app pede a **região** do bucket no lugar do endereço.
+O Amazon S3 é o serviço de armazenamento mais usado. É uma boa escolha se a sua empresa já usa a Amazon (AWS). No S3, o app pede a **região** do bucket no lugar do endereço. O console da AWS pode estar em inglês: em cada passo, o nome do botão aparece em português e, entre parênteses, como está na tela em inglês.
 
 <Steps>
   <Step title="Crie o bucket">
     1. Entre no [console da AWS](https://console.aws.amazon.com) e abra **S3**.
-    2. Clique em **Create bucket**.
-    3. Em **AWS Region**, escolha onde guardar os arquivos, como **South America (São Paulo) sa-east-1**. Anote o código da região (`sa-east-1`).
+    2. Clique em **Criar bucket** (**Create bucket**).
+    3. Em **Região da AWS** (**AWS Region**), escolha onde guardar os arquivos, como **South America (São Paulo) sa-east-1**. Anote o código da região (`sa-east-1`).
     4. Dê um nome ao bucket, como `arquivos-da-equipe-2026` (o nome precisa ser único no mundo todo).
-    5. Deixe **Block all public access** ligado e clique em **Create bucket**.
+    5. Deixe **Bloquear todo o acesso público** (**Block all public access**) ligado e clique em **Criar bucket**.
   </Step>
   <Step title="Crie a permissão só para esse bucket">
-    1. Abra **IAM → Policies → Create policy** e escolha a aba **JSON**.
+    1. Abra **IAM → Políticas → Criar política** (**IAM → Policies → Create policy**) e escolha a aba **JSON**.
     2. Cole a política abaixo, trocando `arquivos-da-equipe-2026` pelo nome do seu bucket nas duas linhas `Resource`.
-    3. Clique em **Next**, dê um nome como `mexerica-arquivos` e clique em **Create policy**.
+    3. Clique em **Próximo** (**Next**), dê um nome como `mexerica-arquivos` e clique em **Criar política** (**Create policy**).
 
     ```json
     {
@@ -38,11 +38,11 @@ O Amazon S3 é o serviço de armazenamento mais usado. É uma boa escolha se a s
     ```
   </Step>
   <Step title="Crie o usuário e a chave de acesso">
-    1. Em **IAM → Users → Create user**, dê um nome como `mexerica-arquivos`. Não marque acesso ao console.
-    2. Em **Permissions options**, escolha **Attach policies directly**, marque a política `mexerica-arquivos` e conclua.
-    3. Abra o usuário, vá em **Security credentials → Access keys → Create access key**.
-    4. Escolha **Application running outside AWS** e conclua.
-    5. A tela mostra o **Access key** e o **Secret access key** **uma vez só**. Copie os dois agora.
+    1. Em **IAM → Usuários → Criar usuário** (**IAM → Users → Create user**), dê um nome como `mexerica-arquivos`. Não marque acesso ao console.
+    2. Em **Opções de permissões** (**Permissions options**), escolha **Anexar políticas diretamente** (**Attach policies directly**), marque a política `mexerica-arquivos` e conclua.
+    3. Abra o usuário, vá em **Credenciais de segurança → Chaves de acesso → Criar chave de acesso** (**Security credentials → Access keys → Create access key**).
+    4. Escolha **Aplicação executada fora da AWS** (**Application running outside AWS**) e conclua.
+    5. A tela mostra a **chave de acesso** (**Access key**) e a **chave de acesso secreta** (**Secret access key**) **uma vez só**. Copie os dois agora.
   </Step>
   <Step title="Cole no Mexerica">
     Em **Conectar meu armazenamento**, escolha **Amazon S3** e preencha os campos com a tabela abaixo. Depois clique em **Testar e salvar**.
