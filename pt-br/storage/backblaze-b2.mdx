@@ -4,25 +4,25 @@ sidebarTitle: "Backblaze B2"
 description: "Crie um bucket privado no Backblaze B2 e uma Application Key só para ele, e conecte ao Mexerica."
 ---
 
-O Backblaze B2 tem preço baixo por GB e é bom para backups e arquivos grandes.
+O Backblaze B2 tem preço baixo por GB e é bom para backups e arquivos grandes. O painel do Backblaze é em inglês: em cada passo, o nome do botão aparece em português e, entre parênteses, como está na tela.
 
 <Steps>
   <Step title="Crie o bucket">
-    1. Entre na sua conta em [backblaze.com](https://www.backblaze.com) e abra **B2 Cloud Storage → Buckets**.
-    2. Clique em **Create a Bucket**.
+    1. Entre na sua conta em [backblaze.com](https://www.backblaze.com) e abra **Armazenamento B2 → Buckets** (**B2 Cloud Storage → Buckets**).
+    2. Clique em **Criar um bucket** (**Create a Bucket**).
     3. Dê um nome, como `arquivos-da-equipe-2026` (o nome precisa ser único no mundo todo).
-    4. Em **Files in Bucket are**, deixe **Private**. Deixe **Object Lock** desligado.
-    5. Clique em **Create a Bucket**.
+    4. Em **Os arquivos do bucket são** (**Files in Bucket are**), escolha **Privados** (**Private**). Deixe o **Bloqueio de objetos** (**Object Lock**) desligado.
+    5. Clique de novo em **Criar um bucket** (**Create a Bucket**).
   </Step>
   <Step title="Copie o endereço">
-    No cartão do bucket, na lista de **Buckets**, copie o valor de **Endpoint**, como `s3.us-west-004.backblazeb2.com`. No app, ele vai com `https://` na frente.
+    No cartão do bucket, na lista de **Buckets**, copie o valor de **Endereço** (**Endpoint**), como `s3.us-west-004.backblazeb2.com`. No app, ele vai com `https://` na frente.
   </Step>
   <Step title="Crie a chave só para esse bucket">
-    1. No menu, abra **Application Keys** e clique em **Add a New Application Key**.
+    1. No menu, abra **Chaves de aplicativo** (**Application Keys**) e clique em **Adicionar uma nova chave** (**Add a New Application Key**).
     2. Dê um nome, como `mexerica-arquivos`.
-    3. Em **Allow access to Bucket(s)**, escolha o seu bucket (não deixe **All**).
-    4. Em **Type of Access**, escolha **Read and Write**.
-    5. Clique em **Create New Key**. A tela mostra o **keyID** e o **applicationKey** **uma vez só**. Copie os dois agora.
+    3. Em **Permitir acesso ao bucket** (**Allow access to Bucket(s)**), escolha o seu bucket (não deixe **Todos**, **All**).
+    4. Em **Tipo de acesso** (**Type of Access**), escolha **Ler e gravar** (**Read and Write**).
+    5. Clique em **Criar a chave** (**Create New Key**). A tela mostra o **keyID** e o **applicationKey** **uma vez só**. Copie os dois agora.
   </Step>
   <Step title="Cole no Mexerica">
     Em **Conectar meu armazenamento**, escolha **Backblaze B2** e preencha os campos com a tabela abaixo. Depois clique em **Testar e salvar**.
@@ -39,13 +39,13 @@ O Backblaze B2 tem preço baixo por GB e é bom para backups e arquivos grandes.
 | Chave secreta | applicationKey | (o segredo que você copiou) |
 
 <Note>
-  A chave principal da conta (**Master Application Key**) não funciona com o acesso S3. Use uma chave criada em **Add a New Application Key**.
+  A chave principal da conta (**Master Application Key**) não funciona com o acesso S3. Use uma chave criada em **Adicionar uma nova chave** (**Add a New Application Key**).
 </Note>
 
 ## Se der erro
 
 - **Bucket não encontrado:** o endereço precisa ser o do mesmo bucket. Cada bucket mostra o Endpoint da região dele.
 - **Chaves recusadas:** confira se usou o **keyID** como chave de acesso e o **applicationKey** como chave secreta.
-- **Sem permissão nesse bucket:** a chave precisa de **Read and Write** e precisa incluir esse bucket.
+- **Sem permissão nesse bucket:** a chave precisa de **Ler e gravar** (**Read and Write**) e precisa incluir esse bucket.
 
 [Voltar para a visão geral](/pt-br/storage/overview)
