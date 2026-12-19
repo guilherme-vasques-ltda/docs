@@ -1,0 +1,59 @@
+---
+title: "Motori e computer"
+sidebarTitle: "Motori e computer"
+description: "Scegli dove gira un Bot (il tuo computer, un server self-hosted o una Box) e quale motore di IA esegue i suoi turni."
+---
+
+In Mexerica, **computer** e **motore** sono due cose diverse:
+
+- **Computer** è la macchina dove risiedono i file ed vengono eseguiti i comandi: il tuo Mac, PC Windows o Linux, un server che gestisci o una **Box** nel cloud.
+- **Motore** è lo strumento di IA installato su quella macchina (Claude Code, Codex e altri) che esegue i turni del Bot. Nell'app compare come **Motore per questo bot** e sotto **Motori**.
+
+## Motori supportati
+
+Mexerica usa adattatori che funzionano con l'account o le credenziali che possiedi già presso il fornitore scelto:
+
+| Motore | Come funziona |
+| :--- | :--- |
+| **Claude Code** | Funziona tramite adattatore ACP usando il tuo account Claude. |
+| **Codex** | Funziona tramite adattatore ACP usando il tuo account ChatGPT/OpenAI. |
+| **OpenCode** | Supportato in locale o nelle immagini ufficiali. |
+| **Grok Build** | Supportato in locale o nelle immagini ufficiali. |
+| **Antigravity** | Supportato in locale o nelle immagini ufficiali. |
+| **Hermes** | Disponibile nelle immagini ufficiali del progetto. |
+
+Dentro una conversazione scegli il **modello** e l'**impegno** offerti dal motore attivo. In **Collega la tua IA** colleghi i fornitori con la tua chiave; lo stesso fornitore può avere più profili numerati e un Bot inattivo può cambiare profilo senza perdere la cronologia della conversazione.
+
+### Modello predefinito per i nuovi Bot
+
+Sotto l'elenco in **Collega la tua IA**, il blocco **Modello predefinito per i nuovi Bot** imposta con quale connessione e modello parte un nuovo Bot quando nessuno sceglie un modello. Vale per tutto il team.
+
+- Scegli un'opzione **Connessione · Modello** oppure **Nessun predefinito**.
+- Solo un amministratore del team può cambiarlo; gli altri membri vedono il valore scelto.
+- Il valore predefinito si applica alla creazione del nuovo Bot su quella connessione. In seguito puoi cambiare il modello nella conversazione come al solito.
+
+## Immagini ufficiali per server
+
+Le immagini multi-architettura (`linux/amd64` e `linux/arm64`) per server e container sono pubblicate su GitHub Container Registry:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+Le varianti pubblicate includono `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` e `dsh`.
+
+## Computer locale, server self-hosted e Box
+
+- **Computer locale:** ottimo per lavorare sui repository già presenti sulla tua macchina. Quando il computer va in sospensione o si spegne, il turno si mette in pausa finché non torna online.
+- **Server self-hosted:** mantiene il motore disponibile 24/7 per attività lunghe, automazioni programmate e controlli da mobile.
+- **Box:** un computer Linux nel cloud con il proprio desktop che esegue Bot e attività 24 ore su 24 mentre il tuo laptop è chiuso. Ogni Box condivide il desktop con chi vi ha accesso; una Box in pausa non consuma le risorse del team.
+
+## Spostarsi tra computer o motori
+
+Puoi spostare una conversazione da un computer o motore a un altro. La cronologia si sposta con essa; i file nella cartella di lavoro della vecchia macchina possono restare lì.
+
+Quando un motore esaurisce la quota, è offline o fallisce un turno, le sue conversazioni possono passare al motore alternativo scelto nelle impostazioni e poi al suo backup. La cronologia si sposta sempre; i file nella cartella di lavoro restano dov'erano.
+
+<Tip>
+  Se il team non ha nessun computer collegato quando crei un Bot, l'app ti avvisa di collegare un motore online prima di iniziare.
+</Tip>

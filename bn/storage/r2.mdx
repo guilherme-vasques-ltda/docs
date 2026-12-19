@@ -1,0 +1,51 @@
+---
+title: "Cloudflare R2"
+sidebarTitle: "Cloudflare R2"
+description: "একটি Cloudflare R2 বাকেট ও শুধু তার জন্য একটি কী তৈরি করে Mexerica-র সাথে যুক্ত করুন।"
+---
+
+R2 আপনার ফাইল ডাউনলোডে কোনো ফি নেয় না, যা বারবার খোলা হয় এমন অনেক ফাইলের জন্য ভালো। আপনার একটি Cloudflare অ্যাকাউন্ট লাগবে যাতে R2 চালু আছে (ফ্রি টিয়ারেও R2 একটি কার্ড যুক্ত করতে বলে)।
+
+<Steps>
+  <Step title="বাকেট তৈরি করুন">
+    1. [dash.cloudflare.com](https://dash.cloudflare.com)-এ Cloudflare ড্যাশবোর্ডে সাইন ইন করুন।
+    2. মেনুতে **R2 Object Storage** খুলে **Create bucket**-এ ক্লিক করুন।
+    3. `team-files`-এর মতো একটি নাম দিন (শুধু ছোট হাতের অক্ষর, সংখ্যা ও ড্যাশ)। অবস্থান স্বয়ংক্রিয় রেখে **Create bucket**-এ ক্লিক করুন।
+  </Step>
+  <Step title="শুধু এই বাকেটের জন্য কী তৈরি করুন">
+    1. **R2 Object Storage** পেজে **Manage API tokens** (এটি **API Tokens**ও দেখাতে পারে)-এ ক্লিক করুন, তারপর **Create API token** (বা **Create Account API token**)-এ।
+    2. **Permissions**-এ **Object Read & Write** বেছে নিন।
+    3. **Specify bucket(s)**-এ **Apply to specific buckets only** বেছে নিয়ে আপনার বাকেটটি নির্বাচন করুন।
+    4. **Create API Token**-এ ক্লিক করুন।
+  </Step>
+  <Step title="মানগুলো কপি করুন">
+    পরের স্ক্রিন মানগুলো **শুধু একবার** দেখায়। এখনই কপি করে নিন:
+    - **Access Key ID**
+    - **Secret Access Key**
+    - **Use jurisdiction-specific endpoints for S3 clients**-এর নিচের ঠিকানা, যেমন `https://<account-id>.r2.cloudflarestorage.com`।
+  </Step>
+  <Step title="Mexerica-তে পেস্ট করুন">
+    **আমার স্টোরেজ যুক্ত করুন**-এ **Cloudflare R2** বেছে নিন এবং নিচের টেবিল অনুযায়ী ঘরগুলো পূরণ করুন। তারপর **পরীক্ষা করুন ও সংরক্ষণ করুন**-এ ক্লিক করুন।
+  </Step>
+</Steps>
+
+## কোন ঘরে কী বসবে
+
+| অ্যাপের ঘর | যা পেস্ট করবেন | উদাহরণ |
+| --- | --- | --- |
+| বাকেটের নাম | বাকেটের নাম | `team-files` |
+| ঠিকানা | শেষে বাকেটের নাম **ছাড়া** S3 ঠিকানা | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| অ্যাক্সেস কী | Access Key ID | `a1b2c3d4e5…` |
+| গোপন অ্যাক্সেস কী | Secret Access Key | (আপনার কপি করা সিক্রেট) |
+
+<Tip>
+  ঠিকানাটি **R2 → আপনার বাকেট → Settings**-এ **S3 API**-এর নিচেও দেখায়। এটি `/<bucket-name>` দিয়ে শেষ হলে পেস্ট করার আগে ওই অংশটুকু বাদ দিন।
+</Tip>
+
+## কোনো সমস্যা হলে
+
+- **বাকেট পাওয়া যায়নি:** বাকেটের নাম এবং ঠিকানাটি একই অ্যাকাউন্টের কি না যাচাই করুন।
+- **কী প্রত্যাখ্যাত:** কোনো স্পেস ছাড়া দুটি কী আবার কপি করুন। সিক্রেট হারিয়ে ফেললে আরেকটি token তৈরি করুন।
+- **এই বাকেটে অ্যাক্সেস নেই:** token-টিতে **Object Read & Write** থাকতে হবে এবং এই বাকেটটি অন্তর্ভুক্ত থাকতে হবে।
+
+[সারসংক্ষেপে ফিরে যান](/bn/storage/overview)

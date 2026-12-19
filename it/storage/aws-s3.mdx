@@ -1,0 +1,67 @@
+---
+title: "Amazon S3"
+sidebarTitle: "Amazon S3"
+description: "Crea un bucket Amazon S3, un utente IAM che possa usare solo quel bucket e la sua chiave di accesso, poi collegalo a Mexerica."
+---
+
+Amazon S3 è il servizio di archiviazione più diffuso. È un'ottima scelta se la tua azienda usa già Amazon (AWS). Per S3 l'app chiede la **regione** del bucket invece di un indirizzo.
+
+<Steps>
+  <Step title="Crea il bucket">
+    1. Accedi alla [console AWS](https://console.aws.amazon.com) e apri **S3**.
+    2. Fai clic su **Create bucket**.
+    3. Sotto **AWS Region**, scegli dove tenere i file, ad esempio **US East (N. Virginia) us-east-1**. Annota il codice regione (`us-east-1`).
+    4. Dai un nome al bucket, come `team-files-2026` (il nome deve essere unico al mondo).
+    5. Lascia attivo **Block all public access** e fai clic su **Create bucket**.
+  </Step>
+  <Step title="Crea un permesso solo per questo bucket">
+    1. Apri **IAM → Policies → Create policy** e scegli la scheda **JSON**.
+    2. Incolla la policy qui sotto, sostituendo `team-files-2026` con il nome del tuo bucket in entrambe le righe `Resource`.
+    3. Fai clic su **Next**, chiamala ad esempio `mexerica-files` e fai clic su **Create policy**.
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Crea l'utente e la sua chiave di accesso">
+    1. In **IAM → Users → Create user**, dai un nome come `mexerica-files`. Non dargli accesso alla console.
+    2. Sotto **Permissions options**, scegli **Attach policies directly**, seleziona la policy `mexerica-files` e completa.
+    3. Apri l'utente e vai su **Security credentials → Access keys → Create access key**.
+    4. Scegli **Application running outside AWS** e completa.
+    5. Lo schermo mostra la **Access key** e la **Secret access key** **una sola volta**. Copiale subito entrambe.
+  </Step>
+  <Step title="Incolla in Mexerica">
+    In **Collega il mio archivio**, scegli **Amazon S3** e compila i campi usando la tabella qui sotto. Poi fai clic su **Testa e salva**.
+  </Step>
+</Steps>
+
+## Cosa inserire in ogni campo
+
+| Campo nell'app | Cosa incollare | Esempio |
+| --- | --- | --- |
+| Nome del bucket | Il nome del bucket | `team-files-2026` |
+| Regione | Il codice regione del bucket | `us-east-1` |
+| Chiave di accesso | Access key | `AKIA…` |
+| Chiave segreta di accesso | Secret access key | (il segreto copiato) |
+
+## Se qualcosa va storto
+
+- **Bucket non trovato:** controlla nome e regione. La regione appare accanto al bucket nell'elenco S3.
+- **Chiavi rifiutate:** copia di nuovo entrambe le chiavi. Se hai perso il segreto, crea un'altra chiave di accesso per lo stesso utente.
+- **Nessun accesso a questo bucket:** verifica che il nome del bucket nella policy corrisponda al nome reale in entrambe le righe `Resource`.
+
+[Torna alla panoramica](/it/storage/overview)

@@ -1,0 +1,40 @@
+---
+title: "Głos, Live i Mamute"
+sidebarTitle: "Głos i Mamute"
+description: "Dyktuj wiadomości, prowadź rozmowy głosowe na żywo z Berga lub Botami i transkrybuj otrzymane nagrania audio oraz wideo przez Mamute lub Deepgram."
+---
+
+Mexerica łączy **dyktowanie**, **zamianę tekstu na mowę (TTS)**, **głos na żywo** i **transkrypcję otrzymanych plików audio i wideo** w sekcji **Ustawienia → Głos**.
+
+<Note>
+  W **Mexerica Cloud** głos jest włączony. Na **własnym serwerze** funkcje głosowe (dyktowanie, zamiana tekstu na mowę, głos **Live**, **Gemini Live** i głosowe akcje Berga) pozostają wyłączone, dopóki administrator ich nie włączy. W **Ustawienia → Głos** widzisz tylko opcje oferowane przez Twój serwer.
+</Note>
+
+## Dyktowanie i zamiana tekstu na mowę (własny klucz)
+
+Gdy serwer udostępnia te funkcje, możesz użyć własnych kluczy API, aby mówić do Botów i słuchać odpowiedzi:
+
+- **Mowa na tekst (dyktowanie):** w **Ustawienia → Głos → Dyktowanie** blok **Kto zamienia Twoją mowę na tekst** pokazuje **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** i **Muse (Meta)** — zależnie od serwera. Każdy dostawca pokazuje swój status (**Wliczone**, **Płatne u dostawcy, z Twoim kluczem** lub **Wymaga połączenia**) i jedno zdanie o tym, co robi z nagraniem. Mexerica nie przechowuje audio na serwerze.
+  - **Deepgram:** korzysta z tego samego klucza co transkrypcja audio i wideo; jeden klucz służy do obu.
+  - **ElevenLabs:** korzysta z klucza ElevenLabs zapisanego w Głosie. ElevenLabs może przechowywać audio i tekst zgodnie ze swoimi warunkami.
+  - **Muse (Meta):** użyj klucza Meta (**Uzyskaj klucz Meta**). Przed pierwszym użyciem czytasz i akceptujesz informację: Twoje audio trafia do Meta, która może je przechowywać bez określonego limitu czasu, a jeśli klucz pochodzi z subskrypcji codingowej Meta, dane mogą służyć do trenowania. Każde nagranie Muse może trwać do 10 minut.
+- **Tekst na mowę (TTS):** obsługuje **ElevenLabs**, **Google** i **xAI (Grok)** (TTS OpenAI jest domyślnie wyłączony).
+- **Narzędzia ElevenLabs:** po połączeniu autoryzowane zadania mogą bezpośrednio generować dźwięk.
+
+## Głos na żywo i Berga głosowo
+
+- **Live:** ciągła rozmowa głosowa o niskim opóźnieniu (w tym **Gemini Live**, gdy serwer ją udostępnia i zaakceptujesz warunki dostawcy).
+- **Berga głosowo:** sprawdzaj postęp zadań (przegląd tylko do odczytu bez wrażliwych identyfikatorów i tytułów), a gdy akcje głosowe są włączone na serwerze, zlecaj pracę z **głosowym potwierdzeniem** (zobacz [Przed jazdą](/pl/apps/carplay)).
+- **Okno głosowe bez użycia rąk:** wstępnie autoryzowana sesja **15, 30 lub 60 minut** (do 12 Botów, wymaga świeżego logowania) do kierowania Berga głosem bez patrzenia na ekran.
+
+## Transkrypcja mediów (Mamute i Deepgram)
+
+Transkrypcja zamienia audio i wideo otrzymane przez Bota (np. notatki głosowe z **WhatsApp**) na tekst obok wiadomości i może być też włączona jako narzędzie dla pojedynczego Bota (domyślnie wyłączone).
+
+- **Mamute (domyślny dostawca):** może korzystać z minut wliczonych przez serwer lub z Twojego własnego klucza dostępu.
+- **Deepgram:** dostępny z własnym kluczem Deepgram; przechowuje audio tylko podczas transkrypcji, a Mexerica prosi go, aby nie używał nagrania do ulepszania usługi.
+- **Z CLI:** uruchom `mexerica transcription status`, aby sprawdzić ofertę serwera i miesięczne minuty, oraz `mexerica transcription key set | test | remove`, aby zarządzać kluczem (CLI nie transkrybuje bezpośrednio lokalnych plików).
+
+<Note>
+  **Prywatność Mamute:** Mamute przechowuje audio i tekst przez **7 dni**, a potem usuwa je automatycznie; nie można ich usunąć wcześniej.
+</Note>

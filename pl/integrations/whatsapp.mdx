@@ -1,0 +1,35 @@
+---
+title: "WhatsApp dla Bota"
+sidebarTitle: "WhatsApp"
+description: "Połącz dedykowany numer WhatsApp z Botem przy ostrożnych ustawieniach domyślnych, zgodzie przed wysłaniem i limitach tempa."
+---
+
+Mexerica pozwala połączyć numer **WhatsApp** bezpośrednio z wybranym Botem za pomocą mostka WhatsApp (instalowanego na żądanie ze strony **Wtyczki** na Desktop lub hostowanego na serwerze).
+
+<Warning>
+  To połączenie korzysta z WhatsApp Web przez nieoficjalnego klienta — **nie** jest oficjalnym produktem WhatsApp. WhatsApp może ograniczyć lub zablokować numer. Zawsze używaj **dedykowanego numeru**, którego ewentualna utrata nie będzie problemem, i zapoznaj się z ostrzeżeniem przed sparowaniem.
+</Warning>
+
+## Gdzie działa połączenie
+
+- **Na komputerze Bota (domyślnie na Desktop):** instalowane ze strony **Wtyczki** w Desktop. Sesja WhatsApp i skrzynka pozostają **lokalne i zapieczętowane** na Twoim komputerze; serwer otrzymuje tylko minimalne sygnały wybudzenia z zanonimizowanym identyfikatorem czatu.
+- **Na serwerze:** połączenie działa obok serwera, który przechowuje sesję zaszyfrowaną w spoczynku.
+
+## Parowanie i ostrożne ustawienia domyślne
+
+Sparuj numer przez **kod QR** lub **kod parowania**. Każdy połączony Bot startuje z ostrożnymi ustawieniami:
+
+- **Kiedy Bot się budzi:** **Tylko na prośbę w czacie** (domyślnie), **Przy każdej nowej wiadomości** albo **Co stały odstęp** (15 do 1 440 min, domyślnie 60 min).
+- **Co Bot może robić:** **Tylko czytać** (domyślnie), **Odpowiadać w czatach bezpośrednich** albo **Odpowiadać w czatach bezpośrednich i grupach**.
+- **Wysyłanie:** **Pytaj przed wysłaniem** (domyślnie, czeka na Twoje OK w Skrzynce) albo **Wysyłaj samodzielnie**.
+- **Przechowywanie skrzynki:** 7, **30 (domyślnie)** lub 90 dni. Starsze wiadomości zaimportowane z telefonu są widoczne dla Bota tylko po włączeniu odczytu historii.
+- **Transkrypcja audio i wideo:** gdy jest włączona, otrzymane nagrania audio i wideo są transkrybowane i zapisywane zapieczętowane obok wiadomości.
+
+## Limity wysyłania odpowiedzi
+
+Aby rozmowy brzmiały naturalnie i uniknąć blokad, Mexerica stosuje konfigurowalne ograniczenia tempa:
+
+- **Opóźnienie po ostatniej wiadomości kontaktu:** 0–600 s (**domyślnie: 20 s**).
+- **Wiadomości na kroczącą minutę:** 1–20 (**domyślnie: 3**).
+- **Przerwa między odpowiedziami w tym samym czacie:** 0–3 600 s (**domyślnie: 30 s**).
+- **Przerwa między odpowiedziami w dowolnym czacie:** 0–600 s (**domyślnie: 10 s**).

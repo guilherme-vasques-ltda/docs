@@ -1,0 +1,51 @@
+---
+title: "Cloudflare R2"
+sidebarTitle: "Cloudflare R2"
+description: "Utwórz bucket Cloudflare R2 oraz klucz tylko dla niego i połącz go z Mexerica."
+---
+
+R2 nie pobiera opłat za pobieranie plików, co świetnie sprawdza się przy dużej liczbie często otwieranych plików. Potrzebujesz konta Cloudflare z włączonym R2 (R2 wymaga podania karty nawet w darmowym planie).
+
+<Steps>
+  <Step title="Utwórz bucket">
+    1. Zaloguj się do panelu Cloudflare na [dash.cloudflare.com](https://dash.cloudflare.com).
+    2. W menu otwórz **R2 Object Storage** i kliknij **Create bucket**.
+    3. Nadaj nazwę, np. `team-files` (tylko małe litery, cyfry i myślniki). Zostaw lokalizację jako automatyczną i kliknij **Create bucket**.
+  </Step>
+  <Step title="Utwórz klucz tylko dla tego bucketu">
+    1. Na stronie **R2 Object Storage** kliknij **Manage API tokens** (może się nazywać **API Tokens**), a potem **Create API token** (lub **Create Account API token**).
+    2. W **Permissions** wybierz **Object Read & Write**.
+    3. W **Specify bucket(s)** wybierz **Apply to specific buckets only** i zaznacz swój bucket.
+    4. Kliknij **Create API Token**.
+  </Step>
+  <Step title="Skopiuj wartości">
+    Kolejny ekran pokaże wartości **tylko raz**. Skopiuj je od razu:
+    - **Access Key ID**
+    - **Secret Access Key**
+    - Adres pod **Use jurisdiction-specific endpoints for S3 clients**, np. `https://<account-id>.r2.cloudflarestorage.com`.
+  </Step>
+  <Step title="Wklej do Mexerica">
+    W **Podłącz mój magazyn** wybierz **Cloudflare R2** i wypełnij pola według tabeli poniżej. Następnie kliknij **Testuj i zapisz**.
+  </Step>
+</Steps>
+
+## Co wpisać w każde pole
+
+| Pole w aplikacji | Co wkleić | Przykład |
+| --- | --- | --- |
+| Nazwa bucketu | Nazwa bucketu | `team-files` |
+| Adres | Adres S3 **bez** nazwy bucketu na końcu | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| Klucz dostępu | Access Key ID | `a1b2c3d4e5…` |
+| Tajny klucz dostępu | Secret Access Key | (skopiowany sekret) |
+
+<Tip>
+  Adres widać też w **R2 → Twój bucket → Settings**, w sekcji **S3 API**. Jeśli kończy się na `/<nazwa-bucketu>`, usuń tę końcówkę przed wklejeniem.
+</Tip>
+
+## Jeśli coś pójdzie nie tak
+
+- **Nie znaleziono bucketu:** sprawdź nazwę bucketu i czy adres pochodzi z tego samego konta.
+- **Klucze odrzucone:** skopiuj oba klucze ponownie bez spacji. Jeśli zgubiłeś sekret, utwórz nowy token.
+- **Brak dostępu do tego bucketu:** token wymaga **Object Read & Write** i musi obejmować ten bucket.
+
+[Wróć do przeglądu](/pl/storage/overview)
