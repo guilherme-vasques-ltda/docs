@@ -1,36 +1,36 @@
 ---
 title: "Automações e gatilhos"
 sidebarTitle: "Automações e gatilhos"
-description: "Agende rotinas, dispare Bots por webhook ou por evento de uma conta conectada e acompanhe tudo no Calendário de automações."
+description: "Agende rotinas, dispare Bots por webhook ou por evento de conta conectada e acompanhe tudo no Calendário de automações."
 ---
 
-As **Automações** (os **gatilhos**) deixam um Bot executar trabalho sem você escrever uma mensagem na hora. Você cria e gerencia os gatilhos na página de automações e acompanha o que vai rodar no **Calendário de automações**.
+As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recorrente ou reaja a eventos externos sem você escrever uma mensagem na hora. Você gerencia tudo na página de automações e acompanha no **Calendário de automações**.
 
 ## Tipos de gatilho
 
-- **Por horário (agenda):** executa o Bot em horários recorrentes, com expressão de agenda e fuso horário — por exemplo, revisar pull requests abertos pela manhã, consolidar alertas ou conferir tarefas atrasadas.
-- **Por webhook:** acorda o Bot quando um serviço externo envia uma notificação HTTP para o endereço do gatilho. O gatilho tem um segredo de webhook e pode filtrar o conteúdo enviado; também respeita um intervalo mínimo entre disparos para evitar enxurradas.
-- **Por evento de conta conectada:** quando a equipe tem uma conta de e-mail ou calendário conectada, um gatilho pode acordar com cada nova mensagem ou com o início de um evento. As regras de filtro decidem quais eventos iniciam um turno.
+- **Por horário (agenda):** executa o Bot em horários recorrentes com expressão cron e fuso horário (por exemplo, revisar pull requests pela manhã ou conferir tarefas atrasadas).
+- **Por webhook (`POST /webhooks/:triggerId`):** acorda o Bot quando um serviço externo envia uma requisição HTTP autenticada pelo segredo (`X-Webhook-Secret` ou `?secret=`, com suporte também à assinatura AWS SNS).
+- **Por evento de conta conectada (Composio):** suporta **5 eventos**:
+  - **Gmail:** nova mensagem recebida.
+  - **Google Agenda:** evento criado, atualizado, cancelado ou prestes a começar.
 
-## Como um disparo chega ao Bot
+## Filtros, ritmo e segurança
 
-- O disparo pode acontecer em uma conversa existente ou criar uma conversa nova identificada como criada por automação.
-- O texto do gatilho é entregue como uma mensagem para o Bot agir. Um **lembrete** simples, sem Bot, apenas registra a mensagem na conversa no horário marcado, sem iniciar turno de agente nem chamar modelo.
-- Cada gatilho pode ser ligado, desligado, editado e apagado. O histórico guarda quem criou ou mudou cada gatilho.
-- Uma execução agendada que não rodou (por exemplo, com o computador desligado) aparece como perdida. Anomalias das últimas execuções também ficam visíveis para você conferir o que houve.
-- Gatilhos agendados dependem do agendador do servidor; webhooks funcionam sem ele.
+- **Gatilhos criados por Bots nascem desligados (rascunho):** um Bot pode preparar um gatilho como rascunho (`draft`), mas **nunca consegue ligá-lo sozinho** — somente uma pessoa pode revisar e ativar.
+- **Pausa automática por falha:** após **5 falhas consecutivas**, o servidor pausa o gatilho automaticamente para evitar loops de erro.
+- **Controle de frequência (`minIntervalSeconds`):** agrupa enxurradas de até **20 entregas** dentro da janela configurada (retornando HTTP 429 quando excedido).
+- **Filtros de conteúdo (`payloadFilters`):** filtra eventos com regras `in` e `notIn`, além de suportar expiração (`expiresAt`), deduplicação (`dedupeKey`) e escolha de modo de credencial (`credentialMode`).
+- **Lembrete simples:** um lembrete sem Bot apenas publica a mensagem na conversa no horário marcado, sem acionar modelo de IA.
 
 ## Calendário de automações
 
-O ícone de calendário abre o **Calendário de automações**, com visão de mês, semana e dia. Ele reúne:
+O ícone de calendário na barra lateral abre o **Calendário de automações** (visão de mês, semana e dia), reunindo:
 
-- as execuções das automações e os próximos horários;
-- as próximas verificações dos **Loops**;
+- execuções passadas e próximas das automações;
+- próximas verificações dos **Loops**;
 - lembretes;
-- tarefas pessoais, quando a área está ligada.
-
-Você pode filtrar por origem (equipe, pessoal ou cada fonte) e ocultar camadas para ver só o que interessa.
+- tarefas de **Minhas tarefas**, quando a área está ativa.
 
 <Note>
-  Para rotinas que precisam rodar sempre no horário, sem depender do seu notebook aberto, deixe o Bot em um runtime de servidor ou Box. Veja também **Loops** para verificações que o próprio Bot agenda enquanto espera algo.
+  Para rotinas que precisam rodar com o seu notebook fechado, rode o Bot em um runtime de servidor (VPS) ou Box. Para verificações pontuais agendadas pelo próprio Bot, veja [Loops](/pt-br/bots/loops).
 </Note>

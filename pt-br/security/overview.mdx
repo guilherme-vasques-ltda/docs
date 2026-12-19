@@ -1,60 +1,42 @@
 ---
 title: "Segurança e permissões"
 sidebarTitle: "Segurança e permissões"
-description: "Entenda login, verificação em duas etapas, papéis da equipe, aprovações de ações, Cofre, privacidade dos dados e como relatar uma vulnerabilidade."
+description: "Autenticação, 2FA e Passkeys, papéis da equipe, aprovações, Cofre, Incógnito E2E, notas seladas e privacidade."
 ---
 
-O Mexerica organiza a segurança em camadas para que a equipe tenha visibilidade e limites claros ao usar agentes de IA.
+O Mexerica organiza a segurança em camadas claras para que você mantenha controle sobre credenciais, acessos e ações externas dos seus Bots.
 
-## Autenticação
+## Autenticação, 2FA e Passkeys
 
-- **Código por e-mail:** login sem senha fixa, com um código temporário de 6 dígitos enviado ao e-mail da conta.
-- **Google e Apple:** autenticação pelo navegador do sistema; o aplicativo recebe só um código descartável. No iPhone, o retorno do login usa o link `mexerica://`.
-- **Senha da conta:** quando a conta tem senha, o aplicativo Android oferece entrar com e-mail e senha.
-- **Verificação em duas etapas:** você pode proteger a conta com um aplicativo autenticador e códigos de recuperação; no iPhone há suporte a chaves de acesso (passkeys).
-- **Sessões e tokens:** cada login de CLI, token de agente e dispositivo conectado aparece na lista de acessos e pode ser revogado individualmente sem derrubar os outros.
+- **Código por e-mail (OTP):** código de 6 dígitos válido por **10 minutos** (reenvio após 60 s, máx. 5 tentativas, 10/dia por e-mail e 30/hora por IP). Serve tanto para criar conta quanto para entrar.
+- **Google, Apple e OIDC:** criação de conta nova via Google é aceita para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro por código de e-mail e podem vincular Google em **Configurações → Segurança**.
+- **Verificação em duas etapas (2FA TOTP):** aplicativo autenticador de 6 dígitos (30 s) + **10 códigos de recuperação** de uso único.
+- **Passkeys:** até **10 passkeys** por conta nos builds oficiais do Desktop e iOS. **Exigem 2FA (TOTP) ativo primeiro** — funcionam como segundo fator adicional, não como login isolado sem senha.
+- **Sessões e dispositivos conectados:** tokens expiram após **14 dias ociosos** ou **30 dias no máximo**. Você pode revogar qualquer aparelho ou encerrar todas as outras sessões em **Dispositivos conectados**.
 
-## Papéis e escopos
+## Papéis, aprovações e gatilhos seguros
 
-Todo recurso vive dentro de uma **Equipe**, com três papéis:
+- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e runtimes), **Editor** (Bots, tarefas, projetos, skills, memórias e gatilhos) e **Leitor** (acompanha conversas e consultas somente leitura).
+- **Permissões por Bot:** todo Bot novo nasce **sem conexões externas**; você libera cada conector em **Nada**, **Personalizado** ou **Tudo**.
+- **Modo com aprovação (padrão) vs Acesso total:** por padrão, ações sensíveis param e aguardam seu OK na **Caixa de entrada**. Tarefas delegadas pelo Berga nunca herdam Acesso total.
+- **Gatilhos criados por Bots:** nascem sempre **desligados (rascunho)** — um Bot nunca ativa uma automação sozinho.
 
-- **Administrador:** gerencia membros, configurações da equipe e conectores compartilhados.
-- **Editor:** cria e opera Bots, tarefas e fluxos com os acessos liberados.
-- **Leitor:** acompanha conversas e resultados sem alterar configurações críticas.
+## Criptografia ponta a ponta: Cofre, Incógnito e Notas seladas
 
-Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões liberadas para ele. Conexões pessoais ficam privadas para o dono.
+- **Cofre:** chaves **X25519** por aparelho (chave privada no chaveiro do sistema), embrulho **HPKE (RFC 9180)** e payload **AES-256-GCM** (máx. **64 KiB**/item). Os nomes dos itens não são cifrados; nas saídas das ferramentas aparece `[vault:NAME]`. Um item nunca pode ficar acessível apenas para Bots/Boxes — sempre há pelo menos um aparelho pessoal confirmado. Veja [Cofre](/pt-br/areas/vault).
+- **Incógnito:** conversa paralela de texto puro cifrada ponta a ponta com **HPKE** entre seu aparelho e o computador do Bot — zero ferramentas, fora do histórico e fora da memória. Veja [Incógnito](/pt-br/bots/incognito).
+- **Notas privadas de Projeto (“Só eu”):** cifradas ponta a ponta com **`A256GCM`** via Cofre (diferente de **Notas** nas Áreas pessoais, que ficam no servidor sem E2E).
 
-## Aprovações e Acesso total
+## Privacidade, telemetria e exclusão
 
-- **Modo automático (padrão):** antes de executar ações de maior risco ou potencialmente destrutivas, o Bot pausa e pede aprovação na própria conversa ou na **Caixa de entrada**. Os controles permitem **Aprovar**, **Recusar**, **Parar** e **Continuar**.
-- **Acesso total:** opção por conversa/Bot que executa sem pedir confirmação passo a passo. Use só quando a máquina e os acessos estiverem bem delimitados.
-- Ferramentas e permissões podem ser liberadas uma a uma por Bot. Nem toda ação que um runtime consegue executar é coberta por aprovação: revise o que você libera.
-
-## Cofre
-
-O **Cofre** guarda segredos cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Bots usam o segredo pelo nome e a saída das ferramentas mostra `[vault:NAME]` no lugar do valor.
-
-- Adicionar um aparelho novo pede aprovação de um aparelho que já está no Cofre, com conferência do código.
-- Uma senha do Cofre permite abrir o Cofre num aparelho novo sem depender de outro aparelho.
-- Remover um aparelho troca a chave das suas notas privadas; o que aquele aparelho já leu continua com ele. Se ele foi perdido ou roubado, encerre também as sessões em **Dispositivos conectados**.
-
-## Relato de problema pelo chat
-
-No servidor oficial, você pode relatar um problema direto de uma conversa. Antes de o cartão aparecer, o servidor mascara segredos e dados pessoais óbvios, como e-mails, telefones, documentos, cartões e credenciais em links. Um anexo de captura fica guardado só até o envio do relato, e você pode acrescentar depois uma resposta ao seu próprio relato. Relatos de suporte podem seguir para um sistema externo configurado pelo operador.
-
-## Dados, privacidade e exclusão
-
-- **Saiba o que fica guardado:** memórias, notas de canais e documentos podem ser vistos, corrigidos, pausados ou esquecidos em **Configurações → Memórias** e nas áreas correspondentes.
-- **Exportação:** administradores podem exportar os dados da equipe em um pacote ZIP.
-- **Exclusão da equipe:** ao apagar uma equipe, os acessos e conexões começam a ser removidos na hora e o restante dos dados fica guardado por 30 dias para recuperação ou exportação antes de ser destruído.
-- **Exclusão da conta:** a conta e os dados pessoais associados são apagados em até 30 dias; registros exigidos por lei ou mantidos pela equipe podem ser preservados quando necessário.
-- Veja a [política de privacidade](https://www.mexerica.app/privacy) para o tratamento de dados pela equipe do Mexerica.
+- **Privacidade (`Configurações → Privacidade`):** opção única **“Enviar relatórios de falha e dados de uso”**, **desligada por padrão (opt-in)**.
+- **Relato de problema pelo chat:** mascara automaticamente segredos e dados pessoais óbvios antes de montar o cartão de envio.
+- **Exportação e exclusão:** administradores podem exportar dados da equipe em ZIP (sem credenciais, sessões ativas nem arquivos); exclusões de equipe e conta seguem a janela de até 30 dias. Veja a [política de privacidade](https://www.mexerica.app/privacy).
 
 ## Licença e relato de vulnerabilidade
 
-- O código do Mexerica Power é distribuído sob licença **Apache-2.0**; a marca, o logotipo e os ícones têm licença própria em `brand/LICENCA-DA-ARTE.md`.
-- Contribuições no repositório seguem a assinatura **DCO 1.1**.
+- O código do Mexerica Power usa licença **Apache-2.0**; marca e ilustrações seguem `brand/LICENCA-DA-ARTE.md`. Contribuições exigem assinatura **DCO 1.1**.
 
 <Warning>
-  Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga as instruções do arquivo `SECURITY.md` no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
+  Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga o arquivo `SECURITY.md` em [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
 </Warning>

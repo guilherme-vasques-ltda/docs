@@ -1,76 +1,62 @@
 ---
 title: "Berga e Torre de controle"
 sidebarTitle: "Berga e Torre de controle"
-description: "Peça um resultado ao Berga, acompanhe os especialistas na Torre de controle e use aprovações automáticas, tarefas paradas e o Modo Diretor."
+description: "Converse com o Berga (CEO da sua equipe), crie especialistas no chat, acompanhe tudo na Torre de controle e use Tarefas paradas e Modo Diretor."
 ---
 
-O **Berga** é o coordenador da equipe. Ele fica na barra lateral do Mexerica Desktop, em uma conversa privada por pessoa e por equipe, e não usa computador, arquivos nem ferramentas: quando é preciso executar algo, ele entrega etapas a **especialistas** (os Bots da equipe) e acompanha o resultado.
+O **Berga** é o CEO e coordenador da sua equipe de Bots. Ele fica fixo no topo da lista **Bots** no Mexerica Desktop, em uma conversa privada por pessoa e por equipe.
 
-Trocar de equipe troca o histórico do Berga, os especialistas e as permissões. Um Bot que já se chame Berga continua independente.
+Por padrão no servidor (`MEXERICA_BERGA_FULL_ACCESS` ativo), o Berga consegue tanto **resolver tarefas diretas com ferramentas** quanto **delegar etapas para especialistas** (os seus Bots) e consolidar o resultado para você. Ele também consulta o manual oficial integrado do Mexerica (`docs.mexerica.app` e referências embutidas) para responder dúvidas sobre o aplicativo com precisão. Em servidores configurados no modo somente-coordenador, o Berga atua exclusivamente delegando para especialistas e sem acesso direto a computador ou arquivos.
 
-## Fazer o primeiro pedido
+Trocar de equipe troca o histórico do Berga, os especialistas, as regras e as permissões. Um Bot comum que se chame Berga continua independente.
+
+## Fazer o primeiro pedido e criar especialistas
 
 <Steps>
   <Step title="Diga o resultado que quer obter">
-    Abra o Berga e descreva o que precisa, por exemplo: “Confira se a API devolveu o contrato, separe dois horários para uma reunião e deixe a resposta para eu revisar.”
+    Abra o Berga e descreva o que precisa — por exemplo: “Me ajude a organizar meus atendimentos do dia” ou “Confira se a API devolveu o contrato, separe dois horários para reunião e deixe o rascunho para eu revisar.”
   </Step>
-  <Step title="Confira os especialistas">
-    O Berga consulta os Bots disponíveis. Se faltar um, ele propõe criar o especialista na **Torre de controle**. O especialista começa sem conexões; libere só as que o trabalho exige.
+  <Step title="Aprove especialistas sugeridos no chat">
+    Quando faltar um especialista, o Berga pode propor até **4 Bots por turno** diretamente em um cartão no chat (ou na **Torre de controle**). Abra **Instruções** para revisar exatamente o que será gravado e clique em **Criar** ou **Agora não**. Todo Bot nasce **sem conexões externas** até você liberar.
   </Step>
   <Step title="Acompanhe as etapas na Torre">
-    Cada pedido vira uma sequência de etapas, uma tarefa por especialista. Etapas que dependem de outra esperam o relatório dela. Perguntas aparecem na **Caixa de entrada** e aprovações de ferramenta aparecem na própria conversa de trabalho.
+    Cada pedido vira uma sequência de etapas (até **6 etapas** por pedido), uma tarefa por especialista. Etapas dependentes aguardam o relatório anterior. Perguntas aparecem na **Caixa de entrada** e aprovações de ferramenta aparecem na própria conversa.
   </Step>
   <Step title="Leia o resultado">
-    O resultado consolidado volta à conversa de origem. **Parar pedido** impede novas etapas e pede a interrupção das que já começaram; ações já concluídas continuam válidas.
+    O resultado consolidado volta à conversa com o Berga. **Parar pedido** impede novas etapas e solicita a interrupção das que já começaram; ações concluídas permanecem válidas.
   </Step>
 </Steps>
 
-A Torre reúne os pedidos e as tarefas que você já pode ver. Uma tarefa delegada continua sob o Bot que a executa, com a mesma sessão dele, e aparece uma vez dentro do pedido. **Estado a confirmar** indica que faltam informações sobre a execução.
-
-Se o pedido cair fora da especialidade de um Bot, ele pode oferecer um **repasse** para outro. Confira o destinatário e o texto antes de confirmar. A resposta só volta ao chat privado original enquanto ele continuar privado; para envolver o Bot de um colega, use uma conversa em grupo.
+Se um pedido cair fora da especialidade de um Bot, ele pode oferecer um **repasse** para outro. Confira o destinatário e o texto antes de confirmar. Para envolver o Bot de um colega, use uma conversa em grupo.
 
 ## Aprovações automáticas
 
-Depois de **cinco aprovações manuais consecutivas** de repasses iguais, em até 30 dias, o Berga sugere criar uma regra na Torre. A quinta aprovação só gera a sugestão: até você aceitar, ele continua perguntando.
+Depois de **5 aprovações manuais consecutivas** do mesmo repasse privado em até 30 dias, o Berga sugere criar uma regra na Torre. Até você aceitar, ele continua perguntando.
 
-1. Em **Aprovações automáticas**, clique em **Revisar**.
-2. Confira a origem, o destino, o título, as instruções completas e as datas das decisões.
-3. Confirme para automatizar o mesmo repasse na mesma conversa privada.
+- Cada regra vale por **10 usos ou 30 dias** (o que acontecer primeiro) e pode ser revogada a qualquer momento.
+- Alterar título, instruções, permissões de conexão ou configuração do especialista faz o Berga voltar a perguntar.
+- A regra nunca concede acesso total nem autoriza pagamentos, publicações ou envios externos por conta própria.
 
-A regra vale por **10 usos ou 30 dias**, o que acontecer primeiro, e pode ser revogada a qualquer momento na Torre. Mudar o título ou as instruções, as permissões de conexão ou a configuração do especialista faz o Berga voltar a perguntar. Uma recusa reinicia a sequência; depois de dispensar a sugestão ou revogar a regra, são necessárias cinco novas aprovações manuais para outra sugestão.
+## Tarefas paradas (Autopilot)
 
-Autorizar um repasse permite iniciar a tarefa, mas não concede acesso total, autorização para pagamentos, publicações nem envio de mensagens externas. As permissões das ferramentas continuam valendo.
+Em **Tarefas paradas**, o Berga monitora tarefas privadas suas paradas há mais de 3 minutos (sem execução ativa, fila nem pergunta aberta; tarefas compartilhadas ou em Acesso total ficam de fora):
 
-## Tarefas paradas
+- **Verificar agora** gera propostas na Torre (**Resposta sugerida** ou **Precisa da sua decisão**) sem enviar nada sozinho.
+- **Agenda:** verificações automáticas a cada **15, 30, 60 ou 120 minutos** (1 a 24 verificações/dia, padrão **8**), respeitando horário de silêncio e modo Foco.
+- **Respostas automáticas limitadas:** após aceite explícito, permite até **1 a 10 envios/dia** (padrão **3**), com espera de **15 a 360 min** por tarefa (padrão **60 min**), bloqueando após **3 cutucões consecutivos** sem resposta humana. Envia apenas uma mensagem curta e fixa do servidor (até 280 caracteres), nunca texto gerado pela IA.
+- **Regras operacionais:** sugestões geradas das suas mensagens privadas dos últimos 30 dias com citações e link **Abrir tarefa**; máximo de **12 regras ativas** por pessoa e equipe.
 
-Em **Tarefas paradas**, o Berga ajuda a destravar tarefas privadas suas que ficaram paradas por mais de 3 minutos sem execução ativa, fila pendente nem pergunta aberta. Tarefas compartilhadas, delegadas com outra origem ou em Acesso total ficam fora da análise.
+## Modo Diretor, Avisos e Foco
 
-- **Verificar agora** gera propostas na Torre — **Resposta sugerida** ou **Precisa da sua decisão** — sem alterar o histórico do Berga e sem enviar nada sozinho.
-- Quando o modo assistido está disponível, cada **Resposta sugerida** pode ser editada e enviada por **Enviar resposta** na própria Torre. O servidor recusa a tarefa se ela estiver ocupada, tiver fila, pergunta aberta, atividade mais nova ou estado incerto.
-- Em **Agenda**, você pode ligar **Verificações automáticas** a cada 15, 30, 60 ou 120 minutos. Elas respeitam o horário de silêncio, o modo Foco e o limite diário de verificações.
-- Em **Respostas automáticas limitadas**, depois de confirmar o aviso de consentimento, o servidor pode continuar tarefas ou tentar de novo falhas temporárias de alta confiança. Ele envia apenas uma mensagem fixa e segura do servidor, nunca texto gerado pela IA, e registra cada envio em **Atividade**.
-- Em **Regras**, o Berga sugere regras operacionais a partir das suas mensagens dos últimos 30 dias em tarefas privadas. Cada sugestão traz as citações e o link **Abrir tarefa**; você escolhe **Ativar** ou **Dispensar**. O Berga nunca ativa sozinho e há um limite de 12 regras ativas por pessoa em cada equipe.
+O **Modo Diretor** vem ligado em **Só me contar** (sem agir sozinho) e acorda a cada **60 minutos** (ajustável de 5 minutos a 1 dia ou desligável), mesmo com o app fechado.
 
-## Modo Diretor
+- **Filtro sem modelo:** primeiro checa em código quais tarefas visíveis na Torre ficaram paradas há ≥ 3 min com atividade nos últimos 7 dias; se nada mudou, nenhum modelo é chamado.
+- **Limites do Diretor:** até **48 acordadas com modelo/dia** (padrão **12**), até **10 avisos/dia** (padrão **3**), até **30 lições** (de tarefa, projeto ou gerais), modelo próprio com até **3 reservas** e freio automático ao passar de 80% ou 90% do uso diário.
+- **Ações na Torre:** **Olhar todas as tarefas de novo** ignora a memória do Diretor uma vez; **Reiniciar conversa** apaga essa memória.
+- **Avisos, silêncio e Foco:** fontes de aviso começam desligadas até você ativar; o silêncio padrão vai das **22h às 8h** (`America/Sao_Paulo`), com resumo diário sem IA (cadência progressiva de 1, 1, 2, 4 e 7 dias). O **Modo Foco** segura avisos comuns e deixa passar apenas alertas urgentes (como reunião começando em ≤ 4 minutos).
 
-O **Modo Diretor** amplia as Tarefas paradas e já vem ligado em **Aprendizado**. Ele acorda a cada **60 minutos** (você pode mudar o intervalo de 5 minutos a 1 dia ou desligar em **Modo Diretor**) e continua funcionando com o app fechado.
-
-A cada acordada, o servidor primeiro filtra as tarefas só com código, sem chamar modelo. São consideradas as tarefas que você vê na Torre — incluindo delegadas, compartilhadas com você, com falha, aguardando decisão e concluídas — que estejam paradas há pelo menos 3 minutos e tenham tido atividade nos últimos 7 dias. Se nada mudou desde a última olhada, nenhum modelo é chamado.
-
-Em cada acordada o Diretor toma no máximo uma decisão com modelo. O resultado aparece em um cartão único, o **Resumo do Diretor**, com até 5 itens: **Destravado**, **Precisa de você**, **Terminado** ou **Pulado**. O cartão só avisa quando há decisão, falha ou tarefa parada há mais de 2 horas, e respeita horário de silêncio, modo Foco e o limite diário de avisos (padrão: 3).
-
-- O modelo vem da sua escolha em **Modelos** (o padrão é “Igual ao Berga”) e pode ter até 3 reservas, usadas quando um modelo ou plano atinge o limite.
-- Há um limite diário de acordadas com modelo (padrão: 12) e uma trava que pausa o Diretor quando o uso diário de IA passa de 80% ou 90%.
-- **Papel**, **Mensagem da acordada** e **Lições** (de tarefa, projeto ou gerais) só restringem o julgamento; o Diretor nunca age sozinho. Ele não faz o trabalho nem arquiva, para, apaga ou inicia tarefas, e não responde pedidos de permissão.
-- Você pode ver e ajustar o Diretor conversando com o Berga no chat privado. O Berga mostra o antes e o depois de cada mudança e tudo fica em **Atividade**.
-- **Varrer tarefas** ignora a memória do Diretor uma vez; **Reiniciar conversa** apaga essa memória.
-
-## Limites
+## Limites gerais
 
 - Até **5 pedidos simultâneos** por pessoa e equipe, com até **6 etapas** por pedido.
-- Uma pergunta aberta renova o prazo de duas horas. Um pedido sem resposta ocupa uma vaga até você responder ou pará-lo.
-- Tarefas coordenadas não herdam o Acesso total do especialista. Use uma máquina e uma conta adequadas ao trabalho.
-
-<Note>
-  O Berga avisa no chat quando a IA ainda não está disponível: conectar um computador com runtime libera a conversa, e a Torre funciona para acompanhar o trabalho existente mesmo sem IA.
-</Note>
+- Prazo de **2 horas** por pedido (renovado sempre que uma pergunta aberta é respondida).
+- Tarefas delegadas nunca herdam o **Acesso total** do especialista.

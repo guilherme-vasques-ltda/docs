@@ -1,0 +1,28 @@
+---
+title: "Incógnito (Conversa privada)"
+sidebarTitle: "Incógnito"
+description: "Converse em texto ponta a ponta com um Bot, fora do histórico, sem ferramentas e sem entrar na memória."
+---
+
+O **Incógnito** abre uma conversa paralela e criptografada ponta a ponta entre **você e um único Bot**, ideal para assuntos sensíveis que não devem entrar no histórico nem nas memórias da equipe.
+
+## Como funciona a privacidade
+
+- **Criptografia ponta a ponta (HPKE):** uma chave aleatória de 32 bytes é cifrada para o seu dispositivo e para o computador onde o Bot roda usando as chaves do **Cofre**.
+- **Conferência de código na primeira vez:** antes de enviar a primeira mensagem, o app pede que você confira o código (fingerprint) em **Configurações → Cofre** (**O código é o mesmo**). Se o código mudar inesperadamente, o envio é bloqueado por segurança.
+- **Fora do histórico e da memória:** o servidor guarda apenas pacotes selados e nunca lê nem interpreta o conteúdo. Nada do Incógnito entra em **Memórias** nem aparece no histórico comum.
+- **Somente texto, sem ferramentas:** dentro do Incógnito, o Bot responde apenas em texto e **não executa ferramentas** nem acessa conectores.
+
+## Como usar
+
+### No Desktop
+1. Abra a conversa do Bot desejado.
+2. No cabeçalho da conversa, clique em **Nova conversa incógnita**.
+3. Na primeira vez, confirme o código do Cofre e comece a conversar. Clique em **Fechar o Incógnito** ao terminar.
+
+### Na CLI
+Use o comando `mexerica private` para conversar em modo Incógnito via `stdin` / `stdout` — o texto nunca é gravado em disco.
+
+<Note>
+  O Incógnito exige que o [Cofre](/pt-br/areas/vault) esteja ativo no seu dispositivo e no computador do Bot.
+</Note>

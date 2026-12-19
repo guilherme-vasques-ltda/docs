@@ -1,60 +1,42 @@
 ---
-title: "Security & permissions"
+title: "Security and permissions"
 sidebarTitle: "Security & permissions"
-description: "Understand sign-in, two-factor authentication, team roles, action approvals, the Vault, data privacy and how to report a vulnerability."
+description: "Authentication, 2FA and Passkeys, team roles, approvals, Vault, Incognito E2E, sealed notes, and privacy."
 ---
 
-Mexerica layers security so teams can use AI agents with clear visibility and limits.
+Mexerica layers security clearly so you keep direct control over credentials, connections, and external Bot actions.
 
-## Authentication
+## Authentication, 2FA and Passkeys
 
-- **Email code:** passwordless sign-in with a temporary 6-digit code sent to the account's email address.
-- **Google and Apple:** authentication in the system browser; the app only receives a one-time delivery code. On iPhone, the login callback uses the `mexerica://` link.
-- **Account password:** when the account has a password, the Android app offers sign-in with email and password.
-- **Two-factor authentication:** you can protect the account with an authenticator app and recovery codes; on iPhone, passkeys are supported.
-- **Sessions and tokens:** every CLI login, agent token and connected device appears in the access list and can be revoked individually without signing the others out.
+- **Email OTP:** 6-digit code valid for **10 minutes** (60 s resend cooldown, max 5 attempts, 10/day per email, 30/hour per IP). Works for both sign-up and sign-in.
+- **Google, Apple and OIDC:** new Google sign-ups are permitted for `@gmail.com` / `@googlemail.com`; other domains sign in with email OTP first and can link Google under **Settings → Security**.
+- **Two-factor authentication (2FA TOTP):** standard 6-digit 30 s authenticator app + **10 single-use recovery codes**.
+- **Passkeys:** up to **10 passkeys** per account in official Desktop and iOS builds. **Requires 2FA (TOTP) enabled first** — passkeys act as an additional second factor, not standalone passwordless login.
+- **Sessions & signed-in devices:** tokens expire after **14 days idle** or **30 days absolute**. Revoke individual devices or sign out all other devices under **Signed-in devices**.
 
-## Roles and scopes
+## Roles, approvals and safe triggers
 
-Every resource lives inside a **Team**, with three roles:
+- **Team roles:** **Administrator** (members, connectors, webhooks, custom MCPs, runtimes), **Editor** (Bots, tasks, projects, skills, memories, triggers), and **Viewer** (conversations and read-only queries).
+- **Per-Bot connector access:** every new Bot starts with **no external connections**; grant each connector as **Nothing**, **Custom**, or **Everything**.
+- **Approval mode (default) vs Full access:** by default, sensitive actions pause for your OK in **Inbox**. Tasks delegated by Berga never inherit Full access.
+- **Bot-created triggers:** always start **OFF (draft)** — a Bot can never enable a trigger by itself.
 
-- **Administrator:** manages members, team settings and shared connectors.
-- **Editor:** creates and operates Bots, tasks and workflows with the granted access.
-- **Viewer:** follows conversations and results without changing critical settings.
+## End-to-end encryption: Vault, Incognito and Sealed notes
 
-Connectors can be configured at the **team** level or as a **personal** account, and each Bot only gets access to the connections enabled for it. Personal connections remain private to the owner.
+- **Vault:** per-device **X25519** keys (private key stays in OS keychain), **HPKE (RFC 9180)** wrapping, and **AES-256-GCM** payloads (max **64 KiB**/item). Item names are not encrypted; tool outputs show `[vault:NAME]`. An item can never be granted solely to Bots/Boxes — at least one confirmed personal device must remain a reader. See [Vault](/en/areas/vault).
+- **Incognito:** text-only side chat end-to-end encrypted with **HPKE** between your device and the Bot's computer — zero tools, outside history, never enters Memory. See [Incognito](/en/bots/incognito).
+- **Project Private Notes (“Only me”):** end-to-end encrypted with **`A256GCM`** via Vault (unlike Personal **Notes**, which are server-stored without E2E).
 
-## Approvals and Full access
+## Privacy, telemetry and deletion
 
-- **Auto mode (default):** before executing higher-risk or potentially destructive actions, the Bot pauses and asks for approval in the conversation itself or in the **Inbox**. The controls let you **Approve**, **Decline**, **Stop** and **Continue**.
-- **Full access:** a per-conversation/Bot option that runs without asking for confirmation step by step. Use it only when the machine and access are well bounded.
-- Tools and permissions can be granted one by one per Bot. Not every action a runtime can take is covered by an approval: review what you allow.
+- **Privacy (`Settings → Privacy`):** single toggle **“Send crash reports and usage data”**, **OFF by default (opt-in)**.
+- **In-chat problem reporting:** automatically redacts obvious secrets and personal identifiers before displaying the draft card.
+- **Export & deletion:** admins can export team data as a ZIP (excluding credentials, live sessions, and files); team and account deletions follow a 30-day window. See the [privacy policy](https://www.mexerica.app/privacy).
 
-## Vault
+## License and reporting vulnerabilities
 
-The **Vault** keeps secrets encrypted on your own devices. The server stores only encrypted data and can never open an item. Bots use a secret by name, and tool output shows `[vault:NAME]` instead of the value.
-
-- Adding a new device needs approval from a device already in the Vault, checking a code.
-- A Vault password lets you open the Vault on a new device without relying on another device.
-- Removing a device re-keys your private notes; what that device already read stays with it. If it was lost or stolen, also end its sessions in **Signed-in devices**.
-
-## Reporting a problem from chat
-
-On the hosted server, you can report a problem straight from a conversation. Before the report card appears, the server masks secrets and obvious personal data such as emails, phone numbers, tax ids, card numbers and credentials in links. A screenshot attachment is kept only until the report is sent, and you can add a follow-up to your own report later. Support reports may go to an external tracker configured by the operator.
-
-## Data, privacy and deletion
-
-- **Know what is kept:** memories, channel notebooks and documents can be viewed, corrected, paused or forgotten in **Settings → Memories** and in the corresponding areas.
-- **Export:** administrators can export the team's data as a ZIP package.
-- **Team deletion:** when you delete a team, access and connections start being removed immediately and the remaining data is kept for 30 days for recovery or export before being permanently destroyed.
-- **Account deletion:** the account and associated personal data are deleted within 30 days; records required by law or held by the team may be retained where necessary.
-- See the [privacy policy](https://www.mexerica.app/privacy) for how the Mexerica team handles data.
-
-## License and vulnerability reporting
-
-- Mexerica Power source code is licensed under **Apache-2.0**; the brand, logo and icons have their own license in `brand/LICENCA-DA-ARTE.md`.
-- Contributions follow **DCO 1.1** sign-off.
+- Mexerica Power source code is **Apache-2.0**; brand assets follow `brand/LICENCA-DA-ARTE.md`. Contributions require **DCO 1.1** sign-off.
 
 <Warning>
-  Found a security issue? **Do not open a public issue.** Follow the instructions in `SECURITY.md` in the [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) repository to send a private report.
+  Found a security vulnerability? **Do not open a public issue.** Follow `SECURITY.md` in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) to report it privately.
 </Warning>
