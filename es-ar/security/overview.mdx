@@ -1,0 +1,48 @@
+---
+title: "Seguridad y permisos"
+sidebarTitle: "Seguridad y permisos"
+description: "Autenticación, 2FA y Passkeys, roles de equipo, aprobaciones, Vault, Incognito E2E, notas selladas y privacidad."
+---
+
+Mexerica organiza la seguridad en capas claras para que mantengas el control directo sobre credenciales, conexiones y acciones externas de los Bots.
+
+## Autenticación, 2FA y Passkeys
+
+- **OTP por mail:** código de 6 dígitos válido por **10 minutos** (60 s para reenviar, máx. 5 intentos, 10/día por mail, 30/hora por IP). Sirve para registrarse y entrar.
+- **Google, Apple y OIDC:** nuevos registros con Google se permiten para `@gmail.com` / `@googlemail.com`; otros dominios entran primero con OTP por mail y pueden vincular Google en **Configuración → Seguridad**.
+- **Autenticación en dos factores (2FA TOTP):** app autenticadora estándar de 6 dígitos cada 30 s + **10 códigos de recuperación** de un solo uso.
+- **Passkeys:** hasta **10 Passkeys** por cuenta en las versiones oficiales Desktop e iOS. **Requiere tener 2FA (TOTP) activo primero** — las Passkeys funcionan como segundo factor adicional, no como acceso sin contraseña por sí solas.
+- **Sesiones y dispositivos conectados:** los tokens vencen tras **14 días sin uso** o **30 días en total**. Revocá dispositivos puntuales o cerrá sesión en todos los demás desde **Dispositivos con sesión iniciada**.
+
+## Roles, aprobaciones y disparadores seguros
+
+- **Roles de equipo:** **Administrador** (miembros, conectores, webhooks, MCPs propios, motores), **Editor** (Bots, tareas, proyectos, Skills, memorias, disparadores) y **Lector** (conversaciones y consultas de solo lectura).
+- **Acceso a conectores por Bot:** cada Bot nuevo arranca **sin conexiones externas**; autorizá cada conector como **Nada**, **Personalizado** o **Todo**.
+- **Modo de aprobación (predeterminado) vs. Acceso total:** por defecto, las acciones sensibles frenan esperando tu OK en la **Bandeja de entrada**. Las tareas delegadas por Berga nunca heredan Acceso total.
+- **Disparadores creados por Bots:** arrancan siempre **APAGADOS (borrador)** — un Bot nunca puede activar uno solo.
+
+## Cifrado de extremo a extremo: Vault, Incognito y notas selladas
+
+- **Vault:** guarda secretos y claves cifrados de extremo a extremo solo para tus dispositivos confirmados (el servidor nunca lee los valores; las salidas muestran `[vault:NAME]`). Un ítem nunca puede quedar solo para Bots o Boxes — al menos un dispositivo personal confirmado debe seguir como lector. Mirá [Vault](/es-ar/areas/vault).
+- **Incognito:** chat paralelo solo en texto cifrado de extremo a extremo entre tu dispositivo y la computadora del Bot — sin herramientas, fuera del historial, nunca entra en Memorias. Mirá [Incognito](/es-ar/bots/incognito).
+- **Notas privadas del proyecto (“Solo yo”):** cifradas de extremo a extremo vía Vault (a diferencia de **Notas** personales, guardadas en el servidor sin cifrado E2E).
+
+<Accordion title="Detalles técnicos de criptografía">
+  - **Vault:** claves **X25519** por dispositivo (clave privada en el llavero del SO), **HPKE (RFC 9180)** para envoltura de claves y payloads **AES-256-GCM** (máx. **64 KiB** por ítem; los nombres de los ítems no se cifran).
+  - **Incognito:** clave simétrica de 32 bytes por conversación envuelta con **HPKE** para tu dispositivo y la computadora del Bot.
+  - **Notas privadas del proyecto (“Solo yo”):** cifradas con **`A256GCM`** usando claves del Vault.
+</Accordion>
+
+## Privacidad, telemetría y eliminación
+
+- **Privacidad (`Configuración → Privacidad`):** **“Enviar informes de fallas y datos de uso”**, **APAGADO por defecto (opt-in)**, y **Modo presentación**, que oculta mails, direcciones IP, claves, tokens y montos en pantalla mientras compartís pantalla (mirá [Desktop](/es-ar/apps/desktop)).
+- **Reporte de problemas en el chat:** oculta automáticamente secretos obvios y datos personales antes de mostrar el borrador.
+- **Exportación y borrado:** los administradores pueden exportar datos del equipo en ZIP (sin credenciales, sesiones activas ni archivos); el borrado de equipo y cuenta tiene una ventana de 30 días. Mirá la [política de privacidad](https://www.mexerica.app/privacy).
+
+## Licencia y reporte de vulnerabilidades
+
+- El código fuente de Mexerica Power es **Apache-2.0**; los elementos de marca siguen `brand/LICENCA-DA-ARTE.md`. Las contribuciones requieren firma **DCO 1.1**.
+
+<Warning>
+  ¿Encontraste una vulnerabilidad de seguridad? **No abras un issue público.** Seguí `SECURITY.md` en [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para reportarla en privado.
+</Warning>

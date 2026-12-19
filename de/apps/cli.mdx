@@ -1,0 +1,16 @@
+---
+title: "Kommandozeile (CLI)"
+sidebarTitle: "Kommandozeile (CLI)"
+description: "Melde dich an, chatte, automatisiere und verwalte den Vault im Terminal mit der mexerica-CLI."
+---
+
+```sh
+cargo build --release --locked
+(umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
+install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+- **Anmelden:** `login`, `login --device`, `bots NAME --token`, `token list | revoke ID`.
+- **TUI & Skripte (`--json`):** `exec`, `conversations`, `triggers`, `agents`, `bots`, `model`, `stop`, `projects`, `files`, `voice`, `transcription`, `private`, `auth`, `vault`, `logout`.
+- **Motoren bereitstellen:** `"$MEXERICA_CLI" agent` (`mexerica-agent.service` unter Linux / `computer.mexerica.agent` unter macOS).

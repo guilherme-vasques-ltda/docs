@@ -1,0 +1,33 @@
+---
+title: "Podstawowe pojęcia"
+sidebarTitle: "Podstawowe pojęcia"
+description: "Poznaj elementy Mexerica Power: Zespół, Bot, Tura, Zadanie, Skrzynka odbiorcza, Silnik i Komputer."
+---
+
+| Pojęcie | Rola |
+| :--- | :--- |
+| **Zespół** | Wspólna przestrzeń z członkami (admin, edytor, przeglądający), Botami, komputerami i łącznikami. |
+| **Bot** | Stały pomocnik AI z nazwą, awatarem, właścicielem i instrukcjami. |
+| **Tura** | Pojedynczy cykl pracy Bota: odczyt wiadomości, planowanie, użycie narzędzi i odpowiedź. |
+| **Zadanie** | Osobna rozmowa poświęcona jednemu tematowi (**Nowe zadanie** lub delegowane). |
+| **Skrzynka odbiorcza** | Trzecia zakładka z elementami czekającymi na Twoją decyzję lub zgodę. |
+| **Komputer** | Lokalna lub zdalna maszyna, na której są pliki i działają polecenia. |
+| **Silnik** | Zainstalowane narzędzie AI (Claude Code, Codex, OpenCode, Grok Build, Antigravity, Hermes). |
+
+```mermaid
+flowchart TD
+  A[Piszesz do Bota] --> B[Tura: czyta, planuje i używa narzędzi]
+  B -->|rozwiązuje sam| R[Odpowiada w czacie]
+  B -->|deleguje| T[Tworzy zadanie w tle]
+  B -->|potrzebuje zgody| Q[Wysyła do Skrzynki odbiorczej]
+  T -->|gotowe lub blokada| REP[Raportuje do głównego Bota]
+  REP --> B2[Bot podsumowuje dla Ciebie]
+  B2 --> R
+  Q -->|odpowiadasz lub zatwierdzasz| W[Natychmiast budzi Bota]
+  W --> B
+  G[Harmonogram lub webhook] --> B
+```
+
+<Tip>
+  Przeczytaj też [Czaty, zadania i Skrzynka odbiorcza](/pl/bots/sessions-and-tasks).
+</Tip>

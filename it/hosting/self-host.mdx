@@ -1,0 +1,21 @@
+---
+title: "Self-hosting"
+sidebarTitle: "Self-hosting"
+description: "Esegui il server Mexerica Power sul tuo host Ubuntu con Docker Compose, Redis, Cloudflare Tunnel e backup."
+---
+
+Mexerica Power è open source (Apache-2.0) e può essere ospitato interamente sulla tua infrastruttura.
+
+## Struttura consigliata
+
+1. **Base sviluppo (`deploy/compose/`):** stack completo Docker Compose.
+2. **Ricetta produzione (`deploy/mexerica/`):** Ubuntu con **container rootless**, **Redis** e **Cloudflare Tunnel**.
+
+## File principali in `deploy/mexerica/`
+
+- `docker-compose.override.yml`, `env.exemplo`, `cloudflared/config.example.yml`, `producao.md`, `arquivos-r2.md`, `backup/README.md`, `README.md`.
+- Variabili principali: prefisso `MEXERICA_`, in particolare `MEXERICA_PUBLIC_BACKEND_URL`.
+
+<Warning>
+  Configura `deploy/mexerica/backup/README.md` ed esegui un test completo di ripristino prima di caricare dati di produzione.
+</Warning>

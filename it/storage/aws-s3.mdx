@@ -1,0 +1,37 @@
+---
+title: "Amazon S3"
+sidebarTitle: "Amazon S3"
+description: "Crea un bucket Amazon S3, un utente IAM limitato a quel bucket e la relativa chiave di accesso, poi collegalo a Mexerica."
+---
+
+Amazon S3 richiede la **regione** del bucket (es. `us-east-1`) invece di un indirizzo.
+
+<Steps>
+  <Step title="Crea il bucket">
+    Nella [console AWS](https://console.aws.amazon.com) → **S3 → Create bucket**, lascia attivo **Block all public access**.
+  </Step>
+  <Step title="Crea la policy IAM per questo bucket">
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Crea utente IAM e chiavi">
+    Allega la policy, genera **Access key** e **Secret access key** e incollale in Mexerica con nome bucket e regione.
+  </Step>
+</Steps>
+
+[Torna alla panoramica](/it/storage/overview)

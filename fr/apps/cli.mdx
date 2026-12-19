@@ -1,0 +1,74 @@
+---
+title: "Ligne de commande (CLI)"
+sidebarTitle: "Ligne de commande (CLI)"
+description: "Connectez-vous, discutez, automatisez et gérez le Vault depuis le terminal avec la CLI mexerica."
+---
+
+La CLI `mexerica` est le client terminal de Mexerica. Elle utilise la même API que Desktop et mobile et propose une interface plein écran (TUI).
+
+## Installer
+
+La CLI précompilée n'est pas encore publiée. Compilez depuis `apps/cli` (macOS ou Linux) :
+
+```sh
+cargo build --release --locked
+(umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
+install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+<Note>
+  Le binaire est placé dans `$HOME/.local/share/mexerica/bin` sans modifier votre `PATH`, et les mises à jour automatiques sont désactivées.
+</Note>
+
+## Connexion
+
+- **Avec navigateur :** `"$MEXERICA_CLI" login` (réutilise la session Desktop si ouverte).
+- **SSH / serveur sans écran :** `"$MEXERICA_CLI" login --device`.
+- **Token d'agent :** `"$MEXERICA_CLI" bots NAME --token` et `"$MEXERICA_CLI" login --token -`.
+- **Gérer les accès :** `"$MEXERICA_CLI" token list` et `token revoke ID`.
+
+## Interface interactive
+
+```sh
+"$MEXERICA_CLI"                    # ouvre la TUI sur un nouvel agent
+"$MEXERICA_CLI" resume [SESSION]   # reprend une conversation
+"$MEXERICA_CLI" team NAME          # change d'équipe (ou /team dans la TUI)
+```
+
+Dans la TUI, `ctrl+\` (ou `ctrl+4`) liste vos agents et `p` épingle les favoris.
+
+## Commandes pour scripts
+
+Toutes les actions existent aussi sans interface, avec `--json` pour une sortie structurée :
+
+```sh
+"$MEXERICA_CLI" exec "list the EKS clusters"
+"$MEXERICA_CLI" exec --session ID "continue"
+"$MEXERICA_CLI" exec --approve --agent Codex "..."
+"$MEXERICA_CLI" exec --project "Store" "run the tests"
+"$MEXERICA_CLI" conversations [QUERY]
+"$MEXERICA_CLI" triggers [SESSION]
+"$MEXERICA_CLI" triggers usage TRIGGER
+"$MEXERICA_CLI" team [NAME] [--create]
+"$MEXERICA_CLI" agents [NAME --session ID | --default | --login]
+"$MEXERICA_CLI" bots [NAME --create [--agent ENGINE]]
+"$MEXERICA_CLI" model [MODEL --effort E --session ID]
+"$MEXERICA_CLI" stop --session ID
+"$MEXERICA_CLI" projects [NAME]
+"$MEXERICA_CLI" files list | usage | download | trash | restore
+"$MEXERICA_CLI" voice keys | remove
+"$MEXERICA_CLI" transcription status | key set | test | remove
+"$MEXERICA_CLI" private --bot NAME | --room ID
+"$MEXERICA_CLI" auth status | list | switch
+"$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NAME | set NAME | rm NAME
+"$MEXERICA_CLI" logout
+```
+
+## Exécuter les moteurs de cet ordinateur
+
+`"$MEXERICA_CLI" agent` transforme la machine en appareil Mexerica pour vos équipes :
+
+- Sur un serveur sans session, utilisez `"$MEXERICA_CLI" agent --join -` avec un token à usage unique.
+- Sous Linux (systemd), il installe `mexerica-agent.service` ; sous macOS, le LaunchAgent `computer.mexerica.agent`.
+- Pour arrêter : `systemctl --user disable --now mexerica-agent.service` (Linux) ou `launchctl bootout gui/$(id -u)/computer.mexerica.agent` (macOS).

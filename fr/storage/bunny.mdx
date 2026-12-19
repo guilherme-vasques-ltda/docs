@@ -1,0 +1,46 @@
+---
+title: "Bunny Storage"
+sidebarTitle: "Bunny Storage"
+description: "Créez une zone Bunny Storage compatible S3 et connectez-la à Mexerica avec son mot de passe."
+---
+
+Bunny est simple et économique, avec des serveurs dans le monde entier.
+
+<Warning>
+  **En test.** Bunny classe encore son accès S3 en aperçu, et uniquement pour les zones créées avec la compatibilité S3 activée. Conservez une copie des fichiers importants ailleurs.
+</Warning>
+
+<Steps>
+  <Step title="Créez la zone avec S3">
+    1. Connectez-vous sur [dash.bunny.net](https://dash.bunny.net) et ouvrez **Storage**.
+    2. Cliquez sur **Add Storage Zone**.
+    3. Nommez la zone (ex. `team-files`) : ce nom sert de nom de bucket.
+    4. Activez **S3 compatibility** et choisissez la région principale (ex. Frankfurt DE).
+    5. Terminez la création (impossible d'activer S3 après coup).
+  </Step>
+  <Step title="Récupérez le mot de passe de la zone">
+    Ouvrez la zone → **FTP & API Access** (ou **Access**). Copiez **Password** (clé secrète). Le nom de la zone est la clé d'accès.
+  </Step>
+  <Step title="Construisez l'adresse">
+    Format : `https://` + code région + `-s3.storage.bunnycdn.com`. Codes : `de` Francfort, `ny` New York, `uk` Londres, `sg` Singapour, `se` Stockholm, `la` Los Angeles, `jh` Johannesburg, `syd` Sydney.
+  </Step>
+  <Step title="Collez dans Mexerica">
+    Choisissez **Bunny Storage** dans **Connecter mon stockage**, remplissez les champs puis cliquez sur **Tester et enregistrer**.
+  </Step>
+</Steps>
+
+## Que mettre dans chaque champ
+
+| Champ dans l'app | Valeur à coller | Exemple |
+| --- | --- | --- |
+| Nom du bucket | Le nom de la zone | `team-files` |
+| Adresse | L'adresse S3 de la région | `https://de-s3.storage.bunnycdn.com` |
+| Clé d'accès | Le nom de la zone | `team-files` |
+| Clé d'accès secrète | Le mot de passe (Password) de la zone | (le mot de passe copié) |
+
+## En cas de problème
+
+- **Bucket introuvable :** vérifiez que S3 a bien été activé à la création et que le code région est le bon.
+- **Clés refusées :** utilisez le **Password** de la zone (et non la clé de votre compte Bunny).
+
+[Retour à la vue d'ensemble](/fr/storage/overview)

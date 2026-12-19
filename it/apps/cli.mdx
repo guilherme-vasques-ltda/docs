@@ -1,0 +1,19 @@
+---
+title: "Riga di comando (CLI)"
+sidebarTitle: "Riga di comando (CLI)"
+description: "Accedi, chatta, automatizza e gestisci il Vault dal terminale con la CLI mexerica."
+---
+
+La CLI `mexerica` usa la stessa API di Desktop e mobile e offre un'interfaccia TUI a schermo intero.
+
+```sh
+cargo build --release --locked
+(umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
+install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+- **Accesso:** `login`, `login --device`, `bots NAME --token`, `token list | revoke ID`.
+- **TUI:** `mexerica`, `resume [SESSION]`, `team NAME`.
+- **Script (`--json`):** `exec`, `conversations`, `triggers`, `agents`, `bots`, `model`, `stop`, `projects`, `files`, `voice`, `transcription`, `private`, `auth`, `vault`, `logout`.
+- **Motori locali:** `"$MEXERICA_CLI" agent` (servizio `mexerica-agent.service` su Linux o LaunchAgent `computer.mexerica.agent` su macOS).

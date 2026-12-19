@@ -1,0 +1,48 @@
+---
+title: "Sécurité et permissions"
+sidebarTitle: "Sécurité et permissions"
+description: "Authentification, 2FA et Passkeys, rôles d'équipe, approbations, Vault, Incognito E2E, notes scellées et confidentialité."
+---
+
+Mexerica empile des couches de sécurité claires pour que vous gardiez la main sur vos identifiants, connexions et actions externes des Bots.
+
+## Authentification, 2FA et Passkeys
+
+- **OTP par e-mail :** code à 6 chiffres valable **10 minutes** (renvoi après 60 s, max 5 essais, 10/jour par e-mail, 30/heure par IP). Sert à l'inscription et à la connexion.
+- **Google, Apple et OIDC :** les nouvelles inscriptions Google sont ouvertes à `@gmail.com` / `@googlemail.com` ; les autres domaines passent d'abord par l'OTP e-mail et peuvent lier Google dans **Paramètres → Sécurité**.
+- **Double authentification (2FA TOTP) :** application d'authentification standard à 6 chiffres / 30 s + **10 codes de récupération** à usage unique.
+- **Passkeys :** jusqu'à **10 Passkeys** par compte sur Desktop et iOS officiels. **Nécessite le 2FA (TOTP) activé d'abord** — les Passkeys jouent le rôle d'un second facteur supplémentaire.
+- **Sessions et appareils connectés :** les tokens expirent après **14 jours d'inactivité** ou **30 jours maximum**. Révoquez un appareil ou déconnectez tous les autres depuis **Appareils connectés**.
+
+## Rôles, approbations et déclencheurs sûrs
+
+- **Rôles d'équipe :** **Administrateur** (membres, connecteurs, webhooks, MCP personnalisés, moteurs), **Éditeur** (Bots, tâches, projets, Skills, mémoires, déclencheurs) et **Lecteur** (conversations et lecture seule).
+- **Accès connecteurs par Bot :** chaque nouveau Bot démarre **sans connexion externe** ; réglez chaque connecteur sur **Rien**, **Personnalisé** ou **Tout**.
+- **Mode approbation (défaut) vs Accès complet :** les actions sensibles attendent votre accord dans la **Boîte de réception**. Les tâches déléguées par Berga n'héritent jamais de l'Accès complet.
+- **Déclencheurs créés par des Bots :** démarrent toujours **DÉSACTIVÉS (brouillon)**.
+
+## Chiffrement de bout en bout : Vault, Incognito et notes scellées
+
+- **Vault :** secrets chiffrés de bout en bout uniquement pour vos appareils confirmés (le serveur ne lit jamais les valeurs ; les sorties affichent `[vault:NAME]`). Au moins un appareil personnel confirmé doit rester lecteur. Voir [Vault](/fr/areas/vault).
+- **Incognito :** chat texte seul chiffré de bout en bout entre votre appareil et l'ordinateur du Bot — zéro outil, hors historique, jamais en mémoire. Voir [Incognito](/fr/bots/incognito).
+- **Notes privées de projet (« Moi uniquement ») :** chiffrées de bout en bout via Vault (contrairement aux **Notes** personnelles stockées sans E2E).
+
+<Accordion title="Détails techniques de cryptographie">
+  - **Vault :** clés **X25519** par appareil (clé privée dans le trousseau du système), enveloppe **HPKE (RFC 9180)** et contenu **AES-256-GCM** (max **64 Kio** par élément ; les noms ne sont pas chiffrés).
+  - **Incognito :** clé symétrique de 32 octets par conversation enveloppée avec **HPKE**.
+  - **Notes privées de projet (« Moi uniquement ») :** chiffrées en **`A256GCM`** via les clés du Vault.
+</Accordion>
+
+## Confidentialité, télémétrie et suppression
+
+- **Confidentialité (`Paramètres → Confidentialité`) :** **« Envoyer les rapports de plantage et données d'usage »**, **DÉSACTIVÉ par défaut (opt-in)**, et **Mode présentation**, qui masque e-mails, adresses IP, clés, tokens et montants lors d'un partage d'écran (voir [Desktop](/fr/apps/desktop)).
+- **Signalement dans le chat :** masque automatiquement secrets évidents et identifiants personnels avant affichage du brouillon.
+- **Export et suppression :** les administrateurs peuvent exporter l'équipe en ZIP (hors identifiants, sessions et fichiers) ; la suppression de compte/équipe suit un délai de 30 jours. Voir la [politique de confidentialité](https://www.mexerica.app/privacy).
+
+## Licence et signalement de vulnérabilités
+
+- Le code source de Mexerica Power est sous licence **Apache-2.0** ; les visuels suivent `brand/LICENCA-DA-ARTE.md`. Les contributions exigent la signature **DCO 1.1**.
+
+<Warning>
+  Vous avez trouvé une faille de sécurité ? **N'ouvrez pas d'issue publique.** Suivez `SECURITY.md` dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) pour la signaler en privé.
+</Warning>

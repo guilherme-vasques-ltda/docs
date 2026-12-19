@@ -1,0 +1,59 @@
+---
+title: "Vault"
+sidebarTitle: "Vault"
+description: "Gardez vos secrets chiffrés sur vos appareils, partagez-les avec vos Bots et récupérez ou retirez un appareil du Vault."
+---
+
+Le **Vault** conserve vos secrets — tokens, clés API, mots de passe — chiffrés sur vos propres appareils. Le serveur stocke uniquement des données chiffrées et ne peut jamais ouvrir un élément. Les Bots utilisent un élément par son nom, et la valeur apparaît masquée sous la forme `[vault:NAME]`.
+
+Le Vault se trouve dans **Paramètres → Vault**.
+
+## Ajouter un appareil
+
+1. Ouvrez **Paramètres → Vault** sur l'ordinateur.
+2. Cliquez sur **Ajouter cet ordinateur**.
+3. Le premier appareil est approuvé immédiatement. Les suivants attendent validation : ouvrez le Vault sur un appareil déjà approuvé, vérifiez que les deux codes correspondent et approuvez.
+4. Lorsque vous retirez un appareil, les autres cessent de lui faire confiance. En cas de perte ou de vol, fermez aussi ses sessions dans **Appareils connectés**.
+
+## Mot de passe du Vault
+
+Dans **Paramètres → Vault**, créez un **mot de passe du Vault** pour l'ouvrir sur un nouvel appareil sans dépendre d'un autre appareil.
+
+- Choisissez un mot de passe connu de vous seul ou une clé générée (plus sûre) à conserver dans un gestionnaire de mots de passe ou sur papier. Le serveur ne voit jamais le mot de passe ni la clé.
+- Sur un nouvel appareil, saisissez le mot de passe du Vault pour l'ouvrir.
+- Vous pouvez le modifier. S'il a pu être vu, changez-le et retirez tout appareil inconnu.
+
+## Éléments
+
+Dans **Éléments**, donnez un nom et une valeur au secret et choisissez avec qui le partager.
+
+- La valeur est chiffrée sur cet ordinateur avant tout envoi.
+- Enregistrer un élément du même nom remplace sa valeur.
+- Utilisez **Afficher** et **Masquer** pour vérifier une valeur.
+- **Supprimer** retire l'élément de tous les appareils de façon définitive.
+- Un secret envoyé directement dans le chat est vu par l'IA. Enregistrez-le plutôt dans le Vault et demandez au Bot de l'utiliser par son nom.
+
+## Utilisation avec Bots et moteurs
+
+- Les Bots doivent avoir accès à l'élément sur l'ordinateur où ils tournent.
+- Le moteur Claude Code peut se connecter avec un token du Vault : il lit l'élément à chaque démarrage. Utilisez **Ajouter au Vault…** puis choisissez-le dans la liste.
+- L'IA appelle la valeur par nom ; les sorties d'outils affichent `[vault:NAME]` au lieu du secret.
+
+## Depuis la CLI
+
+```bash
+mexerica vault enroll                  # ajoute l'ordinateur au Vault
+mexerica vault devices                 # liste les appareils
+mexerica vault list                    # liste les éléments
+mexerica vault set                    # enregistre une valeur lue sur stdin
+mexerica vault get NAME                # affiche un élément
+mexerica vault rm NAME                 # supprime un élément
+```
+
+## En cas de perte d'appareils
+
+Si un appareil est retiré du Vault, les anciens éléments restent stockés mais ne s'y ouvrent plus : rajoutez l'appareil pour réutiliser le Vault dessus.
+
+<Warning>
+  Sans aucun appareil dans le Vault et sans mot de passe du Vault, les anciens éléments ne peuvent pas être récupérés. Conservez le mot de passe ou la clé générée en lieu sûr.
+</Warning>
