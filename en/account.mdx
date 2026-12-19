@@ -1,7 +1,7 @@
 ---
 title: "Account and sign-in"
 sidebarTitle: "Account and sign-in"
-description: "Sign in to Mexerica with an email code or Google, manage signed-in devices, and protect your account with two-factor authentication and passkeys."
+description: "Sign in to Mexerica with an email code or Google, manage signed-in devices, and protect your account with two-step verification and passkeys."
 ---
 
 Your Mexerica account gives you access to your teams, Bots, and connectors on Desktop, mobile, web, and the CLI.
@@ -32,7 +32,7 @@ On Desktop, use **Add account** in the account menu in the sidebar to sign in wi
 
 ## Sign-in methods
 
-In **Settings** > **Privacy and security** > **Authentication**, you see every way you can sign in to your account:
+In **Settings** > **Privacy and security** > **Security**, the **Sign-in methods** block shows every way you can sign in to your account:
 
 - **Email code:** always available. The code is sent to the account's email.
 - Each sign-in method the server offers, such as Google, Apple, or an OIDC provider, marked **Connected** or **Not connected**.
@@ -41,7 +41,7 @@ In **Settings** > **Privacy and security** > **Authentication**, you see every w
 
 <Steps>
   <Step title="Click Connect">
-    In **Authentication**, click **Connect** next to the sign-in method. The app opens your browser.
+    In **Sign-in methods**, click **Connect** next to the sign-in method. The app opens your browser.
   </Step>
 
   <Step title="Sign in with the provider">
@@ -55,7 +55,7 @@ In **Settings** > **Privacy and security** > **Authentication**, you see every w
 
 ### Remove a sign-in method
 
-Click **Remove** next to a connected sign-in method and confirm. You can connect it again whenever you want.
+Open the menu next to a connected sign-in method (**More for**, followed by its name), choose **Remove**, and confirm. You can connect it again whenever you want.
 
 - Removing a sign-in method needs a recent sign-in. If you signed in more than 10 minutes ago, the app asks you to sign out and sign in again.
 - The server does not let you remove the last way you have to sign in to the account.
@@ -69,13 +69,13 @@ In **Settings** > **Privacy and security** > **Signed-in devices**, you see wher
 
 When someone signs in to your account from an IP address your sessions have not used before, Mexerica sends an alert email with the time, the IP, and an approximate location.
 
-## Two-factor authentication
+## Two-step verification
 
-Two-factor authentication is optional and set per account. When it is on, every sign-in also asks for a code from your authenticator app.
+Two-step verification is optional and set per account. When it is on, every sign-in also asks for a code from your authenticator app or a recovery code.
 
 <Steps>
   <Step title="Turn it on">
-    Open **Settings** > **Privacy and security** > **Authentication** and, in the **Two-factor authentication** block, click **Turn on**. For your security, this needs a sign-in from the last 10 minutes.
+    Open **Settings** > **Privacy and security** > **Security** and turn on the **Two-step verification** switch. For your security, this needs a sign-in from the last 10 minutes.
   </Step>
 
   <Step title="Scan the QR code">
@@ -83,7 +83,7 @@ Two-factor authentication is optional and set per account. When it is on, every 
   </Step>
 
   <Step title="Confirm the code">
-    Enter the 6-digit code your authenticator app shows.
+    Enter the 6-digit code your authenticator app shows and click **Turn on**.
   </Step>
 
   <Step title="Save your recovery codes">
@@ -91,12 +91,12 @@ Two-factor authentication is optional and set per account. When it is on, every 
   </Step>
 </Steps>
 
-If the server cannot store the authenticator secret, **Turn on** is disabled and the app shows "Two-factor authentication is not available on this server. Tell whoever manages it.". In your authenticator app, the account is named Mexerica (`Mexerica:<your email>`), and accounts set up earlier keep their old name and keep working.
+If the server cannot store the authenticator secret, the **Two-step verification** switch is disabled and the app shows "Two-factor authentication is not available on this server. Tell whoever manages it.". On a server that does not have this feature yet, the app shows "Two-factor authentication isn't available on this server yet.". In your authenticator app, the account is named Mexerica (`Mexerica:<your email>`), and accounts set up earlier keep their old name and keep working.
 
-With two-factor authentication on, some sensitive actions need a recent sign-in or code, such as connecting a credential or tool, creating a CLI token, changing a member's role, and deleting a team or the account.
+With two-step verification on, some sensitive actions need a recent sign-in or code, such as connecting a credential or tool, creating a CLI token, changing a member's role, and deleting a team or the account.
 
 If you lose both your authenticator and your recovery codes, contact support.
 
 ### Passkeys
 
-After you turn on two-factor authentication, you can add passkeys in **Settings** > **Privacy and security** > **Authentication** with **Add a passkey**. You then confirm sign-in with Touch ID, Windows Hello, or a security key instead of typing a code.
+After you turn on two-step verification, you can add passkeys in the **Passkeys** block of **Settings** > **Privacy and security** > **Security**, with **Add a passkey**. You then confirm sign-in with Touch ID, Windows Hello, or a security key instead of typing a code.
