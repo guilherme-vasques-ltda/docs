@@ -1,30 +1,40 @@
 ---
-title: "Canais e GitHub"
+title: "Canais, GitHub e Mensageria"
 sidebarTitle: "Canais e GitHub"
-description: "Conecte repositórios do GitHub, trabalhe em canais da equipe e entenda como menções e arquivos circulam nas conversas."
+description: "Conecte GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Reuniões, o Grok Bot e menções no X aos seus Bots."
 ---
 
-Além das ferramentas conectadas em **Conectores**, o Mexerica se integra ao fluxo de código da equipe e aos canais internos onde o time conversa.
+Além dos conectores via [Mexerica Plugins](/pt-br/integrations/mexerica-plugins) e servidores MCP, o Mexerica conecta seus Bots ao fluxo de código da equipe e aos canais onde as conversas acontecem.
 
 ## GitHub
 
-Com o **GitHub App do Mexerica** instalado pela administração da equipe, os Bots conseguem trabalhar diretamente nos repositórios e pull requests que a instalação alcança:
+Com o **GitHub App do Mexerica** instalado pela administração da equipe, os Bots trabalham diretamente nos repositórios e pull requests autorizados:
 
-- clonar e inspecionar repositórios autorizados;
-- abrir e atualizar pull requests, responder comentários de revisão e acompanhar o estado das verificações;
-- consultar issues e histórico de commits ao lado da conversa no Desktop.
+- clonar e inspecionar repositórios em [Projetos](/pt-br/areas/projects);
+- abrir e atualizar pull requests, responder revisões e acompanhar checks;
+- revisar diffs e mesclar PRs no Desktop usando seu login local da CLI (`gh auth login`).
 
-Você controla na instalação do GitHub App exatamente quais repositórios ficam visíveis para a equipe. O GitHub App também pode acordar um Bot em eventos de pull request e verificações, conforme os eventos escolhidos na instalação. Veja como usar repositórios em um Projeto na página de Projetos.
+## Canais internos e mensageria externa
 
-## Canais internos da equipe
+- **Canais internos da equipe:** salas dentro do Mexerica com colegas e vários Bots, com histórico compartilhado, anexos, menções na Caixa de entrada e controle por papel (**Administrador**, **Editor**, **Leitor**).
+- **Slack, Discord, Telegram e Lark (Feishu):** conecte em **Conectores** (categoria Comunicação) para trazer conversas da equipe ou responder em canais externos conforme as permissões liberadas Bot por Bot.
+- **WhatsApp por Bot:** conecte um número dedicado a um Bot com aprovação antes de enviar e limites de ritmo — veja o guia completo em [WhatsApp](/pt-br/integrations/whatsapp).
+- **Reuniões (Recall.ai):** envie um bot para transcrever e resumir reuniões de vídeo — veja [Reuniões](/pt-br/integrations/meetings).
 
-Dentro do próprio Mexerica, você pode criar canais com colegas e vários Bots ao mesmo tempo:
+## Grok Bot
 
-- Pessoas e Bots veem o mesmo histórico e as mesmas chamadas de ferramentas.
-- Menções dirigidas a você aparecem na **Caixa de entrada**.
-- Arquivos e imagens enviados ficam no histórico do canal; você pode anexar arquivos, imagens e áudio.
-- Membros do canal e permissões seguem os papéis da equipe: administradores gerenciam a equipe, editores criam e operam, leitores acompanham.
+Conecte o seu **Grok Bot** original a uma conversa do Mexerica. Ele continua rodando no Grok, com as ferramentas e a conta dele; o Mexerica só leva a conversa até ele. Disponível no Desktop.
+
+1. Em **+** (nova conversa), escolha **Conectar Bot externo**. A conversa abre direto na página **Conexão com o Grok**, com o passo a passo.
+2. Clique em **Abrir o Grok** e vá em **Connect apps → Add a custom connector**.
+3. Escolha **Remote HTTPS** e cole o endereço (botão **Copiar endereço**).
+4. Em **Headers**, escreva `Authorization` no nome e cole o valor mostrado na página. Ele aparece só logo depois de conectar: cole só no Grok, nunca numa conversa. Para pegar outro, desconecte e conecte de novo.
+5. Salve. Mande sua mensagem no Mexerica e depois diga ao Grok: **"veja minhas mensagens no Mexerica"** (botão **Copiar frase**).
+
+A resposta volta para a mesma conversa, com o nome da conexão. Cada mensagem espera o Grok por até 30 minutos, e a conexão vale por 24 horas; depois, conecte de novo.
+
+No topo da conversa e na página, o estado aparece em palavras: **Falta conectar no Grok**, **Conectado — esperando o Grok buscar sua mensagem**, **Último contato do Grok** ou **A conexão expirou — conecte de novo**. Ao desconectar, remova o conector no Grok também.
 
 ## Menções no X pela extensão
 
-Com a [extensão Mexerica para Chrome](/pt-br/apps/chrome) instalada e conectada, alguém pode responder a um post no X mencionando `@mexericabot`: a extensão manda o post e a conversa acima para o painel lateral e o bot faz o que foi pedido. A resposta é publicada por você no X; a extensão não publica nada por você.
+Com a [extensão Mexerica para Chrome](/pt-br/apps/chrome) instalada (opção ligável nas configurações), mencionar `@mexericabot` em `x.com`/`twitter.com` envia o contexto da thread para o painel lateral para o Bot redigir a resposta — você publica manualmente no X; a extensão nunca posta sozinha.
