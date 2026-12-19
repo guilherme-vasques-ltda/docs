@@ -51,12 +51,24 @@ The connection uses a **personal key**: a code Calendly makes for you (Calendly 
 
 - You can connect up to **10 Calendly accounts**, each with a name you choose ("Calendly", "Calendly 2").
 - Every account starts with **no Bot allowed**. Each Bot shows **Can use** or **Cannot use**. When you allow a Bot, you choose:
-  - **Read**: only looks things up (sees your meetings and open times).
-  - **Custom**: you tick the actions, for example **Read** and **Create** (create single-use booking links).
+  - **Read**: only looks things up (sees your meetings, guests and open times).
+  - **Custom**: you tick the actions. **Create** books meetings and makes single-use links; **Edit** moves meetings and marks who did not show up; **Delete** cancels meetings.
   - **Everything**: allows every action, new ones included.
 
   **Custom** and **Everything** always ask for confirmation.
 - An allowed Bot uses Calendly in any of your conversations and automations, only with what you ticked.
+
+## What the Bot does on your Calendly
+
+- **Book** (with Create): the Bot books a meeting on an open time of one of your event types, for the guest you name. Calendly sends the guest the invitation, and the Bot tells you what it booked, with whom and when.
+- **Reschedule** (with Edit): when you already chose the new time, the Bot books it and then cancels the old one. The guest gets a cancellation e-mail and a new invitation. To let the guest pick the time, ask the Bot to send them their reschedule link.
+- **Mark a no-show** (with Edit): the Bot marks, or unmarks, a guest who did not show up.
+- **Cancel** (with Delete): the Bot cancels the meeting for every guest, with the reason you give. Calendly e-mails the guests, and there is no undo.
+- **Share**: the Bot sends your booking link, a single-use link or a reschedule link in the chat or wherever you ask.
+
+<Note>
+  On Calendly's free plan, the Bot can book up to **5 meetings a day** per account. Past the limit, nothing is booked and the Bot offers a single-use link instead.
+</Note>
 - If the key belongs to a Calendly organization administrator, Mexerica still uses only **your** calendar.
 
 ## Booking notices
