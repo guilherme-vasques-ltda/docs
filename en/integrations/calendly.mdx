@@ -1,0 +1,77 @@
+---
+title: "Calendly"
+sidebarTitle: "Calendly"
+description: "Connect your Calendly with a personal key, see your meetings in Mexerica and choose what each Bot may do."
+---
+
+Mexerica connects straight to **your** Calendly. You see your meetings, get a notice when someone books, cancels or reschedules, and choose, Bot by Bot, who may use the account and for what.
+
+<Info>
+  Calendly is in **Connectors → Calendars → Calendly**. It is on by default; the server administrator can turn it off.
+</Info>
+
+## How to get your Calendly key
+
+The connection uses a **personal key**: a code Calendly makes for you (Calendly calls it a *personal access token*). You create it once and paste it into Mexerica.
+
+<Steps>
+  <Step title="Open Calendly's keys page">
+    In Mexerica, click **Open Calendly** on the Calendly page. Or sign in to Calendly and go to **Integrations → API and webhooks**.
+  </Step>
+  <Step title="Create a new key">
+    Under **Personal access tokens**, generate a new key and give it a name you will recognize, such as "Mexerica".
+  </Step>
+  <Step title="Tick the permissions">
+    Tick the permissions the Mexerica page lists:
+
+    | What Mexerica does | Name in Calendly |
+    | --- | --- |
+    | See your account | `users:read` |
+    | See your event types and open times | `event_types:read` |
+    | See your meetings | `scheduled_events:read` |
+    | Book and cancel meetings | `scheduled_events:write` |
+    | Create single-use links | `scheduling_links:write` |
+    | Tell Mexerica when someone books or cancels | `webhooks:write` |
+
+    If one is missing, Mexerica still connects. The account card says what Mexerica cannot do without it and shows **Open Calendly**: create a new key with everything ticked and click **Paste a new key**.
+  </Step>
+  <Step title="Copy the key">
+    Calendly shows the key **only once**. Copy it right away.
+  </Step>
+  <Step title="Paste it into Mexerica">
+    Go back to Mexerica, paste the key and click **Connect**. Mexerica checks the key with Calendly before the account appears.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the key like a password: do not send it in a message or paste it anywhere else. Mexerica stores it encrypted on the server and never shows it again; the screen shows only its last 4 characters. Bots never receive it.
+</Warning>
+
+## Accounts and Bots
+
+- You can connect up to **10 Calendly accounts**, each with a name you choose ("Calendly", "Calendly 2").
+- Every account starts with **no Bot allowed**. Each Bot shows **Can use** or **Cannot use**. When you allow a Bot, you choose:
+  - **Read**: only looks things up (sees your meetings and open times).
+  - **Custom**: you tick the actions, for example **Read** and **Create** (create single-use booking links).
+  - **Everything**: allows every action, new ones included.
+
+  **Custom** and **Everything** always ask for confirmation.
+- An allowed Bot uses Calendly in any of your conversations and automations, only with what you ticked.
+- If the key belongs to a Calendly organization administrator, Mexerica still uses only **your** calendar.
+
+## Booking notices
+
+When someone books, cancels or reschedules on your Calendly, your phone and computer get a notice with the guest's first name, the meeting and its time. A reschedule becomes a single notice with the old and new time.
+
+- Each account has three switches, all on at first: **New bookings**, **Cancellations** and **Rescheduled meetings**.
+- Cancellations you make yourself do not notify you.
+- Notices need the "Tell Mexerica when someone books or cancels" permission and a server Calendly can reach. If something gets in the way, the account card says why.
+
+## Replacing or deleting the key
+
+- If Calendly stops accepting the key, the card shows **Paste a new key**. Create another in Calendly and paste it in the same place: the account stays the same.
+- **Disconnect** deletes the key in Mexerica right away. The key still exists in Calendly until you delete it there, under **Integrations → API and webhooks**.
+
+## Other ways to use Calendly
+
+Calendly is also in **Mexerica Plugins**. Only the connection on this page shows your meetings in Mexerica and lets you choose what each Bot may do.

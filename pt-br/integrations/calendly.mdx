@@ -1,0 +1,77 @@
+---
+title: "Calendly"
+sidebarTitle: "Calendly"
+description: "Conecte o seu Calendly com uma chave pessoal, veja suas reuniões no Mexerica e escolha o que cada Bot pode fazer."
+---
+
+O Mexerica se conecta direto ao **seu** Calendly. Você vê suas reuniões, recebe avisos quando alguém agenda, cancela ou remarca, e escolhe, Bot por Bot, quem pode usar a conta e para quê.
+
+<Info>
+  O Calendly fica em **Conectores → Agendas → Calendly**. Ele vem ligado; o administrador do servidor pode desligar.
+</Info>
+
+## Como conseguir a chave do Calendly
+
+A conexão usa uma **chave pessoal**: um código que o próprio Calendly gera para você (lá ela se chama *personal access token*). Você cria a chave uma vez e cola no Mexerica.
+
+<Steps>
+  <Step title="Abra a página de chaves do Calendly">
+    No Mexerica, clique em **Abrir o Calendly** na página do Calendly. Ou entre no Calendly e vá em **Integrações → API e webhooks**.
+  </Step>
+  <Step title="Crie uma chave nova">
+    Em **Personal access tokens**, clique para gerar uma chave nova e dê um nome fácil de reconhecer, por exemplo "Mexerica".
+  </Step>
+  <Step title="Marque as permissões">
+    Marque as permissões que a página do Mexerica lista:
+
+    | O que o Mexerica faz | Nome no Calendly |
+    | --- | --- |
+    | Ver a sua conta | `users:read` |
+    | Ver seus tipos de evento e horários livres | `event_types:read` |
+    | Ver suas reuniões | `scheduled_events:read` |
+    | Agendar e cancelar reuniões | `scheduled_events:write` |
+    | Criar links de uso único | `scheduling_links:write` |
+    | Avisar o Mexerica quando alguém agenda ou cancela | `webhooks:write` |
+
+    Se faltar uma, o Mexerica conecta mesmo assim. O cartão da conta diz o que o Mexerica não consegue fazer sem ela e traz o botão **Abrir o Calendly**: crie uma chave nova com tudo marcado e clique em **Colar uma chave nova**.
+  </Step>
+  <Step title="Copie a chave">
+    O Calendly mostra a chave **uma vez só**. Copie na hora.
+  </Step>
+  <Step title="Cole no Mexerica">
+    Volte ao Mexerica, cole a chave no campo e clique em **Conectar**. O Mexerica confere a chave com o Calendly antes de mostrar a conta.
+  </Step>
+</Steps>
+
+<Warning>
+  Trate a chave como uma senha: não mande por mensagem nem cole em outro lugar. O Mexerica guarda a chave cifrada no servidor e nunca mostra de novo; na tela aparecem só os 4 últimos caracteres. Os Bots nunca recebem a chave.
+</Warning>
+
+## Contas e Bots
+
+- Você pode conectar até **10 contas** do Calendly, cada uma com um nome que você escolhe ("Calendly", "Calendly 2").
+- Toda conta começa **sem nenhum Bot**. Cada Bot aparece como **Pode usar** ou **Não pode usar**. Ao ligar um Bot, você escolhe:
+  - **Ler**: só consulta (vê suas reuniões e horários livres).
+  - **Personalizar**: você marca as ações, por exemplo **Ler** e **Criar** (criar links de agendamento de uso único).
+  - **Tudo**: libera todas as ações, inclusive as que vierem depois.
+
+  **Personalizar** e **Tudo** sempre pedem confirmação.
+- Um Bot liberado usa o Calendly em qualquer conversa sua e nas suas automações, só com o que você marcou.
+- Se a chave da conta for de um administrador de uma organização no Calendly, o Mexerica continua usando só a **sua** agenda.
+
+## Avisos de agendamento
+
+Quando alguém agenda, cancela ou remarca no seu Calendly, o seu celular e o seu computador recebem um aviso com o primeiro nome do convidado, a reunião e o horário. Uma remarcação vira um aviso só, com o horário antigo e o novo.
+
+- Cada conta tem três chaves, todas ligadas no começo: **Novos agendamentos**, **Cancelamentos** e **Reuniões remarcadas**.
+- Cancelamentos feitos por você não geram aviso.
+- Os avisos precisam da permissão "Avisar o Mexerica quando alguém agenda ou cancela" e de um servidor que o Calendly consiga alcançar. Se algo impedir, o cartão da conta diz o motivo.
+
+## Trocar ou apagar a chave
+
+- Se o Calendly deixar de aceitar a chave, o cartão mostra **Colar uma chave nova**. Crie outra no Calendly e cole no mesmo lugar: a conta continua a mesma.
+- **Desconectar** apaga a chave no Mexerica na hora. A chave continua existindo no Calendly até você apagar lá, em **Integrações → API e webhooks**.
+
+## Outras formas de usar o Calendly
+
+O Calendly também está nos **Mexerica Plugins**. A conexão desta página é a única que mostra suas reuniões no Mexerica e deixa você escolher o que cada Bot pode fazer.
