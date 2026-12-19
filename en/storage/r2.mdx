@@ -1,0 +1,51 @@
+---
+title: "Cloudflare R2"
+sidebarTitle: "Cloudflare R2"
+description: "Create a Cloudflare R2 bucket and a key for it only, and connect it to Mexerica."
+---
+
+R2 charges no fee when your files are downloaded, which is good for many files that are opened often. You need a Cloudflare account with R2 turned on (R2 asks for a card on file, even within the free tier).
+
+<Steps>
+  <Step title="Create the bucket">
+    1. Sign in to the Cloudflare dashboard at [dash.cloudflare.com](https://dash.cloudflare.com).
+    2. In the menu, open **R2 Object Storage** and click **Create bucket**.
+    3. Give it a name, like `team-files` (only lowercase letters, numbers and dashes). Leave the location on automatic and click **Create bucket**.
+  </Step>
+  <Step title="Create a key for this bucket only">
+    1. On the **R2 Object Storage** page, click **Manage API tokens** (it may show as **API Tokens**), then **Create API token** (or **Create Account API token**).
+    2. Under **Permissions**, choose **Object Read & Write**.
+    3. Under **Specify bucket(s)**, choose **Apply to specific buckets only** and select your bucket.
+    4. Click **Create API Token**.
+  </Step>
+  <Step title="Copy the values">
+    The next screen shows the values **only once**. Copy them now:
+    - **Access Key ID**
+    - **Secret Access Key**
+    - The address under **Use jurisdiction-specific endpoints for S3 clients**, like `https://<account-id>.r2.cloudflarestorage.com`.
+  </Step>
+  <Step title="Paste into Mexerica">
+    In **Connect my storage**, pick **Cloudflare R2** and fill in the fields using the table below. Then click **Test and save**.
+  </Step>
+</Steps>
+
+## What goes in each field
+
+| Field in the app | What to paste | Example |
+| --- | --- | --- |
+| Bucket name | The bucket's name | `team-files` |
+| Address | The S3 address, **without** the bucket name at the end | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| Access key | Access Key ID | `a1b2c3d4e5…` |
+| Secret access key | Secret Access Key | (the secret you copied) |
+
+<Tip>
+  The address also shows under **R2 → your bucket → Settings**, in **S3 API**. If it ends with `/<bucket-name>`, remove that part before pasting.
+</Tip>
+
+## If something goes wrong
+
+- **Bucket not found:** check the bucket name and that the address is from the same account.
+- **Keys refused:** copy both keys again, without spaces. If you lost the secret, create another token.
+- **No access to this bucket:** the token needs **Object Read & Write** and must include this bucket.
+
+[Back to the overview](/en/storage/overview)
