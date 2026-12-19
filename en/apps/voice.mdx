@@ -1,28 +1,37 @@
 ---
-title: "Voice, Live Call and Mamute"
+title: "Voice, Live and Mamute"
 sidebarTitle: "Voice & Mamute"
-description: "Dictate messages, hold live voice conversations with Berga or your Bots, and transcribe long audio/video files with Mamute."
+description: "Dictate messages, hold live voice conversations with Berga or your Bots, and transcribe received audio and video with Mamute or Deepgram."
 ---
 
-Mexerica combines **real-time voice calls**, **dictation**, **text-to-speech (TTS)**, and **media transcription (Mamute)** under **Settings → Voice**.
+Mexerica brings together **dictation**, **text-to-speech (TTS)**, **live voice**, and **transcription of received audio and video** under **Settings → Voice**.
 
-## Dictation and Text-to-Speech (BYOK)
+<Note>
+  Voice features (dictation, text-to-speech, **Live** voice, **Gemini Live**, and spoken Berga actions) start **disabled by default on the server**. Under **Settings → Voice**, you only see the options enabled by your server administrator.
+</Note>
 
-Bring your own API keys to speak to your Bots and listen to replies:
+## Dictation and Text-to-Speech (your own key)
 
-- **Speech-to-text (STT):** supports providers such as **OpenAI**, **Google (Gemini)**, and **xAI (Grok)** depending on server configuration.
+When enabled on the server, bring your own API keys to speak to your Bots and listen to replies:
+
+- **Speech-to-text (STT):** supports providers such as **OpenAI**, **Google (Gemini)**, and **xAI (Grok)** depending on what the server offers.
 - **Text-to-speech (TTS):** supports **ElevenLabs**, **Google**, and **xAI (Grok)** (OpenAI TTS is disabled by default).
 - **ElevenLabs tools:** when connected, authorized tasks can generate audio directly.
 
-## Live Call and Berga by voice
+## Live voice and Berga by voice
 
-- **Live Call:** continuous low-latency voice chat (including **Gemini Live** after accepting the provider terms).
-- **Berga by voice:** check status on your tasks (read-only overview omitting sensitive IDs/titles) and, when enabled on the server, delegate work with **spoken confirmation**.
-- **Drive mode:** pre-authorized **15, 30, or 60-minute** hands-free window (up to 12 Bots, requires recent sign-in) for coordinating Berga without looking at the screen.
+- **Live:** continuous low-latency voice conversation (including **Gemini Live**, when enabled on the server and after accepting the provider terms).
+- **Berga by voice:** check status on your tasks (read-only overview omitting sensitive IDs and titles) and, when spoken actions are enabled on the server, delegate work with **spoken confirmation**.
+- **Hands-free voice window:** pre-authorized **15, 30, or 60-minute** session (up to 12 Bots, requires recent sign-in) for coordinating Berga by voice without looking at the screen.
 
-## Mamute (Audio & video transcription and translation)
+## Media transcription (Mamute and Deepgram)
 
-**Mamute** is Mexerica's built-in tool for transcribing and translating long audio and video recordings — available in Desktop and via the CLI (`mexerica transcription`).
+Transcription turns audio and video received by a Bot (such as **WhatsApp** voice notes) into text alongside the message, and can also be turned on as a per-Bot transcription tool (off by default).
 
-- Accepts local audio and video files and outputs clean transcripts with optional translation.
-- Voice messages received on **WhatsApp** can also be transcribed automatically and stored sealed inside the received message.
+- **Mamute (standard provider):** can use the minutes included by the server or your own access key.
+- **Deepgram:** available with your own Deepgram key; keeps audio only while transcribing, and Mexerica asks it not to use your audio to improve its service.
+- **From the CLI:** run `mexerica transcription status` to inspect what the server offers and your monthly minutes, and `mexerica transcription key set | test | remove` to manage your own key (the CLI does not transcribe local files directly).
+
+<Note>
+  **Mamute privacy:** Mamute keeps the audio and the text for **7 days** and deletes them automatically; they cannot be deleted sooner.
+</Note>

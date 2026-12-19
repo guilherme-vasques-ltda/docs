@@ -4,26 +4,26 @@ sidebarTitle: "WhatsApp"
 description: "Connect a dedicated WhatsApp number to a Bot with cautious defaults, approval before sending, and reply rate limits."
 ---
 
-Mexerica lets you connect a **WhatsApp** number directly to a specific Bot using the WhatsApp bridge component (installed on demand from **Plugins** on Desktop or hosted on the server).
+Mexerica lets you connect a **WhatsApp** number directly to a specific Bot using the WhatsApp bridge (installed on demand from **Plugins** on Desktop or hosted on the server).
 
 <Warning>
-  This integration uses an unofficial Baileys-based bridge (GPL-3.0) — it is **not** the official Meta/WhatsApp Business API. Use a **dedicated phone number** for your Bot and review the risk notice before pairing.
+  This connection uses WhatsApp Web through an unofficial client — it is **not** an official WhatsApp product. WhatsApp may limit or block the number. Always use a **dedicated number** you can afford to lose and review the risk notice before pairing.
 </Warning>
 
-## Execution modes
+## Where the connection runs
 
-- **Host mode (on the Bot's computer):** installed from Desktop's **Plugins** page. The WhatsApp session and inbox remain **local and sealed** on your computer; the server receives only minimal wake notices with an HMAC-protected chat key.
-- **Server mode:** the bridge talks to the backend, which stores the session encrypted at rest with **AES-256-GCM**.
+- **On the Bot's computer (Desktop default):** installed from Desktop's **Plugins** page. The WhatsApp session and inbox stay **local and sealed** on your computer; the server receives only minimal wake notices with an anonymized chat identifier.
+- **On the server:** the connection runs alongside the server, which stores the session encrypted at rest.
 
 ## Pairing and cautious defaults
 
 Pair via **QR code** or **pairing code**. Every connected Bot starts with conservative defaults:
 
-- **Wake mode:** `on-demand` (options: on-demand, each message, or interval from 15 to 1,440 min, default 60 min).
-- **Power:** `view` (read-only), optionally expandable to direct replies or group replies.
-- **Send mode:** `ask` (asks for your approval in Inbox before sending; only sends automatically if you opt into `auto`).
-- **Inbox retention:** 7, **30 (default)**, or 90 days. Imported message history is only exposed to Bot tools if you explicitly enable history reading.
-- **Audio/video transcription:** when enabled, transcripts are stored sealed alongside the received message.
+- **When the Bot wakes:** **Only when asked in the chat** (default), **On each new message**, or **At a fixed interval** (15 to 1,440 min, default 60 min).
+- **What the Bot may do:** **Only read** (default), **Reply in direct chats**, or **Reply in direct chats and groups**.
+- **Sending:** **Ask before sending** (default, waiting for your OK in Inbox) or **Send on its own**.
+- **Inbox retention:** 7, **30 (default)**, or 90 days. Older messages imported from the phone are only exposed to the Bot if you enable history reading.
+- **Audio and video transcription:** when enabled, received audio and video are transcribed and stored sealed alongside the message.
 
 ## Outbound reply limits
 

@@ -8,18 +8,18 @@ As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recor
 
 ## Tipos de gatilho
 
-- **Por horário (agenda):** executa o Bot em horários recorrentes com expressão cron e fuso horário (por exemplo, revisar pull requests pela manhã ou conferir tarefas atrasadas).
-- **Por webhook (`POST /webhooks/:triggerId`):** acorda o Bot quando um serviço externo envia uma requisição HTTP autenticada pelo segredo (`X-Webhook-Secret` ou `?secret=`, com suporte também à assinatura AWS SNS).
-- **Por evento de conta conectada (Composio):** suporta **5 eventos**:
+- **Por horário (agenda):** executa o Bot nos dias e horários que você definir, no seu fuso horário (por exemplo, revisar pendências toda manhã ou conferir tarefas atrasadas).
+- **Por webhook:** acorda o Bot quando um serviço externo chama o endereço exclusivo do gatilho usando o segredo gerado na configuração (com suporte também a notificações assinadas do AWS SNS).
+- **Por evento de conta conectada:** suporta **5 eventos** vindos das suas contas conectadas:
   - **Gmail:** nova mensagem recebida.
   - **Google Agenda:** evento criado, atualizado, cancelado ou prestes a começar.
 
 ## Filtros, ritmo e segurança
 
-- **Gatilhos criados por Bots nascem desligados (rascunho):** um Bot pode preparar um gatilho como rascunho (`draft`), mas **nunca consegue ligá-lo sozinho** — somente uma pessoa pode revisar e ativar.
-- **Pausa automática por falha:** após **5 falhas consecutivas**, o servidor pausa o gatilho automaticamente para evitar loops de erro.
-- **Controle de frequência (`minIntervalSeconds`):** agrupa enxurradas de até **20 entregas** dentro da janela configurada (retornando HTTP 429 quando excedido).
-- **Filtros de conteúdo (`payloadFilters`):** filtra eventos com regras `in` e `notIn`, além de suportar expiração (`expiresAt`), deduplicação (`dedupeKey`) e escolha de modo de credencial (`credentialMode`).
+- **Gatilhos criados por Bots nascem desligados (rascunho):** um Bot pode preparar um gatilho como rascunho, mas **nunca consegue ligá-lo sozinho** — somente uma pessoa pode revisar e ativar.
+- **Pausa automática por falha:** após **5 falhas consecutivas**, o servidor pausa o gatilho automaticamente para evitar repetições de erro.
+- **Controle de frequência:** quando chegam vários eventos em sequência, o Mexerica agrupa enxurradas de até **20 entregas** dentro do intervalo mínimo configurado e segura excessos temporariamente.
+- **Filtros, validade e deduplicação:** na configuração do gatilho você pode filtrar eventos por remetente ou conteúdo, ignorar entregas repetidas, definir data de expiração e escolher quais credenciais ficam liberadas para aquela execução.
 - **Lembrete simples:** um lembrete sem Bot apenas publica a mensagem na conversa no horário marcado, sem acionar modelo de IA.
 
 ## Calendário de automações

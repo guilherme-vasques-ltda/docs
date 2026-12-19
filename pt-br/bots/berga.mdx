@@ -6,7 +6,7 @@ description: "Converse com o Berga (CEO da sua equipe), crie especialistas no ch
 
 O **Berga** é o CEO e coordenador da sua equipe de Bots. Ele fica fixo no topo da lista **Bots** no Mexerica Desktop, em uma conversa privada por pessoa e por equipe.
 
-Por padrão no servidor (`MEXERICA_BERGA_FULL_ACCESS` ativo), o Berga consegue tanto **resolver tarefas diretas com ferramentas** quanto **delegar etapas para especialistas** (os seus Bots) e consolidar o resultado para você. Ele também consulta o manual oficial integrado do Mexerica (`docs.mexerica.app` e referências embutidas) para responder dúvidas sobre o aplicativo com precisão. Em servidores configurados no modo somente-coordenador, o Berga atua exclusivamente delegando para especialistas e sem acesso direto a computador ou arquivos.
+Por padrão no servidor, o Berga consegue tanto **resolver tarefas diretas com ferramentas** quanto **delegar etapas para especialistas** (os seus Bots) e consolidar o resultado para você. Ele também consulta o manual oficial integrado do Mexerica (`docs.mexerica.app` e referências embutidas) para responder dúvidas sobre o aplicativo com precisão. Em servidores configurados no modo somente-coordenador, o Berga atua exclusivamente delegando para especialistas e sem acesso direto a computador ou arquivos.
 
 Trocar de equipe troca o histórico do Berga, os especialistas, as regras e as permissões. Um Bot comum que se chame Berga continua independente.
 
@@ -42,8 +42,8 @@ Depois de **5 aprovações manuais consecutivas** do mesmo repasse privado em at
 Em **Tarefas paradas**, o Berga monitora tarefas privadas suas paradas há mais de 3 minutos (sem execução ativa, fila nem pergunta aberta; tarefas compartilhadas ou em Acesso total ficam de fora):
 
 - **Verificar agora** gera propostas na Torre (**Resposta sugerida** ou **Precisa da sua decisão**) sem enviar nada sozinho.
-- **Agenda:** verificações automáticas a cada **15, 30, 60 ou 120 minutos** (1 a 24 verificações/dia, padrão **8**), respeitando horário de silêncio e modo Foco.
-- **Respostas automáticas limitadas:** após aceite explícito, permite até **1 a 10 envios/dia** (padrão **3**), com espera de **15 a 360 min** por tarefa (padrão **60 min**), bloqueando após **3 cutucões consecutivos** sem resposta humana. Envia apenas uma mensagem curta e fixa do servidor (até 280 caracteres), nunca texto gerado pela IA.
+- **Agenda:** verificações automáticas a cada **15, 30 (padrão), 60 ou 120 minutos** (1 a 24 verificações/dia, padrão **8**), respeitando horário de silêncio e modo Foco.
+- **Respostas automáticas limitadas:** após aceite explícito, permite até **1 a 10 envios/dia** (padrão **3**), com espera por tarefa escolhida entre **15, 30, 60 (padrão), 120 ou 360 min**, bloqueando após **3 cutucões consecutivos** sem resposta humana. Envia apenas uma mensagem curta e fixa do servidor (até 280 caracteres), nunca texto gerado pela IA.
 - **Regras operacionais:** sugestões geradas das suas mensagens privadas dos últimos 30 dias com citações e link **Abrir tarefa**; máximo de **12 regras ativas** por pessoa e equipe.
 
 ## Modo Diretor, Avisos e Foco
@@ -51,7 +51,7 @@ Em **Tarefas paradas**, o Berga monitora tarefas privadas suas paradas há mais 
 O **Modo Diretor** vem ligado em **Só me contar** (sem agir sozinho) e acorda a cada **60 minutos** (ajustável de 5 minutos a 1 dia ou desligável), mesmo com o app fechado.
 
 - **Filtro sem modelo:** primeiro checa em código quais tarefas visíveis na Torre ficaram paradas há ≥ 3 min com atividade nos últimos 7 dias; se nada mudou, nenhum modelo é chamado.
-- **Limites do Diretor:** até **48 acordadas com modelo/dia** (padrão **12**), até **10 avisos/dia** (padrão **3**), até **30 lições** (de tarefa, projeto ou gerais), modelo próprio com até **3 reservas** e freio automático ao passar de 80% ou 90% do uso diário.
+- **Limites do Diretor:** até **48 acordadas com modelo/dia** (padrão **12**), até **10 avisos/dia** (padrão **3**), até **30 lições** (de tarefa, projeto ou gerais), modelo próprio com até **3 reservas** e freio automático ao passar de **80% no plano grátis** ou **90% nos planos pagos** do uso diário.
 - **Ações na Torre:** **Olhar todas as tarefas de novo** ignora a memória do Diretor uma vez; **Reiniciar conversa** apaga essa memória.
 - **Avisos, silêncio e Foco:** fontes de aviso começam desligadas até você ativar; o silêncio padrão vai das **22h às 8h** (`America/Sao_Paulo`), com resumo diário sem IA (cadência progressiva de 1, 1, 2, 4 e 7 dias). O **Modo Foco** segura avisos comuns e deixa passar apenas alertas urgentes (como reunião começando em ≤ 4 minutos).
 

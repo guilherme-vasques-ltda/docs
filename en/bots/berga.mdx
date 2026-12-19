@@ -6,7 +6,7 @@ description: "Chat with Berga (your team's CEO), approve specialists inline, mon
 
 **Berga** is the CEO and coordinator of your Bot team. It stays pinned at the top of **Bots** in Mexerica Desktop in a private conversation per person and per team.
 
-By default on the server (`MEXERICA_BERGA_FULL_ACCESS` enabled), Berga can both **handle direct tasks with tools** and **delegate multi-step work to specialists** (your Bots) while bringing the consolidated result back to you. It also reads Mexerica's built-in product manual and `docs.mexerica.app` so it can answer product questions accurately. On servers configured in coordinator-only mode, Berga delegates exclusively to specialists without direct computer or file access.
+By default on the server, Berga can both **handle direct tasks with tools** and **delegate multi-step work to specialists** (your Bots) while bringing the consolidated result back to you. It also reads Mexerica's built-in product manual and `docs.mexerica.app` so it can answer product questions accurately. On servers configured in coordinator-only mode, Berga delegates exclusively to specialists without direct computer or file access.
 
 Switching teams switches Berga's history, specialists, rules, and permissions. A regular Bot named Berga remains independent.
 
@@ -42,8 +42,8 @@ After **5 consecutive manual approvals** of the same private handoff within 30 d
 Under **Stalled tasks**, Berga watches your private tasks idle for more than 3 minutes (excluding active runs, queued turns, open questions, shared tasks, and Full-access tasks):
 
 - **Check now** creates Tower proposals (**Suggested reply** or **Needs your decision**) without sending anything on its own.
-- **Schedule:** automatic checks every **15, 30, 60, or 120 minutes** (1–24 checks/day, default **8**), respecting quiet hours and Focus mode.
-- **Limited automatic replies:** after explicit consent, allows **1–10 sends/day** (default **3**) with a **15–360 min** per-task cooldown (default **60 min**), stopping after **3 consecutive nudges** without a human reply. Sends only a fixed safe server message (up to 280 chars), never AI-written text.
+- **Schedule:** automatic checks every **15, 30 (default), 60, or 120 minutes** (1–24 checks/day, default **8**), respecting quiet hours and Focus mode.
+- **Limited automatic replies:** after explicit consent, allows **1–10 sends/day** (default **3**) with a per-task cooldown chosen from **15, 30, 60 (default), 120, or 360 min**, stopping after **3 consecutive nudges** without a human reply. Sends only a fixed safe server message (up to 280 chars), never AI-written text.
 - **Operational rules:** suggested from your private messages over the last 30 days with citations and an **Open task** link; max **12 active rules** per person and team.
 
 ## Director mode, Notices and Focus
@@ -51,7 +51,7 @@ Under **Stalled tasks**, Berga watches your private tasks idle for more than 3 m
 **Director mode** defaults to **Just tell me** (never acts on its own) and wakes every **60 minutes** (configurable from 5 minutes to 1 day, or off), even with the app closed.
 
 - **Code-first filter:** checks visible Tower tasks idle ≥ 3 min with activity in the last 7 days; if nothing changed, no model call is made.
-- **Director limits:** up to **48 model wakes/day** (default **12**), up to **10 notices/day** (default **3**), up to **30 lessons** (task, project, or general), dedicated model choice with up to **3 fallbacks**, and an automatic brake at 80% or 90% daily AI usage.
+- **Director limits:** up to **48 model wakes/day** (default **12**), up to **10 notices/day** (default **3**), up to **30 lessons** (task, project, or general), dedicated model choice with up to **3 fallbacks**, and an automatic brake at **80% on the free plan** or **90% on paid plans** of daily AI usage.
 - **Tower actions:** **Look at all tasks again** bypasses Director memory once; **Restart conversation** clears that memory.
 - **Notices, quiet hours and Focus:** notice sources start off until enabled; default quiet hours are **22:00–08:00** (`America/Sao_Paulo`), with a non-AI daily digest (progressive cadence 1, 1, 2, 4, 7 days). **Focus mode** holds ordinary notices and lets urgent alerts through (such as a meeting starting in ≤ 4 minutes).
 

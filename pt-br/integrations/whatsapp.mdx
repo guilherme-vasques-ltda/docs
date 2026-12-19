@@ -7,23 +7,23 @@ description: "Conecte um número de WhatsApp diretamente a um Bot, com controle 
 O Mexerica permite ligar um número de **WhatsApp** a um Bot específico através da ponte de WhatsApp (instalada sob demanda em **Plugins** no Desktop ou via servidor).
 
 <Warning>
-  A integração usa uma ponte não oficial (baseada em Baileys, licença GPL-3.0) — **não** é a API oficial da Meta/WhatsApp. Por segurança, use sempre um **número dedicado** para o Bot e aceite o aviso de risco antes de parear.
+  Esta conexão usa o WhatsApp Web por meio de um cliente não oficial — **não** é um produto oficial do WhatsApp. O WhatsApp pode limitar ou bloquear o número. Use sempre um **número dedicado** que você possa arriscar e aceite o aviso de risco antes de parear.
 </Warning>
 
-## Modos de execução
+## Onde a conexão roda
 
-- **Modo host (no computador do Bot):** instalado pela página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e seladas** no seu computador; o servidor recebe apenas avisos mínimos com identificador anonimizado do chat.
-- **Modo servidor:** a ponte se conecta ao backend, que guarda a sessão cifrada em repouso com **AES-256-GCM**.
+- **No computador do Bot (padrão no Desktop):** instalada pela página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e protegidas** no seu computador; o servidor recebe apenas avisos mínimos com identificador anonimizado do chat.
+- **No servidor:** a conexão roda junto ao servidor, que guarda a sessão criptografada em repouso.
 
 ## Pareamento e padrões seguros
 
 O pareamento pode ser feito por **QR code** ou **código de pareamento**. Todo Bot conectado começa com configurações conservadoras:
 
-- **Quando acordar:** `sob demanda` (opções: sob demanda, a cada mensagem ou por intervalo de 15 a 1.440 min, padrão 60 min).
-- **Alcance:** `somente leitura` (`view`), podendo ser ampliado para responder conversas individuais ou grupos.
-- **Modo de envio:** `perguntar antes` (`ask`), exigindo seu OK na Caixa de entrada antes de enviar respostas — só envia automaticamente se você mudar para `auto`.
-- **Retenção da caixa:** 7, **30 (padrão)** ou 90 dias. Histórico importado só fica visível às ferramentas do Bot se você ativar a leitura de histórico.
-- **Transcrição de áudio e vídeo:** quando ativada, a transcrição é salva selada diretamente na própria mensagem recebida.
+- **Quando o Bot acorda:** **Só quando chamado no chat** (padrão), **A cada nova mensagem** ou **Em um intervalo fixo** (de 15 a 1.440 min, padrão 60 min).
+- **O que o Bot pode fazer:** **Só ler** (padrão), **Responder em conversas individuais** ou **Responder em conversas individuais e grupos**.
+- **Envio:** **Perguntar antes de enviar** (padrão, aguardando seu OK na Caixa de entrada) ou **Enviar sozinho**.
+- **Retenção da caixa:** 7, **30 (padrão)** ou 90 dias. Mensagens importadas do celular só ficam visíveis ao Bot se você ligar a opção de leitura de histórico.
+- **Transcrição de áudio e vídeo:** quando ativada, áudios e vídeos recebidos são transcritos e salvos selados na própria mensagem.
 
 ## Limites de ritmo de envio
 

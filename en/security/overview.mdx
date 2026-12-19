@@ -23,9 +23,15 @@ Mexerica layers security clearly so you keep direct control over credentials, co
 
 ## End-to-end encryption: Vault, Incognito and Sealed notes
 
-- **Vault:** per-device **X25519** keys (private key stays in OS keychain), **HPKE (RFC 9180)** wrapping, and **AES-256-GCM** payloads (max **64 KiB**/item). Item names are not encrypted; tool outputs show `[vault:NAME]`. An item can never be granted solely to Bots/Boxes — at least one confirmed personal device must remain a reader. See [Vault](/en/areas/vault).
-- **Incognito:** text-only side chat end-to-end encrypted with **HPKE** between your device and the Bot's computer — zero tools, outside history, never enters Memory. See [Incognito](/en/bots/incognito).
-- **Project Private Notes (“Only me”):** end-to-end encrypted with **`A256GCM`** via Vault (unlike Personal **Notes**, which are server-stored without E2E).
+- **Vault:** stores secrets and keys end-to-end encrypted solely for your confirmed devices (the server never reads the values; tool outputs show `[vault:NAME]`). An item can never be granted solely to Bots or Boxes — at least one confirmed personal device must remain a reader. See [Vault](/en/areas/vault).
+- **Incognito:** text-only side chat end-to-end encrypted between your device and the Bot's computer — zero tools, outside history, never enters Memory. See [Incognito](/en/bots/incognito).
+- **Project Private Notes (“Only me”):** end-to-end encrypted via Vault (unlike Personal **Notes**, which are server-stored without end-to-end encryption).
+
+<Accordion title="Technical cryptography details">
+  - **Vault:** per-device **X25519** keys (private key stored in the OS keychain), **HPKE (RFC 9180)** key wrapping, and **AES-256-GCM** payloads (max **64 KiB** per item; item names are not encrypted).
+  - **Incognito:** per-conversation 32-byte symmetric key wrapped with **HPKE** for your device and the Bot's computer.
+  - **Project Private Notes (“Only me”):** encrypted with **`A256GCM`** via Vault keys.
+</Accordion>
 
 ## Privacy, telemetry and deletion
 

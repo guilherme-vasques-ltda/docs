@@ -23,9 +23,15 @@ O Mexerica organiza a segurança em camadas claras para que você mantenha contr
 
 ## Criptografia ponta a ponta: Cofre, Incógnito e Notas seladas
 
-- **Cofre:** chaves **X25519** por aparelho (chave privada no chaveiro do sistema), embrulho **HPKE (RFC 9180)** e payload **AES-256-GCM** (máx. **64 KiB**/item). Os nomes dos itens não são cifrados; nas saídas das ferramentas aparece `[vault:NAME]`. Um item nunca pode ficar acessível apenas para Bots/Boxes — sempre há pelo menos um aparelho pessoal confirmado. Veja [Cofre](/pt-br/areas/vault).
-- **Incógnito:** conversa paralela de texto puro cifrada ponta a ponta com **HPKE** entre seu aparelho e o computador do Bot — zero ferramentas, fora do histórico e fora da memória. Veja [Incógnito](/pt-br/bots/incognito).
-- **Notas privadas de Projeto (“Só eu”):** cifradas ponta a ponta com **`A256GCM`** via Cofre (diferente de **Notas** nas Áreas pessoais, que ficam no servidor sem E2E).
+- **Cofre:** guarda segredos e chaves cifrados de ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; nas saídas das ferramentas aparece `[vault:NOME]`). Um item nunca pode ficar acessível apenas para Bots ou Boxes — sempre há pelo menos um aparelho pessoal confirmado. Veja [Cofre](/pt-br/areas/vault).
+- **Incógnito:** conversa paralela somente em texto cifrada ponta a ponta entre seu aparelho e o computador do Bot — zero ferramentas, fora do histórico e fora da memória. Veja [Incógnito](/pt-br/bots/incognito).
+- **Notas privadas de Projeto (“Só eu”):** cifradas ponta a ponta via Cofre (diferente de **Notas** nas Áreas pessoais, que ficam no servidor sem criptografia ponta a ponta).
+
+<Accordion title="Detalhes técnicos de criptografia">
+  - **Cofre:** chaves **X25519** por dispositivo (chave privada no chaveiro do sistema operacional), embrulho **HPKE (RFC 9180)** e conteúdo cifrado com **AES-256-GCM** (máximo de **64 KiB** por item; nomes de itens não são cifrados).
+  - **Incógnito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e para o computador do Bot.
+  - **Notas privadas de Projeto (“Só eu”):** conteúdo cifrado com **`A256GCM`** usando as chaves do Cofre.
+</Accordion>
 
 ## Privacidade, telemetria e exclusão
 

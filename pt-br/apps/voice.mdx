@@ -1,28 +1,37 @@
 ---
-title: "Voz, Chamada ao vivo e Mamute"
+title: "Voz, Ao vivo e Mamute"
 sidebarTitle: "Voz e Mamute"
-description: "Dite mensagens, converse por voz ao vivo com o Berga ou seus Bots e transcreva arquivos longos de áudio e vídeo com o Mamute."
+description: "Dite mensagens, converse por voz ao vivo com o Berga ou seus Bots e transcreva áudios e vídeos recebidos com Mamute ou Deepgram."
 ---
 
-O Mexerica reúne recursos de **voz em tempo real**, **ditado**, **leitura em voz alta (TTS)** e **transcrição de arquivos de mídia (Mamute)** em **Configurações → Voz**.
+O Mexerica reúne **ditado**, **leitura em voz alta (TTS)**, **voz ao vivo** e **transcrição de áudios e vídeos recebidos** em **Configurações → Voz**.
 
-## Ditado e leitura em voz alta (BYOK)
+<Note>
+  Os recursos de voz (ditado, leitura em voz alta, modo **Ao vivo**, **Gemini Live** e ações do Berga por voz) vêm **desligados por padrão no servidor**. Na tela **Configurações → Voz** aparecem apenas as opções habilitadas pelo administrador do seu servidor.
+</Note>
 
-Você pode conectar suas próprias chaves de API para falar com os Bots e ouvir respostas:
+## Ditado e leitura em voz alta (chave própria)
 
-- **Fala para texto (STT):** suporte a provedores como **OpenAI**, **Google (Gemini)** e **xAI (Grok)** conforme configuração do servidor.
+Quando habilitados no servidor, você pode conectar suas próprias chaves de API para falar com os Bots e ouvir respostas:
+
+- **Fala para texto (STT):** suporte a provedores como **OpenAI**, **Google (Gemini)** e **xAI (Grok)** conforme o que o servidor oferece.
 - **Texto para fala (TTS):** suporte a **ElevenLabs**, **Google** e **xAI (Grok)** (o TTS da OpenAI fica desativado por padrão).
-- **Ferramentas ElevenLabs:** quando conectadas, permitem sintetizar áudio diretamente em tarefas autorizadas.
+- **Ferramentas ElevenLabs:** quando conectadas, permitem gerar áudio diretamente em tarefas autorizadas.
 
-## Chamada ao vivo e Berga por voz
+## Ao vivo e Berga por voz
 
-- **Chamada ao vivo (`Live Call`):** conversa contínua por voz com baixa latência (incluindo suporte a **Gemini Live** mediante aceite dos termos do provedor).
-- **Berga por voz:** permite consultar o andamento das tarefas (leitura rápida sem expor IDs ou dados sensíveis) e, quando habilitado no servidor, delegar ações mediante **confirmação falada**.
-- **Modo direção (`Drive mode`):** janela pré-autorizada de **15, 30 ou 60 minutos** (até 12 Bots, exige login recente) para acompanhar e coordenar o Berga sem precisar olhar a tela.
+- **Ao vivo:** conversa contínua por voz com baixa latência (incluindo **Gemini Live**, quando habilitado no servidor e após aceitar os termos do provedor).
+- **Berga por voz:** permite consultar o andamento das tarefas (leitura rápida sem expor IDs ou dados sensíveis) e, quando o servidor habilita ações por voz, delegar tarefas mediante **confirmação falada**.
+- **Sessão de voz sem olhar a tela:** janela pré-autorizada de **15, 30 ou 60 minutos** (até 12 Bots, exige login recente) para acompanhar e coordenar o Berga por voz.
 
-## Mamute (Transcrição e tradução de áudio e vídeo)
+## Transcrição de mídia (Mamute e Deepgram)
 
-O **Mamute** é a ferramenta integrada para transcrever e traduzir gravações longas de áudio e vídeo — disponível no Desktop (e pela CLI com `mexerica transcription`).
+A transcrição transforma em texto os áudios e vídeos que um Bot recebe (como mensagens de voz no **WhatsApp**), salvando o resultado junto da mensagem, e também pode ser ligada como ferramenta de transcrição por Bot (desligada por padrão).
 
-- Aceita arquivos de áudio e vídeo locais e devolve transcrição limpa com opção de tradução.
-- As gravações de voz do **WhatsApp** também podem ser transcritas automaticamente e salvas seladas na própria mensagem recebida.
+- **Mamute (provedor padrão):** pode usar os minutos incluídos pelo servidor ou a sua própria chave de acesso.
+- **Deepgram:** disponível mediante sua própria chave da Deepgram; guarda o áudio apenas durante a transcrição e o Mexerica pede que não seja usado para melhorar o serviço.
+- **Pela CLI:** use `mexerica transcription status` para ver o que o servidor oferece e seus minutos no mês, e `mexerica transcription key set | test | remove` para gerenciar sua chave própria (a CLI não envia arquivos locais para transcrição).
+
+<Note>
+  **Privacidade da Mamute:** a Mamute guarda o áudio e o texto por **7 dias** e apaga sozinha; não há como apagar antes desse prazo.
+</Note>
