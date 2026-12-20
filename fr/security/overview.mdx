@@ -35,9 +35,20 @@ Mexerica empile des couches de sécurité claires pour que vous gardiez la main 
 
 ## Confidentialité, télémétrie et suppression
 
-- **Confidentialité (`Paramètres → Confidentialité`) :** **« Envoyer les rapports de plantage et données d'usage »**, **DÉSACTIVÉ par défaut (opt-in)**, et **Mode présentation**, qui masque e-mails, adresses IP, clés, tokens et montants lors d'un partage d'écran (voir [Desktop](/fr/apps/desktop)).
-- **Signalement dans le chat :** masque automatiquement secrets évidents et identifiants personnels avant affichage du brouillon.
+- **Confidentialité (`Paramètres → Confidentialité`) :** **« Envoyer les rapports de plantage et les données d’utilisation »**, **DÉSACTIVÉ par défaut (opt-in)**, et **Mode présentation**, qui masque e-mails, adresses IP, clés, tokens et montants lors d'un partage d'écran (voir [Desktop](/fr/apps/desktop)).
 - **Export et suppression :** les administrateurs peuvent exporter l'équipe en ZIP (hors identifiants, sessions et fichiers) ; la suppression de compte/équipe suit un délai de 30 jours. Voir la [politique de confidentialité](https://www.mexerica.app/privacy).
+
+### Données personnelles dans les rapports d’erreur et d’assistance
+
+Avant qu’un rapport de plantage, un rapport d’erreur ou un rapport d’assistance quitte Desktop ou le serveur, Mexerica retire :
+
+- votre nom dans les chemins de dossiers ;
+- les noms d’utilisateur et mots de passe dans les liens ;
+- les paramètres sensibles des liens, comme `token`, `key`, `secret`, `password`, `code` et `signature` ;
+- les en-têtes de sécurité comme `Authorization`, `Cookie` et `Set-Cookie` ;
+- les formats connus de clés et de tokens.
+
+C’est toujours actif et ne demande aucun réglage. Cela ne dépend pas de **« Envoyer les rapports de plantage et les données d’utilisation »**, qui se trouve dans **Paramètres → Confidentialité** et est désactivé par défaut. Sur la carte d’envoi du rapport d’assistance, l’application indique : **« Voici exactement ce qui sera envoyé. Votre nom dans les dossiers, les mots de passe dans les liens et les clés ont déjà été retirés. »** Sur les serveurs plus anciens, la carte garde l’ancien nettoyage et n’affiche pas cette phrase.
 
 ### Suppression du compte
 
