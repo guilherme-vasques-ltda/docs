@@ -1,0 +1,39 @@
+---
+title: "Projetos"
+sidebarTitle: "Projetos"
+description: "Agrupe repositórios GitHub, instruções da equipa, memória partilhada do projeto, notas privadas encriptadas no Vault e conectores por projeto."
+---
+
+Um **Projeto** agrupa os repositórios GitHub de um sistema (cada um no seu branch), instruções da equipa, notas e decisões partilhadas, notas privadas encriptadas com o Vault e conectores específicos do projeto.
+
+## Criar, editar e limites
+
+- **Desktop:** vá a **Tarefas → Adicionar projeto → Projeto GitHub** (ou **Projetos** na barra lateral).
+- **Telemóvel:** vá a **Tarefas → Projetos**.
+
+| Campo | Limite e comportamento |
+| :--- | :--- |
+| **Nome e pasta** | Até **80 caracteres**. Mapeia para `~/Mexerica/<nome>` em cada computador (a pasta fica fixa na criação e não muda se renomear). |
+| **Repositórios GitHub** | Até **20 repositórios** por projeto, cada um com o seu branch validado. |
+| **Instruções do projeto** | Até **8.000 caracteres**, somadas às instruções da equipa e ao `AGENTS.md` de cada repositório. |
+| **Visibilidade** | **Toda a equipa**, **Só eu** ou **Pessoas que eu escolher**. |
+
+## Memória do projeto, Notas privadas (Vault) e Conectores
+
+- **Memória partilhada do projeto:** guarda até **24 notas** (máx. 800 caracteres cada) e **24 decisões** (máx. 500 caracteres cada) com pesquisa híbrida. Credenciais em texto simples são rejeitadas automaticamente.
+- **Notas privadas (“Só eu”):** encriptadas ponta a ponta com **AES-256-GCM (`A256GCM`)** via [Vault](/pt-pt/areas/vault) — o servidor nunca as lê nem indexa. Requer um computador registado no Vault.
+- **Conectores do projeto:** integrações suportadas (como **Sentry** e **PostHog**) podem ser limitadas a um projeto (`organization`, `region`, `projectId`).
+- **Área de Projetos:** agrupamento visual pessoal visível só para si — até **50 grupos** (nomes de 80 caracteres) e **2.000 itens organizados**; itens sem grupo aparecem em **Sem grupo**.
+
+## Na CLI
+
+```bash
+mexerica projects                        # lista projetos visíveis
+mexerica projects "Store API"            # mostra pasta, repositórios, branches e instruções
+mexerica exec --project "Store API" "Run API tests"
+```
+
+## Privacidade
+
+- Nunca coloque segredos em instruções nem na memória partilhada do projeto — use o [Vault](/pt-pt/areas/vault) ou **Notas privadas (“Só eu”)**.
+- Apagar um projeto mantém intactos as tarefas, os Bots e os clones locais existentes.

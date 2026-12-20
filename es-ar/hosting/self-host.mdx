@@ -1,0 +1,39 @@
+---
+title: "Auto-hospedaje"
+sidebarTitle: "Auto-hospedaje"
+description: "Corré el servidor de Mexerica Power en tu propio host Ubuntu con Docker Compose, Redis, Cloudflare Tunnel y backups."
+---
+
+Mexerica Power es open source (Apache-2.0) y podés auto-hospedarlo de punta a punta en infraestructura que controlás vos, sin depender de servidores de terceros.
+
+## Estructura recomendada
+
+El repositorio trae dos capas complementarias:
+
+1. **Base de desarrollo (`deploy/compose/`):** stack completo con Docker Compose.
+2. **Receta de producción (`deploy/mexerica/`):** preparada para una máquina Ubuntu con **contenedores rootless**, **Redis**, perfil de producción y exposición vía **Cloudflare Tunnel**, sin abrir puertos directo a internet.
+
+## Archivos clave en `deploy/mexerica/`
+
+| Archivo | Para qué sirve |
+| :--- | :--- |
+| `docker-compose.override.yml` | Activa perfil de producción, Redis, reinicio tras arranque, mail, conectores y túnel. |
+| `env.exemplo` | Plantilla de variables extra para tu `.env` local (nunca subas el `.env` real). |
+| `cloudflared/config.example.yml` | Plantilla de ruteo de Cloudflare Tunnel sin credenciales. |
+| `producao.md` | Paso a paso para pasar de desarrollo a producción, con pasos de reversión. |
+| `arquivos-r2.md` y `arquivos-r2.sh` | Migración opcional de archivos y Skills entre almacenamiento local y Cloudflare R2. |
+| `backup/README.md` | Rutina de backup cifrado a un bucket compatible con S3 y prueba de restauración. |
+| `README.md` | Resumen de la receta y qué chequear antes de exponer el servidor. |
+
+Las variables de entorno de Mexerica usan el prefijo `MEXERICA_` y están listadas con su descripción en `deploy/mexerica/env.exemplo`.
+
+## Variables esenciales y cuidados
+
+- **URL pública explícita:** `docker-compose.override.yml` pide `MEXERICA_PUBLIC_BACKEND_URL` en `.env` con la URL pública de tu backend (por ejemplo, `https://api.ejemplo.com`).
+- **Clave de cifrado de motores:** al pasar de desarrollo a producción, seguí `producao.md` para conservar la clave; sin la misma clave, las credenciales guardadas quedan ilegibles.
+- **Secretos fuera de Git:** guardá `.env`, la clave de cifrado y las credenciales del túnel solo en tu gestor de secretos y en el servidor.
+- **Funciones opcionales:** Drive y almacenamiento compartido, Vault, conectores y otras funciones dependen de las variables y archivos compose extra descritos en `deploy/mexerica/` y `env.exemplo`. Prendé una función por vez después de revisar qué está activo.
+
+<Warning>
+  La receta base no activa backups por defecto. Antes de guardar datos de producción, configurá `deploy/mexerica/backup/README.md` y hacé una prueba completa de restauración.
+</Warning>

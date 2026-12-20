@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "Créez un bucket privé Backblaze B2 et une Application Key dédiée, puis connectez-le à Mexerica."
+---
+
+Backblaze B2 propose un tarif bas par Go, idéal pour les sauvegardes et les fichiers volumineux.
+
+<Steps>
+  <Step title="Créez le bucket">
+    1. Connectez-vous sur [backblaze.com](https://www.backblaze.com) et ouvrez **B2 Cloud Storage → Buckets**.
+    2. Cliquez sur **Create a Bucket**.
+    3. Donnez un nom unique, ex. `team-files-2026`.
+    4. Laissez **Private** et **Object Lock** désactivé.
+    5. Cliquez sur **Create a Bucket**.
+  </Step>
+  <Step title="Copiez l'adresse">
+    Sur la carte du bucket, copiez **Endpoint** (ex. `s3.us-west-004.backblazeb2.com`) et ajoutez `https://` devant dans l'app.
+  </Step>
+  <Step title="Créez une clé dédiée">
+    1. Ouvrez **Application Keys → Add a New Application Key**.
+    2. Nommez-la `mexerica-files`.
+    3. Choisissez votre bucket sous **Allow access to Bucket(s)** (pas **All**).
+    4. Choisissez **Read and Write** sous **Type of Access**.
+    5. Cliquez sur **Create New Key**. Copiez **keyID** et **applicationKey** (affichés **une seule fois**).
+  </Step>
+  <Step title="Collez dans Mexerica">
+    Choisissez **Backblaze B2** dans **Connecter mon stockage**, remplissez les champs puis cliquez sur **Tester et enregistrer**.
+  </Step>
+</Steps>
+
+## Que mettre dans chaque champ
+
+| Champ dans l'app | Valeur à coller | Exemple |
+| --- | --- | --- |
+| Nom du bucket | Le nom du bucket | `team-files-2026` |
+| Adresse | `https://` + Endpoint du bucket | `https://s3.us-west-004.backblazeb2.com` |
+| Clé d'accès | keyID | `004a1b2c3d4e…` |
+| Clé d'accès secrète | applicationKey | (le secret copié) |
+
+<Note>
+  La **Master Application Key** ne fonctionne pas avec S3. Créez une clé via **Add a New Application Key**.
+</Note>
+
+## En cas de problème
+
+- **Bucket introuvable :** l'adresse doit correspondre exactement à la région du bucket.
+- **Clés refusées :** vérifiez que `keyID` est la clé d'accès et `applicationKey` le secret.
+- **Accès refusé :** la clé doit avoir **Read and Write** sur ce bucket.
+
+[Retour à la vue d'ensemble](/fr/storage/overview)

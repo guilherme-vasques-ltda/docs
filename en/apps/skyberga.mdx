@@ -1,34 +1,62 @@
 ---
 title: "Skyberga"
 sidebarTitle: "Skyberga"
-description: "Show where to click on screen, point at something to ask and, only when you allow it, let Skyberga act on your Mac."
+description: "The Mac screen assistant: it sees, listens, points where to click and acts for you, stopping only at passwords, the Vault and payments."
 ---
 
-**Skyberga** is Mexerica's screen assistant on macOS. It appears as a floating panel (**HUD**) over any application, shows where to click and, if you allow it, acts for you on this Mac. You are always in control.
+**Skyberga** is Mexerica's screen assistant on macOS. It appears as a floating panel (**HUD**) over any application, sees the screen, listens to you, points where to click and acts for you on this Mac. You are always in control.
 
-Skyberga works on macOS only. It lives in **Settings → Computers → Skyberga**.
+Skyberga works on macOS only. It lives in **Settings → Computers → Skyberga** and starts off in every new account until you turn it on.
 
 ## Turn it on
 
 - **Use Skyberga on this Mac** turns on the floating panel and the pointing shortcut.
-- **Allow the modes that act** makes **Background** and **Act** available in each session. Every session starts in **Show me**.
-- In **Protected apps**, you see the always-protected apps that ship with Mexerica and can add your own. In protected apps — and in any password field, in any app — Skyberga does not read the screen, does not point and does not act, in any mode.
+- **Allow the modes that act** is on by default. On, every session starts in **Act**, and you can switch to **Show me** or **Background**. Off, Skyberga only shows.
+- macOS asks for three permissions: **Screen Recording** (to see what you point at; reopen the app after granting it), **Accessibility** (to click and type) and **Microphone** (only for **Live**).
+- Under **Protected apps**, you see the always-protected apps that ship with Mexerica (password managers, System Settings, banking apps and sites, and Mexerica itself) and can add your own. In protected apps Skyberga does not read the screen, point or act.
 
 ## Show me, Background and Act
 
-The panel has three modes, always visible in the footer:
+The panel has three modes, always visible at the bottom:
 
 | Mode | What happens |
 | :--- | :--- |
-| **Show me** (default) | Skyberga only looks at the screen and highlights where to click. It does not click or type. |
-| **Background** | After you turn Background on for that session, it acts in the chosen window without moving your mouse or taking your keyboard. You can keep working elsewhere. |
-| **Act** | After you turn Act on for that session, it may move the mouse and type. |
+| **Act** (default) | Moves the mouse, clicks, types and scrolls for you. |
+| **Background** | Acts in the chosen window without moving your mouse or taking your keyboard. You keep working elsewhere. |
+| **Show me** | Only looks at the screen and shows where to click, with arrows and highlights. It does not click or type. |
 
-- Every session starts in **Show me**; the agent never switches the mode.
-- The first time on each Mac, choosing **Background** or **Act** asks for a confirmation for that mode only; a yes to one mode is not a yes to the other. Going back to **Show me** cancels anything pending immediately.
-- In **Act**, if you move the mouse or type during an action, Skyberga pauses and shows **Resume**. It never resumes on its own.
-- **Esc twice**, from any app, stops everything. That shortcut is fixed.
-- While Skyberga acts, a new action with greater impact asks for approval in a card in the panel, with **Approve once** and **Decline**. With the card focused, **Enter** approves and **Esc** declines; there is no stop button on the card. The card is focused when you bring the keyboard to the panel.
+## It acts without asking, except passwords, the Vault and payments
+
+In **Act** and **Background**, Skyberga acts right away, without asking for approval at each step. It stops and asks you in only three cases, which cannot be turned off:
+
+- **Password field** (and verification code fields);
+- **Vault**;
+- **Payment**: payment and banking sites and apps, and card fields (number, CVV, expiry).
+
+In these cases a card appears with a **Why** line, and you choose **Approve once** or **Decline**. With the card in focus, **Enter** approves and **Esc** declines.
+
+If you move the mouse or use the keyboard during an action, Skyberga pauses and shows **Resume**. It never resumes on its own.
+
+## Skyberga Live
+
+**Live** brings voice and screen into a single session. Skyberga:
+
+- **listens** to you and **talks** back;
+- **sees** the screen and follows the window or app you switch to, without asking again;
+- **points** with an arrow and a short note, such as "click here" (in **Show me** and **Act**);
+- in **Act**, **clicks**, **types** and **scrolls** on a control;
+- uses the **keyboard**: Enter, ⌘A, ⌘C, ⌘V, Delete, ⌘W and ⌘Q (never lock screen, log out or force quit, and never on Mexerica itself);
+- **scrolls** the whole window, **opens or switches apps** and **opens sites** (http and https).
+
+The panel shows the **You**, **Skyberga** and **Now** lines. The **Now** line says what it is doing at that moment, for example "Now: Clicking Send". When something fails, Live says so aloud and the **Now** line shows the reason in plain words. On a protected target (password, Vault or payment), keys, scrolling and opening apps or sites do not ask for approval: Live stops and tells you that part is yours.
+
+You choose Live's voice provider and what goes live (voice only, or voice and screen) in **Settings → Skyberga**, with a spending limit per session. **Block Live mode** turns Live off without affecting chat dictation.
+
+## Stop
+
+- **Stop**, in the panel, ends everything.
+- **Esc twice**, from any app, stops everything at once. This shortcut is fixed.
+- In Live, a single **Esc** only interrupts the speech.
 
 ## Point and Ask
 
@@ -38,7 +66,14 @@ Hold the **Point and Ask** shortcut (default: **Control+Shift**, configurable), 
 - The overlay marks the target; release to send the question to Skyberga.
 - The answer appears in a popup and can be **Copied**, **Pasted into the app** or opened in the **conversation**.
 - In **Background**, the answer is not pasted into the app: use **Copy** or switch to **Act**.
-- In protected apps a shield appears instead of the highlight; it does not read or paste there.
+- In protected apps the shield appears instead of the highlight; it does not read or paste there.
+
+## Skyberga Quick
+
+In **Settings → Skyberga**:
+
+- **Draw on screen** (on): arrows, boxes, cards and ink over the window. Visual only: it never clicks, types or opens links.
+- **Instant commands** (on): clear drawings, pause, stop or cancel without calling a model. In **Act**, it also opens a site or an app, scrolls, switches tabs, zooms, goes back and forward. Other commands go to the AI model you chose.
 
 ## Shortcuts
 
@@ -52,6 +87,6 @@ You can record other shortcuts in **Settings → Computers → Skyberga**. Combi
 
 ## Privacy
 
-- The panel and overlay stay out of capture: what Skyberga sees is only the window it needs to show or annotate.
-- Nothing you typed is sent. In Settings, you choose whether filtered screen labels — button and field names, with personal data and secrets covered before leaving the Mac — may be sent to help decide between similar targets. Without your permission, Skyberga decides only with what this Mac resolves.
-- Skyberga never uses a different origin from the one chosen to make decisions, and an error on its part never authorizes actions Mexerica's policy forbids.
+- The panel and overlay stay out of the capture: what Skyberga sees is only the window it needs to show or annotate.
+- Nothing you typed is sent. In Settings, you choose whether filtered screen labels — button and field names, with personal data and secrets covered before leaving the Mac — can be sent to help decide between similar targets.
+- In Live, the screen goes to the voice provider you chose, and only while Live is on.

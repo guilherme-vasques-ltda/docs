@@ -1,0 +1,59 @@
+---
+title: "Moteurs et ordinateurs"
+sidebarTitle: "Moteurs et ordinateurs"
+description: "Choisissez où tourne un Bot (votre ordinateur, un serveur auto-hébergé ou une Box) et quel moteur IA exécute ses tours."
+---
+
+Dans Mexerica, **ordinateur** et **moteur** sont deux choses distinctes :
+
+- **Ordinateur** est la machine où vivent les fichiers et où tournent les commandes : votre Mac, Windows ou Linux, un serveur à vous ou une **Box** dans le cloud.
+- **Moteur** est l'outil IA installé sur cette machine (Claude Code, Codex et autres) qui exécute les tours du Bot. Dans l'application, il apparaît comme **Moteur pour ce Bot** et dans **Moteurs**.
+
+## Moteurs pris en charge
+
+Mexerica utilise des adaptateurs fonctionnant avec le compte ou les identifiants que vous possédez déjà chez le fournisseur choisi :
+
+| Moteur | Fonctionnement |
+| :--- | :--- |
+| **Claude Code** | Fonctionne via un adaptateur ACP avec votre propre compte Claude. |
+| **Codex** | Fonctionne via un adaptateur ACP avec votre propre compte ChatGPT/OpenAI. |
+| **OpenCode** | Pris en charge en local ou dans les images officielles. |
+| **Grok Build** | Pris en charge en local ou dans les images officielles. |
+| **Antigravity** | Pris en charge en local ou dans les images officielles. |
+| **Hermes** | Disponible dans les images officielles du projet. |
+
+Dans une conversation, choisissez le **modèle** et l'**effort** proposés par le moteur actif. Dans **Connecter votre IA**, reliez des fournisseurs avec votre propre clé ; un même fournisseur peut avoir plusieurs profils numérotés, et un Bot inactif peut changer de profil sans perdre son historique.
+
+### Modèle par défaut pour les nouveaux Bots
+
+Sous la liste dans **Connecter votre IA**, le bloc **Modèle par défaut pour les nouveaux Bots** définit la connexion et le modèle utilisés à la création d'un Bot lorsque personne n'en choisit. Il s'applique à toute l'équipe.
+
+- Choisissez une option **Connexion · Modèle** ou **Aucun par défaut**.
+- Seul un administrateur d'équipe peut le modifier ; les autres membres voient la valeur choisie.
+- Ce réglage s'applique à la création du Bot sur cette connexion. Ensuite, vous changez le modèle dans le chat comme d'habitude.
+
+## Images serveur officielles
+
+Des images multi-architecture (`linux/amd64` et `linux/arm64`) pour serveurs et conteneurs sont publiées sur GitHub Container Registry :
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+Les variantes publiées incluent `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` et `dsh`.
+
+## Ordinateur local, serveur auto-hébergé et Box
+
+- **Ordinateur local :** idéal pour travailler sur des dépôts déjà présents sur votre machine. S'il passe en veille ou s'éteint, le tour se met en pause jusqu'à son retour.
+- **Serveur auto-hébergé :** garde le moteur disponible 24 h/24 pour les tâches longues, les automatisations planifiées et le suivi sur mobile.
+- **Box :** un ordinateur Linux dans le cloud avec son propre bureau qui fait tourner vos Bots et tâches 24 h/24 pendant que votre portable est fermé. Chaque Box partage son bureau avec les personnes autorisées ; une Box en pause ne consomme pas les ressources de l'équipe.
+
+## Changer d'ordinateur ou de moteur
+
+Vous pouvez déplacer une conversation d'un ordinateur ou d'un moteur à un autre. L'historique suit ; les fichiers du répertoire de travail de l'ancienne machine peuvent y rester.
+
+Quand un moteur n'a plus de quota, est hors ligne ou échoue, ses conversations peuvent basculer vers le moteur alternatif choisi dans les paramètres, puis vers sa sauvegarde. L'historique suit toujours ; les fichiers restent où ils étaient.
+
+<Tip>
+  Si l'équipe n'a aucun ordinateur connecté lors de la création d'un Bot, l'application vous invite à connecter un moteur en ligne avant de commencer.
+</Tip>

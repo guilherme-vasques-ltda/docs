@@ -1,13 +1,13 @@
 ---
 title: "Railway"
 sidebarTitle: "Railway"
-description: "Deploy Mexerica on Railway with the repository's Infrastructure as Code templates: a data project and a separate runtime project."
+description: "Deploy Mexerica on Railway with the repository's Infrastructure as Code templates: a data project and a separate engine project."
 ---
 
 The `deploy/railway/` directory contains two [Railway Infrastructure as Code](https://docs.railway.com/infrastructure-as-code) specifications, with no Redis:
 
 - `.railway/railway.ts`: backend, authenticated single-node MongoDB replica set and RustFS, with persistent data volumes.
-- `.railway/runtime.ts`: one Claude Code runtime in a **different project**. It joins your team as a computer with `nuphos agent --join` and exposes no port or domain.
+- `.railway/runtime.ts`: one Claude Code engine in a **different project**. It joins your team as a computer with `nuphos agent --join` and exposes no port or domain.
 
 ## Deploy the data project
 
@@ -67,7 +67,7 @@ railway ssh --service backend -- nuphos-admin bootstrap --email <email> --team <
 
 The other `nuphos-admin` commands are in [Kubernetes with Helm](/en/hosting/kubernetes#first-user-and-team).
 
-## Deploy the runtime project
+## Deploy the engine project
 
 Use a **separate shell and Railway project**, with no shared database, storage, email or backend administrative credentials. The separation also keeps the agent out of the data project's private network.
 
@@ -92,11 +92,11 @@ Use a **separate shell and Railway project**, with no shared database, storage, 
    railway config apply --file .railway/runtime.ts
    ```
 
-   Before applying, check that the CLI names the **runtime project**, not the data project.
+   Before applying, check that the CLI names the **engine project**, not the data project.
 
 The Dockerfile source defaults to `guilherme-vasques-ltda/mexerica-power` on `main` and builds from `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. To test a branch or a fork, set `NUPHOS_GITHUB_REPO` and `NUPHOS_GITHUB_BRANCH` in the shell before planning.
 
-The runtime appears under **Settings → Computers** once it starts. Sign in to your Claude account from there. Keep `NUPHOS_JOIN_TOKEN` set: without it, the runtime discards its saved credential and starts unjoined. Keep the home volume when redeploying, because it holds the credential, the Claude login and workspaces.
+The engine appears under **Settings → Computers** once it starts. Sign in to your Claude account from there. Keep `NUPHOS_JOIN_TOKEN` set: without it, the engine discards its saved credential and starts unjoined. Keep the home volume when redeploying, because it holds the credential, the Claude login and workspaces.
 
 ## Limitations
 

@@ -1,0 +1,39 @@
+---
+title: "Projekte"
+sidebarTitle: "Projekte"
+description: "Gruppiere GitHub-Repositories, Team-Anweisungen, geteilte Projekt-Erinnerungen, per Vault verschlüsselte Privatnotizen und projektbezogene Connectors."
+---
+
+Ein **Projekt** bündelt die GitHub-Repositories eines Systems (jeweils auf ihrem Branch), Team-Anweisungen, geteilte Notizen und Entscheidungen, per Vault verschlüsselte Privatnotizen und projektbezogene Connectors.
+
+## Erstellen, Bearbeiten und Grenzen
+
+- **Desktop:** gehe zu **Aufgaben → Projekt hinzufügen → GitHub-Projekt** (oder **Projekte** in der Seitenleiste).
+- **Mobil:** gehe zu **Aufgaben → Projekte**.
+
+| Feld | Grenze & Verhalten |
+| :--- | :--- |
+| **Name & Ordner** | Bis zu **80 Zeichen**. Entspricht `~/Mexerica/<name>` auf jedem Computer (der Ordner wird beim Erstellen festgelegt und ändert sich beim Umbenennen nicht). |
+| **GitHub-Repositories** | Bis zu **20 Repositories** pro Projekt, jeweils mit geprüftem Branch. |
+| **Projektanweisungen** | Bis zu **8.000 Zeichen**, kombiniert mit den Team-Anweisungen und der jeweiligen `AGENTS.md`. |
+| **Sichtbarkeit** | **Gesamtes Team**, **Nur ich** oder **Ausgewählte Personen**. |
+
+## Projekt-Erinnerung, Privatnotizen (Vault) und Connectors
+
+- **Geteilte Projekt-Erinnerung:** speichert bis zu **24 Notizen** (max. 800 Zeichen je Eintrag) und **24 Entscheidungen** (max. 500 Zeichen je Eintrag) mit hybrider Suche. Zugangsdaten im Klartext werden automatisch abgelehnt.
+- **Privatnotizen („Nur ich“):** Ende-zu-Ende verschlüsselt mit **AES-256-GCM (`A256GCM`)** über [Vault](/de/areas/vault) — der Server liest oder indiziert sie niemals. Erfordert einen im Vault registrierten Computer.
+- **Projekt-Connectors:** unterstützte Dienste (wie **Sentry** und **PostHog**) lassen sich direkt an ein Projekt binden (`organization`, `region`, `projectId`).
+- **Projektbereich:** persönliche visuelle Gruppierung, nur für dich sichtbar — bis zu **50 Gruppen** (80 Zeichen pro Name) und **2.000 eingeordnete Einträge**; nicht zugeordnete Einträge stehen unter **Unsortiert**.
+
+## Über die CLI
+
+```bash
+mexerica projects                        # sichtbare Projekte auflisten
+mexerica projects "Store API"            # Ordner, Repos, Branches und Anweisungen anzeigen
+mexerica exec --project "Store API" "Run API tests"
+```
+
+## Datenschutz
+
+- Lege niemals Geheimnisse in Anweisungen oder geteilte Projekt-Erinnerungen — nutze [Vault](/de/areas/vault) oder **Privatnotizen („Nur ich“)**.
+- Das Löschen eines Projekts lässt bestehende Aufgaben, Bots und lokale Klone unberührt.

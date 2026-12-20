@@ -1,0 +1,46 @@
+---
+title: "Bunny Storage"
+sidebarTitle: "Bunny Storage"
+description: "Create a Bunny storage zone with S3 compatibility turned on and connect it to Mexerica with the zone's password."
+---
+
+Bunny is simple and cheap, with servers around the world.
+
+<Warning>
+  **Being tested.** Bunny still lists its S3 access as a preview, and it works only in storage zones created with S3 compatibility turned on. Keep a copy of important files elsewhere.
+</Warning>
+
+<Steps>
+  <Step title="Create the storage zone with S3">
+    1. Sign in at [dash.bunny.net](https://dash.bunny.net) and open **Storage**.
+    2. Click **Add Storage Zone**.
+    3. Give it a name, like `team-files`. On Bunny, this name plays the role of the bucket.
+    4. Turn on **S3 compatibility** and choose the **main region**, like Frankfurt (DE).
+    5. Finish creating it. S3 compatibility cannot be turned on later for an existing zone.
+  </Step>
+  <Step title="Get the zone's password">
+    Open the zone and go to **FTP & API Access** (it may show as **Access**). Copy the **Password**. It is the secret key; the zone's name is the access key.
+  </Step>
+  <Step title="Build the address">
+    The address is `https://` + the region code + `-s3.storage.bunnycdn.com`. Codes: `de` Frankfurt, `ny` New York, `uk` London, `sg` Singapore, `se` Stockholm, `la` Los Angeles, `jh` Johannesburg, `syd` Sydney.
+  </Step>
+  <Step title="Paste into Mexerica">
+    In **Connect my storage**, pick **Bunny Storage** and fill in the fields using the table below. Then click **Test and save**.
+  </Step>
+</Steps>
+
+## What goes in each field
+
+| Field in the app | What to paste | Example |
+| --- | --- | --- |
+| Bucket name | The storage zone's name | `team-files` |
+| Address | The S3 address of the zone's region | `https://de-s3.storage.bunnycdn.com` |
+| Access key | The storage zone's name | `team-files` |
+| Secret access key | The zone's Password | (the password you copied) |
+
+## If something goes wrong
+
+- **Bucket not found:** check that the zone was created with S3 compatibility on and that the region code in the address is the zone's main region.
+- **Keys refused:** use the zone's **Password** (not your Bunny account key) and the zone's name as the access key.
+
+[Back to the overview](/en/storage/overview)

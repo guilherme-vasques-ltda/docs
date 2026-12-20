@@ -1,0 +1,88 @@
+---
+title: "Mój Drive: użyj własnego magazynu"
+sidebarTitle: "Przegląd"
+description: "Trzymaj nowe pliki swoich Botów we własnym buckecie na Cloudflare R2, Amazon S3, Backblaze B2, Bunny lub Mamute Cloud."
+---
+
+Domyślnie pliki, które otrzymują i tworzą Twoje Boty, trafiają do magazynu Mexerica. Dzięki **Podłącz mój magazyn** nowe pliki trafiają do Twojego **bucketu** na własnym koncie w usłudze przechowywania plików. Bucket to „główny folder” usługi, w którym trzymane są pliki.
+
+<Note>
+  Ta opcja pojawia się tylko wtedy, gdy używany serwer Mexerica ją oferuje. Jeśli nie widzisz **Podłącz mój magazyn**, zapytaj osobę prowadzącą Twój serwer.
+</Note>
+
+## Dlaczego warto
+
+- **Twoje pliki zostają na Twoim koncie.** Możesz je przeglądać, pobierać i kopiować prosto w panelu usługi.
+- **Płacisz usłudze bezpośrednio** za zużycie. Miejsce w Twoim buckecie nie wlicza się do limitu Mexerica.
+- **Możesz zrezygnować w każdej chwili.** Odłączenie nic nie usuwa z Twojego bucketu.
+
+## Którą usługę wybrać
+
+| Usługa | Dla kogo | Przewodnik |
+| --- | --- | --- |
+| Cloudflare R2 | Brak opłat za pobieranie plików. Dobre przy wielu często otwieranych plikach. | [Przewodnik R2](/pl/storage/r2) |
+| Amazon S3 | Najpopularniejsza usługa. Dobre, jeśli firma już korzysta z Amazona. | [Przewodnik Amazon S3](/pl/storage/aws-s3) |
+| Backblaze B2 | Niska cena za GB. Dobre do kopii zapasowych i dużych plików. | [Przewodnik Backblaze B2](/pl/storage/backblaze-b2) |
+| Bunny Storage | Proste i tanie, z serwerami na całym świecie. **W testach**: Bunny nadal oznacza swój dostęp S3 jako podgląd (preview). | [Przewodnik Bunny](/pl/storage/bunny) |
+| Mamute Cloud | Tanie dostarczanie plików w dowolne miejsce na infrastrukturze AWS. | [Przewodnik Mamute Cloud](/pl/storage/mamute) |
+
+Jeśli nie masz jeszcze konta nigdzie, **Cloudflare R2** to zwykle najprostszy wybór na start.
+
+<CardGroup cols={2}>
+  <Card title="Cloudflare R2" icon="/images/storage/cloudflare.svg" href="/pl/storage/r2">
+    Utwórz bucket i token API tylko dla niego.
+  </Card>
+  <Card title="Amazon S3" icon="/images/storage/aws.svg" href="/pl/storage/aws-s3">
+    Utwórz bucket, użytkownika IAM i jego klucz dostępu.
+  </Card>
+  <Card title="Backblaze B2" icon="/images/storage/backblaze.svg" href="/pl/storage/backblaze-b2">
+    Utwórz prywatny bucket i Application Key.
+  </Card>
+  <Card title="Bunny Storage" icon="/images/storage/bunny.svg" href="/pl/storage/bunny">
+    Utwórz strefę przechowywania z włączonym S3 i użyj jej hasła.
+  </Card>
+  <Card title="Mamute Cloud" icon="/images/storage/mamute.png" href="/pl/storage/mamute">
+    Utwórz bucket i klucz dostępu.
+  </Card>
+</CardGroup>
+
+## Co kopiujesz do aplikacji
+
+Każda usługa prosi o te same cztery rzeczy. Przewodnik każdej usługi pokazuje, gdzie je znaleźć.
+
+| Pole w aplikacji | Co to jest |
+| --- | --- |
+| **Nazwa bucketu** | Nazwa nadana bucketowi. Tylko małe litery, cyfry, kropki i myślniki. |
+| **Adres** (lub **Region** dla Amazon S3) | Adres S3 usługi zaczynający się od `https://`. Dla Amazon S3 sam region, np. `us-east-1`. |
+| **Klucz dostępu** | Identyfikator klucza, widoczny też jako Access Key ID lub keyID. |
+| **Tajny klucz dostępu** | Sekret klucza, widoczny też jako Secret Access Key, applicationKey lub hasło. Prawie zawsze pokazywany **tylko raz**: skopiuj od razu. |
+
+## Łączenie w aplikacji
+
+<Steps>
+  <Step title="Otwórz stronę">
+    - **Desktop:** **Ustawienia → Pliki i magazyn → Podłącz mój magazyn**.
+    - **iPhone i Android:** w **Plikach** Bota na karcie „Gdzie trafiają nowe pliki” stuknij **Podłącz mój magazyn**.
+  </Step>
+  <Step title="Wybierz usługę">
+    Stuknij kartę usługi. Strona pokaże 3 kroki dla tej usługi i link **Jak zdobyć klucze**, który otwiera odpowiedni przewodnik tutaj.
+  </Step>
+  <Step title="Wypełnij i przetestuj">
+    Wklej nazwę bucketu, adres (lub region), klucz dostępu i tajny klucz, a potem kliknij **Testuj i zapisz**. Mexerica zapisze, odczyta i usunie mały plik testowy w Twoim buckecie przed zapisaniem.
+  </Step>
+</Steps>
+
+Jeśli test się nie powiedzie, komunikat powie, co poprawić: nie znaleziono bucketu, klucze odrzucone, klucz bez dostępu do tego bucketu albo adres niepasujący do wybranej usługi.
+
+## Po połączeniu
+
+- Strona pokazuje używany bucket i tylko końcówkę klucza („Klucz kończący się na 7Q2K”). **Tajny klucz nigdy nie wraca do aplikacji.**
+- **Zmień** zastępuje bucket lub klucze. Tajny klucz trzeba wpisać ponownie.
+- **Odłącz** kieruje nowe pliki z powrotem do magazynu Mexerica. Pliki już zapisane w Twoim buckecie zostają tam i dalej otwierają się w aplikacji. Nic w buckecie nie jest usuwane.
+- Jeśli usługa później odrzuci klucze (np. bo usunąłeś klucz w panelu), aplikacja poinformuje, że bucket trzeba połączyć ponownie.
+
+## Wskazówki bezpieczeństwa
+
+- Utwórz klucz **tylko dla tego bucketu**, z odczytem i zapisem. Nie używaj głównego klucza konta.
+- Trzymaj bucket jako **prywatny**. Mexerica nie potrzebuje dostępu publicznego.
+- Jeśli klucz wycieknie, usuń go w panelu usługi, utwórz nowy i użyj **Zmień** w aplikacji.

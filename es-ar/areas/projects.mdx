@@ -1,0 +1,39 @@
+---
+title: "Proyectos"
+sidebarTitle: "Proyectos"
+description: "Agrupá repositorios de GitHub, instrucciones del equipo, memoria compartida del proyecto, notas privadas cifradas con Vault y conectores por proyecto."
+---
+
+Un **Proyecto** agrupa los repositorios de GitHub de un sistema (cada uno en su rama), instrucciones del equipo, notas y decisiones compartidas, notas privadas cifradas con Vault y conectores propios del proyecto.
+
+## Crear, editar y límites
+
+- **Desktop:** andá a **Tareas → Agregar proyecto → Proyecto de GitHub** (o **Proyectos** en la barra lateral).
+- **Celular:** andá a **Tareas → Proyectos**.
+
+| Campo | Límite y comportamiento |
+| :--- | :--- |
+| **Nombre y carpeta** | Hasta **80 caracteres**. Mapea a `~/Mexerica/<nombre>` en cada computadora (la carpeta queda fija al crearse y no cambia si renombrás). |
+| **Repositorios de GitHub** | Hasta **20 repositorios** por proyecto, cada uno con su rama validada. |
+| **Instrucciones del proyecto** | Hasta **8.000 caracteres**, sumadas a las instrucciones del equipo y al `AGENTS.md` de cada repo. |
+| **Visibilidad** | **Todo el equipo**, **Solo yo** o **Personas que elijo**. |
+
+## Memoria del proyecto, Notas privadas (Vault) y Conectores
+
+- **Memoria compartida del proyecto:** guarda hasta **24 notas** (máx. 800 caracteres cada una) y **24 decisiones** (máx. 500 caracteres cada una) con búsqueda híbrida. Las credenciales en texto plano se rechazan solas.
+- **Notas privadas (“Solo yo”):** cifradas de extremo a extremo con **AES-256-GCM (`A256GCM`)** vía [Vault](/es-ar/areas/vault) — el servidor nunca las lee ni indexa. Requiere una computadora vinculada al Vault.
+- **Conectores del proyecto:** las integraciones compatibles (como **Sentry** y **PostHog**) pueden limitarse a un proyecto (`organization`, `region`, `projectId`).
+- **Área de Proyectos:** agrupación visual personal visible solo para vos — hasta **50 grupos** (nombres de 80 caracteres) y **2.000 ítems**; los que no tienen grupo aparecen en **Sin clasificar**.
+
+## Desde la CLI
+
+```bash
+mexerica projects                        # lista proyectos visibles
+mexerica projects "Store API"            # muestra carpeta, repos, ramas e instrucciones
+mexerica exec --project "Store API" "Run API tests"
+```
+
+## Privacidad
+
+- Nunca pongas secretos en instrucciones ni en la memoria compartida del proyecto — usá [Vault](/es-ar/areas/vault) o **Notas privadas (“Solo yo”)**.
+- Borrar un proyecto deja intactas las tareas, los Bots y los clones locales existentes.

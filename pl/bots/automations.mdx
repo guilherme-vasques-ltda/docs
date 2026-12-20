@@ -1,0 +1,36 @@
+---
+title: "Automatyzacje i wyzwalacze"
+sidebarTitle: "Automatyzacje i wyzwalacze"
+description: "Planuj powtarzalne rutyny, uruchamiaj Boty przez webhooki lub zdarzenia połączonych kont i sprawdzaj wszystko w Kalendarzu automatyzacji."
+---
+
+**Automatyzacje** (**wyzwalacze**) pozwalają Botowi wykonywać zaplanowane rutyny lub reagować na zdarzenia zewnętrzne bez wpisywania promptu za każdym razem. Zarządzaj nimi w widoku automatyzacji i sprawdzaj nadchodzące uruchomienia w **Kalendarzu automatyzacji**.
+
+## Typy wyzwalaczy
+
+- **Harmonogram:** uruchamia Bota w wybrane dni i godziny w Twojej strefie czasowej (np. przeglądanie otwartych spraw każdego ranka lub podsumowanie zaległych zadań).
+- **Webhook:** budzi Bota, gdy zewnętrzna usługa wywoła unikalny adres wyzwalacza z sekretem wygenerowanym przy konfiguracji (obsługuje też podpisane powiadomienia AWS SNS).
+- **Zdarzenia połączonych kont:** obsługuje **5 zdarzeń** z połączonych kont:
+  - **Gmail:** otrzymano nową wiadomość e-mail.
+  - **Kalendarz Google:** utworzono, zaktualizowano, odwołano lub wkrótce zaczyna się wydarzenie.
+
+## Filtrowanie, tempo i bezpieczeństwo
+
+- **Wyzwalacze tworzone przez Bota startują WYŁĄCZONE (szkic):** Bot może przygotować wyzwalacz, ale **nigdy nie może go sam włączyć** — człowiek zawsze musi go sprawdzić i włączyć.
+- **Automatyczna pauza przy powtarzających się błędach:** po **5 kolejnych błędach** serwer automatycznie wstrzymuje wyzwalacz, aby zatrzymać pętle błędów.
+- **Kontrola tempa:** gdy jednocześnie napływa wiele zdarzeń, Mexerica łączy serie do **20 dostarczeń** w ustawionym minimalnym odstępie i chwilowo wstrzymuje nadmiarowy ruch.
+- **Filtry, wygasanie i deduplikacja:** w konfiguracji wyzwalacza możesz filtrować zdarzenia według nadawcy lub treści, pomijać duplikaty, ustawiać datę wygaśnięcia i wybierać, jakich poświadczeń Bot może używać podczas działania.
+- **Zwykłe przypomnienia:** przypomnienie bez Bota po prostu publikuje swój tekst o zaplanowanej porze bez wywoływania modelu AI.
+
+## Kalendarz automatyzacji
+
+Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** (widok miesiąca, tygodnia i dnia), który łączy:
+
+- minione i nadchodzące uruchomienia automatyzacji;
+- nadchodzące sprawdzenia **Loop**;
+- przypomnienia;
+- pozycje z **Moich zadań**, gdy są włączone.
+
+<Note>
+  Dla rutyn, które muszą działać nawet przy zamkniętym laptopie, uruchamiaj Bota na VPS Linux lub w Boxie. Jednorazowe sprawdzenia planowane przez samego Bota opisuje sekcja [Loopy](/pl/bots/loops).
+</Note>

@@ -1,0 +1,39 @@
+---
+title: "Self-hosting"
+sidebarTitle: "Self-hosting"
+description: "Emongu'e servidor Mexerica Power ne Ubuntu host propia-pe Docker Compose, Redis, Cloudflare Tunnel ha respaldo ndive."
+---
+
+Mexerica Power ha'e open source (Apache-2.0) ha ikatu oñemohenda kompleto ne infraestructura propia-pe, odepende'ỹre ambue servidor rehe.
+
+## Diseño oñerekomendáva
+
+Repositorio ome'ẽ mokõi nivel ojoajúva:
+
+1. **Base desarrollo (`deploy/compose/`):** stack Docker Compose kompleto.
+2. **Receta producción (`deploy/mexerica/`):** oñembosako'íva Ubuntu-pe **contenedor rootless**, **Redis**, perfil producción ha acceso **Cloudflare Tunnel** rupive, ojepe'a'ỹre puerto host internet público-pe.
+
+## Archivo tuichavéva `deploy/mexerica/`-pe
+
+| Archivo | Mba'erãpa |
+| :--- | :--- |
+| `docker-compose.override.yml` | Omyendy perfil producción, Redis, reinicio arranque rire, correo, conector ha túnel. |
+| `env.exemplo` | Plantilla variable extra ne `.env` local-pe (araka'eve ani ecomitea `.env` añetegua). |
+| `cloudflared/config.example.yml` | Plantilla ruta Cloudflare Tunnel credencial'ỹre. |
+| `producao.md` | Paso a paso migración desarrollo-gui producción-pe, rollback ndive. |
+| `arquivos-r2.md` ha `arquivos-r2.sh` | Migración opcional archivo ha Skills almacenamiento local ha Cloudflare R2 mbytépe. |
+| `backup/README.md` | Rutina respaldo cifrado bucket compatible S3-pe ha prueba restauración. |
+| `README.md` | Resumen receta ha mba'épa ehechava'erã eipe'a mboyve servidor. |
+
+Variable entorno Mexerica oipuru prefijo `MEXERICA_` ha oĩ descripción ndive `deploy/mexerica/env.exemplo`-pe.
+
+## Variable esencial ha precaución
+
+- **URL pública explícita:** `docker-compose.override.yml` oikotevẽ `MEXERICA_PUBLIC_BACKEND_URL` `.env`-pe ne URL backend pública ndive (ejemplo `https://api.example.com`).
+- **Llave cifrado motor:** rehasávo desarrollo-gui producción-pe, esegi `producao.md` eñongatu hag̃ua llave cifrado motor; llave'ỹre, credencial motor ndaikatúi oñemoñe'ẽ.
+- **Eñongatu secreto Git okápe:** eñongatu `.env`, llave cifrado ha credencial túnel ne gestor secreto ha host-pe añónte.
+- **Función opcional:** Drive ha almacenamiento compartido, Vault, conector ha ambue odepende variable ha archivo compose extra oĩva `deploy/mexerica/` ha `env.exemplo`-pe. Emyendy peteĩteĩ ehecha rire.
+
+<Warning>
+  Receta base nomyendýi respaldo automáticamente. Eñongatu mboyve dato producción, emohenda `deploy/mexerica/backup/README.md` ha ejapo prueba restauración kompleta.
+</Warning>

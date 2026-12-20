@@ -1,0 +1,62 @@
+---
+title: "Berga et la Tour de contrôle"
+sidebarTitle: "Berga et Tour de contrôle"
+description: "Discutez avec Berga (CEO de votre équipe), approuvez des spécialistes dans le chat, suivez le travail dans la Tour et configurez Tâches en pause et mode Directeur."
+---
+
+**Berga** est le CEO et coordinateur de votre équipe de Bots. Il reste épinglé en haut de **Bots** dans Mexerica Desktop dans une conversation privée par personne et par équipe.
+
+Par défaut sur le serveur, Berga peut à la fois **traiter des tâches directes avec des outils** et **déléguer un travail en plusieurs étapes à des spécialistes** (vos Bots), puis vous ramener le résultat consolidé. Il lit également le manuel interne de Mexerica et `docs.mexerica.app` pour répondre précisément sur le produit. Sur un serveur configuré en mode coordinateur seul, Berga délègue exclusivement aux spécialistes sans accès direct à l'ordinateur ni aux fichiers.
+
+Changer d'équipe change l'historique, les spécialistes, les règles et les permissions de Berga. Un Bot classique nommé Berga reste indépendant.
+
+## Faire des demandes et approuver des spécialistes
+
+<Steps>
+  <Step title="Décrivez le résultat attendu">
+    Ouvrez Berga et expliquez votre besoin — par exemple : « Aide-moi à trier les demandes clients du jour » ou « Vérifie si l'API correspond au contrat, propose deux créneaux de réunion et laisse un brouillon à relire. »
+  </Step>
+  <Step title="Approuvez les spécialistes dans le chat">
+    Lorsqu'un spécialiste manque, Berga peut proposer jusqu'à **4 Bots par tour** directement dans une carte du chat (et dans la **Tour de contrôle**). Dépliez **Instructions** pour lire le texte exact avant de cliquer sur **Créer** ou **Pas maintenant**. Chaque Bot démarre **sans connexion externe** tant que vous ne l'autorisez pas.
+  </Step>
+  <Step title="Suivez les étapes dans la Tour">
+    Chaque demande crée jusqu'à **6 étapes**, une tâche par spécialiste. Les étapes dépendantes attendent le rapport de la précédente. Les questions arrivent dans la **Boîte de réception** et les approbations d'outils dans la conversation de la tâche.
+  </Step>
+  <Step title="Lisez le résultat">
+    La réponse consolidée revient dans le chat de Berga. **Arrêter la demande** bloque les étapes suivantes et demande l'arrêt de celles en cours ; les actions déjà terminées restent valides.
+  </Step>
+</Steps>
+
+Si un travail sort du périmètre d'un Bot, il peut proposer un **transfert** vers un autre Bot. Vérifiez le destinataire et le texte avant de confirmer. Pour impliquer le Bot d'un collègue, utilisez un chat de groupe.
+
+## Approbations automatiques
+
+Après **5 approbations manuelles consécutives** du même transfert privé en 30 jours, Berga suggère une règle dans la Tour. Tant que vous n'acceptez pas, il continue de demander.
+
+- Les règles durent **10 utilisations ou 30 jours** (selon la première échéance) et sont révocables à tout moment.
+- Modifier le titre, les instructions, les permissions de connexion ou la configuration du spécialiste oblige Berga à redemander.
+- Les règles de transfert n'accordent jamais l'Accès complet et n'autorisent jamais seules des paiements, publications ou messages externes.
+
+## Tâches en pause (Pilote automatique)
+
+Sous **Tâches en pause**, Berga surveille vos tâches privées inactives depuis plus de 3 minutes (hors exécutions actives, tours en file, questions ouvertes, tâches partagées et tâches en Accès complet) :
+
+- **Vérifier maintenant** crée des propositions dans la Tour (**Réponse suggérée** ou **Nécessite votre décision**) sans rien envoyer seul.
+- **Planification :** vérifications automatiques toutes les **15, 30 (défaut), 60 ou 120 minutes** (1–24/jour, défaut **8**), en respectant les heures calmes et le mode Focus.
+- **Réponses automatiques limitées :** après consentement explicite, autorise **1–10 envois/jour** (défaut **3**) avec un délai par tâche au choix (**15, 30, 60 (défaut), 120 ou 360 min**), arrêt après **3 relances consécutives** sans réponse humaine. Envoie uniquement un message fixe sûr du serveur (max 280 caractères), jamais de texte rédigé par IA.
+- **Règles opérationnelles :** suggérées depuis vos messages privés des 30 derniers jours avec citations et lien **Ouvrir la tâche** ; max **12 règles actives** par personne et équipe.
+
+## Mode Directeur, Avis et Focus
+
+Le **mode Directeur** démarre en **Dis-le-moi seulement** (n'agit jamais seul) et se réveille toutes les **60 minutes** (réglable de 5 minutes à 1 jour, ou désactivé), même application fermée.
+
+- **Filtre par code d'abord :** vérifie les tâches visibles dans la Tour inactives ≥ 3 min avec activité sur les 7 derniers jours ; si rien n'a changé, aucun appel au modèle n'est effectué.
+- **Limites du Directeur :** jusqu'à **48 réveils de modèle/jour** (défaut **12**), jusqu'à **10 avis/jour** (défaut **3**), jusqu'à **30 leçons** (tâche, projet ou général), modèle dédié avec jusqu'à **3 secours**, et frein automatique à **80 % sur le plan gratuit** ou **90 % sur les plans payants** de l'usage IA quotidien.
+- **Actions de la Tour :** **Revoir toutes les tâches** contourne une fois la mémoire du Directeur ; **Redémarrer la conversation** efface cette mémoire.
+- **Avis, heures calmes et Focus :** les sources d'avis démarrent désactivées ; les heures calmes par défaut sont **22:00–08:00** (`America/Sao_Paulo`), avec résumé quotidien sans IA (cadence progressive 1, 1, 2, 4, 7 jours). Le **mode Focus** retient les avis ordinaires et laisse passer les alertes urgentes (réunion dans ≤ 4 minutes).
+
+## Limites générales
+
+- Jusqu'à **5 demandes simultanées** par personne et équipe, jusqu'à **6 étapes** par demande.
+- Délai de **2 heures** par demande (renouvelé dès qu'une question ouverte reçoit une réponse).
+- Les tâches déléguées n'héritent jamais de l'**Accès complet** du spécialiste.

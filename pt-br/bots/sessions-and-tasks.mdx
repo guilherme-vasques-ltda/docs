@@ -1,40 +1,36 @@
 ---
-title: "Conversas, tarefas e caixa de entrada"
-sidebarTitle: "Conversas, tarefas e caixa"
-description: "Como usar o chat pessoal do Bot, canais em grupo, tarefas em segundo plano e a Caixa de entrada no Mexerica."
+title: "Conversas, tarefas e Caixa de entrada"
+sidebarTitle: "Conversas, tarefas e Caixa de entrada"
+description: "Use o chat do Bot, canais em grupo, fork, planos de tarefa, tarefas compartilhadas, Incógnito, contexto e a Caixa de entrada."
 ---
 
-No dia a dia, você interage com o Mexerica em três lugares na barra lateral: **Bots**, **Tarefas** e **Caixa de entrada**.
+No dia a dia, você interage com o Mexerica em três guias principais na barra lateral: **Bots**, **Tarefas** e **Caixa de entrada**.
 
-## Conversa pessoal e canais em equipe
+## Conversa pessoal, grupos e conversão
 
-- **Conversa pessoal com o Bot:** é o chat direto entre você e o Bot. Tudo o que você combina ali vira histórico contínuo e pode atualizar as instruções permanentes dele.
-- **Canais e grupos:** reúnem várias pessoas e vários Bots na mesma sala. Quando uma pessoa envia uma mensagem no canal, os Bots da sala podem responder; quando um Bot fala, outro Bot só acorda depois que o turno anterior termina.
-- **Direcionamento em tempo real:** se você enviar uma nova mensagem enquanto o Bot ainda está no meio de um turno, ela entra na fila ou ajusta o rumo do trabalho em andamento.
+- **Conversa pessoal com o Bot:** chat direto e contínuo entre você e o Bot.
+- **Canais e grupos de Bots:** reúnem colegas e vários Bots na mesma sala — todos veem cada mensagem e decidem se respondem, com suporte a **Responder** direcionado, menções, **Modelos de Bot** e **Bots externos** (somente em grupos privados, apenas texto dirigido).
+- **Transformar em Bot / Tarefa:** pelo menu da conversa você pode converter uma conversa entre Bot e Tarefa, acompanhar/deixar de acompanhar, renomear, mudar o avatar, copiar o link ou **Arquivar** (consultável em **Arquivados**).
+- **Incógnito:** abra uma [conversa privada ponta a ponta](/pt-br/bots/incognito) fora do histórico e sem ferramentas.
 
-## Tarefas avulsas e tarefas delegadas
+## Tarefas, Fork, Planos e Compartilhamento
 
-Uma **Tarefa** é uma conversa isolada para um trabalho específico:
+- **Tarefa avulsa e delegada:** crie manualmente em **Nova tarefa** ou deixe o Berga/outro Bot abrir uma tarefa filha em segundo plano (que relata o resultado de volta ao terminar).
+- **Fork (`/fork`):** no menu da conversa ou digitando `/fork`, faça **fork da tarefa/Bot** ou **bifurque em um worktree isolado** para testar outro caminho sem mexer na conversa original.
+- **Plano da tarefa:** quando um Bot apresenta um plano em etapas, você pode **Aprovar**, **Aprovar etapa**, **Solicitar alterações**, **Pausar**, **Retomar** ou **Cancelar plano**. Quem pode ler a tarefa também vê o plano; aprovar um plano não dispara um Bot por si só.
+- **Adicionar pessoas:** compartilhe uma tarefa definindo acesso como **Proprietário**, **Pode ver** (leitura) ou **Pode responder**. Para responder em uma tarefa que usa seu computador, o colega precisa primeiro ter permissão de uso naquele computador.
+- **Tarefas compartilhadas (1:1):** área dedicada na barra lateral para atribuir tarefas diretas entre duas pessoas da equipe (**Para mim**, **Que atribuí**, **Encerradas**), visíveis apenas para quem atribuiu e o responsável.
 
-1. **Tarefa avulsa:** criada por você em **Nova tarefa**, escolhendo um runtime online.
-2. **Tarefa filha (delegada):** criada por um Bot quando você pede para trabalhar em segundo plano ou abrir um sub-agente. Ela aparece agrupada embaixo do Bot dono e usa os mesmos acessos e modo de permissão dele.
-3. **Tarefa disparada por automação ou CLI:** criada por um gatilho agendado, webhook ou comando de terminal.
+## Uso de contexto e poda automática
 
-Na lista de tarefas, você acompanha visualmente se o trabalho está **rodando**, **parado**, **com erro** ou **esperando você**. Você pode usar **Parar** para interromper o turno atual, **Arquivar** para limpar a lista e enviar uma nova mensagem para retomar uma tarefa parada ou arquivada.
-
-Quando uma tarefa filha termina, trava ou fica pronta para revisão, ela envia um relato ao Bot de cima, que acorda e resume o resultado para você no chat.
+- Quando o motor reporta o estado ocioso, a barra de contexto exibe **`{percent}% do contexto usado`**.
+- **Conversa longa:** quando a conversa fica grande demais, o Mexerica resume sozinho os resultados antigos das ferramentas e mantém inteiros os passos mais recentes. Assim o Bot continua lembrando do assunto sem estourar o limite de memória da conversa.
 
 ## O que entra na Caixa de entrada
 
-A **Caixa de entrada** concentra exclusivamente itens que precisam da sua resposta para destravar o trabalho:
+A **Caixa de entrada** reúne apenas o que precisa da sua resposta (**Precisa da sua resposta**, **Aguardando você**, **Precisa de atenção** e **Menções**):
 
-- Perguntas abertas feitas por Bots ou tarefas.
-- Pedidos de aprovação antes de ações sensíveis.
-- Menções em canais compartilhados.
-- Pedidos de colegas para usar o seu computador vinculado.
-
-<Note>
-  Tarefas concluídas com sucesso ou encerradas com erro não criam itens na Caixa de entrada. Você acompanha esses encerramentos pelas notificações do sistema, pelo indicador de erro na lista e pelo resumo enviado pelo Bot no chat.
-</Note>
-
-Na Caixa de entrada você pode **responder**, **aprovar ou negar**, **dispensar** ou **adiar** o item (**1 hora**, **amanhã às 9h** ou **segunda às 9h**). Assim que você responde, o Bot correspondente acorda imediatamente.
+- **Cartões de decisão e aprovação de ferramenta:** **Aprovar uma vez**, **Negar**, **Escolher** ou **Dispensar**.
+- **Guardar segredo no Cofre:** quando um Bot precisa de uma credencial, o cartão grava o valor cifrado direto no [Cofre](/pt-br/areas/vault) no seu computador — o segredo **nunca aparece no chat nem para a IA**.
+- **Menções e pedidos de acesso ao computador.**
+- **Adiar:** adie qualquer item por **1 hora**, **Amanhã, 9:00** ou **Próxima segunda, 9:00**. Assim que você responde, o Bot correspondente acorda imediatamente.

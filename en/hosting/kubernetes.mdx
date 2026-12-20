@@ -1,15 +1,15 @@
 ---
 title: "Kubernetes with Helm"
 sidebarTitle: "Kubernetes with Helm"
-description: "Install Mexerica on any Kubernetes cluster with the repository's Helm chart: backend, MongoDB, RustFS and an optional runtime."
+description: "Install Mexerica on any Kubernetes cluster with the repository's Helm chart: backend, MongoDB, RustFS and an optional engine."
 ---
 
-The chart in `deploy/helm/nuphos` installs Mexerica on any Kubernetes cluster: authenticated single-node MongoDB, RustFS, the released backend and an optional Claude Code runtime. There is no Redis, so the backend runs as one replica in in-memory mode.
+The chart in `deploy/helm/nuphos` installs Mexerica on any Kubernetes cluster: authenticated single-node MongoDB, RustFS, the released backend and an optional Claude Code engine. There is no Redis, so the backend runs as one replica in in-memory mode.
 
 ## Prerequisites
 
 - Kubernetes 1.27 or newer, with a default StorageClass and an Ingress controller.
-- Two DNS names with TLS: one for the backend and one for storage. Presigned file URLs name the storage host, so Desktop and the runtime must reach it directly.
+- Two DNS names with TLS: one for the backend and one for storage. Presigned file URLs name the storage host, so Desktop and the engine must reach it directly.
 - Optional: a Resend API key and a sender on a domain verified in Resend, to email sign-in codes. Without them, email sign-in is off and an operator issues codes with `mexerica-admin`.
 - Backend image v0.119.0 or newer, which ships `mexerica-admin`.
 
@@ -62,9 +62,9 @@ backend:
 
 Without Resend, other people sign in with a code from `mexerica-admin sign-in-code --email <email>`. Issue the code just before they press **Continue with email**. After five wrong tries a code is locked and you need to issue a new one.
 
-## Join the runtime
+## Join the engine
 
-The runtime pod runs `nuphos agent --join` and appears under **Settings → Computers** like any server. It listens on no port and reaches the backend at its in-cluster address. Once the first team exists, create a join token and store it in the release:
+The engine pod runs `nuphos agent --join` and appears under **Settings → Computers** like any server. It listens on no port and reaches the backend at its in-cluster address. Once the first team exists, create a join token and store it in the release:
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
@@ -73,7 +73,7 @@ helm upgrade nuphos deploy/helm/nuphos -n nuphos --reuse-values \
   --set secrets.runtimeJoinToken=<nbj_...>
 ```
 
-Keep the value set. The token is single use and the runtime keeps its own credential on its home volume, but without a token it discards that credential and starts unjoined. Sign in to Claude from **Settings → Computers**.
+Keep the value set. The token is single use and the engine keeps its own credential on its home volume, but without a token it discards that credential and starts unjoined. Sign in to Claude from **Settings → Computers**.
 
 ## Email, Google and SSO sign-in
 
@@ -87,17 +87,17 @@ Desktop and the mobile apps show the Google button only when the server offers i
 
 ## Secrets
 
-On first install, the chart generates the JWT secret, the Mongo password, the storage secret key and the runtime token encryption key. It keeps them on upgrade and leaves the Secret behind on uninstall.
+On first install, the chart generates the JWT secret, the Mongo password, the storage secret key and the engine token encryption key. It keeps them on upgrade and leaves the Secret behind on uninstall.
 
 Renderers without cluster access (`helm template`, Argo CD, Flux with `--dry-run`) regenerate the secrets on every render. For those, set `secrets.existingSecret` to a Secret you manage with the keys `NUPHOS_JWT_SECRET`, `MONGO_PASSWORD`, `STORAGE_SECRET_KEY`, `RUNTIME_TOKEN_ENCRYPTION_KEY` and, optionally, `RUNTIME_JOIN_TOKEN`, `RESEND_API_KEY` and `GOOGLE_OAUTH_CLIENT_SECRET`.
 
 - Keep the Mongo password alphanumeric: it goes into the connection URI as is.
-- `RUNTIME_TOKEN_ENCRYPTION_KEY` is base64 of 32 random bytes (`openssl rand -base64 32`). It seals the runtime credentials the backend stores, so changing it disconnects every runtime.
+- `RUNTIME_TOKEN_ENCRYPTION_KEY` is base64 of 32 random bytes (`openssl rand -base64 32`). It seals the engine credentials the backend stores, so changing it disconnects every engine.
 - `extraObjects` renders any manifest with the release, such as an `ExternalSecret` that fills that Secret from a secrets manager. The backend reads plain environment variables and never calls a secrets manager itself.
 
-## Runtime image
+## Engine image
 
-The runtime image defaults to `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. If you pull from a private registry or mirror, create a pull Secret with a read-only `read:packages` token and reference it in `runtime.imagePullSecrets`:
+The engine image defaults to `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. If you pull from a private registry or mirror, create a pull Secret with a read-only `read:packages` token and reference it in `runtime.imagePullSecrets`:
 
 ```yaml
 runtime:
@@ -107,9 +107,9 @@ runtime:
 
 ## Isolation
 
-The runtime executes agent code. Its pod gets no service account token and reads only its join token from the Secret. A NetworkPolicy admits only the backend to MongoDB, which requires a CNI that enforces NetworkPolicy.
+The engine executes agent code. Its pod gets no service account token and reads only its join token from the Secret. A NetworkPolicy admits only the backend to MongoDB, which requires a CNI that enforces NetworkPolicy.
 
-For stronger separation, set `runtime.enabled=false` and run the runtime on other infrastructure, for example with the [Railway runtime project](/en/hosting/railway#deploy-the-runtime-project).
+For stronger separation, set `runtime.enabled=false` and run the engine on other infrastructure, for example with the [Railway engine project](/en/hosting/railway#deploy-the-engine-project).
 
 The Mongo container runs as root so it can own its keyfile. The release's namespace therefore cannot enforce the `restricted` Pod Security Standard.
 

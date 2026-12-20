@@ -1,13 +1,13 @@
 ---
 title: "Railway"
 sidebarTitle: "Railway"
-description: "Implante o Mexerica no Railway com os templates de Infrastructure as Code do repositório: um projeto de dados e um projeto de runtime separado."
+description: "Implante o Mexerica no Railway com os templates de Infrastructure as Code do repositório: um projeto de dados e um projeto do motor separado."
 ---
 
 O diretório `deploy/railway/` traz duas especificações de [Infrastructure as Code do Railway](https://docs.railway.com/infrastructure-as-code), sem Redis:
 
 - `.railway/railway.ts`: backend, replica set MongoDB de nó único com autenticação e RustFS, com volumes de dados persistentes.
-- `.railway/runtime.ts`: um runtime Claude Code em um **projeto diferente**. Ele entra na sua equipe como computador com `nuphos agent --join` e não expõe porta nem domínio.
+- `.railway/runtime.ts`: um motor Claude Code em um **projeto diferente**. Ele entra na sua equipe como computador com `nuphos agent --join` e não expõe porta nem domínio.
 
 ## Implantar o projeto de dados
 
@@ -67,7 +67,7 @@ railway ssh --service backend -- nuphos-admin bootstrap --email <email> --team <
 
 Os demais comandos do `nuphos-admin` estão em [Kubernetes com Helm](/pt-br/hosting/kubernetes).
 
-## Implantar o projeto de runtime
+## Implantar o projeto do motor
 
 Use um **shell e um projeto Railway separados**, sem compartilhar banco, armazenamento, e-mail ou credenciais administrativas do backend. A separação também mantém o agente fora da rede privada do projeto de dados.
 
@@ -92,11 +92,11 @@ Use um **shell e um projeto Railway separados**, sem compartilhar banco, armazen
    railway config apply --file .railway/runtime.ts
    ```
 
-   Antes de aplicar, confira se a CLI mostra o **projeto de runtime**, e não o de dados.
+   Antes de aplicar, confira se a CLI mostra o **projeto do motor**, e não o de dados.
 
 O Dockerfile é buscado por padrão em `guilherme-vasques-ltda/mexerica-power` na branch `main` e parte da imagem `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. Para testar uma branch ou um fork, defina `NUPHOS_GITHUB_REPO` e `NUPHOS_GITHUB_BRANCH` no shell antes do plano.
 
-O runtime aparece em **Configurações → Computadores** assim que inicia. Faça login na sua conta Claude por lá. Mantenha `NUPHOS_JOIN_TOKEN` definido: sem ele, o runtime descarta a credencial salva e inicia fora da equipe. Preserve o volume home ao reimplantar, porque ele guarda a credencial, o login do Claude e os workspaces.
+O motor aparece em **Configurações → Computadores** assim que inicia. Faça login na sua conta Claude por lá. Mantenha `NUPHOS_JOIN_TOKEN` definido: sem ele, o motor descarta a credencial salva e inicia fora da equipe. Preserve o volume home ao reimplantar, porque ele guarda a credencial, o login do Claude e os workspaces.
 
 ## Limitações
 
