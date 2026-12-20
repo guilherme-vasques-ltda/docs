@@ -1,0 +1,58 @@
+---
+title: "Sicherheit und Berechtigungen"
+sidebarTitle: "Sicherheit & Berechtigungen"
+description: "Anmeldung, 2FA und Passkeys, Teamrollen, Freigaben, Vault, Inkognito E2E, versiegelte Notizen und Datenschutz."
+---
+
+Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kontrolle über Zugangsdaten, Verbindungen und externe Bot-Aktionen behältst.
+
+## Anmeldung, 2FA und Passkeys
+
+- **E-Mail-OTP:** 6-stelliger Code, **10 Minuten** gültig (60 s Wartezeit vor erneutem Versand, max. 5 Versuche, 10/Tag je E-Mail, 30/Stunde je IP). Gilt für Registrierung und Anmeldung.
+- **Google, Apple und OIDC:** neue Google-Anmeldungen sind für `@gmail.com` / `@googlemail.com` erlaubt; andere Domains melden sich zuerst per E-Mail-OTP an und können Google unter **Einstellungen → Sicherheit** verknüpfen.
+- **Zwei-Faktor-Anmeldung (2FA TOTP):** übliche Authenticator-App (6 Ziffern / 30 s) + **10 Einmal-Wiederherstellungscodes**.
+- **Passkeys:** bis zu **10 Passkeys** je Konto in offiziellen Desktop- und iOS-Versionen. **Erfordert zuerst aktiviertes 2FA (TOTP)** — Passkeys dienen als zusätzlicher zweiter Faktor, nicht als passwortloser Einzel-Login.
+- **Sitzungen & angemeldete Geräte:** Tokens laufen nach **14 Tagen Inaktivität** oder **30 Tagen insgesamt** ab. Widerrufe einzelne Geräte oder melde alle anderen unter **Angemeldete Geräte** ab.
+
+## Rollen, Freigaben und sichere Auslöser
+
+- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Editor** (Bots, Aufgaben, Projekte, Skills, Erinnerungen, Auslöser) und **Betrachter** (Chats und reines Lesen).
+- **Connector-Zugriff je Bot:** jeder neue Bot startet **ohne externe Verbindungen**; vergib jeden Connector als **Nichts**, **Benutzerdefiniert** oder **Alles**.
+- **Freigabemodus (Standard) vs. Vollzugriff:** standardmäßig pausieren sensible Aktionen für dein OK im **Posteingang**. Von Berga delegierte Aufgaben erben niemals Vollzugriff.
+- **Von Bots erstellte Auslöser:** starten immer **AUS (Entwurf)** — ein Bot kann einen Auslöser niemals selbst einschalten.
+
+## Ende-zu-Ende-Verschlüsselung: Vault, Inkognito und versiegelte Notizen
+
+- **Vault:** speichert Geheimnisse und Schlüssel Ende-zu-Ende verschlüsselt ausschließlich für deine bestätigten Geräte (der Server liest die Werte nie; Werkzeugausgaben zeigen `[vault:NAME]`). Ein Eintrag darf niemals nur Bots oder Boxen gehören — mindestens ein bestätigtes persönliches Gerät muss Leser bleiben. Siehe [Vault](/de/areas/vault).
+- **Inkognito:** reiner Text-Nebenchat, Ende-zu-Ende verschlüsselt zwischen deinem Gerät und dem Computer des Bots — null Werkzeuge, außerhalb des Verlaufs, landet nie in den Erinnerungen. Siehe [Inkognito](/de/bots/incognito).
+- **Private Projektnotizen („Nur ich“):** Ende-zu-Ende verschlüsselt über den Vault (anders als persönliche **Notizen**, die ohne Ende-zu-Ende-Verschlüsselung auf dem Server liegen).
+
+<Accordion title="Technische Kryptografie-Details">
+  - **Vault:** **X25519**-Schlüssel je Gerät (privater Schlüssel im Betriebssystem-Schlüsselbund), **HPKE (RFC 9180)**-Schlüsselkapselung und **AES-256-GCM**-Nutzdaten (max. **64 KiB** pro Eintrag; Eintragsnamen sind nicht verschlüsselt).
+  - **Inkognito:** symmetrischer 32-Byte-Schlüssel pro Chat, mit **HPKE** für dein Gerät und den Computer des Bots gekapselt.
+  - **Private Projektnotizen („Nur ich“):** verschlüsselt mit **`A256GCM`** über Vault-Schlüssel.
+</Accordion>
+
+## Datenschutz, Telemetrie und Löschung
+
+- **Datenschutz (`Einstellungen → Datenschutz`):** **„Absturzberichte und Nutzungsdaten senden“**, **standardmäßig AUS (Opt-in)**, und **Broadcast-Modus**, der E-Mails, IP-Adressen, Schlüssel, Tokens und Geldbeträge während der Bildschirmfreigabe verdeckt (siehe [Desktop](/de/apps/desktop)).
+- **Problembericht im Chat:** schwärzt offensichtliche Geheimnisse und persönliche Angaben automatisch, bevor der Entwurf erscheint.
+- **Export & Löschung:** Admins können Teamdaten als ZIP exportieren (ohne Zugangsdaten, aktive Sitzungen und Dateien); Team- und Kontolöschungen folgen einer 30-Tage-Frist. Siehe die [Datenschutzerklärung](https://www.mexerica.app/privacy).
+
+### Kontolöschung
+
+Du kannst die Löschung in der App über dein Profil beantragen und mit deinem Passwort oder einem E-Mail-Code bestätigen. Deine persönlichen GitHub- und Linear-Verbindungen trennen wir sofort, und dein Foto wird gelöscht. Innerhalb von 30 Tagen wird das Konto deaktiviert und anonymisiert: Wir entfernen dauerhaft deine E-Mail-Adresse, deinen Namen, dein Foto, deine Telefonnummer und deine Anmeldemethoden (Passwort, Apple, Google und Firmenanmeldung), und wir löschen automatisch deine Anmeldungen und Sitzungen, deinen Passwort-Tresor, persönliche Erinnerungen und Anweisungen, für Benachrichtigungen registrierte Geräte, unfertige Verbindungen zu anderen Diensten, die Daten, die Mexerica über dich speichert, und die mit dir verknüpften Protokolle der KI-Ausführungen.
+
+Nachrichten, die du in weiter bestehenden Teams hinterlassen hast, bleiben im Team und erscheinen als „Entfernte Person“, ohne Namen, E-Mail oder Foto. Teams, deren einzige Inhaberin oder einziger Inhaber du bist, werden ebenfalls gelöscht, und ihre Daten werden 30 Tage später entfernt. Wenn dir ein Team mit weiteren Mitgliedern gehört, übertrage es vorher. Deine übrigen Unterhaltungen und einige Integrationsprotokolle werden in einem späteren Schritt gelöscht, dann schon ohne deinen Namen, deine E-Mail oder dein Foto; wende dich an den Support, wenn du sie früher entfernt haben möchtest.
+
+### Protokolle der KI-Ausführungen
+
+Wir bewahren das technische Protokoll jeder Bot-Ausführung (Schritte, genutzte Werkzeuge und Ergebnisse) 30 Tage lang für Support und Fehlersuche auf und löschen es dann. Es wird auch gelöscht, wenn das Team oder das Konto gelöscht wird.
+
+## Lizenz und Sicherheitslücken melden
+
+- Der Quellcode von Mexerica Power steht unter **Apache-2.0**; Markenmaterial folgt `brand/LICENCA-DA-ARTE.md`. Beiträge erfordern eine **DCO 1.1**-Bestätigung.
+
+<Warning>
+  Sicherheitslücke gefunden? **Öffne kein öffentliches Issue.** Folge `SECURITY.md` in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power), um sie privat zu melden.
+</Warning>

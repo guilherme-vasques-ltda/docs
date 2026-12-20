@@ -1,0 +1,59 @@
+---
+title: "Motores e computadores"
+sidebarTitle: "Motores e computadores"
+description: "Escolha onde um Bot corre (o seu computador, um servidor próprio ou uma Box) e qual o motor de IA que executa os seus turnos."
+---
+
+No Mexerica, **computador** e **motor** são coisas diferentes:
+
+- **Computador** é a máquina onde estão os ficheiros e correm os comandos: o seu Mac, Windows ou Linux, um servidor que gere ou uma **Box** na cloud.
+- **Motor** é a ferramenta de IA instalada nessa máquina (Claude Code, Codex e outros) que executa os turnos do Bot. Na aplicação aparece como **Motor deste Bot** e em **Motores**.
+
+## Motores suportados
+
+O Mexerica usa adaptadores que correm com a conta ou credenciais que já tem no fornecedor escolhido:
+
+| Motor | Como corre |
+| :--- | :--- |
+| **Claude Code** | Corre através de um adaptador ACP com a sua própria conta Claude. |
+| **Codex** | Corre através de um adaptador ACP com a sua própria conta ChatGPT/OpenAI. |
+| **OpenCode** | Suportado localmente ou nas imagens oficiais. |
+| **Grok Build** | Suportado localmente ou nas imagens oficiais. |
+| **Antigravity** | Suportado localmente ou nas imagens oficiais. |
+| **Hermes** | Disponível nas imagens oficiais do projeto. |
+
+Dentro de uma conversa escolhe o **modelo** e o **esforço** oferecidos pelo motor ativo. Em **Ligar a sua IA** liga fornecedores com a sua própria chave; o mesmo fornecedor pode ter vários perfis numerados, e um Bot parado pode trocar de perfil sem perder o histórico da conversa.
+
+### Modelo padrão para novos Bots
+
+Por baixo da lista em **Ligar a sua IA**, o bloco **Modelo padrão para novos Bots** define com que ligação e modelo começa um novo Bot quando ninguém escolhe um modelo. Aplica-se a toda a equipa.
+
+- Escolha uma opção **Ligação · Modelo** ou **Sem padrão**.
+- Só um administrador da equipa pode alterá-lo; os outros membros veem o valor escolhido.
+- O padrão aplica-se quando o novo Bot é criado nessa ligação. Depois disso, muda o modelo na conversa como sempre.
+
+## Imagens oficiais de servidor
+
+Imagens multi-arquitetura (`linux/amd64` e `linux/arm64`) para servidores e contentores são publicadas no GitHub Container Registry:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+As variantes publicadas incluem `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` e `dsh`.
+
+## Computador local, servidor próprio e Box
+
+- **Computador local:** ótimo para trabalhar em repositórios que já estão na sua máquina. Quando o computador suspende ou desliga, o turno pausa até regressar.
+- **Servidor próprio:** mantém o motor disponível 24 horas por dia para tarefas longas, automações agendadas e acompanhamento no telemóvel.
+- **Box:** um computador Linux na cloud com ambiente gráfico próprio que corre Bots e tarefas 24 horas por dia enquanto o portátil está fechado. Cada Box partilha o ecrã com quem tem acesso; uma Box em pausa não consome recursos da equipa.
+
+## Mudar entre computadores ou motores
+
+Pode mover uma conversa de um computador ou motor para outro. O histórico da conversa vai junto; os ficheiros na pasta de trabalho da máquina antiga podem ficar para trás.
+
+Quando um motor fica sem quota, offline ou falha um turno, as suas conversas podem passar para o motor alternativo escolhido nas definições e depois para a cópia de segurança desse motor. O histórico acompanha sempre; os ficheiros na pasta de trabalho ficam onde estavam.
+
+<Tip>
+  Se a equipa não tiver nenhum computador ligado quando cria um Bot, a aplicação avisa para ligar um motor online antes de começar.
+</Tip>

@@ -1,0 +1,67 @@
+---
+title: "Amazon S3"
+sidebarTitle: "Amazon S3"
+description: "একটি Amazon S3 বাকেট, কেবল ওই বাকেটের জন্য একটি IAM ব্যবহারকারী ও তার অ্যাক্সেস কী তৈরি করে Mexerica-র সাথে যুক্ত করুন।"
+---
+
+Amazon S3 সবচেয়ে বেশি ব্যবহৃত স্টোরেজ সেবা। আপনার কোম্পানি আগে থেকেই Amazon (AWS) ব্যবহার করলে এটি ভালো পছন্দ। S3-এর জন্য অ্যাপ ঠিকানার বদলে বাকেটের **অঞ্চল** চায়।
+
+<Steps>
+  <Step title="বাকেট তৈরি করুন">
+    1. [AWS কনসোলে](https://console.aws.amazon.com) সাইন ইন করে **S3** খুলুন।
+    2. **Create bucket**-এ ক্লিক করুন।
+    3. **AWS Region**-এর নিচে ফাইল কোথায় রাখবেন তা বেছে নিন, যেমন **US East (N. Virginia) us-east-1**। অঞ্চল কোডটি (`us-east-1`) লিখে রাখুন।
+    4. বাকেটের একটি নাম দিন, যেমন `team-files-2026` (নামটি বিশ্বজুড়ে অনন্য হতে হবে)।
+    5. **Block all public access** চালু রেখে **Create bucket**-এ ক্লিক করুন।
+  </Step>
+  <Step title="শুধু এই বাকেটের জন্য অনুমতি তৈরি করুন">
+    1. **IAM → Policies → Create policy** খুলে **JSON** ট্যাব বেছে নিন।
+    2. নিচের পলিসিটি পেস্ট করুন এবং দুটি `Resource` লাইনেই `team-files-2026` বদলে আপনার বাকেটের নাম লিখুন।
+    3. **Next**-এ ক্লিক করুন, `mexerica-files`-এর মতো একটি নাম দিন এবং **Create policy**-তে ক্লিক করুন।
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="ব্যবহারকারী ও তার অ্যাক্সেস কী তৈরি করুন">
+    1. **IAM → Users → Create user**-এ `mexerica-files`-এর মতো একটি নাম দিন। কনসোল অ্যাক্সেস দেবেন না।
+    2. **Permissions options**-এ **Attach policies directly** বেছে নিন, `mexerica-files` পলিসি নির্বাচন করে শেষ করুন।
+    3. ব্যবহারকারীটি খুলে **Security credentials → Access keys → Create access key**-তে যান।
+    4. **Application running outside AWS** বেছে নিয়ে শেষ করুন।
+    5. স্ক্রিনে **Access key** এবং **Secret access key** **শুধু একবার** দেখায়। এখনই দুটি কপি করে নিন।
+  </Step>
+  <Step title="Mexerica-তে পেস্ট করুন">
+    **আমার স্টোরেজ যুক্ত করুন**-এ **Amazon S3** বেছে নিন এবং নিচের টেবিল অনুযায়ী ঘরগুলো পূরণ করুন। তারপর **পরীক্ষা করুন ও সংরক্ষণ করুন**-এ ক্লিক করুন।
+  </Step>
+</Steps>
+
+## কোন ঘরে কী বসবে
+
+| অ্যাপের ঘর | যা পেস্ট করবেন | উদাহরণ |
+| --- | --- | --- |
+| বাকেটের নাম | বাকেটের নাম | `team-files-2026` |
+| অঞ্চল | বাকেটের অঞ্চল কোড | `us-east-1` |
+| অ্যাক্সেস কী | Access key | `AKIA…` |
+| গোপন অ্যাক্সেস কী | Secret access key | (আপনার কপি করা সিক্রেট) |
+
+## কোনো সমস্যা হলে
+
+- **বাকেট পাওয়া যায়নি:** নাম ও অঞ্চল যাচাই করুন। S3 তালিকায় বাকেটের পাশেই অঞ্চল দেখায়।
+- **কী প্রত্যাখ্যাত:** দুটি কী আবার কপি করুন। সিক্রেট হারিয়ে ফেললে একই ব্যবহারকারীর জন্য নতুন অ্যাক্সেস কী তৈরি করুন।
+- **এই বাকেটে অ্যাক্সেস নেই:** পলিসির দুটি `Resource` লাইনেই বাকেটের নাম আসল নামের সাথে মিলছে কি না যাচাই করুন।
+
+[সারসংক্ষেপে ফিরে যান](/bn/storage/overview)

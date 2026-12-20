@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "Erstelle einen privaten Backblaze-B2-Bucket und einen Application Key nur für ihn und verbinde ihn mit Mexerica."
+---
+
+Backblaze B2 hat einen niedrigen Preis pro GB und eignet sich gut für Backups und große Dateien.
+
+<Steps>
+  <Step title="Bucket erstellen">
+    1. Melde dich bei [backblaze.com](https://www.backblaze.com) an und öffne **B2 Cloud Storage → Buckets**.
+    2. Klicke auf **Create a Bucket**.
+    3. Vergib einen Namen, z. B. `team-files-2026` (muss weltweit eindeutig sein).
+    4. Belasse unter **Files in Bucket are** **Private**. Lasse **Object Lock** ausgeschaltet.
+    5. Klicke auf **Create a Bucket**.
+  </Step>
+  <Step title="Adresse kopieren">
+    Kopiere auf der Karte des Buckets in der **Buckets**-Liste den Wert **Endpoint**, z. B. `s3.us-west-004.backblazeb2.com`. Stelle in der App `https://` davor.
+  </Step>
+  <Step title="Schlüssel nur für diesen Bucket erstellen">
+    1. Öffne im Menü **Application Keys** und klicke auf **Add a New Application Key**.
+    2. Vergib einen Namen, z. B. `mexerica-files`.
+    3. Wähle unter **Allow access to Bucket(s)** deinen Bucket (nicht **All**).
+    4. Wähle unter **Type of Access** **Read and Write**.
+    5. Klicke auf **Create New Key**. Der Bildschirm zeigt **keyID** und **applicationKey** **nur einmal**. Kopiere beide sofort.
+  </Step>
+  <Step title="In Mexerica einfügen">
+    Wähle unter **Meinen Speicher verbinden** **Backblaze B2** aus und fülle die Felder anhand der Tabelle unten aus. Klicke dann auf **Testen und speichern**.
+  </Step>
+</Steps>
+
+## Was in welches Feld kommt
+
+| Feld in der App | Was einzufügen ist | Beispiel |
+| --- | --- | --- |
+| Bucket-Name | Der Name des Buckets | `team-files-2026` |
+| Adresse | `https://` + Endpoint des Buckets | `https://s3.us-west-004.backblazeb2.com` |
+| Zugriffsschlüssel | keyID | `004a1b2c3d4e…` |
+| Geheimer Zugriffsschlüssel | applicationKey | (das kopierte Geheimnis) |
+
+<Note>
+  Der Hauptschlüssel des Kontos (**Master Application Key**) funktioniert nicht mit S3-Zugriff. Nutze einen Schlüssel aus **Add a New Application Key**.
+</Note>
+
+## Wenn etwas schiefgeht
+
+- **Bucket nicht gefunden:** die Adresse muss zum selben Bucket gehören. Jeder Bucket zeigt den Endpoint seiner eigenen Region.
+- **Schlüssel abgelehnt:** prüfe, dass du **keyID** als Zugriffsschlüssel und **applicationKey** als Geheimnis genutzt hast.
+- **Kein Zugriff auf diesen Bucket:** der Schlüssel braucht **Read and Write** und muss diesen Bucket einschließen.
+
+[Zurück zum Überblick](/de/storage/overview)

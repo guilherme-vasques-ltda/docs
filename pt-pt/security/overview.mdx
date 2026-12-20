@@ -1,0 +1,58 @@
+---
+title: "Segurança e permissões"
+sidebarTitle: "Segurança e permissões"
+description: "Autenticação, 2FA e Passkeys, papéis de equipa, aprovações, Vault, Incognito E2E, notas seladas e privacidade."
+---
+
+O Mexerica organiza a segurança em camadas claras para que mantenha controlo direto sobre credenciais, ligações e ações externas dos Bots.
+
+## Autenticação, 2FA e Passkeys
+
+- **OTP por email:** código de 6 dígitos válido por **10 minutos** (60 s para reenviar, máx. 5 tentativas, 10/dia por email, 30/hora por IP). Funciona para registo e início de sessão.
+- **Google, Apple e OIDC:** novos registos com Google são permitidos para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro com OTP por email e podem ligar a Google em **Definições → Segurança**.
+- **Autenticação em dois fatores (2FA TOTP):** aplicação autenticadora padrão de 6 dígitos a cada 30 s + **10 códigos de recuperação** de uso único.
+- **Passkeys:** até **10 Passkeys** por conta nas versões oficiais Desktop e iOS. **Requer 2FA (TOTP) ativo primeiro** — as Passkeys funcionam como segundo fator extra, não como início de sessão sem palavra-passe isolado.
+- **Sessões e dispositivos com sessão iniciada:** tokens expiram após **14 dias sem uso** ou **30 dias no máximo**. Revogue dispositivos individuais ou termine sessão em todos os outros em **Dispositivos com sessão iniciada**.
+
+## Papéis, aprovações e gatilhos seguros
+
+- **Papéis da equipa:** **Administrador** (membros, conectores, webhooks, MCPs personalizados, motores), **Editor** (Bots, tarefas, projetos, Skills, memórias, gatilhos) e **Leitor** (conversas e consultas só de leitura).
+- **Acesso a conectores por Bot:** cada novo Bot começa **sem ligações externas**; autorize cada conector como **Nada**, **Personalizado** ou **Tudo**.
+- **Modo de aprovação (padrão) vs. Acesso total:** por padrão, ações sensíveis param para o seu OK na **Caixa de entrada**. Tarefas delegadas pelo Berga nunca herdam Acesso total.
+- **Gatilhos criados por Bots:** começam sempre **DESLIGADOS (rascunho)** — um Bot nunca pode ativar um gatilho sozinho.
+
+## Encriptação ponta a ponta: Vault, Incognito e notas seladas
+
+- **Vault:** guarda segredos e chaves encriptados ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; as saídas mostram `[vault:NAME]`). Um item nunca pode ser dado só a Bots ou Boxes — pelo menos um dispositivo pessoal confirmado tem de ficar como leitor. Veja [Vault](/pt-pt/areas/vault).
+- **Incognito:** conversa paralela só em texto encriptada ponta a ponta entre o seu dispositivo e o computador do Bot — sem ferramentas, fora do histórico, nunca entra em Memórias. Veja [Incognito](/pt-pt/bots/incognito).
+- **Notas privadas do projeto (“Só eu”):** encriptadas ponta a ponta via Vault (ao contrário das **Notas** pessoais, guardadas no servidor sem encriptação ponta a ponta).
+
+<Accordion title="Detalhes técnicos de criptografia">
+  - **Vault:** chaves **X25519** por dispositivo (chave privada no porta-chaves do SO), **HPKE (RFC 9180)** para troca de chaves e payloads **AES-256-GCM** (máx. **64 KiB** por item; os nomes dos itens não são encriptados).
+  - **Incognito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e o computador do Bot.
+  - **Notas privadas do projeto (“Só eu”):** encriptadas com **`A256GCM`** via chaves do Vault.
+</Accordion>
+
+## Privacidade, telemetria e eliminação
+
+- **Privacidade (`Definições → Privacidade`):** **“Enviar relatórios de erro e dados de utilização”**, **DESLIGADO por padrão (opt-in)**, e **Modo apresentação**, que esconde emails, endereços IP, chaves, tokens e valores em dinheiro no ecrã enquanto partilha o ecrã (veja [Desktop](/pt-pt/apps/desktop)).
+- **Reportar problemas no chat:** oculta automaticamente segredos óbvios e dados pessoais antes de mostrar o rascunho.
+- **Exportação e eliminação:** administradores podem exportar dados da equipa em ZIP (excluindo credenciais, sessões ativas e ficheiros); a eliminação de equipa e conta segue uma janela de 30 dias. Veja a [política de privacidade](https://www.mexerica.app/privacy).
+
+### Eliminação da conta
+
+Pode pedir a eliminação na app, a partir do seu perfil, confirmando com a sua palavra-passe ou um código enviado por e-mail. Desligamos de imediato as suas ligações pessoais ao GitHub e ao Linear e apagamos a sua fotografia. Em até 30 dias, a conta é desativada e anonimizada: removemos de forma permanente o seu endereço de e-mail, nome, fotografia, número de telefone e formas de iniciar sessão (palavra-passe, Apple, Google e início de sessão da empresa), e apagamos automaticamente os seus inícios de sessão e sessões, o cofre de palavras-passe, as memórias e instruções pessoais, os dispositivos registados para notificações, as ligações a outros serviços que ficaram a meio, os dados que o Mexerica guarda sobre si e os registos técnicos de execução da IA ligados a si.
+
+As mensagens que deixou em equipas que continuam ficam com a equipa e aparecem como "Pessoa removida", sem nome, e-mail nem fotografia. As equipas de que é o único proprietário também são eliminadas, e os dados delas são apagados 30 dias depois. Se for proprietário de uma equipa com outros membros, transfira-a antes. O resto das suas conversas e alguns registos de integrações são apagados numa etapa posterior, já sem o seu nome, e-mail nem fotografia; contacte o suporte se quiser que sejam removidos mais cedo.
+
+### Registos de execução da IA
+
+Guardamos o registo técnico de cada execução de um Bot (passos, ferramentas usadas e resultados) durante 30 dias para suporte e resolução de problemas e depois apagamo-lo. Também é apagado quando a equipa ou a conta é eliminada.
+
+## Licença e reporte de vulnerabilidades
+
+- O código fonte do Mexerica Power é **Apache-2.0**; os elementos de marca seguem `brand/LICENCA-DA-ARTE.md`. Contribuições exigem assinatura **DCO 1.1**.
+
+<Warning>
+  Encontrou uma falha de segurança? **Não abra um issue público.** Siga `SECURITY.md` em [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para a reportar em privado.
+</Warning>

@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "एक निजी Backblaze B2 बकेट और केवल उसी के लिए Application Key बनाएँ, और उसे Mexerica से जोड़ें।"
+---
+
+Backblaze B2 की कीमत प्रति GB कम है और यह बैकअप व बड़ी फ़ाइलों के लिए अच्छा है।
+
+<Steps>
+  <Step title="बकेट बनाएँ">
+    1. [backblaze.com](https://www.backblaze.com) पर साइन इन करें और **B2 Cloud Storage → Buckets** खोलें।
+    2. **Create a Bucket** पर क्लिक करें।
+    3. इसे एक नाम दें, जैसे `team-files-2026` (नाम पूरी दुनिया में अनोखा होना चाहिए)।
+    4. **Files in Bucket are** में **Private** रहने दें। **Object Lock** को बंद रहने दें।
+    5. **Create a Bucket** पर क्लिक करें।
+  </Step>
+  <Step title="पता कॉपी करें">
+    **Buckets** सूची में बकेट के कार्ड पर **Endpoint** मान कॉपी करें, जैसे `s3.us-west-004.backblazeb2.com`। ऐप में इसके आगे `https://` लगाएँ।
+  </Step>
+  <Step title="केवल इस बकेट के लिए कुंजी बनाएँ">
+    1. मेनू में **Application Keys** खोलें और **Add a New Application Key** पर क्लिक करें।
+    2. इसे `mexerica-files` जैसा नाम दें।
+    3. **Allow access to Bucket(s)** में अपना बकेट चुनें (**All** नहीं)।
+    4. **Type of Access** में **Read and Write** चुनें।
+    5. **Create New Key** पर क्लिक करें। स्क्रीन पर **keyID** और **applicationKey** **केवल एक बार** दिखते हैं। दोनों को अभी कॉपी कर लें।
+  </Step>
+  <Step title="Mexerica में पेस्ट करें">
+    **मेरा स्टोरेज जोड़ें** में **Backblaze B2** चुनें और नीचे दी गई तालिका की मदद से फ़ील्ड भरें। फिर **जाँचें और सहेजें** पर क्लिक करें।
+  </Step>
+</Steps>
+
+## किस फ़ील्ड में क्या भरना है
+
+| ऐप में फ़ील्ड | क्या पेस्ट करें | उदाहरण |
+| --- | --- | --- |
+| बकेट का नाम | बकेट का नाम | `team-files-2026` |
+| पता | `https://` + बकेट का Endpoint | `https://s3.us-west-004.backblazeb2.com` |
+| एक्सेस कुंजी | keyID | `004a1b2c3d4e…` |
+| गुप्त एक्सेस कुंजी | applicationKey | (जो सीक्रेट आपने कॉपी किया) |
+
+<Note>
+  खाते की मुख्य कुंजी (**Master Application Key**) S3 एक्सेस के साथ काम नहीं करती। **Add a New Application Key** से बनाई गई कुंजी उपयोग करें।
+</Note>
+
+## अगर कुछ गलत हो जाए
+
+- **बकेट नहीं मिला:** पता उसी बकेट का होना चाहिए। हर बकेट अपने क्षेत्र का Endpoint दिखाता है।
+- **कुंजियाँ अस्वीकार हुईं:** जाँचें कि आपने एक्सेस कुंजी में **keyID** और सीक्रेट में **applicationKey** डाला है।
+- **इस बकेट तक पहुँच नहीं:** कुंजी में **Read and Write** होना चाहिए और उसमें यह बकेट शामिल होना चाहिए।
+
+[अवलोकन पर वापस जाएँ](/hi/storage/overview)

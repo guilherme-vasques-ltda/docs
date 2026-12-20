@@ -1,0 +1,34 @@
+---
+title: "Loops"
+sidebarTitle: "Loops"
+description: "Laissez un Bot revenir vérifier automatiquement un sujet ouvert, suivez la dépense en tokens et consultez les limites exactes des Loops."
+---
+
+Un **Loop** est une vérification de suivi qu'un Bot s'auto-planifie lorsqu'il attend un élément non terminé — une pull request en revue, un déploiement ou une réponse externe.
+
+Le Bot crée le Loop dans la conversation avec un motif (jusqu'à 200 caractères), des instructions de vérification (jusqu'à 1 000 caractères) et une échéance (**1 heure à 30 jours**).
+
+## Fonctionnement et limites
+
+- **Délai progressif :** si non résolu, les vérifications s'espacent à **15 minutes → 1 heure → 4 heures → 1 jour** jusqu'à résolution, expiration ou épuisement (intervalle minimal 10 minutes).
+- **Vérifications par Loop :** **1 à 20 vérifications** (défaut : **8**).
+- **Plafonds actifs :** jusqu'à **10 Loops actifs par Bot** et **30 Loops actifs par personne**.
+- **Peut-être oublié :** les Loops actifs atteignant **3 vérifications ou plus** sans résolution sont marqués **Peut-être oublié** pour votre revue.
+- **Sécurité :** réveiller un Loop **n'approuve jamais de nouvelles actions** — toutes les permissions s'appliquent toujours. À la dernière vérification non résolue, le Bot le ferme en **Abandonné** (résultat jusqu'à 300 caractères).
+- **Rétention :** les Loops terminés restent visibles **30 jours** avant nettoyage automatique.
+
+## Le panneau Loops
+
+Le panneau liste les Loops actifs et terminés avec la dépense en tokens de **Cette semaine** et les **Plus gros consommateurs cette semaine**. Vous pouvez **Mettre en pause**, **Reprendre** ou **Supprimer** n'importe quel Loop (la suppression est définitive).
+
+| Statut | Signification |
+| :--- | :--- |
+| **Actif** | Planifié pour vérifier à la prochaine heure prévue. |
+| **En pause** | Arrêté jusqu'à votre reprise. |
+| **Résolu** | La condition attendue s'est réalisée et le Bot a fermé le Loop. |
+| **Abandonné** | Épuisement des vérifications ou échéance atteinte sans résolution. |
+| **Supprimé** | Annulé par vous ou par le Bot. |
+
+<Note>
+  Les Loops dépendent de la prise en charge du serveur. Sur les serveurs plus anciens, le panneau et les outils Loops sont masqués.
+</Note>

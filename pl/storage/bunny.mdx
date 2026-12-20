@@ -1,0 +1,46 @@
+---
+title: "Bunny Storage"
+sidebarTitle: "Bunny Storage"
+description: "Utwórz strefę przechowywania Bunny z włączoną zgodnością S3 i połącz ją z Mexerica hasłem strefy."
+---
+
+Bunny jest proste i tanie, z serwerami na całym świecie.
+
+<Warning>
+  **W testach.** Bunny nadal oznacza swój dostęp S3 jako podgląd (preview) i działa on wyłącznie w strefach utworzonych z włączoną zgodnością S3. Trzymaj kopię ważnych plików w innym miejscu.
+</Warning>
+
+<Steps>
+  <Step title="Utwórz strefę przechowywania z S3">
+    1. Zaloguj się na [dash.bunny.net](https://dash.bunny.net) i otwórz **Storage**.
+    2. Kliknij **Add Storage Zone**.
+    3. Nadaj nazwę, np. `team-files`. W Bunny ta nazwa pełni rolę bucketu.
+    4. Włącz **S3 compatibility** i wybierz **główny region**, np. Frankfurt (DE).
+    5. Dokończ tworzenie. Zgodności S3 nie da się włączyć później dla istniejącej strefy.
+  </Step>
+  <Step title="Pobierz hasło strefy">
+    Otwórz strefę i przejdź do **FTP & API Access** (może się nazywać **Access**). Skopiuj **Password**. To tajny klucz; nazwa strefy jest kluczem dostępu.
+  </Step>
+  <Step title="Zbuduj adres">
+    Adres to `https://` + kod regionu + `-s3.storage.bunnycdn.com`. Kody: `de` Frankfurt, `ny` Nowy Jork, `uk` Londyn, `sg` Singapur, `se` Sztokholm, `la` Los Angeles, `jh` Johannesburg, `syd` Sydney.
+  </Step>
+  <Step title="Wklej do Mexerica">
+    W **Podłącz mój magazyn** wybierz **Bunny Storage** i wypełnij pola według tabeli poniżej. Następnie kliknij **Testuj i zapisz**.
+  </Step>
+</Steps>
+
+## Co wpisać w każde pole
+
+| Pole w aplikacji | Co wkleić | Przykład |
+| --- | --- | --- |
+| Nazwa bucketu | Nazwa strefy przechowywania | `team-files` |
+| Adres | Adres S3 regionu strefy | `https://de-s3.storage.bunnycdn.com` |
+| Klucz dostępu | Nazwa strefy przechowywania | `team-files` |
+| Tajny klucz dostępu | Password strefy | (skopiowane hasło) |
+
+## Jeśli coś pójdzie nie tak
+
+- **Nie znaleziono bucketu:** sprawdź, czy strefa została utworzona ze zgodnością S3 i czy kod regionu w adresie odpowiada głównemu regionowi strefy.
+- **Klucze odrzucone:** użyj **Password** strefy (nie klucza konta Bunny) i nazwy strefy jako klucza dostępu.
+
+[Wróć do przeglądu](/pl/storage/overview)

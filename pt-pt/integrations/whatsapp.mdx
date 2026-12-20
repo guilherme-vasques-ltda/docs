@@ -1,0 +1,35 @@
+---
+title: "WhatsApp por Bot"
+sidebarTitle: "WhatsApp"
+description: "Ligue um número de WhatsApp dedicado a um Bot com definições prudentes, aprovação antes de enviar e limites de ritmo."
+---
+
+O Mexerica permite ligar um número **WhatsApp** diretamente a um Bot específico usando a ponte WhatsApp (instalada quando precisa em **Plugins** no Desktop ou alojada no servidor).
+
+<Warning>
+  Esta ligação usa o WhatsApp Web através de um cliente não oficial — **não** é um produto oficial do WhatsApp. O WhatsApp pode limitar ou bloquear o número. Use sempre um **número dedicado** que possa perder e leia o aviso de risco antes de emparelhar.
+</Warning>
+
+## Onde corre a ligação
+
+- **No computador do Bot (padrão no Desktop):** instalada na página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e seladas** no seu computador; o servidor recebe apenas avisos mínimos com um identificador anonimizado da conversa.
+- **No servidor:** a ligação corre junto ao servidor, que guarda a sessão encriptada em repouso.
+
+## Emparelhamento e padrões prudentes
+
+Emparelhe via **código QR** ou **código de emparelhamento**. Cada Bot ligado começa com definições conservadoras:
+
+- **Quando o Bot acorda:** **Só quando pedido no chat** (padrão), **Em cada nova mensagem** ou **Num intervalo fixo** (15 a 1.440 min, padrão 60 min).
+- **O que o Bot pode fazer:** **Só ler** (padrão), **Responder em chats diretos** ou **Responder em chats diretos e grupos**.
+- **Envio:** **Perguntar antes de enviar** (padrão, aguarda o seu OK na Caixa de entrada) ou **Enviar sozinho**.
+- **Retenção da caixa de entrada:** 7, **30 (padrão)** ou 90 dias. Mensagens antigas importadas do telemóvel só ficam visíveis ao Bot se ativar a leitura de histórico.
+- **Transcrição de áudio e vídeo:** quando ativa, áudios e vídeos recebidos são transcritos e guardados selados junto à mensagem.
+
+## Limites de resposta
+
+Para manter as mensagens naturais e evitar bloqueios, o Mexerica aplica limites configuráveis:
+
+- **Atraso após a última mensagem do contacto:** 0–600 s (**padrão: 20 s**).
+- **Mensagens por minuto rolante:** 1–20 (**padrão: 3**).
+- **Intervalo entre respostas no mesmo chat:** 0–3.600 s (**padrão: 30 s**).
+- **Intervalo entre respostas em qualquer chat:** 0–600 s (**padrão: 10 s**).

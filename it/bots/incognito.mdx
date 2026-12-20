@@ -1,0 +1,28 @@
+---
+title: "Incognito (chat privata E2E)"
+sidebarTitle: "Incognito"
+description: "Chatta in solo testo cifrato end-to-end con un singolo Bot — fuori dalla cronologia, senza strumenti e senza salvataggi in memoria."
+---
+
+**Incognito** apre una chat laterale parallela cifrata end-to-end tra **te e un solo Bot**, pensata per argomenti sensibili che devono restare fuori dalla cronologia delle conversazioni e dalle memorie del team.
+
+<Note>
+  Incognito è una funzione pilota e parte **disattivata per impostazione predefinita sul server**. Quando il server non la offre, il pulsante **Incognito** è nascosto. Anche il [Vault](/it/areas/vault) deve essere attivo sia sul tuo dispositivo sia sul computer del Bot.
+</Note>
+
+## Come funziona la privacy
+
+- **Cifratura end-to-end:** i messaggi sono cifrati esclusivamente per il tuo dispositivo e il computer del Bot usando le chiavi dispositivo del **Vault**.
+- **Verifica del codice al primo utilizzo:** prima di inviare il primo messaggio, verifica il codice del dispositivo in **Impostazioni → Vault**. Se quel codice cambia in modo imprevisto, l'invio viene bloccato automaticamente.
+- **Fuori da cronologia e memoria:** il server salva solo pacchetti sigillati e non li apre né li indicizza mai. Nulla entra nelle **Memorie** o nella cronologia normale.
+- **Solo testo, zero strumenti:** dentro Incognito, il Bot risponde solo in testo semplice e **non può eseguire strumenti** né accedere ai connettori.
+
+## Come usarlo
+
+### Su Desktop
+1. Apri la conversazione del Bot.
+2. Nell'intestazione della conversazione fai clic sull'icona **Incognito**.
+3. Al primo uso conferma il codice del Vault e chatta normalmente. Fai clic su **Nuova chat incognito** per avviare un nuovo thread e chiudi il pannello quando hai finito.
+
+### Dalla CLI
+Esegui `mexerica private --bot NAME` per avviare una conversazione privata (oppure `mexerica private --room ID` per continuare una esistente) su `stdin` / `stdout` — nulla viene scritto su disco.
