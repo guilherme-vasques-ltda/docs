@@ -1,0 +1,39 @@
+---
+title: "Auto-hébergement"
+sidebarTitle: "Auto-hébergement"
+description: "Faites tourner le serveur Mexerica Power sur votre propre hôte Ubuntu avec Docker Compose, Redis, Cloudflare Tunnel et sauvegardes."
+---
+
+Mexerica Power est open source (Apache-2.0) et peut être auto-hébergé de bout en bout sur votre propre infrastructure, sans dépendre de serveurs tiers.
+
+## Architecture recommandée
+
+Le dépôt fournit deux couches complémentaires :
+
+1. **Base de développement (`deploy/compose/`) :** pile Docker Compose complète.
+2. **Recette de production (`deploy/mexerica/`) :** prête pour Ubuntu avec **conteneurs rootless**, **Redis**, profil production et exposition via **Cloudflare Tunnel**, sans ouvrir de port directement sur Internet.
+
+## Fichiers clés dans `deploy/mexerica/`
+
+| Fichier | Rôle |
+| :--- | :--- |
+| `docker-compose.override.yml` | Active le profil production, Redis, redémarrage automatique, e-mail, connecteurs et tunnel. |
+| `env.exemplo` | Modèle de variables supplémentaires pour votre `.env` local (ne commitez jamais le vrai `.env`). |
+| `cloudflared/config.example.yml` | Modèle de routage Cloudflare Tunnel sans identifiants. |
+| `producao.md` | Guide étape par étape de migration dev → prod avec retour arrière. |
+| `arquivos-r2.md` et `arquivos-r2.sh` | Migration optionnelle des fichiers et Skills entre stockage local et Cloudflare R2. |
+| `backup/README.md` | Sauvegarde chiffrée vers un bucket compatible S3 et exercice de restauration. |
+| `README.md` | Vue d'ensemble et points de contrôle avant exposition. |
+
+Les variables d'environnement Mexerica utilisent le préfixe `MEXERICA_` et sont documentées dans `deploy/mexerica/env.exemplo`.
+
+## Variables essentielles et précautions
+
+- **URL publique explicite :** `docker-compose.override.yml` requiert `MEXERICA_PUBLIC_BACKEND_URL` dans `.env` (ex. `https://api.exemple.com`).
+- **Clé de chiffrement des moteurs :** suivez `producao.md` pour conserver la même clé lors du passage en production, sinon les identifiants stockés deviennent illisibles.
+- **Secrets hors de Git :** gardez `.env`, la clé de chiffrement et les identifiants du tunnel uniquement dans votre gestionnaire de secrets et sur l'hôte.
+- **Fonctions optionnelles :** Drive, Vault, connecteurs, etc. dépendent des variables décrites dans `deploy/mexerica/` et `env.exemplo`. Activez-les une par une.
+
+<Warning>
+  La recette de base n'active pas les sauvegardes automatiquement. Avant de stocker des données de production, configurez `deploy/mexerica/backup/README.md` et testez une restauration complète.
+</Warning>

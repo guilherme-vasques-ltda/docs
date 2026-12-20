@@ -1,0 +1,67 @@
+---
+title: "Amazon S3"
+sidebarTitle: "Amazon S3"
+description: "एक Amazon S3 बकेट, केवल उसी बकेट का उपयोग करने वाला IAM यूज़र और उसकी एक्सेस कुंजी बनाएँ, और उसे Mexerica से जोड़ें।"
+---
+
+Amazon S3 सबसे अधिक उपयोग की जाने वाली स्टोरेज सेवा है। अगर आपकी कंपनी पहले से Amazon (AWS) उपयोग करती है, तो यह एक अच्छा विकल्प है। S3 के लिए ऐप पते के बजाय बकेट का **क्षेत्र** माँगता है।
+
+<Steps>
+  <Step title="बकेट बनाएँ">
+    1. [AWS कंसोल](https://console.aws.amazon.com) में साइन इन करें और **S3** खोलें।
+    2. **Create bucket** पर क्लिक करें।
+    3. **AWS Region** के नीचे चुनें कि फ़ाइलें कहाँ रखनी हैं, जैसे **US East (N. Virginia) us-east-1**। क्षेत्र कोड (`us-east-1`) नोट कर लें।
+    4. बकेट को एक नाम दें, जैसे `team-files-2026` (यह नाम पूरी दुनिया में अनोखा होना चाहिए)।
+    5. **Block all public access** को चालू रहने दें और **Create bucket** पर क्लिक करें।
+  </Step>
+  <Step title="केवल इस बकेट के लिए अनुमति बनाएँ">
+    1. **IAM → Policies → Create policy** खोलें और **JSON** टैब चुनें।
+    2. नीचे दी गई पॉलिसी पेस्ट करें और दोनों `Resource` लाइनों में `team-files-2026` को अपने बकेट के नाम से बदल दें।
+    3. **Next** पर क्लिक करें, इसे `mexerica-files` जैसा कोई नाम दें और **Create policy** पर क्लिक करें।
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="यूज़र और उसकी एक्सेस कुंजी बनाएँ">
+    1. **IAM → Users → Create user** में इसे `mexerica-files` जैसा नाम दें। इसे कंसोल एक्सेस न दें।
+    2. **Permissions options** में **Attach policies directly** चुनें, `mexerica-files` पॉलिसी चुनें और पूरा करें।
+    3. यूज़र को खोलें, **Security credentials → Access keys → Create access key** पर जाएँ।
+    4. **Application running outside AWS** चुनें और पूरा करें।
+    5. स्क्रीन पर **Access key** और **Secret access key** **केवल एक बार** दिखते हैं। दोनों को अभी कॉपी कर लें।
+  </Step>
+  <Step title="Mexerica में पेस्ट करें">
+    **मेरा स्टोरेज जोड़ें** में **Amazon S3** चुनें और नीचे दी गई तालिका की मदद से फ़ील्ड भरें। फिर **जाँचें और सहेजें** पर क्लिक करें।
+  </Step>
+</Steps>
+
+## किस फ़ील्ड में क्या भरना है
+
+| ऐप में फ़ील्ड | क्या पेस्ट करें | उदाहरण |
+| --- | --- | --- |
+| बकेट का नाम | बकेट का नाम | `team-files-2026` |
+| क्षेत्र | बकेट का क्षेत्र कोड | `us-east-1` |
+| एक्सेस कुंजी | Access key | `AKIA…` |
+| गुप्त एक्सेस कुंजी | Secret access key | (जो सीक्रेट आपने कॉपी किया) |
+
+## अगर कुछ गलत हो जाए
+
+- **बकेट नहीं मिला:** नाम और क्षेत्र जाँचें। S3 सूची में बकेट के बगल में उसका क्षेत्र दिखता है।
+- **कुंजियाँ अस्वीकार हुईं:** दोनों कुंजियाँ फिर से कॉपी करें। अगर सीक्रेट खो गया हो, तो उसी यूज़र के लिए नई एक्सेस कुंजी बनाएँ।
+- **इस बकेट तक पहुँच नहीं:** जाँचें कि पॉलिसी की दोनों `Resource` लाइनों में बकेट का नाम असली नाम से मेल खाता है।
+
+[अवलोकन पर वापस जाएँ](/hi/storage/overview)

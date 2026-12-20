@@ -1,0 +1,59 @@
+---
+title: "Silniki i komputery"
+sidebarTitle: "Silniki i komputery"
+description: "Wybierz, gdzie działa Bot (Twój komputer, własny serwer lub Box) oraz który silnik AI wykonuje jego tury."
+---
+
+W Mexerica **komputer** i **silnik** to dwie różne rzeczy:
+
+- **Komputer** to maszyna, na której leżą pliki i wykonywane są polecenia: Twój Mac, komputer z Windowsem lub Linuksem, własny serwer albo **Box** w chmurze.
+- **Silnik** to narzędzie AI zainstalowane na tej maszynie (Claude Code, Codex i inne), które wykonuje tury Bota. W aplikacji widać je jako **Silnik dla tego bota** oraz w sekcji **Silniki**.
+
+## Obsługiwane silniki
+
+Mexerica korzysta z adapterów działających na koncie lub poświadczeniach, które już masz u wybranego dostawcy:
+
+| Silnik | Jak działa |
+| :--- | :--- |
+| **Claude Code** | Działa przez adapter ACP na Twoim własnym koncie Claude. |
+| **Codex** | Działa przez adapter ACP na Twoim własnym koncie ChatGPT/OpenAI. |
+| **OpenCode** | Obsługiwany lokalnie lub w oficjalnych obrazach. |
+| **Grok Build** | Obsługiwany lokalnie lub w oficjalnych obrazach. |
+| **Antigravity** | Obsługiwany lokalnie lub w oficjalnych obrazach. |
+| **Hermes** | Dostępny w oficjalnych obrazach projektu. |
+
+W rozmowie wybierasz **model** i **wysiłek** oferowane przez aktywny silnik. W **Połącz swoją AI** łączysz dostawców własnym kluczem; ten sam dostawca może mieć kilka numerowanych profili, a bezczynny Bot może zmieniać profile bez utraty historii rozmowy.
+
+### Domyślny model dla nowych Botów
+
+Pod listą w **Połącz swoją AI** blok **Domyślny model dla nowych Botów** ustawia, z jakim połączeniem i modelem startuje nowy Bot, gdy nikt nie wybierze modelu. Obowiązuje cały zespół.
+
+- Wybierz opcję **Połączenie · Model** albo **Brak domyślnego**.
+- Tylko administrator zespołu może to zmienić; pozostali członkowie widzą wybraną wartość.
+- Ustawienie domyślne stosuje się przy tworzeniu nowego Bota na tym połączeniu. Potem zmieniasz model w rozmowie jak zwykle.
+
+## Oficjalne obrazy serwerowe
+
+Obrazy wieloarchitekturowe (`linux/amd64` i `linux/arm64`) dla serwerów i kontenerów są publikowane w GitHub Container Registry:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+Publikowane warianty obejmują `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` i `dsh`.
+
+## Komputer lokalny, własny serwer i Box
+
+- **Komputer lokalny:** świetny do pracy w repozytoriach, które już masz na maszynie. Gdy komputer zaśnie lub się wyłączy, tura wstrzymuje się do jego powrotu.
+- **Własny serwer:** utrzymuje silnik dostępny przez całą dobę dla długich zadań, zaplanowanych automatyzacji i kontroli z telefonu.
+- **Box:** komputer Linux w chmurze z własnym pulpitem, który uruchamia Boty i zadania 24 godziny na dobę, gdy Twój laptop jest zamknięty. Każdy Box współdzieli pulpit z osobami mającymi do niego dostęp; wstrzymany Box nie zużywa zasobów zespołu.
+
+## Przenoszenie między komputerami lub silnikami
+
+Możesz przenieść rozmowę z jednego komputera lub silnika na inny. Historia rozmowy przenosi się razem z nią; pliki w katalogu roboczym starej maszyny mogą tam pozostać.
+
+Gdy silnik wyczerpie limit, jest offline lub tura się nie powiedzie, jego rozmowy mogą przejść na alternatywny silnik wybrany w ustawieniach, a potem na jego zapasowy. Historia zawsze się przenosi; pliki w katalogu roboczym zostają tam, gdzie były.
+
+<Tip>
+  Jeśli zespół nie ma podłączonego żadnego komputera podczas tworzenia Bota, aplikacja podpowie, aby najpierw podłączyć działający silnik.
+</Tip>
