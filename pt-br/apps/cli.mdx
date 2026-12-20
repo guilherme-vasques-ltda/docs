@@ -51,21 +51,26 @@ Todo o trabalho da TUI também existe como comando sem interface, e `--json` imp
 "$MEXERICA_CLI" triggers [SESSÃO]                      # gatilhos de uma tarefa ou seus
 "$MEXERICA_CLI" triggers usage GATILHO                 # gasto do gatilho nos últimos 7 dias
 "$MEXERICA_CLI" team [NOME] [--create]                 # lista, define a equipe padrão ou cria
-"$MEXERICA_CLI" agents                                 # lista os runtimes da equipe
-"$MEXERICA_CLI" agents NOME --session ID               # move uma tarefa para o runtime NOME
-"$MEXERICA_CLI" agents NOME --default                  # runtime padrão para tarefas novas
-"$MEXERICA_CLI" agents NOME --login                    # entra de novo num runtime
+"$MEXERICA_CLI" agents                                 # lista os motores da equipe
+"$MEXERICA_CLI" agents NOME --session ID               # move uma tarefa para o motor NOME
+"$MEXERICA_CLI" agents NOME --default                  # motor padrão para tarefas novas
+"$MEXERICA_CLI" agents NOME --login                    # entra de novo num motor
 "$MEXERICA_CLI" bots                                   # lista seus Bots na equipe
-"$MEXERICA_CLI" bots NOME --create [--agent RUNTIME]   # cria um Bot
-"$MEXERICA_CLI" model                                  # lista os modelos do runtime
+"$MEXERICA_CLI" bots NOME --create [--agent MOTOR]     # cria um Bot
+"$MEXERICA_CLI" model                                  # lista os modelos do motor
 "$MEXERICA_CLI" model MODELO --effort E --session ID   # escolhe modelo e esforço numa tarefa
 "$MEXERICA_CLI" stop --session ID                      # interrompe a resposta em andamento
 "$MEXERICA_CLI" projects [NOME]                        # projetos com repositórios do GitHub
+"$MEXERICA_CLI" files list | usage | download | trash | restore  # arquivos dos Bots
+"$MEXERICA_CLI" voice keys | remove                         # chaves de voz (BYOK)
+"$MEXERICA_CLI" transcription status | key set | test | remove  # status, minutos e chave de transcrição
+"$MEXERICA_CLI" private --bot NOME | --room ID             # conversa Incógnito E2E (stdin/stdout)
+"$MEXERICA_CLI" auth status | list | switch            # contas autenticadas na CLI
 "$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NOME | set NOME | rm NOME
 "$MEXERICA_CLI" logout                                 # sai no terminal (o Desktop continua conectado)
 ```
 
-## Rodar os runtimes deste computador
+## Rodar os motores deste computador
 
 `"$MEXERICA_CLI" agent` transforma o computador num dispositivo do Mexerica, como o Desktop faz: o Claude Code e o Codex já instalados aparecem nas equipes de que você participa enquanto o `agent` roda.
 
@@ -73,7 +78,7 @@ Todo o trabalho da TUI também existe como comando sem interface, e `--json` imp
 - No Linux com systemd, o comando instala e inicia o serviço de usuário `mexerica-agent.service`; no macOS, instala o LaunchAgent `computer.mexerica.agent`. Sem gerenciador de serviços (um contêiner), roda em primeiro plano.
 - Para parar, use `systemctl --user disable --now mexerica-agent.service` no Linux ou `launchctl bootout gui/$(id -u)/computer.mexerica.agent` no macOS.
 - Em um Mac com tela, o `agent` também pode servir a tela do computador para o Desktop e o iPhone. O Linux usa um desktop Xvnc compartilhado; o Windows só entrega a tela pelo aplicativo Desktop.
-- O comando passa adiante as variáveis de provedor de modelo que você já configurou (como chaves próprias de nuvem ou gateways), sem mostrá-las nos logs. Em máquina compartilhada, use uma chave dedicada e restrita.
+- O comando passa adiante as variáveis de provedor de modelo que você já configurou (como chaves próprias de nuvem ou gateways), sem mostrá-las nos registros. Em máquina compartilhada, use uma chave dedicada e restrita.
 
 ## Opções globais
 
@@ -82,7 +87,6 @@ Estas opções valem para qualquer comando:
 | Opção | O que faz |
 | :--- | :--- |
 | `--team EQUIPE` | Usa a equipe informada (id ou nome). Sem ela, a CLI usa a última equipe usada. A variável `MEXERICA_TEAM` tem o mesmo efeito. |
-| `--json` | Imprime JSON em vez de texto, para scripts e outros agentes. |
 | `--account CONTA` | Usa uma conta do Mexerica Desktop (e-mail ou chave listada em `auth list`) só neste comando. |
 
 ### Variáveis de ambiente
@@ -106,12 +110,10 @@ Os nomes antigos com o prefixo `NUPHOS_` (por exemplo, `NUPHOS_API_URL`) continu
 | `esc` | Para a resposta, ou volta para a mais recente. |
 | `↑` / `↓`, roda do mouse | Rola a conversa. |
 | `pgup` / `pgdn` | Rola uma página. |
-| `ctrl+\` | Troca de agente. |
 | `y` / `n` | Responde a um comando que aguarda aprovação. |
 | `/model` | Modelo e nível de esforço. |
 | `/full-access` | Liga ou desliga o Full Access. Agentes novos começam com a última escolha, ou sem Full Access quando não há escolha salva. |
-| `/agents` | Runtimes da equipe: escolha um, ou pressione `l` para conectar um deles. |
-| `/team` | Troca de equipe. |
+| `/agents` | Motores da equipe: escolha um, ou pressione `l` para entrar em um deles. |
 | `/new`, `/resume` | Começa ou continua um agente. |
 | `/archive` | Arquiva este agente e começa um novo. |
 | `/logout`, `/quit` | Sai da conta, fecha a CLI. |

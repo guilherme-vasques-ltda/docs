@@ -24,19 +24,19 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ## Sign in
 
 - **Machine with a browser:** `"$MEXERICA_CLI" login` opens the browser; if Desktop is open, the CLI reuses its sign-in.
-- **SSH or headless server:** `"$MEXERICA_CLI" login --device` shows a code to approve on another device, as yourself or as a dedicated agent in one team.
-- **Agent token:** `"$MEXERICA_CLI" bots NAME --token` mints a token and `"$MEXERICA_CLI" login --token -` reads it from standard input. An agent with its own token can only change the name and avatar its messages show.
-- **Manage access:** `"$MEXERICA_CLI" token list` lists this device's logins and agent tokens; `token revoke ID` revokes one at a time.
+- **SSH or headless server:** `"$MEXERICA_CLI" login --device` shows a code to approve on another device, as yourself or as a dedicated Bot in one team.
+- **Bot token:** `"$MEXERICA_CLI" bots NAME --token` mints a token and `"$MEXERICA_CLI" login --token -` reads it from standard input. A Bot with its own token can only change the name and avatar its messages show.
+- **Manage access:** `"$MEXERICA_CLI" token list` lists this device's logins and Bot tokens; `token revoke ID` revokes one at a time.
 
 ## Interactive interface
 
 ```sh
-"$MEXERICA_CLI"                    # opens the TUI on a new agent in the default team
+"$MEXERICA_CLI"                    # opens the TUI on a new Bot in the default team
 "$MEXERICA_CLI" resume [SESSION]   # resumes a conversation or opens the picker
 "$MEXERICA_CLI" team NAME          # switches the active team (or /team inside the TUI)
 ```
 
-Inside the TUI, `ctrl+\` (or `ctrl+4` on terminals without the Kitty keyboard protocol) lists your agents under **Pinned**, **Shared** and **Agents**, and `p` pins or unpins favorites. Switching away while a reply is streaming keeps the turn running on the server.
+Inside the TUI, `ctrl+\` (or `ctrl+4` on terminals without the Kitty keyboard protocol) lists your conversations under **Pinned**, **Shared** and **Tasks**, and `p` pins or unpins favorites. Switching away while a reply is streaming keeps the turn running on the server.
 
 ## Commands for scripts
 
@@ -51,21 +51,26 @@ Every TUI action also exists as a command without an interface, and `--json` pri
 "$MEXERICA_CLI" triggers [SESSION]                    # a task's triggers or your own
 "$MEXERICA_CLI" triggers usage TRIGGER                # trigger spending over the last 7 days
 "$MEXERICA_CLI" team [NAME] [--create]                # list, set default or create a team
-"$MEXERICA_CLI" agents                                # list the team's runtimes
-"$MEXERICA_CLI" agents NAME --session ID              # move a task to runtime NAME
-"$MEXERICA_CLI" agents NAME --default                 # default runtime for new tasks
-"$MEXERICA_CLI" agents NAME --login                   # sign a runtime in again
+"$MEXERICA_CLI" agents                                # list the team's engines
+"$MEXERICA_CLI" agents NAME --session ID              # move a task to engine NAME
+"$MEXERICA_CLI" agents NAME --default                 # default engine for new tasks
+"$MEXERICA_CLI" agents NAME --login                   # sign an engine in again
 "$MEXERICA_CLI" bots                                  # list your Bots in the team
-"$MEXERICA_CLI" bots NAME --create [--agent RUNTIME]  # create a Bot
-"$MEXERICA_CLI" model                                 # list the runtime's models
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE]   # create a Bot
+"$MEXERICA_CLI" model                                 # list the engine's models
 "$MEXERICA_CLI" model MODEL --effort E --session ID   # choose model and effort in a task
 "$MEXERICA_CLI" stop --session ID                     # stop the reply in progress
 "$MEXERICA_CLI" projects [NAME]                       # projects with GitHub repositories
+"$MEXERICA_CLI" files list | usage | download | trash | restore  # Bot files and trash
+"$MEXERICA_CLI" voice keys | remove                         # voice BYOK keys
+"$MEXERICA_CLI" transcription status | key set | test | remove  # transcription status, minutes and key
+"$MEXERICA_CLI" private --bot NAME | --room ID             # end-to-end Incognito chat (stdin/stdout)
+"$MEXERICA_CLI" auth status | list | switch            # manage signed-in CLI accounts
 "$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NAME | set NAME | rm NAME
 "$MEXERICA_CLI" logout                                # sign out in the terminal (Desktop stays signed in)
 ```
 
-## Run this computer's runtimes
+## Run this computer's engines
 
 `"$MEXERICA_CLI" agent` makes the computer a Mexerica device, as Desktop does: the Claude Code and Codex already installed show up in every team you belong to while `agent` runs.
 
@@ -82,7 +87,6 @@ These options work with every command:
 | Option | What it does |
 | :--- | :--- |
 | `--team TEAM` | Uses the given team (id or name). Without it, the CLI uses the team you used last. The `MEXERICA_TEAM` variable has the same effect. |
-| `--json` | Prints JSON instead of text, for scripts and other agents. |
 | `--account ACCOUNT` | Runs as a Mexerica Desktop account (its email, or its key from `auth list`) for this command only. |
 
 ### Environment variables
@@ -91,7 +95,7 @@ These options work with every command:
 | :--- | :--- |
 | `MEXERICA_API_URL` | The server the CLI connects to. It outranks the saved sign-in and the address saved on the Desktop sign-in screen. |
 | `MEXERICA_LOGIN_URL` | The browser sign-in page. Leave it unset unless it points at your own server. |
-| `MEXERICA_CLI_TOKEN` | An agent token used without saving it. |
+| `MEXERICA_CLI_TOKEN` | A Bot token used without saving it. |
 | `MEXERICA_JOIN_TOKEN` | A one-time token for `agent`, as an alternative to `--join`. |
 | `MEXERICA_TEAM` | The team to use, like `--team`. |
 
@@ -106,12 +110,10 @@ The old names with the `NUPHOS_` prefix (for example, `NUPHOS_API_URL`) are stil
 | `esc` | Stop the reply, or go back to the latest. |
 | `↑` / `↓`, mouse wheel | Scroll the conversation. |
 | `pgup` / `pgdn` | Scroll a page. |
-| `ctrl+\` | Switch to another agent. |
 | `y` / `n` | Answer a command waiting for approval. |
 | `/model` | Model and reasoning effort. |
-| `/full-access` | Toggle Full Access. New agents start with the last pick, or without Full Access when there is no saved choice. |
-| `/agents` | The team's runtimes: choose one, or press `l` to sign one in. |
-| `/team` | Switch team. |
-| `/new`, `/resume` | Start or continue an agent. |
-| `/archive` | Archive this agent and start a new one. |
+| `/full-access` | Toggle Full Access. New conversations start with the last pick, or without Full Access when there is no saved choice. |
+| `/agents` | The team's engines: choose one, or press `l` to sign one in. |
+| `/new`, `/resume` | Start or continue a conversation. |
+| `/archive` | Archive this conversation and start a new one. |
 | `/logout`, `/quit` | Sign out, exit. |

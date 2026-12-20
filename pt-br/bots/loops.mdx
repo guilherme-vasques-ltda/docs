@@ -1,39 +1,33 @@
 ---
 title: "Loops"
 sidebarTitle: "Loops"
-description: "Deixe um Bot voltar a conferir um assunto mais tarde, acompanhe o que está aberto e veja o gasto de cada Loop."
+description: "Deixe um Bot voltar a conferir um assunto mais tarde, acompanhe o gasto em tokens e entenda os limites de cada Loop."
 ---
 
-Um **Loop** é uma verificação que um Bot agenda sobre si mesmo quando precisa voltar a um assunto depois — esperar um pull request ser revisado, uma implantação terminar ou uma resposta chegar.
+Um **Loop** é uma verificação periódica que um Bot agenda sobre si mesmo quando precisa acompanhar algo que ainda não terminou — um pedido de mudança no código (pull request) em revisão, uma publicação em andamento ou uma resposta externa.
 
-O próprio Bot cria o Loop durante uma conversa. Você não precisa configurar nada: quando o trabalho depende de algo que ainda não aconteceu, ele agenda o retorno com um motivo, o que deve conferir e um prazo.
+O próprio Bot cria o Loop durante a conversa com um motivo (até 200 caracteres), o que deve conferir (até 1.000 caracteres) e um prazo final (**1 hora a 30 dias**).
 
-## Como funciona
+## Como funciona e limites
 
-- Cada verificação acorda a conversa de origem com o motivo e o que conferir.
-- Se o assunto ainda não estiver resolvido, a próxima verificação é agendada com espera crescente: **15 minutos**, depois **1 hora**, **4 horas** e então diariamente, até o limite de verificações ou o prazo do Loop.
-- Quando o assunto se resolve, o Bot encerra o Loop. Uma verificação que não pode começar mais um Loop não cria novos Loops.
-- A partir da lista de Loops, você pode **pausar**, **retomar** ou **remover** um Loop. Remover não pode ser desfeito.
+- **Espera progressiva (backoff):** cada verificação que ainda não resolve o assunto agenda a próxima em **15 minutos → 1 hora → 4 horas → 1 dia**, até resolver, vencer o prazo ou atingir o limite de verificações (intervalo mínimo técnico de 10 minutos).
+- **Verificações por Loop:** de **1 a 20 verificações** (padrão: **8**).
+- **Limites simultâneos:** até **10 Loops ativos por Bot** e até **30 Loops ativos por pessoa**.
+- **Talvez esquecido:** Loops ativos que completam **3 ou mais verificações** sem resolução recebem o aviso **Talvez esquecido** para você revisar.
+- **Segurança:** acordar um Loop **nunca aprova ações novas** — todas as travas de permissão continuam valendo. Ao atingir a última verificação sem resolução, o Bot encerra como **Desistiu** (resultado de até 300 caracteres).
+- **Retenção:** Loops encerrados permanecem visíveis por **30 dias** antes da limpeza automática.
 
 ## O painel de Loops
 
-O painel mostra os Loops da pessoa na equipe e o gasto da semana:
-
-- **Loops abertos**, **gasto da semana** em tokens e **possivelmente esquecidos**.
-- Os Bots que mais gastaram na semana.
-- Cada Loop mostra o Bot, o motivo, o que será conferido, o número de verificações feitas e o limite, a próxima verificação, o prazo final e o gasto da semana e total.
-
-Um Loop pode estar:
+No painel você acompanha seus Loops ativos e encerrados, além do bloco **Nesta semana** com o **Gasto nesta semana** em tokens e **Quem mais gastou nesta semana**. Em cada Loop é possível **Pausar**, **Retomar** ou **Remover** (ação irreversível).
 
 | Estado | O que significa |
 | :--- | :--- |
 | **Ativo** | Vai conferir de novo no horário marcado. |
-| **Pausado** | Não confere enquanto estiver pausado; você pode retomar. |
-| **Resolvido** | O assunto esperado se resolveu e o Bot encerrou o Loop. |
+| **Pausado** | Fica parado até você retomar. |
+| **Resolvido** | O assunto esperado foi concluído e o Bot encerrou o Loop. |
 | **Desistiu** | As verificações acabaram ou o prazo venceu sem resolução. |
-| **Removido** | Você ou o Bot cancelou o Loop. |
-
-Loops que já terminaram continuam aparecendo por um tempo na lista, para você conferir o que aconteceu.
+| **Excluídas** | Cancelado por você ou pelo Bot. |
 
 <Note>
   Loops dependem de o servidor anunciar o recurso. Em servidor antigo, o painel e as ferramentas de Loop não aparecem.

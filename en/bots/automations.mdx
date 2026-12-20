@@ -1,36 +1,36 @@
 ---
-title: "Automations & triggers"
+title: "Automations and triggers"
 sidebarTitle: "Automations & triggers"
-description: "Schedule routines, fire Bots from webhooks or connected-account events and follow everything in the Automations Calendar."
+description: "Schedule recurring routines, trigger Bots via webhooks or connected account events, and review everything in the Automation calendar."
 ---
 
-**Automations** (the **triggers**) let a Bot do work without you typing a message at that moment. You create and manage triggers on the automations page and follow what is about to run in the **Automations Calendar**.
+**Automations** (**triggers**) let a Bot run scheduled routines or react to external events without you typing a prompt each time. Manage them from the automations view and inspect upcoming runs in the **Automation calendar**.
 
 ## Trigger types
 
-- **Scheduled:** runs a Bot on a recurring schedule, with a schedule expression and time zone — for example, reviewing open pull requests in the morning, consolidating alerts or checking overdue tasks.
-- **Webhook:** wakes a Bot when an external service sends an HTTP notification to the trigger URL. The trigger has a webhook secret and may filter the payload; it also honors a minimum interval between fires to avoid floods.
-- **Connected-account event:** when the team has a connected email or calendar account, a trigger can wake on each new message or when an event starts. Filter rules decide which events start a turn.
+- **Schedule:** runs a Bot on the days and times you choose in your time zone (for example, reviewing open items every morning or summarizing overdue tasks).
+- **Webhook:** wakes the Bot when an external service calls the trigger's unique address with the secret generated in its setup (also supports signed AWS SNS notifications).
+- **Connected account events:** supports **5 events** from your connected accounts:
+  - **Gmail:** new email received.
+  - **Google Calendar:** event created, updated, cancelled, or starting soon.
 
-## How a fire reaches the Bot
+## Filtering, pacing and safety
 
-- The fire can land in an existing conversation or create a new conversation tagged as created by automation.
-- The trigger text is delivered as a message for the Bot to act on. A simple **reminder** without a Bot only records the message in the conversation at the scheduled time, without starting an agent turn or calling a model.
-- Each trigger can be switched on and off, edited and deleted. History keeps who created or changed each trigger.
-- A scheduled run that did not happen (for example, with the computer off) appears as missed. Anomalies from recent runs are also visible so you can check what happened.
-- Scheduled triggers depend on the server scheduler; webhooks work without it.
+- **Bot-created triggers start OFF (draft):** a Bot may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
+- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops.
+- **Rate control:** when many events arrive at once, Mexerica batches bursts of up to **20 deliveries** within the configured minimum interval and temporarily holds excess traffic.
+- **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Bot may use when it runs.
+- **Plain reminders:** a reminder without a Bot simply posts its text at the scheduled time without calling an AI model.
 
-## Automations Calendar
+## Automation calendar
 
-The calendar icon opens the **Automations Calendar** with month, week and day views. It gathers:
+The calendar icon in the rail opens the **Automation calendar** (month, week, and day views), combining:
 
-- automation runs and upcoming times;
+- past and upcoming automation runs;
 - upcoming **Loop** checks;
 - reminders;
-- personal tasks, when the area is on.
-
-You can filter by source (team, personal or each source) and hide layers to see only what matters.
+- items from **My tasks** when enabled.
 
 <Note>
-  For routines that must always run on time without your laptop open, keep the Bot on a server runtime or a Box. See also **Loops** for checks the Bot schedules on itself while waiting for something.
+  For routines that must run even while your laptop is closed, run the Bot on a Linux VPS or a Box. For one-off follow-up checks scheduled by the Bot itself, see [Loops](/en/bots/loops).
 </Note>

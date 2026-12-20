@@ -1,0 +1,58 @@
+---
+title: "Sicurezza e permessi"
+sidebarTitle: "Sicurezza e permessi"
+description: "Autenticazione, 2FA e Passkey, ruoli del team, approvazioni, Vault, Incognito E2E, note sigillate e privacy."
+---
+
+Mexerica stratifica la sicurezza in modo chiaro così mantieni il controllo diretto su credenziali, connessioni e azioni esterne dei Bot.
+
+## Autenticazione, 2FA e Passkey
+
+- **Email OTP:** codice a 6 cifre valido per **10 minuti** (60 s di attesa per reinvio, max 5 tentativi, 10 al giorno per email, 30 all'ora per IP). Vale sia per la registrazione sia per l'accesso.
+- **Google, Apple e OIDC:** le nuove registrazioni con Google sono ammesse per `@gmail.com` / `@googlemail.com`; altri domini accedono prima con email OTP e possono collegare Google in **Impostazioni → Sicurezza**.
+- **Autenticazione a due fattori (2FA TOTP):** app di autenticazione standard a 6 cifre / 30 s + **10 codici di recupero monouso**.
+- **Passkey:** fino a **10 passkey** per account sulle build ufficiali Desktop e iOS. **Richiede prima la 2FA (TOTP) attiva** — le passkey fungono da secondo fattore aggiuntivo, non da accesso senza password autonomo.
+- **Sessioni e dispositivi collegati:** i token scadono dopo **14 giorni di inattività** o **30 giorni assoluti**. Revoca i singoli dispositivi o esci da tutti gli altri in **Dispositivi collegati**.
+
+## Ruoli, approvazioni e trigger sicuri
+
+- **Ruoli del team:** **Amministratore** (membri, connettori, webhook, MCP personalizzati, motori), **Editor** (Bot, attività, progetti, skills, memorie, trigger) e **Visualizzatore** (conversazioni e consultazioni in sola lettura).
+- **Accesso ai connettori per Bot:** ogni nuovo Bot parte **senza connessioni esterne**; concedi ogni connettore come **Niente**, **Personalizzato** o **Tutto**.
+- **Modalità approvazione (predefinita) vs Accesso completo:** per impostazione predefinita le azioni sensibili si fermano in attesa del tuo OK in **Posta in arrivo**. Le attività delegate da Berga non ereditano mai l'Accesso completo.
+- **Trigger creati dai Bot:** partono sempre **SPENTI (bozza)** — un Bot non può mai attivare un trigger da solo.
+
+## Cifratura end-to-end: Vault, Incognito e Note sigillate
+
+- **Vault:** salva segreti e chiavi cifrati end-to-end solo per i tuoi dispositivi confermati (il server non legge mai i valori; gli output degli strumenti mostrano `[vault:NAME]`). Una voce non può mai essere concessa solo a Bot o Box — almeno un dispositivo personale confermato deve restare lettore. Vedi [Vault](/it/areas/vault).
+- **Incognito:** chat laterale solo testo cifrata end-to-end tra il tuo dispositivo e il computer del Bot — zero strumenti, fuori dalla cronologia, non entra mai in Memoria. Vedi [Incognito](/it/bots/incognito).
+- **Note private di progetto («Solo io»):** cifrate end-to-end tramite Vault (a differenza delle **Note** personali, salvate sul server senza cifratura end-to-end).
+
+<Accordion title="Dettagli tecnici di crittografia">
+  - **Vault:** chiavi **X25519** per dispositivo (chiave privata nel portachiavi del sistema), incapsulamento **HPKE (RFC 9180)** e payload **AES-256-GCM** (max **64 KiB** per voce; i nomi delle voci non sono cifrati).
+  - **Incognito:** chiave simmetrica a 32 byte per conversazione incapsulata con **HPKE** per il tuo dispositivo e il computer del Bot.
+  - **Note private di progetto («Solo io»):** cifrate con **`A256GCM`** tramite le chiavi del Vault.
+</Accordion>
+
+## Privacy, telemetria ed eliminazione
+
+- **Privacy (`Impostazioni → Privacy`):** **«Invia report di arresto e dati di utilizzo»**, **DISATTIVATA per impostazione predefinita (opt-in)**, e **Modalità trasmissione**, che nasconde email, indirizzi IP, chiavi, token e importi sullo schermo mentre condividi lo schermo (vedi [Desktop](/it/apps/desktop)).
+- **Segnalazione problemi in chat:** oscura automaticamente segreti evidenti e identificatori personali prima di mostrare la bozza.
+- **Esportazione ed eliminazione:** gli amministratori possono esportare i dati del team in ZIP (escluse credenziali, sessioni attive e file); l'eliminazione di team e account segue una finestra di 30 giorni. Vedi l'[informativa sulla privacy](https://www.mexerica.app/privacy).
+
+### Eliminazione dell'account
+
+Puoi chiedere l'eliminazione nell'app, dal tuo profilo, confermando con la password o con un codice ricevuto via e-mail. Scolleghiamo subito i tuoi account personali GitHub e Linear ed eliminiamo la tua foto. Entro 30 giorni l'account viene disattivato e reso anonimo: rimuoviamo in modo definitivo indirizzo e-mail, nome, foto, numero di telefono e metodi di accesso (password, Apple, Google e accesso aziendale), ed eliminiamo automaticamente accessi e sessioni, cassaforte delle password, memorie e istruzioni personali, dispositivi registrati per le notifiche, collegamenti incompleti ad altri servizi, i dati che Mexerica conserva su di te e i registri tecnici delle esecuzioni dell'IA collegati a te.
+
+I messaggi che hai lasciato nei team che continuano restano al team e compaiono come "Persona rimossa", senza nome, e-mail o foto. Anche i team di cui sei l'unico proprietario vengono eliminati e i loro dati vengono cancellati 30 giorni dopo. Se possiedi un team con altri membri, trasferiscilo prima. Il resto delle tue conversazioni e alcuni registri delle integrazioni vengono cancellati in una fase successiva, già senza nome, e-mail o foto; contatta l'assistenza se vuoi che vengano rimossi prima.
+
+### Registri delle esecuzioni dell'IA
+
+Conserviamo il registro tecnico di ogni esecuzione di un Bot (passaggi, strumenti usati e risultati) per 30 giorni per assistenza e risoluzione dei problemi, poi lo eliminiamo. Viene eliminato anche quando si elimina il team o l'account.
+
+## Licenza e segnalazione vulnerabilità
+
+- Il codice sorgente di Mexerica Power è **Apache-2.0**; le risorse del marchio seguono `brand/LICENCA-DA-ARTE.md`. I contributi richiedono la firma **DCO 1.1**.
+
+<Warning>
+  Hai trovato una vulnerabilità di sicurezza? **Non aprire una issue pubblica.** Segui `SECURITY.md` in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) per segnalarla in privato.
+</Warning>

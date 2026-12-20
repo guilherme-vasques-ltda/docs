@@ -1,0 +1,67 @@
+---
+title: "Amazon S3"
+sidebarTitle: "Amazon S3"
+description: "Создайте bucket Amazon S3, пользователя IAM с доступом только к этому bucket и его ключ доступа, затем подключите его к Mexerica."
+---
+
+Amazon S3 — самый распространённый сервис хранения. Отличный выбор, если ваша компания уже использует Amazon (AWS). Для S3 приложение просит **регион** bucket вместо адреса.
+
+<Steps>
+  <Step title="Создайте bucket">
+    1. Войдите в [консоль AWS](https://console.aws.amazon.com) и откройте **S3**.
+    2. Нажмите **Create bucket**.
+    3. В **AWS Region** выберите, где хранить файлы, например **US East (N. Virginia) us-east-1**. Запишите код региона (`us-east-1`).
+    4. Задайте имя bucket, например `team-files-2026` (имя должно быть уникальным во всём мире).
+    5. Оставьте включённым **Block all public access** и нажмите **Create bucket**.
+  </Step>
+  <Step title="Создайте права только для этого bucket">
+    1. Откройте **IAM → Policies → Create policy** и выберите вкладку **JSON**.
+    2. Вставьте политику ниже, заменив `team-files-2026` на имя вашего bucket в обеих строках `Resource`.
+    3. Нажмите **Next**, назовите её например `mexerica-files` и нажмите **Create policy**.
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Создайте пользователя и ключ доступа">
+    1. В **IAM → Users → Create user** задайте имя, например `mexerica-files`. Не давайте ему доступ к консоли.
+    2. В **Permissions options** выберите **Attach policies directly**, отметьте политику `mexerica-files` и завершите.
+    3. Откройте пользователя и перейдите в **Security credentials → Access keys → Create access key**.
+    4. Выберите **Application running outside AWS** и завершите.
+    5. Экран покажет **Access key** и **Secret access key** **только один раз**. Скопируйте оба сразу.
+  </Step>
+  <Step title="Вставьте в Mexerica">
+    В **Подключить своё хранилище** выберите **Amazon S3** и заполните поля по таблице ниже. Затем нажмите **Проверить и сохранить**.
+  </Step>
+</Steps>
+
+## Что вводить в каждое поле
+
+| Поле в приложении | Что вставить | Пример |
+| --- | --- | --- |
+| Имя bucket | Имя bucket | `team-files-2026` |
+| Регион | Код региона bucket | `us-east-1` |
+| Ключ доступа | Access key | `AKIA…` |
+| Секретный ключ доступа | Secret access key | (скопированный секрет) |
+
+## Если что-то пошло не так
+
+- **Bucket не найден:** проверьте имя и регион. Регион указан рядом с bucket в списке S3.
+- **Ключи отклонены:** скопируйте оба ключа заново. Если секрет утерян, создайте новый ключ доступа для того же пользователя.
+- **Нет доступа к этому bucket:** проверьте, что имя bucket в политике совпадает с настоящим в обеих строках `Resource`.
+
+[Назад к обзору](/ru/storage/overview)

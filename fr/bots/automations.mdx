@@ -1,0 +1,36 @@
+---
+title: "Automatisations et déclencheurs"
+sidebarTitle: "Automatisations et déclencheurs"
+description: "Planifiez des routines récurrentes, déclenchez vos Bots par webhooks ou événements de comptes connectés et suivez tout dans le calendrier."
+---
+
+Les **Automatisations** (**déclencheurs**) permettent à un Bot d'exécuter des routines planifiées ou de réagir à des événements externes sans taper un prompt à chaque fois. Gérez-les depuis la vue automatisations et consultez les prochaines exécutions dans le **Calendrier d'automatisations**.
+
+## Types de déclencheurs
+
+- **Planification :** lance un Bot aux jours et heures choisis dans votre fuseau horaire (par exemple, vérifier les demandes chaque matin ou résumer les tâches en retard).
+- **Webhook :** réveille le Bot lorsqu'un service externe appelle l'adresse unique du déclencheur avec le secret généré à la configuration (prend aussi en charge les notifications signées AWS SNS).
+- **Événements de comptes connectés :** gère **5 événements** depuis vos comptes liés :
+  - **Gmail :** nouvel e-mail reçu.
+  - **Google Calendar :** événement créé, modifié, annulé ou sur le point de commencer.
+
+## Filtrage, rythme et sécurité
+
+- **Les déclencheurs créés par un Bot démarrent DÉSACTIVÉS (brouillon) :** un Bot peut préparer un brouillon, mais **ne peut jamais l'activer seul** — un humain doit toujours relire et activer.
+- **Pause automatique après échecs répétés :** après **5 échecs consécutifs**, le serveur met automatiquement le déclencheur en pause pour stopper les boucles d'erreurs.
+- **Contrôle de débit :** lorsque beaucoup d'événements arrivent en même temps, Mexerica regroupe jusqu'à **20 livraisons** dans l'intervalle minimum configuré et retient temporairement l'excédent.
+- **Filtres, expiration et déduplication :** filtrez par expéditeur ou contenu, ignorez les doublons, fixez une date d'expiration et choisissez les identifiants autorisés pour le Bot.
+- **Rappels simples :** un rappel sans Bot publie simplement son texte à l'heure prévue sans appeler de modèle IA.
+
+## Calendrier d'automatisations
+
+L'icône calendrier dans la barre latérale ouvre le **Calendrier d'automatisations** (vues mois, semaine et jour), réunissant :
+
+- les exécutions passées et à venir ;
+- les prochaines vérifications de **Loops** ;
+- les rappels ;
+- les éléments de **Mes tâches** lorsqu'ils sont activés.
+
+<Note>
+  Pour des routines qui doivent tourner même ordinateur portable fermé, faites tourner le Bot sur un VPS Linux ou une Box. Pour des suivis ponctuels programmés par le Bot lui-même, consultez [Loops](/fr/bots/loops).
+</Note>

@@ -1,0 +1,88 @@
+---
+title: "O meu Drive: use o seu próprio armazenamento"
+sidebarTitle: "Visão geral"
+description: "Guarde os novos ficheiros dos seus Bots num bucket próprio, na Cloudflare R2, Amazon S3, Backblaze B2, Bunny ou Mamute Cloud."
+---
+
+Por padrão, os ficheiros que os seus Bots recebem e criam ficam no armazenamento do Mexerica. Com **Ligar o meu armazenamento**, os novos ficheiros vão para um **bucket** seu, na sua conta de um serviço de armazenamento. Um bucket é a "pasta principal" desse serviço onde ficam os ficheiros.
+
+<Note>
+  A opção só aparece quando o servidor Mexerica que usa a disponibiliza. Se não encontrar **Ligar o meu armazenamento**, fale com quem gere o seu servidor.
+</Note>
+
+## Porquê usar
+
+- **Os seus ficheiros ficam na sua conta.** Pode vê-los, transferi-los e copiá-los diretamente no painel do serviço.
+- **Paga diretamente ao serviço** pelo que usar. O espaço no seu bucket não conta para a quota do Mexerica.
+- **Pode sair quando quiser.** Desligar não apaga nada no seu bucket.
+
+## Qual serviço escolher
+
+| Serviço | Para quem faz sentido | Guia |
+| --- | --- | --- |
+| Cloudflare R2 | Sem taxa quando os ficheiros são transferidos. Bom para muitos ficheiros abertos com frequência. | [Guia R2](/pt-pt/storage/r2) |
+| Amazon S3 | O mais usado. Bom se a sua empresa já trabalha com a Amazon. | [Guia Amazon S3](/pt-pt/storage/aws-s3) |
+| Backblaze B2 | Preço baixo por GB. Bom para cópias de segurança e ficheiros grandes. | [Guia Backblaze B2](/pt-pt/storage/backblaze-b2) |
+| Bunny Storage | Simples e económico, com servidores por todo o mundo. **Em teste**: a Bunny ainda lista o acesso S3 como pré-lançamento. | [Guia Bunny](/pt-pt/storage/bunny) |
+| Mamute Cloud | Entrega económica de ficheiros em qualquer lugar, sobre infraestrutura AWS. | [Guia Mamute Cloud](/pt-pt/storage/mamute) |
+
+Se ainda não tem conta em nenhum deles, a **Cloudflare R2** costuma ser a forma mais simples de começar.
+
+<CardGroup cols={2}>
+  <Card title="Cloudflare R2" icon="/images/storage/cloudflare.svg" href="/pt-pt/storage/r2">
+    Crie o bucket e um token de API só para ele.
+  </Card>
+  <Card title="Amazon S3" icon="/images/storage/aws.svg" href="/pt-pt/storage/aws-s3">
+    Crie o bucket, um utilizador IAM e a respetiva chave de acesso.
+  </Card>
+  <Card title="Backblaze B2" icon="/images/storage/backblaze.svg" href="/pt-pt/storage/backblaze-b2">
+    Crie um bucket privado e uma Application Key.
+  </Card>
+  <Card title="Bunny Storage" icon="/images/storage/bunny.svg" href="/pt-pt/storage/bunny">
+    Crie uma zona de armazenamento com S3 ativo e use a palavra-passe.
+  </Card>
+  <Card title="Mamute Cloud" icon="/images/storage/mamute.png" href="/pt-pt/storage/mamute">
+    Crie o bucket e uma chave de acesso.
+  </Card>
+</CardGroup>
+
+## O que copia para a aplicação
+
+Todos os serviços pedem as mesmas quatro coisas. O guia de cada serviço mostra onde as encontrar.
+
+| Campo na aplicação | O que é |
+| --- | --- |
+| **Nome do bucket** | O nome que deu ao bucket. Só letras minúsculas, números, pontos e hífenes. |
+| **Endereço** (ou **Região**, na Amazon S3) | O endereço S3 do serviço, começado por `https://`. Na Amazon S3, só a região, como `us-east-1`. |
+| **Chave de acesso** | O identificador da chave, que pode aparecer como Access Key ID ou keyID. |
+| **Chave de acesso secreta** | O segredo da chave, que pode aparecer como Secret Access Key, applicationKey ou password. Quase sempre aparece **uma única vez**: copie-o logo. |
+
+## Ligar na aplicação
+
+<Steps>
+  <Step title="Abra a página">
+    - **Desktop:** **Definições → Ficheiros e armazenamento → Ligar o meu armazenamento**.
+    - **iPhone e Android:** em **Ficheiros** de um Bot, no cartão "Para onde vão os novos ficheiros", toque em **Ligar o meu armazenamento**.
+  </Step>
+  <Step title="Escolha o serviço">
+    Toque no cartão do serviço. A página mostra os 3 passos desse serviço e a ligação **Como obter as chaves**, que abre o guia aqui.
+  </Step>
+  <Step title="Preencha e teste">
+    Cole o nome do bucket, o endereço (ou região), a chave de acesso e a chave secreta e clique em **Testar e guardar**. O Mexerica grava, lê e apaga um pequeno ficheiro de teste no seu bucket antes de guardar.
+  </Step>
+</Steps>
+
+Se o teste falhar, a mensagem indica o que corrigir: bucket não encontrado, chaves recusadas, chave sem acesso a este bucket ou endereço que não corresponde ao serviço escolhido.
+
+## Depois de ligado
+
+- A página mostra o bucket em uso e apenas o final da chave ("Chave terminada em 7Q2K"). **A chave secreta nunca volta à aplicação.**
+- **Alterar** substitui o bucket ou as chaves. Tem de voltar a escrever a chave secreta.
+- **Desligar** volta a enviar novos ficheiros para o armazenamento do Mexerica. Os ficheiros que já estão no seu bucket continuam lá e continuam a abrir na aplicação. Nada é apagado do bucket.
+- Se o serviço recusar as chaves mais tarde (por exemplo, se apagou a chave no painel), a aplicação avisa que o bucket precisa de ser ligado novamente.
+
+## Dicas de segurança
+
+- Crie uma chave **só para este bucket**, com leitura e escrita. Não use a chave principal da conta.
+- Mantenha o bucket **privado**. O Mexerica não precisa de acesso público.
+- Se uma chave vazar, apague-a no painel do serviço, crie outra e use **Alterar** na aplicação.
