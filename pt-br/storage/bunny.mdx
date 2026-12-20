@@ -1,0 +1,46 @@
+---
+title: "Bunny Storage"
+sidebarTitle: "Bunny Storage"
+description: "Crie uma storage zone da Bunny com a compatibilidade S3 ligada e conecte ao Mexerica usando a senha da zone."
+---
+
+A Bunny é simples e barata, com servidores pelo mundo.
+
+<Warning>
+  **Em teste.** A Bunny ainda trata o acesso S3 como prévia, e ele só funciona em storage zones criadas com a compatibilidade S3 ligada. Guarde uma cópia dos arquivos importantes em outro lugar.
+</Warning>
+
+<Steps>
+  <Step title="Crie a storage zone com S3">
+    1. Entre no painel em [dash.bunny.net](https://dash.bunny.net) e abra **Armazenamento** (**Storage**).
+    2. Clique em **Adicionar zona de armazenamento** (**Add Storage Zone**).
+    3. Dê um nome, como `arquivos-da-equipe`. Na Bunny, esse nome faz o papel do bucket.
+    4. Ligue a **compatibilidade S3** (S3 compatibility) e escolha a **região principal**, como Frankfurt (DE).
+    5. Conclua a criação. A compatibilidade S3 não pode ser ligada depois numa zone que já existe.
+  </Step>
+  <Step title="Pegue a senha da zone">
+    Abra a zone e vá em **Acesso por FTP e API** (**FTP & API Access**, que pode aparecer como **Access**). Copie a **Senha** (**Password**). Ela é a chave secreta; o nome da zone é a chave de acesso.
+  </Step>
+  <Step title="Monte o endereço">
+    O endereço é `https://` + o código da região + `-s3.storage.bunnycdn.com`. Códigos: `de` Frankfurt, `ny` Nova York, `uk` Londres, `sg` Singapura, `se` Estocolmo, `la` Los Angeles, `jh` Joanesburgo, `syd` Sydney.
+  </Step>
+  <Step title="Cole no Mexerica">
+    Em **Conectar meu armazenamento**, escolha **Bunny Storage** e preencha os campos com a tabela abaixo. Depois clique em **Testar e salvar**.
+  </Step>
+</Steps>
+
+## O que vai em cada campo
+
+| Campo no app | O que colar | Exemplo |
+| --- | --- | --- |
+| Nome do bucket | O nome da storage zone | `arquivos-da-equipe` |
+| Endereço | O endereço S3 da região da zone | `https://de-s3.storage.bunnycdn.com` |
+| Chave de acesso | O nome da storage zone | `arquivos-da-equipe` |
+| Chave secreta | A senha (Password) da zone | (a senha que você copiou) |
+
+## Se der erro
+
+- **Bucket não encontrado:** confira se a zone foi criada com a compatibilidade S3 ligada e se o código da região no endereço é o da região principal da zone.
+- **Chaves recusadas:** use a **Senha** (**Password**) da zone (não a chave da sua conta Bunny) e o nome da zone como chave de acesso.
+
+[Voltar para a visão geral](/pt-br/storage/overview)

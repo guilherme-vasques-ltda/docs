@@ -1,0 +1,88 @@
+---
+title: "My Drive: use your own storage"
+sidebarTitle: "Overview"
+description: "Keep your Bots' new files in a bucket of your own, on Cloudflare R2, Amazon S3, Backblaze B2, Bunny or Mamute Cloud."
+---
+
+By default, the files your Bots receive and create are kept in Mexerica storage. With **Connect my storage**, new files go to a **bucket** of yours, in your own account on a storage service. A bucket is the service's "main folder", where the files are kept.
+
+<Note>
+  The option shows only when the Mexerica server you use offers it. If you can't find **Connect my storage**, ask whoever runs your server.
+</Note>
+
+## Why use it
+
+- **Your files stay in your account.** You can see, download and copy them right in the service's panel.
+- **You pay the service directly** for what you use. Space in your bucket does not count toward your Mexerica quota.
+- **You can leave any time.** Disconnecting deletes nothing in your bucket.
+
+## Which service to choose
+
+| Service | Who it suits | Guide |
+| --- | --- | --- |
+| Cloudflare R2 | No fee when your files are downloaded. Good for many files that are opened often. | [R2 guide](/en/storage/r2) |
+| Amazon S3 | The most used. Good if your company already uses Amazon. | [Amazon S3 guide](/en/storage/aws-s3) |
+| Backblaze B2 | Low price per GB. Good for backups and large files. | [Backblaze B2 guide](/en/storage/backblaze-b2) |
+| Bunny Storage | Simple and cheap, with servers around the world. **Being tested**: Bunny still lists its S3 access as a preview. | [Bunny guide](/en/storage/bunny) |
+| Mamute Cloud | Cheap delivery of files anywhere, on AWS infrastructure. | [Mamute Cloud guide](/en/storage/mamute) |
+
+If you don't have an account anywhere yet, **Cloudflare R2** is usually the simplest place to start.
+
+<CardGroup cols={2}>
+  <Card title="Cloudflare R2" icon="/images/storage/cloudflare.svg" href="/en/storage/r2">
+    Create the bucket and an API token for it only.
+  </Card>
+  <Card title="Amazon S3" icon="/images/storage/aws.svg" href="/en/storage/aws-s3">
+    Create the bucket, an IAM user and its access key.
+  </Card>
+  <Card title="Backblaze B2" icon="/images/storage/backblaze.svg" href="/en/storage/backblaze-b2">
+    Create a private bucket and an Application Key.
+  </Card>
+  <Card title="Bunny Storage" icon="/images/storage/bunny.svg" href="/en/storage/bunny">
+    Create a storage zone with S3 turned on and use its password.
+  </Card>
+  <Card title="Mamute Cloud" icon="/images/storage/mamute.png" href="/en/storage/mamute">
+    Create the bucket and an access key.
+  </Card>
+</CardGroup>
+
+## What you copy into the app
+
+Every service asks for the same four things. Each service's guide shows where to find them.
+
+| Field in the app | What it is |
+| --- | --- |
+| **Bucket name** | The name you gave the bucket. Only lowercase letters, numbers, dots and dashes. |
+| **Address** (or **Region**, for Amazon S3) | The service's S3 address, starting with `https://`. For Amazon S3, only the region, like `us-east-1`. |
+| **Access key** | The key's identifier, which may show as Access Key ID or keyID. |
+| **Secret access key** | The key's secret, which may show as Secret Access Key, applicationKey or password. It is almost always shown **only once**: copy it right away. |
+
+## Connect in the app
+
+<Steps>
+  <Step title="Open the page">
+    - **Desktop:** **Settings → Files and storage → Connect my storage**.
+    - **iPhone and Android:** in a Bot's **Files**, on the "Where new files go" card, tap **Connect my storage**.
+  </Step>
+  <Step title="Pick the service">
+    Tap the service's card. The page shows that service's 3 steps and the **How to get the keys** link, which opens its guide here.
+  </Step>
+  <Step title="Fill in and test">
+    Paste the bucket name, the address (or the region), the access key and the secret key, then click **Test and save**. Mexerica writes, reads back and deletes a small test file in your bucket before saving.
+  </Step>
+</Steps>
+
+If the test fails, the message says what to fix: bucket not found, keys refused, a key without access to this bucket, or an address that does not look like the chosen service.
+
+## Once connected
+
+- The page shows the bucket in use and only the end of the key ("Key ending in 7Q2K"). **The secret key never comes back to the app.**
+- **Change** replaces the bucket or the keys. The secret key must be typed again.
+- **Disconnect** sends new files back to Mexerica storage. The files already in your bucket stay there and keep opening in the app. Nothing in your bucket is deleted.
+- If the service refuses the keys later (for example, because you deleted the key in its panel), the app says the bucket needs to be connected again.
+
+## Safety tips
+
+- Create a key **for this bucket only**, with read and write. Don't use your account's main key.
+- Keep the bucket **private**. Mexerica does not need public access.
+- If a key leaks, delete it in the service's panel, create another and use **Change** in the app.

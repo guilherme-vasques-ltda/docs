@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "Create a private Backblaze B2 bucket and an Application Key for it only, and connect it to Mexerica."
+---
+
+Backblaze B2 has a low price per GB and is good for backups and large files.
+
+<Steps>
+  <Step title="Create the bucket">
+    1. Sign in at [backblaze.com](https://www.backblaze.com) and open **B2 Cloud Storage → Buckets**.
+    2. Click **Create a Bucket**.
+    3. Give it a name, like `team-files-2026` (the name must be unique worldwide).
+    4. Under **Files in Bucket are**, leave **Private**. Leave **Object Lock** off.
+    5. Click **Create a Bucket**.
+  </Step>
+  <Step title="Copy the address">
+    On the bucket's card in the **Buckets** list, copy the **Endpoint** value, like `s3.us-west-004.backblazeb2.com`. In the app, put `https://` in front of it.
+  </Step>
+  <Step title="Create a key for this bucket only">
+    1. In the menu, open **Application Keys** and click **Add a New Application Key**.
+    2. Give it a name, like `mexerica-files`.
+    3. Under **Allow access to Bucket(s)**, choose your bucket (not **All**).
+    4. Under **Type of Access**, choose **Read and Write**.
+    5. Click **Create New Key**. The screen shows the **keyID** and the **applicationKey** **only once**. Copy both now.
+  </Step>
+  <Step title="Paste into Mexerica">
+    In **Connect my storage**, pick **Backblaze B2** and fill in the fields using the table below. Then click **Test and save**.
+  </Step>
+</Steps>
+
+## What goes in each field
+
+| Field in the app | What to paste | Example |
+| --- | --- | --- |
+| Bucket name | The bucket's name | `team-files-2026` |
+| Address | `https://` + the bucket's Endpoint | `https://s3.us-west-004.backblazeb2.com` |
+| Access key | keyID | `004a1b2c3d4e…` |
+| Secret access key | applicationKey | (the secret you copied) |
+
+<Note>
+  The account's main key (**Master Application Key**) does not work with S3 access. Use a key created with **Add a New Application Key**.
+</Note>
+
+## If something goes wrong
+
+- **Bucket not found:** the address must be the same bucket's. Each bucket shows its own region's Endpoint.
+- **Keys refused:** check that you used the **keyID** as the access key and the **applicationKey** as the secret.
+- **No access to this bucket:** the key needs **Read and Write** and must include this bucket.
+
+[Back to the overview](/en/storage/overview)

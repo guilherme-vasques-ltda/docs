@@ -1,0 +1,81 @@
+---
+title: "Riga di comando (CLI)"
+sidebarTitle: "Riga di comando (CLI)"
+description: "Accedi, chatta, automatizza e gestisci il Vault dal terminale con la CLI mexerica, in modo interattivo o tramite comandi."
+---
+
+La CLI `mexerica` è il client da terminale per Mexerica. Parla con la stessa API di Desktop e delle app mobili e offre un'interfaccia a schermo intero (TUI), con la conversazione che scorre sopra un campo di scrittura fissato in basso.
+
+## Installa
+
+La CLI precompilata non è ancora pubblicata. Per usarla, compilala dal sorgente in `apps/cli` (macOS o Linux):
+
+```sh
+cargo build --release --locked
+(umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
+install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+<Note>
+  L'installer mette il binario in `$HOME/.local/share/mexerica/bin` senza modificare il `PATH` né il profilo della shell, e gli aggiornamenti automatici sono disattivati.
+</Note>
+
+## Accedi
+
+- **Computer con browser:** `"$MEXERICA_CLI" login` apre il browser; se Desktop è aperto, la CLI riutilizza il suo accesso.
+- **SSH o server senza schermo:** `"$MEXERICA_CLI" login --device` mostra un codice da approvare su un altro dispositivo, come te stesso o come Bot dedicato in un team.
+- **Token del Bot:** `"$MEXERICA_CLI" bots NAME --token` genera un token e `"$MEXERICA_CLI" login --token -` lo legge dallo standard input. Un Bot con il proprio token può cambiare solo il nome e l'avatar mostrati nei suoi messaggi.
+- **Gestisci gli accessi:** `"$MEXERICA_CLI" token list` elenca gli accessi di questo dispositivo e i token dei Bot; `token revoke ID` ne revoca uno alla volta.
+
+## Interfaccia interattiva
+
+```sh
+"$MEXERICA_CLI"                    # apre la TUI su un nuovo Bot nel team predefinito
+"$MEXERICA_CLI" resume [SESSION]   # riprende una conversazione o apre il selettore
+"$MEXERICA_CLI" team NAME          # cambia il team attivo (o /team dentro la TUI)
+```
+
+Dentro la TUI, `ctrl+\` (oppure `ctrl+4` sui terminali senza il protocollo tastiera Kitty) elenca i tuoi Bot sotto **Fissati**, **Condivisi** e **Bot**, e `p` fissa o sblocca i preferiti. Cambiare chat mentre arriva una risposta lascia proseguire il turno sul server.
+
+## Comandi per script
+
+Ogni azione della TUI esiste anche come comando senza interfaccia, e `--json` stampa output leggibile da programma:
+
+```sh
+"$MEXERICA_CLI" exec "list the EKS clusters"          # invia, stampa la risposta ed esce
+"$MEXERICA_CLI" exec --session ID "continue"          # prosegue una conversazione
+"$MEXERICA_CLI" exec --approve --agent Codex "..."    # consente azioni che chiedono approvazione
+"$MEXERICA_CLI" exec --project "Store" "run the tests" # nuova attività in un progetto
+"$MEXERICA_CLI" conversations [QUERY]                 # conversazioni recenti o ricerca per titolo
+"$MEXERICA_CLI" triggers [SESSION]                    # trigger di un'attività o i tuoi
+"$MEXERICA_CLI" triggers usage TRIGGER                # spesa di un trigger negli ultimi 7 giorni
+"$MEXERICA_CLI" team [NAME] [--create]                # elenca, imposta predefinito o crea un team
+"$MEXERICA_CLI" agents                                # elenca i motori del team
+"$MEXERICA_CLI" agents NAME --session ID              # sposta un'attività sul motore NAME
+"$MEXERICA_CLI" agents NAME --default                 # motore predefinito per nuove attività
+"$MEXERICA_CLI" agents NAME --login                   # accedi di nuovo a un motore
+"$MEXERICA_CLI" bots                                  # elenca i tuoi Bot nel team
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE]   # crea un Bot
+"$MEXERICA_CLI" model                                 # elenca i modelli del motore
+"$MEXERICA_CLI" model MODEL --effort E --session ID   # scegli modello e impegno per un'attività
+"$MEXERICA_CLI" stop --session ID                     # ferma la risposta in corso
+"$MEXERICA_CLI" projects [NAME]                       # progetti con repository GitHub
+"$MEXERICA_CLI" files list | usage | download | trash | restore  # file dei Bot e cestino
+"$MEXERICA_CLI" voice keys | remove                         # chiavi BYOK vocali
+"$MEXERICA_CLI" transcription status | key set | test | remove  # stato trascrizione, minuti e chiave
+"$MEXERICA_CLI" private --bot NAME | --room ID             # chat Incognito cifrata (stdin/stdout)
+"$MEXERICA_CLI" auth status | list | switch            # gestisci gli account CLI collegati
+"$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NAME | set NAME | rm NAME
+"$MEXERICA_CLI" logout                                # esci dal terminale (Desktop resta collegato)
+```
+
+## Esegui i motori di questo computer
+
+`"$MEXERICA_CLI" agent` trasforma il computer in un dispositivo Mexerica, come Desktop: Claude Code e Codex già installati compaiono in ogni team di cui fai parte mentre `agent` è in esecuzione.
+
+- Su un server senza nessuno collegato, usa `"$MEXERICA_CLI" agent --join -` con un token monouso fornito da un altro dispositivo o dall'amministratore del server self-hosted.
+- Su Linux con systemd, il comando installa e avvia il servizio utente `mexerica-agent.service`; su macOS installa il LaunchAgent `computer.mexerica.agent`. Senza un gestore di servizi (un container) gira in primo piano.
+- Per fermarlo, usa `systemctl --user disable --now mexerica-agent.service` su Linux o `launchctl bootout gui/$(id -u)/computer.mexerica.agent` su macOS.
+- Su un Mac con schermo, `agent` può anche condividere lo schermo verso Desktop e iPhone. Linux usa un desktop Xvnc condiviso; Windows condivide lo schermo solo tramite l'app Desktop.
+- Il comando trasmette le variabili del fornitore di modelli che hai già impostato (come le tue chiavi cloud o gateway), senza mostrarle nei log. Su una macchina condivisa, usa una chiave dedicata e limitata.
