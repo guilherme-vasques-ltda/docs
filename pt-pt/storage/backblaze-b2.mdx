@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "Crie um bucket privado no Backblaze B2 e uma Application Key só para ele, e ligue-o ao Mexerica."
+---
+
+O Backblaze B2 tem um preço baixo por GB e é ótimo para cópias de segurança e ficheiros grandes.
+
+<Steps>
+  <Step title="Crie o bucket">
+    1. Entre em [backblaze.com](https://www.backblaze.com) e abra **B2 Cloud Storage → Buckets**.
+    2. Clique em **Create a Bucket**.
+    3. Dê um nome, como `team-files-2026` (tem de ser único a nível mundial).
+    4. Em **Files in Bucket are**, deixe **Private**. Deixe **Object Lock** desligado.
+    5. Clique em **Create a Bucket**.
+  </Step>
+  <Step title="Copie o endereço">
+    No cartão do bucket na lista **Buckets**, copie o valor **Endpoint**, como `s3.us-west-004.backblazeb2.com`. Na aplicação, coloque `https://` à frente.
+  </Step>
+  <Step title="Crie uma chave só para este bucket">
+    1. No menu, abra **Application Keys** e clique em **Add a New Application Key**.
+    2. Dê um nome, como `mexerica-files`.
+    3. Em **Allow access to Bucket(s)**, escolha o seu bucket (não **All**).
+    4. Em **Type of Access**, escolha **Read and Write**.
+    5. Clique em **Create New Key**. O ecrã mostra o **keyID** e a **applicationKey** **uma única vez**. Copie ambos logo.
+  </Step>
+  <Step title="Cole no Mexerica">
+    Em **Ligar o meu armazenamento**, escolha **Backblaze B2** e preencha os campos segundo a tabela abaixo. Depois clique em **Testar e guardar**.
+  </Step>
+</Steps>
+
+## O que colocar em cada campo
+
+| Campo na aplicação | O que colar | Exemplo |
+| --- | --- | --- |
+| Nome do bucket | O nome do bucket | `team-files-2026` |
+| Endereço | `https://` + o Endpoint do bucket | `https://s3.us-west-004.backblazeb2.com` |
+| Chave de acesso | keyID | `004a1b2c3d4e…` |
+| Chave de acesso secreta | applicationKey | (o segredo que copiou) |
+
+<Note>
+  A chave principal da conta (**Master Application Key**) não funciona com acesso S3. Use uma chave criada com **Add a New Application Key**.
+</Note>
+
+## Se algo correr mal
+
+- **Bucket não encontrado:** o endereço tem de ser do mesmo bucket. Cada bucket mostra o Endpoint da sua própria região.
+- **Chaves recusadas:** confirme se usou o **keyID** como chave de acesso e a **applicationKey** como segredo.
+- **Sem acesso a este bucket:** a chave precisa de **Read and Write** e tem de incluir este bucket.
+
+[Voltar à visão geral](/pt-pt/storage/overview)

@@ -1,0 +1,35 @@
+---
+title: "WhatsApp por Bot"
+sidebarTitle: "WhatsApp"
+description: "Conecte um número de WhatsApp diretamente a um Bot, com controle de leitura, aprovação antes de enviar e limites de ritmo."
+---
+
+O Mexerica permite ligar um número de **WhatsApp** a um Bot específico através da ponte de WhatsApp (instalada sob demanda em **Plugins** no Desktop ou via servidor).
+
+<Warning>
+  Esta conexão usa o WhatsApp Web por meio de um cliente não oficial — **não** é um produto oficial do WhatsApp. O WhatsApp pode limitar ou bloquear o número. Use sempre um **número dedicado** que você possa arriscar e aceite o aviso de risco antes de parear.
+</Warning>
+
+## Onde a conexão roda
+
+- **No computador do Bot (padrão no Desktop):** instalada pela página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e protegidas** no seu computador; o servidor recebe apenas avisos mínimos com identificador anonimizado do chat.
+- **No servidor:** a conexão roda junto ao servidor, que guarda a sessão criptografada em repouso.
+
+## Pareamento e padrões seguros
+
+O pareamento pode ser feito por **QR code** ou **código de pareamento**. Todo Bot conectado começa com configurações conservadoras:
+
+- **Quando o Bot acorda:** **Só quando chamado no chat** (padrão), **A cada nova mensagem** ou **Em um intervalo fixo** (de 15 a 1.440 min, padrão 60 min).
+- **O que o Bot pode fazer:** **Só ler** (padrão), **Responder em conversas individuais** ou **Responder em conversas individuais e grupos**.
+- **Envio:** **Perguntar antes de enviar** (padrão, aguardando seu OK na Caixa de entrada) ou **Enviar sozinho**.
+- **Retenção da caixa:** 7, **30 (padrão)** ou 90 dias. Mensagens importadas do celular só ficam visíveis ao Bot se você ligar a opção de leitura de histórico.
+- **Transcrição de áudio e vídeo:** quando ativada, áudios e vídeos recebidos são transcritos e salvos selados na própria mensagem.
+
+## Limites de ritmo de envio
+
+Para evitar bloqueios e respostas apressadas, o Mexerica aplica travas configuráveis:
+
+- **Espera após a última mensagem do contato:** 0 a 600 s (**padrão: 20 s**).
+- **Envios por minuto (janela móvel):** 1 a 20 (**padrão: 3**).
+- **Intervalo entre duas respostas ao mesmo contato:** 0 a 3.600 s (**padrão: 30 s**).
+- **Intervalo mínimo entre respostas a qualquer contato:** 0 a 600 s (**padrão: 10 s**).

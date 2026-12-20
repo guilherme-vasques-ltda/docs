@@ -30,7 +30,7 @@ As variáveis de ambiente do Mexerica usam o prefixo `MEXERICA_` e estão listad
 ## Variáveis e cuidados essenciais
 
 - **Endereço público explícito:** o `docker-compose.override.yml` exige `MEXERICA_PUBLIC_BACKEND_URL` no `.env`, com o endereço público do seu backend (por exemplo, `https://api.example.com`).
-- **Chave de criptografia do runtime:** ao migrar de desenvolvimento para produção, siga `producao.md` para preservar a chave de criptografia de runtime; sem a mesma chave, credenciais de runtime já gravadas ficam ilegíveis.
+- **Chave que protege as credenciais gravadas:** ao migrar de desenvolvimento para produção, siga `producao.md` para manter a mesma chave de criptografia interna; sem ela, as credenciais já gravadas (como as dos computadores e motores) ficam ilegíveis.
 - **Segredos fora do Git:** guarde o `.env`, a chave de criptografia e a credencial do túnel num cofre de senhas e apenas no servidor.
 - **Recursos opcionais:** Drive e armazenamento compartilhado, Cofre, conectores e outras funções dependem das variáveis e das composições adicionais descritas em `deploy/mexerica/` e `env.exemplo`. Ligue uma função por vez, depois de conferir o que está habilitado.
 

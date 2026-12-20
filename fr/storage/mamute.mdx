@@ -1,0 +1,44 @@
+---
+title: "Mamute Cloud"
+sidebarTitle: "Mamute Cloud"
+description: "Créez un bucket Mamute Cloud et une clé d'accès, puis connectez-le à Mexerica."
+---
+
+Mamute Cloud permet de diffuser des fichiers à bas coût partout dans le monde sur infrastructure AWS avec un accès compatible S3.
+
+<Steps>
+  <Step title="Créez le bucket">
+    1. Connectez-vous sur [mamutecloud.com](https://mamutecloud.com) et ouvrez **Object Storage**.
+    2. Créez un bucket (ex. `team-files`).
+    3. Notez sa **région** (ex. `us-east-1`).
+  </Step>
+  <Step title="Créez la clé d'accès">
+    Créez une clé en lecture/écriture pour ce bucket. Le secret ne s'affiche qu'**une seule fois** : copiez les deux immédiatement.
+  </Step>
+  <Step title="Construisez l'adresse">
+    Format : `https://s3-` + région + `.mamutecloud.com`, ex. `https://s3-us-east-1.mamutecloud.com`.
+  </Step>
+  <Step title="Collez dans Mexerica">
+    Choisissez **Mamute Cloud** dans **Connecter mon stockage**, remplissez les champs puis cliquez sur **Tester et enregistrer**.
+  </Step>
+</Steps>
+
+## Que mettre dans chaque champ
+
+| Champ dans l'app | Valeur à coller | Exemple |
+| --- | --- | --- |
+| Nom du bucket | Le nom du bucket | `team-files` |
+| Adresse | L'adresse S3 de la région | `https://s3-us-east-1.mamutecloud.com` |
+| Clé d'accès | La clé d'accès | `MAMU…` |
+| Clé d'accès secrète | La clé secrète | (le secret copié) |
+
+<Note>
+  Les libellés de menus peuvent varier légèrement dans le panneau Mamute Cloud. Cherchez « Object Storage » ou « access keys ».
+</Note>
+
+## En cas de problème
+
+- **Bucket introuvable :** vérifiez le nom et la région dans l'adresse.
+- **Clés refusées :** recopiez les deux clés sans espace.
+
+[Retour à la vue d'ensemble](/fr/storage/overview)

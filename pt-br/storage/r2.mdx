@@ -1,0 +1,51 @@
+---
+title: "Cloudflare R2"
+sidebarTitle: "Cloudflare R2"
+description: "Crie um bucket no Cloudflare R2 e uma chave só para ele, e conecte ao Mexerica."
+---
+
+O R2 não cobra taxa quando seus arquivos são baixados, o que é bom para muitos arquivos abertos com frequência. Você precisa de uma conta na Cloudflare com o R2 ativado (o R2 pede um cartão cadastrado, mesmo dentro da faixa gratuita). O painel da Cloudflare é em inglês: em cada passo, o nome do botão aparece em português e, entre parênteses, como está na tela.
+
+<Steps>
+  <Step title="Crie o bucket">
+    1. Entre no painel da Cloudflare em [dash.cloudflare.com](https://dash.cloudflare.com).
+    2. No menu, abra **Armazenamento R2** (**R2 Object Storage**) e clique em **Criar bucket** (**Create bucket**).
+    3. Dê um nome, como `arquivos-da-equipe` (só letras minúsculas, números e hífens). Deixe a localização automática e clique de novo em **Criar bucket** (**Create bucket**).
+  </Step>
+  <Step title="Crie a chave só para esse bucket">
+    1. Na página do **Armazenamento R2** (**R2 Object Storage**), clique em **Gerenciar chaves de API** (**Manage API tokens**, que pode aparecer como **API Tokens**) e depois em **Criar chave de API** (**Create API token** ou **Create Account API token**).
+    2. Em **Permissões** (**Permissions**), escolha **Ler e gravar objetos** (**Object Read & Write**).
+    3. Em **Escolher buckets** (**Specify bucket(s)**), escolha **Só buckets específicos** (**Apply to specific buckets only**) e marque o bucket que você criou.
+    4. Clique em **Criar chave de API** (**Create API Token**).
+  </Step>
+  <Step title="Copie os valores">
+    A tela seguinte mostra os valores **uma vez só**. Copie agora:
+    - a **chave de acesso** (**Access Key ID**);
+    - a **chave secreta** (**Secret Access Key**);
+    - o endereço que aparece em **Endereços por jurisdição para clientes S3** (**Use jurisdiction-specific endpoints for S3 clients**), no formato `https://<id-da-conta>.r2.cloudflarestorage.com`.
+  </Step>
+  <Step title="Cole no Mexerica">
+    Em **Conectar meu armazenamento**, escolha **Cloudflare R2** e preencha os campos com a tabela abaixo. Depois clique em **Testar e salvar**.
+  </Step>
+</Steps>
+
+## O que vai em cada campo
+
+| Campo no app | O que colar | Exemplo |
+| --- | --- | --- |
+| Nome do bucket | O nome do bucket | `arquivos-da-equipe` |
+| Endereço | O endereço S3, **sem** o nome do bucket no fim | `https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com` |
+| Chave de acesso | Access Key ID | `a1b2c3d4e5…` |
+| Chave secreta | Secret Access Key | (o segredo que você copiou) |
+
+<Tip>
+  O endereço também aparece em **R2 → seu bucket → Configurações** (**Settings**), em **S3 API**. Se ele terminar com `/<nome-do-bucket>`, apague essa parte antes de colar.
+</Tip>
+
+## Se der erro
+
+- **Bucket não encontrado:** confira o nome do bucket e se o endereço é da mesma conta.
+- **Chaves recusadas:** copie de novo as duas chaves, sem espaços. Se perdeu a chave secreta, crie outra chave de API.
+- **Sem permissão nesse bucket:** a chave de API precisa de **Ler e gravar objetos** (**Object Read & Write**) e precisa incluir esse bucket.
+
+[Voltar para a visão geral](/pt-br/storage/overview)

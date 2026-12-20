@@ -1,0 +1,34 @@
+---
+title: "Loop"
+sidebarTitle: "Loop"
+description: "Lascia che un Bot ricontrolli automaticamente una questione aperta, tieni traccia della spesa di token e verifica i limiti esatti dei Loop."
+---
+
+Un **Loop** è un controllo di follow-up che un Bot programma su se stesso quando aspetta qualcosa di incompleto — una pull request in revisione, un rilascio o una risposta esterna.
+
+Il Bot crea il Loop durante la conversazione con un motivo (fino a 200 caratteri), istruzioni di controllo (fino a 1.000 caratteri) e una scadenza (da **1 ora a 30 giorni**).
+
+## Come funziona e limiti
+
+- **Attesa progressiva:** se non è ancora risolto, i controlli si diradano: **15 minuti → 1 ora → 4 ore → 1 giorno** finché non si risolve, scade o finiscono i controlli (intervallo minimo 10 minuti).
+- **Controlli per Loop:** da **1 a 20 controlli** (predefinito: **8**).
+- **Limiti attivi:** fino a **10 Loop attivi per Bot** e **30 Loop attivi per persona**.
+- **Forse dimenticato:** i Loop attivi che raggiungono **3 o più controlli** senza risolversi vengono segnalati come **Forse dimenticato** per la tua revisione.
+- **Sicurezza:** risvegliare un Loop **non approva mai nuove azioni** — si applicano sempre tutti i permessi degli strumenti. All'ultimo controllo non risolto il Bot lo chiude come **Rinunciato** (esito fino a 300 caratteri).
+- **Conservazione:** i Loop conclusi restano visibili per **30 giorni** prima della pulizia automatica.
+
+## Il pannello Loop
+
+Il pannello elenca i Loop attivi e conclusi insieme alla spesa di token **Questa settimana** e ai **Maggiori consumatori questa settimana**. Puoi **Mettere in pausa**, **Riprendere** o **Rimuovere** qualsiasi Loop (la rimozione non può essere annullata).
+
+| Stato | Significato |
+| :--- | :--- |
+| **Attivo** | Programmato per controllare di nuovo al prossimo orario previsto. |
+| **In pausa** | Fermo finché non lo riprendi. |
+| **Risolto** | La condizione attesa si è verificata e il Bot ha chiuso il Loop. |
+| **Rinunciato** | Ha esaurito i controlli o raggiunto la scadenza senza risolversi. |
+| **Rimosso** | Annullato da te o dal Bot. |
+
+<Note>
+  I Loop dipendono dalle funzionalità del server. Sui server più vecchi il pannello e gli strumenti Loop sono nascosti.
+</Note>

@@ -1,30 +1,38 @@
 ---
-title: "Runtimes & computers"
-sidebarTitle: "Runtimes & computers"
-description: "Choose where a Bot runs (your computer, a self-hosted server or a Box) and which AI runtime executes its turns."
+title: "Engines & computers"
+sidebarTitle: "Engines & computers"
+description: "Choose where a Bot runs (your computer, a self-hosted server or a Box) and which AI engine executes its turns."
 ---
 
-In Mexerica, **computer** and **runtime** are different things:
+In Mexerica, **computer** and **engine** are different things:
 
 - **Computer** is the machine where files live and commands run: your Mac, Windows or Linux machine, a server you manage or a cloud **Box**.
-- **Runtime** is the AI coding agent installed on that machine that executes the Bot's turns.
+- **Engine** is the AI coding tool installed on that machine (Claude Code, Codex and others) that executes the Bot's turns. In the app it shows as **Engine for this bot** and under **Engines**.
 
-## Supported runtimes
+## Supported engines
 
 Mexerica uses adapters that run with the account or credentials you already have at the chosen provider:
 
-| Runtime | How it runs |
+| Engine | How it runs |
 | :--- | :--- |
 | **Claude Code** | Runs through an ACP adapter using your own Claude account. |
 | **Codex** | Runs through an ACP adapter using your own ChatGPT/OpenAI account. |
-| **OpenCode** | Supported locally or inside runtime images. |
-| **Grok Build** | Supported locally or inside runtime images. |
-| **Antigravity** | Supported locally or inside runtime images. |
-| **Hermes** | Available in the project runtime images. |
+| **OpenCode** | Supported locally or inside the official images. |
+| **Grok Build** | Supported locally or inside the official images. |
+| **Antigravity** | Supported locally or inside the official images. |
+| **Hermes** | Available in the project's official images. |
 
-Inside a conversation you choose the **model** and **effort** offered by the active runtime. In **Connect your AI** you connect providers with your own key; the same provider can have several numbered profiles, and an idle Bot can switch profiles without losing its conversation history.
+Inside a conversation you choose the **model** and **effort** offered by the active engine. In **Connect your AI** you connect providers with your own key; the same provider can have several numbered profiles, and an idle Bot can switch profiles without losing its conversation history.
 
-## Official runtime images
+### Default model for new Bots
+
+Below the list in **Connect your AI**, the **Default model for new Bots** block sets which connection and model a new Bot starts with when nobody picks a model. It applies to the whole team.
+
+- Pick a **Connection · Model** option or **No default**.
+- Only a team administrator can change it; other members see the chosen value.
+- The default applies when the new Bot is created on that connection. After that, you change the model in the conversation as usual.
+
+## Official server images
 
 Multi-architecture images (`linux/amd64` and `linux/arm64`) for servers and containers are published to GitHub Container Registry:
 
@@ -37,15 +45,15 @@ Published variants include `claude-code`, `codex`, `grok`, `antigravity`, `openc
 ## Local computer, self-hosted server and Box
 
 - **Local computer:** great for working in repositories already on your machine. When the computer sleeps or shuts down, the turn pauses until it returns.
-- **Self-hosted server:** keeps the runtime available around the clock for long tasks, scheduled automations and mobile follow-ups.
+- **Self-hosted server:** keeps the engine available around the clock for long tasks, scheduled automations and mobile follow-ups.
 - **Box:** a cloud Linux computer with its own desktop that runs Bots and tasks 24 hours a day while your laptop is closed. Each Box has its desktop shared with everyone who has access to it; a paused Box does not consume the team's resources.
 
-## Moving between computers or runtimes
+## Moving between computers or engines
 
-You can move a conversation from one computer or runtime to another. The conversation history moves with it; files in the old machine's working directory may stay behind.
+You can move a conversation from one computer or engine to another. The conversation history moves with it; files in the old machine's working directory may stay behind.
 
-When a runtime is low on usage, offline or fails a turn, its conversations can move to the alternative runtime chosen in the settings and then to that runtime's fallback. History always moves; files in the working directory stay where they were.
+When an engine is out of quota, offline or fails a turn, its conversations can move to the alternative engine chosen in the settings and then to that engine's backup. History always moves; files in the working directory stay where they were.
 
 <Tip>
-  If the team has no connected computer when you create a Bot, the app tells you to connect an online runtime before starting.
+  If the team has no connected computer when you create a Bot, the app tells you to connect an online engine before starting.
 </Tip>

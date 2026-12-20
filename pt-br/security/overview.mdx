@@ -1,46 +1,41 @@
 ---
 title: "Segurança e permissões"
 sidebarTitle: "Segurança e permissões"
-description: "Entenda login, verificação em duas etapas, papéis da equipe, aprovações de ações, Cofre, privacidade dos dados e como relatar uma vulnerabilidade."
+description: "Autenticação, 2FA e Passkeys, papéis da equipe, aprovações, Cofre, Incógnito E2E, notas seladas e privacidade."
 ---
 
-O Mexerica organiza a segurança em camadas para que a equipe tenha visibilidade e limites claros ao usar agentes de IA.
+O Mexerica organiza a segurança em camadas claras para que você mantenha controle sobre credenciais, acessos e ações externas dos seus Bots.
 
-## Autenticação
+## Autenticação, 2FA e Passkeys
 
-- **Código por e-mail:** login sem senha fixa, com um código temporário de 6 dígitos enviado ao e-mail da conta.
-- **Google e Apple:** autenticação pelo navegador do sistema; o aplicativo recebe só um código descartável. No iPhone, o retorno do login usa o link `mexerica://`.
-- **Senha da conta:** quando a conta tem senha, o aplicativo Android oferece entrar com e-mail e senha.
-- **Verificação em duas etapas:** você pode proteger a conta com um aplicativo autenticador e códigos de recuperação; no iPhone há suporte a chaves de acesso (passkeys).
-- **Sessões e tokens:** cada login de CLI, token de agente e dispositivo conectado aparece na lista de acessos e pode ser revogado individualmente sem derrubar os outros.
+- **Código por e-mail (OTP):** código de 6 dígitos válido por **10 minutos** (reenvio após 60 s, máx. 5 tentativas, 10/dia por e-mail e 30/hora por IP). Serve tanto para criar conta quanto para entrar.
+- **Google, Apple e OIDC:** criação de conta nova via Google é aceita para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro por código de e-mail e podem vincular Google em **Configurações → Segurança**.
+- **Verificação em duas etapas (2FA TOTP):** aplicativo autenticador de 6 dígitos (30 s) + **10 códigos de recuperação** de uso único.
+- **Passkeys:** até **10 passkeys** por conta nos builds oficiais do Desktop e iOS. **Exigem 2FA (TOTP) ativo primeiro** — funcionam como segundo fator adicional, não como forma de entrar sozinha, sem senha.
+- **Sessões e dispositivos conectados:** tokens expiram após **14 dias ociosos** ou **30 dias no máximo**. Você pode revogar qualquer aparelho ou encerrar todas as outras sessões em **Dispositivos conectados**.
 
-## Papéis e escopos
+## Papéis, aprovações e gatilhos seguros
 
-Todo recurso vive dentro de uma **Equipe**, com três papéis:
+- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Bots, tarefas, projetos, skills, memórias e gatilhos) e **Leitor** (acompanha conversas e consultas somente leitura).
+- **Permissões por Bot:** todo Bot novo nasce **sem conexões externas**; você libera cada conector em **Nada**, **Personalizado** ou **Tudo**.
+- **Modo com aprovação (padrão) vs Acesso total:** por padrão, ações sensíveis param e aguardam seu OK na **Caixa de entrada**. Tarefas delegadas pelo Berga nunca herdam Acesso total.
+- **Gatilhos criados por Bots:** nascem sempre **desligados (rascunho)** — um Bot nunca ativa uma automação sozinho.
 
-- **Administrador:** gerencia membros, configurações da equipe e conectores compartilhados.
-- **Editor:** cria e opera Bots, tarefas e fluxos com os acessos liberados.
-- **Leitor:** acompanha conversas e resultados sem alterar configurações críticas.
+## Criptografia ponta a ponta: Cofre, Incógnito e Notas seladas
 
-Conectores podem ser configurados no nível da **equipe** ou como **conta pessoal**, e cada Bot recebe acesso apenas às conexões liberadas para ele. Conexões pessoais ficam privadas para o dono.
+- **Cofre:** guarda segredos e chaves cifrados de ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; nas saídas das ferramentas aparece `[vault:NOME]`). Um item nunca pode ficar acessível apenas para Bots ou Boxes — sempre há pelo menos um aparelho pessoal confirmado. Veja [Cofre](/pt-br/areas/vault).
+- **Incógnito:** conversa paralela somente em texto cifrada ponta a ponta entre seu aparelho e o computador do Bot — zero ferramentas, fora do histórico e fora da memória. Veja [Incógnito](/pt-br/bots/incognito).
+- **Notas privadas de Projeto (“Só eu”):** cifradas ponta a ponta via Cofre (diferente de **Notas** nas Áreas pessoais, que ficam no servidor sem criptografia ponta a ponta).
 
-## Aprovações e Acesso total
-
-- **Modo automático (padrão):** antes de executar ações de maior risco ou potencialmente destrutivas, o Bot pausa e pede aprovação na própria conversa ou na **Caixa de entrada**. Os controles permitem **Aprovar**, **Recusar**, **Parar** e **Continuar**.
-- **Acesso total:** opção por conversa/Bot que executa sem pedir confirmação passo a passo. Use só quando a máquina e os acessos estiverem bem delimitados.
-- Ferramentas e permissões podem ser liberadas uma a uma por Bot. Nem toda ação que um runtime consegue executar é coberta por aprovação: revise o que você libera.
-
-## Cofre
-
-O **Cofre** guarda segredos cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Bots usam o segredo pelo nome e a saída das ferramentas mostra `[vault:NAME]` no lugar do valor.
-
-- Adicionar um aparelho novo pede aprovação de um aparelho que já está no Cofre, com conferência do código.
-- Uma senha do Cofre permite abrir o Cofre num aparelho novo sem depender de outro aparelho.
-- Remover um aparelho troca a chave das suas notas privadas; o que aquele aparelho já leu continua com ele. Se ele foi perdido ou roubado, encerre também as sessões em **Dispositivos conectados**.
+<Accordion title="Detalhes técnicos de criptografia">
+  - **Cofre:** chaves **X25519** por dispositivo (chave privada no chaveiro do sistema operacional), embrulho **HPKE (RFC 9180)** e conteúdo cifrado com **AES-256-GCM** (máximo de **64 KiB** por item; nomes de itens não são cifrados).
+  - **Incógnito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e para o computador do Bot.
+  - **Notas privadas de Projeto (“Só eu”):** conteúdo cifrado com **`A256GCM`** usando as chaves do Cofre.
+</Accordion>
 
 ## Acesso ao computador
 
-Cada computador tem três interruptores de acesso permanente, todos desligados por padrão:
+Cada computador tem três interruptores de acesso permanente. Eles vêm ligados por padrão no seu próprio computador e desligados num computador de equipe:
 
 - **Ver a tela:** o bot pode olhar o que está na tela e ler janelas. Capturas de tela podem levar o que está na tela de volta para o chat.
 - **Abrir e usar apps:** o bot pode clicar e digitar nos apps deste computador. Ele pode agir em seu nome no que estiver aberto.
@@ -53,27 +48,43 @@ Só quem gerencia o computador (o dono e os gestores nomeados) pode mudar esses 
 - **Desktop:** em **Computadores**, abra o menu **⋯** do computador e escolha **Configurações…**. Os interruptores ficam em **O que o bot pode fazer neste computador sem pedir a você**.
 - **iOS e Android:** no perfil, abra **Acesso ao computador**.
 
+No próprio computador, a janela do Desktop mostra também o cartão **Quanta liberdade seus Bots têm aqui**, só para quem pode gerenciar o acesso. Ele não aparece para um Box:
+
+- **Manter os Bots fora dos navegadores:** os Bots não leem nem digitam nos navegadores deste computador. Campos de senha e de cartão ficam fora de alcance de qualquer jeito. Desligado por padrão no seu próprio computador.
+- **Perguntar antes de cada app:** os seus Bots perguntam no chat antes de usar cada app. Convidados, Bots de outras pessoas e tarefas automáticas sempre perguntam. Desligado por padrão no seu próprio computador.
+- **Retomar pelo celular:** depois de uma pausa, você pode retomar os Bots deste computador também pelo celular. Ligado por padrão no seu próprio computador.
+
 Enquanto você segura a tela pelo celular, o bot pausa. Parar uma resposta corta na hora o acesso dele ao computador, e desligar um interruptor fecha o que estiver aberto.
 
-## Relato de problema pelo chat
+## Privacidade, telemetria e exclusão
 
-No servidor oficial, você pode relatar um problema direto de uma conversa. Antes de o cartão aparecer, o servidor mascara segredos e dados pessoais óbvios, como e-mails, telefones, documentos, cartões e credenciais em links. Um anexo de captura fica guardado só até o envio do relato, e você pode acrescentar depois uma resposta ao seu próprio relato. Relatos de suporte podem seguir para um sistema externo configurado pelo operador.
-
-## Dados, privacidade e exclusão
-
-- **Saiba o que fica guardado:** memórias, notas de canais e documentos podem ser vistos, corrigidos, pausados ou esquecidos em **Configurações → Memórias** e nas áreas correspondentes.
-- **Exportação:** administradores podem exportar os dados da equipe em um pacote ZIP.
-- **Exclusão da equipe:** ao apagar uma equipe, os acessos e conexões começam a ser removidos na hora e o restante dos dados fica guardado por 30 dias para recuperação ou exportação antes de ser destruído.
-- **Exclusão da conta:** a conta e os dados pessoais associados são apagados em até 30 dias; registros exigidos por lei ou mantidos pela equipe podem ser preservados quando necessário.
-- **Relatórios de falhas e dados de uso:** no Desktop, o interruptor **Enviar relatórios de falhas e dados de uso**, em **Configurações → Privacidade e segurança**, fica desligado até você ligá-lo. Ao desligar, os dados de uso param na hora, e os relatórios de falhas param depois que o app reinicia. De cada relatório de falha, o servidor guarda só a versão do app e do Electron, o sistema, a arquitetura, o tipo de processo, o uso de memória e o tempo de execução. O despejo de memória em si não é guardado.
+- **Privacidade (`Configurações → Privacidade`):** **“Enviar relatórios de falha e dados de uso”**, **desligada por padrão (opt-in)**, e o **Modo apresentação**, que esconde na tela e-mails, endereços IP, chaves, tokens e valores em dinheiro enquanto você compartilha a tela (veja [Desktop](/pt-br/apps/desktop)).
+- **Relato de problema pelo chat:** mascara automaticamente segredos e dados pessoais óbvios antes de montar o cartão de envio.
+- **Exportação:** administradores podem exportar dados da equipe em ZIP (sem credenciais, sessões ativas nem arquivos). Veja a [política de privacidade](https://mexerica.app/privacidade/).
 - **Imagens externas:** o Desktop, o iPhone e o Android não carregam sozinhos as imagens de outros sites nas mensagens. No lugar, aparece um cartão, e a imagem só carrega quando você clica (no Desktop, **Clique para carregar imagem de** seguido do domínio).
-- Veja a [política de privacidade](https://www.mexerica.app/privacy) para o tratamento de dados pela equipe do Mexerica.
+
+### Exclusão de conta
+
+Você pode pedir a exclusão no app: toque na sua foto de perfil, escolha **Excluir conta**, confirme com a senha ou com um código enviado por e-mail, digite **DELETE** e toque em **Solicitar exclusão permanente**. O app mostra o status e o prazo. Entrar de novo na conta não cancela o pedido.
+
+- **Na hora:** desconectamos suas contas pessoais do GitHub e do Linear e apagamos sua foto.
+- **Em até 30 dias:** a conta é desativada e anonimizada. Apagamos de vez seu e-mail, nome, foto, telefone e formas de entrar (senha, Apple, Google e login da empresa). Também apagamos seus acessos e sessões, o cofre de senhas, suas memórias e instruções pessoais, os aparelhos cadastrados para notificações, conexões com outros serviços que ficaram pela metade, os dados que o Mexerica guarda sobre você e os registros técnicos de execução da IA ligados a você.
+- **"Pessoa removida":** as mensagens que você deixou em equipes que continuam ficam com a equipe e passam a aparecer como **Pessoa removida**, sem nome, e-mail ou foto.
+- **Equipes:** equipes em que você é o único dono também são excluídas, e os dados delas são apagados 30 dias depois. Se você é dono de uma equipe com outros membros, transfira a equipe antes de pedir.
+- **Depois:** o restante das suas conversas e alguns registros de integrações são apagados numa etapa posterior, já sem seu nome, e-mail ou foto. Se quiser a remoção antes, escreva para o suporte.
+
+<Note>
+  Duas coisas ficam fora do nosso alcance: avisos e e-mails que já chegaram ao celular ou à caixa de e-mail de outras pessoas, e o seu nome quando alguém o escreveu dentro do texto de uma mensagem (por exemplo, numa menção digitada à mão ou numa fala transcrita de reunião). Sem acesso ao app, peça a exclusão pela [página de exclusão de conta](https://mexerica.app/pt/delete-account/).
+</Note>
+
+### Registros de execução da IA
+
+Guardamos o registro técnico de cada execução dos Bots (etapas, ferramentas usadas e resultados) por 30 dias, para suporte e correção de falhas. Depois disso ele é apagado. Ele também é apagado quando a equipe ou a conta é excluída.
 
 ## Licença e relato de vulnerabilidade
 
-- O código do Mexerica Power é distribuído sob licença **Apache-2.0**; a marca, o logotipo e os ícones têm licença própria em `brand/LICENCA-DA-ARTE.md`.
-- Contribuições no repositório seguem a assinatura **DCO 1.1**.
+- O código do Mexerica Power usa licença **Apache-2.0**; marca e ilustrações seguem `brand/LICENCA-DA-ARTE.md`. Contribuições exigem assinatura **DCO 1.1**.
 
 <Warning>
-  Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga as instruções do arquivo `SECURITY.md` no repositório [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
+  Encontrou uma falha de segurança? **Não abra uma issue pública.** Siga o arquivo `SECURITY.md` em [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) para enviar um relato privado.
 </Warning>

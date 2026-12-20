@@ -1,0 +1,36 @@
+---
+title: "Automatizaciones y disparadores"
+sidebarTitle: "Automatizaciones y disparadores"
+description: "Programá rutinas recurrentes, activá Bots con webhooks o eventos de tus cuentas y revisá todo en el calendario de automatizaciones."
+---
+
+Las **Automatizaciones** (**disparadores**) permiten que un Bot corra rutinas programadas o reaccione a eventos externos sin que tengas que escribir un prompt cada vez. Gestionálas desde la vista de automatizaciones y mirá las próximas ejecuciones en el **Calendario de automatizaciones**.
+
+## Tipos de disparadores
+
+- **Programado:** corre un Bot en los días y horarios que elijas según tu zona horaria (por ejemplo, revisar temas abiertos cada mañana o resumir tareas vencidas).
+- **Webhook:** despierta al Bot cuando un servicio externo llama a la dirección única del disparador con el secreto generado en su configuración (también admite notificaciones firmadas de AWS SNS).
+- **Eventos de cuentas conectadas:** admite **5 eventos** de tus cuentas vinculadas:
+  - **Gmail:** nuevo mail recibido.
+  - **Google Calendar:** evento creado, actualizado, cancelado o por empezar.
+
+## Filtros, ritmo y seguridad
+
+- **Los disparadores creados por Bots arrancan APAGADOS (borrador):** un Bot puede armar un borrador, pero **nunca puede activarlo solo** — siempre una persona tiene que revisarlo y prenderlo.
+- **Pausa automática por fallas seguidas:** tras **5 fallas consecutivas**, el servidor pausa automáticamente el disparador para frenar bucles de error.
+- **Control de ritmo:** cuando llegan muchos eventos juntos, Mexerica agrupa ráfagas de hasta **20 entregas** dentro del intervalo mínimo configurado y frena temporalmente el exceso.
+- **Filtros, vencimiento y deduplicación:** en la configuración del disparador podés filtrar eventos por remitente o contenido, saltar duplicados, poner fecha de vencimiento y elegir qué credenciales puede usar el Bot al correr.
+- **Recordatorios simples:** un recordatorio sin Bot simplemente publica su texto a la hora programada sin llamar a un modelo de IA.
+
+## Calendario de automatizaciones
+
+El ícono de calendario en la barra lateral abre el **Calendario de automatizaciones** (vistas de mes, semana y día), combinando:
+
+- ejecuciones pasadas y próximas de automatizaciones;
+- próximas revisiones de **Loops**;
+- recordatorios;
+- ítems de **Mis tareas** cuando está activado.
+
+<Note>
+  Para rutinas que tienen que correr incluso con la notebook cerrada, corré el Bot en una VPS Linux o en una Box. Para seguimientos puntuales programados por el mismo Bot, mirá [Loops](/es-ar/bots/loops).
+</Note>
