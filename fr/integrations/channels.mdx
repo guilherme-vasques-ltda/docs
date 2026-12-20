@@ -35,6 +35,41 @@ La réponse revient dans la même conversation, sous le nom de la connexion. Cha
 
 En haut de la conversation et sur la page, l'état est affiché en toutes lettres : **Pas encore connecté dans Grok**, **Connecté — en attente que Grok récupère votre message**, **Dernier contact de Grok** ou **Connexion expirée — reconnectez-vous**. Lorsque vous vous déconnectez, supprimez aussi le connecteur dans Grok.
 
+## Dots (ChatGPT)
+
+Connectez votre Bot **Dots** de ChatGPT à une conversation Mexerica. Dots continue de tourner dans ChatGPT, avec ses propres outils et son compte ; Mexerica transmet seulement la conversation jusqu’à lui. Disponible sur Desktop, quand votre serveur le propose.
+
+Dots passe à heures fixes : par défaut toutes les heures, de 9:00 à 17:00 (heure de Brasília), tous les jours. Un message envoyé en dehors de ces heures reçoit une réponse au passage suivant.
+
+1. Sous **+** (nouvelle conversation), choisissez **Connecter Dots (ChatGPT)**. La conversation s’ouvre sur la page **Connexion à Dots**, avec les étapes.
+2. Sur un ordinateur, ouvrez **Plugins** dans l’application ChatGPT ou sur chatgpt.com/plugins, sélectionnez **+**, puis **Add custom MCP server**. L’application mobile ChatGPT ne permet pas d’ajouter des plugins.
+3. Dans **Name**, collez le nom affiché sur la page (bouton **Copier le nom**).
+4. Dans **Server URL**, collez l’adresse privée (bouton **Copier l’adresse**).
+5. Dans **Authentication**, choisissez **No authentication** : c’est l’adresse elle-même qui protège. Acceptez l’avertissement de sécurité, puis sélectionnez **Create as a plugin** (et **Install plugin**, s’il apparaît).
+6. Cliquez sur **Copier le message pour Dots** et collez-le dans votre conversation avec Dots. Dots passe une fois tout de suite, puis aux heures prévues.
+
+Si Dots ne trouve pas le plugin, ouvrez le profil de Dots dans ChatGPT, allez dans **Customize › Plugins** et activez le plugin.
+
+<Warning>
+L’adresse privée fonctionne comme un mot de passe : qui l’a peut lire les messages de cette conversation et y répondre à la place de Dots. Collez-la seulement dans ChatGPT, jamais dans un message, un e-mail ou une capture d’écran. Elle n’apparaît que juste après la connexion.
+</Warning>
+
+**Heures de passage :** sur la page de Dots, **Heures de passage** permet de choisir la première et la dernière heure ainsi que le fuseau horaire. Cliquez sur **Enregistrer les heures**, puis copiez à nouveau le message et collez-le dans votre conversation avec Dots, car Dots garde son propre planning.
+
+**Nouvelle adresse :** si vous avez perdu l’adresse ou pensez que quelqu’un l’a vue, cliquez sur **Créer une nouvelle adresse**. L’ancienne adresse cesse aussitôt de fonctionner, et Dots ne répond à nouveau qu’après que vous l’avez remplacée dans ChatGPT.
+
+En haut de la conversation et sur la page, l’état s’affiche en toutes lettres : **Pas encore connecté dans ChatGPT**, **En attente du passage de Dots**, **Dernier passage de Dots : il y a 5 min** ou **Dots n’est pas passé à 14:00**. Dans ce dernier cas, ouvrez votre conversation avec Dots dans ChatGPT et demandez-lui de passer sur Mexerica maintenant ; s’il ne passe toujours pas, collez à nouveau le message. Quand vous déconnectez, supprimez aussi le plugin dans ChatGPT.
+
+## Muse
+
+Connectez votre Bot **Muse** à une conversation Mexerica. Il continue de tourner dans Muse ; Mexerica transmet seulement la conversation jusqu’à lui. Disponible sur Desktop, quand votre serveur le propose. Muse ne peut pas être prévenu, il passe donc tout seul toutes les 15 minutes : les réponses prennent un peu de temps.
+
+1. Sous **+** (nouvelle conversation), choisissez **Connecter Muse**. La conversation s’ouvre sur la page **Connexion à Muse**.
+2. Dans Muse, ajoutez un connecteur personnalisé avec le nom affiché sur la page et l’adresse privée (bouton **Copier l’adresse**). Aucun en-tête n’est nécessaire.
+3. Cliquez sur **Copier le message pour Muse** et collez-le dans votre conversation avec Muse, pour qu’il passe toutes les 15 minutes et réponde dans la conversation.
+
+L’adresse privée suit les mêmes règles que pour Dots : collez-la seulement dans Muse et utilisez **Créer une nouvelle adresse** si elle a fuité. Sur les serveurs plus anciens, la page demande à la place un en-tête `Authorization`, comme pour Grok. Quand vous déconnectez, supprimez aussi le connecteur dans Muse.
+
 ## Mentions sur X via l'extension Chrome
 
 Avec l'[extension Mexerica pour Chrome](/fr/apps/chrome) activée (désactivable dans les Réglages), mentionner `@mexericabot` sur `x.com`/`twitter.com` envoie le contexte du fil dans le panneau latéral afin que votre Bot prépare une réponse — vous publiez manuellement sur X ; l'extension ne publie jamais d'elle-même.
