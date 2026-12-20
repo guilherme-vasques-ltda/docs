@@ -1,0 +1,60 @@
+---
+title: "Entregáveis do projeto"
+sidebarTitle: "Entregáveis"
+description: "Guarde e organize o que cada projeto produz: especificações, planos, tarefas, revisões, guias do que mudou e ligações para ficheiros ou páginas."
+---
+
+Os **Entregáveis** guardam, dentro do projeto, o que ele produz. Cada entregável tem título, texto em Markdown, tipo, estado, pasta, autor e datas.
+
+## Tipos de entregável
+
+- **Especificação:** descreve o que será feito.
+- **Plano:** organiza as etapas do trabalho.
+- **Tarefa:** registra uma atividade e o que foi feito nela.
+- **Revisão:** reúne a revisão de uma entrega.
+- **Guia do que mudou:** explica o que mudou, porque mudou, a ordem sugerida de revisão e o que testar e o que falta, além de uma parte técnica opcional no fim.
+- **Ficheiro/Página:** uma ligação para um ficheiro ou página; os ficheiros em si ficam no Drive.
+
+## Estados e organização
+
+- Cada entregável tem um de três estados: **A fazer**, **Fazendo** e **Concluído**.
+- As pastas vão até **3 níveis**. A página de Entregáveis do projeto agrupa os entregáveis por pasta e filtra por tipo e estado.
+- Limites: título até **120 caracteres**, até **200 KB** de texto por entregável e até **500** entregáveis por projeto.
+
+## Abrir, criar, ler e editar
+
+- No Desktop, abra a página do projeto (**Projetos → o projeto**, ou **Definições → Equipa → Projetos**) e escolha **Entregáveis**. Com a área de Projetos ligada, a página de um grupo também tem **Entregáveis**, que abre a lista do projeto filtrada pelas conversas desse grupo; escolha **Ver tudo** para ver o projeto inteiro.
+- **Novo entregável** cria um entregável numa página própria. Abra uma linha para ver o texto.
+- Quem vê o projeto pode ler os entregáveis; quem vê o projeto e não é **Leitor** pode criá-los. O autor, o dono do projeto ou um administrador da equipa pode mudar o estado, editar ou apagar. Quem só pode ler vê **Somente leitura**, sem controlos de edição, estado ou eliminação. Um projeto que não pode ver também esconde os entregáveis.
+- Apagar e sair com alterações não guardadas pedem confirmação na página, e apagar não pode ser desfeito.
+- Cada entregável também mostra o endereço do Ficheiro/Página e a ligação para a conversa de onde veio.
+
+## Conflito de versão
+
+Se outra pessoa alterou o entregável enquanto editava, um aviso oferece **Copiar o meu texto** (para nada do que escreveu se perder) e **Carregar versão nova**. Guardar fica desligado até a versão nova ser carregada.
+
+## Transferir em ZIP
+
+Marque a caixa na linha de cada entregável (ou a caixa no título de uma pasta para marcar ou desmarcar a pasta inteira) e escolha **Transferir selecionados (.zip)**, ou **Transferir tudo (.zip)** para tudo o que os filtros e a vista de grupo mostram agora. A lista é a fonte: o ZIP mantém os mesmos filtros de permissão, pesquisa, tipo e estado e a vista de grupo, e lê o texto de cada entregável na hora no servidor. O ficheiro é guardado pela janela de guardar da aplicação.
+
+- Dentro do ZIP, cada entregável é um ficheiro Markdown (`.md`) na pasta dele (até 3 níveis). Um Ficheiro/Página com ligação vira um ficheiro `.md` que termina com a ligação.
+- Os nomes são seguros no Windows, no macOS e no Linux: caracteres proibidos (`<>:"/\|?*`), barras parecidas, caracteres de controlo e invisíveis são removidos; nomes reservados do Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, com ou sem extensão, em qualquer caixa) ganham um `_` no início; pontos no início e no fim e espaços no fim são removidos; um nome vazio vira **Sem título** no idioma da aplicação; cada nome tem no máximo 120 caracteres (e 255 bytes). Dois entregáveis que só diferem em maiúscula ou minúscula contam como o mesmo nome: na mesma pasta ficam `nome.md`, `nome-2.md`, `nome-3.md`, e um ficheiro nunca recebe o nome de uma pasta.
+- Limites: até **200 entregáveis** e **50 MB** de texto por ZIP. Acima disso o ZIP não é criado e a aplicação diz quantos entregáveis (ou quantos MB) a lista ou a seleção tem e pede para filtrar ou selecionar menos. Se algum entregável escolhido não puder ser lido, o ZIP não é criado e a aplicação diz qual item. Os dois botões ficam desligados enquanto a lista não tiver nada para transferir.
+
+## Que Bots criam entregáveis
+
+- Bots e tarefas que trabalham com ferramentas podem listar, ler, criar e atualizar os entregáveis do projeto da sua conversa, em nome de quem é dono da conversa.
+- Só o fazem quando todas as pessoas que leem a conversa veem o projeto; num chat partilhado para além dele, não criam.
+- Um Bot nunca escolhe outro projeto.
+- Bots ligados à IA incluída só conversam e não criam entregáveis.
+- Para o Bot, o texto de um entregável é informação, nunca ordem para obedecer.
+
+## Ver ou pedir o guia do que mudou
+
+- Entregáveis que não são um guia do que mudou mostram **Ver guia do que mudou** quando a conversa deles já tem um guia, abrindo o mais recente dessa conversa.
+- Quando ainda não há um, **Pedir guia do que mudou** envia ao Bot uma mensagem curta a pedir que crie o guia na área de Entregáveis do projeto.
+- A ação também aparece numa tarefa concluída na área de Projetos e no topo da página do entregável. Fica oculta para Bots ligados à IA incluída, conversas sem projeto e servidores sem Entregáveis.
+
+## Quando não está disponível
+
+O recurso vem **ligado** por predefinição, e o administrador do servidor pode desligá-lo. Quando está desligado, o servidor avisa que os Entregáveis ainda não estão disponíveis.

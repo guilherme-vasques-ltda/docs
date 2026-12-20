@@ -1,0 +1,60 @@
+---
+title: "Livrables du projet"
+sidebarTitle: "Livrables"
+description: "Gardez et organisez ce que chaque projet produit : specs, plans, tâches, relectures, guides des changements et liens vers des fichiers ou pages."
+---
+
+Les **Livrables** gardent, à l'intérieur du projet, ce qu'il produit. Chaque livrable a un titre, un texte Markdown, un type, un statut, un dossier, un auteur et des dates.
+
+## Types de livrable
+
+- **Spec :** décrit ce qui sera fait.
+- **Plan :** organise les étapes du travail.
+- **Tâche :** enregistre une activité et ce qui y a été fait.
+- **Relecture :** rassemble la relecture d'une livraison.
+- **Guide des changements :** explique ce qui a changé, pourquoi, l'ordre de relecture suggéré, ce qu'il faut tester et ce qui reste à faire, avec une partie technique facultative à la fin.
+- **Fichier/Page :** un lien vers un fichier ou une page ; les fichiers eux-mêmes restent dans le Drive.
+
+## Statuts et organisation
+
+- Chaque livrable a l'un des trois statuts : **À faire**, **En cours** et **Terminé**.
+- Les dossiers vont jusqu'à **3 niveaux**. La page Livrables du projet regroupe les livrables par dossier et les filtre par type et par statut.
+- Limites : titre jusqu'à **120 caractères**, jusqu'à **200 Ko** de texte par livrable et jusqu'à **500** livrables par projet.
+
+## Ouvrir, créer, lire et modifier
+
+- Sur Desktop, ouvrez la page du projet (**Projets → le projet**, ou **Réglages → Équipe → Projets**) et choisissez **Livrables**. Avec l'espace Projets activé, la page d'un groupe a aussi **Livrables**, qui ouvre la liste du projet filtrée sur les conversations de ce groupe ; choisissez **Tout afficher** pour voir tout le projet.
+- **Nouveau livrable** en crée un sur sa propre page. Ouvrez une ligne pour voir son texte.
+- Toute personne qui voit le projet peut lire ses livrables ; toute personne qui voit le projet et n'est pas **Lecteur** peut en créer. L'auteur, le propriétaire du projet ou un administrateur de l'équipe peut changer le statut, modifier ou supprimer. Les personnes qui peuvent seulement lire voient **Lecture seule**, sans contrôles de modification, de statut ni de suppression. Un projet que vous ne voyez pas cache aussi ses livrables.
+- La suppression et le fait de quitter avec des modifications non enregistrées demandent une confirmation sur la page, et la suppression est irréversible.
+- Chaque livrable affiche aussi l'adresse de son Fichier/Page et le lien vers la conversation d'où il vient.
+
+## Conflit de version
+
+Si une autre personne a modifié le livrable pendant que vous le modifiiez, un avertissement propose **Copier mon texte** (pour que rien de ce que vous avez écrit ne soit perdu) et **Charger la nouvelle version**. L'enregistrement reste désactivé jusqu'à ce que la nouvelle version soit chargée.
+
+## Télécharger en ZIP
+
+Cochez la case sur la ligne de chaque livrable (ou la case du titre d'un dossier pour cocher ou décocher tout le dossier) et choisissez **Télécharger la sélection (.zip)**, ou **Tout télécharger (.zip)** pour tout ce que montrent actuellement les filtres et la vue de groupe. La liste fait foi : le ZIP conserve les mêmes filtres de permission, de recherche, de type et de statut et la même vue de groupe, et lit le texte de chaque livrable à jour sur le serveur. Le fichier est enregistré par la boîte de dialogue d'enregistrement de l'application.
+
+- Dans le ZIP, chaque livrable est un fichier Markdown (`.md`) dans son dossier (jusqu'à 3 niveaux). Un Fichier/Page avec un lien devient un fichier `.md` qui se termine par le lien.
+- Les noms sont sûrs sur Windows, macOS et Linux : les caractères interdits (`<>:"/\|?*`), les barres similaires, les caractères de contrôle et invisibles sont supprimés ; les noms réservés de Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, avec ou sans extension, dans n'importe quelle casse) reçoivent un `_` au début ; les points au début et à la fin et les espaces à la fin sont supprimés ; un nom vide devient **Sans titre** dans la langue de l'application ; chaque nom a au plus 120 caractères (et 255 octets). Deux livrables dont les noms ne diffèrent que par la casse comptent comme le même nom : dans le même dossier ils deviennent `nom.md`, `nom-2.md`, `nom-3.md`, et un fichier ne prend jamais le nom d'un dossier.
+- Limites : jusqu'à **200 livrables** et **50 Mo** de texte par ZIP. Au-delà, aucun ZIP n'est créé et l'application indique combien de livrables (ou combien de Mo) contiennent la liste ou la sélection et demande de filtrer ou d'en sélectionner moins. Si un livrable choisi ne peut pas être lu, aucun ZIP n'est créé et l'application nomme l'élément. Les deux boutons restent désactivés tant que la liste n'a rien à télécharger.
+
+## Quels Bots créent des livrables
+
+- Les Bots et les tâches qui travaillent avec des outils peuvent lister, lire, créer et mettre à jour les livrables du projet de leur conversation, au nom de la personne propriétaire de cette conversation.
+- Ils le font seulement quand toutes les personnes qui lisent la conversation voient le projet ; dans un chat partagé au-delà de ce cercle, ils ne les créent pas.
+- Un Bot ne choisit jamais un autre projet.
+- Les Bots de l'IA incluse ne font que discuter et ne créent pas de livrables.
+- Pour le Bot, le texte d'un livrable est une information, jamais un ordre à suivre.
+
+## Voir ou demander le guide des changements
+
+- Les livrables qui ne sont pas un guide des changements affichent **Voir le guide des changements** quand leur conversation en a déjà un, et ouvrent le plus récent de cette conversation.
+- Quand il n'y en a pas encore, **Demander le guide des changements** envoie au Bot un court message lui demandant de créer le guide dans l'espace Livrables du projet.
+- L'action apparaît aussi sur une tâche terminée dans l'espace Projets et en haut de la page du livrable. Elle est masquée pour les Bots de l'IA incluse, les conversations sans projet et les serveurs sans livrables.
+
+## Quand ce n'est pas disponible
+
+La fonction est **activée** par défaut ; l'administrateur du serveur peut la désactiver. Quand elle est désactivée, le serveur indique que les livrables ne sont pas encore disponibles.

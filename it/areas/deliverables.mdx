@@ -1,0 +1,60 @@
+---
+title: "Elaborati del progetto"
+sidebarTitle: "Elaborati"
+description: "Custodisci e organizza ciò che ogni progetto produce: specifiche, piani, attività, revisioni, guide alle modifiche e link a file o pagine."
+---
+
+Gli **Elaborati** custodiscono, dentro il progetto, ciò che produce. Ogni elaborato ha un titolo, un testo Markdown, un tipo, uno stato, una cartella, un autore e delle date.
+
+## Tipi di elaborato
+
+- **Spec:** descrive cosa verrà fatto.
+- **Piano:** organizza i passi del lavoro.
+- **Compito:** registra un'attività e ciò che è stato fatto.
+- **Revisione:** raccoglie la revisione di una consegna.
+- **Guida alle modifiche:** spiega cosa è cambiato, perché, l'ordine di revisione suggerito e cosa testare e cosa manca, più una parte tecnica facoltativa in fondo.
+- **File/Pagina:** un link a un file o a una pagina; i file stessi restano nel Drive.
+
+## Stati e organizzazione
+
+- Ogni elaborato ha uno di tre stati: **Da fare**, **Fare** e **Fatto**.
+- Le cartelle arrivano fino a **3 livelli**. La pagina Elaborati del progetto raggruppa gli elaborati per cartella e li filtra per tipo e stato.
+- Limiti: titolo fino a **120 caratteri**, fino a **200 KB** di testo per elaborato e fino a **500** elaborati per progetto.
+
+## Aprire, creare, leggere e modificare
+
+- Su Desktop, apri la pagina del progetto (**Progetti → il progetto**, oppure **Impostazioni → Team → Progetti**) e scegli **Elaborati**. Con l'area Progetti attiva, anche la pagina di un gruppo ha **Elaborati**, che apre la lista del progetto ristretta alle conversazioni di quel gruppo; scegli **Visualizza tutto** per vedere l'intero progetto.
+- **Nuovo elaborato** ne crea uno in una pagina propria. Apri una riga per vederne il testo.
+- Chi vede il progetto può leggere gli elaborati; chi vede il progetto e non è **Visualizzatore** può crearli. L'autore, il proprietario del progetto o un amministratore del team può cambiare lo stato, modificare o eliminare. Chi può solo leggere vede **Sola lettura**, senza controlli di modifica, stato o eliminazione. Un progetto che non puoi vedere nasconde anche i suoi elaborati.
+- Eliminare e uscire con modifiche non salvate chiedono conferma nella pagina, ed eliminare non si può annullare.
+- Ogni elaborato mostra anche l'indirizzo del suo File/Pagina e il link alla conversazione da cui proviene.
+
+## Conflitto di versione
+
+Se qualcun altro ha modificato l'elaborato mentre lo stavi modificando, un avviso offre **Copia il mio testo** (così niente di ciò che hai scritto va perso) e **Carica nuova versione**. Il salvataggio resta disattivato finché non viene caricata la nuova versione.
+
+## Scaricare in ZIP
+
+Seleziona la casella sulla riga di ogni elaborato (o la casella nel titolo di una cartella per selezionare o deselezionare l'intera cartella) e scegli **Scarica selezionati (.zip)**, oppure **Scarica tutto (.zip)** per tutto ciò che mostrano i filtri e la vista di gruppo attuali. La lista è la fonte: lo ZIP mantiene gli stessi filtri di permesso, ricerca, tipo e stato e la vista di gruppo, e legge il testo di ogni elaborato aggiornato dal server. Il file viene salvato dalla finestra di salvataggio dell'app.
+
+- Dentro lo ZIP, ogni elaborato è un file Markdown (`.md`) nella sua cartella (fino a 3 livelli). Un File/Pagina con link diventa un file `.md` che termina con il link.
+- I nomi sono sicuri su Windows, macOS e Linux: i caratteri vietati (`<>:"/\|?*`), le barre simili, i caratteri di controllo e invisibili vengono rimossi; i nomi riservati di Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, con o senza estensione, in qualsiasi maiuscola o minuscola) ricevono un `_` all'inizio; i punti all'inizio e alla fine e gli spazi in fondo vengono rimossi; un nome vuoto diventa **Senza titolo** nella lingua dell'app; ogni nome ha al massimo 120 caratteri (e 255 byte). Due elaborati i cui nomi differiscono solo per maiuscole o minuscole contano come lo stesso nome: nella stessa cartella diventano `nome.md`, `nome-2.md`, `nome-3.md`, e un file non prende mai il nome di una cartella.
+- Limiti: fino a **200 elaborati** e **50 MB** di testo per ZIP. Oltre, lo ZIP non viene creato e l'app dice quanti elaborati (o quanti MB) hanno la lista o la selezione e chiede di filtrare o selezionare meno. Se un elaborato scelto non può essere letto, lo ZIP non viene creato e l'app nomina l'elemento. Entrambi i pulsanti restano disattivati finché la lista non ha nulla da scaricare.
+
+## Quali Bot creano elaborati
+
+- I Bot e le attività che lavorano con strumenti possono elencare, leggere, creare e aggiornare gli elaborati del progetto della loro conversazione, a nome di chi possiede quella conversazione.
+- Lo fanno solo quando tutte le persone che leggono la conversazione vedono il progetto; in una chat condivisa oltre quel gruppo, non li creano.
+- Un Bot non sceglie mai un altro progetto.
+- I Bot dell'IA inclusa solo chattano e non creano elaborati.
+- Per il Bot, il testo di un elaborato è informazione, mai un ordine da seguire.
+
+## Vedere o chiedere la guida alle modifiche
+
+- Gli elaborati che non sono una guida alle modifiche mostrano **Vedi guida alle modifiche** quando la loro conversazione ne ha già una, aprendo la più recente di quella conversazione.
+- Quando non ce n'è ancora una, **Chiedi la guida alle modifiche** manda al Bot un breve messaggio chiedendogli di creare la guida nell'area Elaborati del progetto.
+- L'azione compare anche su un'attività completata nell'area Progetti e in cima alla pagina dell'elaborato. È nascosta per i Bot dell'IA inclusa, le conversazioni senza progetto e i server senza elaborati.
+
+## Quando non è disponibile
+
+La funzione è **attiva** per impostazione predefinita; l'amministratore del server può disattivarla. Quando è disattivata, il server dice che gli Elaborati non sono ancora disponibili.
