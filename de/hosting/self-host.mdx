@@ -1,0 +1,39 @@
+---
+title: "Self-Hosting"
+sidebarTitle: "Self-Hosting"
+description: "Betreibe den Server von Mexerica Power auf deinem eigenen Ubuntu-Host mit Docker Compose, Redis, Cloudflare Tunnel und Backups."
+---
+
+Mexerica Power ist Open Source (Apache-2.0) und kann vollständig auf Infrastruktur betrieben werden, die du selbst kontrollierst — ohne Abhängigkeit von Drittservern.
+
+## Empfohlener Aufbau
+
+Das Repository liefert zwei sich ergänzende Ebenen:
+
+1. **Entwicklungsbasis (`deploy/compose/`):** vollständiger Docker-Compose-Stack.
+2. **Produktionsrezept (`deploy/mexerica/`):** vorbereitet für eine Ubuntu-Maschine mit **Rootless-Containern**, **Redis**, Produktionsprofil und Bereitstellung über **Cloudflare Tunnel**, ohne direkt ins öffentliche Internet geöffnete Ports.
+
+## Wichtige Dateien in `deploy/mexerica/`
+
+| Datei | Zweck |
+| :--- | :--- |
+| `docker-compose.override.yml` | Aktiviert Produktionsprofil, Redis, Neustart nach Boot, E-Mail, Connectors und Tunnel. |
+| `env.exemplo` | Vorlage für zusätzliche Variablen in deiner lokalen `.env` (committe niemals die echte `.env`). |
+| `cloudflared/config.example.yml` | Routing-Vorlage für Cloudflare Tunnel ohne Zugangsdaten. |
+| `producao.md` | Schritt-für-Schritt-Migration von Entwicklung auf Produktion inkl. Rollback. |
+| `arquivos-r2.md` und `arquivos-r2.sh` | Optionale Migration von Dateien und Skills zwischen lokalem Speicher und Cloudflare R2. |
+| `backup/README.md` | Verschlüsselte Backup-Routine in einen S3-kompatiblen Bucket samt Wiederherstellungstest. |
+| `README.md` | Überblick über das Rezept und Prüfliste vor der Freigabe. |
+
+Umgebungsvariablen von Mexerica nutzen das Präfix `MEXERICA_` und sind samt Beschreibung in `deploy/mexerica/env.exemplo` aufgeführt.
+
+## Wichtige Variablen und Vorsichtsmaßnahmen
+
+- **Explizite öffentliche URL:** `docker-compose.override.yml` erfordert `MEXERICA_PUBLIC_BACKEND_URL` in der `.env` mit deiner öffentlichen Backend-URL (zum Beispiel `https://api.example.com`).
+- **Verschlüsselungsschlüssel der Motoren:** folge beim Wechsel von Entwicklung zu Produktion `producao.md`, um den Verschlüsselungsschlüssel der Motoren zu behalten; ohne denselben Schlüssel werden gespeicherte Motor-Zugangsdaten unlesbar.
+- **Geheimnisse aus Git heraushalten:** speichere `.env`, Verschlüsselungsschlüssel und Tunnel-Zugangsdaten nur in deinem Secret-Manager und auf dem Host.
+- **Optionale Funktionen:** Drive und geteilter Speicher, Vault, Connectors und weitere Funktionen hängen von Variablen und zusätzlichen Compose-Dateien ab, die in `deploy/mexerica/` und `env.exemplo` beschrieben sind. Schalte Funktionen einzeln ein, nachdem du geprüft hast, was aktiv ist.
+
+<Warning>
+  Das Basisrezept aktiviert Backups nicht automatisch. Bevor du Produktionsdaten speicherst, richte `deploy/mexerica/backup/README.md` ein und führe eine vollständige Wiederherstellungsprobe durch.
+</Warning>

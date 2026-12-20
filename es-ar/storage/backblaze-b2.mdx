@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "Creá un bucket privado en Backblaze B2 y una Application Key solo para él, y conectalo a Mexerica."
+---
+
+Backblaze B2 tiene un precio bajo por GB y va muy bien para backups y archivos grandes.
+
+<Steps>
+  <Step title="Creá el bucket">
+    1. Entrá a [backblaze.com](https://www.backblaze.com) y abrí **B2 Cloud Storage → Buckets**.
+    2. Hacé clic en **Create a Bucket**.
+    3. Poné un nombre, como `team-files-2026` (único en todo el mundo).
+    4. En **Files in Bucket are**, dejá **Private**. Dejá **Object Lock** apagado.
+    5. Hacé clic en **Create a Bucket**.
+  </Step>
+  <Step title="Copiá la dirección">
+    En la tarjeta del bucket en **Buckets**, copiá el **Endpoint**, como `s3.us-west-004.backblazeb2.com`. En la app agregá `https://` adelante.
+  </Step>
+  <Step title="Creá una clave solo para este bucket">
+    1. En el menú abrí **Application Keys** y hacé clic en **Add a New Application Key**.
+    2. Poné un nombre como `mexerica-files`.
+    3. En **Allow access to Bucket(s)**, elegí tu bucket (no **All**).
+    4. En **Type of Access**, elegí **Read and Write**.
+    5. Hacé clic en **Create New Key**. La pantalla muestra **keyID** y **applicationKey** **una sola vez**. Copialos ahora.
+  </Step>
+  <Step title="Pegá en Mexerica">
+    En **Conectar mi almacenamiento**, elegí **Backblaze B2** y completá la tabla. Después hacé clic en **Probar y guardar**.
+  </Step>
+</Steps>
+
+## Qué va en cada campo
+
+| Campo en la app | Qué pegar | Ejemplo |
+| --- | --- | --- |
+| Nombre del bucket | El nombre del bucket | `team-files-2026` |
+| Dirección | `https://` + el Endpoint del bucket | `https://s3.us-west-004.backblazeb2.com` |
+| Clave de acceso | keyID | `004a1b2c3d4e…` |
+| Clave de acceso secreta | applicationKey | (el secreto que copiaste) |
+
+<Note>
+  La clave principal (**Master Application Key**) no sirve para acceso S3. Usá una clave creada con **Add a New Application Key**.
+</Note>
+
+## Si algo sale mal
+
+- **Bucket no encontrado:** la dirección tiene que ser de ese mismo bucket.
+- **Claves rechazadas:** chequeá que pusiste **keyID** como clave de acceso y **applicationKey** como secreto.
+- **Sin acceso a este bucket:** la clave necesita **Read and Write** e incluir este bucket.
+
+[Volver al resumen](/es-ar/storage/overview)

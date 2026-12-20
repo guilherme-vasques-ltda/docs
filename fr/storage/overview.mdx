@@ -1,0 +1,88 @@
+---
+title: "Mon Drive : utilisez votre propre stockage"
+sidebarTitle: "Vue d'ensemble"
+description: "Conservez les nouveaux fichiers de vos Bots dans votre propre bucket sur Cloudflare R2, Amazon S3, Backblaze B2, Bunny ou Mamute Cloud."
+---
+
+Par défaut, les fichiers reçus et créés par vos Bots sont stockés chez Mexerica. Avec **Connecter mon stockage**, les nouveaux fichiers vont dans un **bucket** à vous, sur votre propre compte. Un bucket est le « dossier principal » du service où sont rangés les fichiers.
+
+<Note>
+  Cette option n'apparaît que si votre serveur Mexerica la propose. Si vous ne voyez pas **Connecter mon stockage**, contactez l'administrateur de votre serveur.
+</Note>
+
+## Pourquoi l'utiliser
+
+- **Vos fichiers restent dans votre compte.** Consultez-les, téléchargez-les et copiez-les depuis le tableau de bord du service.
+- **Vous payez directement le service** selon votre consommation. L'espace utilisé ne compte pas dans votre quota Mexerica.
+- **Vous pouvez partir à tout moment.** Se déconnecter ne supprime rien dans votre bucket.
+
+## Quel service choisir
+
+| Service | Pour qui | Guide |
+| --- | --- | --- |
+| Cloudflare R2 | Aucun frais de téléchargement. Idéal pour des fichiers ouverts souvent. | [Guide R2](/fr/storage/r2) |
+| Amazon S3 | Le plus répandu. Idéal si votre entreprise utilise déjà AWS. | [Guide Amazon S3](/fr/storage/aws-s3) |
+| Backblaze B2 | Tarif bas par Go. Idéal pour les sauvegardes et gros fichiers. | [Guide Backblaze B2](/fr/storage/backblaze-b2) |
+| Bunny Storage | Simple et abordable, serveurs mondiaux. **En test** : Bunny présente encore l'accès S3 en aperçu. | [Guide Bunny](/fr/storage/bunny) |
+| Mamute Cloud | Diffusion économique partout dans le monde sur infrastructure AWS. | [Guide Mamute Cloud](/fr/storage/mamute) |
+
+Si vous n'avez encore aucun compte, **Cloudflare R2** est souvent le plus simple pour démarrer.
+
+<CardGroup cols={2}>
+  <Card title="Cloudflare R2" icon="/images/storage/cloudflare.svg" href="/fr/storage/r2">
+    Créez le bucket et un token API dédié uniquement à celui-ci.
+  </Card>
+  <Card title="Amazon S3" icon="/images/storage/aws.svg" href="/fr/storage/aws-s3">
+    Créez le bucket, un utilisateur IAM et sa clé d'accès.
+  </Card>
+  <Card title="Backblaze B2" icon="/images/storage/backblaze.svg" href="/fr/storage/backblaze-b2">
+    Créez un bucket privé et une Application Key.
+  </Card>
+  <Card title="Bunny Storage" icon="/images/storage/bunny.svg" href="/fr/storage/bunny">
+    Créez une zone de stockage avec S3 activé et utilisez son mot de passe.
+  </Card>
+  <Card title="Mamute Cloud" icon="/images/storage/mamute.png" href="/fr/storage/mamute">
+    Créez le bucket et une clé d'accès.
+  </Card>
+</CardGroup>
+
+## Ce que vous copiez dans l'app
+
+Chaque service demande les mêmes quatre informations :
+
+| Champ dans l'app | Description |
+| --- | --- |
+| **Nom du bucket** | Le nom donné au bucket (minuscules, chiffres, points et tirets uniquement). |
+| **Adresse** (ou **Région** pour Amazon S3) | L'adresse S3 commençant par `https://`. Pour Amazon S3, juste la région, ex. `us-east-1`. |
+| **Clé d'accès** | L'identifiant de la clé (`Access Key ID` ou `keyID`). |
+| **Clé d'accès secrète** | Le secret (`Secret Access Key`, `applicationKey` ou mot de passe). Souvent affiché **une seule fois** : copiez-le tout de suite. |
+
+## Connecter dans l'app
+
+<Steps>
+  <Step title="Ouvrez la page">
+    - **Desktop :** **Paramètres → Fichiers et stockage → Connecter mon stockage**.
+    - **iPhone et Android :** dans **Fichiers** d'un Bot, sur la carte « Où vont les nouveaux fichiers », touchez **Connecter mon stockage**.
+  </Step>
+  <Step title="Choisissez le service">
+    Touchez la carte du service. La page affiche ses 3 étapes et le lien **Comment obtenir les clés**.
+  </Step>
+  <Step title="Remplissez et testez">
+    Collez le nom du bucket, l'adresse (ou région), la clé d'accès et la clé secrète, puis cliquez sur **Tester et enregistrer**. Mexerica écrit, relit puis supprime un petit fichier test avant de sauvegarder.
+  </Step>
+</Steps>
+
+En cas d'échec, le message indique ce qu'il faut corriger : bucket introuvable, clés refusées, accès manquant ou adresse incohérente.
+
+## Une fois connecté
+
+- La page affiche le bucket actif et seulement la fin de la clé (« Clé finissant par 7Q2K »). **La clé secrète ne revient jamais dans l'app.**
+- **Modifier** remplace le bucket ou les clés (il faut ressaisir la clé secrète).
+- **Déconnecter** renvoie les nouveaux fichiers vers le stockage Mexerica sans rien supprimer dans votre bucket.
+- Si le service refuse ensuite les clés, l'app vous signale qu'il faut reconnecter le bucket.
+
+## Conseils de sécurité
+
+- Créez une clé **réservée à ce bucket** en lecture/écriture. Évitez votre clé principale.
+- Gardez le bucket **privé**. Mexerica n'a pas besoin d'accès public.
+- Si une clé fuite, supprimez-la chez le fournisseur, créez-en une autre et utilisez **Modifier**.

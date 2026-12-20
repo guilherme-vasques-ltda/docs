@@ -1,0 +1,36 @@
+---
+title: "Automatisierungen und Auslöser"
+sidebarTitle: "Automatisierungen & Auslöser"
+description: "Plane wiederkehrende Routinen, starte Bots über Webhooks oder Ereignisse verbundener Konten und behalte alles im Automatisierungskalender im Blick."
+---
+
+**Automatisierungen** (**Auslöser**) lassen einen Bot geplante Routinen ausführen oder auf externe Ereignisse reagieren, ohne dass du jedes Mal einen prompt eintippen musst. Verwalte sie in der Automatisierungsansicht und prüfe kommende Läufe im **Automatisierungskalender**.
+
+## Arten von Auslösern
+
+- **Zeitplan:** startet einen Bot an den Tagen und Uhrzeiten, die du in deiner Zeitzone wählst (z. B. jeden Morgen offene Punkte prüfen oder überfällige Aufgaben zusammenfassen).
+- **Webhook:** weckt den Bot, wenn ein externer Dienst die eindeutige Adresse des Auslösers mit dem bei der Einrichtung erzeugten Geheimnis aufruft (unterstützt auch signierte AWS-SNS-Benachrichtigungen).
+- **Ereignisse verbundener Konten:** unterstützt **5 Ereignisse** aus deinen verbundenen Konten:
+  - **Gmail:** neue E-Mail eingegangen.
+  - **Google Kalender:** Termin erstellt, aktualisiert, abgesagt oder beginnt bald.
+
+## Filter, Taktung und Sicherheit
+
+- **Von Bots erstellte Auslöser starten AUS (Entwurf):** ein Bot darf einen Auslöser entwerfen, ihn aber **niemals selbst einschalten** — ein Mensch muss ihn immer prüfen und aktivieren.
+- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen.
+- **Ratenbegrenzung:** treffen viele Ereignisse gleichzeitig ein, bündelt Mexerica Spitzen von bis zu **20 Zustellungen** innerhalb des konfigurierten Mindestabstands und hält Überschuss vorübergehend zurück.
+- **Filter, Ablauf und Deduplizierung:** in der Einrichtung kannst du Ereignisse nach Absender oder Inhalt filtern, doppelte Zustellungen überspringen, ein Ablaufdatum setzen und festlegen, welche Zugangsdaten der Bot nutzen darf.
+- **Einfache Erinnerungen:** eine Erinnerung ohne Bot schreibt ihren Text einfach zur geplanten Zeit, ohne ein KI-Modell aufzurufen.
+
+## Automatisierungskalender
+
+Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** (Monats-, Wochen- und Tagesansicht) und bündelt:
+
+- vergangene und kommende Automatisierungsläufe;
+- nächste **Loop**-Prüfungen;
+- Erinnerungen;
+- Einträge aus **Meine Aufgaben**, wenn aktiviert.
+
+<Note>
+  Für Routinen, die auch bei geschlossenem Laptop laufen sollen, führe den Bot auf einem Linux-VPS oder einer Box aus. Für einmalige Nachprüfungen, die der Bot selbst plant, siehe [Loops](/de/bots/loops).
+</Note>

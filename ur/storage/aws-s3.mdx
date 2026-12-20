@@ -1,0 +1,67 @@
+---
+title: "Amazon S3"
+sidebarTitle: "Amazon S3"
+description: "ایک Amazon S3 بکٹ، صرف اس بکٹ کو استعمال کرنے والا IAM صارف اور اس کی رسائی کلید بنائیں، اور اسے Mexerica سے جوڑیں۔"
+---
+
+Amazon S3 سب سے زیادہ استعمال ہونے والی اسٹوریج سروس ہے۔ اگر آپ کی کمپنی پہلے سے Amazon (AWS) استعمال کرتی ہے تو یہ ایک اچھا انتخاب ہے۔ S3 کے لیے ایپ پتے کی بجائے بکٹ کا **علاقہ** مانگتی ہے۔
+
+<Steps>
+  <Step title="بکٹ بنائیں">
+    1. [AWS کنسول](https://console.aws.amazon.com) میں سائن ان کریں اور **S3** کھولیں۔
+    2. **Create bucket** پر کلک کریں۔
+    3. **AWS Region** کے تحت چنیں کہ فائلیں کہاں رکھنی ہیں، جیسے **US East (N. Virginia) us-east-1**۔ علاقہ کوڈ (`us-east-1`) نوٹ کر لیں۔
+    4. بکٹ کا نام رکھیں، جیسے `team-files-2026` (نام دنیا بھر میں منفرد ہونا چاہیے)۔
+    5. **Block all public access** آن رہنے دیں اور **Create bucket** پر کلک کریں۔
+  </Step>
+  <Step title="صرف اس بکٹ کے لیے اجازت بنائیں">
+    1. **IAM → Policies → Create policy** کھولیں اور **JSON** ٹیب چنیں۔
+    2. نیچے دی گئی پالیسی پیسٹ کریں اور دونوں `Resource` لائنوں میں `team-files-2026` کی جگہ اپنے بکٹ کا نام لکھیں۔
+    3. **Next** پر کلک کریں، اسے `mexerica-files` جیسا نام دیں اور **Create policy** پر کلک کریں۔
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+          "Resource": "arn:aws:s3:::team-files-2026"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+          "Resource": "arn:aws:s3:::team-files-2026/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="صارف اور اس کی رسائی کلید بنائیں">
+    1. **IAM → Users → Create user** میں اسے `mexerica-files` جیسا نام دیں۔ اسے کنسول رسائی نہ دیں۔
+    2. **Permissions options** میں **Attach policies directly** چنیں، `mexerica-files` پالیسی منتخب کریں اور مکمل کریں۔
+    3. صارف کھولیں، **Security credentials → Access keys → Create access key** پر جائیں۔
+    4. **Application running outside AWS** چنیں اور مکمل کریں۔
+    5. اسکرین پر **Access key** اور **Secret access key** **صرف ایک بار** دکھتی ہیں۔ دونوں ابھی کاپی کریں۔
+  </Step>
+  <Step title="Mexerica میں پیسٹ کریں">
+    **میرا اسٹوریج جوڑیں** میں **Amazon S3** چنیں اور نیچے دی گئی جدول کے مطابق فیلڈز پُر کریں۔ پھر **ٹیسٹ اور محفوظ کریں** پر کلک کریں۔
+  </Step>
+</Steps>
+
+## ہر فیلڈ میں کیا لکھنا ہے
+
+| ایپ میں فیلڈ | کیا پیسٹ کریں | مثال |
+| --- | --- | --- |
+| بکٹ کا نام | بکٹ کا نام | `team-files-2026` |
+| علاقہ | بکٹ کا علاقہ کوڈ | `us-east-1` |
+| رسائی کلید | Access key | `AKIA…` |
+| خفیہ رسائی کلید | Secret access key | (جو راز آپ نے کاپی کیا) |
+
+## اگر کچھ غلط ہو جائے
+
+- **بکٹ نہیں ملا:** نام اور علاقہ چیک کریں۔ S3 فہرست میں بکٹ کے برابر اس کا علاقہ دکھتا ہے۔
+- **کلیدیں مسترد:** دونوں کلیدیں دوبارہ کاپی کریں۔ اگر راز کھو گیا ہو تو اسی صارف کے لیے نئی رسائی کلید بنائیں۔
+- **اس بکٹ تک رسائی نہیں:** چیک کریں کہ پالیسی کی دونوں `Resource` لائنوں میں بکٹ کا نام اصل نام سے میل کھاتا ہے۔
+
+[جائزے پر واپس جائیں](/ur/storage/overview)

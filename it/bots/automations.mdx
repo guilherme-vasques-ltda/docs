@@ -1,0 +1,36 @@
+---
+title: "Automazioni e trigger"
+sidebarTitle: "Automazioni e trigger"
+description: "Programma routine ricorrenti, attiva i Bot tramite webhook o eventi degli account collegati e controlla tutto nel calendario di automazione."
+---
+
+Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine programmate o reagire a eventi esterni senza che tu debba scrivere un prompt ogni volta. Gestiscile dalla vista automazioni e controlla le prossime esecuzioni nel **Calendario di automazione**.
+
+## Tipi di trigger
+
+- **Pianificazione:** avvia un Bot nei giorni e negli orari che scegli nel tuo fuso orario (ad esempio, controllare le richieste aperte ogni mattina o riassumere le attività scadute).
+- **Webhook:** risveglia il Bot quando un servizio esterno chiama l'indirizzo univoco del trigger con il segreto generato durante la configurazione (supporta anche notifiche AWS SNS firmate).
+- **Eventi di account collegati:** supporta **5 eventi** dai tuoi account collegati:
+  - **Gmail:** nuova email ricevuta.
+  - **Google Calendar:** evento creato, aggiornato, annullato o in partenza a breve.
+
+## Filtri, ritmo e sicurezza
+
+- **I trigger creati dal Bot partono SPENTI (bozza):** un Bot può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
+- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
+- **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
+- **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
+- **Promemoria semplici:** un promemoria senza Bot pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
+
+## Calendario di automazione
+
+L'icona del calendario nella barra laterale apre il **Calendario di automazione** (viste mese, settimana e giorno), che riunisce:
+
+- esecuzioni passate e future delle automazioni;
+- prossimi controlli di **Loop**;
+- promemoria;
+- voci da **Le mie attività**, quando attivate.
+
+<Note>
+  Per routine che devono girare anche a laptop chiuso, esegui il Bot su una VPS Linux o una Box. Per controlli di verifica singoli programmati dal Bot stesso, vedi [Loop](/it/bots/loops).
+</Note>
