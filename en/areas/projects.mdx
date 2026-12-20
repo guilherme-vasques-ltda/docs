@@ -1,53 +1,39 @@
 ---
-title: "Projetos"
-sidebarTitle: "Projetos"
-description: "Group a system's GitHub repositories, the team instructions and visibility in a Mexerica Project."
+title: "Projects"
+sidebarTitle: "Projects"
+description: "Group GitHub repositories, team instructions, shared project memory, Vault-encrypted private notes, and project-scoped connectors."
 ---
 
-A **Project** gathers the GitHub repositories of a system — each on a branch — together with the team instructions for working on it and who can see it. A task or Bot opened inside the project already knows which repositories to use: the agent clones or updates them on the computer where it runs and follows the project instructions.
+A **Project** groups the GitHub repositories of a system (each on its branch), team instructions, shared notes and decisions, Vault-encrypted private notes, and project-scoped connectors.
 
-## Before you start
+## Creating, editing and limits
 
-- The **Mexerica GitHub App** must be installed on the account or organization that owns the repositories. A team administrator installs it in the team settings.
-- The repository list shows only what the installation reaches. To see others, change the app's access on GitHub.
+- **Desktop:** go to **Tasks → Add project → GitHub project** (or **Projects** in the rail).
+- **Mobile:** go to **Tasks → Projects**.
 
-## Create and edit
-
-- **Desktop:** in **Tasks → Add project → GitHub project**, or through the gear of the project group.
-- **Android and iPhone:** in **Tasks → Projects**.
-
-| Field | Meaning |
+| Field | Limit & behavior |
 | :--- | :--- |
-| Name | Up to 80 characters. Defines the `~/Mexerica/<name>` folder on each computer. The folder is fixed at creation; renaming the project does not change the folder. |
-| GitHub repositories | Up to 20, each on a branch. The branch is validated as git accepts it. |
-| Project instructions | Up to 8,000 characters. Apply to every task and Bot of the project, next to the team instructions. Each repository's `AGENTS.md` still applies. |
-| Who sees it | **Whole team**, **Only me** or **People I choose**. |
+| **Name & folder** | Up to **80 chars**. Maps to `~/Mexerica/<name>` on each computer (the folder is fixed on creation and does not change if renamed). |
+| **GitHub repositories** | Up to **20 repositories** per project, each with its validated branch. |
+| **Project instructions** | Up to **8,000 chars**, layered alongside team instructions and each repo's `AGENTS.md`. |
+| **Visibility** | **Whole team**, **Only me**, or **People I choose**. |
 
-Whoever created the project, or an administrator who can see it, can change or delete it. Deleting a project does not delete tasks, Bots or clones already downloaded.
+## Project memory, Private Notes (Vault) and Connectors
 
-## Work in the project
-
-- **New task:** on Desktop, the group's **+** opens a task in the project. When it runs on this computer, the working folder is `~/Mexerica/<project>`. On mobile, use **New task in this project**.
-- On the first message the agent checks each repository: clones what is missing on the project branch and fetches updates for what already exists, without touching local changes. If access to a repository is missing, it says which one and never switches accounts.
-- **Bots:** in the Bot menu, **Project** puts the Bot in or out of a project. A Bot that other people talk to (channel, guests or open to team replies) only joins a project the whole team can see.
-- **Sidebar:** each project becomes a group at the top of **Tasks**, with the open tasks in it.
+- **Shared project memory:** stores up to **24 notes** (max 800 chars each) and **24 decisions** (max 500 chars each) with hybrid search. Plaintext credentials are automatically rejected.
+- **Private Notes (“Only me”):** end-to-end encrypted with **AES-256-GCM (`A256GCM`)** via [Vault](/en/areas/vault) — the server never reads or indexes them. Requires a Vault-enrolled computer.
+- **Project connectors:** supported toolkits (such as **Sentry** and **PostHog**) can be scoped directly to a project (`organization`, `region`, `projectId`).
+- **Projects Area:** personal visual grouping visible only to you — up to **50 groups** (80-char names) and **2,000 placed items**; ungrouped items appear under **Unsorted**.
 
 ## From the CLI
 
 ```bash
-mexerica projects                        # lists the projects you can see
-mexerica projects "Loja Bling"           # shows folder, repositories, branches and instructions
-mexerica exec --project "Loja Bling" "Rode os testes da API"
+mexerica projects                        # list visible projects
+mexerica projects "Store API"            # show folder, repos, branches, and instructions
+mexerica exec --project "Store API" "Run API tests"
 ```
 
-`--project` applies only to a new task. The name or id is looked up among the projects you can see.
+## Privacy
 
-## Privacy and data
-
-- Repository names, branches and instructions enter the agent context of tasks and Bots in the project. Do not put secrets in the instructions.
-- The GitHub token is not stored in the project: the agent requests a short-lived token from the server through the usual path.
-- Deleting the team removes its projects. Deleting an account removes private projects and those created only by it; the team's projects remain, without the author.
-
-<Note>
-  Projects depend on the server announcing the feature. On an older server all of this stays hidden and tasks work as before.
-</Note>
+- Never put secrets into instructions or shared project memory — use [Vault](/en/areas/vault) or **Private Notes (“Only me”)**.
+- Deleting a project keeps existing tasks, Bots, and local clones untouched.

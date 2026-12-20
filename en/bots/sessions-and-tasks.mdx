@@ -1,47 +1,36 @@
 ---
-title: "Sessions, tasks & inbox"
-sidebarTitle: "Sessions, tasks & inbox"
-description: "How direct Bot chats, team channels, delegated background tasks, and the Inbox work together in Mexerica."
+title: "Chats, tasks and Inbox"
+sidebarTitle: "Chats, tasks & Inbox"
+description: "Work with Bot chats, group channels, forks, task plans, shared tasks, Incognito, context pruning, and the Inbox."
 ---
 
-Day to day, you work across three sidebar sections in Mexerica: **Bots**, **Tasks**, and **Inbox**.
+Day to day, you work across three main rail tabs: **Bots**, **Tasks**, and **Inbox**.
 
-## Direct chat and team channels
+## Private chats, groups and converting
 
-- **Direct Bot chat:** your one-on-one conversation with a Bot. Decisions made there remain part of its ongoing history and can update its standing instructions.
-- **Team channels and groups:** bring multiple teammates and Bots into the same room. A human message can wake Bots in the channel; when a Bot posts, other Bots wait until that turn finishes before waking.
-- **Live steering:** sending a message while a Bot is mid-turn queues or steers the active work.
+- **Private Bot chat:** direct ongoing conversation between you and one Bot.
+- **Channels and Bot groups:** bring teammates and multiple Bots together — everyone sees each message and decides whether to reply, with targeted **Reply**, mentions, **Bot templates**, and **External Bots** (private groups only, directed text only).
+- **Convert between Bot and Task:** from the conversation menu you can switch between Bot and Task, follow/unfollow, rename, change avatar, copy link, or **Archive** (browsable under **Archived**).
+- **Incognito:** open an [end-to-end encrypted private chat](/en/bots/incognito) outside history with zero tools.
 
-## Standalone and delegated tasks
+## Tasks, Fork, Plans and Sharing
 
-A **Task** is an isolated conversation focused on one deliverable:
+- **Standalone and delegated tasks:** start one via **New task** or let Berga / another Bot spawn a background child task that reports back when done.
+- **Fork (`/fork`):** use the conversation menu or `/fork` to branch a Bot/task (or **fork into an isolated worktree**) without altering the original thread.
+- **Task plan:** when a Bot proposes a step-by-step plan, you can **Approve**, **Approve step**, **Request changes**, **Pause**, **Resume**, or **Cancel plan**. Anyone who can read the task sees the plan; approving does not trigger a Bot by itself.
+- **Add people:** share a task with **Owner**, **Can view** (read-only), or **Can reply**. Replying on a task bound to your computer requires computer access permission first.
+- **Shared tasks (1:1):** dedicated rail area to assign direct tasks between two teammates (**For me**, **Assigned by me**, **Closed**), visible only to the assigner and assignee.
 
-1. **Standalone task:** created manually via **New task** on any online runtime.
-2. **Child (delegated) task:** created by a Bot when you ask for background work or a sub-agent. It appears nested under the parent Bot and inherits its connections and permission mode.
-3. **Automation or CLI task:** triggered by a schedule, webhook, or command-line workflow.
+## Context usage and automatic pruning
 
-In the task list, status indicators show whether work is **running**, **paused**, **errored**, or **waiting on you**. Use **Stop** to interrupt a turn, **Archive** to clear finished rows, and send a new message anytime to resume a stopped or archived task.
+- When the engine reports idle state, the context bar shows **`{percent}% context used`**.
+- **Automatic pruning:** once conversation history passes **96 KB**, older tool outputs are trimmed automatically (keeping the **2 most recent steps** intact) so long sessions stay responsive.
 
-When a child task finishes, gets blocked, or is ready for review, it reports back to its parent Bot, which wakes up and summarizes the outcome for you.
+## What goes into Inbox
 
-## What appears in the Inbox
+**Inbox** holds only items waiting on you (**Needs your reply**, **Waiting for you**, **Needs a look**, and **Mentions**):
 
-The **Inbox** collects only items that require your action to unblock work:
-
-- Open questions from Bots or tasks.
-- Approval prompts before sensitive or destructive actions.
-- Mentions in shared team channels.
-- Teammate requests to use your connected computer.
-
-<Note>
-  Completed tasks do not create Inbox items. You see those through system notifications and the parent Bot summary in chat. On Desktop, failed tasks appear under **Needs a look** in the [Inbox](/en/bots/inbox).
-</Note>
-
-From the Inbox you can **reply**, **approve or deny**, **dismiss**, or **snooze** an item (**1 hour**, **tomorrow at 9 AM**, or **Monday at 9 AM**). Replying wakes the waiting Bot immediately.
-
-## Learn more
-
-- [Tasks](/en/bots/tasks): create, follow, and organize tasks.
-- [Inbox](/en/bots/inbox): answer questions, approve actions, and snooze items.
-- [Voice](/en/bots/voice): dictate messages to your Bots.
-- [Connect your AI](/en/bots/connect-ai): connect your subscription or an API key to your Bots' runtimes.
+- **Decision & tool approval cards:** **Approve once**, **Deny**, **Choose**, or **Dismiss**.
+- **Save secret to Vault:** when a Bot requests a credential, the card encrypts and stores it directly in [Vault](/en/areas/vault) on your device — the value **never appears in chat or to the AI**.
+- **Mentions and computer-access requests.**
+- **Snooze:** snooze any item for **1 hour**, **Tomorrow, 9:00**, or **Next Monday, 9:00**. Answering immediately wakes the waiting Bot.

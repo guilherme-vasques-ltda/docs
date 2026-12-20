@@ -1,0 +1,59 @@
+---
+title: "Motores y computadoras"
+sidebarTitle: "Motores y computadoras"
+description: "Elegí dónde corre un Bot (tu computadora, un servidor propio o una Box) y qué motor de IA ejecuta sus turnos."
+---
+
+En Mexerica, **computadora** y **motor** son dos cosas distintas:
+
+- **Computadora** es la máquina donde viven los archivos y corren los comandos: tu Mac, Windows o Linux, un servidor propio o una **Box** en la nube.
+- **Motor** es la herramienta de IA instalada en esa máquina (Claude Code, Codex y otros) que ejecuta los turnos del Bot. En la app aparece como **Motor para este Bot** y en **Motores**.
+
+## Motores compatibles
+
+Mexerica usa adaptadores que corren con la cuenta o credenciales que ya tenés en el proveedor elegido:
+
+| Motor | Cómo corre |
+| :--- | :--- |
+| **Claude Code** | Corre mediante un adaptador ACP usando tu propia cuenta de Claude. |
+| **Codex** | Corre mediante un adaptador ACP usando tu propia cuenta de ChatGPT/OpenAI. |
+| **OpenCode** | Compatible en local o dentro de las imágenes oficiales. |
+| **Grok Build** | Compatible en local o dentro de las imágenes oficiales. |
+| **Antigravity** | Compatible en local o dentro de las imágenes oficiales. |
+| **Hermes** | Disponible en las imágenes oficiales del proyecto. |
+
+Dentro de una conversación elegís el **modelo** y el **esfuerzo** que ofrece el motor activo. En **Conectá tu IA** vinculás proveedores con tu propia clave; el mismo proveedor puede tener varios perfiles numerados, y un Bot inactivo puede cambiar de perfil sin perder el historial.
+
+### Modelo predeterminado para nuevos Bots
+
+Debajo de la lista en **Conectá tu IA**, el bloque **Modelo predeterminado para nuevos Bots** define con qué conexión y modelo arranca un Bot nuevo cuando nadie elige uno. Aplica a todo el equipo.
+
+- Elegí una opción **Conexión · Modelo** o **Sin predeterminado**.
+- Solo un administrador del equipo puede cambiarlo; los demás miembros ven el valor elegido.
+- El valor predeterminado aplica cuando se crea el Bot nuevo en esa conexión. Después cambiás el modelo en el chat como siempre.
+
+## Imágenes oficiales para servidor
+
+Las imágenes multi-arquitectura (`linux/amd64` y `linux/arm64`) para servidores y contenedores se publican en GitHub Container Registry:
+
+```text
+ghcr.io/guilherme-vasques-ltda/mexerica-runtime
+```
+
+Las variantes publicadas incluyen `claude-code`, `codex`, `grok`, `antigravity`, `opencode`, `hermes` y `dsh`.
+
+## Computadora local, servidor propio y Box
+
+- **Computadora local:** ideal para trabajar en repositorios que ya están en tu máquina. Si la computadora se suspende o se apaga, el turno se pausa hasta que vuelva.
+- **Servidor propio:** mantiene el motor disponible todo el día para tareas largas, automatizaciones programadas y seguimiento desde el celular.
+- **Box:** una computadora Linux en la nube con escritorio propio que corre Bots y tareas las 24 horas mientras tu notebook está cerrada. Cada Box comparte su escritorio con quienes tienen acceso; una Box en pausa no consume recursos del equipo.
+
+## Mover entre computadoras o motores
+
+Podés mover una conversación de una computadora o motor a otro. El historial viaja con ella; los archivos de la carpeta de trabajo de la máquina anterior pueden quedar allá.
+
+Cuando un motor se queda sin cuota, queda offline o falla un turno, sus conversaciones pueden pasar al motor alternativo elegido en configuración y luego a su respaldo. El historial siempre viaja; los archivos en la carpeta de trabajo quedan donde estaban.
+
+<Tip>
+  Si el equipo no tiene ninguna computadora conectada al crear un Bot, la app te avisa que conectes un motor online antes de empezar.
+</Tip>

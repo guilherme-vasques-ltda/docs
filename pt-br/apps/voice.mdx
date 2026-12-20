@@ -1,0 +1,50 @@
+---
+title: "Voz: ditado, Ao vivo e transcrição"
+sidebarTitle: "Voz"
+description: "Dite mensagens, converse por voz ao vivo com o Berga ou seus Bots e transcreva áudios e vídeos recebidos com Mamute ou Deepgram."
+---
+
+O Mexerica reúne **ditado**, **leitura em voz alta (TTS)**, **voz ao vivo** e **transcrição de áudios e vídeos recebidos** em **Configurações → Voz**.
+
+<Note>
+  No **Mexerica Cloud**, a voz vem ligada. Num **servidor próprio**, os recursos de voz (ditado, leitura em voz alta, modo **Ao vivo**, **Gemini Live** e ações do Berga por voz) vêm desligados até o administrador ligar. Na tela **Configurações → Voz** aparecem só as opções que o seu servidor oferece.
+</Note>
+
+## Ditado e leitura em voz alta (chave própria)
+
+Quando habilitados no servidor, você pode conectar suas próprias chaves de API para falar com os Bots e ouvir respostas:
+
+- **Fala para texto (ditado):** em **Configurações → Voz → Ditado**, o bloco **Quem transforma sua fala em texto** lista **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** e **Muse (Meta)**, conforme o que o servidor oferece. Cada provedor mostra o estado (**Incluso**, **Pago no provedor, com a sua chave** ou **Precisa conectar**) e uma frase sobre o que ele faz com o áudio. O Mexerica não guarda o áudio no servidor.
+  - **Deepgram:** usa a mesma chave salva em transcrição de áudios e vídeos; uma chave serve aos dois.
+  - **ElevenLabs:** usa a chave da ElevenLabs salva em Voz. A ElevenLabs pode guardar o áudio e o texto conforme os termos dela.
+  - **Muse (Meta):** use uma chave da Meta (**Obter uma chave da Meta**). Antes do primeiro uso, você lê e aceita um aviso: seu áudio vai para a Meta, que pode guardá-lo sem prazo definido, e, se a chave veio de uma assinatura de programação da Meta, ela pode usar seus dados para treino. Cada gravação com o Muse vai até 10 minutos.
+- **Texto para fala (TTS):** suporte a **ElevenLabs**, **Google** e **xAI (Grok)** (o TTS da OpenAI fica desativado por padrão).
+- **Ferramentas ElevenLabs:** quando conectadas, permitem gerar áudio diretamente em tarefas autorizadas.
+
+## Ao vivo e Berga por voz
+
+- **Ao vivo:** conversa contínua por voz com baixa latência (incluindo **Gemini Live**, quando habilitado no servidor e após aceitar os termos do provedor).
+- **Berga por voz:** permite consultar o andamento das tarefas (leitura rápida sem expor IDs ou dados sensíveis) e, quando o servidor habilita ações por voz, delegar tarefas mediante **confirmação falada** (veja [Antes de dirigir](/pt-br/apps/carplay)).
+- **Sessão de voz sem olhar a tela:** janela pré-autorizada de **15, 30 ou 60 minutos** (até 12 Bots, exige ter entrado na conta há pouco tempo) para acompanhar e coordenar o Berga por voz.
+
+## Uso, custo e teto mensal
+
+No Desktop, em **Configurações → Voz**, o cartão **Uso e custo do mês** mostra quanto você usou neste mês **com as suas próprias chaves**: minutos de ditado, caracteres lidos em voz alta, minutos de conversa ao vivo, minutos transcritos e usos das ferramentas de áudio. Ao lado aparece um custo aproximado (≈), em dólar, pelos preços públicos dos provedores e com a data em que foram conferidos. É uma estimativa: a fatura do seu provedor é a que vale. Quando o provedor não publica preço por uso, aparece **Sem estimativa**.
+
+- **Teto mensal (opcional):** em **Teto mensal**, escolha um valor ou deixe **Sem teto**, que é o padrão. A partir de 80% do teto, a tela avisa. Quando o teto é atingido, a leitura em voz alta, o ditado com a sua chave, as prévias de voz e novas conversas **Ao vivo** param até o mês seguinte. As ferramentas de áudio dos Bots e a transcrição de áudios e vídeos não param: elas só entram na estimativa.
+- **O teto ajuda, mas não garante:** a conta usa estimativas, e o gasto real pode passar um pouco do valor escolhido.
+- **Calculadora:** mostra quanto daria por mês se você usar certa quantidade, pelo mesmo preço de lista. A conta é feita no seu computador, sem gastar nada.
+- **Por Bot:** nos ajustes de um Bot, só quem criou o Bot vê **Uso de voz neste mês**.
+- **O que não entra:** o uso incluso pelo servidor (o plano da equipe) não conta aqui. O administrador do servidor pode desligar esta tela, e servidores com versão antiga não mostram o custo.
+
+## Transcrição de mídia (Mamute e Deepgram)
+
+A transcrição transforma em texto os áudios e vídeos que um Bot recebe (como mensagens de voz no **WhatsApp**), salvando o resultado junto da mensagem, e também pode ser ligada como ferramenta de transcrição por Bot (desligada por padrão).
+
+- **Mamute (provedor padrão):** pode usar os minutos incluídos pelo servidor ou a sua própria chave de acesso.
+- **Deepgram:** disponível mediante sua própria chave da Deepgram; guarda o áudio apenas durante a transcrição e o Mexerica pede que não seja usado para melhorar o serviço.
+- **Pela CLI:** use `mexerica transcription status` para ver o que o servidor oferece e seus minutos no mês, e `mexerica transcription key set | test | remove` para gerenciar sua chave própria (a CLI não envia arquivos locais para transcrição).
+
+<Note>
+  **Privacidade da Mamute:** a Mamute guarda o áudio e o texto por **7 dias** e apaga sozinha; não há como apagar antes desse prazo.
+</Note>

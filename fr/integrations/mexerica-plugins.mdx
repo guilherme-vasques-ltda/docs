@@ -1,0 +1,53 @@
+---
+title: "Connecteurs : Plugins Mexerica et MCP"
+sidebarTitle: "Connecteurs et Plugins Mexerica"
+description: "Connectez vos services via le catalogue Plugins Mexerica ou enregistrez vos propres serveurs MCP, avec un accès contrôlé Bot par Bot."
+---
+
+Pour permettre aux Bots d'utiliser les outils de l'entreprise sans disperser de clés API sur les ordinateurs de chacun, Mexerica regroupe les intégrations dans **Connecteurs**, avec deux voies : **Plugins Mexerica** et les serveurs **MCP** personnalisés. Ouvrez **Connecteurs** depuis la barre latérale ou les réglages de l'équipe.
+
+## Plugins Mexerica
+
+Le catalogue **Plugins Mexerica** rassemble des connecteurs gérés pour les outils d'ingénierie, produit et opérations — comme **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, les fournisseurs cloud, les bases de données et les comptes **Google** (Gmail et Agenda).
+
+### Connecter un service
+
+<Steps>
+  <Step title="Ouvrir Connecteurs">
+    Choisissez la portée : l'équipe (la connexion est disponible pour les Bots que vous autorisez) ou votre espace personnel (vous seul l'utilisez).
+  </Step>
+  <Step title="Choisir le service et autoriser">
+    Connectez-vous avec le compte du service ou saisissez la clé API demandée. Le service affiche les autorisations accordées ; lisez-les avant de confirmer.
+  </Step>
+  <Step title="Nommer la connexion">
+    Utilisez un nom court qui identifie le compte ou l'organisation, comme « Boutique Bling » ou « GitHub Entreprise ». Vous pouvez garder plusieurs connexions vers le même service, chacune avec son propre nom et ses propres droits.
+  </Step>
+  <Step title="Autoriser des Bots">
+    Choisissez exactement quels Bots peuvent utiliser cette connexion. Un nouveau Bot démarre sans aucun accès.
+  </Step>
+</Steps>
+
+### Ce que vous contrôlez
+
+- **Accès par Bot :** seuls les Bots autorisés voient les outils de cette connexion. Vous pouvez modifier l'autorisation à tout moment.
+- **Équipe vs personnel :** les connexions d'équipe restent dans le périmètre de l'équipe ; les connexions personnelles restent dans votre espace et ne sont visibles par personne d'autre.
+- **Autorisations du service :** ce qu'un Bot peut faire correspond à ce que le compte a autorisé auprès du service. Appliquez le principe du moindre privilège : choisissez des comptes et des droits adaptés au travail.
+- **Révoquer ou supprimer :** supprimer une connexion efface les identifiants stockés dans Mexerica et coupe l'accès des Bots. Pour invalider l'accès chez le service lui-même, révoquez-le aussi dans les réglages du service.
+
+<Tip>
+  Donnez au Bot produit l'accès uniquement à Linear et Notion, et au Bot ingénierie uniquement aux dépôts et outils de code dont il a réellement besoin.
+</Tip>
+
+## Serveurs MCP
+
+Lorsque l'équipe utilise un outil interne ou un service hors catalogue, enregistrez n'importe quel serveur **MCP (Model Context Protocol)** dans **Connecteurs** :
+
+1. Saisissez l'adresse distante ou la commande locale du serveur, ainsi que les en-têtes ou identifiants requis.
+2. Choisissez la portée : équipe ou personnel.
+3. Autorisez exactement quels Bots peuvent appeler les outils exposés par ce serveur.
+
+Le serveur peut exiger ses propres identifiants ; ils sont stockés dans Mexerica et n'apparaissent jamais dans la conversation ni dans les instructions du Bot.
+
+<Note>
+  Le catalogue et les connecteurs disponibles dépendent du serveur. Dans une installation auto-hébergée, l'opérateur choisit quelles connexions et quels fournisseurs activer.
+</Note>

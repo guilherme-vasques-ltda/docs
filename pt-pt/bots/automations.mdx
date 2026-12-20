@@ -1,0 +1,36 @@
+---
+title: "Automações e gatilhos"
+sidebarTitle: "Automações e gatilhos"
+description: "Agende rotinas recorrentes, ative Bots via webhooks ou eventos de contas ligadas e acompanhe tudo no calendário de automações."
+---
+
+As **Automações** (**gatilhos**) permitem que um Bot execute rotinas agendadas ou reaja a eventos externos sem ter de escrever um prompt de cada vez. Gira-as na vista de automações e veja as próximas execuções no **Calendário de automações**.
+
+## Tipos de gatilho
+
+- **Agendamento:** corre um Bot nos dias e horas escolhidos no seu fuso horário (por exemplo, rever itens em aberto todas as manhãs ou resumir tarefas em atraso).
+- **Webhook:** acorda o Bot quando um serviço externo chama o endereço único do gatilho com o segredo gerado na configuração (também suporta notificações AWS SNS assinadas).
+- **Eventos de contas ligadas:** suporta **5 eventos** das suas contas ligadas:
+  - **Gmail:** novo email recebido.
+  - **Google Calendar:** evento criado, atualizado, cancelado ou prestes a começar.
+
+## Filtros, ritmo e segurança
+
+- **Gatilhos criados por Bots começam DESLIGADOS (rascunho):** um Bot pode preparar um rascunho, mas **nunca o pode ativar sozinho** — um humano tem sempre de rever e ligar.
+- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro.
+- **Controlo de ritmo:** quando chegam muitos eventos ao mesmo tempo, o Mexerica agrupa rajadas até **20 entregas** no intervalo mínimo configurado e retém temporariamente o excesso.
+- **Filtros, validade e deduplicação:** na configuração do gatilho, pode filtrar eventos por remetente ou conteúdo, ignorar duplicados, definir data de expiração e escolher que credenciais o Bot pode usar ao correr.
+- **Lembretes simples:** um lembrete sem Bot apenas publica o texto à hora marcada sem chamar um modelo de IA.
+
+## Calendário de automações
+
+O ícone de calendário na barra lateral abre o **Calendário de automações** (vistas de mês, semana e dia), juntando:
+
+- execuções passadas e futuras de automações;
+- próximas verificações de **Loops**;
+- lembretes;
+- itens de **As minhas tarefas** quando ativado.
+
+<Note>
+  Para rotinas que precisam de correr mesmo com o portátil fechado, corra o Bot numa VPS Linux ou numa Box. Para verificações únicas de seguimento agendadas pelo próprio Bot, veja [Loops](/pt-pt/bots/loops).
+</Note>

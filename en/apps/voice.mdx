@@ -1,0 +1,40 @@
+---
+title: "Voice, Live and Mamute"
+sidebarTitle: "Voice & Mamute"
+description: "Dictate messages, hold live voice conversations with Berga or your Bots, and transcribe received audio and video with Mamute or Deepgram."
+---
+
+Mexerica brings together **dictation**, **text-to-speech (TTS)**, **live voice**, and **transcription of received audio and video** under **Settings → Voice**.
+
+<Note>
+  On **Mexerica Cloud**, voice is on. On a **self-hosted server**, voice features (dictation, text-to-speech, **Live** voice, **Gemini Live**, and spoken Berga actions) stay off until the administrator turns them on. Under **Settings → Voice**, you only see the options your server offers.
+</Note>
+
+## Dictation and Text-to-Speech (your own key)
+
+When enabled on the server, bring your own API keys to speak to your Bots and listen to replies:
+
+- **Speech-to-text (dictation):** under **Settings → Voice → Dictation**, the **Who turns your speech into text** block lists **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, and **Muse (Meta)**, depending on what the server offers. Each provider shows its state (**Included**, **Paid to the provider, with your key**, or **Needs connecting**) and one sentence on what it does with the audio. Mexerica does not keep the audio on the server.
+  - **Deepgram:** uses the same key saved for audio and video transcription; one key serves both.
+  - **ElevenLabs:** uses the ElevenLabs key saved in Voice. ElevenLabs may keep the audio and the text under its own terms.
+  - **Muse (Meta):** use a Meta key (**Get a Meta key**). Before the first use, you read and accept a notice: your audio goes to Meta, which may keep it with no set time limit, and, if your key came from a Meta coding subscription, Meta may use your data for training. Each Muse recording can be up to 10 minutes.
+- **Text-to-speech (TTS):** supports **ElevenLabs**, **Google**, and **xAI (Grok)** (OpenAI TTS is disabled by default).
+- **ElevenLabs tools:** when connected, authorized tasks can generate audio directly.
+
+## Live voice and Berga by voice
+
+- **Live:** continuous low-latency voice conversation (including **Gemini Live**, when enabled on the server and after accepting the provider terms).
+- **Berga by voice:** check status on your tasks (read-only overview omitting sensitive IDs and titles) and, when spoken actions are enabled on the server, delegate work with **spoken confirmation** (see [Before you drive](/en/apps/carplay)).
+- **Hands-free voice window:** pre-authorized **15, 30, or 60-minute** session (up to 12 Bots, requires recent sign-in) for coordinating Berga by voice without looking at the screen.
+
+## Media transcription (Mamute and Deepgram)
+
+Transcription turns audio and video received by a Bot (such as **WhatsApp** voice notes) into text alongside the message, and can also be turned on as a per-Bot transcription tool (off by default).
+
+- **Mamute (standard provider):** can use the minutes included by the server or your own access key.
+- **Deepgram:** available with your own Deepgram key; keeps audio only while transcribing, and Mexerica asks it not to use your audio to improve its service.
+- **From the CLI:** run `mexerica transcription status` to inspect what the server offers and your monthly minutes, and `mexerica transcription key set | test | remove` to manage your own key (the CLI does not transcribe local files directly).
+
+<Note>
+  **Mamute privacy:** Mamute keeps the audio and the text for **7 days** and deletes them automatically; they cannot be deleted sooner.
+</Note>

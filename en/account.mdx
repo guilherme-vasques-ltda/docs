@@ -1,41 +1,27 @@
 ---
 title: "Account and sign-in"
 sidebarTitle: "Account and sign-in"
-description: "Sign in to Mexerica with an email code or Google, manage signed-in devices, and protect your account with two-step verification and passkeys."
+description: "Sign in to Mexerica on your own server, use several accounts on one computer, and connect or remove a sign-in method."
 ---
 
-Your Mexerica account gives you access to your teams, Bots, and connectors on Desktop, mobile, web, and the CLI.
+This page covers a few account how-tos. For sign-in methods, two-factor authentication, passkeys, and signed-in devices, see [Security and permissions](/en/security/overview).
 
-## Sign in
-
-On the sign-in screen, choose one of these options:
-
-- **Continue with email:** enter your email and type the 6-digit code that arrives in your inbox. If the code does not arrive, use **Resend code**.
-- **Continue with Google:** opens Google's sign-in page in your system browser. Provider buttons appear only when the server offers that sign-in.
-
-<Note>
-  Google sign-in does not work on a self-hosted server, because it goes through a hosted web page that your own backend does not have. Use the email code instead.
-</Note>
-
-### Use your own server
+## Use your own server
 
 By default, the apps connect to the Mexerica server (`https://api.mexerica.app`). To use your own server, set its address on the sign-in screen before you sign in:
 
 - **Desktop and iOS:** click **Self-hosted? Set API endpoint**.
 - **Android:** use **Server settings** on the welcome screen.
 
-See how to run the server in [Self-hosting](/en/hosting/self-host).
+Google sign-in does not work on your own server, because it goes through a hosted web page that server does not have. Use the email code instead. See how to run the server in [Self-hosting](/en/hosting/self-host).
 
-### Several accounts on one computer
+## Several accounts on one computer
 
 On Desktop, use **Add account** in the account menu in the sidebar to sign in with another account. You stay signed in to the others and can switch back any time.
 
-## Sign-in methods
+## Connect or remove a sign-in method
 
-In **Settings** > **Privacy and security** > **Security**, the **Sign-in methods** block shows every way you can sign in to your account:
-
-- **Email code:** always available. The code is sent to the account's email.
-- Each sign-in method the server offers, such as Google, Apple, or an OIDC provider, marked **Connected** or **Not connected**.
+In **Settings** > **Privacy and security** > **Security**, the **Sign-in methods** block shows the email code and each sign-in method the server offers, marked **Connected** or **Not connected**.
 
 ### Connect a sign-in method
 
@@ -60,43 +46,3 @@ Open the menu next to a connected sign-in method (**More for**, followed by its 
 - Removing a sign-in method needs a recent sign-in. If you signed in more than 10 minutes ago, the app asks you to sign out and sign in again.
 - The server does not let you remove the last way you have to sign in to the account.
 - For Apple and OIDC, **Remove** appears only when the server allows removing those sign-in methods.
-
-## Signed-in devices
-
-Every sign-in starts a session on the server. A session expires after 14 days without use or 30 days after sign-in, whichever comes first.
-
-In **Settings** > **Privacy and security** > **Signed-in devices**, you see where your account is signed in, with **This device** marking the current one. Use **Sign out** to sign one device out, or **Sign out all other devices** to sign out everything except the current device.
-
-When someone signs in to your account from an IP address your sessions have not used before, Mexerica sends an alert email with the time, the IP, and an approximate location.
-
-## Two-step verification
-
-Two-step verification is optional and set per account. When it is on, every sign-in also asks for a code from your authenticator app or a recovery code.
-
-<Steps>
-  <Step title="Turn it on">
-    Open **Settings** > **Privacy and security** > **Security** and turn on the **Two-step verification** switch. For your security, this needs a sign-in from the last 10 minutes.
-  </Step>
-
-  <Step title="Scan the QR code">
-    Scan the QR code with an authenticator app such as 1Password, Google Authenticator, or Authy. If you cannot scan it, enter the key shown instead.
-  </Step>
-
-  <Step title="Confirm the code">
-    Enter the 6-digit code your authenticator app shows and click **Turn on**.
-  </Step>
-
-  <Step title="Save your recovery codes">
-    Mexerica shows 10 recovery codes only once. Each code signs you in once if you lose your authenticator. Store them and click **I saved them**.
-  </Step>
-</Steps>
-
-If the server cannot store the authenticator secret, the **Two-step verification** switch is disabled and the app shows "Two-factor authentication is not available on this server. Tell whoever manages it.". On a server that does not have this feature yet, the app shows "Two-factor authentication isn't available on this server yet.". In your authenticator app, the account is named Mexerica (`Mexerica:<your email>`), and accounts set up earlier keep their old name and keep working.
-
-With two-step verification on, some sensitive actions need a recent sign-in or code, such as connecting a credential or tool, creating a CLI token, changing a member's role, and deleting a team or the account.
-
-If you lose both your authenticator and your recovery codes, contact support.
-
-### Passkeys
-
-After you turn on two-step verification, you can add passkeys in the **Passkeys** block of **Settings** > **Privacy and security** > **Security**, with **Add a passkey**. You then confirm sign-in with Touch ID, Windows Hello, or a security key instead of typing a code.

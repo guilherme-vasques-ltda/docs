@@ -53,3 +53,13 @@ Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/sett
 
 ### Resources
 - [Mintlify documentation](https://mintlify.com/docs)
+
+## Languages & Translations
+
+Every documentation page is maintained in:
+
+- **Enabled in `docs.json` (12 Mintlify-supported languages):** `pt-BR` (`pt-br/`), `en` (`en/`), `hi` (`hi/`), `pt-PT` (`pt-pt/`), `fr` (`fr/`), `it` (`it/`), `bn` (`bn/`), `ru` (`ru/`), `es-AR` (`es-ar/`), `de` (`de/`), `pl` (`pl/`), `uk` (`uk/`).
+- **Translated on disk, awaiting Mintlify support (2 languages):** `ur/` (Urdu) and `gn/` (Guarani). Mintlify's `docs.json` schema does not yet accept `ur` or `gn`, so they are kept out of `docs.json` to keep validation green.
+
+When adding or updating a page, translate it into all languages using simple, natural native language, keep AI/product glossary terms (`Skills`, `MCP`, `API`, `CLI`, `prompt`, `token`, `webhook`, `OAuth`, `SDK`, `URL`, `Bot`, `Berga`, `Mexerica`, and model/brand names) untranslated, and locale-prefix all internal links. See [`AGENTS.md`](AGENTS.md) for the full checklist.
+

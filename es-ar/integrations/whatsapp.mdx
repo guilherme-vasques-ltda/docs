@@ -1,0 +1,35 @@
+---
+title: "WhatsApp por Bot"
+sidebarTitle: "WhatsApp"
+description: "Conectá un número de WhatsApp dedicado a un Bot con valores seguros, aprobación antes de enviar y límites de ritmo."
+---
+
+Mexerica te permite conectar un número de **WhatsApp** directo a un Bot usando el puente de WhatsApp (instalado a demanda desde **Plugins** en Desktop o alojado en el servidor).
+
+<Warning>
+  Esta conexión usa WhatsApp Web mediante un cliente no oficial — **no** es un producto oficial de WhatsApp. WhatsApp puede limitar o bloquear el número. Usá siempre un **número dedicado** que puedas perder y revisá el aviso de riesgo antes de vincular.
+</Warning>
+
+## Dónde corre la conexión
+
+- **En la computadora del Bot (predeterminado en Desktop):** se instala desde **Plugins**. La sesión y bandeja de WhatsApp quedan **locales y selladas** en tu computadora; el servidor solo recibe avisos mínimos con un identificador anonimizado.
+- **En el servidor:** corre junto al servidor, que guarda la sesión cifrada.
+
+## Vinculación y valores conservadores
+
+Vinculá con **código QR** o **código de emparejamiento**. Cada Bot arranca con ajustes cuidadosos:
+
+- **Cuándo despierta el Bot:** **Solo cuando se le pide en el chat** (predeterminado), **Con cada mensaje nuevo** o **Cada cierto intervalo** (15 a 1.440 min, predeterminado 60 min).
+- **Qué puede hacer:** **Solo leer** (predeterminado), **Responder en chats directos** o **Responder en chats directos y grupos**.
+- **Envío:** **Preguntar antes de enviar** (predeterminado, espera tu OK en la Bandeja) o **Enviar solo**.
+- **Retención de la bandeja:** 7, **30 (predeterminado)** o 90 días. Mensajes viejos importados del teléfono solo se muestran si activás lectura de historial.
+- **Transcripción de audio y video:** si está activa, se transcriben y guardan sellados junto al mensaje.
+
+## Límites de respuesta
+
+Para que los mensajes sean naturales y evitar bloqueos, Mexerica aplica límites configurables:
+
+- **Espera tras el último mensaje del contacto:** 0–600 s (**predeterminado: 20 s**).
+- **Mensajes por minuto:** 1–20 (**predeterminado: 3**).
+- **Pausa entre respuestas en el mismo chat:** 0–3.600 s (**predeterminado: 30 s**).
+- **Pausa entre respuestas en cualquier chat:** 0–600 s (**predeterminado: 10 s**).
