@@ -36,8 +36,22 @@ Mexerica layers security clearly so you keep direct control over credentials, co
 ## Privacy, telemetry and deletion
 
 - **Privacy (`Settings → Privacy`):** **“Send crash reports and usage data”**, **OFF by default (opt-in)**, and **Broadcast mode**, which hides emails, IP addresses, keys, tokens, and money amounts on screen while you share your screen (see [Desktop](/en/apps/desktop)).
-- **In-chat problem reporting:** automatically redacts obvious secrets and personal identifiers before displaying the draft card.
 - **Export:** admins can export team data as a ZIP (excluding credentials, live sessions, and files). See the [privacy policy](https://www.mexerica.app/privacy).
+
+### Personal data in error and support reports
+
+Before a crash report, error report, diagnostic event or support report leaves Desktop or the server, Mexerica removes:
+
+- your name in folder paths;
+- e-mail addresses;
+- user names and passwords inside links;
+- sensitive link parameters such as `token`, `key`, `secret`, `password`, `code`, `signature` and similar;
+- security headers such as `Authorization`, `Cookie` and `Set-Cookie`;
+- well-known key and token formats.
+
+Page-view diagnostics never carry the title of a conversation, document or sheet.
+
+This is always on and needs no setting. It does not depend on **“Send crash reports and usage data”**, which is in **Settings → Privacy** and is off by default. On the support report send card, the app says: **“This is exactly what will be sent. Your name in folders, passwords in links and keys were already removed.”** On older servers, the card keeps the older cleaning and shows no such line.
 
 ### Account deletion
 
