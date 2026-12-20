@@ -1,0 +1,34 @@
+---
+title: "Loops"
+sidebarTitle: "Loops"
+description: "Deixe um Bot voltar a verificar automaticamente um assunto em aberto, acompanhe o gasto de tokens e reveja os limites dos Loops."
+---
+
+Um **Loop** é uma verificação de seguimento que um Bot agenda para si próprio quando está à espera de algo inacabado — um pull request em revisão, uma publicação ou uma resposta externa.
+
+O Bot cria o Loop durante a conversa com um motivo (até 200 caracteres), instruções de verificação (até 1.000 caracteres) e um prazo (**1 hora a 30 dias**).
+
+## Como funciona e limites
+
+- **Intervalo progressivo:** se não estiver resolvido, as verificações espaçam-se em **15 minutos → 1 hora → 4 horas → 1 dia** até resolver, expirar ou esgotar o limite (intervalo mínimo de 10 minutos).
+- **Verificações por Loop:** **1 a 20 verificações** (padrão: **8**).
+- **Limites ativos:** até **10 Loops ativos por Bot** e **30 Loops ativos por pessoa**.
+- **Talvez esquecido:** Loops ativos que chegam a **3 ou mais verificações** sem resolver ficam marcados como **Talvez esquecido** para rever.
+- **Segurança:** acordar um Loop **nunca aprova novas ações** — todas as permissões de ferramentas continuam a aplicar-se. Na última verificação sem resolução, o Bot fecha-o como **Desistiu** (resultado até 300 caracteres).
+- **Retenção:** Loops terminados ficam visíveis durante **30 dias** antes da limpeza automática.
+
+## O painel de Loops
+
+O painel lista Loops ativos e terminados juntamente com o gasto de tokens **Esta semana** e **Maiores gastos esta semana**. Pode **Pausar**, **Retomar** ou **Remover** qualquer Loop (remover não pode ser desfeito).
+
+| Estado | Significado |
+| :--- | :--- |
+| **Ativo** | Agendado para voltar a verificar na próxima hora definida. |
+| **Pausado** | Parado até que o retome. |
+| **Resolvido** | A condição esperada aconteceu e o Bot fechou o Loop. |
+| **Desistiu** | Esgotou as verificações ou atingiu o prazo sem resolver. |
+| **Removido** | Cancelado por si ou pelo Bot. |
+
+<Note>
+  Os Loops dependem do suporte do servidor. Em servidores mais antigos, o painel e as ferramentas de Loops ficam ocultos.
+</Note>

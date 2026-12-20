@@ -1,0 +1,51 @@
+---
+title: "Backblaze B2"
+sidebarTitle: "Backblaze B2"
+description: "একটি ব্যক্তিগত Backblaze B2 বাকেট এবং শুধু তার জন্য একটি Application Key তৈরি করে Mexerica-র সাথে যুক্ত করুন।"
+---
+
+Backblaze B2-তে প্রতি GB দাম কম এবং এটি ব্যাকআপ ও বড় ফাইলের জন্য ভালো।
+
+<Steps>
+  <Step title="বাকেট তৈরি করুন">
+    1. [backblaze.com](https://www.backblaze.com)-এ সাইন ইন করে **B2 Cloud Storage → Buckets** খুলুন।
+    2. **Create a Bucket**-এ ক্লিক করুন।
+    3. একটি নাম দিন, যেমন `team-files-2026` (নামটি বিশ্বজুড়ে অনন্য হতে হবে)।
+    4. **Files in Bucket are**-এর নিচে **Private** রাখুন। **Object Lock** বন্ধ রাখুন।
+    5. **Create a Bucket**-এ ক্লিক করুন।
+  </Step>
+  <Step title="ঠিকানা কপি করুন">
+    **Buckets** তালিকায় বাকেটের কার্ড থেকে **Endpoint** মানটি কপি করুন, যেমন `s3.us-west-004.backblazeb2.com`। অ্যাপে এর সামনে `https://` দিন।
+  </Step>
+  <Step title="শুধু এই বাকেটের জন্য কী তৈরি করুন">
+    1. মেনু থেকে **Application Keys** খুলে **Add a New Application Key**-এ ক্লিক করুন।
+    2. `mexerica-files`-এর মতো একটি নাম দিন।
+    3. **Allow access to Bucket(s)**-এ আপনার বাকেটটি বেছে নিন (**All** নয়)।
+    4. **Type of Access**-এ **Read and Write** বেছে নিন।
+    5. **Create New Key**-এ ক্লিক করুন। স্ক্রিনে **keyID** ও **applicationKey** **শুধু একবার** দেখায়। এখনই দুটি কপি করুন।
+  </Step>
+  <Step title="Mexerica-তে পেস্ট করুন">
+    **আমার স্টোরেজ যুক্ত করুন**-এ **Backblaze B2** বেছে নিয়ে নিচের টেবিল অনুযায়ী ঘরগুলো পূরণ করুন। তারপর **পরীক্ষা করুন ও সংরক্ষণ করুন**-এ ক্লিক করুন।
+  </Step>
+</Steps>
+
+## কোন ঘরে কী বসবে
+
+| অ্যাপের ঘর | যা পেস্ট করবেন | উদাহরণ |
+| --- | --- | --- |
+| বাকেটের নাম | বাকেটের নাম | `team-files-2026` |
+| ঠিকানা | `https://` + বাকেটের Endpoint | `https://s3.us-west-004.backblazeb2.com` |
+| অ্যাক্সেস কী | keyID | `004a1b2c3d4e…` |
+| গোপন অ্যাক্সেস কী | applicationKey | (আপনার কপি করা সিক্রেট) |
+
+<Note>
+  অ্যাকাউন্টের মূল কী (**Master Application Key**) S3 অ্যাক্সেসে কাজ করে না। **Add a New Application Key** দিয়ে তৈরি করা কী ব্যবহার করুন।
+</Note>
+
+## কোনো সমস্যা হলে
+
+- **বাকেট পাওয়া যায়নি:** ঠিকানাটি অবশ্যই একই বাকেটের হতে হবে। প্রতিটি বাকেট নিজস্ব অঞ্চলের Endpoint দেখায়।
+- **কী প্রত্যাখ্যাত:** অ্যাক্সেস কী-তে **keyID** এবং সিক্রেটে **applicationKey** দিয়েছেন কি না দেখুন।
+- **এই বাকেটে অ্যাক্সেস নেই:** কী-টিতে **Read and Write** থাকতে হবে এবং এই বাকেটটি অন্তর্ভুক্ত থাকতে হবে।
+
+[সারসংক্ষেপে ফিরে যান](/bn/storage/overview)

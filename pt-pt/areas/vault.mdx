@@ -1,0 +1,59 @@
+---
+title: "Vault"
+sidebarTitle: "Vault"
+description: "Guarde segredos encriptados nos seus próprios dispositivos, partilhe itens com os seus Bots e recupere ou remova um dispositivo do Vault."
+---
+
+O **Vault** guarda os seus segredos — tokens, chaves de API, palavras-passe — encriptados nos seus próprios dispositivos. O servidor armazena apenas dados encriptados e nunca consegue abrir um item. Os Bots usam um item pelo nome, e o valor fica mascarado como `[vault:NAME]` quando a IA o utiliza.
+
+O Vault fica em **Definições → Vault**.
+
+## Adicionar um dispositivo
+
+1. Abra **Definições → Vault** no computador.
+2. Clique em **Adicionar este computador**.
+3. O primeiro dispositivo no Vault fica logo validado. Os seguintes ficam à espera de aprovação: abra o Vault num dispositivo já aprovado, confirme que ambos mostram o mesmo código e aprove.
+4. Quando remove um dispositivo, os outros deixam de confiar nele quando abrem o Vault. Se foi perdido ou roubado, termine também as sessões dele em **Dispositivos com sessão iniciada**.
+
+## Palavra-passe do Vault
+
+Em **Definições → Vault** pode criar uma **palavra-passe do Vault** para abrir o Vault num novo dispositivo sem depender de outro dispositivo.
+
+- Escolha uma palavra-passe que só você conhece, ou use uma chave gerada (mais segura) e guarde-a num gestor de palavras-passe ou em papel. O servidor nunca vê a palavra-passe nem a chave.
+- Num novo dispositivo, introduza a palavra-passe do Vault para o abrir.
+- Pode alterar a palavra-passe. Se alguém pode ter visto a antiga, mude-a e remova qualquer dispositivo que não reconheça.
+
+## Itens
+
+Em **Itens**, dê um nome e um valor ao segredo e escolha com quem o partilhar.
+
+- O valor é encriptado neste computador antes de sair dele.
+- Guardar um item com o mesmo nome substitui o valor.
+- Na lista, use **Mostrar** e **Ocultar** para verificar um valor.
+- **Apagar** remove o item de todos os dispositivos e não pode ser desfeito.
+- Um segredo enviado diretamente no chat é visto pela IA. Para deixar os Bots usarem um segredo sem o conhecerem, guarde-o no Vault e peça ao Bot para o usar pelo nome.
+
+## Usar com Bots e motores
+
+- Os Bots precisam de acesso ao item no computador onde correm.
+- O motor Claude Code pode usar um token do Vault: lê o item do Vault cada vez que arranca. Use **Adicionar ao Vault…** para guardar o token e depois escolha-o no seletor.
+- A IA consulta o valor pelo nome; o resultado da ferramenta mostra `[vault:NAME]` em vez do segredo.
+
+## Na CLI
+
+```bash
+mexerica vault enroll                  # adiciona o computador ao Vault
+mexerica vault devices                 # lista os dispositivos
+mexerica vault list                    # lista os itens
+mexerica vault set                    # guarda um valor lido da entrada padrão
+mexerica vault get NAME                # mostra um item
+mexerica vault rm NAME                 # apaga um item
+```
+
+## Se perder os seus dispositivos
+
+Se um dispositivo saiu do Vault, os itens antigos continuam guardados mas deixam de abrir nele: adicione o dispositivo novamente para voltar a usar o Vault aí.
+
+<Warning>
+  Sem nenhum dispositivo no Vault e sem a palavra-passe do Vault, os itens antigos não podem ser recuperados. Guarde a palavra-passe ou chave gerada num local seguro.
+</Warning>

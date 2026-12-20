@@ -1,0 +1,34 @@
+---
+title: "Loopy"
+sidebarTitle: "Loopy"
+description: "Pozwól Botowi automatycznie wracać do otwartej sprawy, śledź zużycie tokenów i sprawdź dokładne limity Loopów."
+---
+
+**Loop** to kontrolne sprawdzenie, które Bot sam sobie planuje, gdy czeka na coś nieskończonego — pull request w przeglądzie, wdrożenie albo odpowiedź z zewnątrz.
+
+Bot tworzy Loop podczas rozmowy z powodem (do 200 znaków), instrukcją sprawdzenia (do 1 000 znaków) i terminem (**od 1 godziny do 30 dni**).
+
+## Jak to działa i limity
+
+- **Rosnące odstępy:** jeśli sprawa nadal jest otwarta, sprawdzenia odbywają się rzadziej: **15 minut → 1 godzina → 4 godziny → 1 dzień**, aż do rozwiązania, wygaśnięcia lub wyczerpania prób (minimalny odstęp 10 minut).
+- **Liczba sprawdzeń na Loop:** od **1 do 20 sprawdzeń** (domyślnie: **8**).
+- **Limity aktywnych:** do **10 aktywnych Loopów na Bota** i **30 aktywnych Loopów na osobę**.
+- **Być może zapomniane:** aktywne Loopy osiągające **3 lub więcej sprawdzeń** bez rozwiązania otrzymują oznaczenie **Być może zapomniane**.
+- **Bezpieczeństwo:** przebudzenie Loopu **nigdy nie zatwierdza nowych akcji** — wszystkie uprawnienia narzędzi nadal obowiązują. Przy ostatnim nierozwiązanym sprawdzeniu Bot zamyka go jako **Poddany** (wynik do 300 znaków).
+- **Przechowywanie:** zakończone Loopy pozostają widoczne przez **30 dni** przed automatycznym wyczyszczeniem.
+
+## Panel Loopów
+
+Panel wyświetla aktywne i zakończone Loopy wraz ze zużyciem tokenów **W tym tygodniu** i **Najwięksi odbiorcy w tym tygodniu**. Możesz **Wstrzymać**, **Wznowić** lub **Usunąć** dowolny Loop (usunięcia nie da się cofnąć).
+
+| Status | Znaczenie |
+| :--- | :--- |
+| **Aktywny** | Zaplanowany do kolejnego sprawdzenia. |
+| **Wstrzymany** | Zatrzymany, dopóki go nie wznowisz. |
+| **Rozwiązany** | Oczekiwany warunek został spełniony i Bot zamknął Loop. |
+| **Poddany** | Wyczerpał sprawdzenia lub osiągnął termin bez rozwiązania. |
+| **Usunięty** | Anulowany przez Ciebie lub Bota. |
+
+<Note>
+  Dostępność Loopów zależy od funkcji serwera. Na starszych serwerach panel i narzędzia Loop są ukryte.
+</Note>

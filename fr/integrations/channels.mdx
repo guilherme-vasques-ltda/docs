@@ -1,0 +1,40 @@
+---
+title: "Canaux, GitHub et messagerie"
+sidebarTitle: "Canaux et GitHub"
+description: "Connectez GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Réunions, Grok Bot et les mentions sur X à vos Bots."
+---
+
+Au-delà des [Plugins Mexerica](/fr/integrations/mexerica-plugins) et des serveurs MCP personnalisés, Mexerica relie vos Bots à vos flux de code et aux canaux de messagerie que votre équipe utilise déjà.
+
+## GitHub
+
+Une fois la **Mexerica GitHub App** installée par un administrateur d'équipe, les Bots peuvent travailler directement sur les dépôts et pull requests autorisés :
+
+- cloner et inspecter des dépôts dans [Projets](/fr/areas/projects) ;
+- ouvrir et mettre à jour des pull requests, répondre aux commentaires de revue et suivre les vérifications ;
+- inspecter les diffs et fusionner des PR dans Desktop avec votre session locale `gh auth login`.
+
+## Canaux internes et messagerie externe
+
+- **Canaux internes d'équipe :** salons dans Mexerica réunissant vos collègues et plusieurs Bots, avec historique partagé, pièces jointes, mentions dans la Boîte de réception et accès par rôle (**Administrateur**, **Éditeur**, **Lecteur**).
+- **Slack, Discord, Telegram et Lark (Feishu) :** connectez-les dans **Connecteurs** (Communication) et accordez l'accès Bot par Bot.
+- **WhatsApp par Bot :** associez un numéro WhatsApp dédié à un Bot avec validation avant envoi par défaut et limitation de débit — voir [WhatsApp](/fr/integrations/whatsapp).
+- **Réunions (Recall.ai) :** envoyez un bot transcrire et résumer vos appels vidéo — voir [Réunions](/fr/integrations/meetings).
+
+## Grok Bot
+
+Connectez votre **Grok Bot** original à une conversation Mexerica. Il continue de tourner dans Grok, avec ses propres outils et son compte ; Mexerica se contente de lui transmettre la conversation. Disponible sur Desktop.
+
+1. Sous **+** (nouvelle discussion), choisissez **Connecter un Bot externe**. La conversation s'ouvre directement sur la page **Connexion avec Grok**, avec les étapes.
+2. Cliquez sur **Ouvrir Grok** et allez dans **Connect apps → Add a custom connector**.
+3. Choisissez **Remote HTTPS** et collez l'adresse (bouton **Copier l'adresse**).
+4. Dans **Headers**, saisissez `Authorization` comme nom et collez la valeur affichée sur la page. Elle n'est visible que juste après la connexion : collez-la uniquement dans Grok, jamais dans une conversation. Pour en obtenir une nouvelle, déconnectez puis reconnectez.
+5. Enregistrez. Envoyez votre message dans Mexerica, puis dites à Grok : **« vérifie mes messages sur Mexerica »** (bouton **Copier la phrase**).
+
+La réponse revient dans la même conversation, sous le nom de la connexion. Chaque message attend Grok jusqu'à 30 minutes, et la connexion dure 24 heures ; au-delà, reconnectez-vous.
+
+En haut de la conversation et sur la page, l'état est affiché en toutes lettres : **Pas encore connecté dans Grok**, **Connecté — en attente que Grok récupère votre message**, **Dernier contact de Grok** ou **Connexion expirée — reconnectez-vous**. Lorsque vous vous déconnectez, supprimez aussi le connecteur dans Grok.
+
+## Mentions sur X via l'extension Chrome
+
+Avec l'[extension Mexerica pour Chrome](/fr/apps/chrome) activée (désactivable dans les Réglages), mentionner `@mexericabot` sur `x.com`/`twitter.com` envoie le contexte du fil dans le panneau latéral afin que votre Bot prépare une réponse — vous publiez manuellement sur X ; l'extension ne publie jamais d'elle-même.

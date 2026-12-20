@@ -1,0 +1,39 @@
+---
+title: "Własny hosting"
+sidebarTitle: "Własny hosting"
+description: "Uruchom serwer Mexerica Power na własnym hoście Ubuntu z Docker Compose, Redis, Cloudflare Tunnel i kopiami zapasowymi."
+---
+
+Mexerica Power jest open source (Apache-2.0) i można go uruchomić w całości na własnej infrastrukturze, bez zależności od serwerów firm trzecich.
+
+## Zalecany układ
+
+Repozytorium zawiera dwie uzupełniające się warstwy:
+
+1. **Podstawa deweloperska (`deploy/compose/`):** pełny stos Docker Compose.
+2. **Przepis produkcyjny (`deploy/mexerica/`):** przygotowany dla maszyny Ubuntu z **kontenerami rootless**, **Redisem**, profilem produkcyjnym i wystawieniem przez **Cloudflare Tunnel**, bez otwierania portów hosta bezpośrednio w internecie.
+
+## Kluczowe pliki w `deploy/mexerica/`
+
+| Plik | Przeznaczenie |
+| :--- | :--- |
+| `docker-compose.override.yml` | Włącza profil produkcyjny, Redis, restart po uruchomieniu systemu, e-mail, konektory i tunel. |
+| `env.exemplo` | Szablon dodatkowych zmiennych do lokalnego pliku `.env` (nigdy nie commituj prawdziwego `.env`). |
+| `cloudflared/config.example.yml` | Szablon routingu Cloudflare Tunnel bez poświadczeń. |
+| `producao.md` | Instrukcja krok po kroku migracji z developmentu na produkcję wraz z planem wycofania. |
+| `arquivos-r2.md` i `arquivos-r2.sh` | Opcjonalna migracja plików i skills między magazynem lokalnym a Cloudflare R2. |
+| `backup/README.md` | Szyfrowana procedura kopii zapasowych do bucketu kompatybilnego z S3 i test odtwarzania. |
+| `README.md` | Przegląd przepisu i lista kontrolna przed udostępnieniem serwera. |
+
+Zmienne środowiskowe Mexerica mają prefiks `MEXERICA_` i są opisane w `deploy/mexerica/env.exemplo`.
+
+## Najważniejsze zmienne i środki ostrożności
+
+- **Jawny publiczny URL:** `docker-compose.override.yml` wymaga `MEXERICA_PUBLIC_BACKEND_URL` w `.env` ustawionego na publiczny URL backendu (np. `https://api.example.com`).
+- **Klucz szyfrowania silników:** przy przejściu z developmentu na produkcję trzymaj się `producao.md`, aby zachować klucz szyfrowania silników; bez tego samego klucza zapisane poświadczenia silników staną się nieczytelne.
+- **Sekrety poza Gitem:** trzymaj `.env`, klucz szyfrowania i dane tunelu wyłącznie w menedżerze sekretów i na hoście.
+- **Opcjonalne funkcje:** Drive i wspólny magazyn, Vault, konektory oraz inne funkcje zależą od zmiennych i dodatkowych plików compose opisanych w `deploy/mexerica/` i `env.exemplo`. Włączaj po jednej funkcji po sprawdzeniu konfiguracji.
+
+<Warning>
+  Podstawowy przepis nie włącza automatycznie kopii zapasowych. Przed zapisaniem danych produkcyjnych skonfiguruj `deploy/mexerica/backup/README.md` i wykonaj pełny test odtwarzania.
+</Warning>

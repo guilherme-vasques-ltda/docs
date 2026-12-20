@@ -24,19 +24,19 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ## Sign in
 
 - **Machine with a browser:** `"$MEXERICA_CLI" login` opens the browser; if Desktop is open, the CLI reuses its sign-in.
-- **SSH or headless server:** `"$MEXERICA_CLI" login --device` shows a code to approve on another device, as yourself or as a dedicated agent in one team.
-- **Agent token:** `"$MEXERICA_CLI" bots NAME --token` mints a token and `"$MEXERICA_CLI" login --token -` reads it from standard input. An agent with its own token can only change the name and avatar its messages show.
-- **Manage access:** `"$MEXERICA_CLI" token list` lists this device's logins and agent tokens; `token revoke ID` revokes one at a time.
+- **SSH or headless server:** `"$MEXERICA_CLI" login --device` shows a code to approve on another device, as yourself or as a dedicated Bot in one team.
+- **Bot token:** `"$MEXERICA_CLI" bots NAME --token` mints a token and `"$MEXERICA_CLI" login --token -` reads it from standard input. A Bot with its own token can only change the name and avatar its messages show.
+- **Manage access:** `"$MEXERICA_CLI" token list` lists this device's logins and Bot tokens; `token revoke ID` revokes one at a time.
 
 ## Interactive interface
 
 ```sh
-"$MEXERICA_CLI"                    # opens the TUI on a new agent in the default team
+"$MEXERICA_CLI"                    # opens the TUI on a new Bot in the default team
 "$MEXERICA_CLI" resume [SESSION]   # resumes a conversation or opens the picker
 "$MEXERICA_CLI" team NAME          # switches the active team (or /team inside the TUI)
 ```
 
-Inside the TUI, `ctrl+\` (or `ctrl+4` on terminals without the Kitty keyboard protocol) lists your agents under **Pinned**, **Shared** and **Agents**, and `p` pins or unpins favorites. Switching away while a reply is streaming keeps the turn running on the server.
+Inside the TUI, `ctrl+\` (or `ctrl+4` on terminals without the Kitty keyboard protocol) lists your conversations under **Pinned**, **Shared** and **Tasks**, and `p` pins or unpins favorites. Switching away while a reply is streaming keeps the turn running on the server.
 
 ## Commands for scripts
 

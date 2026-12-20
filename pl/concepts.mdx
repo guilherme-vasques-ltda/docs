@@ -1,0 +1,45 @@
+---
+title: "Podstawowe pojęcia"
+sidebarTitle: "Podstawowe pojęcia"
+description: "Poznaj elementy składowe Mexerica Power: Zespół, Bot, Tura, Zadanie, Skrzynka, Silnik i Komputer."
+---
+
+Mexerica Power porządkuje pracę z AI wokół kilku prostych pojęć, dzięki czemu możesz prowadzić Boty samodzielnie lub w zespole.
+
+## Elementy przestrzeni roboczej
+
+| Pojęcie | Do czego służy |
+| :--- | :--- |
+| **Zespół** | Wspólna przestrzeń zawierająca członków (administrator, edytor lub obserwator), Boty, komputery, instrukcje zespołu i konektory. |
+| **Bot** | Stały pomocnik AI z nazwą, awatarem, właścicielem i stałymi instrukcjami. Prowadzi z Tobą ciągły czat i może dołączać do kanałów zespołu. |
+| **Tura** | Jeden cykl pracy Bota: czyta Twoją wiadomość (lub wyzwalacz automatyzacji), myśli, używa narzędzi i odpowiada. |
+| **Zadanie** | Osobna rozmowa poświęcona jednej sprawie. Tworzona ręcznie (**Nowe zadanie**) lub delegowana przez Bota jako zadanie w tle. |
+| **Skrzynka** | Trzecia karta na pasku bocznym (po **Botach** i **Zadaniach**). Zawiera tylko elementy czekające na Twoją odpowiedź lub zgodę. |
+| **Komputer** | Lokalna lub zdalna maszyna, na której leżą pliki i wykonywane są polecenia — Twój laptop albo własny serwer. |
+| **Silnik** | Narzędzie AI zainstalowane na tym komputerze (Claude Code, Codex, OpenCode, Grok Build, Antigravity lub Hermes), które wykonuje tury. |
+
+## Jak przepływa prośba
+
+```mermaid
+flowchart TD
+  A[Piszesz do Bota] --> B[Tura: czyta, planuje i uruchamia narzędzia]
+  B -->|załatwia od razu| R[Odpowiada w czacie]
+  B -->|prosisz o delegowanie| T[Tworzy zadanie potomne w tle]
+  B -->|potrzebuje decyzji lub zgody| Q[Wysyła element do Skrzynki]
+  T -->|kończy lub napotyka blokadę| REP[Raportuje do głównego Bota]
+  REP --> B2[Nowa tura Bota podsumowuje dla Ciebie]
+  B2 --> R
+  Q -->|odpowiadasz, zatwierdzasz lub odrzucasz| W[Natychmiast budzi Bota]
+  W --> B
+  G[Zaplanowana automatyzacja lub webhook] --> B
+```
+
+## Zakres i granice
+
+- **Zespół vs zakres osobisty:** instrukcje, skills i konektory mogą być wspólne dla zespołu albo prywatne tylko dla Ciebie.
+- **Dziedziczenie przez zadanie potomne:** gdy Bot deleguje zadanie w tle, przejmuje ono włączone połączenia i tryb uprawnień głównego Bota.
+- **Komputer lokalny vs zdalny serwer:** osobisty laptop działa tylko wtedy, gdy jest włączony; zdalny serwer pozwala pracować dalej po zamknięciu laptopa.
+
+<Tip>
+  Chcesz poznać codzienny sposób pracy? Przeczytaj [Czaty, zadania i Skrzynka](/pl/bots/sessions-and-tasks).
+</Tip>
