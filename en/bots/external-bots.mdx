@@ -1,0 +1,78 @@
+---
+title: "External Bots"
+sidebarTitle: "External Bots"
+description: "Chat with Grok Bot, Muse, your Capy Captains and Devin from a private chat in Mexerica, while they keep running in their own service."
+---
+
+An **external Bot** keeps running in its own service, on your own account there. Mexerica only carries the conversation: you write in a private chat in Mexerica, and the answer comes back to the same chat. Text only.
+
+Start from **Bots → +**. Each option appears only when your Mexerica server offers it.
+
+<Note>
+External chats (Grok, Muse, Capy and Devin) count together: up to 12 per person. Each one renews by itself while it is used and ends after 30 days without use.
+</Note>
+
+## Grok Bot
+
+Grok Bot needs a paid Grok plan (a free trial works too).
+
+<Steps>
+  <Step title="Open the connection">
+    Click **Bots → + → Connect external Bot**. A private chat named "Grok" (then "Grok 2"…) opens on the **Connection with Grok** page.
+  </Step>
+  <Step title="Add the connector in Grok">
+    Open Grok (**Open Grok here** or **Open in browser**), go to **Connect apps → Add a custom connector**, name it "Mexerica", choose **Remote HTTPS** and paste the address (**Copy address**). Under **Headers**, type `Authorization` and paste the value (**Copy value**). The value is shown only right after connecting.
+  </Step>
+  <Step title="Let Mexerica wake Grok (on by default)">
+    Click **Copy message for Grok** and paste it in your chat with Grok. It tells Grok what it may do (read and answer your Mexerica messages; anything else needs your OK) and asks it to create a routine called "Mexerica" with a webhook trigger. Paste the routine's webhook address and key from its **Webhook** section and click **Save routine**.
+  </Step>
+</Steps>
+
+From then on, when you write, Mexerica notifies the routine. The notice carries no message content: Grok fetches the message through the connector and answers in the chat. The key is stored encrypted, never comes back to the app, and is deleted when you disconnect. Only addresses on Grok's own site are accepted.
+
+- **Notify Grok when I write** turns the notice off. **Test now** sends one notice. **Change routine** pastes a new address and key.
+- If Grok does not come, Mexerica notifies again a few times within the message's half hour (at most 20 notices per hour per connection). **Grok said no, or is not answering?** lists what to check.
+- Without the routine, Grok answers only when you ask it there: "check my messages on Mexerica".
+- Each message waits up to 30 minutes for Grok, and up to 40 messages can wait at once.
+
+## Muse
+
+Muse has no way to be notified, so it comes by on its own every 15 minutes. Answers take a while.
+
+<Steps>
+  <Step title="Open the connection">
+    Click **Bots → + → Connect Muse**. A private chat named "Muse" (then "Muse 2"…) opens on the **Connection with Muse** page.
+  </Step>
+  <Step title="Add the connector in Muse">
+    In Muse, add a connector named "Mexerica" with the address (**Copy address**). Under **Headers**, add `Authorization` with the value (**Copy value**, shown only right after connecting).
+  </Step>
+  <Step title="Ask Muse to come by">
+    Click **Copy message for Muse** and paste it in your chat with Muse. It asks Muse to come by every 15 minutes, fetch your messages and answer in the chat.
+  </Step>
+</Steps>
+
+The status shows how often Muse comes by and when it last did, for example "Muse last came by 5 min ago".
+
+## Capy Captains and Devin
+
+Chat with your Capy Captains or with Devin. Mexerica sends what you write through their official API with your key and brings the answers back.
+
+<Steps>
+  <Step title="Paste your key">
+    Click **Bots → + → Talk to a Capy Captain** (or **Talk to Devin**). The first time, paste your key. In Capy, it is under **Settings › API**. In Devin, it is under **Settings › API keys**, together with your organization (it starts with `org-`). **Test and save** checks the key before saving it.
+  </Step>
+  <Step title="Pick who to talk to">
+    Capy lists your Captains (archived ones are left out). **Start chat** opens a private chat named after the Captain. If a chat with that Captain already exists, **Open chat** takes you to it. Each chat with Devin is a new Devin session.
+  </Step>
+</Steps>
+
+- All Captain chats sit together under one **Capy** row in the list.
+- Only what comes after the chat was opened is brought in: the Captain's earlier history stays in Capy. Long answers are cut at 8,000 characters.
+- The key is stored encrypted on the Mexerica server, never comes back to the app or to the Bots, and is deleted when you disconnect.
+
+## Status and disconnecting
+
+The status at the top of each chat says where the connection stands. Click it to open the connection page again.
+
+- **Disconnect** on a chat's page stops that chat. For Grok and Muse, also remove the connector (and Grok's routine) in their service.
+- **Disconnect Capy** (or Devin) in the **+** dialog deletes your key and stops all those chats. The conversations stay in Capy or Devin. Delete the key there too if you no longer use it.

@@ -1,0 +1,78 @@
+---
+title: "Bots de fora"
+sidebarTitle: "Bots de fora"
+description: "Converse com o Grok Bot, o Muse, os seus Capitães do Capy e o Devin numa conversa privada do Mexerica, enquanto eles continuam rodando no serviço deles."
+---
+
+Um **Bot de fora** continua rodando no serviço dele, na sua própria conta de lá. O Mexerica só leva a conversa: você escreve numa conversa privada no Mexerica e a resposta volta para a mesma conversa. Só texto.
+
+Comece em **Bots → +**. Cada opção só aparece quando o seu servidor do Mexerica oferece.
+
+<Note>
+As conversas de fora (Grok, Muse, Capy e Devin) contam juntas: até 12 por pessoa. Cada uma se renova sozinha enquanto é usada e acaba depois de 30 dias sem uso.
+</Note>
+
+## Grok Bot
+
+O Grok Bot pede um plano pago do Grok (o período de teste também serve).
+
+<Steps>
+  <Step title="Abra a conexão">
+    Clique em **Bots → + → Conectar Bot externo**. Abre uma conversa privada chamada "Grok" (depois "Grok 2"…) na página **Conexão com o Grok**.
+  </Step>
+  <Step title="Adicione o conector no Grok">
+    Abra o Grok (**Abrir o Grok aqui** ou **Abrir no navegador**), vá em **Connect apps → Add a custom connector**, dê o nome "Mexerica", escolha **Remote HTTPS** e cole o endereço (**Copiar endereço**). Em **Headers**, escreva `Authorization` e cole o valor (**Copiar valor**). O valor só aparece logo depois de conectar.
+  </Step>
+  <Step title="Deixe o Mexerica avisar o Grok (ligado por padrão)">
+    Clique em **Copiar mensagem para o Grok** e cole na sua conversa com o Grok. Ela diz o que o Grok pode fazer (ler e responder as suas mensagens do Mexerica; o resto precisa do seu ok) e pede que ele crie uma rotina chamada "Mexerica" com gatilho de webhook. Cole o endereço e a chave do webhook da rotina, que ficam na seção **Webhook** dela, e clique em **Salvar rotina**.
+  </Step>
+</Steps>
+
+A partir daí, quando você escreve, o Mexerica avisa a rotina. O aviso não leva o conteúdo da mensagem: o Grok busca a mensagem pelo conector e responde na conversa. A chave fica guardada cifrada, nunca volta para o app e é apagada quando você desconecta. Só endereços do próprio site do Grok são aceitos.
+
+- **Avisar o Grok quando eu escrever** desliga o aviso. **Testar agora** manda um aviso. **Trocar rotina** cola um endereço e uma chave novos.
+- Se o Grok não vier, o Mexerica avisa de novo algumas vezes dentro da meia hora da mensagem (no máximo 20 avisos por hora por conexão). **O Grok recusou ou não está respondendo?** mostra o que conferir.
+- Sem a rotina, o Grok só responde quando você pede lá: "veja minhas mensagens no Mexerica".
+- Cada mensagem espera o Grok por até 30 minutos, e até 40 mensagens podem esperar ao mesmo tempo.
+
+## Muse
+
+O Muse não tem como ser avisado, então ele passa sozinho a cada 15 minutos. As respostas demoram um pouco.
+
+<Steps>
+  <Step title="Abra a conexão">
+    Clique em **Bots → + → Conectar o Muse**. Abre uma conversa privada chamada "Muse" (depois "Muse 2"…) na página **Conexão com o Muse**.
+  </Step>
+  <Step title="Adicione o conector no Muse">
+    No Muse, adicione um conector chamado "Mexerica" com o endereço (**Copiar endereço**). Em **Headers**, adicione `Authorization` com o valor (**Copiar valor**, que só aparece logo depois de conectar).
+  </Step>
+  <Step title="Peça para o Muse passar">
+    Clique em **Copiar mensagem para o Muse** e cole na sua conversa com o Muse. Ela pede que ele passe a cada 15 minutos, busque as suas mensagens e responda na conversa.
+  </Step>
+</Steps>
+
+O estado mostra de quanto em quanto o Muse passa e quando passou por último, por exemplo "O Muse passou por último há 5 min".
+
+## Capitães do Capy e Devin
+
+Converse com os seus Capitães do Capy ou com o Devin. O Mexerica manda o que você escreve pela API oficial deles, com a sua chave, e traz as respostas de volta.
+
+<Steps>
+  <Step title="Cole a sua chave">
+    Clique em **Bots → + → Conversar com um Capitão do Capy** (ou **Conversar com o Devin**). Na primeira vez, cole a sua chave. No Capy, ela fica em **Settings › API**. No Devin, em **Settings › API keys**, junto com a sua organização (começa com `org-`). **Testar e salvar** confere a chave antes de guardar.
+  </Step>
+  <Step title="Escolha com quem conversar">
+    O Capy lista os seus Capitães (os arquivados ficam de fora). **Começar conversa** abre uma conversa privada com o nome do Capitão. Se já existe conversa com esse Capitão, **Abrir conversa** leva até ela. Cada conversa com o Devin é uma sessão nova do Devin.
+  </Step>
+</Steps>
+
+- Todas as conversas com Capitães ficam juntas numa linha **Capy** na lista.
+- Só entra o que chega depois de a conversa ser aberta: o histórico anterior do Capitão fica no Capy. Respostas longas são cortadas em 8.000 caracteres.
+- A chave fica guardada cifrada no servidor do Mexerica, nunca volta para o app nem para os Bots e é apagada quando você desconecta.
+
+## Estado e desconexão
+
+O estado no topo de cada conversa diz como está a conexão. Clique nele para abrir de novo a página da conexão.
+
+- **Desconectar**, na página da conversa, encerra aquela conversa. No Grok e no Muse, remova também o conector (e a rotina do Grok) no serviço deles.
+- **Desconectar o Capy** (ou o Devin), na janela do **+**, apaga a sua chave e encerra todas essas conversas. As conversas continuam no Capy ou no Devin. Apague a chave lá também se não for mais usar.
