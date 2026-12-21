@@ -63,6 +63,34 @@ Vai compartilhar a tela ou gravar? Ligue o **Modo apresentação**: ele esconde 
   O Modo apresentação é **apenas visual**. Ele não muda o texto que você copia, digita ou envia, e não substitui a proteção no servidor. Ele também não cobre o terminal, páginas abertas no navegador integrado nem blocos muito grandes. Feche o que for sensível antes de compartilhar.
 </Warning>
 
+## Desfazer uma resposta do Bot
+
+Quando um Bot executado neste computador altera arquivos ao responder, uma linha abaixo da resposta mostra **Alterações · N arquivos**, com a quantidade de arquivos criados, alterados e apagados, e um botão **Desfazer** (bloqueado enquanto um Bot trabalha).
+
+- **Desfazer** abre uma página no lugar da conversa. A conversa continua igual; apenas os arquivos voltam ao estado anterior à resposta. Isso inclui tudo que mudou na pasta durante a resposta, inclusive o que você salvou nesse período.
+- Os arquivos que podem voltar aparecem com caixas marcadas. Os que **ficam como estão** mostram o motivo, por exemplo: "Alterado em uma resposta posterior. Desfaça aquela primeiro." ou "Grande demais para guardar (mais de 5 MB)."
+- Arquivos criados pela resposta vão para a Lixeira. Em um sistema sem Lixeira, ficam onde estão.
+- Antes de gravar e novamente antes de enviar à Lixeira, o Mexerica lê cada arquivo outra vez. Se ele não estiver mais como a resposta o deixou, permanece como está, sem ser sobrescrito.
+- Quando dá certo, a página mostra quantos arquivos voltaram e quantos foram para a Lixeira. A linha da resposta passa a mostrar **Desfeito**, e sua próxima mensagem informa ao Bot, em uma frase fixa sem nomes de arquivos, que arquivos foram restaurados.
+- Quando duas ou mais respostas alteraram arquivos, **Alterações nesta conversa · N arquivos** acima da caixa de mensagem abre a mesma página para toda a conversa.
+
+Limites:
+
+- A linha só aparece na resposta que o servidor marcou como responsável pelas alterações. Respostas anteriores ao recurso, interrompidas no final ou salvas por um servidor antigo não têm a linha, apenas o link **Alterações nesta conversa**. Com servidor antigo, o app não guarda novas versões de arquivos.
+- Se a linha não aparecer logo após a resposta (por exemplo, se você saiu e voltou à conversa), ela aparece quando a conversa é atualizada. As alterações ficam sempre na página da conversa.
+- Arquivos que costumam guardar senhas ou chaves (arquivos `.env`, `.pem`, `.key`, `id_rsa` e `.npmrc`) nunca são guardados e sempre ficam como estão.
+- Em pastas muito grandes (mais de 50.000 itens), arquivos criados pela resposta podem ficar como estão em vez de ir para a Lixeira, para não remover por engano algo que já existia.
+- As versões ficam apenas neste computador, por 7 dias. Respostas que alteram uma quantidade muito grande de arquivos não são guardadas. Bots na nuvem não estão incluídos e os apps de celular ainda não mostram o recurso.
+- Em **Configurações → Segurança → Versões de arquivos**, desligue **Guardar versões de arquivos a cada resposta do Bot** (ligado por padrão) ou apague todas as versões guardadas com **Apagar versões**.
+
+## Uso de recursos dos Bots
+
+Abra **Uso de recursos dos Bots** perto do fim da barra lateral para ver processador e memória usados pelas tarefas ativas que o Mexerica executa diretamente neste computador.
+
+- Busque pelo nome da tarefa ou do Bot e selecione uma coluna para ordenar pelo maior uso. O uso do processador precisa de duas leituras. Você pode selecionar até 50 tarefas por vez.
+- A primeira versão não mostra trabalhos iniciados por programas instalados separadamente ou em outros computadores, mesmo da mesma equipe, e nunca age sobre eles.
+- O recurso aparece em servidores compatíveis e o administrador do servidor pode desligá-lo. As leituras ficam neste computador.
+
 ## GitHub e painéis de operação
 
 Além de Kubernetes, Grafana, Linear, GitLab e bancos de dados, o Desktop mostra os pedidos de mudança no código do **GitHub** (pull requests): a lista de arquivos alterados, as diferenças, as verificações automáticas e as ações **Aprovar**, **Solicitar alterações**, **Comentário** e **Mesclar** (com as três formas de juntar do GitHub). Ele usa a conta do GitHub já conectada no seu computador pela linha de comando (`gh auth login`).

@@ -12,6 +12,22 @@ As **Skills** são instruções reutilizáveis que ensinam os Bots a trabalhar �
 - Uma Skill de equipa aplica-se aos Bots com acesso a ela, juntamente com as instruções da equipa e do projeto. Instruções específicas da tarefa continuam a aplicar-se.
 - Cada Bot recebe as Skills que podem ser usadas na conversa onde corre.
 
+## Aprovação de Skills da equipa
+
+No Desktop, um administrador da equipa escolhe como entram novas Skills da equipa e alterações:
+
+- **Permitir** (predefinição): novas Skills e alterações funcionam imediatamente.
+- **Pedir aprovação**: uma nova Skill é guardada, mas fica a aguardar, com uma contagem no botão. Ela não funciona e os Bots não a veem até um administrador aprová-la. Uma alteração de membro numa Skill existente (pela aplicação, Bot ou atualização do GitHub) vira uma **nova versão** que aguarda da mesma forma, marcada como **Nova versão aguardando**; a versão aprovada continua a funcionar até a aprovação da nova. O administrador vê quem adicionou ou alterou a Skill (ou que foi um Bot), examina os ficheiros um de cada vez e escolhe **Aprovar** ou **Recusar**. Recusar uma Skill nova a remove; recusar uma nova versão descarta só essa versão. Se a Skill mudar durante a revisão, tem de ser revista novamente.
+- **Bloquear**: ninguém pode adicionar uma nova Skill da equipa (pela aplicação, Bot, GitHub, Discover, pacotes ou ao mover uma Skill pessoal para a equipa), e só um administrador pode alterar as existentes.
+
+Com **Pedir aprovação** e **Bloquear**, só um administrador pode eliminar uma Skill da equipa ou um de os seus ficheiros; um membro, Bot ou tarefa agendada não pode. Uma nova Skill ainda a aguardar aprovação ainda pode ser eliminada.
+
+- Alterações feitas pelo próprio administrador na aplicação entram imediatamente em qualquer configuração.
+- Só um administrador na aplicação altera a configuração ou decide. Membros veem a página em modo somente leitura, e um Bot nunca aprova.
+- Alteração ou eliminação feita por Bot, tarefa ou login pela CLI conta como ação de membro, mesmo que pertença a um administrador.
+- Skills pessoais não são afetadas. Aplicações antigas também seguem a configuração, pois o servidor a aplica.
+- Uma nova Skill a aguardar aprovação fica fora da exportação da equipa.
+
 ## Discover
 
 O **Discover** pesquisa Skills partilhadas no catálogo público `skills.sh` através do seu servidor.
