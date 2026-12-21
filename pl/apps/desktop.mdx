@@ -63,6 +63,34 @@ Udostępniasz ekran lub nagrywasz film? Włącz **Tryb transmisji**: ukrywa na e
   Tryb transmisji działa **tylko wizualnie**. Nie zmienia tekstu, który kopiujesz, wpisujesz czy wysyłasz, i nie zastępuje ochrony po stronie serwera. Nie zakrywa też terminala, stron otwartych we wbudowanej przeglądarce ani bardzo dużych bloków. Zamknij wszystko, co wrażliwe, przed udostępnieniem.
 </Warning>
 
+## Cofnij odpowiedź Bot
+
+Gdy Bot działający na tym komputerze zmienia pliki podczas odpowiedzi, pod nią pojawia się wiersz **Zmiany · N plików** z liczbą utworzonych, zmienionych i usuniętych plików oraz przyciskiem **Cofnij**. Przycisk jest zablokowany, dopóki Bot pracuje.
+
+- **Cofnij** otwiera stronę w miejscu rozmowy. Rozmowa się nie zmienia; pliki wracają do stanu sprzed odpowiedzi, w tym także twoje własne zmiany zapisane w folderze w tym czasie.
+- Pliki do przywrócenia są wymienione z zaznaczonymi polami. Przy plikach, które **pozostaną bez zmian**, podano powód, na przykład późniejszą odpowiedź lub rozmiar ponad 5 MB.
+- Pliki utworzone przez odpowiedź trafiają do kosza. Jeśli system nie ma kosza, pozostają na miejscu.
+- Przed zapisaniem i przed przeniesieniem do kosza Mexerica ponownie czyta każdy plik. Jeśli różni się on od wersji pozostawionej przez odpowiedź, nie zostaje nadpisany.
+- Po powodzeniu strona pokazuje liczbę przywróconych i przeniesionych do kosza plików, a wiersz odpowiedzi — **Cofnięto**. Następna wiadomość informuje Bot jednym stałym zdaniem bez nazw plików, że pliki przywrócono.
+- Jeśli pliki zmieniły co najmniej dwie odpowiedzi, **Zmiany w tej rozmowie · N plików** nad polem wiadomości otwiera tę samą stronę dla całej rozmowy.
+
+Ograniczenia:
+
+- Wiersz pojawia się tylko przy odpowiedzi oznaczonej przez serwer jako ta, która zmieniła pliki. Przy starej, przerwanej lub zapisanej przez starszy serwer odpowiedzi jest tylko link **Zmiany w tej rozmowie**. Starszy serwer nie zapisuje nowych wersji plików.
+- Jeśli wiersz nie pojawi się od razu, na przykład po powrocie do rozmowy, pojawi się po jej odświeżeniu. Zmiany są zawsze na stronie rozmowy.
+- Pliki zwykle zawierające hasła lub klucze (`.env`, `.pem`, `.key`, `id_rsa` i `.npmrc`) nigdy nie są zapisywane i pozostają bez zmian.
+- W folderze z ponad 50 000 elementów pliki utworzone przez odpowiedź mogą pozostać na miejscu, aby nie usunąć przez pomyłkę czegoś, co już istniało.
+- Wersje są przechowywane tylko na tym komputerze przez 7 dni. Odpowiedzi zmieniające bardzo dużo plików nie są przechowywane. Boty działające w chmurze nie są objęte funkcją, a aplikacje na telefon jeszcze jej nie pokazują.
+- W **Ustawienia → Bezpieczeństwo → Wersje plików** wyłącz **Zachowuj wersje plików przy każdej odpowiedzi Bot** (domyślnie włączone) lub usuń wszystkie zapisane wersje przez **Usuń wersje**.
+
+## Zużycie zasobów przez Bot
+
+Otwórz **Zużycie zasobów przez Bot** u dołu paska bocznego, aby zobaczyć użycie procesora i pamięci przez aktywne zadania uruchamiane przez Mexerica bezpośrednio na tym komputerze.
+
+- Szukaj po nazwie zadania lub Bot i wybierz kolumnę, aby posortować od największego użycia. Użycie procesora wymaga dwóch pomiarów. Możesz wybrać jednocześnie do 50 zadań.
+- Pierwsza wersja nie pokazuje pracy uruchomionej przez osobno zainstalowane programy ani na innych komputerach, nawet w tym samym zespole, i nigdy na nie nie wpływa.
+- Sekcja pojawia się na obsługujących ją serwerach, a administrator serwera może ją wyłączyć. Pomiary pozostają na tym komputerze.
+
 ## GitHub i panele operacyjne
 
 Obok Kubernetesa, Grafany, Lineara, GitLaba i baz danych Desktop pokazuje drzewa zmienionych plików, diffy, status testów oraz akcje PR w **GitHub** (**Zatwierdź**, **Poproś o zmiany**, **Komentuj** i **Scal** przez `merge`, `squash` lub `rebase`) przy użyciu lokalnej sesji `gh auth login`.
