@@ -1,0 +1,53 @@
+---
+title: "Izolowane kopie"
+sidebarTitle: "Izolowane kopie"
+description: "Pracuj w osobnej kopii projektu w aplikacji komputerowej i dodaj zmiany, gdy będą gotowe."
+---
+
+Izolowana kopia to osobny folder z własną gałęzią Git, przeznaczony dla jednej rozmowy. Zmiany w kopii nie wpływają na główny folder projektu, dopóki ich tam nie dodasz.
+
+## Utwórz izolowaną kopię
+
+W menu wyboru [projektu](/pl/areas/projects) wybierz **Nowa izolowana kopia** i nadaj jej nazwę. Menu pokaże Ci gałąź, z której powstanie kopia.
+
+Możesz też użyć menu rozmowy:
+
+- **Nowa rozmowa w izolowanej kopii** rozpoczyna kolejną rozmowę w nowej kopii.
+- **Kontynuuj w izolowanej kopii** przenosi Twoją dotychczasową pracę do nowej kopii bez zmiany rozmowy.
+- **Zarządzaj izolowaną kopią** otwiera opcje istniejącej kopii.
+
+## Uwzględnij kilka repozytoriów
+
+Jeśli folder projektu zawiera co najmniej dwa repozytoria Git, w sekcji **Foldery w kopii** zobaczysz po jednym polu wyboru na repozytorium. Jeśli są najwyżej trzy repozytoria, wszystkie pola są już zaznaczone. Jeśli jest ich więcej, żadne pole nie jest zaznaczone. Wybierz te, których potrzebujesz.
+
+- Zaznacz co najmniej dwa pola, aby utworzyć jedną kopię z tymi repozytoriami. Bot pracuje w jednym folderze, w którym znajdują się wszystkie wybrane repozytoria.
+- Jeśli zaznaczysz mniej niż dwa pola, a folder projektu sam jest repozytorium Git, kopia obejmie cały folder projektu.
+- Jeśli zaznaczysz mniej niż dwa pola, a folder projektu nie jest repozytorium Git, aplikacja nie utworzy kopii ani nie wyśle Twojej wiadomości.
+
+## Zarządzaj kopią w rozmowie
+
+Przy każdym folderze zobaczysz małą etykietę z jego nazwą i podsumowaniem zmian. Kliknij dowolną etykietę, aby otworzyć **Zarządzaj izolowaną kopią**. Zobaczysz gałąź i stan każdego folderu oraz przyciski, które go dotyczą:
+
+- **Otwórz folder** otwiera dany folder. **Zaktualizuj z głównego projektu** pobiera najnowsze zmiany. **Dodaj do głównego projektu** dodaje zmiany z folderu do głównego projektu.
+- **Wyślij do przeglądu** pojawia się, gdy folder zawiera zmiany i włączona jest opcja **Przycisk zapisywania i wysyłania**. Aplikacja zapisuje zmiany na Twoim komputerze, wysyła gałąź do GitHub i otwiera nowy lub istniejący pull request. Jeśli przegląd jest już otwarty, przycisk ma nazwę **Wyślij zmiany**. Między krokami możesz wybrać **Anuluj**. Zapisane zmiany zostają na Twoim komputerze.
+- Gdy aktualizacja się zatrzyma, wybierz **Kontynuuj aktualizację** lub **Anuluj aktualizację**. Jeśli wystąpiły konflikty i opcja jest włączona, możesz też wybrać **Poproś Bota o poprawę**.
+
+**Zakończ izolowaną kopię** i **Odrzuć izolowaną kopię** dotyczą całej kopii, a nie pojedynczego folderu. Zwykle **Zakończ izolowaną kopię** jest nieaktywne, dopóki nie dodasz zmian ze wszystkich folderów do głównego projektu.
+
+## Rozwiąż konflikty
+
+Jeśli te same pliki zmieniły się w kopii i w głównym projekcie, aktualizacja może się zatrzymać i wyświetlić listę plików z konfliktami. Popraw je samodzielnie lub wybierz **Poproś Bota o poprawę**. Bot poprawi tylko pliki z listy i nie wznowi aktualizacji. Gdy wszystko będzie gotowe, wybierz **Kontynuuj aktualizację** albo przerwij ją przyciskiem **Anuluj aktualizację**.
+
+## Zmień ustawienia
+
+Przejdź do **Ustawienia** → **Wygląd** → **Izolowane kopie**. Obie opcje są domyślnie włączone:
+
+- **Pokazuje przycisk poproszenia Bota o poprawienie konfliktów w izolowanych kopiach.**
+- **Pozwala nowej izolowanej kopii obejmować kilka repozytoriów, gdy folder projektu ma ich więcej niż jedno.**
+
+## Ograniczenia
+
+- Izolowane kopie możesz tworzyć tylko w aplikacji komputerowej. Aplikacje mobilne i CLI ich nie tworzą.
+- W kopii z kilkoma repozytoriami terminal i **Co zmienił Bot** nie są jeszcze dostępne dla poszczególnych folderów.
+- Jeśli folder projektu nie jest repozytorium Git i zaznaczysz mniej niż dwa foldery, aplikacja nie utworzy kopii ani nie wyśle wiadomości. Przycisk **Wyślij** nadal wygląda na aktywny.
+- Jeśli aplikacja nie może ustalić, ile zmian z folderu pozostało do dodania, **Zakończ izolowaną kopię** może wyglądać na dostępne. Nie zakończysz jednak kopii, dopóki nie dodasz zmian ze wszystkich folderów do głównego projektu.

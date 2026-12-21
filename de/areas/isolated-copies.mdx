@@ -1,0 +1,53 @@
+---
+title: "Isolierte Kopien"
+sidebarTitle: "Isolierte Kopien"
+description: "Arbeite in der Desktop-App in einer separaten Kopie deines Projekts und übernimm deine Änderungen, wenn sie fertig sind."
+---
+
+Eine isolierte Kopie ist ein eigener Ordner mit einem eigenen Git-Branch für eine einzelne Unterhaltung. Änderungen in der Kopie landen erst im Hauptordner deines Projekts, wenn du sie hinzufügst.
+
+## Isolierte Kopie erstellen
+
+Wähle in der [Projektauswahl](/de/areas/projects) **Neue isolierte Kopie** und gib der Kopie einen Namen. Die Auswahl zeigt dir, von welchem Branch die Kopie ausgeht.
+
+Du kannst auch das Menü der Unterhaltung verwenden:
+
+- **Neue Unterhaltung in der isolierten Kopie** startet eine weitere Unterhaltung in einer neuen Kopie.
+- **In einer isolierten Kopie fortfahren** verschiebt deine bisherige Arbeit in eine neue Kopie, ohne die Unterhaltung zu wechseln.
+- **Isolierte Kopie verwalten** öffnet die Optionen für eine vorhandene Kopie.
+
+## Mehrere Repositorys einbeziehen
+
+Wenn dein Projektordner mindestens zwei Git-Repositorys enthält, gibt es unter **Ordner in der Kopie** für jedes Repository ein Kontrollkästchen. Bei bis zu drei Repositorys sind alle Kästchen bereits ausgewählt. Bei mehr als drei ist keines ausgewählt. Wähle die gewünschten Repositorys aus.
+
+- Wähle mindestens zwei Kästchen aus, um eine gemeinsame Kopie dieser Repositorys zu erstellen. Der Bot arbeitet in einem einzigen Ordner, der sie alle enthält.
+- Wenn du weniger als zwei Kästchen auswählst und der Projektordner selbst ein Git-Repository ist, umfasst die Kopie den gesamten Projektordner.
+- Wenn du weniger als zwei Kästchen auswählst und der Projektordner kein Git-Repository ist, erstellt die App keine Kopie und sendet deine Nachricht nicht.
+
+## Kopie in der Unterhaltung verwalten
+
+Für jeden Ordner siehst du eine kleine Markierung mit Namen und einer Übersicht der Änderungen. Klicke auf eine Markierung, um **Isolierte Kopie verwalten** zu öffnen. Dort siehst du den Branch und den Status jedes Ordners und kannst seine eigenen Schaltflächen verwenden:
+
+- **Ordner öffnen** öffnet diesen Ordner. **Vom Hauptprojekt aktualisieren** holt die neuesten Änderungen. **Zum Hauptprojekt hinzufügen** übernimmt die Änderungen des Ordners ins Hauptprojekt.
+- **Zur Überprüfung senden** erscheint, wenn der Ordner Änderungen enthält und die Option **Schaltfläche „Speichern und senden“** aktiviert ist. Die App speichert deine Änderungen auf deinem Computer, sendet den Branch an GitHub und öffnet einen Pull Request oder verwendet einen vorhandenen. Wenn die Überprüfung bereits läuft, heißt die Schaltfläche **Änderungen senden**. Zwischen den Schritten kannst du **Abbrechen** wählen. Alles, was bereits gespeichert wurde, bleibt auf deinem Computer.
+- Wenn eine Aktualisierung pausiert, wähle **Aktualisierung fortsetzen** oder **Aktualisierung abbrechen**. Bei Konflikten kannst du auch **Bot um Korrektur bitten** wählen, wenn die Option aktiviert ist.
+
+**Isolierte Kopie abschließen** und **Isolierte Kopie verwerfen** gelten für die ganze Kopie, nicht für einzelne Ordner. Normalerweise bleibt **Isolierte Kopie abschließen** deaktiviert, bis du die Änderungen aller Ordner zum Hauptprojekt hinzugefügt hast.
+
+## Konflikte lösen
+
+Wenn sich dieselben Dateien in der Kopie und im Hauptprojekt geändert haben, kann die Aktualisierung pausieren und die betroffenen Dateien auflisten. Korrigiere sie selbst oder wähle **Bot um Korrektur bitten**. Der Bot korrigiert nur die aufgelisteten Dateien und lässt die Aktualisierung pausiert. Wenn alles bereit ist, wähle **Aktualisierung fortsetzen** oder beende den Vorgang mit **Aktualisierung abbrechen**.
+
+## Einstellungen ändern
+
+Gehe zu **Einstellungen** → **Aussehen** → **Isolierte Kopien**. Beide Optionen sind standardmäßig aktiviert:
+
+- **Zeigt die Schaltfläche, um den Bot zu bitten, Konflikte in isolierten Kopien zu beheben.**
+- **Erlaubt einer neuen isolierten Kopie, mehrere Repositorys einzuschließen, wenn der Projektordner mehr als eines hat.**
+
+## Einschränkungen
+
+- Du kannst isolierte Kopien nur in der Desktop-App erstellen. Die mobilen Apps und die CLI erstellen keine isolierten Kopien.
+- Bei einer Kopie mit mehreren Repositorys gibt es noch kein Terminal und keine Ansicht **Was der Bot geändert hat** für einzelne Ordner.
+- Wenn der Projektordner kein Git-Repository ist und du weniger als zwei Ordner auswählst, erstellt die App keine Kopie und sendet deine Nachricht nicht. Die Schaltfläche **Senden** sieht trotzdem benutzbar aus.
+- Wenn die App nicht ermitteln kann, wie viele Änderungen eines Ordners noch zu übernehmen sind, kann **Isolierte Kopie abschließen** verfügbar aussehen. Du kannst die Kopie trotzdem erst abschließen, nachdem du die Änderungen aller Ordner zum Hauptprojekt hinzugefügt hast.
