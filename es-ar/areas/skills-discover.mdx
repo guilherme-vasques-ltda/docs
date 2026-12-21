@@ -12,6 +12,22 @@ Las **Skills** son instrucciones reutilizables que les enseñan a los Bots a tra
 - Una Skill del equipo aplica a los Bots que tienen acceso a ella, junto con las instrucciones del equipo y del proyecto. Las instrucciones específicas de la tarea siguen aplicando.
 - Cada Bot recibe las Skills que puede usar en la conversación donde corre.
 
+## Aprobación de Skills del equipo
+
+En Desktop, un administrador del equipo elige cómo ingresan las nuevas Skills del equipo y sus cambios:
+
+- **Permitir** (por defecto): las nuevas Skills y los cambios funcionan de inmediato.
+- **Pedir aprobación**: una nueva Skill se guarda, pero queda en espera, con un contador en el botón. No funciona y los Bots no la ven hasta que un administrador la apruebe. Un cambio de un miembro en una Skill existente (desde la app, un Bot o una actualización de GitHub) se convierte en una **nueva versión** que espera de la misma forma, marcada como **Nueva versión en espera**; la versión aprobada sigue funcionando hasta que un administrador apruebe la nueva. El administrador ve quién la agregó o modificó (o si lo hizo un Bot), revisa sus archivos uno por uno y elige **Aprobar** o **Rechazar**. Rechazar una Skill nueva la elimina; rechazar una nueva versión descarta solo esa versión. Si la Skill cambia durante la revisión, hay que revisarla de nuevo.
+- **Bloquear**: nadie puede agregar una nueva Skill del equipo (desde la app, un Bot, GitHub, Discover, paquetes o al mover una Skill personal al equipo), y solo un administrador puede cambiar las existentes.
+
+Con **Pedir aprobación** y **Bloquear**, solo un administrador puede eliminar una Skill del equipo o uno de sus archivos; un miembro, un Bot o una tarea programada no pueden hacerlo. Una nueva Skill que espera aprobación todavía se puede eliminar.
+
+- Los cambios del propio administrador en la app se aplican de inmediato con cualquier configuración.
+- Solo un administrador en la app cambia la configuración o decide. Los miembros ven la página en modo de solo lectura y un Bot nunca aprueba.
+- Un cambio o eliminación hecho por un Bot, una tarea o un inicio de sesión por CLI cuenta como acción de un miembro, aunque pertenezca a un administrador.
+- Las Skills personales no se ven afectadas. Las apps anteriores también siguen la configuración, porque el servidor la aplica.
+- Una nueva Skill que espera aprobación queda fuera de la exportación del equipo.
+
 ## Discover
 
 **Discover** busca Skills compartidas en el catálogo público `skills.sh` a través de tu servidor.
