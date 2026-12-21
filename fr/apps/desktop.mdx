@@ -63,6 +63,34 @@ Vous partagez votre écran ou enregistrez une vidéo ? Activez le **Mode diffusi
   Le mode diffusion est **uniquement visuel**. Il ne modifie pas le texte que vous copiez, tapez ou envoyez, et ne remplace pas la protection côté serveur. Il ne couvre pas non plus le terminal, les pages ouvertes dans le navigateur intégré ni les très grands blocs. Fermez toute information sensible avant de partager.
 </Warning>
 
+## Annuler la réponse d'un Bot
+
+Quand un Bot exécuté sur cet ordinateur modifie des fichiers pendant sa réponse, une ligne indique **Modifications · N fichiers**, le nombre de fichiers créés, modifiés et supprimés, et un bouton **Annuler**, désactivé tant qu'un Bot travaille.
+
+- **Annuler** ouvre une page à la place de la conversation. Celle-ci reste inchangée ; seuls les fichiers reviennent à leur état avant la réponse, y compris vos propres enregistrements dans le dossier pendant ce temps.
+- Les fichiers pouvant être restaurés sont tous cochés. Pour ceux qui **restent en l'état**, une raison s'affiche, par exemple « Modifié dans une réponse ultérieure. Annulez-la d'abord. » ou « Trop volumineux à conserver (plus de 5 Mo). »
+- Les fichiers créés par la réponse vont dans la corbeille. Sur un système sans corbeille, ils restent en place.
+- Avant d'écrire et avant la mise à la corbeille, Mexerica relit chaque fichier. S'il ne correspond plus à l'état laissé par la réponse, il reste inchangé.
+- Après réussite, la page indique le nombre de fichiers restaurés et placés dans la corbeille. La ligne affiche **Annulé** et votre prochain message informe le Bot, dans une phrase fixe sans noms de fichiers, que les fichiers ont été restaurés.
+- Si au moins deux réponses ont modifié des fichiers, **Modifications dans cette conversation · N fichiers** au-dessus de la zone de message ouvre la même page pour toute la conversation.
+
+Limites :
+
+- La ligne apparaît seulement sur une réponse que le serveur a désignée comme responsable des modifications. Une ancienne réponse, une réponse interrompue ou enregistrée par un ancien serveur ne montre que le lien **Modifications dans cette conversation**. Avec un ancien serveur, l'application ne conserve pas de nouvelles versions.
+- Si la ligne n'apparaît pas juste après une réponse, par exemple après avoir quitté puis rouvert la conversation, elle apparaît à sa mise à jour. Les modifications restent sur la page de la conversation.
+- Les fichiers contenant habituellement des mots de passe ou des clés (`.env`, `.pem`, `.key`, `id_rsa` et `.npmrc`) ne sont jamais conservés et restent donc inchangés.
+- Dans un très grand dossier de plus de 50 000 éléments, les fichiers créés par la réponse peuvent rester en place au lieu d'aller dans la corbeille, pour éviter une suppression accidentelle.
+- Les versions restent sur cet ordinateur pendant 7 jours. Les réponses qui modifient un très grand nombre de fichiers ne sont pas conservées. Les Bots dans le cloud ne sont pas inclus et les applications mobiles ne l'affichent pas encore.
+- Dans **Réglages → Sécurité → Versions des fichiers**, désactivez **Conserver les versions des fichiers à chaque réponse du Bot**, activé par défaut, ou effacez toutes les versions avec **Effacer les versions**.
+
+## Utilisation des ressources par les Bots
+
+Ouvrez **Utilisation des ressources par les Bots** en bas de la barre latérale pour voir le processeur et la mémoire utilisés par les tâches actives que Mexerica exécute directement sur cet ordinateur.
+
+- Cherchez par nom de tâche ou de Bot et choisissez une colonne pour trier par utilisation décroissante. Le processeur nécessite deux relevés. Vous pouvez sélectionner jusqu'à 50 tâches à la fois.
+- La première version ne montre pas les tâches lancées par des programmes installés séparément ou sur d'autres ordinateurs, même dans la même équipe, et n'agit jamais sur elles.
+- La fonction apparaît sur les serveurs compatibles et l'administrateur peut la désactiver. Les mesures restent sur cet ordinateur.
+
 ## GitHub et panneaux d'opérations
 
 À côté de Kubernetes, Grafana, Linear, GitLab et des bases de données, Desktop affiche les arbres de fichiers modifiés, les diffs, l'état des vérifications et les actions PR **GitHub** (**Approuver**, **Demander des changements**, **Commenter** et **Fusionner** via `merge`, `squash` ou `rebase`) grâce à votre session locale `gh auth login`.

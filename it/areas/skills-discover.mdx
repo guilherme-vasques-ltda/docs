@@ -12,6 +12,22 @@ Le **Skills** sono istruzioni riutilizzabili che insegnano ai Bot a lavorare a m
 - Una Skill del team si applica ai Bot che vi hanno accesso, insieme alle istruzioni del team e del progetto. Le istruzioni specifiche dell'attività restano comunque valide.
 - Ogni Bot riceve le skills utilizzabili nella conversazione in cui opera.
 
+## Approvazione delle Skills del team
+
+In Desktop, un amministratore del team sceglie come accettare nuove Skills e modifiche:
+
+- **Consenti** (predefinito): le nuove Skills e le modifiche funzionano subito.
+- **Richiedi approvazione**: una nuova Skill viene salvata ma resta in attesa, con un conteggio sul pulsante. Non funziona e i Bot non la vedono finché un amministratore non la approva. Una modifica di un membro a una Skill esistente, dall'app, da un Bot o da un aggiornamento GitHub, diventa una **nuova versione** in attesa, indicata come **Nuova versione in attesa**. La versione approvata continua a funzionare fino all'approvazione della nuova. L'amministratore vede chi l'ha aggiunta o modificata, o se l'ha fatto un Bot, esamina i file uno alla volta e sceglie **Approva** o **Rifiuta**. Rifiutare una nuova Skill la elimina; rifiutare una nuova versione elimina solo quella. Se la Skill cambia durante la revisione, va esaminata di nuovo.
+- **Blocca**: nessuno può aggiungere una Skill al team dall'app, da un Bot, GitHub, Scopri, pacchetti o spostando una Skill personale al team. Solo un amministratore può modificare le Skills esistenti.
+
+Con **Richiedi approvazione** e **Blocca**, solo un amministratore può eliminare una Skill del team o un suo file; un membro, un Bot o un'attività programmata non può farlo. Una nuova Skill ancora in attesa può comunque essere eliminata.
+
+- Le modifiche di un amministratore nell'app vengono sempre applicate subito.
+- Solo un amministratore può cambiare l'impostazione o decidere nell'app. I membri vedono la pagina in sola lettura e un Bot non approva mai.
+- Una modifica o eliminazione da parte di un Bot, un'attività o un accesso CLI conta come quella di un membro, anche se appartiene a un amministratore.
+- Le Skills personali non sono interessate. Anche le app più vecchie rispettano l'impostazione, perché viene applicata dal server.
+- Una nuova Skill in attesa non viene inclusa nell'esportazione del team.
+
 ## Scopri
 
 **Scopri** cerca le skills condivise nel catalogo pubblico `skills.sh` tramite il tuo server.

@@ -63,6 +63,34 @@ Para desactivarlo, andá a **Configuración → Apariencia → Documentos** y de
   El Modo presentación es **solo visual**. No cambia lo que copiás, escribís o enviás, ni reemplaza la protección del servidor. Tampoco cubre la terminal, páginas del navegador integrado ni bloques muy grandes. Cerrá lo sensible antes de compartir.
 </Warning>
 
+## Deshacer una respuesta del Bot
+
+Cuando un Bot que se ejecuta en esta computadora cambia archivos al responder, una línea debajo de la respuesta muestra **Cambios · N archivos**, con la cantidad de archivos creados, modificados y eliminados, y un botón **Deshacer** (bloqueado mientras un Bot trabaja).
+
+- **Deshacer** abre una página en lugar de la conversación. La conversación queda igual; solo los archivos vuelven al estado anterior a la respuesta. Esto incluye todo lo que cambió en la carpeta durante la respuesta, incluso lo que guardaste vos en ese tiempo.
+- Los archivos que se pueden recuperar aparecen con casillas marcadas. Los que **quedan como están** muestran el motivo, por ejemplo: "Modificado en una respuesta posterior. Deshacé esa primero." o "Demasiado grande para guardar (más de 5 MB)."
+- Los archivos creados por la respuesta van a la Papelera. En un sistema sin Papelera, quedan donde están.
+- Justo antes de escribir y otra vez antes de enviar a la Papelera, Mexerica lee cada archivo de nuevo. Si ya no está como lo dejó la respuesta, queda como está en lugar de sobrescribirse.
+- Si funciona, la página muestra cuántos archivos se recuperaron y cuántos fueron a la Papelera. La línea debajo de la respuesta muestra **Deshecho** y tu próximo mensaje le indica al Bot, en una frase fija sin nombres de archivos, que se restauraron archivos.
+- Cuando dos o más respuestas modificaron archivos, **Cambios en esta conversación · N archivos** encima del cuadro de mensaje abre la misma página para toda la conversación.
+
+Límites:
+
+- La línea solo aparece en la respuesta que el servidor marcó como responsable de los cambios. Una respuesta anterior a esta función, interrumpida al final o guardada por un servidor sin actualizar no tiene línea, solo el enlace **Cambios en esta conversación**. Con un servidor sin actualizar, la app no guarda nuevas versiones de archivos.
+- Si la línea no aparece justo después de la respuesta (por ejemplo, si saliste de la conversación y volviste), aparece cuando se actualiza la conversación. Los cambios siempre están en la página de la conversación.
+- Los archivos que suelen guardar contraseñas o claves (archivos `.env`, `.pem`, `.key`, `id_rsa` y `.npmrc`) nunca se guardan y siempre quedan como están.
+- En una carpeta muy grande (más de 50.000 elementos), los archivos creados por la respuesta pueden quedar como están en lugar de ir a la Papelera, para no eliminar por error algo que ya existía.
+- Las versiones solo quedan en esta computadora durante 7 días. No se guardan respuestas que cambian una cantidad muy grande de archivos. Los Bots en la nube no están incluidos y las apps de celular todavía no muestran esta función.
+- En **Configuración → Seguridad → Versiones de archivos**, desactivá **Guardar versiones de archivos con cada respuesta del Bot** (activado por defecto) o eliminá todas las versiones guardadas con **Eliminar versiones**.
+
+## Uso de recursos de los Bots
+
+Abrí **Uso de recursos de los Bots** cerca del final de la barra lateral para ver el procesador y la memoria que usan las tareas activas que Mexerica ejecuta directamente en esta computadora.
+
+- Buscá por nombre de tarea o Bot y seleccioná una columna para ordenar por mayor uso. El uso del procesador necesita dos lecturas. Podés seleccionar hasta 50 tareas a la vez.
+- La primera versión no muestra trabajos iniciados por programas instalados por separado o en otras computadoras, aunque sean del mismo equipo, y nunca actúa sobre ellos.
+- Aparece en servidores compatibles y el administrador del servidor puede desactivarla. Las lecturas quedan en esta computadora.
+
 ## GitHub y paneles de operaciones
 
 Junto a Kubernetes, Grafana, Linear, GitLab y bases de datos, Desktop muestra árboles de archivos modificados, diffs, chequeos y acciones de PR en **GitHub** (**Aprobar**, **Pedir cambios**, **Comentar** y **Merge** vía `merge`, `squash` o `rebase`) usando tu sesión local `gh auth login`.
