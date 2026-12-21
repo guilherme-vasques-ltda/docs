@@ -63,6 +63,34 @@ Stai condividendo lo schermo o registrando? Attiva la **Modalità trasmissione**
   La modalità trasmissione è **solo visiva**. Non cambia il testo che copi, digiti o invii e non sostituisce la protezione lato server. Inoltre non copre il terminale, le pagine aperte nel browser integrato o blocchi molto grandi. Chiudi tutto ciò che è sensibile prima di condividere.
 </Warning>
 
+## Annullare una risposta del Bot
+
+Quando un Bot eseguito su questo computer modifica file durante una risposta, una riga mostra **Modifiche · N file**, quanti file sono stati creati, modificati ed eliminati e il pulsante **Annulla**, bloccato mentre un Bot lavora.
+
+- **Annulla** apre una pagina al posto della conversazione. La conversazione resta invariata; solo i file tornano allo stato precedente alla risposta, comprese le modifiche che hai salvato tu nella cartella durante quel tempo.
+- I file ripristinabili sono tutti selezionati. Per quelli che **restano invariati** viene indicato il motivo, per esempio «Modificato in una risposta successiva. Annulla prima quella.» o «Troppo grande da conservare (oltre 5 MB).»
+- I file creati dalla risposta vanno nel Cestino. Su un sistema senza Cestino restano dove sono.
+- Prima di scrivere e prima di spostare nel Cestino, Mexerica rilegge ogni file. Se non è più come lo aveva lasciato la risposta, resta invariato.
+- Al termine, la pagina indica quanti file sono stati ripristinati e quanti spostati nel Cestino. La riga mostra **Annullato** e il tuo prossimo messaggio informa il Bot del ripristino con una frase fissa senza nomi di file.
+- Se almeno due risposte hanno modificato file, **Modifiche in questa conversazione · N file** sopra la casella del messaggio apre la stessa pagina per l'intera conversazione.
+
+Limiti:
+
+- La riga appare solo sulla risposta che il server ha segnato come responsabile delle modifiche. Una risposta precedente alla funzione, interrotta o salvata da un vecchio server mostra solo il link **Modifiche in questa conversazione**. Con un vecchio server l'app non conserva nuove versioni dei file.
+- Se la riga non appare subito, per esempio dopo aver lasciato e riaperto la conversazione, appare al suo aggiornamento. Le modifiche restano sulla pagina della conversazione.
+- I file che di solito contengono password o chiavi (`.env`, `.pem`, `.key`, `id_rsa` e `.npmrc`) non vengono mai conservati e restano invariati.
+- In una cartella molto grande, con oltre 50.000 elementi, i file creati dalla risposta possono restare al loro posto invece di andare nel Cestino, per evitare eliminazioni accidentali.
+- Le versioni restano solo su questo computer per 7 giorni. Le risposte che modificano moltissimi file non vengono conservate. I Bot nel cloud non sono inclusi e le app per telefono non mostrano ancora questa funzione.
+- In **Impostazioni → Sicurezza → Versioni dei file**, disattiva **Conserva le versioni dei file a ogni risposta del Bot**, attivo per impostazione predefinita, oppure cancella tutte le versioni con **Cancella versioni**.
+
+## Uso delle risorse dei Bot
+
+Apri **Uso delle risorse dei Bot** vicino al fondo della barra laterale per vedere processore e memoria usati dalle attività attive che Mexerica esegue direttamente su questo computer.
+
+- Cerca per nome dell'attività o del Bot e seleziona una colonna per ordinare dal consumo più alto. Il processore richiede due rilevazioni. Puoi selezionare fino a 50 attività alla volta.
+- La prima versione non mostra le attività avviate da programmi installati separatamente o su altri computer, anche dello stesso team, e non interviene mai su di esse.
+- Appare sui server compatibili e l'amministratore del server può disattivarla. Le misurazioni restano su questo computer.
+
 ## GitHub e pannelli operativi
 
 Insieme a Kubernetes, Grafana, Linear, GitLab e database, Desktop mostra alberi di file modificati, diff, stato dei controlli e azioni PR di **GitHub** (**Approva**, **Richiedi modifiche**, **Commenta** e **Merge** con `merge`, `squash` o `rebase`) usando la tua sessione locale `gh auth login`.

@@ -12,6 +12,22 @@ Les **Skills** sont des instructions réutilisables qui apprennent aux Bots à t
 - Une Skill d'équipe s'applique aux Bots autorisés, en plus des instructions d'équipe et de projet.
 - Chaque Bot reçoit les Skills utilisables dans la conversation où il tourne.
 
+## Approbation des Skills de l'équipe
+
+Dans Desktop, un administrateur de l'équipe choisit comment accepter les nouvelles Skills et leurs modifications :
+
+- **Autoriser** (par défaut) : les nouvelles Skills et leurs modifications fonctionnent immédiatement.
+- **Demander une approbation** : une nouvelle Skill est enregistrée mais attend, avec un compteur sur le bouton. Elle ne fonctionne pas et les Bots ne la voient pas avant l'approbation d'un administrateur. Une modification d'une Skill existante par un membre, depuis l'application, un Bot ou une mise à jour GitHub, devient une **nouvelle version** en attente, marquée **Nouvelle version en attente**. La version approuvée continue de fonctionner en attendant. L'administrateur voit qui l'a ajoutée ou modifiée, ou si un Bot l'a fait, examine ses fichiers un par un et choisit **Approuver** ou **Refuser**. Refuser une nouvelle Skill la supprime ; refuser une nouvelle version ne supprime que celle-ci. Si la Skill change pendant l'examen, il faut la vérifier à nouveau.
+- **Bloquer** : personne ne peut ajouter une Skill d'équipe depuis l'application, un Bot, GitHub, Discover, des packs ou en transférant une Skill personnelle à l'équipe. Seul un administrateur peut modifier les Skills existantes.
+
+Avec **Demander une approbation** ou **Bloquer**, seul un administrateur peut supprimer une Skill d'équipe ou l'un de ses fichiers ; un membre, un Bot ou une tâche planifiée ne le peut pas. Une nouvelle Skill encore en attente peut toutefois être supprimée.
+
+- Les modifications d'un administrateur dans l'application sont toujours appliquées immédiatement.
+- Seul un administrateur peut changer le réglage ou décider dans l'application. Les membres voient la page en lecture seule et un Bot n'approuve jamais.
+- Une modification ou suppression par un Bot, une tâche ou une connexion CLI compte comme celle d'un membre, même si elle appartient à un administrateur.
+- Les Skills personnelles ne sont pas concernées. Les anciennes applications suivent aussi ce réglage, car le serveur l'applique.
+- Une nouvelle Skill en attente d'approbation est exclue de l'export de l'équipe.
+
 ## Discover
 
 **Discover** recherche des Skills partagées dans le catalogue public `skills.sh` via votre serveur.
