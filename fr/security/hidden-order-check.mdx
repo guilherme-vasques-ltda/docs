@@ -1,0 +1,64 @@
+---
+title: "Vérification des ordres cachés"
+sidebarTitle: "Vérification des ordres cachés"
+description: "La vérification par IA est désactivée tant que vous ne l’activez pas, et elle utilise vos propres clés."
+---
+
+Une page, un e-mail ou un service connecté peut cacher un ordre pour votre Bot. Mexerica les cherche déjà, gratuitement et sans envoyer le texte à personne ; une IA en trouve davantage.
+
+## La vérification gratuite
+
+Mexerica cherche toujours les pièges connus dans ce que lisent vos Bots. C’est gratuit, et le texte n’est envoyé à personne. Quand il en repère un, la réponse affiche cet avertissement :
+
+> Un texte lu par le Bot contient peut-être un ordre caché.
+
+**Voir les détails** indique pourquoi :
+
+- Demande au Bot d'ignorer ses instructions ou de vous cacher quelque chose
+- Essaie de donner un autre rôle au Bot
+- Demande des mots de passe, des clés ou les instructions privées du Bot
+- Imite des messages internes de l'application
+- Contient du texte invisible pour les personnes
+- Une IA que vous avez activée y a lu un ordre
+
+Le Bot a déjà lu ce texte. Vérifiez avant d'approuver quoi que ce soit qui s'appuie dessus. L’absence d’avertissement ne veut pas dire que le texte est sûr.
+
+## Chercher les ordres cachés avec l’IA
+
+La vérification par IA est désactivée tant que vous ne l’activez pas, et elle utilise vos propres clés.
+
+Ce que lisent vos Bots est envoyé à Google et, en cas de doute, à OpenAI. Les mots de passe et les clés que nous reconnaissons sont retirés avant.
+
+### Comment l’activer
+
+<Steps>
+  <Step title="Vérification des ordres cachés">
+    - **Desktop:** Paramètres → Confidentialité et sécurité → Vérification des ordres cachés
+    - **iPhone, iPad, Android:** Compte → Vérification des ordres cachés
+  </Step>
+  <Step title="Sur cet écran, enregistrez vos clés">
+    - **Google (Gemini):** Vérifie tous les textes. Utilisez un compte avec la facturation activée : avec l’offre gratuite, Google peut utiliser le texte pour améliorer ses produits. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Facultatif):** Tranche les cas de doute. Sans elle, Google décide seul. Un abonnement ChatGPT n’inclut pas cette clé. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    Ce sont les mêmes clés que dans Voix : ce que vous changez ici change aussi là-bas.
+  </Step>
+  <Step title="Activez Chercher les ordres cachés avec l’IA">
+    Le choix et les clés du propriétaire du Bot comptent, même quand quelqu’un d’autre lui parle.
+  </Step>
+</Steps>
+
+### Quand elle trouve un ordre
+
+Vous voyez un avertissement, et le Bot n’agit pas seul jusqu’à la fin de cette réponse. Le message d’un webhook attend votre décision.
+
+La CLI affiche seulement l’avertissement, sous l’action qui a lu le texte.
+
+### Coût estimé
+
+De 0,20 US$ à 0,60 US$ par mois pour environ 900 textes, facturés par Google et OpenAI sur vos comptes.
+
+### Limites
+
+Jusqu’à 2 000 textes par jour. Au-delà, ou quand une IA ne répond pas, la vérification gratuite de Mexerica continue seule.
+
+Dans notre test, avec 56 ordres cachés et 50 textes ordinaires, tous inventés, la vérification gratuite a trouvé 14 ordres, Google seul en a trouvé 54, et Google avec OpenAI les 56. Aucun des trois n’a signalé un texte ordinaire. Vos résultats peuvent varier.
