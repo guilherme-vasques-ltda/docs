@@ -1,0 +1,53 @@
+---
+title: "Cópias isoladas"
+sidebarTitle: "Cópias isoladas"
+description: "Trabalhe em uma cópia separada do seu projeto no app Desktop e junte as mudanças quando estiver tudo pronto."
+---
+
+Uma cópia isolada é uma pasta separada com sua própria branch do Git, usada por uma única conversa. As mudanças feitas na cópia só chegam à pasta principal do projeto quando você as junta.
+
+## Crie uma cópia isolada
+
+No seletor de [projetos](/pt-br/areas/projects), escolha **Nova cópia isolada** e dê um nome à cópia. O seletor mostra de qual branch ela parte.
+
+Você também pode usar o menu da conversa:
+
+- **Nova conversa na cópia isolada** inicia outra conversa em uma nova cópia.
+- **Continuar em uma cópia isolada** leva o trabalho atual para uma nova cópia sem trocar de conversa.
+- **Gerenciar cópia isolada** abre os controles de uma cópia existente.
+
+## Inclua vários repositórios
+
+Se a pasta do projeto tem pelo menos dois repositórios Git, **Pastas que entram na cópia** mostra uma caixa de seleção para cada um. Se houver até três repositórios, as caixas já vêm marcadas. Se houver mais de três, nenhuma vem marcada. Marque as que você quer incluir.
+
+- Marque duas ou mais caixas para criar uma única cópia com esses repositórios. O Bot trabalha em uma só pasta que reúne todos eles.
+- Se você marcar menos de duas caixas e a própria pasta do projeto for um repositório Git, a cópia abrange a pasta inteira.
+- Se você marcar menos de duas caixas e a pasta do projeto não for um repositório Git, o app não cria a cópia nem envia sua mensagem.
+
+## Gerencie a cópia na conversa
+
+Cada pasta aparece com uma etiqueta que mostra seu nome e um resumo das mudanças. Clique em qualquer etiqueta para abrir **Gerenciar cópia isolada**. Você vê a branch e a situação de cada pasta e pode usar os controles dela:
+
+- **Abrir pasta** abre a pasta. **Atualizar com o projeto principal** traz as mudanças mais recentes. **Juntar ao projeto principal** leva as mudanças da pasta para o projeto principal.
+- **Enviar para revisão** aparece quando a pasta tem mudanças e o **Botão de salvar e enviar** está ativado. O app salva as mudanças no seu computador, envia a branch para o GitHub e abre ou reaproveita um pull request. Se já houver uma revisão aberta, o botão mostra **Enviar mudanças**. Você pode clicar em **Cancelar** entre as etapas. O que já foi salvo fica no seu computador.
+- Quando uma atualização pausa, use **Continuar atualização** ou **Cancelar atualização**. Se houver conflitos e a opção estiver ativada, você também pode escolher **Pedir ao Bot para corrigir**.
+
+**Concluir cópia isolada** e **Descartar cópia isolada** valem para toda a cópia, não para uma pasta por vez. Normalmente, **Concluir cópia isolada** fica desativado até você juntar as mudanças de todas as pastas ao projeto principal.
+
+## Resolva conflitos
+
+Se os mesmos arquivos mudaram na cópia e no projeto principal, a atualização pode pausar e listar os arquivos em conflito. Corrija esses arquivos ou escolha **Pedir ao Bot para corrigir**. O Bot corrige só os arquivos da lista e mantém a atualização pausada. Quando estiver tudo pronto, escolha **Continuar atualização** ou use **Cancelar atualização** para parar.
+
+## Altere suas configurações
+
+Acesse **Configurações** → **Aparência** → **Cópias isoladas**. As duas opções vêm ativadas:
+
+- **Mostra o botão para pedir ao Bot que corrija conflitos nas cópias isoladas.**
+- **Permite que uma nova cópia isolada inclua vários repositórios quando a pasta do projeto tem mais de um.**
+
+## Limites
+
+- Você só pode criar cópias isoladas no app Desktop. Os apps de celular e a CLI não criam essas cópias.
+- Em uma cópia com vários repositórios, o terminal e **O que o Bot mudou** ainda não estão disponíveis por pasta.
+- Se a pasta do projeto não for um repositório Git e você marcar menos de duas pastas, o app não cria a cópia nem envia a mensagem. Mesmo assim, o botão **Enviar** parece disponível.
+- Se o app não conseguir contar quantas mudanças de uma pasta ainda precisam ser juntadas, **Concluir cópia isolada** pode parecer disponível. Mesmo assim, o app só conclui a cópia depois que você junta ao projeto principal as mudanças de todas as pastas.
