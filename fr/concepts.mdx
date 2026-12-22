@@ -1,7 +1,7 @@
 ---
 title: "Concepts clés"
 sidebarTitle: "Concepts clés"
-description: "Comprenez les briques de base de Mexerica Power : Équipe, Bot, Tour, Tâche, Boîte de réception, Moteur et Ordinateur."
+description: "Comprenez les briques de base de Mexerica Power : Équipe, Bot, Tour, Travail, Boîte de réception, Moteur et Ordinateur."
 ---
 
 Mexerica Power organise le travail avec des Bots IA autour de quelques concepts simples afin que vous puissiez coordonner vos Bots seul ou en équipe.
@@ -13,8 +13,8 @@ Mexerica Power organise le travail avec des Bots IA autour de quelques concepts 
 | **Équipe** | Espace partagé regroupant les membres (administrateur, éditeur ou lecteur), les Bots, les ordinateurs, les instructions d'équipe et les connecteurs. |
 | **Bot** | Un coéquipier IA permanent avec un nom, un avatar, un propriétaire et des instructions fixes. Il garde un chat direct avec vous et peut rejoindre les canaux d'équipe. |
 | **Tour** | Un cycle de travail d'un Bot : il lit votre message (ou un déclencheur automatique), réfléchit, utilise des outils et répond. |
-| **Tâche** | Une conversation dédiée à un travail précis. Créée manuellement (**Nouvelle tâche**) ou déléguée par un Bot en arrière-plan. |
-| **Boîte de réception** | Le troisième onglet latéral (après **Bots** et **Tâches**). Il affiche uniquement ce qui attend votre réponse ou approbation. |
+| **Travail** | Une conversation dédiée à un travail précis. Créée manuellement (**Nouveau travail**) ou déléguée par un Bot en arrière-plan. |
+| **Boîte de réception** | Le troisième onglet latéral (après **Bots** et **Travaux**). Il affiche uniquement ce qui attend votre réponse ou approbation. |
 | **Ordinateur** | La machine locale ou distante où se trouvent les fichiers et où tournent les commandes — votre portable ou un serveur à vous. |
 | **Moteur** | L'outil d'IA installé sur cet ordinateur (Claude Code, Codex, OpenCode, Grok Build, Antigravity ou Hermes) qui exécute les tours. |
 
@@ -24,7 +24,7 @@ Mexerica Power organise le travail avec des Bots IA autour de quelques concepts 
 flowchart TD
   A[Vous envoyez un message à un Bot] --> B[Tour : lit, planifie et exécute des outils]
   B -->|traite directement| R[Répond dans le chat]
-  B -->|vous demandez de déléguer| T[Crée une tâche enfant en arrière-plan]
+  B -->|vous demandez de déléguer| T[Crée un travail auxiliaire en arrière-plan]
   B -->|besoin d'une décision ou approbation| Q[Envoie l'élément dans la Boîte de réception]
   T -->|termine ou rencontre un blocage| REP[Rend compte au Bot parent]
   REP --> B2[Un nouveau tour du Bot vous résume]
@@ -37,9 +37,9 @@ flowchart TD
 ## Portée et limites du contexte
 
 - **Équipe vs. personnel :** instructions, Skills et connecteurs peuvent être partagés avec l'équipe ou gardés privés.
-- **Héritage des tâches enfants :** lorsqu'un Bot délègue une tâche en arrière-plan, elle hérite des connexions actives et du mode de permission de son Bot parent.
+- **Héritage des travaux auxiliaires :** lorsqu'un Bot délègue un travail en arrière-plan, celui-ci hérite des connexions actives et du mode de permission de son Bot parent.
 - **Ordinateur local vs. serveur distant :** un ordinateur portable ne tourne que lorsqu'il est allumé ; un serveur distant garde les tours actifs même capot fermé.
 
 <Tip>
-  Envie de voir l'usage quotidien ? Lisez [Chats, tâches et Boîte de réception](/fr/bots/sessions-and-tasks).
+  Envie de voir l'usage quotidien ? Lisez [Chats, travaux et Boîte de réception](/fr/bots/sessions-and-tasks).
 </Tip>
