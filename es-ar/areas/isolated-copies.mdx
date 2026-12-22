@@ -1,0 +1,53 @@
+---
+title: "Copias aisladas"
+sidebarTitle: "Copias aisladas"
+description: "Trabajá en una copia separada de tu proyecto en la app de escritorio y agregá los cambios cuando estén listos."
+---
+
+Una copia aislada es una carpeta separada con su propia rama de Git para una sola conversación. Los cambios en la copia no tocan la carpeta principal del proyecto hasta que los agregues.
+
+## Creá una copia aislada
+
+En el selector de [proyectos](/es-ar/areas/projects), elegí **Nueva copia aislada** y ponele un nombre. El selector te muestra de qué rama parte la copia.
+
+También podés usar el menú de la conversación:
+
+- **Nueva conversación en la copia aislada** inicia otra conversación en una copia nueva.
+- **Continuar en una copia aislada** lleva tu trabajo actual a una copia nueva sin cambiar de conversación.
+- **Administrar copia aislada** abre los controles de una copia existente.
+
+## Incluí varios repositorios
+
+Si la carpeta del proyecto tiene al menos dos repositorios Git, **Carpetas que entran en la copia** muestra una casilla por repositorio. Si hay hasta tres repositorios, todas las casillas vienen marcadas. Si hay más de tres, ninguna viene marcada: elegí las que quieras incluir.
+
+- Marcá dos o más casillas para crear una sola copia con esos repositorios. El Bot trabaja en una única carpeta que los reúne.
+- Si marcás menos de dos casillas y la carpeta del proyecto es un repositorio Git, la copia abarca toda la carpeta.
+- Si marcás menos de dos casillas y la carpeta del proyecto no es un repositorio Git, la app no crea la copia ni envía tu mensaje.
+
+## Administrá la copia desde la conversación
+
+Cada carpeta tiene una etiqueta con su nombre y un resumen de los cambios. Hacé clic en cualquier etiqueta para abrir **Administrar copia aislada**. Ahí podés ver la rama y el estado de cada carpeta y usar sus controles:
+
+- **Abrir carpeta** abre esa carpeta. **Actualizar desde el proyecto principal** trae los cambios más recientes. **Agregar al proyecto principal** incorpora los cambios de esa carpeta al proyecto principal.
+- **Enviar a revisión** aparece cuando la carpeta tiene cambios y el **Botón de guardar y enviar** está activado. La app guarda los cambios en tu computadora, envía la rama a GitHub y abre o reutiliza un pull request. Si ya hay una revisión abierta, el botón dice **Enviar cambios**. Podés elegir **Cancelar** entre pasos. Lo que ya guardaste queda en tu computadora.
+- Si se pausa una actualización, usá **Continuar actualización** o **Cancelar actualización**. Si hay conflictos y la opción está activada, también podés elegir **Pedir al Bot que lo corrija**.
+
+**Terminar copia aislada** y **Descartar copia aislada** se aplican a toda la copia, no a una sola carpeta. Normalmente, **Terminar copia aislada** no está disponible hasta que agregues los cambios de todas las carpetas al proyecto principal.
+
+## Resolvé conflictos
+
+Si cambiaron los mismos archivos en la copia y en el proyecto principal, la actualización puede pausarse y mostrar los archivos en conflicto. Corregilos o elegí **Pedir al Bot que lo corrija**. El Bot solo corrige los archivos de la lista y deja la actualización en pausa. Cuando esté todo listo, elegí **Continuar actualización** o usá **Cancelar actualización** para frenar.
+
+## Cambiá la configuración
+
+Entrá en **Configuración** → **Apariencia** → **Copias aisladas**. Las dos opciones están activadas de forma predeterminada:
+
+- **Muestra el botón para pedir al Bot que corrija conflictos en las copias aisladas.**
+- **Permite que una copia aislada nueva incluya varios repositorios cuando la carpeta del proyecto tiene más de uno.**
+
+## Límites
+
+- Solo podés crear copias aisladas en la app de escritorio. Las apps para celulares y la CLI no las crean.
+- En una copia con varios repositorios, todavía no podés abrir la terminal ni usar **Qué cambió el Bot** por carpeta.
+- Si la carpeta del proyecto no es un repositorio Git y marcás menos de dos carpetas, la app no crea la copia ni envía el mensaje. Igual, el botón **Enviar** sigue pareciendo disponible.
+- Si la app no puede determinar cuántos cambios de una carpeta faltan agregar, **Terminar copia aislada** puede parecer disponible. Igual, no te deja terminar hasta que agregues los cambios de todas las carpetas al proyecto principal.

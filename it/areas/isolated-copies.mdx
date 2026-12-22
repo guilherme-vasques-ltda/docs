@@ -1,0 +1,53 @@
+---
+title: "Copie isolate"
+sidebarTitle: "Copie isolate"
+description: "Lavora in una copia separata del tuo progetto nell’app desktop e aggiungi le modifiche quando sono pronte."
+---
+
+Una copia isolata è una cartella separata con un proprio ramo Git, riservata a una sola conversazione. Le modifiche nella copia non toccano la cartella principale del progetto finché non le aggiungi.
+
+## Crea una copia isolata
+
+Nel selettore dei [progetti](/it/areas/projects), scegli **Nuova copia isolata** e dai un nome alla copia. Il selettore mostra il ramo di partenza.
+
+Puoi anche usare il menu della conversazione:
+
+- **Nuova conversazione nella copia isolata** avvia un’altra conversazione in una nuova copia.
+- **Continua in una copia isolata** sposta il lavoro in corso in una nuova copia senza cambiare conversazione.
+- **Gestisci copia isolata** apre i comandi di una copia esistente.
+
+## Includi più repository
+
+Se la cartella del progetto contiene almeno due repository Git, **Cartelle da includere nella copia** mostra una casella per ciascuno. Fino a tre repository, tutte le caselle sono già selezionate. Se sono più di tre, non ne trovi nessuna selezionata: scegli quelle che vuoi includere.
+
+- Seleziona almeno due caselle per creare un’unica copia con quei repository. Il Bot lavora in una sola cartella che li contiene tutti.
+- Se selezioni meno di due caselle e la cartella del progetto è a sua volta un repository Git, la copia comprende l’intera cartella.
+- Se selezioni meno di due caselle e la cartella del progetto non è un repository Git, l’app non crea la copia e non invia il messaggio.
+
+## Gestisci la copia dalla conversazione
+
+Per ogni cartella vedi un’etichetta con il nome e un riepilogo delle modifiche. Fai clic su un’etichetta per aprire **Gestisci copia isolata**. Puoi vedere il ramo e lo stato di ogni cartella e usare i relativi comandi:
+
+- **Apri cartella** apre quella cartella. **Aggiorna dal progetto principale** recupera le ultime modifiche. **Aggiungi al progetto principale** aggiunge le modifiche di quella cartella al progetto principale.
+- **Invia per revisione** appare se la cartella contiene modifiche e il **Pulsante salva e invia** è attivo. L’app salva le modifiche sul tuo computer, invia il ramo a GitHub e apre o riutilizza una pull request. Se c’è già una revisione aperta, il pulsante mostra **Invia modifiche**. Puoi scegliere **Annulla** tra un passaggio e l’altro. Quello che hai già salvato rimane sul tuo computer.
+- Quando un aggiornamento è in pausa, usa **Continua aggiornamento** o **Annulla aggiornamento**. Se ci sono conflitti e l’opzione è attiva, puoi anche scegliere **Chiedi al Bot di correggere**.
+
+**Completa copia isolata** e **Scarta copia isolata** valgono per tutta la copia, non per le singole cartelle. Di norma, **Completa copia isolata** non è disponibile finché non aggiungi al progetto principale le modifiche di tutte le cartelle.
+
+## Risolvi i conflitti
+
+Se gli stessi file sono cambiati nella copia e nel progetto principale, l’aggiornamento può mettersi in pausa e mostrarti quali file sono in conflitto. Correggili o scegli **Chiedi al Bot di correggere**. Il Bot corregge solo i file elencati e lascia l’aggiornamento in pausa. Quando è tutto pronto, scegli **Continua aggiornamento** o usa **Annulla aggiornamento** per fermarti.
+
+## Modifica le impostazioni
+
+Vai su **Impostazioni** → **Aspetto** → **Copie isolate**. Entrambe le opzioni sono attive per impostazione predefinita:
+
+- **Mostra il pulsante per chiedere al Bot di correggere i conflitti nelle copie isolate.**
+- **Permette a una nuova copia isolata di includere più repository quando la cartella del progetto ne ha più di uno.**
+
+## Limiti
+
+- Puoi creare copie isolate solo nell’app desktop. Le app per dispositivi mobili e la CLI non le creano.
+- In una copia con più repository, il terminale e **Cosa ha cambiato il Bot** non sono ancora disponibili per le singole cartelle.
+- Se la cartella del progetto non è un repository Git e selezioni meno di due cartelle, l’app non crea la copia e non invia il messaggio. Il pulsante **Invia** sembra comunque disponibile.
+- Se l’app non riesce a contare quante modifiche di una cartella restano da aggiungere, **Completa copia isolata** può sembrare disponibile. L’app non ti lascia comunque completare la copia finché non aggiungi al progetto principale le modifiche di tutte le cartelle.
