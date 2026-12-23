@@ -12,7 +12,7 @@ Mexerica vous permet de connecter un numéro **WhatsApp** directement à un Bot 
 
 ## Où tourne la connexion
 
-- **Sur l'ordinateur du Bot (par défaut sur Desktop) :** installée depuis la page **Plugins** de Desktop. La session WhatsApp et la boîte de réception restent **locales et chiffrées** sur votre ordinateur ; le serveur ne reçoit que de légères notifications de réveil avec un identifiant de discussion anonymisé.
+- **Sur l'ordinateur du Bot (par défaut sur Desktop) :** installée depuis la page **Plugins** de Desktop. La session WhatsApp et la boîte de réception restent **locales et chiffrées** sur votre ordinateur ; le serveur ne reçoit que de légères notifications de réveil avec un identifiant de discussion anonymisé. Quand une photo, un audio ou un fichier arrive, il reçoit aussi son type, sa durée et sa taille.
 - **Sur le serveur :** la connexion fonctionne à côté du serveur, qui stocke la session chiffrée au repos.
 
 ## Association et réglages prudents
@@ -33,3 +33,12 @@ Pour garder des échanges naturels et éviter tout blocage, Mexerica applique de
 - **Messages par minute glissante :** 1–20 (**par défaut : 3**).
 - **Pause entre deux réponses dans la même discussion :** 0–3 600 s (**par défaut : 30 s**).
 - **Pause entre deux réponses toutes discussions confondues :** 0–600 s (**par défaut : 10 s**).
+
+## Photos, audios et fichiers
+
+**Où ça marche :** quand WhatsApp tourne sur l'ordinateur du Bot (Mac, Windows ou Linux), via Desktop ou la CLI, avec un serveur à jour. La transcription et l'envoi de fichiers demandent la dernière version de WhatsApp : sur Desktop, mettez-la à jour dans **Plugins**.
+
+- **Recevoir :** photos, vidéos, audios et documents vont dans les **Fichiers** du Bot si le stockage est activé sur le serveur.
+- **Transcrire :** avec la transcription activée, le texte des audios et vidéos reste sur l'ordinateur du Bot et s'affiche tant que celui-ci est allumé. Si l'ordinateur reste éteint plus d'une heure après l'arrivée de l'audio, la transcription échoue.
+- **Envoyer :** dans votre chat avec le Bot, demandez-lui d'envoyer à un contact marqué une photo, une vidéo, un audio ou un document de ses **Fichiers**. Les mêmes permissions, la même approbation et le même rythme que pour le texte s'appliquent.
+- **Texte seulement :** le Bot ne répond que par du texte quand un message reçu le réveille et quand la connexion tourne sur le serveur.

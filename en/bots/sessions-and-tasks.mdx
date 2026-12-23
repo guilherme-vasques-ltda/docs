@@ -26,6 +26,28 @@ Day to day, you work across three main rail tabs: **Bots**, **Tasks**, and **Inb
 - When the engine reports idle state, the context bar shows **`{percent}% context used`**.
 - **Automatic pruning:** once conversation history passes **96 KB**, older tool outputs are trimmed automatically (keeping the **2 most recent steps** intact) so long sessions stay responsive.
 
+## Send a .zip file
+
+**Where it works:** Desktop, iPhone and Android, with an updated server.
+
+Attach a `.zip` to your message and the Bot gets the list of files inside it and the text of the ones it can read: plain text files (notes, CSV, code) and PDFs that contain text. It also gets the `.zip` itself and can open the rest with its own tools if you ask.
+
+- **Limits:** up to **25 MB** per `.zip`, and only the first **3** in each message. The Bot sees up to **200** file names and the text of up to **50** files, about **20,000 characters** in total.
+- **Listed only, without their text:** images, Word, Excel, PowerPoint, a `.zip` inside another, and password-protected files. For the Bot to read a protected file, send a copy without the password.
+- **If the `.zip` is damaged or too large:** your message still goes through, and the Bot is told it could not be listed.
+- **In channels and in files that arrive from Slack:** the Bot gets the `.zip` without the list.
+
+## Text to send and status lists
+
+**Where it works:** Desktop, iPhone and Android, with the app and the server up to date.
+
+A Bot can also answer with two kinds of card. Ask for one like this: "write the email so I can copy it" or "show me what failed".
+
+- **Text ready to send:** an email, a WhatsApp message or another text written for you, with who it is for and the subject when there is one. **Copy** copies only the message. The card never sends anything and never opens another app: you paste the text where you want and send it.
+- **Status list:** up to **50** items, each marked **Failed**, **Waiting** or **Done**, with the total of each group. Problems come first. The list shows that moment and does not update by itself: to check again, ask the Bot for a new one.
+
+Everything inside the cards is plain text, with no links. In an older app, in the CLI and in channels such as WhatsApp or Slack, the same content arrives as ordinary text, without the button.
+
 ## Sidebar counters
 
 In **Bots**, session groups and the folded Bot sub-tasks list on Desktop, compact counters show what needs you: an orange count for conversations or sub-tasks waiting for you (the same orange as the row's waiting dot; `1` to `9`, then `9+`) and a red alert icon with the count beside it for failed ones (`1` to `9`, then `9+`). Hovering a counter shows the full count in words, and screen readers hear the same.

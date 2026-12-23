@@ -26,6 +26,28 @@ Au quotidien, vous utilisez trois onglets principaux dans la barre latérale : *
 - Quand le moteur est inactif, la barre de contexte affiche **`{percent}% context used`**.
 - **Nettoyage automatique :** dès que l'historique dépasse **96 Ko**, les anciennes sorties d'outils sont raccourcies automatiquement (les **2 étapes les plus récentes** restent intactes) pour garder des sessions longues fluides.
 
+## Envoyer un fichier .zip
+
+**Où ça marche :** Desktop, iPhone et Android, avec un serveur à jour.
+
+Joignez un `.zip` à votre message et le Bot reçoit la liste des fichiers qu'il contient, ainsi que le texte de ceux qu'il peut lire : fichiers en texte simple (notes, CSV, code) et PDF contenant du texte. Il reçoit aussi le `.zip` lui-même et peut ouvrir le reste avec ses outils si vous le demandez.
+
+- **Limites :** jusqu'à **25 Mo** par `.zip`, et seulement les **3** premiers de chaque message. Le Bot voit jusqu'à **200** noms de fichiers et le texte de **50** fichiers au plus, soit environ **20 000 caractères** au total.
+- **Dans la liste seulement, sans leur texte :** images, Word, Excel, PowerPoint, un `.zip` dans un autre et fichiers avec mot de passe. Pour que le Bot lise un fichier protégé, envoyez une copie sans mot de passe.
+- **Si le `.zip` est abîmé ou trop lourd :** votre message part quand même, et le Bot sait que la liste n'a pas pu être faite.
+- **Dans les canaux et pour les fichiers venant de Slack :** le Bot reçoit le `.zip` sans la liste.
+
+## Texte à envoyer et liste avec état
+
+**Où ça marche :** Desktop, iPhone et Android, avec l'application et le serveur à jour.
+
+Le Bot peut aussi répondre avec deux types de carte. Demandez par exemple : « écris l'e-mail pour que je le copie » ou « montre-moi ce qui a échoué ».
+
+- **Texte prêt à envoyer :** un e-mail, un message WhatsApp ou un autre texte écrit pour vous, avec le destinataire et l'objet s'il y en a. **Copier** ne copie que le message. La carte n'envoie rien et n'ouvre aucune autre application : vous collez le texte où vous voulez et vous l'envoyez.
+- **Liste avec état :** jusqu'à **50** éléments, chacun marqué **Échec**, **En attente** ou **Terminé**, avec le total de chaque groupe. Les problèmes viennent en premier. La liste montre cet instant et ne se met pas à jour toute seule : pour revérifier, demandez-en une autre au Bot.
+
+Tout ce que contiennent les cartes est du texte simple, sans lien. Dans une ancienne application, dans la CLI et dans des canaux comme WhatsApp ou Slack, le même contenu arrive en texte ordinaire, sans le bouton.
+
 ## Compteurs dans la barre latérale
 
 Dans **Bots**, dans les groupes de conversation et dans la liste repliée des sous-tâches d'un Bot sur Desktop, des compteurs compacts montrent ce qui vous attend : un nombre orange pour les conversations ou sous-tâches qui vous attendent (le même orange que le point d'attente de la ligne ; de `1` à `9`, puis `9+`) et une icône rouge d'alerte avec le nombre à côté pour celles qui ont échoué (de `1` à `9`, puis `9+`). Le survol d'un compteur affiche le nombre complet en toutes lettres, et les lecteurs d'écran entendent la même chose.

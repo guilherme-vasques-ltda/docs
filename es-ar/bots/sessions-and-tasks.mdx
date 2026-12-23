@@ -26,6 +26,28 @@ En el día a día trabajás en tres pestañas principales de la barra lateral: *
 - Cuando el motor está inactivo, la barra de contexto muestra **`{percent}% context used`**.
 - **Limpieza automática:** cuando el historial supera los **96 KB**, las salidas viejas de herramientas se recortan solas (manteniendo intactos los **2 pasos más recientes**) para que las sesiones largas sigan ágiles.
 
+## Enviar un archivo .zip
+
+**Dónde funciona:** Desktop, iPhone y Android, con un servidor actualizado.
+
+Adjuntá un `.zip` al mensaje y el Bot recibe la lista de los archivos que tiene adentro y el texto de los que se pueden leer: archivos de texto simple (notas, CSV, código) y PDF con texto. También recibe el `.zip` y puede abrir el resto con sus herramientas, si se lo pedís.
+
+- **Límites:** hasta **25 MB** por `.zip`, y solo los primeros **3** de cada mensaje. El Bot ve hasta **200** nombres de archivos y el texto de hasta **50**, con unos **20.000 caracteres** en total.
+- **Aparecen solo en la lista, sin el texto:** imágenes, Word, Excel, PowerPoint, un `.zip` dentro de otro y archivos con contraseña. Para que el Bot lea un archivo con contraseña, mandá una copia sin ella.
+- **Si el `.zip` está dañado o es demasiado grande:** el mensaje se envía igual, y el Bot se entera de que no se pudo listar.
+- **En canales y en archivos que llegan de Slack:** el Bot recibe el `.zip` sin la lista.
+
+## Texto para enviar y lista con estado
+
+**Dónde funciona:** Desktop, iPhone y Android, con la app y el servidor actualizados.
+
+El Bot también puede responder con dos tipos de tarjeta. Pedila así: "escribí el mail para que lo copie" o "mostrame qué falló".
+
+- **Texto listo para enviar:** un mail, un mensaje de WhatsApp u otro texto escrito para vos, con el destinatario y el asunto, cuando los haya. **Copiar** copia solo el mensaje. La tarjeta no envía nada ni abre otra app: pegás el texto donde quieras y lo enviás.
+- **Lista con estado:** hasta **50** elementos, cada uno marcado como **Falló**, **En espera** o **Listo**, con el total de cada grupo. Los problemas van primero. La lista muestra ese momento y no se actualiza sola: para ver de nuevo, pedile otra al Bot.
+
+Todo lo que hay en las tarjetas es texto simple, sin enlaces. En una app vieja, en la CLI y en canales como WhatsApp o Slack, el mismo contenido llega como texto común, sin el botón.
+
 ## Contadores en la barra lateral
 
 En **Bots**, en los grupos de conversación y en la lista plegada de sub-tareas de un Bot en Desktop, contadores compactos muestran lo que te necesita: un número naranja para conversaciones o sub-tareas que esperan por vos (el mismo naranja del punto de espera de la fila; de `1` a `9`, después `9+`) y un ícono rojo de alerta con el número al lado para las que fallaron (de `1` a `9`, después `9+`). Al pasar el mouse sobre un contador se ve el número completo en palabras, y los lectores de pantalla oyen lo mismo.
