@@ -18,6 +18,9 @@ Lorsque la fonction est activée sur le serveur, apportez vos propres clés API 
   - **Deepgram :** utilise la même clé enregistrée pour la transcription audio et vidéo ; une seule clé sert aux deux.
   - **ElevenLabs :** utilise la clé ElevenLabs enregistrée dans Voix. ElevenLabs peut conserver l'audio et le texte selon ses propres conditions.
   - **Muse (Meta) :** utilisez une clé Meta (**Obtenir une clé Meta**). Avant la première utilisation, vous lisez et acceptez un avis : votre audio est envoyé à Meta, qui peut le conserver sans limite de temps définie et, si votre clé provient d'un abonnement de code Meta, Meta peut utiliser vos données pour l'entraînement. Chaque enregistrement Muse peut durer jusqu'à 10 minutes.
+- **Dicter dans d’autres applications (Desktop, activé par défaut) :** appuyez sur **⌥⇧⌘D** sur Mac ou **Ctrl+Alt+Shift+D** sur Windows et Linux dans n'importe quelle application, parlez, puis appuyez de nouveau. Le texte va dans le presse-papiers, prêt à coller. Chaque dictée dure jusqu'à **5 minutes** et utilise la même transcription que la dictée, y compris avec votre propre clé ; une équipe sans abonnement peut donc aussi l'utiliser. Quand l'application est en arrière-plan, une notification du système indique que le micro écoute.
+  - Changez les touches ou désactivez-la dans **Paramètres → Voix → Dicter dans d’autres applications** : cliquez sur le raccourci et appuyez sur les nouvelles touches (un raccourci demande toujours une touche de modification, comme Ctrl, ⌘, Alt ou Maj).
+  - Si une autre application utilise déjà ces touches, l'interrupteur reste désactivé et l'écran le dit. Le raccourci se met en pause pendant l'enregistrement d'une réunion dans Notes. Sous Linux avec Wayland, le système peut empêcher l'application d'utiliser des raccourcis.
 - **Synthèse vocale (TTS) :** prend en charge **ElevenLabs**, **Google** et **xAI (Grok)** (la TTS d'OpenAI est désactivée par défaut).
 - **Outils ElevenLabs :** une fois connectés, les tâches autorisées peuvent générer de l'audio directement.
 
@@ -32,6 +35,22 @@ Dans **Paramètres → Voix**, choisissez-en un sous **Micro**. Il sert à la di
 - **Si les noms n'apparaissent pas :** cliquez sur **Afficher les noms** et autorisez le micro. Il s'ouvre un instant et rien n'est enregistré.
 - **Si le micro choisi est débranché :** Mexerica s'arrête et vous prévient. Il ne change jamais de micro tout seul.
 - Skyberga n'utilise pas encore ce choix.
+
+## Montrer à l’écran
+
+**Où ça marche :** sur Desktop uniquement (Mac, Windows et Linux), activé par défaut. Cela ne marche pas sous Linux avec Wayland, sur téléphone, dans la CLI ni dans l'extension Chrome.
+
+Posez une question sur ce qui est à l'écran sans quitter l'application où vous êtes :
+
+1. Ouvrez la conversation qui doit recevoir la question.
+2. Dans n'importe quelle application, appuyez sur **⌥⇧⌘S** sur Mac ou **Ctrl+Alt+Shift+S** sur Windows et Linux. L'écran se fige : faites glisser pour encadrer la partie voulue.
+3. Posez la question à voix haute, pendant **5 minutes** au plus, puis appuyez de nouveau sur le raccourci ou cliquez sur **Examiner**.
+4. Vérifiez l'image, le texte (modifiable) et le nom de la conversation, puis cliquez sur **Envoyer**.
+
+- **Ce qui est envoyé, et quand :** l'enregistrement part à la transcription dès que vous avez fini de parler, par le même service que votre dictée, y compris avec votre propre clé. L'image et la question ne partent que lorsque vous cliquez sur **Envoyer**. Échap ou **Ignorer** les abandonne.
+- **Fenêtres protégées :** si une fenêtre de banque, de paiement ou de gestionnaire de mots de passe est ouverte, l'application refuse de prendre l'image. Réduisez-la et réessayez. Les fenêtres sont reconnues par leur nom : vérifiez donc l'image avant l'envoi.
+- Sur Mac, il faut l'autorisation d'enregistrement de l'écran. Le raccourci se met en pause pendant l'enregistrement d'une réunion.
+- Changez les touches ou désactivez la fonction dans **Paramètres → Voix → Montrer à l’écran**.
 
 ## Voix en direct et Berga à la voix
 
