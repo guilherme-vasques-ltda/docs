@@ -22,6 +22,20 @@ As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recor
 - **Filtros, validade e deduplicação:** na configuração do gatilho você pode filtrar eventos por remetente ou conteúdo, ignorar entregas repetidas, definir data de expiração e escolher quais credenciais ficam liberadas para aquela execução.
 - **Lembrete simples:** um lembrete sem Bot apenas publica a mensagem na conversa no horário marcado, sem acionar modelo de IA.
 
+## Um trabalho por item
+
+No Mexerica Desktop, ligue **Um trabalho por item** quando uma automação percorre uma lista, como clientes, pedidos ou pull requests. O Bot recebe o pedido de abrir um trabalho separado para cada item, e a próxima execução pula os que já foram tratados. A opção começa desligada, porque cada trabalho usa a IA que você conectou.
+
+- **Itens que mudaram:** um item que mudou é tratado de novo, desde que a origem informe a versão dele, como a data da última atualização.
+- **Limite:** até **20 trabalhos por execução**. O resto espera a próxima.
+- **Falhas:** uma execução seguinte tenta o item de novo, até **3 trabalhos** para a mesma versão. Depois disso, ele espera por você.
+- **Ver e refazer:** o editor da automação mostra o que a última execução fez e a lista de itens. **Tratar de novo** faz a próxima execução que encontrar o item abrir um novo trabalho para ele; **Desfazer** volta atrás.
+- **O que fica guardado:** o identificador do item, a versão, o trabalho e as datas, nunca o conteúdo. Só você vê a lista.
+
+<Note>
+  O Bot escolhe o identificador de cada item, então um identificador que muda entre execuções pode repetir um item. A opção não vale para automações que só publicam em um canal.
+</Note>
+
 ## Calendário de automações
 
 O ícone de calendário na barra lateral abre o **Calendário de automações** (visão de mês, semana e dia), reunindo:

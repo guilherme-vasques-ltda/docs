@@ -22,6 +22,20 @@ Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine program
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
 - **Promemoria semplici:** un promemoria senza Bot pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
 
+## Un lavoro per elemento
+
+In Mexerica Desktop, attiva **Un lavoro per elemento** quando un'automazione scorre un elenco, come clienti, ordini o pull request. Al Bot viene chiesto di aprire un lavoro separato per ogni elemento, e l'esecuzione successiva salta quelli già gestiti. All'inizio è disattivata, perché ogni lavoro usa l'IA che hai collegato.
+
+- **Elementi cambiati:** un elemento cambiato viene gestito di nuovo, se la fonte ne indica la versione, come la data dell'ultimo aggiornamento.
+- **Limite:** fino a **20 lavori per esecuzione**. Il resto aspetta la successiva.
+- **Errori:** un'esecuzione successiva riprova l'elemento, fino a **3 lavori** per la stessa versione. Poi aspetta te.
+- **Vedere e rifare:** l'editor dell'automazione mostra cosa ha fatto l'ultima esecuzione e l'elenco degli elementi. **Gestisci di nuovo** fa sì che la prossima esecuzione che trova l'elemento apra un nuovo lavoro; **Annulla** torna indietro.
+- **Cosa viene conservato:** l'identificativo dell'elemento, la versione, il lavoro e le date, mai il contenuto. Solo tu vedi l'elenco.
+
+<Note>
+  È il Bot a scegliere l'identificativo di ogni elemento, quindi uno che cambia tra le esecuzioni può ripetere un elemento. L'opzione non è disponibile per le automazioni che pubblicano solo in un canale.
+</Note>
+
 ## Calendario di automazione
 
 L'icona del calendario nella barra laterale apre il **Calendario di automazione** (viste mese, settimana e giorno), che riunisce:

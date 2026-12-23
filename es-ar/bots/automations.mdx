@@ -22,6 +22,20 @@ Las **Automatizaciones** (**disparadores**) permiten que un Bot corra rutinas pr
 - **Filtros, vencimiento y deduplicación:** en la configuración del disparador podés filtrar eventos por remitente o contenido, saltar duplicados, poner fecha de vencimiento y elegir qué credenciales puede usar el Bot al correr.
 - **Recordatorios simples:** un recordatorio sin Bot simplemente publica su texto a la hora programada sin llamar a un modelo de IA.
 
+## Un trabajo por elemento
+
+En Mexerica Desktop, activá **Un trabajo por elemento** cuando una automatización recorre una lista, como clientes, pedidos o pull requests. Se le pide al Bot que abra un trabajo separado para cada elemento, y la próxima ejecución saltea los que ya se trataron. Empieza desactivada, porque cada trabajo usa la IA que conectaste.
+
+- **Elementos que cambiaron:** un elemento que cambió se trata de nuevo, siempre que el origen informe su versión, como la fecha de la última actualización.
+- **Límite:** hasta **20 trabajos por ejecución**. El resto espera a la próxima.
+- **Fallas:** una ejecución posterior vuelve a intentar el elemento, hasta **3 trabajos** para la misma versión. Después, te espera a vos.
+- **Ver y rehacer:** el editor de la automatización muestra qué hizo la última ejecución y la lista de elementos. **Tratar de nuevo** hace que la próxima ejecución que encuentre el elemento abra un trabajo nuevo; **Deshacer** lo revierte.
+- **Qué se guarda:** el identificador del elemento, la versión, el trabajo y las fechas, nunca el contenido. Solo vos ves la lista.
+
+<Note>
+  El Bot elige el identificador de cada elemento, así que uno que cambia entre ejecuciones puede repetir un elemento. La opción no está disponible para automatizaciones que solo publican en un canal.
+</Note>
+
 ## Calendario de automatizaciones
 
 El ícono de calendario en la barra lateral abre el **Calendario de automatizaciones** (vistas de mes, semana y día), combinando:
