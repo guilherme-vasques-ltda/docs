@@ -37,3 +37,21 @@ Mexerica এনভায়রনমেন্ট ভ্যারিয়েব�
 <Warning>
   মূল রেসিপিটি স্বয়ংক্রিয়ভাবে ব্যাকআপ চালু করে না। প্রোডাকশন ডেটা রাখার আগে `deploy/mexerica/backup/README.md` কনফিগার করুন এবং একটি সম্পূর্ণ রিস্টোর পরীক্ষা সম্পন্ন করুন।
 </Warning>
+
+## শুরু থেকেই চালু ফিচার
+
+আপডেটের পর এই ফিচারগুলো সবার জন্য চালু থাকে। কোনোটি বন্ধ করতে `.env`-এ তার ভ্যারিয়েবল `false` করুন। আগে থেকে সংরক্ষিত `false` বহাল থাকে।
+
+| ফিচার | ভ্যারিয়েবল |
+| :--- | :--- |
+| প্লাগইন ক্যাটালগ, শুধু দেখার জন্য | `MEXERICA_PLUGIN_CATALOG` |
+| Mexerica-র নিজস্ব টুলে Bots-এর কলের রেকর্ড, অডিট লগে (Redis লাগে) | `MEXERICA_MCP_CALL_AUDIT` |
+| অটোমেশন, যা Bot-কে জাগানোর আগে আপনার ডেটা যাচাই করে | `MEXERICA_SCHEDULED_READS_GATES` |
+| ইনকগনিটো | `MEXERICA_PRIVATE_ROOMS` |
+| Bot ব্যস্ত থাকলে বার্তা সারিতে অপেক্ষা করে | `MEXERICA_QUEUE_FIRST` |
+| সারির ক্রম বদলানো | `MEXERICA_QUEUE_REORDER` |
+| প্রতিক্রিয়া | `MEXERICA_REACTIONS` |
+| Skill প্যাক | `MEXERICA_SKILL_PACKS` |
+| Bot চ্যাটে নিজের সেটিংস বদলানোর প্রস্তাব দেয়, সিদ্ধান্ত আপনার | `MEXERICA_CHAT_SETTINGS` |
+| প্রতিটি সংযোগের নিজস্ব নাম | `MEXERICA_CONNECTION_NAMES` |
+| ডিভাইস অ্যাপ্লিকেশন, আপনি অনুমতি না দেওয়া পর্যন্ত প্রতিটি সব Bots-এর জন্য বন্ধ | `MEXERICA_DEVICE_APPS` |

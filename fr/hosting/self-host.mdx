@@ -37,3 +37,21 @@ Les variables d'environnement Mexerica utilisent le préfixe `MEXERICA_` et sont
 <Warning>
   La recette de base n'active pas les sauvegardes automatiquement. Avant de stocker des données de production, configurez `deploy/mexerica/backup/README.md` et testez une restauration complète.
 </Warning>
+
+## Fonctions activées par défaut
+
+Après la mise à jour, ces fonctions sont activées pour tout le monde. Pour en désactiver une, mettez sa variable à `false` dans `.env`. Un `false` déjà enregistré reste valable.
+
+| Fonction | Variable |
+| :--- | :--- |
+| Catalogue de plugins, en consultation seule | `MEXERICA_PLUGIN_CATALOG` |
+| Registre des appels des Bots aux outils de Mexerica, dans le journal d'audit (nécessite Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automatisation qui vérifie vos données avant de réveiller le Bot | `MEXERICA_SCHEDULED_READS_GATES` |
+| Incognito | `MEXERICA_PRIVATE_ROOMS` |
+| Le message attend dans la file pendant que le Bot est occupé | `MEXERICA_QUEUE_FIRST` |
+| Changer l'ordre de la file | `MEXERICA_QUEUE_REORDER` |
+| Réactions | `MEXERICA_REACTIONS` |
+| Packs de skills | `MEXERICA_SKILL_PACKS` |
+| Le Bot propose dans la conversation des changements de ses propres réglages, et vous décidez | `MEXERICA_CHAT_SETTINGS` |
+| Un nom propre à chaque connexion | `MEXERICA_CONNECTION_NAMES` |
+| Apps de l'appareil, chacune fermée à tous les Bots jusqu'à votre autorisation | `MEXERICA_DEVICE_APPS` |

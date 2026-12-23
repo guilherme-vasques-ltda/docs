@@ -37,3 +37,21 @@ Zmienne środowiskowe Mexerica mają prefiks `MEXERICA_` i są opisane w `deploy
 <Warning>
   Podstawowy przepis nie włącza automatycznie kopii zapasowych. Przed zapisaniem danych produkcyjnych skonfiguruj `deploy/mexerica/backup/README.md` i wykonaj pełny test odtwarzania.
 </Warning>
+
+## Funkcje włączone od początku
+
+Po aktualizacji te funkcje są włączone dla wszystkich. Aby wyłączyć jedną z nich, ustaw jej zmienną na `false` w `.env`. Zapisane wcześniej `false` nadal obowiązuje.
+
+| Funkcja | Zmienna |
+| :--- | :--- |
+| Katalog wtyczek, tylko do podglądu | `MEXERICA_PLUGIN_CATALOG` |
+| Zapis wywołań własnych narzędzi Mexerica przez Boty, w dzienniku audytu (wymaga Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automatyzacja, która sprawdza Twoje dane przed wybudzeniem Bota | `MEXERICA_SCHEDULED_READS_GATES` |
+| Incognito | `MEXERICA_PRIVATE_ROOMS` |
+| Wiadomość czeka w kolejce, gdy Bot jest zajęty | `MEXERICA_QUEUE_FIRST` |
+| Zmiana kolejności w kolejce | `MEXERICA_QUEUE_REORDER` |
+| Reakcje | `MEXERICA_REACTIONS` |
+| Pakiety Skills | `MEXERICA_SKILL_PACKS` |
+| Bot proponuje w rozmowie zmiany własnych ustawień, a Ty decydujesz | `MEXERICA_CHAT_SETTINGS` |
+| Własna nazwa każdego połączenia | `MEXERICA_CONNECTION_NAMES` |
+| Aplikacje na urządzeniu, każda zamknięta dla wszystkich Botów, dopóki jej nie dopuścisz | `MEXERICA_DEVICE_APPS` |

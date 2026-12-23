@@ -37,3 +37,21 @@ Mexerica environment variables use the `MEXERICA_` prefix and are listed, with d
 <Warning>
   The base recipe does not enable backups automatically. Before storing production data, configure `deploy/mexerica/backup/README.md` and complete a full restore drill.
 </Warning>
+
+## Features that come on by default
+
+After the update, these features are on for everyone. To turn one off, set its variable to `false` in `.env`. A `false` already saved there still applies.
+
+| Feature | Variable |
+| :--- | :--- |
+| Plugin catalog, view only | `MEXERICA_PLUGIN_CATALOG` |
+| Record of Bots' calls to Mexerica's own tools, in the audit log (needs Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automation that checks your data before waking the Bot | `MEXERICA_SCHEDULED_READS_GATES` |
+| Incognito | `MEXERICA_PRIVATE_ROOMS` |
+| A message waits in the queue while the Bot is busy | `MEXERICA_QUEUE_FIRST` |
+| Change the order of the queue | `MEXERICA_QUEUE_REORDER` |
+| Reactions | `MEXERICA_REACTIONS` |
+| Skill packs | `MEXERICA_SKILL_PACKS` |
+| The Bot proposes changes to its own settings in the chat, and you decide | `MEXERICA_CHAT_SETTINGS` |
+| A name of its own for each connection | `MEXERICA_CONNECTION_NAMES` |
+| Device apps, each one closed to every Bot until you allow it | `MEXERICA_DEVICE_APPS` |
