@@ -26,6 +26,40 @@ Im Alltag arbeitest du in drei Hauptbereichen der Seitenleiste: **Bots**, **Auft
 - Meldet der Motor Leerlauf, zeigt die Kontextleiste **`{percent}% context used`**.
 - **Automatisches Kürzen:** überschreitet der Chatverlauf **96 KB**, werden ältere Werkzeugausgaben automatisch gekürzt (die **2 jüngsten Schritte** bleiben vollständig erhalten), damit lange Sitzungen flott bleiben.
 
+## Eine .zip-Datei senden
+
+**Wo es geht:** Desktop, iPhone und Android, mit einem aktuellen Server.
+
+Hänge eine `.zip` an deine Nachricht, und der Bot bekommt die Liste der enthaltenen Dateien und den Text derer, die er lesen kann: einfache Textdateien (Notizen, CSV, Code) und PDFs mit Text. Er bekommt auch die `.zip` selbst und kann den Rest mit seinen Werkzeugen öffnen, wenn du ihn darum bittest.
+
+- **Grenzen:** bis zu **25 MB** pro `.zip`, und nur die ersten **3** in jeder Nachricht. Der Bot sieht bis zu **200** Dateinamen und den Text von bis zu **50** Dateien, insgesamt etwa **20.000 Zeichen**.
+- **Nur in der Liste, ohne Text:** Bilder, Word, Excel, PowerPoint, eine `.zip` in einer anderen und Dateien mit Passwort. Damit der Bot eine geschützte Datei lesen kann, sende eine Kopie ohne Passwort.
+- **Wenn die `.zip` beschädigt oder zu groß ist:** Deine Nachricht wird trotzdem gesendet, und der Bot erfährt, dass keine Liste möglich war.
+- **In Kanälen und bei Dateien aus Slack:** Der Bot bekommt die `.zip` ohne die Liste.
+
+## Text zum Versenden und Statusliste
+
+**Wo es geht:** Desktop, iPhone und Android, mit aktueller App und aktuellem Server.
+
+Der Bot kann auch mit zwei Arten von Karten antworten. Frag zum Beispiel: „Schreib die E-Mail, damit ich sie kopieren kann“ oder „Zeig mir, was fehlgeschlagen ist“.
+
+- **Text zum Versenden:** eine E-Mail, eine WhatsApp-Nachricht oder ein anderer Text, der für dich geschrieben wurde, mit Empfänger und Betreff, falls vorhanden. **Kopieren** kopiert nur die Nachricht. Die Karte sendet nichts und öffnet keine andere App: Du fügst den Text ein, wo du willst, und sendest ihn selbst.
+- **Statusliste:** bis zu **50** Einträge, jeder als **Fehlgeschlagen**, **Wartet** oder **Fertig** markiert, mit der Anzahl je Gruppe. Probleme stehen zuerst. Die Liste zeigt diesen Moment und aktualisiert sich nicht von selbst: Für einen neuen Stand bitte den Bot um eine neue.
+
+Alles in den Karten ist einfacher Text ohne Links. In einer älteren App, in der CLI und in Kanälen wie WhatsApp oder Slack kommt derselbe Inhalt als normaler Text an, ohne die Schaltfläche.
+
+## Einen Bot 7 Tage lang einen Plan verfolgen lassen
+
+**Wo es geht:** Die Auswahl für 7 Tage gibt es auf Desktop, iPhone und Android, mit aktueller App und aktuellem Server, für Bots, die Claude Code nutzen. In der CLI erlaubst du es jeweils nur einmal.
+
+Wenn du einen Plan bestätigst, den ein Bot an einen unter **Plugins** verbundenen Programmierdienst sendet, kann der Bot später fragen, ob er den Stand dieses Plans ansehen darf. In deinem privaten Chat mit dem Bot wählst du auf der Karte, für wie lange, und klickst dann auf **Bestätigen**:
+
+- **Nur dieses Mal:** ist schon ausgewählt. Der Bot sieht jetzt nach und fragt beim nächsten Mal wieder.
+- **7 Tage:** Der Bot sieht denselben Plan im selben Chat bis zu **128** Mal an, ohne erneut zu fragen. Diese Auswahl bleibt in den ersten **2 Minuten** auf der Karte; danach kannst du es nur noch einmal erlauben.
+- **Was der Bot sieht:** nur den Stand des Plans und jedes Schritts, nie den Text oder das Ergebnis der Arbeit.
+- **Wann er wieder fragt:** nach den 7 Tagen oder den 128 Abfragen, bei einem anderen Plan oder einem anderen Bot, wenn sich die Verbindung oder der Zugriff des Bots ändert oder wenn du das Team verlässt und zurückkommst.
+- **Früher zurücknehmen:** Öffne die Einstellungen des Bots (auf iPhone und Android die Details des Bots). Solange etwas erlaubt ist, zeigt **Berechtigungen zum Ansehen des Planfortschritts** jeden Plan und sein Enddatum. Klicke auf **Widerrufen**, und die Erlaubnis endet sofort.
+
 ## Zähler in der Seitenleiste
 
 In **Bots**, in Gesprächsgruppen und in der eingeklappten Liste der Hilfsaufträge eines Bots auf dem Desktop zeigen kompakte Zähler, was dich braucht: eine orange Zahl für Gespräche oder Hilfsaufträge, die auf dich warten (dasselbe Orange wie der Wartepunkt der Zeile; `1` bis `9`, danach `9+`) und ein rotes Warnsymbol mit der Zahl daneben für fehlgeschlagene (`1` bis `9`, danach `9+`). Beim Darüberfahren mit der Maus zeigt ein Zähler die vollständige Zahl in Worten, und Screenreader hören dasselbe.

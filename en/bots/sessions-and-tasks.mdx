@@ -26,6 +26,40 @@ Day to day, you work across three main rail tabs: **Bots**, **Jobs**, and **Inbo
 - When the engine reports idle state, the context bar shows **`{percent}% context used`**.
 - **Automatic pruning:** once conversation history passes **96 KB**, older tool outputs are trimmed automatically (keeping the **2 most recent steps** intact) so long sessions stay responsive.
 
+## Send a .zip file
+
+**Where it works:** Desktop, iPhone and Android, with an updated server.
+
+Attach a `.zip` to your message and the Bot gets the list of files inside it and the text of the ones it can read: plain text files (notes, CSV, code) and PDFs that contain text. It also gets the `.zip` itself and can open the rest with its own tools if you ask.
+
+- **Limits:** up to **25 MB** per `.zip`, and only the first **3** in each message. The Bot sees up to **200** file names and the text of up to **50** files, about **20,000 characters** in total.
+- **Listed only, without their text:** images, Word, Excel, PowerPoint, a `.zip` inside another, and password-protected files. For the Bot to read a protected file, send a copy without the password.
+- **If the `.zip` is damaged or too large:** your message still goes through, and the Bot is told it could not be listed.
+- **In channels and in files that arrive from Slack:** the Bot gets the `.zip` without the list.
+
+## Text to send and status lists
+
+**Where it works:** Desktop, iPhone and Android, with the app and the server up to date.
+
+A Bot can also answer with two kinds of card. Ask for one like this: "write the email so I can copy it" or "show me what failed".
+
+- **Text ready to send:** an email, a WhatsApp message or another text written for you, with who it is for and the subject when there is one. **Copy** copies only the message. The card never sends anything and never opens another app: you paste the text where you want and send it.
+- **Status list:** up to **50** items, each marked **Failed**, **Waiting** or **Done**, with the total of each group. Problems come first. The list shows that moment and does not update by itself: to check again, ask the Bot for a new one.
+
+Everything inside the cards is plain text, with no links. In an older app, in the CLI and in channels such as WhatsApp or Slack, the same content arrives as ordinary text, without the button.
+
+## Let a Bot follow a plan for 7 days
+
+**Where it works:** the 7-day choice is on Desktop, iPhone and Android, with the app and the server up to date, for Bots that use Claude Code. In the CLI, you allow it once at a time.
+
+When you confirm a plan that a Bot sends to a coding service connected in **Plugins**, the Bot may later ask to check how that plan is going. In your private chat with the Bot, the card lets you choose for how long, and then you click **Confirm**:
+
+- **Only this time:** already picked. The Bot checks now and asks again next time.
+- **7 days:** the Bot checks that same plan, in that same chat, without asking again, up to **128** times. This choice stays on the card for the first **2 minutes**; after that, you can only allow it once.
+- **What the Bot sees:** only the state of the plan and of each step, never the text or the result of the work.
+- **When it asks again:** after the 7 days or the 128 checks, for another plan or another Bot, if the connection or the Bot's access changes, or if you leave the team and come back.
+- **To take it back sooner:** open the Bot's settings (on iPhone and Android, the Bot's details). While something is allowed, **Plan progress authorizations** shows each plan and its end date. Click **Revoke** and it stops right away.
+
 ## Sidebar counters
 
 In **Bots**, session groups and the folded Bot helper jobs list on Desktop, compact counters show what needs you: an orange count for conversations or helper jobs waiting for you (the same orange as the row's waiting dot; `1` to `9`, then `9+`) and a red alert icon with the count beside it for failed ones (`1` to `9`, then `9+`). Hovering a counter shows the full count in words, and screen readers hear the same.

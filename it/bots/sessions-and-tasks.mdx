@@ -26,6 +26,40 @@ Ogni giorno lavori su tre schede principali della barra laterale: **Bot**, **Lav
 - Quando il motore è inattivo, la barra mostra **`{percent}% context used`**.
 - **Pulizia automatica:** oltre **96 KB**, i vecchi output degli strumenti vengono accorciati (mantenendo intatti gli **ultimi 2 passaggi**).
 
+## Inviare un file .zip
+
+**Dove funziona:** Desktop, iPhone e Android, con un server aggiornato.
+
+Allega uno `.zip` al messaggio e il Bot riceve l'elenco dei file che contiene e il testo di quelli leggibili: file di testo semplice (note, CSV, codice) e PDF con testo. Riceve anche lo `.zip` stesso e può aprire il resto con i suoi strumenti, se glielo chiedi.
+
+- **Limiti:** fino a **25 MB** per `.zip`, e solo i primi **3** di ogni messaggio. Il Bot vede fino a **200** nomi di file e il testo di un massimo di **50**, circa **20.000 caratteri** in tutto.
+- **Solo nell'elenco, senza il testo:** immagini, Word, Excel, PowerPoint, uno `.zip` dentro l'altro e file con password. Per far leggere al Bot un file protetto, invia una copia senza password.
+- **Se lo `.zip` è danneggiato o troppo grande:** il messaggio parte lo stesso, e il Bot sa che non è stato possibile elencarlo.
+- **Nei canali e nei file che arrivano da Slack:** il Bot riceve lo `.zip` senza l'elenco.
+
+## Testo da inviare ed elenco con stato
+
+**Dove funziona:** Desktop, iPhone e Android, con l'app e il server aggiornati.
+
+Il Bot può rispondere anche con due tipi di scheda. Chiedila così: "scrivi l'e-mail così la copio" oppure "mostrami cosa non è riuscito".
+
+- **Testo pronto da inviare:** un'e-mail, un messaggio WhatsApp o un altro testo scritto per te, con il destinatario e l'oggetto, se ci sono. **Copia** copia solo il messaggio. La scheda non invia nulla e non apre altre app: incolli il testo dove vuoi e lo invii.
+- **Elenco con stato:** fino a **50** voci, ognuna segnata come **Non riuscito**, **In attesa** o **Fatto**, con il totale di ogni gruppo. I problemi vengono per primi. L'elenco mostra quel momento e non si aggiorna da solo: per ricontrollare, chiedine un altro al Bot.
+
+Tutto ciò che c'è nelle schede è testo semplice, senza link. In un'app vecchia, nella CLI e in canali come WhatsApp o Slack, lo stesso contenuto arriva come testo normale, senza il pulsante.
+
+## Lasciare che un Bot segua un piano per 7 giorni
+
+**Dove funziona:** la scelta di 7 giorni è su Desktop, iPhone e Android, con l'app e il server aggiornati, per i Bot che usano Claude Code. Nella CLI autorizzi una volta alla volta.
+
+Quando confermi un piano che un Bot invia a un servizio di programmazione collegato in **Plugin**, il Bot può chiedere più tardi di vedere a che punto è quel piano. Nella tua chat privata con il Bot, la scheda ti fa scegliere per quanto tempo, poi fai clic su **Conferma**:
+
+- **Solo questa volta:** già selezionato. Il Bot controlla adesso e chiede di nuovo la prossima volta.
+- **7 giorni:** il Bot controlla quello stesso piano, in quella stessa chat, senza chiedere di nuovo, fino a **128** volte. Questa scelta resta sulla scheda per i primi **2 minuti**; dopo puoi autorizzare solo una volta.
+- **Che cosa vede il Bot:** solo lo stato del piano e di ogni passaggio, mai il testo né il risultato del lavoro.
+- **Quando chiede di nuovo:** dopo i 7 giorni o i 128 controlli, per un altro piano o un altro Bot, se cambia la connessione o l'accesso del Bot, o se lasci il team e poi torni.
+- **Per annullare prima:** apri le impostazioni del Bot (su iPhone e Android, i dettagli del Bot). Finché c'è qualcosa di autorizzato, **Autorizzazioni per vedere l'avanzamento dei piani** mostra ogni piano e la data di fine. Fai clic su **Revoca** e l'autorizzazione finisce subito.
+
 ## Contatori nella barra laterale
 
 In **Bot**, nei gruppi di conversazione e nella lista compressa dei lavori ausiliari di un Bot su Desktop, contatori compatti mostrano cosa ha bisogno di te: un numero arancione per le conversazioni o lavori ausiliari che ti aspettano (lo stesso arancione del puntino di attesa della riga; da `1` a `9`, poi `9+`) e un'icona rossa di avviso con il numero accanto per quelle fallite (da `1` a `9`, poi `9+`). Passando il mouse su un contatore si vede il numero completo a parole, e gli screen reader sentono lo stesso.

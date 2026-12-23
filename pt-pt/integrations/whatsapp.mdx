@@ -12,7 +12,7 @@ O Mexerica permite ligar um número **WhatsApp** diretamente a um Bot específic
 
 ## Onde corre a ligação
 
-- **No computador do Bot (padrão no Desktop):** instalada na página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e seladas** no seu computador; o servidor recebe apenas avisos mínimos com um identificador anonimizado da conversa.
+- **No computador do Bot (padrão no Desktop):** instalada na página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e seladas** no seu computador; o servidor recebe apenas avisos mínimos com um identificador anonimizado da conversa. Quando chega uma foto, um áudio ou um ficheiro, recebe também o tipo, a duração e o tamanho.
 - **No servidor:** a ligação corre junto ao servidor, que guarda a sessão encriptada em repouso.
 
 ## Emparelhamento e padrões prudentes
@@ -33,3 +33,12 @@ Para manter as mensagens naturais e evitar bloqueios, o Mexerica aplica limites 
 - **Mensagens por minuto rolante:** 1–20 (**padrão: 3**).
 - **Intervalo entre respostas no mesmo chat:** 0–3.600 s (**padrão: 30 s**).
 - **Intervalo entre respostas em qualquer chat:** 0–600 s (**padrão: 10 s**).
+
+## Fotos, áudios e ficheiros
+
+**Onde funciona:** quando o WhatsApp corre no computador do Bot (Mac, Windows ou Linux), através do Desktop ou da CLI, com um servidor atualizado. A transcrição e o envio de ficheiros precisam da versão mais recente do WhatsApp: no Desktop, atualize em **Plugins**.
+
+- **Receber:** fotos, vídeos, áudios e documentos vão para os **Ficheiros** do Bot, se o servidor tiver o armazenamento ligado.
+- **Transcrever:** com a transcrição ligada, o texto de áudios e vídeos fica no computador do Bot e aparece enquanto ele estiver ligado. Se o computador estiver desligado mais de uma hora depois de o áudio chegar, a transcrição falha.
+- **Enviar:** na sua conversa com o Bot, peça-lhe que envie a um contacto marcado uma foto, um vídeo, um áudio ou um documento dos **Ficheiros** dele. Aplicam-se as mesmas permissões, a mesma aprovação e o mesmo ritmo do texto.
+- **Só texto:** o Bot responde só com texto quando é acordado por uma mensagem recebida e quando a ligação corre no servidor.

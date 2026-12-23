@@ -26,6 +26,40 @@ Na co dzień pracujesz na trzech głównych kartach paska bocznego: **Boty**, **
 - Gdy silnik zgłasza bezczynność, pasek kontekstu pokazuje **`{percent}% context used`**.
 - **Automatyczne przycinanie:** gdy historia rozmowy przekroczy **96 KB**, starsze wyniki narzędzi są przycinane automatycznie (**2 ostatnie kroki** zostają w całości), aby długie sesje pozostały szybkie.
 
+## Wyślij plik .zip
+
+**Gdzie działa:** Desktop, iPhone i Android, z aktualnym serwerem.
+
+Dołącz `.zip` do wiadomości, a Bot dostanie listę plików w środku i tekst tych, które da się odczytać: zwykłych plików tekstowych (notatki, CSV, kod) i PDF-ów z tekstem. Dostaje też sam `.zip` i może otworzyć resztę swoimi narzędziami, jeśli o to poprosisz.
+
+- **Limity:** do **25 MB** na `.zip` i tylko pierwsze **3** w każdej wiadomości. Bot widzi do **200** nazw plików i tekst najwyżej **50**, łącznie około **20 000 znaków**.
+- **Tylko na liście, bez tekstu:** obrazy, Word, Excel, PowerPoint, `.zip` w innym `.zip` i pliki z hasłem. Aby Bot przeczytał plik z hasłem, wyślij kopię bez hasła.
+- **Jeśli `.zip` jest uszkodzony lub za duży:** wiadomość i tak zostanie wysłana, a Bot dowie się, że nie udało się zrobić listy.
+- **Na kanałach i w plikach ze Slacka:** Bot dostaje `.zip` bez listy.
+
+## Tekst do wysłania i lista ze stanem
+
+**Gdzie działa:** Desktop, iPhone i Android, z aktualną aplikacją i aktualnym serwerem.
+
+Bot może też odpowiedzieć kartą jednego z dwóch rodzajów. Poproś na przykład: „napisz e-mail, żebym mógł go skopiować” albo „pokaż, co się nie udało”.
+
+- **Tekst gotowy do wysłania:** e-mail, wiadomość WhatsApp lub inny tekst napisany dla Ciebie, z odbiorcą i tematem, jeśli są. **Kopiuj** kopiuje tylko wiadomość. Karta niczego nie wysyła i nie otwiera innej aplikacji: wklejasz tekst, gdzie chcesz, i wysyłasz go samodzielnie.
+- **Lista ze stanem:** do **50** pozycji, każda oznaczona jako **Nie udało się**, **Czeka** lub **Gotowe**, z liczbą w każdej grupie. Problemy są na początku. Lista pokazuje daną chwilę i sama się nie odświeża: aby sprawdzić ponownie, poproś Bota o nową.
+
+Wszystko w kartach to zwykły tekst, bez linków. W starszej aplikacji, w CLI i na kanałach takich jak WhatsApp czy Slack ta sama treść przychodzi jako zwykły tekst, bez przycisku.
+
+## Pozwól Botowi śledzić plan przez 7 dni
+
+**Gdzie działa:** wybór 7 dni jest dostępny w Desktop, na iPhonie i na Androidzie, z aktualną aplikacją i aktualnym serwerem, dla Botów, które używają Claude Code. W CLI za każdym razem zezwalasz tylko raz.
+
+Gdy potwierdzisz plan, który Bot wysyła do usługi programistycznej podłączonej w sekcji **Wtyczki**, Bot może później poprosić o sprawdzenie, jak idzie ten plan. W prywatnym czacie z Botem wybierasz na karcie, na jak długo, a potem klikasz **Potwierdź**:
+
+- **Tylko tym razem:** zaznaczone od początku. Bot sprawdza teraz i następnym razem zapyta ponownie.
+- **7 dni:** Bot sprawdza ten sam plan, w tym samym czacie, bez ponownego pytania, do **128** razy. Ten wybór jest na karcie przez pierwsze **2 minuty**; potem możesz zezwolić tylko raz.
+- **Co widzi Bot:** tylko stan planu i każdego kroku, nigdy tekst ani wynik pracy.
+- **Kiedy zapyta ponownie:** po 7 dniach lub 128 sprawdzeniach, przy innym planie lub innym Bocie, gdy zmieni się połączenie lub dostęp Bota albo gdy opuścisz zespół i wrócisz.
+- **Aby cofnąć wcześniej:** otwórz ustawienia Bota (na iPhonie i Androidzie szczegóły Bota). Dopóki coś jest dozwolone, **Zgody na podgląd postępu planów** pokazuje każdy plan i datę końcową. Kliknij **Odwołaj**, a zgoda od razu przestanie działać.
+
 ## Liczniki na pasku bocznym
 
 W **Boty**, w grupach rozmów i na zwiniętej liście zleceń pomocniczych Bota w aplikacji Desktop kompaktowe liczniki pokazują, co potrzebuje Ciebie: pomarańczowa liczba dla rozmów lub zleceń pomocniczych czekających na Ciebie (ten sam pomarańcz co kropka oczekiwania w wierszu; od `1` do `9`, potem `9+`) oraz czerwona ikona alertu z liczbą obok dla nieudanych (od `1` do `9`, potem `9+`). Najechanie myszą na licznik pokazuje pełną liczbę słownie, a czytniki ekranu słyszą to samo.

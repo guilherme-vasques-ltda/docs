@@ -26,6 +26,40 @@ No dia a dia, trabalha em três separadores principais na barra lateral: **Bots*
 - Quando o motor está parado, a barra de contexto mostra **`{percent}% context used`**.
 - **Limpeza automática:** quando o histórico passa de **96 KB**, saídas antigas de ferramentas são reduzidas automaticamente (mantendo os **2 passos mais recentes** intactos) para manter sessões longas rápidas.
 
+## Enviar um ficheiro .zip
+
+**Onde funciona:** Desktop, iPhone e Android, com um servidor atualizado.
+
+Anexe um `.zip` à mensagem e o Bot recebe a lista dos ficheiros que estão lá dentro e o texto dos que se conseguem ler: ficheiros de texto simples (notas, CSV, código) e PDFs com texto. Recebe também o próprio `.zip` e pode abrir o resto com as ferramentas dele, se lhe pedir.
+
+- **Limites:** até **25 MB** por `.zip`, e só os **3** primeiros de cada mensagem. O Bot vê até **200** nomes de ficheiros e o texto de até **50**, com cerca de **20.000 caracteres** no total.
+- **Aparecem só na lista, sem o texto:** imagens, Word, Excel, PowerPoint, um `.zip` dentro de outro e ficheiros com palavra-passe. Para o Bot ler um ficheiro protegido, envie uma cópia sem palavra-passe.
+- **Se o `.zip` estiver danificado ou for demasiado grande:** a mensagem segue na mesma, e o Bot fica a saber que não foi possível listar.
+- **Em canais e em ficheiros que chegam do Slack:** o Bot recebe o `.zip` sem a lista.
+
+## Texto para enviar e lista com estado
+
+**Onde funciona:** Desktop, iPhone e Android, com a app e o servidor atualizados.
+
+O Bot também pode responder com dois tipos de cartão. Peça assim: "escreve o e-mail para eu copiar" ou "mostra o que falhou".
+
+- **Texto pronto a enviar:** um e-mail, uma mensagem de WhatsApp ou outro texto escrito para si, com o destinatário e o assunto, quando existirem. **Copiar** copia só a mensagem. O cartão não envia nada nem abre outra app: cola o texto onde quiser e envia-o.
+- **Lista com estado:** até **50** itens, cada um marcado como **Falhou**, **À espera** ou **Pronto**, com o total de cada grupo. Os problemas aparecem primeiro. A lista mostra aquele momento e não se atualiza sozinha: para ver de novo, peça outra ao Bot.
+
+Tudo dentro dos cartões é texto simples, sem ligações. Numa app antiga, na CLI e em canais como WhatsApp ou Slack, o mesmo conteúdo chega como texto normal, sem o botão.
+
+## Deixar um Bot acompanhar um plano durante 7 dias
+
+**Onde funciona:** a escolha de 7 dias existe no Desktop, no iPhone e no Android, com a app e o servidor atualizados, para Bots que usam o Claude Code. Na CLI, a permissão é dada uma vez de cada vez.
+
+Quando confirma um plano que um Bot envia para um serviço de programação ligado em **Plugins**, o Bot pode pedir mais tarde para ver como está esse plano. Na sua conversa privada com o Bot, o cartão deixa escolher durante quanto tempo, e depois clica em **Confirmar**:
+
+- **Só desta vez:** já vem marcado. O Bot consulta agora e volta a perguntar da próxima vez.
+- **7 dias:** o Bot consulta esse mesmo plano, nessa mesma conversa, sem voltar a perguntar, até **128** vezes. Esta escolha fica no cartão durante os primeiros **2 minutos**; depois disso, só é possível permitir uma vez.
+- **O que o Bot vê:** apenas o estado do plano e de cada etapa, nunca o texto nem o resultado do trabalho.
+- **Quando volta a perguntar:** depois dos 7 dias ou das 128 consultas, para outro plano ou outro Bot, se a ligação ou o acesso do Bot mudar, ou se sair da equipa e voltar.
+- **Para cancelar antes:** abra as definições do Bot (no iPhone e no Android, os detalhes do Bot). Enquanto houver algo permitido, **Autorizações para ver o andamento de planos** mostra cada plano e a data final. Clique em **Revogar** e a permissão termina de imediato.
+
 ## Contadores na barra lateral
 
 Em **Bots**, nos grupos de conversa e na lista recolhida de trabalhos auxiliares de um Bot no Desktop, contadores compactos mostram o que precisa de si: um número laranja para conversas ou trabalhos auxiliares à sua espera (o mesmo laranja do ponto de espera da linha; de `1` a `9`, depois `9+`) e um ícone vermelho de alerta com o número ao lado para as que falharam (de `1` a `9`, depois `9+`). Passar o rato sobre um contador mostra o número completo por extenso, e os leitores de ecrã ouvem o mesmo.
