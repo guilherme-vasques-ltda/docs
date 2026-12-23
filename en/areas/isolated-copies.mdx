@@ -1,0 +1,53 @@
+---
+title: "Isolated copies"
+sidebarTitle: "Isolated copies"
+description: "Work in a separate copy of your project in the Desktop app, then add your changes when you're ready."
+---
+
+An isolated copy is a separate folder with its own Git branch for one conversation. Changes in the copy don't touch your main project folder until you add them.
+
+## Create an isolated copy
+
+In the [project](/en/areas/projects) selector, choose **New isolated copy** and name it. The selector shows the branch the copy starts from.
+
+You can also use the conversation menu:
+
+- **New conversation in isolated copy** starts another conversation in a new copy.
+- **Continue in an isolated copy** moves your current work into a new copy without changing conversations.
+- **Manage isolated copy** opens the controls for an existing copy.
+
+## Include several repositories
+
+If your project folder contains at least two Git repositories, **Folders to include in the copy** shows a checkbox for each one. With three or fewer repositories, all boxes start checked. With more than three, none start checked, so choose the ones you want.
+
+- Check two or more boxes to create one copy that includes those repositories. The Bot works in a single folder that holds them all.
+- If you check fewer than two boxes and the project folder itself is a Git repository, the copy covers the whole project folder.
+- If you check fewer than two boxes and the project folder isn't a Git repository, the app doesn't create a copy or send your message.
+
+## Manage the copy from your conversation
+
+You see one small badge per folder, with its name and a summary of changes. Click any badge to open **Manage isolated copy**. You can see each folder's branch and status, and use its own controls:
+
+- **Open folder** opens that folder. **Update from main project** brings in the latest changes. **Add to main project** adds that folder's changes to the main project.
+- **Send for review** appears when the folder has changes and **Save and send button** is on. The app saves your changes on your computer, sends the branch to GitHub and opens or reuses a pull request. If a review is already open, the button reads **Send changes**. You can choose **Cancel** between steps; what you've saved stays on your computer.
+- When an update pauses, use **Continue update** or **Cancel update**. If there are conflicts and the option is on, you can also choose **Ask the Bot to fix**.
+
+**Finish isolated copy** and **Discard isolated copy** apply to the entire copy, not to individual folders. Normally, **Finish isolated copy** stays disabled until you've added every folder's changes to the main project.
+
+## Resolve conflicts
+
+If the same files changed in the copy and in the main project, an update can pause and list the conflicting files. Fix them yourself or choose **Ask the Bot to fix**. The Bot fixes only the listed files and leaves the update paused. Choose **Continue update** when you're ready, or **Cancel update** to stop.
+
+## Change your settings
+
+Go to **Settings** → **Appearance** → **Isolated copies**. Both options are on by default:
+
+- **Shows the button to ask the Bot to fix conflicts in isolated copies.**
+- **Lets a new isolated copy include several repositories when the project folder has more than one.**
+
+## Limits
+
+- You can create isolated copies only in the Desktop app. The mobile apps and the CLI don't create them.
+- In a copy with several repositories, you can't open the terminal or use **What the Bot changed** for individual folders yet.
+- If your project folder isn't a Git repository and you check fewer than two folders, the app doesn't create a copy or send your message. The **Send** button still looks available.
+- If the app can't tell how many changes a folder still has to add, **Finish isolated copy** may look available. The app still refuses to finish until you've added every folder's changes to the main project.

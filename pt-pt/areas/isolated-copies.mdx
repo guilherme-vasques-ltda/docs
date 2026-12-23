@@ -1,0 +1,53 @@
+---
+title: "Cópias isoladas"
+sidebarTitle: "Cópias isoladas"
+description: "Trabalhe numa cópia separada do seu projeto na aplicação Desktop e junte as alterações quando estiverem prontas."
+---
+
+Uma cópia isolada é uma pasta separada com o seu próprio ramo Git, usada numa única conversa. As alterações feitas na cópia só chegam à pasta principal do projeto quando as juntar.
+
+## Crie uma cópia isolada
+
+No seletor de [projetos](/pt-pt/areas/projects), escolha **Nova cópia isolada** e dê um nome à cópia. O seletor mostra o ramo de origem.
+
+Também pode usar o menu da conversa:
+
+- **Nova conversa na cópia isolada** inicia outra conversa numa nova cópia.
+- **Continuar numa cópia isolada** passa o trabalho atual para uma nova cópia sem mudar de conversa.
+- **Gerir cópia isolada** abre os controlos de uma cópia existente.
+
+## Inclua vários repositórios
+
+Se a pasta do projeto tiver pelo menos dois repositórios Git, **Pastas a incluir na cópia** mostra uma caixa de seleção para cada um. Se houver até três repositórios, todas as caixas vêm selecionadas. Se houver mais de três, nenhuma vem selecionada: escolha as que quer incluir.
+
+- Selecione duas ou mais caixas para criar uma só cópia com esses repositórios. O Bot trabalha numa única pasta que os reúne.
+- Se selecionar menos de duas caixas e a própria pasta do projeto for um repositório Git, a cópia abrange toda a pasta.
+- Se selecionar menos de duas caixas e a pasta do projeto não for um repositório Git, a aplicação não cria a cópia nem envia a sua mensagem.
+
+## Faça a gestão da cópia na conversa
+
+Cada pasta tem uma etiqueta com o nome e um resumo das alterações. Clique em qualquer etiqueta para abrir **Gerir cópia isolada**. Pode ver o ramo e o estado de cada pasta e usar os respetivos controlos:
+
+- **Abrir pasta** abre a pasta. **Atualizar a partir do projeto principal** traz as alterações mais recentes. **Juntar ao projeto principal** leva as alterações da pasta para o projeto principal.
+- **Enviar para revisão** aparece se a pasta tiver alterações e o **Botão de guardar e enviar** estiver ativo. A aplicação guarda as alterações no seu computador, envia o ramo para o GitHub e abre ou reutiliza um pull request. Se já houver uma revisão aberta, o botão passa a mostrar **Enviar alterações**. Pode escolher **Cancelar** entre etapas. O que já guardou fica no seu computador.
+- Quando uma atualização é interrompida, use **Continuar atualização** ou **Cancelar atualização**. Se houver conflitos e a opção estiver ativa, também pode escolher **Pedir ao Bot para corrigir**.
+
+**Concluir cópia isolada** e **Descartar cópia isolada** aplicam-se a toda a cópia, não a pastas individuais. Em condições normais, **Concluir cópia isolada** fica indisponível até juntar as alterações de todas as pastas ao projeto principal.
+
+## Resolva conflitos
+
+Se os mesmos ficheiros tiverem sido alterados na cópia e no projeto principal, a atualização pode parar e mostrar a lista de ficheiros em conflito. Corrija-os ou escolha **Pedir ao Bot para corrigir**. O Bot corrige apenas os ficheiros da lista e não retoma a atualização. Quando estiver tudo pronto, escolha **Continuar atualização** ou use **Cancelar atualização** para parar.
+
+## Altere as suas definições
+
+Abra **Definições** → **Aparência** → **Cópias isoladas**. As duas opções estão ativas por predefinição:
+
+- **Mostra o botão para pedir ao Bot que corrija conflitos nas cópias isoladas.**
+- **Permite que uma nova cópia isolada inclua vários repositórios quando a pasta do projeto tem mais do que um.**
+
+## Limites
+
+- Só pode criar cópias isoladas na aplicação Desktop. As aplicações móveis e a CLI não as criam.
+- Numa cópia com vários repositórios, ainda não pode abrir o terminal nem usar **O que o Bot mudou** por pasta.
+- Se a pasta do projeto não for um repositório Git e selecionar menos de duas pastas, a aplicação não cria a cópia nem envia a mensagem. Ainda assim, o botão **Enviar** parece disponível.
+- Se a aplicação não conseguir contar quantas alterações de uma pasta ainda faltam juntar, **Concluir cópia isolada** pode parecer disponível. Ainda assim, só pode concluir a cópia depois de juntar as alterações de todas as pastas ao projeto principal.
