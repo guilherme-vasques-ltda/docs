@@ -94,3 +94,25 @@ Quand une automatisation s'exécute en votre absence, une étape qui demande vot
 - **Une action qui a toujours besoin de vous :** elle ne peut pas être autorisée ici. Les détails sont dans la conversation.
 - **Ce que vous avez refusé** n'apparaît pas.
 - **Impossible de refaire seulement cette étape :** **Exécuter maintenant** répète tout le travail. Vérifiez d'abord si cela enverrait ou enregistrerait quelque chose deux fois.
+
+## Quand une étape du workflow échoue
+
+**Où ça marche :** Desktop, dans **Workflows** d’un projet, avec un serveur à jour.
+
+Quand un Bot ne peut pas terminer une étape, l’exécution vous attend et garde ce qui est déjà fait. Elle affiche la raison, et vous choisissez la suite :
+
+- **Réessayer :** le même Bot recommence l’étape. Vous pouvez écrire une consigne, comme ne faire que la première partie. Le champ n’apparaît que si vous pouvez écrire à ce Bot. Si l’étape envoie ou publie quelque chose, vérifiez d’abord si c’est déjà parti.
+- **Confier à un autre Bot :** un autre de vos Bots fait seulement cette étape.
+- **J’ai vérifié, continuer :** l’étape compte comme faite et la suivante commence.
+- **Passer cette étape :** l’étape suivante est prévenue que celle-ci n’a pas de résultat.
+- **Annuler l’exécution :** met fin à l’exécution.
+
+Toute personne qui voit le projet peut choisir, sauf en accès lecture seule. Quand le workflow répare une automatisation, seul le propriétaire de l’automatisation choisit. Un Bot ne choisit jamais.
+
+### Confier à un autre Bot
+
+- **Quel Bot :** seulement une de vos conversations avec un Bot, dans le même projet. Les étapes suivantes reviennent au Bot du workflow.
+- **Ce qu’il reçoit :** les instructions de l’étape, que vous voyez avant de confirmer, ce qui a été fourni au départ, le dernier résultat et votre consigne. Il ne lit pas l’autre conversation.
+- **Qui le lit :** toutes les personnes qui voient le projet lisent la réponse du Bot. Vous seul voyez dans quelle conversation se trouve l’étape.
+- **Si une autre personne a écrit le workflow :** votre Bot ne peut pas utiliser votre Chrome pour cette étape.
+- **Si vous perdez l’accès au projet :** votre Bot n’est pas appelé, l’étape échoue et une autre personne choisit la suite.
