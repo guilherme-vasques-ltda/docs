@@ -48,6 +48,31 @@ Lorsque l'équipe utilise un outil interne ou un service hors catalogue, enregis
 
 Le serveur peut exiger ses propres identifiants ; ils sont stockés dans Mexerica et n'apparaissent jamais dans la conversation ni dans les instructions du Bot.
 
+### Quand un serveur MCP vous demande quelque chose (Desktop)
+
+Pendant que vous discutez avec un Bot, un serveur MCP qu'il utilise peut faire une pause et vous demander une information. Une carte apparaît au-dessus de la zone de message, avec le nom du serveur, une mention indiquant que la demande vient d'un serveur externe, et la question. La carte est de l'un de ces deux types :
+
+- **Formulaire court :** jusqu'à 20 champs (texte, nombre, date, un choix ou quelques cases à cocher). Les champs obligatoires portent un `*`. Cliquez sur **Envoyer** pour répondre ou sur **Refuser**.
+- **Lien externe :** cliquez sur **Ouvrir le lien HTTPS et continuer** ou sur **Refuser**. Le lien ne s'ouvre dans votre navigateur que si vous cliquez, et il doit s'agir d'une adresse `https://` sur l'internet public.
+
+Bon à savoir :
+
+- Les formulaires ne demandent jamais de mots de passe, de clés, de codes ni de numéros de carte. Un serveur qui essaie est refusé.
+- Si plusieurs demandes attendent, la carte indique combien il en reste.
+- La réponse du Bot vous attend tant que la carte est ouverte. Une demande sans réponse pendant 5 minutes est abandonnée, et arrêter la réponse l'annule.
+- Ces cartes n'apparaissent que dans les conversations où vous écrivez vous-même, jamais dans les automatisations ni les canaux. Vous êtes la seule personne à pouvoir y répondre.
+
+### Prompts MCP dans le menu `/` (Desktop)
+
+Les prompts proposés par les serveurs MCP qu'un Bot peut utiliser apparaissent dans le menu `/` de la zone de message, avec l'étiquette **MCP** et le nom du serveur.
+
+1. Tapez `/` dans la zone de message et choisissez un prompt avec l'étiquette **MCP**.
+2. Remplissez les champs dans la fenêtre qui s'ouvre. Les champs obligatoires portent un `*`, et chacun accepte jusqu'à 2 000 caractères.
+3. Cliquez sur **Aperçu** pour voir le texte complet renvoyé par le serveur.
+4. Cliquez sur **Insérer dans le message** pour placer ce texte dans la zone de message. Il n'est pas envoyé : vous pouvez donc le modifier avant.
+
+Les images et les autres parties qui ne sont pas du texte sont laissées de côté. Les prompts très longs sont coupés à 20 000 caractères, et la fenêtre le signale.
+
 <Note>
   Le catalogue et les connecteurs disponibles dépendent du serveur. Dans une installation auto-hébergée, l'opérateur choisit quelles connexions et quels fournisseurs activer.
 </Note>
