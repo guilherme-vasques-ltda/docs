@@ -63,6 +63,42 @@ Vai partilhar o ecrã ou gravar? Ative o **Modo apresentação**: esconde emails
   O Modo apresentação é **apenas visual**. Não altera o texto que copia, escreve ou envia, e não substitui a proteção do servidor. Também não cobre o terminal, páginas abertas no browser integrado nem blocos muito grandes. Feche tudo o que for sensível antes de partilhar.
 </Warning>
 
+## Desfazer uma resposta do Bot
+
+<Note>
+  Chega na próxima atualização: precisa da app Desktop mais recente do que a 0.176.0 e de um servidor atualizado. A versão 0.176.0 ainda não tem esta funcionalidade.
+</Note>
+
+Quando um Bot executado neste computador altera ficheiros ao responder, uma linha abaixo da resposta mostra **Alterações · N ficheiros**, com a quantidade de ficheiros criados, alterados e eliminados, e um botão **Desfazer** (bloqueado enquanto um Bot trabalha).
+
+- **Desfazer** abre uma página no lugar da conversa. A conversa continua igual; apenas os ficheiros voltam ao estado anterior à resposta. Isso inclui tudo que mudou na pasta durante a resposta, inclusive o que guardou nesse período.
+- Os ficheiros que podem voltar aparecem com caixas marcadas. Os que **ficam como estão** mostram o motivo, por exemplo: "Alterado numa resposta posterior. Desfaça aquela primeiro." ou "Grande demais para guardar (mais de 5 MB)."
+- Ficheiros criados pela resposta vão para o Lixo. Num sistema sem Lixo, ficam onde estão.
+- Antes de gravar e novamente antes de enviar ao Lixo, o Mexerica lê cada ficheiro outra vez. Se ele não estiver mais como a resposta o deixou, permanece como está, sem ser sobrescrito.
+- Quando resulta, a página mostra quantos ficheiros foram repostos e quantos foram para o Lixo. A linha da resposta passa a mostrar **Desfeito**, e a sua próxima mensagem informa ao Bot, numa frase fixa sem nomes de ficheiros, que ficheiros foram restaurados.
+- Quando duas ou mais respostas alteraram ficheiros, **Alterações nesta conversa · N ficheiros** acima da caixa de mensagem abre a mesma página para toda a conversa.
+
+Limites:
+
+- A linha só aparece na resposta que o servidor marcou como responsável pelas alterações. Respostas anteriores ao recurso, interrompidas no final ou guardadas por um servidor antigo não têm a linha, apenas o ligação **Alterações nesta conversa**. Com servidor antigo, a aplicação não guarda novas versões de ficheiros.
+- Se a linha não aparecer logo após a resposta (por exemplo, se saiu e voltou à conversa), ela aparece quando a conversa é atualizada. As alterações ficam sempre na página da conversa.
+- Ficheiros que costumam guardar palavras-passe ou chaves (ficheiros `.env`, `.pem`, `.key`, `id_rsa` e `.npmrc`) nunca são guardados e mantêm-se sempre como estão.
+- Em pastas muito grandes (mais de 50.000 itens), ficheiros criados pela resposta podem ficar como estão em vez de irem para o Lixo, para não remover por engano algo que já existia.
+- As versões ficam apenas neste computador, por 7 dias. Respostas que alteram uma quantidade muito grande de ficheiros não são guardadas. Bots na nuvem não estão incluídos e as aplicações de telemóvel ainda não mostram o recurso.
+- Em **Definições → Segurança → Versões de ficheiros**, desligue **Guardar versões de ficheiros a cada resposta do Bot** (ligado por predefinição) ou apague todas as versões guardadas com **Eliminar versões**.
+
+## Uso de recursos dos Bots
+
+<Note>
+  Chega na próxima atualização: precisa da app Desktop mais recente do que a 0.176.0 e de um servidor atualizado. A versão 0.176.0 ainda não tem esta funcionalidade.
+</Note>
+
+Abra **Uso de recursos dos Bots** perto do fim da barra lateral para ver processador e memória usados pelas tarefas ativas que o Mexerica executa diretamente neste computador.
+
+- Pesquise pelo nome da tarefa ou do Bot e selecione uma coluna para ordenar pelo maior uso. O uso do processador precisa de duas leituras. Pode selecionar até 50 tarefas de cada vez.
+- A primeira versão não mostra trabalhos iniciados por programas instalados separadamente ou em outros computadores, mesmo da mesma equipa, e nunca age sobre eles.
+- O recurso aparece em servidores compatíveis e o administrador do servidor pode desligá-lo. As leituras ficam neste computador.
+
 ## GitHub e painéis de operações
 
 Junto de Kubernetes, Grafana, Linear, GitLab e bases de dados, o Desktop mostra árvores de ficheiros alterados, diffs, estado das verificações e ações de PR do **GitHub** (**Aprovar**, **Pedir alterações**, **Comentar** e **Merge** via `merge`, `squash` ou `rebase`) com a sua sessão local `gh auth login`.

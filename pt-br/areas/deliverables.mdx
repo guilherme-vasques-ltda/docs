@@ -26,7 +26,7 @@ Os **Entregáveis** guardam, dentro do projeto, o que ele produz. Cada entregáv
 - No Desktop, abra a página do projeto (**Projetos → o projeto**, ou **Configurações → Equipe → Projetos**) e escolha **Entregáveis**. Com a área de Projetos ligada, a página de um grupo também tem **Entregáveis**, que abre a lista do projeto filtrada pelas conversas daquele grupo; escolha **Ver tudo** para ver o projeto inteiro.
 - **Novo entregável** cria um entregável numa página própria. Abra uma linha para ver o texto.
 - Quem vê o projeto pode ler os entregáveis; quem vê o projeto e não é **Leitor** pode criá-los. O autor, o dono do projeto ou um administrador da equipe pode mudar o estado, editar ou apagar. Quem só pode ler vê **Somente leitura**, sem controles de edição, estado ou exclusão. Um projeto que você não pode ver também esconde os entregáveis.
-- Apagar e sair com alterações não salvas pedem confirmação na página, e apagar não pode ser desfeito.
+- Apagar e sair com alterações não salvas pedem confirmação na página. Em um servidor com **Lixeira**, o entregável apagado vai para a **Lixeira** do projeto; em um servidor antigo, apagar não pode ser desfeito.
 - Cada entregável também mostra o endereço do Arquivo/Página e o link para a conversa de onde veio.
 
 ## Conflito de versão
@@ -41,13 +41,73 @@ Marque a caixa na linha de cada entregável (ou a caixa no título de uma pasta 
 - Os nomes são seguros no Windows, no macOS e no Linux: caracteres proibidos (`<>:"/\|?*`), barras parecidas, caracteres de controle e invisíveis são removidos; nomes reservados do Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, com ou sem extensão, em qualquer caixa) ganham um `_` no início; pontos no início e no fim e espaços no fim são removidos; um nome vazio vira **Sem título** no idioma do app; cada nome tem no máximo 120 caracteres (e 255 bytes). Dois entregáveis que só diferem em maiúscula ou minúscula contam como o mesmo nome: na mesma pasta viram `nome.md`, `nome-2.md`, `nome-3.md`, e um arquivo nunca recebe o nome de uma pasta.
 - Limites: até **200 entregáveis** e **50 MB** de texto por ZIP. Acima disso o ZIP não é criado e o app diz quantos entregáveis (ou quantos MB) a lista ou a seleção tem e pede para filtrar ou selecionar menos. Se algum entregável escolhido não puder ser lido, o ZIP não é criado e o app diz qual item. Os dois botões ficam desligados enquanto a lista não tiver nada para baixar.
 
+## Comentários em um trecho
+
+<Note>
+  Chega na próxima atualização: precisa do app Desktop mais novo que a 0.176.0 e de um servidor atualizado. A versão 0.176.0 ainda não tem este recurso.
+</Note>
+
+1. Na página do entregável, selecione um trecho do texto.
+2. Escreva seu comentário no painel **Comentários** ao lado.
+
+- O trecho fica destacado. Escolha o número de um comentário para ir até o trecho.
+- Cada comentário aceita respostas e pode ser marcado como **Resolver** ou **Reabrir**. O painel filtra **Abertos**, **Resolvidos** e **Todos**.
+- Se o texto mudar, o comentário acompanha o trecho. Se o trecho desaparecer, o comentário continua no painel com o aviso de que ele não está mais no texto.
+- **Enviar para o Bot** envia os comentários abertos à conversa de origem. A mensagem informa apenas o entregável e quantos comentários estão abertos; o Bot lê os comentários, edita o texto ou responde e resolve cada um. O botão aparece apenas quando o Bot dessa conversa pode trabalhar com entregáveis.
+- Quem pode criar entregáveis no projeto pode comentar. Um **Leitor** só lê os comentários; quem deixou de ver o projeto não os vê.
+- Limites: **4.000 caracteres** por comentário, **1.000** no trecho citado, **100 respostas** por comentário e **300 comentários** por entregável.
+- Por enquanto, comentários funcionam em entregáveis com texto formatado. Servidores antigos ou com comentários desligados não mostram o painel.
+
+## Histórico de versões
+
+<Note>
+  Chega na próxima atualização: precisa do app Desktop mais novo que a 0.176.0 e de um servidor atualizado. A versão 0.176.0 ainda não tem este recurso.
+</Note>
+
+Cada salvamento de um entregável, feito por uma pessoa ou por um Bot, guarda uma versão com data e autor.
+
+- Na página do entregável, **Histórico de versões** abre uma página própria, com a versão mais recente primeiro. Uma versão salva por um Bot mostra **Abrir conversa**.
+- Escolha uma versão para comparar com a atual, linha por linha: linhas removidas em vermelho com −, adicionadas em verde com +, e o título se mudou.
+- **Restaurar versão** traz o título e o texto daquela versão como uma nova versão no topo. Nada do histórico é apagado, e o estado, a pasta e o link não mudam.
+- Quem pode alterar o entregável pode restaurar. Todos que veem o projeto podem ler o histórico.
+- São guardadas até as **50 versões** mais recentes e **5 MB** de histórico por entregável; as mais antigas saem primeiro.
+- Por enquanto, a restauração não avisa quando falta nessa versão um trecho comentado ou uma imagem.
+
+## Lixeira
+
+<Note>
+  Chega na próxima atualização: precisa do app Desktop mais novo que a 0.176.0 e de um servidor atualizado. A versão 0.176.0 ainda não tem este recurso.
+</Note>
+
+A página de Entregáveis tem **Lixeira**, que abre uma página própria.
+
+- Um entregável apagado fica lá por **30 dias**, com comentários e versões, mostrando quem o apagou e quando será apagado para sempre. Depois disso, ele e seus comentários e versões são apagados para sempre.
+- **Restaurar** devolve o entregável à lista, se o projeto ainda tiver espaço no limite de 500. **Apagar para sempre** apaga na hora, após confirmação.
+- Itens na lixeira não contam no limite por projeto.
+- Quem pode alterar o entregável pode restaurá-lo ou apagá-lo para sempre. Todos que veem o projeto veem a lixeira.
+- Apagar o projeto, a conta ou a equipe também apaga o conteúdo da respectiva lixeira.
+
+## Citar um entregável com @
+
+<Note>
+  Chega na próxima atualização: precisa do app Desktop mais novo que a 0.176.0 e de um servidor atualizado. A versão 0.176.0 ainda não tem este recurso.
+</Note>
+
+Em uma conversa ou tarefa de um projeto, digite **@** na caixa de mensagem. O menu mostra a seção **Entregáveis** do projeto; continue digitando para filtrar por título ou pasta.
+
+- Ao escolher um, um chip com o título entra na mensagem. Clique no chip para abrir o entregável.
+- A mensagem leva apenas o link, nunca o texto. O Bot lê o entregável com o acesso de quem enviou a mensagem e sempre lê a versão atual.
+- Quem não vê o projeto vê apenas um chip genérico **Entregável**, sem título, e o Bot não lê nada para essa pessoa.
+- Bots ligados à IA incluída não leem entregáveis.
+
 ## Quais Bots criam entregáveis
 
-- Bots e trabalhos que usam ferramentas podem listar, ler, criar e atualizar os entregáveis do projeto da conversa deles, em nome de quem é dono da conversa.
+- Bots e tarefas que trabalham com ferramentas (Claude Code, Codex, OpenCode e semelhantes) podem listar, ler, criar e atualizar os entregáveis do projeto da conversa. Eles usam o acesso e o nome de quem enviou a mensagem: quem não pode criar ou alterar um entregável no projeto (por exemplo, um **Leitor**) também não pode fazê-lo pelo Bot.
 - Eles só fazem isso quando todas as pessoas que leem a conversa veem o projeto; num chat compartilhado além dele, não criam.
 - Um Bot nunca escolhe outro projeto.
 - Bots ligados à IA incluída só conversam e não criam entregáveis.
-- Para o Bot, o texto de um entregável é informação, nunca ordem para obedecer.
+- Para o Bot, o texto de um entregável e de seus comentários é informação, nunca ordem para obedecer.
+- Um Bot que trabalha no projeto pode listar os comentários abertos de um entregável e resolver um deles. Para resolver, sempre precisa responder o que fez.
 
 ## Ver ou pedir o guia do que mudou
 
@@ -58,3 +118,5 @@ Marque a caixa na linha de cada entregável (ou a caixa no título de uma pasta 
 ## Quando não está disponível
 
 O recurso vem **ligado** por padrão, e o administrador do servidor pode desligá-lo. Quando está desligado, o servidor avisa que os Entregáveis ainda não estão disponíveis.
+
+Comentários, histórico de versões, lixeira e citações com **@** só aparecem quando o servidor oferece esses recursos. Um servidor antigo não mostra nenhum deles, e nele a exclusão é definitiva.

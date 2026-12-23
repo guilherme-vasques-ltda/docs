@@ -63,6 +63,42 @@ Du teilst deinen Bildschirm oder nimmst ein Video auf? Aktiviere den **Broadcast
   Der Broadcast-Modus ist **rein visuell**. Er verändert keinen Text, den du kopierst, tippst oder sendest, und ersetzt keinen Schutz auf dem Server. Er deckt außerdem weder das Terminal noch Seiten im eingebauten Browser oder sehr große Blöcke ab. Schließe alles Sensible, bevor du teilst.
 </Warning>
 
+## Eine Bot-Antwort rückgängig machen
+
+<Note>
+  Kommt mit dem nächsten Update: Dafür brauchst du eine Desktop-App, die neuer als 0.176.0 ist, und einen aktualisierten Server. Version 0.176.0 hat das noch nicht.
+</Note>
+
+Ändert ein Bot auf diesem Computer während seiner Antwort Dateien, zeigt eine Zeile darunter **Änderungen · N Dateien**, die Anzahl erstellter, geänderter und gelöschter Dateien sowie **Rückgängig**. Die Schaltfläche ist gesperrt, solange ein Bot arbeitet.
+
+- **Rückgängig** öffnet statt des Gesprächs eine Seite. Das Gespräch bleibt gleich; nur die Dateien kehren zum Stand vor der Antwort zurück. Das umfasst auch alles, was du währenddessen selbst im Ordner gespeichert hast.
+- Wiederherstellbare Dateien sind alle angehakt. Bei Dateien, die **unverändert bleiben**, steht der Grund, etwa „In einer späteren Antwort geändert. Mache diese zuerst rückgängig.“ oder „Zu groß zum Aufbewahren (über 5 MB).“
+- Von der Antwort erstellte Dateien kommen in den Papierkorb. Hat das System keinen Papierkorb, bleiben sie an ihrem Ort.
+- Vor dem Schreiben und vor dem Verschieben in den Papierkorb liest Mexerica jede Datei erneut. Hat sie sich seit der Antwort geändert, bleibt sie unverändert.
+- Nach Erfolg zeigt die Seite die Zahl der wiederhergestellten und in den Papierkorb verschobenen Dateien. Die Zeile zeigt **Rückgängig gemacht**. Deine nächste Nachricht informiert den Bot in einem festen Satz ohne Dateinamen über die Wiederherstellung.
+- Haben mindestens zwei Antworten Dateien geändert, öffnet **Änderungen in diesem Gespräch · N Dateien** über dem Nachrichtenfeld dieselbe Seite für das ganze Gespräch.
+
+Grenzen:
+
+- Die Zeile erscheint nur bei einer Antwort, die der Server als Ursache der Änderungen markiert hat. Bei einer älteren, unterbrochenen oder von einem älteren Server gespeicherten Antwort erscheint nur der Link **Änderungen in diesem Gespräch**. Mit einem älteren Server speichert die App keine neuen Dateiversionen.
+- Fehlt die Zeile direkt nach einer Antwort, etwa nach dem Verlassen und erneuten Öffnen des Gesprächs, erscheint sie bei dessen Aktualisierung. Die Änderungen stehen immer auf der Gesprächsseite.
+- Dateien, die gewöhnlich Passwörter oder Schlüssel enthalten (`.env`, `.pem`, `.key`, `id_rsa` und `.npmrc`), werden nie aufbewahrt und bleiben unverändert.
+- In einem sehr großen Ordner mit mehr als 50.000 Elementen können erstellte Dateien an ihrem Ort bleiben statt in den Papierkorb zu gehen, damit nichts Vorhandenes versehentlich gelöscht wird.
+- Versionen bleiben nur 7 Tage auf diesem Computer. Antworten, die sehr viele Dateien ändern, werden nicht aufbewahrt. Bots in der Cloud sind nicht enthalten und die Handy-Apps zeigen dies noch nicht.
+- Unter **Einstellungen → Sicherheit → Dateiversionen** kannst du **Dateiversionen bei jeder Bot-Antwort aufbewahren** ausschalten, das standardmäßig aktiv ist, oder mit **Versionen löschen** alle gespeicherten Versionen entfernen.
+
+## Ressourcennutzung der Bots
+
+<Note>
+  Kommt mit dem nächsten Update: Dafür brauchst du eine Desktop-App, die neuer als 0.176.0 ist, und einen aktualisierten Server. Version 0.176.0 hat das noch nicht.
+</Note>
+
+Öffne **Ressourcennutzung der Bots** nahe dem unteren Ende der Seitenleiste. Dort siehst du Prozessor und Speicher aktiver Aufgaben, die Mexerica direkt auf diesem Computer ausführt.
+
+- Suche nach Aufgaben- oder Bot-Namen und wähle eine Spalte, um nach höchster Nutzung zu sortieren. Für den Prozessor sind zwei Messungen nötig. Du kannst bis zu 50 Aufgaben gleichzeitig auswählen.
+- Die erste Version zeigt keine Arbeit, die separat installierte Programme oder andere Computer gestartet haben, auch nicht im selben Team, und greift dort nie ein.
+- Die Ansicht erscheint auf unterstützten Servern; der Serveradministrator kann sie ausschalten. Die Messwerte bleiben auf diesem Computer.
+
 ## GitHub- und Betriebsansichten
 
 Neben Kubernetes, Grafana, Linear, GitLab und Datenbanken zeigt Desktop Dateibäume mit Änderungen, Diffs, Check-Status und **GitHub**-PR-Aktionen (**Genehmigen**, **Änderungen anfordern**, **Kommentieren** und **Merge** per `merge`, `squash` oder `rebase`) über deine lokale `gh auth login`-Sitzung.

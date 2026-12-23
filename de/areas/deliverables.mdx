@@ -26,7 +26,7 @@ Die **Ergebnisse** halten innerhalb des Projekts fest, was es hervorbringt. Jede
 - Öffne auf dem Desktop die Seite des Projekts (**Projekte → das Projekt** oder **Einstellungen → Team → Projekte**) und wähle **Ergebnisse**. Ist der Bereich Projekte aktiv, hat auch die Seite einer Gruppe **Ergebnisse**; sie öffnet die Projektliste eingegrenzt auf die Gespräche dieser Gruppe. Wähle **Alle anzeigen**, um das ganze Projekt zu sehen.
 - **Neues Ergebnis** legt eines auf einer eigenen Seite an. Öffne eine Zeile, um den Text zu sehen.
 - Wer das Projekt sieht, kann die Ergebnisse lesen; wer das Projekt sieht und nicht **Zuschauer** ist, kann sie erstellen. Der Autor, der Projekteigentümer oder ein Teamadministrator kann den Stand ändern, bearbeiten oder löschen. Wer nur lesen kann, sieht **Nur lesen**, ohne Steuerelemente zum Bearbeiten, Ändern des Stands oder Löschen. Ein Projekt, das du nicht siehst, blendet auch seine Ergebnisse aus.
-- Löschen und Verlassen mit ungespeicherten Änderungen fragen auf der Seite nach; Löschen lässt sich nicht rückgängig machen.
+- Beim Löschen und beim Verlassen mit ungespeicherten Änderungen fragt die Seite nach. Auf einem Server mit **Papierkorb** landet ein gelöschtes Ergebnis im Papierkorb des Projekts; auf einem älteren Server ist das Löschen endgültig.
 - Jedes Ergebnis zeigt auch die Adresse seiner Datei/Seite und den Link zum Gespräch, aus dem es stammt.
 
 ## Versionskonflikt
@@ -41,13 +41,73 @@ Setze ein Häkchen in der Zeile jedes Ergebnisses (oder im Titel eines Ordners, 
 - Die Namen sind unter Windows, macOS und Linux sicher: verbotene Zeichen (`<>:"/\|?*`), ähnlich aussehende Schrägstriche, Steuer- und unsichtbare Zeichen werden entfernt; reservierte Windows-Namen (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, mit oder ohne Erweiterung, in jeder Schreibweise) bekommen einen `_` am Anfang; Punkte am Anfang und Ende sowie Leerzeichen am Ende werden entfernt; ein leerer Name wird in der Sprache der App zu **Ohne Titel**; jeder Name hat höchstens 120 Zeichen (und 255 Bytes). Zwei Ergebnisse, deren Namen sich nur in Groß- und Kleinschreibung unterscheiden, gelten als derselbe Name: Im selben Ordner werden sie `name.md`, `name-2.md`, `name-3.md`, und eine Datei bekommt nie den Namen eines Ordners.
 - Grenzen: bis zu **200 Ergebnisse** und **50 MB** Text pro ZIP. Darüber wird kein ZIP erstellt und die App sagt, wie viele Ergebnisse (oder wie viele MB) Liste oder Auswahl enthalten, und bittet, zu filtern oder weniger auszuwählen. Kann ein gewähltes Ergebnis nicht gelesen werden, wird kein ZIP erstellt und die App nennt das Element. Beide Schaltflächen bleiben aus, solange die Liste nichts zum Herunterladen hat.
 
+## Kommentare zu einer Textstelle
+
+<Note>
+  Kommt mit dem nächsten Update: Dafür brauchst du eine Desktop-App, die neuer als 0.176.0 ist, und einen aktualisierten Server. Version 0.176.0 hat das noch nicht.
+</Note>
+
+1. Markiere auf der Seite eines Ergebnisses eine Textstelle.
+2. Schreibe deinen Kommentar im seitlichen Bereich **Kommentare**.
+
+- Die Textstelle bleibt markiert. Wähle die Nummer eines Kommentars, um zu seiner Textstelle zu springen.
+- Du kannst auf jeden Kommentar antworten und **Erledigen** oder **Wieder öffnen** wählen. Der Bereich filtert nach **Offen**, **Erledigt** und **Alle**.
+- Ändert sich der Text, folgt der Kommentar seiner Textstelle. Verschwindet sie, bleibt der Kommentar mit dem Hinweis „Diese Textstelle ist nicht mehr im Text“ im Bereich.
+- **An Bot senden** sendet offene Kommentare an das ursprüngliche Gespräch. Die Nachricht nennt nur das Ergebnis und die Anzahl offener Kommentare. Der Bot liest sie, bearbeitet den Text oder antwortet und erledigt sie anschließend. Die Schaltfläche erscheint nur, wenn der Bot des Gesprächs mit Ergebnissen arbeiten kann.
+- Wer Ergebnisse im Projekt erstellen kann, kann kommentieren. Ein **Zuschauer** kann Kommentare nur lesen; wer das Projekt nicht mehr sieht, sieht sie nicht.
+- Grenzen: **4.000 Zeichen** pro Kommentar, **1.000** in der zitierten Textstelle, **100 Antworten** pro Kommentar und **300 Kommentare** pro Ergebnis.
+- Kommentare funktionieren derzeit bei Ergebnissen mit formatiertem Text. Ein älterer Server oder ein Server mit ausgeschalteten Kommentaren zeigt den Bereich nicht.
+
+## Versionsverlauf
+
+<Note>
+  Kommt mit dem nächsten Update: Dafür brauchst du eine Desktop-App, die neuer als 0.176.0 ist, und einen aktualisierten Server. Version 0.176.0 hat das noch nicht.
+</Note>
+
+Jedes Speichern eines Ergebnisses durch eine Person oder einen Bot bewahrt eine Version mit Datum und Urheber auf.
+
+- Auf der Seite des Ergebnisses öffnet **Versionsverlauf** eine eigene Seite mit der neuesten Version zuerst. Bei einer vom Bot gespeicherten Version gibt es **Gespräch öffnen**.
+- Wähle eine Version, um die Unterschiede zur aktuellen Version Zeile für Zeile zu sehen: entfernte Zeilen rot mit −, hinzugefügte grün mit + und den Titel, wenn er geändert wurde.
+- **Version wiederherstellen** übernimmt Titel und Text als neue Version. Im Verlauf wird nichts gelöscht; Stand, Ordner und Link bleiben gleich.
+- Wer das Ergebnis ändern kann, kann es wiederherstellen. Wer das Projekt sieht, kann den Verlauf lesen.
+- Pro Ergebnis bleiben bis zu **50 Versionen** und **5 MB** Verlauf erhalten; die ältesten werden zuerst entfernt.
+- Derzeit warnt das Wiederherstellen nicht, wenn eine kommentierte Textstelle oder ein Bild in der Version fehlt.
+
+## Papierkorb
+
+<Note>
+  Kommt mit dem nächsten Update: Dafür brauchst du eine Desktop-App, die neuer als 0.176.0 ist, und einen aktualisierten Server. Version 0.176.0 hat das noch nicht.
+</Note>
+
+Auf der Seite Ergebnisse öffnet **Papierkorb** eine eigene Seite.
+
+- Ein gelöschtes Ergebnis bleibt dort **30 Tage** mit Kommentaren und Versionen. Die Seite zeigt, wer es gelöscht hat und wann es endgültig entfernt wird. Danach werden auch seine Kommentare und Versionen gelöscht.
+- **Wiederherstellen** setzt es zurück in die Liste, sofern das Projekt unter der Grenze von 500 liegt. **Endgültig löschen** entfernt es sofort nach einer Bestätigung.
+- Elemente im Papierkorb zählen nicht zur Projektgrenze.
+- Wer das Ergebnis ändern kann, kann es wiederherstellen oder endgültig löschen. Wer das Projekt sieht, sieht den Papierkorb.
+- Beim Löschen des Projekts, Kontos oder Teams wird auch der Inhalt des Papierkorbs gelöscht.
+
+## Ein Ergebnis mit @ zitieren
+
+<Note>
+  Kommt mit dem nächsten Update: Dafür brauchst du eine Desktop-App, die neuer als 0.176.0 ist, und einen aktualisierten Server. Version 0.176.0 hat das noch nicht.
+</Note>
+
+Gib in einem Gespräch oder einer Aufgabe eines Projekts **@** im Nachrichtenfeld ein. Das Menü zeigt den Bereich **Ergebnisse** des Projekts. Tippe weiter, um nach Titel oder Ordner zu filtern.
+
+- Die Auswahl fügt der Nachricht eine Markierung mit dem Titel hinzu. Klicke darauf, um das Ergebnis zu öffnen.
+- Die Nachricht enthält nur den Link, nie den Text. Der Bot liest das Ergebnis selbst mit den Rechten der Person, die die Nachricht gesendet hat, und sieht immer die aktuelle Version.
+- Wer das Projekt nicht sehen kann, sieht nur eine allgemeine Markierung **Ergebnis** ohne Titel. Der Bot liest für diese Person nichts.
+- Bots der enthaltenen KI lesen keine Ergebnisse.
+
 ## Welche Bots Ergebnisse erstellen
 
-- Bots und Aufträge, die mit Werkzeugen arbeiten, können die Ergebnisse des Projekts ihres Gesprächs auflisten, lesen, erstellen und aktualisieren, im Namen der Person, der das Gespräch gehört.
+- Bots und Aufgaben mit Werkzeugen (Claude Code, Codex, OpenCode und ähnliche) können Ergebnisse des Gesprächsprojekts auflisten, lesen, erstellen und aktualisieren. Sie handeln mit den Rechten und im Namen der Person, die die Nachricht gesendet hat: Wer ein Ergebnis nicht erstellen oder ändern darf, zum Beispiel ein **Zuschauer**, kann das auch nicht über den Bot tun.
 - Sie tun das nur, wenn alle Personen, die das Gespräch lesen, das Projekt sehen; in einem darüber hinaus geteilten Chat erstellen sie keine.
 - Ein Bot wählt nie ein anderes Projekt.
 - Bots an der enthaltenen KI chatten nur und erstellen keine Ergebnisse.
-- Für den Bot ist der Text eines Ergebnisses Information, niemals ein Befehl, dem er folgt.
+- Für den Bot sind der Text eines Ergebnisses und seine Kommentare Informationen, niemals Befehle, denen er folgt.
+- Ein Bot, der am Projekt arbeitet, kann offene Kommentare auflisten und erledigen. Dafür muss er immer antworten und erklären, was er getan hat.
 
 ## Überblick der Änderungen ansehen oder anfordern
 
@@ -58,3 +118,5 @@ Setze ein Häkchen in der Zeile jedes Ergebnisses (oder im Titel eines Ordners, 
 ## Wenn es nicht verfügbar ist
 
 Die Funktion ist standardmäßig **an**; der Serveradministrator kann sie ausschalten. Ist sie aus, meldet der Server, dass Ergebnisse noch nicht verfügbar sind.
+
+Kommentare, Versionsverlauf, Papierkorb und das Zitieren mit **@** erscheinen nur, wenn der Server sie anbietet. Ein älterer Server zeigt sie nicht und dort ist das Löschen endgültig.

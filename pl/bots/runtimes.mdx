@@ -32,6 +32,21 @@ Pod listą w **Połącz swoją AI** blok **Domyślny model dla nowych Botów** u
 - Tylko administrator zespołu może to zmienić; pozostali członkowie widzą wybraną wartość.
 - Ustawienie domyślne stosuje się przy tworzeniu nowego Bota na tym połączeniu. Potem zmieniasz model w rozmowie jak zwykle.
 
+## Automatyczne przełączanie połączeń
+
+<Note>
+  Pojawi się w następnej aktualizacji: potrzebna jest aplikacja Desktop nowsza niż 0.176.0 i zaktualizowany serwer. Wersja 0.176.0 jeszcze tego nie ma.
+</Note>
+
+Kolejność połączeń w **AI dla Botów** ustala kolejność, w jakiej zespół próbuje kolejnego połączenia po awarii.
+
+W Desktop administrator może skonfigurować **Równoważne modele AI**: wybrać po jednym modelu na połączenie (od dwóch do dwunastu modeli) i zapisać. Gdy rozmowa używa modelu z grupy, automatyczne przełączenie wybiera tylko inny model z tej grupy, w zwykłej kolejności zespołu. Jeśli żaden nie jest dostępny, rozmowa pozostaje na obecnym modelu.
+
+- Ręczne wybory i rozmowy używające modelu spoza grupy nie zmieniają się.
+- Ustawienie jest początkowo włączone. Bez grupy lub przy wyłączonym przełączniku obowiązuje zwykła kolejność.
+- Uczestniczą tylko połączenia obsługujące automatyczne przełączanie.
+- Starsze serwery nie pokazują tego ustawienia. Odliczanie i automatyczny powrót do pierwszego modelu nie są jeszcze dostępne.
+
 ## Klucz wklejony u niewłaściwego dostawcy
 
 Jeśli wkleisz klucz, który wyraźnie należy do innej firmy (na przykład klucz Anthropic w polu OpenAI), Desktop mówi, z której firmy wygląda na klucz, i trzyma **Połącz** (albo **Zaloguj się**) wyłączone, dopóki nie wkleisz właściwego klucza lub nie wybierzesz dostawcy tej firmy. Klucz nigdy nie jest wysyłany, a ostrzeżenie nigdy nie pokazuje żadnej jego części.

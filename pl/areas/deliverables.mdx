@@ -26,7 +26,7 @@ description: "Przechowuj i porządkuj to, co wytwarza każdy projekt: specyfikac
 - W aplikacji Desktop otwórz stronę projektu (**Projekty → projekt** lub **Ustawienia → Zespół → Projekty**) i wybierz **Rezultaty**. Gdy obszar Projekty jest włączony, strona grupy ma też **Rezultaty**, co otwiera listę projektu zawężoną do rozmów z tej grupy; wybierz **Zobacz wszystkie**, aby zobaczyć cały projekt.
 - **Nowy rezultat** tworzy rezultat na jego własnej stronie. Otwórz wiersz, aby zobaczyć tekst.
 - Każdy, kto widzi projekt, może czytać jego rezultaty; każdy, kto widzi projekt i nie jest **Przeglądarka**, może je tworzyć. Autor, właściciel projektu lub administrator zespołu może zmienić stan, edytować lub usunąć. Osoby, które mogą tylko czytać, widzą **Tylko do odczytu**, bez kontrolek edycji, stanu i usuwania. Projekt, którego nie widzisz, ukrywa też swoje rezultaty.
-- Usuwanie oraz wyjście z niezapisanymi zmianami prosi o potwierdzenie na stronie, a usunięcia nie można cofnąć.
+- Usuwanie i wyjście z niezapisanymi zmianami wymagają potwierdzenia. Na serwerze z **Koszem** usunięty rezultat trafia do kosza projektu; na starszym serwerze usunięcia nie można cofnąć.
 - Każdy rezultat pokazuje też adres swojego Pliku/Strony i link do rozmowy, z której pochodzi.
 
 ## Konflikt wersji
@@ -41,13 +41,73 @@ Zaznacz pole w wierszu każdego rezultatu (lub pole w tytule folderu, aby zaznac
 - Nazwy są bezpieczne w Windows, macOS i Linux: zabronione znaki (`<>:"/\|?*`), podobne do ukośników, znaki kontrolne i niewidoczne są usuwane; zastrzeżone nazwy Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, z rozszerzeniem lub bez, w dowolnej wielkości liter) dostają `_` na początku; kropki na początku i końcu oraz spacje na końcu są usuwane; pusta nazwa zmienia się w **Bez tytułu** w języku aplikacji; każda nazwa ma maksymalnie 120 znaków (i 255 bajtów). Dwa rezultaty, których nazwy różnią się tylko wielkością liter, liczą się jako ta sama nazwa: w tym samym folderze stają się `nazwa.md`, `nazwa-2.md`, `nazwa-3.md`, a plik nigdy nie przyjmuje nazwy folderu.
 - Limity: do **200 rezultatów** i **50 MB** tekstu na ZIP. Powyżej ZIP nie powstaje, a aplikacja podaje, ile rezultatów (lub ile MB) mają lista albo zaznaczenie, i prosi o filtrowanie lub zaznaczenie mniejszej liczby. Jeśli wybranego rezultatu nie da się odczytać, ZIP nie powstaje i aplikacja podaje nazwę elementu. Oba przyciski pozostają wyłączone, gdy lista nie ma nic do pobrania.
 
+## Komentarze do fragmentu
+
+<Note>
+  Pojawi się w następnej aktualizacji: potrzebna jest aplikacja Desktop nowsza niż 0.176.0 i zaktualizowany serwer. Wersja 0.176.0 jeszcze tego nie ma.
+</Note>
+
+1. Na stronie rezultatu zaznacz fragment tekstu.
+2. Napisz komentarz w bocznym panelu **Komentarze**.
+
+- Fragment pozostaje wyróżniony. Wybierz numer komentarza, aby przejść do jego fragmentu.
+- Na każdy komentarz można odpowiedzieć i wybrać **Rozwiąż** lub **Otwórz ponownie**. Panel filtruje komentarze **Otwarte**, **Rozwiązane** i **Wszystkie**.
+- Gdy tekst się zmienia, komentarz podąża za fragmentem. Jeśli fragment zniknie, komentarz pozostaje w panelu z informacją, że nie ma go już w tekście.
+- **Wyślij do Bot** wysyła otwarte komentarze do rozmowy, z której pochodzi rezultat. Wiadomość zawiera tylko nazwę rezultatu i liczbę komentarzy. Bot sam czyta komentarze, zmienia tekst lub odpowiada, a potem zamyka każdy z nich. Przycisk pojawia się tylko wtedy, gdy Bot tej rozmowy może pracować z rezultatami.
+- Komentować mogą osoby, które mogą tworzyć rezultaty projektu. **Przeglądarka** może tylko czytać komentarze; osoba, która nie widzi już projektu, nie widzi też komentarzy.
+- Limity: **4 000 znaków** na komentarz, **1 000** w cytowanym fragmencie, **100 odpowiedzi** na komentarz i **300 komentarzy** na rezultat.
+- Na razie komentarze działają tylko w rezultatach z tekstem formatowanym. Starszy serwer lub serwer z wyłączonymi komentarzami nie pokazuje panelu.
+
+## Historia wersji
+
+<Note>
+  Pojawi się w następnej aktualizacji: potrzebna jest aplikacja Desktop nowsza niż 0.176.0 i zaktualizowany serwer. Wersja 0.176.0 jeszcze tego nie ma.
+</Note>
+
+Każdy zapis rezultatu przez osobę lub Bot tworzy wersję z datą i nazwą autora.
+
+- **Historia wersji** otwiera osobną stronę, z najnowszą wersją na początku. Wersja zapisana przez Bot ma przycisk **Otwórz rozmowę**.
+- Wybierz wersję, aby porównać ją z obecną wiersz po wierszu: usunięte wiersze są czerwone z −, dodane zielone z +; zmiana tytułu też jest widoczna.
+- **Przywróć wersję** przywraca jej tytuł i tekst jako nową wersję. Historia pozostaje bez zmian, podobnie jak stan, folder i link.
+- Przywracać może osoba, która może zmieniać rezultat. Historię widzą wszyscy, którzy widzą projekt.
+- Dla rezultatu przechowywanych jest ostatnich **50 wersji** i najwyżej **5 MB** historii; najstarsze są usuwane najpierw.
+- Na razie przywracanie nie ostrzega, gdy w wersji brakuje fragmentu z komentarzem lub obrazu.
+
+## Kosz
+
+<Note>
+  Pojawi się w następnej aktualizacji: potrzebna jest aplikacja Desktop nowsza niż 0.176.0 i zaktualizowany serwer. Wersja 0.176.0 jeszcze tego nie ma.
+</Note>
+
+Na stronie rezultatów **Kosz** otwiera się na osobnej stronie.
+
+- Usunięty rezultat czeka tam **30 dni** wraz z komentarzami i wersjami. Widać, kto go usunął i kiedy zostanie usunięty na zawsze. Po tym czasie rezultat, komentarze i wersje są usuwane na stałe.
+- **Przywróć** przywraca rezultat do listy, jeśli projekt nie osiągnął limitu 500. **Usuń na zawsze** usuwa go od razu po potwierdzeniu.
+- Elementy w koszu nie wliczają się do limitu projektu.
+- Przywrócić lub usunąć na zawsze może osoba, która może zmieniać rezultat. Kosz widzą wszyscy, którzy widzą projekt.
+- Usunięcie projektu, konta lub zespołu usuwa także zawartość kosza.
+
+## Wspomnij rezultat za pomocą @
+
+<Note>
+  Pojawi się w następnej aktualizacji: potrzebna jest aplikacja Desktop nowsza niż 0.176.0 i zaktualizowany serwer. Wersja 0.176.0 jeszcze tego nie ma.
+</Note>
+
+W rozmowie lub zadaniu projektu wpisz **@** w polu wiadomości. Sekcja **Rezultaty** w menu pokazuje rezultaty projektu; wpisuj dalej, aby filtrować po tytule lub folderze.
+
+- Wybrany rezultat pojawia się w wiadomości jako etykieta z tytułem. Kliknij ją, aby otworzyć rezultat.
+- Wiadomość zawiera tylko link, nigdy tekst. Bot sam czyta aktualną wersję z uprawnieniami osoby wysyłającej.
+- Osoba, która nie widzi projektu, widzi tylko ogólną etykietę **Rezultat** bez tytułu, a Bot nic dla niej nie czyta.
+- Boty na dołączonej sztucznej inteligencji nie czytają rezultatów.
+
 ## Które Boty tworzą rezultaty
 
-- Boty i zlecenia pracujące z narzędziami mogą wyświetlać, czytać, tworzyć i aktualizować rezultaty projektu swojej rozmowy, w imieniu osoby, do której należy ta rozmowa.
+- Boty i zadania z narzędziami (Claude Code, Codex, OpenCode i podobne) mogą wyświetlać, czytać, tworzyć i aktualizować rezultaty projektu rozmowy z uprawnieniami i w imieniu osoby wysyłającej wiadomość. Osoba, która nie może tworzyć ani zmieniać rezultatu (na przykład **Przeglądarka**), nie może tego zrobić również przez Bot.
 - Robią to tylko wtedy, gdy wszystkie osoby czytające rozmowę widzą projekt; w czacie udostępnionym poza nim nie tworzą rezultatów.
 - Bot nigdy nie wybiera innego projektu.
 - Boty na dołączonej sztucznej inteligencji tylko rozmawiają i nie tworzą rezultatów.
-- Dla Bota tekst rezultatu jest informacją, nigdy poleceniem do wykonania.
+- Dla Bot tekst rezultatu i komentarzy jest informacją, nigdy poleceniem do wykonania.
+- Bot pracujący nad projektem może wyświetlić otwarte komentarze i je zamknąć. Zamknięcie zawsze wymaga odpowiedzi opisującej, co zostało zrobione.
 
 ## Zobaczenie lub poproszenie o przewodnik po zmianach
 
@@ -58,3 +118,5 @@ Zaznacz pole w wierszu każdego rezultatu (lub pole w tytule folderu, aby zaznac
 ## Gdy nie jest dostępne
 
 Funkcja jest domyślnie **włączona**, a administrator serwera może ją wyłączyć. Gdy jest wyłączona, serwer informuje, że rezultaty nie są jeszcze dostępne.
+
+Komentarze, historia wersji, kosz i wzmianki przez **@** są dostępne tylko na obsługującym je serwerze. Starszy serwer ich nie pokazuje, a usunięcie jest na nim ostateczne.

@@ -26,7 +26,7 @@ Gli **Elaborati** custodiscono, dentro il progetto, ciò che produce. Ogni elabo
 - Su Desktop, apri la pagina del progetto (**Progetti → il progetto**, oppure **Impostazioni → Team → Progetti**) e scegli **Elaborati**. Con l'area Progetti attiva, anche la pagina di un gruppo ha **Elaborati**, che apre la lista del progetto ristretta alle conversazioni di quel gruppo; scegli **Visualizza tutto** per vedere l'intero progetto.
 - **Nuovo elaborato** ne crea uno in una pagina propria. Apri una riga per vederne il testo.
 - Chi vede il progetto può leggere gli elaborati; chi vede il progetto e non è **Visualizzatore** può crearli. L'autore, il proprietario del progetto o un amministratore del team può cambiare lo stato, modificare o eliminare. Chi può solo leggere vede **Sola lettura**, senza controlli di modifica, stato o eliminazione. Un progetto che non puoi vedere nasconde anche i suoi elaborati.
-- Eliminare e uscire con modifiche non salvate chiedono conferma nella pagina, ed eliminare non si può annullare.
+- Eliminare e uscire con modifiche non salvate chiedono conferma nella pagina. Su un server con il **Cestino**, un elaborato eliminato va nel cestino del progetto; su un server più vecchio l'eliminazione è definitiva.
 - Ogni elaborato mostra anche l'indirizzo del suo File/Pagina e il link alla conversazione da cui proviene.
 
 ## Conflitto di versione
@@ -41,13 +41,73 @@ Seleziona la casella sulla riga di ogni elaborato (o la casella nel titolo di un
 - I nomi sono sicuri su Windows, macOS e Linux: i caratteri vietati (`<>:"/\|?*`), le barre simili, i caratteri di controllo e invisibili vengono rimossi; i nomi riservati di Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, con o senza estensione, in qualsiasi maiuscola o minuscola) ricevono un `_` all'inizio; i punti all'inizio e alla fine e gli spazi in fondo vengono rimossi; un nome vuoto diventa **Senza titolo** nella lingua dell'app; ogni nome ha al massimo 120 caratteri (e 255 byte). Due elaborati i cui nomi differiscono solo per maiuscole o minuscole contano come lo stesso nome: nella stessa cartella diventano `nome.md`, `nome-2.md`, `nome-3.md`, e un file non prende mai il nome di una cartella.
 - Limiti: fino a **200 elaborati** e **50 MB** di testo per ZIP. Oltre, lo ZIP non viene creato e l'app dice quanti elaborati (o quanti MB) hanno la lista o la selezione e chiede di filtrare o selezionare meno. Se un elaborato scelto non può essere letto, lo ZIP non viene creato e l'app nomina l'elemento. Entrambi i pulsanti restano disattivati finché la lista non ha nulla da scaricare.
 
+## Commenti su un passaggio
+
+<Note>
+  Arriva con il prossimo aggiornamento: serve un'app Desktop più recente della 0.176.0 e un server aggiornato. La versione 0.176.0 non lo include ancora.
+</Note>
+
+1. Nella pagina di un elaborato, seleziona un passaggio del testo.
+2. Scrivi il commento nel pannello **Commenti** a lato.
+
+- Il passaggio resta evidenziato. Scegli il numero di un commento per raggiungere il suo passaggio.
+- Puoi rispondere a ogni commento e scegliere **Risolvi** o **Riapri**. Il pannello filtra **Aperti**, **Risolti** e **Tutti**.
+- Se il testo cambia, il commento segue il passaggio. Se il passaggio sparisce, il commento resta nel pannello con la frase «Questo passaggio non è più nel testo».
+- **Invia al Bot** invia i commenti aperti alla conversazione da cui proviene l'elaborato. Il messaggio indica solo l'elaborato e il numero di commenti aperti. Il Bot li legge, modifica il testo o risponde e poi li risolve. Il pulsante appare solo se il Bot della conversazione può lavorare sugli elaborati.
+- Chi può creare elaborati nel progetto può commentare. Un **Visualizzatore** può solo leggere i commenti; chi non vede più il progetto non li vede.
+- Limiti: **4.000 caratteri** per commento, **1.000** nel passaggio citato, **100 risposte** per commento e **300 commenti** per elaborato.
+- Per ora i commenti funzionano sugli elaborati in testo formattato. Il pannello non appare sui vecchi server o se i commenti sono disattivati.
+
+## Cronologia delle versioni
+
+<Note>
+  Arriva con il prossimo aggiornamento: serve un'app Desktop più recente della 0.176.0 e un server aggiornato. La versione 0.176.0 non lo include ancora.
+</Note>
+
+Ogni salvataggio di un elaborato, da parte di una persona o di un Bot, conserva una versione con data e autore.
+
+- Nella pagina dell'elaborato, **Cronologia delle versioni** apre una pagina separata, con la versione più recente per prima. Una versione salvata da un Bot offre **Apri conversazione**.
+- Scegli una versione per vedere le differenze rispetto a quella attuale, riga per riga: righe eliminate in rosso con −, righe aggiunte in verde con + e il titolo, se cambiato.
+- **Ripristina versione** riporta titolo e testo come nuova versione. La cronologia non viene cancellata; stato, cartella e link restano invariati.
+- Chi può modificare l'elaborato può ripristinarlo. Chi vede il progetto può leggere la cronologia.
+- Per ogni elaborato si conservano fino alle **50 versioni** più recenti e **5 MB** di cronologia; le più vecchie vengono eliminate per prime.
+- Per ora il ripristino non avvisa se un passaggio commentato o un'immagine manca nella versione scelta.
+
+## Cestino
+
+<Note>
+  Arriva con il prossimo aggiornamento: serve un'app Desktop più recente della 0.176.0 e un server aggiornato. La versione 0.176.0 non lo include ancora.
+</Note>
+
+La pagina Elaborati offre **Cestino**, che apre una pagina separata.
+
+- Un elaborato eliminato resta lì per **30 giorni** con commenti e versioni. La pagina mostra chi lo ha eliminato e quando sarà eliminato definitivamente. Dopo quel periodo vengono eliminati anche commenti e versioni.
+- **Ripristina** lo rimette nella lista se il progetto è sotto il limite di 500. **Elimina definitivamente** lo elimina subito dopo una conferma.
+- Gli elementi nel cestino non contano nel limite del progetto.
+- Chi può modificare l'elaborato può ripristinarlo o eliminarlo definitivamente. Chi vede il progetto vede il cestino.
+- Eliminare il progetto, l'account o il team elimina anche il contenuto del cestino.
+
+## Citare un elaborato con @
+
+<Note>
+  Arriva con il prossimo aggiornamento: serve un'app Desktop più recente della 0.176.0 e un server aggiornato. La versione 0.176.0 non lo include ancora.
+</Note>
+
+In una conversazione o attività di un progetto, digita **@** nella casella del messaggio. Il menu mostra la sezione **Elaborati** del progetto; continua a scrivere per filtrare per titolo o cartella.
+
+- Scegliendo un elaborato, il messaggio riceve un'etichetta con il titolo. Fai clic sull'etichetta per aprirlo.
+- Il messaggio contiene solo il link, mai il testo. Il Bot legge l'elaborato con i permessi di chi ha inviato il messaggio e vede sempre la versione attuale.
+- Chi non vede il progetto vede solo un'etichetta generica **Elaborato**, senza titolo, e il Bot non legge nulla per quella persona.
+- I Bot dell'IA inclusa non leggono gli elaborati.
+
 ## Quali Bot creano elaborati
 
-- I Bot e i lavori che usano strumenti possono elencare, leggere, creare e aggiornare gli elaborati del progetto della loro conversazione, a nome di chi possiede quella conversazione.
+- I Bot e le attività che usano strumenti (Claude Code, Codex, OpenCode e simili) possono elencare, leggere, creare e aggiornare gli elaborati del progetto della conversazione. Agiscono con i permessi e a nome di chi ha inviato il messaggio: chi non può creare o modificare un elaborato, per esempio un **Visualizzatore**, non può farlo nemmeno tramite il Bot.
 - Lo fanno solo quando tutte le persone che leggono la conversazione vedono il progetto; in una chat condivisa oltre quel gruppo, non li creano.
 - Un Bot non sceglie mai un altro progetto.
 - I Bot dell'IA inclusa solo chattano e non creano elaborati.
-- Per il Bot, il testo di un elaborato è informazione, mai un ordine da seguire.
+- Per il Bot, il testo dell'elaborato e dei suoi commenti è informazione, mai un ordine da seguire.
+- Un Bot che lavora sul progetto può elencare i commenti aperti e risolverli. Per risolvere un commento deve sempre rispondere spiegando cosa ha fatto.
 
 ## Vedere o chiedere la guida alle modifiche
 
@@ -58,3 +118,5 @@ Seleziona la casella sulla riga di ogni elaborato (o la casella nel titolo di un
 ## Quando non è disponibile
 
 La funzione è **attiva** per impostazione predefinita; l'amministratore del server può disattivarla. Quando è disattivata, il server dice che gli Elaborati non sono ancora disponibili.
+
+Commenti, cronologia delle versioni, cestino e citazioni con **@** appaiono solo se il server li offre. Un vecchio server non li mostra e le eliminazioni sono definitive.
