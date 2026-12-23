@@ -72,3 +72,60 @@ Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** 
 - **Du wirst immer benachrichtigt**, wenn es einen Fehler gibt oder eine Frage oder Freigabe auf dich wartet.
 - **Im Zweifel wirst du benachrichtigt:** Ein Lauf bleibt nur still, wenn der Bot festhält, dass es nichts Neues gab.
 - **Zum späteren Nachsehen:** **Bearbeiten** zeigt diese Läufe als **Ausgeführt, nichts Neues**, mit dem Grund des Bots.
+
+## Was diese Automatisierung allein tun darf
+
+**Wo es geht:** Desktop, für Automatisierungen mit Zeitplan und Bots, die Claude Code nutzen, mit einem aktuellen Server.
+
+Läuft eine Automatisierung, während niemand da ist, wird ein Schritt übersprungen, der deine Erlaubnis braucht. Unter **Bearbeiten** kannst du genau das erlauben, was diese Automatisierung braucht.
+
+- **Was du erlauben kannst:** **Dateien in einem Ordner lesen**, **Dateien in einem Ordner speichern** und **Eine Website öffnen**, einzeln, bis zu 20. Ein Ordner schließt seine Unterordner ein; versteckte Dateien bleiben außen vor.
+- **Dateinamen:** Schreibe sie in die Anweisungen, denn der Bot listet den Ordner nicht auf.
+- **Was dich immer braucht:** Befehle, Senden, Veröffentlichen, Löschen, Ausgaben, Passwörter und die eigenen Anweisungsdateien des Bots.
+- **Nur in dieser Automatisierung:** Es gilt nicht im Chat und nicht in anderen Automatisierungen. Erlauben und Entfernen wirken sofort, auch mitten in einer Ausführung.
+- **Wenn sich etwas ändert:** Ändern sich Anweisungen, Gespräch oder Computer, ruht die Erlaubnis, bis du **Erneut erlauben** wählst. Nur Name oder Uhrzeit zu ändern hat keinen Einfluss.
+- **Wer erlauben kann:** nur wer die Automatisierung besitzt. Ein Bot kann es nie.
+
+## Proben
+
+**Wo es geht:** Desktop, für dieselben Automatisierungen.
+
+**Proben**, unter **Bearbeiten** neben **Jetzt ausführen**, startet die Automatisierung einmal, während du da bist und antwortest. Bei ungespeicherten Änderungen heißt die Schaltfläche **Speichern und proben**.
+
+- **Es ist eine echte Ausführung, keine Simulation:** Der Bot speichert Dateien und öffnet Websites.
+- **So antwortest du:** Jeder Schritt, der dich braucht, zeigt eine Karte im Gespräch und wartet bis zu 2 Minuten. Ohne Antwort wird er übersprungen.
+- **Immer in dieser Automatisierung:** fügt nur den Ordner auf der Karte samt Unterordnern oder die Website hinzu. Bei Schritten, die immer fragen müssen, erscheint die Schaltfläche nicht.
+- **Wenn sich die Automatisierung während der Probe ändert:** Diese Schaltfläche wird abgelehnt. Erlaube den Schritt einmal oder probe erneut.
+
+## Was ausgelassen wurde
+
+Am Ende derselben Liste siehst du bis zu 5 aktuelle Ausführungen, die einen Schritt übersprungen haben. Sie bleiben 30 Tage dort.
+
+- **Ordner oder Website:** Klicke für die nächsten Ausführungen auf **Erlauben**, oder du siehst **Jetzt erlaubt**.
+- **Eine Aktion, die dich immer braucht:** Sie lässt sich hier nicht erlauben. Die Details stehen im Gespräch.
+- **Was du abgelehnt hast**, erscheint nicht.
+- **Du kannst nicht nur diesen Schritt wiederholen:** **Jetzt ausführen** wiederholt die ganze Arbeit. Prüfe vorher, ob dadurch etwas doppelt gesendet oder gespeichert würde.
+
+## Wenn ein Schritt des Arbeitsablaufs fehlschlägt
+
+**Wo es funktioniert:** Desktop, unter **Arbeitsabläufe** eines Projekts, mit aktuellem Server.
+
+Kann ein Bot einen Schritt nicht abschließen, wartet die Ausführung auf dich und behält, was schon fertig ist. Sie zeigt den Grund, und du wählst, wie es weitergeht:
+
+- **Versuche es erneut:** Derselbe Bot beginnt den Schritt von vorn. Du kannst einen Hinweis schreiben, zum Beispiel nur den ersten Teil zu machen. Das Feld erscheint nur, wenn du diesem Bot schreiben darfst. Wenn der Schritt etwas sendet oder veröffentlicht, prüfe vorher, ob es schon raus ist.
+- **An anderen Bot übergeben:** Ein anderer deiner Bots macht nur diesen Schritt.
+- **Geprüft, weitermachen:** Der Schritt gilt als erledigt und der nächste beginnt.
+- **Diesen Schritt überspringen:** Der nächste Schritt erfährt, dass dieser kein Ergebnis hat.
+- **Ausführung abbrechen:** Beendet die Ausführung.
+
+Wählen können alle, die das Projekt sehen, außer Personen, die nur ansehen dürfen. Repariert der Arbeitsablauf eine Automatisierung, wählt nur deren Besitzer. Ein Bot wählt nie.
+
+**Wenn die Person, die den Arbeitsablauf erstellt hat, den Zugriff auf das Projekt verliert** oder das Bot-Gespräch aus dem Projekt nimmt, hält der Arbeitsablauf an: Eine offene Ausführung wartet beim nächsten Bot-Schritt, und eine neue startet nicht. Wird das Projekt gelöscht, werden seine offenen Ausführungen abgebrochen.
+
+### An anderen Bot übergeben
+
+- **Welcher Bot:** nur eine deiner eigenen Unterhaltungen mit einem Bot im selben Projekt. Die nächsten Schritte gehen an den Bot des Arbeitsablaufs zurück.
+- **Was er bekommt:** die Anweisungen des Schritts, die du vor dem Bestätigen siehst, die Angaben vom Start, das letzte Ergebnis und deinen Hinweis. Die andere Unterhaltung liest er nicht.
+- **Wer mitliest:** Alle, die das Projekt sehen, lesen die Antwort des Bots. Nur du siehst, in welcher Unterhaltung der Schritt liegt.
+- **Wenn jemand anderes den Arbeitsablauf geschrieben hat:** Dein Bot kann in diesem Schritt dein Chrome nicht verwenden.
+- **Wenn du den Zugriff auf das Projekt verlierst:** Dein Bot wird nicht gerufen, der Schritt schlägt fehl und jemand anderes wählt, wie es weitergeht.

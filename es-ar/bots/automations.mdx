@@ -72,3 +72,60 @@ Abrí **Editar** en una automatización y activá **Avisar solo cuando haya nove
 - **Siempre te avisa** cuando hay un error, una pregunta o una aprobación esperándote.
 - **Ante la duda, avisa:** una ejecución queda en silencio solo cuando el Bot registra que no había novedades.
 - **Para revisar después:** **Editar** muestra esas ejecuciones como **Se ejecutó, sin novedades**, con el motivo del Bot.
+
+## Lo que esta automatización puede hacer sola
+
+**Dónde funciona:** Desktop, en automatizaciones con horario y Bots que usan Claude Code, con un servidor actualizado.
+
+Cuando una automatización corre y no hay nadie, se omite el paso que necesita tu permiso. En **Editar** podés permitir solo lo que esa automatización necesita.
+
+- **Qué podés permitir:** **Leer archivos de una carpeta**, **Guardar archivos en una carpeta** y **Abrir un sitio**, de a uno, hasta 20. La carpeta incluye sus subcarpetas; los archivos ocultos quedan afuera.
+- **Nombres de los archivos:** escribilos en las instrucciones, porque el Bot no lista la carpeta.
+- **Lo que siempre te necesita:** comandos, enviar, publicar, eliminar, gastar, contraseñas y los archivos de instrucciones del propio Bot.
+- **Solo en esta automatización:** no vale para la conversación ni para otra automatización. Permitir o quitar vale en el momento, incluso en medio de una ejecución.
+- **Cuando algo cambia:** si cambian las instrucciones, la conversación o la computadora, el permiso se detiene hasta que elijas **Permitir de nuevo**. Cambiar solo el nombre o el horario no lo afecta.
+- **Quién puede permitir:** solo el dueño de la automatización. Un Bot nunca puede.
+
+## Ensayar
+
+**Dónde funciona:** Desktop, en las mismas automatizaciones.
+
+**Ensayar**, en **Editar**, al lado de **Ejecutar ahora**, corre la automatización una vez con vos ahí para responder. Si tenés cambios sin guardar, el botón dice **Guardar y ensayar**.
+
+- **Es una ejecución de verdad, no una simulación:** el Bot guarda archivos y abre sitios.
+- **Cómo responder:** cada paso que te necesita muestra una tarjeta en la conversación y espera hasta 2 minutos. Sin respuesta, el paso se omite.
+- **Siempre en esta automatización:** agrega solo la carpeta de la tarjeta, con sus subcarpetas, o el sitio. No aparece en los pasos que siempre tienen que preguntar.
+- **Si la automatización cambia durante el ensayo:** ese botón se rechaza. Permití el paso una vez o ensayá de nuevo.
+
+## Lo que quedó afuera
+
+Al final de la misma lista ves hasta 5 ejecuciones recientes que omitieron algún paso. Quedan ahí 30 días.
+
+- **Carpeta o sitio:** hacé clic en **Permitir** para las próximas ejecuciones, o vas a ver **Ya permitido**.
+- **Una acción que siempre te necesita:** no se puede permitir ahí. Los detalles están en la conversación.
+- **Lo que rechazaste** no aparece.
+- **No se puede rehacer solo ese paso:** **Ejecutar ahora** repite todo el trabajo. Revisá antes si eso enviaría o guardaría algo dos veces.
+
+## Cuando falla un paso del flujo
+
+**Dónde funciona:** Desktop, en **Flujos de trabajo** de un proyecto, con el servidor actualizado.
+
+Cuando un Bot no puede terminar un paso, la ejecución te espera y conserva lo que ya está listo. Muestra el motivo, y vos elegís cómo seguir:
+
+- **Volver a intentar:** el mismo Bot empieza el paso de nuevo. Podés escribir una indicación, como hacer solo la primera parte. El campo aparece solo si podés escribirle a ese Bot. Si el paso envía o publica algo, revisá antes si ya salió.
+- **Pasar a otro Bot:** otro Bot tuyo hace solo este paso.
+- **Lo revisé, seguí:** el paso cuenta como hecho y empieza el siguiente.
+- **Omitir este paso:** se le avisa al paso siguiente que este no tiene resultado.
+- **Cancelar ejecución:** termina la ejecución.
+
+Puede elegir cualquier persona que vea el proyecto, menos quien solo puede mirar. Cuando el flujo repara una automatización, elige solo su dueño. Un Bot nunca elige.
+
+**Si quien creó el flujo pierde el acceso al proyecto,** o saca de él la conversación del Bot, el flujo se detiene: una ejecución abierta espera en el siguiente paso de Bot, y una nueva no empieza. Eliminar el proyecto cancela sus ejecuciones abiertas.
+
+### Pasar a otro Bot
+
+- **Qué Bot:** solo una conversación tuya con un Bot, en el mismo proyecto. Los pasos siguientes vuelven al Bot del flujo.
+- **Qué recibe:** las instrucciones del paso, que ves antes de confirmar, lo que se indicó al inicio, el último resultado y tu indicación. No lee la otra conversación.
+- **Quién lo lee:** todos los que ven el proyecto leen lo que responda el Bot. Solo vos ves en qué conversación está el paso.
+- **Si otra persona escribió el flujo:** tu Bot no puede usar tu Chrome en este paso.
+- **Si perdés el acceso al proyecto:** no se llama a tu Bot, el paso falla y otra persona elige cómo seguir.

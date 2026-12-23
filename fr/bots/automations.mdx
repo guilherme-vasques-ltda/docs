@@ -72,3 +72,60 @@ Ouvrez **Modifier** sur une automatisation et activez **Avertir seulement s’il
 - **Vous êtes toujours prévenu** d'une erreur, d'une question ou d'une approbation qui vous attend.
 - **Dans le doute, vous êtes prévenu :** une exécution reste silencieuse seulement si le Bot note qu'il n'y avait rien de nouveau.
 - **Pour vérifier plus tard :** **Modifier** affiche ces exécutions comme **Exécutée, rien de nouveau**, avec la raison du Bot.
+
+## Ce que cette automatisation peut faire seule
+
+**Où ça marche :** Desktop, pour les automatisations à horaire et les Bots qui utilisent Claude Code, avec un serveur à jour.
+
+Quand une automatisation s'exécute en votre absence, une étape qui demande votre autorisation est ignorée. Dans **Modifier**, vous pouvez autoriser seulement ce dont cette automatisation a besoin.
+
+- **Ce que vous pouvez autoriser :** **Lire les fichiers d’un dossier**, **Enregistrer des fichiers dans un dossier** et **Ouvrir un site**, un à la fois, jusqu'à 20. Un dossier inclut ses sous-dossiers ; les fichiers cachés restent exclus.
+- **Noms des fichiers :** écrivez-les dans les instructions, car le Bot ne liste pas le dossier.
+- **Ce qui a toujours besoin de vous :** commandes, envois, publications, suppressions, dépenses, mots de passe et fichiers d'instructions du Bot lui-même.
+- **Seulement dans cette automatisation :** cela ne vaut ni pour la conversation ni pour une autre automatisation. L'ajout ou le retrait prend effet aussitôt, même en pleine exécution.
+- **Quand quelque chose change :** si les instructions, la conversation ou l'ordinateur changent, l'autorisation s'arrête jusqu'à ce que vous choisissiez **Autoriser à nouveau**. Changer seulement le nom ou l'horaire ne la modifie pas.
+- **Qui peut autoriser :** seulement le propriétaire de l'automatisation. Un Bot ne le peut jamais.
+
+## Répéter
+
+**Où ça marche :** Desktop, pour les mêmes automatisations.
+
+**Répéter**, dans **Modifier** à côté de **Exécuter maintenant**, lance l'automatisation une fois avec vous pour répondre. S'il y a des modifications non enregistrées, le bouton indique **Enregistrer et répéter**.
+
+- **C'est une vraie exécution, pas une simulation :** le Bot enregistre des fichiers et ouvre des sites.
+- **Comment répondre :** chaque étape qui a besoin de vous affiche une carte dans la conversation et attend jusqu'à 2 minutes. Sans réponse, l'étape est ignorée.
+- **Toujours dans cette automatisation :** ajoute seulement le dossier de la carte, avec ses sous-dossiers, ou le site. Le bouton n'apparaît pas pour les étapes qui doivent toujours demander.
+- **Si l'automatisation change pendant la répétition :** ce bouton est refusé. Autorisez l'étape une fois, ou recommencez la répétition.
+
+## Ce qui a été laissé de côté
+
+À la fin de la même liste, vous voyez jusqu'à 5 exécutions récentes qui ont ignoré une étape. Elles y restent 30 jours.
+
+- **Dossier ou site :** cliquez sur **Autoriser** pour les prochaines exécutions, ou voyez **Désormais autorisé**.
+- **Une action qui a toujours besoin de vous :** elle ne peut pas être autorisée ici. Les détails sont dans la conversation.
+- **Ce que vous avez refusé** n'apparaît pas.
+- **Impossible de refaire seulement cette étape :** **Exécuter maintenant** répète tout le travail. Vérifiez d'abord si cela enverrait ou enregistrerait quelque chose deux fois.
+
+## Quand une étape du workflow échoue
+
+**Où ça marche :** Desktop, dans **Workflows** d’un projet, avec un serveur à jour.
+
+Quand un Bot ne peut pas terminer une étape, l’exécution vous attend et garde ce qui est déjà fait. Elle affiche la raison, et vous choisissez la suite :
+
+- **Réessayer :** le même Bot recommence l’étape. Vous pouvez écrire une consigne, comme ne faire que la première partie. Le champ n’apparaît que si vous pouvez écrire à ce Bot. Si l’étape envoie ou publie quelque chose, vérifiez d’abord si c’est déjà parti.
+- **Confier à un autre Bot :** un autre de vos Bots fait seulement cette étape.
+- **J’ai vérifié, continuer :** l’étape compte comme faite et la suivante commence.
+- **Passer cette étape :** l’étape suivante est prévenue que celle-ci n’a pas de résultat.
+- **Annuler l’exécution :** met fin à l’exécution.
+
+Toute personne qui voit le projet peut choisir, sauf en accès lecture seule. Quand le workflow répare une automatisation, seul le propriétaire de l’automatisation choisit. Un Bot ne choisit jamais.
+
+**Si la personne qui a créé le workflow perd l’accès au projet,** ou en retire la conversation du Bot, le workflow s’arrête : une exécution ouverte attend à la prochaine étape de Bot, et une nouvelle ne démarre pas. Supprimer le projet annule ses exécutions ouvertes.
+
+### Confier à un autre Bot
+
+- **Quel Bot :** seulement une de vos conversations avec un Bot, dans le même projet. Les étapes suivantes reviennent au Bot du workflow.
+- **Ce qu’il reçoit :** les instructions de l’étape, que vous voyez avant de confirmer, ce qui a été fourni au départ, le dernier résultat et votre consigne. Il ne lit pas l’autre conversation.
+- **Qui le lit :** toutes les personnes qui voient le projet lisent la réponse du Bot. Vous seul voyez dans quelle conversation se trouve l’étape.
+- **Si une autre personne a écrit le workflow :** votre Bot ne peut pas utiliser votre Chrome pour cette étape.
+- **Si vous perdez l’accès au projet :** votre Bot n’est pas appelé, l’étape échoue et une autre personne choisit la suite.
