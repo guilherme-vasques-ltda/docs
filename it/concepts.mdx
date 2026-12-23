@@ -1,7 +1,7 @@
 ---
 title: "Concetti base"
 sidebarTitle: "Concetti base"
-description: "Comprendi i blocchi fondamentali di Mexerica Power: Team, Bot, Turno, Attività, Posta in arrivo, Motore e Computer."
+description: "Comprendi i blocchi fondamentali di Mexerica Power: Team, Bot, Turno, Lavoro, Posta in arrivo, Motore e Computer."
 ---
 
 Mexerica Power organizza il lavoro con gli agenti IA attorno a pochi concetti semplici per coordinare Bot da solo o in team.
@@ -13,8 +13,8 @@ Mexerica Power organizza il lavoro con gli agenti IA attorno a pochi concetti se
 | **Team** | Spazio condiviso con membri (amministratore, editor o lettore), Bot, computer, istruzioni del team e connettori. |
 | **Bot** | Un collega IA persistente con nome, avatar, proprietario e istruzioni fisse. Mantiene una chat diretta con te e può entrare nei canali del team. |
 | **Turno** | Un ciclo di lavoro di un Bot: legge il tuo messaggio (o un trigger automatico), ragiona, usa strumenti e risponde. |
-| **Attività** | Una conversazione separata dedicata a un lavoro specifico. Creata manualmente (**Nuova attività**) o delegata da un Bot in background. |
-| **Posta in arrivo** | La terza scheda laterale (dopo **Bot** e **Attività**). Contiene solo ciò che attende una tua risposta o approvazione. |
+| **Lavoro** | Una conversazione separata dedicata a un lavoro specifico. Creata manualmente (**Nuovo lavoro**) o delegata da un Bot in background. |
+| **Posta in arrivo** | La terza scheda laterale (dopo **Bot** e **Lavori**). Contiene solo ciò che attende una tua risposta o approvazione. |
 | **Computer** | La macchina locale o remota dove stanno i file e girano i comandi — il tuo portatile o un server tuo. |
 | **Motore** | Lo strumento IA installato su quel computer (Claude Code, Codex, OpenCode, Grok Build, Antigravity o Hermes) che esegue i turni. |
 
@@ -24,7 +24,7 @@ Mexerica Power organizza il lavoro con gli agenti IA attorno a pochi concetti se
 flowchart TD
   A[Scrivi a un Bot] --> B[Turno: legge, pianifica e usa strumenti]
   B -->|gestisce direttamente| R[Risponde in chat]
-  B -->|chiedi di delegare| T[Crea attività figlia in background]
+  B -->|chiedi di delegare| T[Crea lavoro ausiliario in background]
   B -->|serve decisione o approvazione| Q[Invia elemento nella Posta in arrivo]
   T -->|finisce o si blocca| REP[Riferisce al Bot principale]
   REP --> B2[Nuovo turno del Bot riassume per te]
@@ -37,9 +37,9 @@ flowchart TD
 ## Ambito e confini del contesto
 
 - **Team vs. ambito personale:** istruzioni, Skills e connettori possono essere condivisi col team o restare privati.
-- **Ereditarietà nelle attività figlie:** quando un Bot delega un'attività in background, questa eredita connessioni attive e permessi del Bot genitore.
+- **Ereditarietà nei lavori ausiliari:** quando un Bot delega un lavoro in background, questo eredita connessioni attive e permessi del Bot genitore.
 - **Computer locale vs. server remoto:** un portatile gira solo da acceso; un server remoto continua anche a coperchio chiuso.
 
 <Tip>
-  Vuoi vedere il flusso pratico quotidiano? Leggi [Chat, attività e Posta in arrivo](/it/bots/sessions-and-tasks).
+  Vuoi vedere il flusso pratico quotidiano? Leggi [Chat, lavori e Posta in arrivo](/it/bots/sessions-and-tasks).
 </Tip>

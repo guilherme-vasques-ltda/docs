@@ -1,12 +1,12 @@
 ---
 title: "Berga and the Control Tower"
 sidebarTitle: "Berga and Control Tower"
-description: "Chat with Berga (your team's CEO), approve specialists inline, monitor work in the Control Tower, and configure Stalled Tasks and Director mode."
+description: "Chat with Berga (your team's CEO), approve specialists inline, monitor work in the Control Tower, and configure Stalled Jobs and Director mode."
 ---
 
 **Berga** is the CEO and coordinator of your Bot team. It stays pinned at the top of **Bots** in Mexerica Desktop in a private conversation per person and per team.
 
-By default on the server, Berga can both **handle direct tasks with tools** and **delegate multi-step work to specialists** (your Bots) while bringing the consolidated result back to you. It also reads Mexerica's built-in product manual and `docs.mexerica.app` so it can answer product questions accurately. On servers configured in coordinator-only mode, Berga delegates exclusively to specialists without direct computer or file access.
+By default on the server, Berga can both **handle direct jobs with tools** and **delegate multi-step work to specialists** (your Bots) while bringing the consolidated result back to you. It also reads Mexerica's built-in product manual and `docs.mexerica.app` so it can answer product questions accurately. On servers configured in coordinator-only mode, Berga delegates exclusively to specialists without direct computer or file access.
 
 Switching teams switches Berga's history, specialists, rules, and permissions. A regular Bot named Berga remains independent.
 
@@ -20,7 +20,7 @@ Switching teams switches Berga's history, specialists, rules, and permissions. A
     When a specialist is missing, Berga can propose up to **4 Bots per turn** directly in an inline chat card (as well as in the **Control Tower**). Expand **Instructions** to inspect the exact text before clicking **Create** or **Not now**. Every Bot starts with **no external connections** until you allow them.
   </Step>
   <Step title="Follow steps in the Tower">
-    Each request becomes up to **6 steps**, one task per specialist. Dependent steps wait for the previous step's report. Questions surface in **Inbox**, and tool approvals appear inside the task conversation.
+    Each request becomes up to **6 steps**, one job per specialist. Dependent steps wait for the previous step's report. Questions surface in **Inbox**, and tool approvals appear inside the job conversation.
   </Step>
   <Step title="Read the result">
     The consolidated answer returns to Berga's chat. **Stop request** blocks further steps and asks running ones to stop; already completed actions remain valid.
@@ -50,7 +50,7 @@ After **5 consecutive manual approvals** of the same private handoff within 30 d
 
 ## Guide for choosing an AI
 
-When Berga hands a task to a Bot, it can read a guide in plain words that says which AI to pick for each kind of work — for example, a faster, lower-cost AI for a quick search and the strongest one for an important review.
+When Berga hands a job to a Bot, it can read a guide in plain words that says which AI to pick for each kind of work — for example, a faster, lower-cost AI for a quick search and the strongest one for an important review.
 
 - To open it, go to **Settings → AI for Bots → Guide for choosing an AI**. The page appears when the server offers the feature.
 - There are two guides, up to **2,000 characters** each:
@@ -60,26 +60,26 @@ When Berga hands a task to a Bot, it can read a guide in plain words that says w
 - The guide is only a preference: Berga never turns on a Bot or an AI that is off, never grants access, and keeps refusing an AI that is off. When unsure, it can keep the Bot's own AI.
 - The feature is on by default, and a self-hosted server can turn it off. Your guide is deleted when your account is deleted, and both are deleted when the team is deleted.
 
-## Stalled tasks (Autopilot)
+## Stalled jobs (Autopilot)
 
-Under **Stalled tasks**, Berga watches your private tasks idle for more than 3 minutes (excluding active runs, queued turns, open questions, shared tasks, and Full-access tasks):
+Under **Stalled jobs**, Berga watches your private jobs idle for more than 3 minutes (excluding active runs, queued turns, open questions, shared tasks, and Full-access jobs):
 
 - **Check now** creates Tower proposals (**Suggested reply** or **Needs your decision**) without sending anything on its own.
 - **Schedule:** automatic checks every **15, 30 (default), 60, or 120 minutes** (1–24 checks/day, default **8**), respecting quiet hours and Focus mode.
-- **Limited automatic replies:** after explicit consent, allows **1–10 sends/day** (default **3**) with a per-task cooldown chosen from **15, 30, 60 (default), 120, or 360 min**, stopping after **3 consecutive nudges** without a human reply. Sends only a fixed safe server message (up to 280 chars), never AI-written text.
-- **Operational rules:** suggested from your private messages over the last 30 days with citations and an **Open task** link; max **12 active rules** per person and team.
+- **Limited automatic replies:** after explicit consent, allows **1–10 sends/day** (default **3**) with a per-job cooldown chosen from **15, 30, 60 (default), 120, or 360 min**, stopping after **3 consecutive nudges** without a human reply. Sends only a fixed safe server message (up to 280 chars), never AI-written text.
+- **Operational rules:** suggested from your private messages over the last 30 days with citations and an **Open job** link; max **12 active rules** per person and team.
 
 ## Director mode, Notices and Focus
 
 **Director mode** defaults to **Just tell me** (never acts on its own) and wakes every **60 minutes** (configurable from 5 minutes to 1 day, or off), even with the app closed.
 
-- **Code-first filter:** checks visible Tower tasks idle ≥ 3 min with activity in the last 7 days; if nothing changed, no model call is made.
-- **Director limits:** up to **48 model wakes/day** (default **12**), up to **10 notices/day** (default **3**), up to **30 lessons** (task, project, or general), dedicated model choice with up to **3 fallbacks**, and an automatic brake at **80% on the free plan** or **90% on paid plans** of daily AI usage.
-- **Tower actions:** **Look at all tasks again** bypasses Director memory once; **Restart conversation** clears that memory.
+- **Code-first filter:** checks visible Tower jobs idle ≥ 3 min with activity in the last 7 days; if nothing changed, no model call is made.
+- **Director limits:** up to **48 model wakes/day** (default **12**), up to **10 notices/day** (default **3**), up to **30 lessons** (job, project, or general), dedicated model choice with up to **3 fallbacks**, and an automatic brake at **80% on the free plan** or **90% on paid plans** of daily AI usage.
+- **Tower actions:** **Look at all jobs again** bypasses Director memory once; **Restart conversation** clears that memory.
 - **Notices, quiet hours and Focus:** notice sources start off until enabled; default quiet hours are **22:00–08:00** (`America/Sao_Paulo`), with a non-AI daily digest (progressive cadence 1, 1, 2, 4, 7 days). **Focus mode** holds ordinary notices and lets urgent alerts through (such as a meeting starting in ≤ 4 minutes).
 
 ## General limits
 
 - Up to **5 concurrent requests** per person and team, up to **6 steps** per request.
 - **2-hour** deadline per request (renewed whenever an open question is answered).
-- Delegated tasks never inherit the specialist's **Full access**.
+- Delegated jobs never inherit the specialist's **Full access**.

@@ -36,7 +36,7 @@ MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 "$MEXERICA_CLI" team NAME          # switches the active team (or /team inside the TUI)
 ```
 
-Inside the TUI, `ctrl+\` (or `ctrl+4` on terminals without the Kitty keyboard protocol) lists your conversations under **Pinned**, **Shared** and **Tasks**, and `p` pins or unpins favorites. Switching away while a reply is streaming keeps the turn running on the server.
+Inside the TUI, `ctrl+\` (or `ctrl+4` on terminals without the Kitty keyboard protocol) lists your conversations under **Pinned**, **Shared** and **Jobs**, and `p` pins or unpins favorites. Switching away while a reply is streaming keeps the turn running on the server.
 
 ## Commands for scripts
 
@@ -46,19 +46,19 @@ Every TUI action also exists as a command without an interface, and `--json` pri
 "$MEXERICA_CLI" exec "list the EKS clusters"          # send, print the reply and exit
 "$MEXERICA_CLI" exec --session ID "continue"          # continue a conversation
 "$MEXERICA_CLI" exec --approve --agent Codex "..."    # allow actions that ask for approval
-"$MEXERICA_CLI" exec --project "Store" "run the tests" # new task in a project
+"$MEXERICA_CLI" exec --project "Store" "run the tests" # new job in a project
 "$MEXERICA_CLI" conversations [QUERY]                 # recent conversations or title search
-"$MEXERICA_CLI" triggers [SESSION]                    # a task's triggers or your own
+"$MEXERICA_CLI" triggers [SESSION]                    # a job's triggers or your own
 "$MEXERICA_CLI" triggers usage TRIGGER                # trigger spending over the last 7 days
 "$MEXERICA_CLI" team [NAME] [--create]                # list, set default or create a team
 "$MEXERICA_CLI" agents                                # list the team's engines
-"$MEXERICA_CLI" agents NAME --session ID              # move a task to engine NAME
-"$MEXERICA_CLI" agents NAME --default                 # default engine for new tasks
+"$MEXERICA_CLI" agents NAME --session ID              # move a job to engine NAME
+"$MEXERICA_CLI" agents NAME --default                 # default engine for new jobs
 "$MEXERICA_CLI" agents NAME --login                   # sign an engine in again
 "$MEXERICA_CLI" bots                                  # list your Bots in the team
 "$MEXERICA_CLI" bots NAME --create [--agent ENGINE]   # create a Bot
 "$MEXERICA_CLI" model                                 # list the engine's models
-"$MEXERICA_CLI" model MODEL --effort E --session ID   # choose model and effort in a task
+"$MEXERICA_CLI" model MODEL --effort E --session ID   # choose model and effort in a job
 "$MEXERICA_CLI" stop --session ID                     # stop the reply in progress
 "$MEXERICA_CLI" projects [NAME]                       # projects with GitHub repositories
 "$MEXERICA_CLI" files list | usage | download | trash | restore  # Bot files and trash
