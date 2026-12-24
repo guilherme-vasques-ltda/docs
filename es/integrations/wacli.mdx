@@ -1,0 +1,42 @@
+---
+title: "wacli: WhatsApp en la terminal"
+sidebarTitle: "wacli"
+description: "WhatsApp en la terminal, para que lo uses tú."
+---
+
+**[wacli](https://github.com/openclaw/wacli)** es un programa de código abierto para usar WhatsApp en la terminal. Mexerica instala la versión 0.30.2 en el ordenador que elijas y lo usas tú. Es independiente del [WhatsApp de tu Bot](/en/integrations/whatsapp) y no es un producto oficial de WhatsApp.
+
+<Warning>
+  Mexerica no conecta wacli a ningún Bot. Pero, cuando vincules tu teléfono, un Bot que se ejecute en este ordenador podrá leer tus mensajes y enviar en tu nombre. wacli guarda tus mensajes sin cifrar. Para mantenerlos lejos de los Bots, úsalo en un ordenador donde no se ejecute ningún Bot.
+</Warning>
+
+## Instalar en Desktop
+
+1. Abre **Plugins** y elige **wacli**.
+2. Haz clic en **Instalar**. Mexerica comprueba la descarga antes de conservarla.
+3. Copia el comando que muestra el panel y ejecútalo en una terminal (Windows: PowerShell). Escanea el código QR con el WhatsApp de tu teléfono.
+
+## En un servidor o un ordenador sin la app
+
+En Linux y macOS, la CLI hace lo mismo, sin iniciar sesión:
+
+```sh
+mexerica wacli install
+mexerica wacli status
+mexerica wacli uninstall
+```
+
+`install` también actualiza. `status` muestra la versión y el comando que vincula tu teléfono.
+
+## Qué necesitas
+
+- **Desktop:** una versión posterior a la 0.180.0, en Mac, Windows (x64) o Linux.
+- **CLI:** una versión que tenga el comando `wacli`. Para comprobarlo, ejecuta `mexerica wacli --help`.
+- **Servidor del equipo:** no hace falta actualizarlo. iPhone y Android no instalan wacli.
+
+## Límites
+
+- Mexerica no vincula tu teléfono, no ejecuta wacli ni lee sus mensajes por ti.
+- Si falla la descarga o la comprobación, se conserva lo que ya estaba instalado.
+- Si ya hay otro archivo en el lugar de wacli, Mexerica lo deja como está y muestra dónde está.
+- Desinstalar quita solo el programa. La sesión y los mensajes se quedan en el ordenador. Para terminar el acceso, desconéctalo también en tu teléfono, en los dispositivos vinculados de WhatsApp.
