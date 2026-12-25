@@ -1,0 +1,42 @@
+---
+title: "wacli: ターミナルで使う WhatsApp"
+sidebarTitle: "wacli"
+description: "ターミナルで使う WhatsApp。ご自身で操作します。"
+---
+
+**[wacli](https://github.com/openclaw/wacli)** は、ターミナルで WhatsApp を使うためのオープンソースのプログラムです。Mexerica は選んだコンピュータにバージョン 0.30.2 をインストールし、操作はご自身で行います。[Bot の WhatsApp](/en/integrations/whatsapp) とは別のもので、WhatsApp の公式製品ではありません。
+
+<Warning>
+  Mexerica が wacli をいずれかの Bot に接続することはありません。ただし、スマートフォンをリンクすると、このコンピュータで動く Bot はあなたのメッセージを読み、あなたの名前で送信できます。wacli はメッセージを暗号化せずに保存します。Bot から遠ざけるには、Bot が動いていないコンピュータで使ってください。
+</Warning>
+
+## Desktop にインストールする
+
+1. **Plugins** を開き、**wacli** を選びます。
+2. **インストール** をクリックします。Mexerica はダウンロードしたファイルを確認してから保存します。
+3. パネルに表示されたコマンドをコピーし、ターミナルで実行します (Windows: PowerShell)。スマートフォンの WhatsApp で QR コードを読み取ります。
+
+## サーバーやアプリのないコンピュータの場合
+
+Linux と macOS では、CLI でサインインなしに同じことができます。
+
+```sh
+mexerica wacli install
+mexerica wacli status
+mexerica wacli uninstall
+```
+
+`install` は更新にも使えます。`status` はバージョンと、スマートフォンをリンクするコマンドを表示します。
+
+## 必要なもの
+
+- **Desktop:** 0.180.0 より新しいバージョン（Mac、Windows (x64)、Linux）。
+- **CLI:** `wacli` コマンドがあるバージョン。確認するには `mexerica wacli --help` を実行します。
+- **チームのサーバー:** 更新は不要です。iPhone と Android では wacli をインストールできません。
+
+## 制限
+
+- Mexerica が代わりにスマートフォンをリンクしたり、wacli を実行したり、そのメッセージを読んだりすることはありません。
+- ダウンロードや確認に失敗した場合、すでにインストールされていたものが残ります。
+- wacli の場所に別のファイルがある場合、Mexerica はそのまま残し、場所を表示します。
+- アンインストールで削除されるのはプログラムだけです。セッションとメッセージはコンピュータに残ります。アクセスを終了するには、スマートフォンの WhatsApp のリンク済みデバイスでも接続を解除してください。
