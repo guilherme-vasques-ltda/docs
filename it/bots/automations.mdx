@@ -18,6 +18,7 @@ Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine program
 
 - **I trigger creati dal Bot partono SPENTI (bozza):** un Bot può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
 - **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
+- **Server spento all'orario previsto:** l'automazione viene eseguita una volta, appena il server torna attivo, e poi riprende il suo orario normale. Un report delle 8:00, per esempio, può arrivare alle 15:00. Se ha saltato più orari, o se quello successivo arriva prima che l'esecuzione in ritardo inizi, viene eseguita solo la più recente. Se l'esecuzione in ritardo è già in corso, la successiva parte dopo.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
 - **Promemoria semplici:** un promemoria senza Bot pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
