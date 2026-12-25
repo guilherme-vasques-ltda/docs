@@ -21,8 +21,8 @@ No **Desktop** mais novo que a 0.180.0, o rosto do Skyberga na barra lateral é 
 
 - **Usar o Skyberga neste Mac** liga o painel flutuante e o atalho de apontar.
 - **Permitir os modos que agem** vem ligado. Ligado, toda sessão começa em **Agir**, e você pode trocar para **Mostre-me** ou **Segundo plano**. Desligado, o Skyberga só mostra.
-- O macOS pede três permissões: **Gravação de tela** (para ver o que você aponta; reabra o app depois de dar), **Acessibilidade** (para clicar e digitar) e **Microfone** (para o **Live** e para falar com o painel).
-- Em **Apps protegidos**, você vê os apps sempre protegidos que vêm com o Mexerica (gerenciadores de senha, Ajustes do Sistema, apps e sites de banco e o próprio Mexerica) e pode adicionar os seus. Em apps protegidos o Skyberga não lê a tela, não aponta e não age.
+- O macOS pede três permissões: **Gravação da Tela** (para ver o que você aponta; reabra o app depois de dar), **Acessibilidade** (para clicar e digitar) e **Microfone** (para o **Live** e para falar com o painel).
+- Em **Apps protegidos**, você vê os apps sempre protegidos que vêm com o Mexerica (gerenciadores de senha, Ajustes do Sistema, apps e sites de banco e o próprio Mexerica) e pode adicionar até 100 seus em **Adicionar app**. Em apps protegidos o Skyberga não lê a tela, não aponta e não age.
 
 ## Mostre-me, Segundo plano e Agir
 
@@ -46,6 +46,19 @@ Nesses casos aparece um cartão com a linha **Por quê**, e você escolhe **Apro
 
 Mexer no mouse ou usar o teclado não pausa a sessão que você abriu. Para pausar, aperte **Esc duas vezes**: o Skyberga mostra **Continuar**. Ele nunca retoma sozinho.
 
+Depois de cada passo, o Skyberga confere a tela. Se não conseguir confirmar que deu certo, ele diz isso em vez de dizer que terminou.
+
+## Decisões rápidas
+
+Quando há dois botões parecidos na tela, uma IA rápida pode ajudar o Skyberga a escolher o certo. Vem desligado. Sem isso, ele decide só com o que o Mac resolve e pergunta quando fica em dúvida.
+
+1. Em **Configurações → Skyberga → Decisões rápidas**, escolha **Quem ajuda a decidir**: **TypeSafe** (recomendado), **Google Gemini**, **OpenAI** ou **OpenRouter**. O seu servidor também pode oferecer uma opção incluída no plano.
+2. Adicione a sua chave. Ela fica só no Chaveiro deste Mac, e o provedor cobra de você.
+3. Ligue **Enviar os nomes dos botões da tela**. Em **Ver um exemplo do que é enviado**, confira antes.
+4. Clique em **Testar conexão**.
+
+O que você digitou nunca é enviado. Ao trocar de provedor, o Skyberga pede a permissão de novo. Ele nunca muda de provedor sozinho.
+
 ## Skyberga Live
 
 O **Live** junta voz e tela numa sessão só. O Skyberga:
@@ -59,7 +72,23 @@ O **Live** junta voz e tela numa sessão só. O Skyberga:
 
 No painel aparecem as linhas **Você**, **Skyberga** e **Agora**. A linha **Agora** diz o que ele está fazendo naquele momento, por exemplo "Agora: clicando em Enviar". Quando algo falha, o Live diz em voz alta e a linha **Agora** mostra o motivo em palavras simples. Num alvo protegido (senha, Cofre ou pagamento), teclas, rolagem e abrir apps ou sites não pedem aprovação: o Live para e avisa que aquela parte é sua.
 
-Você escolhe o provedor de voz do Live e o que vai ao vivo (só voz ou voz e tela) em **Configurações → Skyberga**, com um limite de gasto por sessão. **Bloquear o modo Live** desliga o Live sem afetar o ditado do chat.
+### Configurar o Live
+
+Em **Configurações → Skyberga**, escolha o provedor e o que vai ao vivo, e depois ligue **Permitir o Modo Live**. Se você mudar algo, ele pede a permissão de novo.
+
+- **Gemini Live** ou **OpenAI:** voz e tela, com a sua chave ou, quando oferecido, pelo **Mexerica Cloud**, sem chave.
+- **Conversa natural (beta):** ouve, vê e fala ao mesmo tempo. Só com a sua chave do Google. Custa cerca de US$ 0,11 por minuto com a tela, cobrado até no silêncio, e funciona melhor em inglês.
+- **GPT-Live 1.2:** só voz, com a sua chave ou a conexão da OpenAI salva em Voz. Pela conexão salva, cada ligação dura até 5 minutos.
+
+Se a sua chave do Google for do nível gratuito, o Google pode usar a sua voz e a sua tela para melhorar os produtos dele, e pessoas podem revisar esse conteúdo.
+
+O que vai ao vivo: **Voz**, **Tela** ou os dois. Pelo menos um fica ligado. A tela vai a até 1 quadro por segundo, só quando muda. Para agir em apps pelo Live, ligue também **Abrir e usar apps** nos ajustes deste Mac, em **Configurações → Computadores e IA**.
+
+- **Teto de custo por sessão:** **US$ 1** por padrão, com opções de US$ 0,50 a US$ 20. O painel avisa em 80%, e o Live pausa ao chegar no teto. É uma estimativa: quem cobra é o provedor.
+- **Bloquear Modo Live** desliga o Live sem afetar o ditado do chat.
+- **Se faltar uma permissão:** com o microfone ou a **Gravação de Tela** desligados no macOS, o Live pausa e mostra o motivo. Depois de permitir, use **Continuar o Live**, ou **Encerrar o Live** para parar.
+
+### Pausar o Live
 
 Pausar o Skyberga também tira o Live do ar. **Continuar** traz os dois de volta, com o microfone e a tela que estavam ligados. Para manter o Live desligado, clique antes em **Encerrar o Live**. Com o Gemini Live, ele segue na mesma conversa. Se o Google não tiver mais essa conversa, ou com outro provedor, começa uma nova: conte de novo o que você estava fazendo. Ele continua desligado se você já o tinha encerrado, se ele tinha parado por outro motivo, como o limite de gasto, ou se usa o GPT-Live 1.2 pela sua conexão salva da OpenAI, que pede um novo clique a cada vez.
 
@@ -110,12 +139,12 @@ Segure o atalho de **Apontar e Pedir** (padrão: **Control+Shift**, configuráve
 - Em apps protegidos o escudo aparece no lugar do destaque; ele não lê nem cola ali.
 - **Ouvir enquanto você aponta** (ligado): enquanto você segura o atalho, o que você diz vira o texto da pergunta, e você confere antes de enviar. Funciona depois que você permitiu o microfone; apontar nunca pede essa permissão. Se você já tinha desligado, continua desligado.
 
-## Skyberga Quick
+## Skyberga Rápido
 
 Em **Configurações → Skyberga**:
 
-- **Desenhar na tela** (ligado): setas, caixas, cartões e tinta sobre a janela. É só visual: nunca clica, digita nem abre links.
-- **Comandos instantâneos** (ligado): limpar desenhos, pausar, parar ou cancelar sem chamar um modelo. No **Agir**, também abre um site ou um app, rola, troca de aba, dá zoom, volta e avança. Os outros comandos vão para o modelo de IA que você escolheu. Você pode falar o nome do dia a dia, como "abre o Chrome". Se nenhum app tiver esse nome, alguns sites conhecidos, como o YouTube, abrem no seu navegador.
+- **Anotar na tela** (ligado): setas, caixas, cartões e tinta sobre a janela. É só visual: nunca clica, digita nem abre links.
+- **Comandos rápidos** (ligado): limpar desenhos, pausar, parar ou cancelar sem chamar um modelo. No **Agir**, também abre um site ou um app, rola, troca de aba, dá zoom, volta, avança e abre a busca da página (você digita o termo). Os outros comandos vão para o modelo de IA que você escolheu. Você pode falar o nome do dia a dia, como "abre o Chrome". Se nenhum app tiver esse nome, alguns sites conhecidos, como o YouTube, abrem no seu navegador.
 - **Voz neste Mac** (ligado): segure o botão do microfone no painel, fale e solte. O próprio Mac transforma a sua fala em texto, e o som nunca sai dele. Em português e inglês, comandos curtos como "parar" ou "rolar para baixo" acontecem na hora; o resto é enviado para a conversa assim que você solta. Se o Skyberga pode ter perdido uma parte, o texto fica na caixa para você conferir e enviar. Na primeira vez, o macOS pede a permissão de **Reconhecimento de Fala**. Se o Mac ainda não entende o seu idioma sozinho, o painel diz o que fazer.
 - **Responder quando eu disser “Skyberga”** (desligado): quando você liga, o microfone fica aberto enquanto o painel está aberto. Diga “Skyberga” e depois o que você quer, por exemplo “abre a agenda”; você tem até **6 segundos** depois do nome para começar, e o painel avisa se não ouvir nenhum pedido. Um comando acontece na hora, e o resto é enviado para a conversa sem esperar você conferir. Um pedido com mais de **15 segundos** não é enviado: o texto fica na caixa, com um aviso, para você conferir e enviar. O que for dito sem o nome é descartado no Mac. **Qualquer voz perto do Mac vale, até a de um vídeo.** O microfone fecha quando o Live começa, a sessão termina, a tela é bloqueada ou o Mac dorme.
 
@@ -139,7 +168,7 @@ Precisa de um **Desktop** mais novo que o 0.180.0. As frases funcionam em portug
 | **Trazer o foco para o Skyberga** | **Control+Shift+Space** |
 | **Pausar tudo** | **Esc, Esc** (fixo) |
 
-Você pode gravar outros atalhos em **Configurações → Computadores → Skyberga**. Combinações com **Control+Option** não são aceitas porque pertencem ao VoiceOver.
+Você pode gravar outros atalhos em **Configurações → Computadores → Skyberga**. Use pelo menos dois modificadores, ou um modificador e uma tecla. Combinações com **Control+Option** não são aceitas porque pertencem ao VoiceOver, nem as que o macOS já usa.
 
 ## Privacidade
 

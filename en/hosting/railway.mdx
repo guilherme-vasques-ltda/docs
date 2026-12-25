@@ -74,7 +74,7 @@ Use a **separate shell and Railway project**, with no shared database, storage, 
 1. In the **data project**, create a join token:
 
    ```sh
-   railway ssh --service backend -- nuphos-admin join-token --team <team-id> --label railway-runtime
+   railway ssh --service backend -- nuphos-admin join-token --team <team-id> --label railway-runtime --cli-provisioned
    ```
 
 2. Prepare `runtime.env` with the backend HTTPS origin in `NUPHOS_API_URL` and the token in `NUPHOS_JOIN_TOKEN`, then apply the spec:
@@ -97,6 +97,10 @@ Use a **separate shell and Railway project**, with no shared database, storage, 
 The Dockerfile source defaults to `guilherme-vasques-ltda/mexerica-power` on `main` and builds from `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. To test a branch or a fork, set `NUPHOS_GITHUB_REPO` and `NUPHOS_GITHUB_BRANCH` in the shell before planning.
 
 The engine appears under **Settings → Computers** once it starts. Sign in to your Claude account from there. Keep `NUPHOS_JOIN_TOKEN` set: without it, the engine discards its saved credential and starts unjoined. Keep the home volume when redeploying, because it holds the credential, the Claude login and workspaces.
+
+## Other variables
+
+To turn on a feature, add its variable to the `backend` service in `.railway/railway.ts` and apply again. The list is in [Environment variables](/en/hosting/environment-variables). The template sets `CLIENT_IP_SOURCE` to `forwarded:1`. If you put another proxy in front, set that variable in `.env` before planning, for example `forwarded:2` or `cloudflare`.
 
 ## Limitations
 

@@ -68,7 +68,7 @@ The engine pod runs `nuphos agent --join` and appears under **Settings → Compu
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
-  mexerica-admin join-token --team <team-id> --label k8s-runtime
+  mexerica-admin join-token --team <team-id> --label k8s-runtime --cli-provisioned
 helm upgrade nuphos deploy/helm/nuphos -n nuphos --reuse-values \
   --set secrets.runtimeJoinToken=<nbj_...>
 ```
@@ -87,12 +87,12 @@ Desktop and the mobile apps show the Google button only when the server offers i
 
 ## Secrets
 
-On first install, the chart generates the JWT secret, the Mongo password, the storage secret key and the engine token encryption key. It keeps them on upgrade and leaves the Secret behind on uninstall.
+On first install, the chart generates the JWT secret, the Mongo password and the storage secret key. It keeps them on upgrade and leaves the Secret behind on uninstall.
 
-Renderers without cluster access (`helm template`, Argo CD, Flux with `--dry-run`) regenerate the secrets on every render. For those, set `secrets.existingSecret` to a Secret you manage with the keys `NUPHOS_JWT_SECRET`, `MONGO_PASSWORD`, `STORAGE_SECRET_KEY`, `RUNTIME_TOKEN_ENCRYPTION_KEY` and, optionally, `RUNTIME_JOIN_TOKEN`, `RESEND_API_KEY` and `GOOGLE_OAUTH_CLIENT_SECRET`.
+Renderers without cluster access (`helm template`, Argo CD, Flux with `--dry-run`) regenerate the secrets on every render. For those, set `secrets.existingSecret` to a Secret you manage with the keys `NUPHOS_JWT_SECRET`, `MONGO_PASSWORD`, `STORAGE_SECRET_KEY` and, optionally, `RUNTIME_JOIN_TOKEN`, `RESEND_API_KEY`, `GOOGLE_OAUTH_CLIENT_SECRET` and `OIDC_CLIENT_SECRET`.
 
 - Keep the Mongo password alphanumeric: it goes into the connection URI as is.
-- `RUNTIME_TOKEN_ENCRYPTION_KEY` is base64 of 32 random bytes (`openssl rand -base64 32`). It seals the engine credentials the backend stores, so changing it disconnects every engine.
+- Keep `NUPHOS_JWT_SECRET` stable. It signs sessions, and the backend also derives from it the key that protects saved credentials.
 - `extraObjects` renders any manifest with the release, such as an `ExternalSecret` that fills that Secret from a secrets manager. The backend reads plain environment variables and never calls a secrets manager itself.
 
 ## Engine image
@@ -104,6 +104,23 @@ runtime:
   imagePullSecrets:
     - name: ghcr-runtime
 ```
+
+## Visitor IP
+
+Rate limits use the visitor's IP. The chart sets `backend.clientIpSource` to `forwarded:1`, which is right for a regular Ingress controller.
+
+| In front of the backend | Value |
+| :--- | :--- |
+| One Ingress controller | `forwarded:1` |
+| A load balancer, then the Ingress | `forwarded:2` |
+| Cloudflare | `cloudflare` |
+| Nothing | `socket` |
+
+A wrong value puts every visitor under the same limit, or accepts an address made up by the caller. Keep the backend reachable only through the Ingress.
+
+## Other variables
+
+Use `backend.extraEnv` for any variable on the [Environment variables](/en/hosting/environment-variables) page. Features that need Redis do not work with this chart.
 
 ## Isolation
 

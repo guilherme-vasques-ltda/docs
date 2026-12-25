@@ -4,12 +4,12 @@ sidebarTitle: "Automações e gatilhos"
 description: "Agende rotinas, dispare Bots por webhook ou por evento de conta conectada e acompanhe tudo no Calendário de automações."
 ---
 
-As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recorrente ou reaja a eventos externos sem você escrever uma mensagem na hora. Você gerencia tudo na página de automações e acompanha no **Calendário de automações**.
+As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recorrente ou reaja a eventos externos sem você escrever uma mensagem na hora. Você acompanha tudo no **Calendário de automações** e edita cada uma na conversa dela.
 
 ## Tipos de gatilho
 
 - **Por horário (agenda):** executa o Bot nos dias e horários que você definir, no seu fuso horário (por exemplo, revisar pendências toda manhã ou conferir tarefas atrasadas).
-- **Por webhook:** acorda o Bot quando um serviço externo chama o endereço exclusivo do gatilho usando o segredo gerado na configuração (com suporte também a notificações assinadas do AWS SNS).
+- **[Por webhook](/pt-br/integrations/webhooks):** acorda o Bot quando um serviço externo chama o endereço exclusivo do gatilho usando o segredo gerado na configuração (com suporte também a notificações assinadas do AWS SNS).
 - **Por evento de conta conectada:** suporta **5 eventos** vindos das suas contas conectadas:
   - **Gmail:** nova mensagem recebida.
   - **Google Agenda:** evento criado, atualizado, cancelado ou prestes a começar.
@@ -21,6 +21,7 @@ As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recor
 - **Servidor desligado na hora marcada:** a automação roda uma vez, assim que o servidor volta, e depois segue a agenda normal. Um relatório das 8h pode chegar às 15h, por exemplo. Se ela perdeu vários horários, ou se o próximo chega antes de a execução atrasada começar, só a mais recente roda. Se a execução atrasada já estiver em andamento, a próxima roda depois dela.
 - **Controle de frequência:** quando chegam vários eventos em sequência, o Mexerica agrupa enxurradas de até **20 entregas** dentro do intervalo mínimo configurado e segura excessos temporariamente.
 - **Filtros, validade e deduplicação:** na configuração do gatilho você pode filtrar eventos por remetente ou conteúdo, ignorar entregas repetidas, definir data de expiração e escolher quais credenciais ficam liberadas para aquela execução.
+- **Mensagem suspeita de webhook:** se o texto parece uma ordem plantada para enganar o Bot, como "ignore as instruções anteriores", ele fica retido antes de acordar o Bot. No Desktop, um cartão na conversa e na **Caixa de entrada** oferece **Executar mesmo assim**, **Marcar como lida**, **Editar** e **Responder**. O celular mostra só o aviso. Ficam retidas até **20 mensagens por hora** em cada automação. Isso pega frases comuns, não é garantia. Vem ligado, mas o administrador do servidor pode desligar. Para uma leitura por IA, veja [Conferência de ordens escondidas](/pt-br/security/hidden-order-check).
 - **Lembrete simples:** um lembrete sem Bot apenas publica a mensagem na conversa no horário marcado, sem acionar modelo de IA.
 
 ## Um trabalho por item
@@ -75,15 +76,23 @@ Uma automação pode começar quando você chega a um lugar ou sai dele, mesmo c
 
 ## Calendário de automações
 
-O ícone de calendário na barra lateral abre o **Calendário de automações** (visão de mês, semana e dia), reunindo:
+O ícone de calendário na barra lateral abre o **Calendário de automações**, nas visões **Mês**, **Semana** e **Dia**. Ele reúne:
 
 - execuções passadas e próximas das automações;
 - próximas verificações dos **Loops**;
 - lembretes;
-- tarefas de **Minhas tarefas**, quando a área está ativa.
+- tarefas com data e horários reservados de **Minhas tarefas**, quando a área está ativa;
+- eventos do **Google Agenda** conectado e de **Agendas por link**;
+- posts agendados nas suas contas conectadas do Otto, só para leitura.
+
+Em **Filtros**, na lateral, escolha o que aparece. No topo ficam as abas **Loops** e **Verificações únicas**, quando o servidor oferece. Veja [Loops](/pt-br/bots/loops) e [Verificações únicas](/pt-br/bots/one-time-checks).
+
+**No Google Agenda, você decide:** um Bot só mexe na sua agenda quando você pede numa conversa direta. Convidar pessoas e apagar eventos com convidados só dá para fazer por você, no app. Alguns servidores pedem uma autorização separada do Google para os Bots lerem a agenda. Nesse modo, eles não criam, mudam nem apagam eventos.
+
+**No Android:** abra **Áreas → Agenda das automações**, nas visões **Mês** e **Dia**. Toque numa automação para ver quando ela repete, ligar ou pausar e abrir a conversa. O celular mostra só automações.
 
 <Note>
-  Para rotinas que precisam rodar com o seu notebook fechado, rode o Bot em um servidor (VPS) ou numa Box. Para verificações pontuais agendadas pelo próprio Bot, veja [Loops](/pt-br/bots/loops).
+  Para rotinas que precisam rodar com o seu notebook fechado, rode o Bot em um computador que fica sempre ligado ou numa Box. Veja [Computadores](/pt-br/bots/computers). Para verificações pontuais agendadas pelo próprio Bot, veja [Loops](/pt-br/bots/loops).
 </Note>
 
 ## Criar uma automação no calendário
@@ -100,6 +109,49 @@ O ícone de calendário na barra lateral abre o **Calendário de automações** 
 - Na visão **Mês**, clicar num dia abre esse dia.
 - O formulário mostra só as suas conversas e serve só para horários. Para webhook ou evento de conta, peça a um Bot na conversa.
 - Cada equipe tem um limite de automações ativas. Ao chegar nele, pause ou exclua uma.
+
+## Editar uma automação
+
+**Onde funciona:** Desktop. Só quem é dono da automação pode editar.
+
+1. Abra a automação no painel lateral da conversa, em **Editar Bot → Automações** ou nos detalhes do calendário.
+2. Clique em **Editar**.
+3. Mude o nome, as instruções, a **Validade** ou, nas automações com horário, a agenda e o fuso.
+4. Clique em **Salvar alterações**.
+
+Salvar não liga nem desliga a automação, e o histórico de execuções continua lá.
+
+**Tempo limite por execução** é opcional, de **30 segundos a 30 minutos**. O tempo começa a contar quando o Bot aceita a execução, não enquanto ela espera na fila. Quando acaba, o Bot para e a execução conta como falha. O que ele já fez não é desfeito.
+
+## Criar um webhook ou uma automação por evento
+
+**Onde funciona:** peça na conversa com o Bot, em qualquer app.
+
+1. Diga ao Bot o que deve acordá-lo e o que fazer. Por exemplo: "Crie uma automação por webhook que resuma cada pedido novo".
+2. Guarde o segredo. Ele aparece **uma vez só**. Se perder, peça um novo.
+3. No outro serviço, configure o endereço da automação e envie o segredo no cabeçalho `X-Webhook-Secret`.
+4. Confira o rascunho e ligue a automação. O Bot não pode ligar por você.
+
+Para um evento do Gmail ou do Google Agenda, conecte antes a sua conta pessoal do Google em [Plugins Mexerica](/pt-br/integrations/mexerica-plugins).
+
+## Checagem antes de acordar
+
+**Onde funciona:** você configura no Desktop, em automações com horário. Vem disponível, mas o administrador do servidor pode desligar.
+
+A automação olha primeiro os seus próprios dados e só acorda o Bot se algo mudou. Sem mudança, nada é iniciado e nenhum token é gasto.
+
+1. Em **Editar**, abra **Checagem antes de acordar** e escolha **Leituras dos meus dados**.
+2. Adicione até **4 etapas**: **Novas mensagens em uma conversa**, **Notas alteradas** ou **Tarefa alterada**.
+3. Em **Acordar o Bot quando**, escolha **Qualquer etapa bate** ou **Todas as etapas batem**.
+4. Marque a caixa de autorização e salve.
+5. Use **Testar checagem** para ver o que aconteceria agora. O teste nunca acorda o Bot nem gasta tokens.
+
+- **Primeira checagem:** só anota como as coisas estão. Não acorda o Bot.
+- **Onde vale:** só numa conversa que ninguém mais pode ler, nem um canal externo.
+- **Se o Bot estiver ocupado:** aquela vez é pulada, e a próxima mudança acorda o Bot.
+- **Se a leitura falhar:** o Bot não acorda. Depois de **3 falhas seguidas**, a automação é pausada e você recebe um aviso.
+- **Para parar:** desmarque a autorização e salve. Nesse estado o Bot também não acorda. Para voltar a acordar sempre, escolha **Nenhum**.
+- **Quem pode mudar:** só você. Um Bot nunca pode.
 
 ## Rodar agora
 
@@ -157,30 +209,6 @@ No fim da mesma lista aparecem até 5 execuções recentes que pularam algum pas
 - **O que você negou** não aparece.
 - **Não dá para refazer só aquele passo:** **Rodar agora** repete o trabalho inteiro. Confira antes se isso enviaria ou salvaria algo duas vezes.
 
-## Quando uma etapa do fluxo falha
-
-**Onde funciona:** Desktop, em **Fluxos de trabalho** de um projeto, com o servidor atualizado.
-
-Quando um Bot não consegue terminar uma etapa, a execução espera por você e guarda o que já ficou pronto. Ela mostra o motivo, e você escolhe como continuar:
-
-- **Tentar de novo:** o mesmo Bot recomeça a etapa. Você pode escrever uma orientação, como fazer só a primeira parte. O campo só aparece se você pode escrever para esse Bot. Se a etapa envia ou publica algo, confira antes se já saiu.
-- **Passar para outro Bot:** outro Bot seu faz só esta etapa.
-- **Eu conferi, pode seguir:** a etapa conta como feita e a próxima começa.
-- **Pular esta etapa:** a próxima etapa é avisada de que esta não tem resultado.
-- **Cancelar execução:** encerra a execução.
-
-Qualquer pessoa que vê o projeto pode escolher, menos quem só pode visualizar. Quando o fluxo conserta uma automação, só o dono da automação escolhe. Um Bot nunca escolhe.
-
-**Se quem criou o fluxo perde o acesso ao projeto,** ou tira a conversa do Bot dele, o fluxo para: uma execução aberta espera na próxima etapa de Bot, e uma nova não começa. Excluir o projeto cancela as execuções abertas.
-
-### Passar para outro Bot
-
-- **Qual Bot:** só uma conversa sua com um Bot, no mesmo projeto. As próximas etapas voltam para o Bot do fluxo.
-- **O que ele recebe:** as instruções da etapa, que você vê antes de confirmar, o que foi informado no início, o último resultado e a sua orientação. Ele não lê a outra conversa.
-- **Quem lê:** todos que veem o projeto leem o que o Bot responder. Só você vê em qual conversa a etapa está.
-- **Se outra pessoa escreveu o fluxo:** seu Bot não pode usar o seu Chrome nesta etapa.
-- **Se você perder o acesso ao projeto:** seu Bot não é chamado, a etapa falha e outra pessoa escolhe como continuar.
-
 ## Parar e perguntar antes de uma ação
 
 **Onde funciona:** você escreve os pontos no Desktop, com um servidor atualizado. Você pode responder no Desktop, no iPhone e no Android.
@@ -197,3 +225,15 @@ Em **Editar**, na automação, use **Pare e me pergunte antes de…** para dizer
 - **Se a pergunta mudar enquanto você lê:** uma resposta à versão antiga não é aceita. Leia a pergunta nova e responda de novo.
 - **Quem muda a lista:** só você. Um Bot pode acrescentar um ponto a um rascunho que ele criou, mas nunca muda nem remove um.
 - **Quando vale:** as mudanças contam a partir da próxima execução. Automações que só publicam num canal não têm este campo.
+
+## Automações numa Box pausada
+
+Se a conversa roda numa Box alugada que está pausada, o servidor acorda a Box uns 2 minutos antes do horário. Automações com checagem não acordam a Box antes, porque a execução pode ser pulada. O seu próprio computador nunca é acordado: a execução espera ele voltar.
+
+Depois da execução, uma Box grátis pausa após 30 minutos sem uso. Uma Box de um plano fica ligada até alguém pausar.
+
+## Veja também
+
+- [Fluxos de trabalho](/pt-br/bots/workflows): etapas com aprovação de uma pessoa, e como consertar uma automação parada.
+- [Loops](/pt-br/bots/loops): o Bot volta a conferir um assunto sozinho.
+- [Verificações únicas](/pt-br/bots/one-time-checks): olhar um endereço da web uma vez, sem IA.

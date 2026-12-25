@@ -1,31 +1,170 @@
 ---
 title: "Projects"
 sidebarTitle: "Projects"
-description: "Group GitHub repositories, team instructions, shared project memory, Vault-encrypted private notes, and project-scoped connectors."
+description: "Group GitHub repositories, instructions, memory, workflows and each computer's folders in one Project."
 ---
 
-A **Project** groups the GitHub repositories of a system (each on its branch), team instructions, shared notes and decisions, Vault-encrypted private notes, and project-scoped connectors.
+A **Project** groups the GitHub repositories of a system, each on its own branch, with the team's instructions and memory. The project's jobs and Bots already know which repositories to use and which instructions to follow.
 
-## Creating, editing and limits
+<Note>
+  To link repositories, the Mexerica GitHub App must be installed on the account or organization that owns them.
+</Note>
 
-- **Desktop:** go to **Jobs → Add project → GitHub project** (or **Projects** in the rail).
-- **Mobile:** go to **Jobs → Projects**.
+## Create a project
 
-| Field | Limit & behavior |
+1. On Desktop, open **Jobs → Add project → GitHub project**. You can also use **New project** in the **Projects** area or in **Settings → Team → Projects**. On a phone, open **Jobs → Projects**.
+2. Name the project.
+3. Under **Link a GitHub repository**, type part of the name and pick the repository. Check the branch.
+4. Write the **Project instructions**, if you want.
+5. Under **Who sees it**, choose who has access.
+6. Click **Create project**.
+
+| Field | Limit and behavior |
 | :--- | :--- |
-| **Name & folder** | Up to **80 chars**. Maps to `~/Mexerica/<name>` on each computer (the folder is fixed on creation and does not change if renamed). |
-| **GitHub repositories** | Up to **20 repositories** per project, each with its validated branch. If GitHub, or one of its accounts, cannot be read on Desktop, the form says **Couldn't load from GitHub** with **Retry**, and still lists what loaded. |
-| **Project instructions** | Up to **8,000 chars**, layered alongside team instructions and each repo's `AGENTS.md`. |
-| **Visibility** | **Whole team**, **Only me**, or **People I choose**. |
+| **Project name** | Up to **80 characters**. The name sets the default folder, `~/Mexerica/<name>`. It does not change if you rename the project later. |
+| **Category** (Desktop) | Pick one from the list, or **Custom** to write a name of up to 40 characters. Without a category, the project shows as **General**. The category does not change who sees the project. |
+| **GitHub repositories** | Up to **20 repositories**, each on its own branch. If GitHub, or one of its accounts, cannot be read on Desktop, the form says **Couldn't load from GitHub** with **Retry**, and still lists what loaded. |
+| **Project instructions** | Up to **8,000 characters**. They apply together with the team's instructions and each repository's `AGENTS.md`. |
+| **Who sees it** | **Everyone in the team**, **Only me** or **People I choose**. |
+
+Bots other people talk to can only join projects the whole team sees.
+
+### Start from scratch
+
+**Where it works:** Desktop, with **Git from the app** on.
+
+If the code does not exist yet, check **Start from scratch** when you create the project and name the repository. The app creates the folder on this computer with a `README.md`, a `.gitignore` that ignores `.env` files and the first commit.
+
+If the team has GitHub connected, **Create a repository on GitHub** is already checked, and the repository is private. To make it public, you must check **I understand**. If GitHub fails, the folder and the project are still ready, and you can publish later.
+
+## Find and manage
+
+**Settings → Team → Projects** lists every project you can see, the latest changed first. You can search by name or repository and filter by category. Click a project to open its page. **Read only** marks the projects you cannot change.
+
+The server administrator can hide this list.
+
+## Choose what the Bots use
+
+Each repository has a switch that turns its use with Bots on or off. Turned off, it stays linked, but the project's jobs and Bots no longer get access to it from Mexerica.
+
+- The change applies the next time the Bot asks for access. Access already given lasts up to one hour.
+- This does not block files a Bot already reaches on a computer, nor your own GitHub account connected to the Bot.
+- Taking a repository out of the project does not delete the clones already on computers.
+
+## Folders on each computer
+
+**Where it works:** Desktop, in the **Folders** section of the project's page.
+
+A job clones the repository the first time it needs it. You can also get it ready before:
+
+- **Clone now** downloads the repository to this computer. **Stop** interrupts it, and **Try again** repeats it after a failure.
+- **Clone by link** takes a GitHub link, such as `github.com/owner/repo`. If the repository was not in the project, it is added.
+- **Choose folder…** uses another folder on this computer. **Use the default folder** goes back to `~/Mexerica/<name>`.
+- **Publish to GitHub** shows for a Git folder that is not on GitHub yet. The repository starts private. The app refuses folders with files that look like secrets.
+
+If you see **The folder moved. Choose it again.**, the project's new jobs do not start on that computer until you choose the folder again.
+
+**Your other computers** shows only the state of each one. To change a computer's folder, use Desktop on it. Turning **Git from the app** off hides the buttons to clone, start from scratch and publish.
+
+## Drive folder
+
+**Drive folder** keeps a shortcut to a folder in the team's [Drive](/en/areas/drive). Whoever can edit the project chooses, changes or removes it.
+
+The shortcut does not change who can open the folder and gives the Bots no access. If someone renames the folder, choose it again. Personal, group and Bot folders cannot be used.
+
+## Memory and notes
+
+- **Project memory:** up to **24 notes** of 800 characters each, and **24 decisions** of 500 characters each. The server refuses passwords and keys in plain text. In a job, only notes from people who can edit the project or take part in that job are used.
+- **“Only me” notes:** encrypted on your devices with your [Vault](/en/areas/vault) key. The server cannot read them. This computer must be in your Vault.
+- **Read “Only me” notes on another computer:** the app shows a code. Compare it with the notes key code on a device that already reads them, and choose **Same code**. If no device of yours reads these notes, do not confirm.
+
+If you lose every device in your Vault, “Only me” notes cannot be recovered.
+
+## Projects area
+
+The **Projects** area shows the project's jobs as a list or as cards, by group or by state. The column of what waits for you comes first.
+
+- **New group** creates a group of your own. Drag a job to change its group. Only you see your groups.
+- What is not in a group stays in **Loose**. Deleting a group sends its jobs back there.
+- Limits: up to **50 groups**, with names of up to 80 characters, and **2,000 placed items**.
+
+The server administrator can turn this area off.
+
+## Workflows
+
+A workflow is a sequence of steps a Bot runs in the project, with your approval when needed.
 
 On Desktop, a private project can open on the chat of its own Bot: see [Project Bot](/en/areas/project-bot).
 
-## Project memory, Private Notes (Vault) and Connectors
+**Where it works:** Desktop, with the feature on in the server.
 
-- **Shared project memory:** stores up to **24 notes** (max 800 chars each) and **24 decisions** (max 500 chars each) with hybrid search. Plaintext credentials are automatically rejected.
-- **Private Notes (“Only me”):** end-to-end encrypted with **AES-256-GCM (`A256GCM`)** via [Vault](/en/areas/vault) — the server never reads or indexes them. Requires a Vault-enrolled computer.
-- **Project connectors:** supported toolkits (such as **Sentry** and **PostHog**) can be scoped directly to a project (`organization`, `region`, `projectId`).
-- **Projects Area:** personal visual grouping visible only to you — up to **50 groups** (80-char names) and **2,000 placed items**; ungrouped items appear under **Unsorted**.
+1. On the project's page, open **Workflows** and click **New workflow**.
+2. Choose a template: **Triage an incident**, **Triage, fix and approve a PR** or **Repair an automation**.
+3. Name it and pick one of your Bot conversations in this project.
+4. Click **Create workflow**, then **Start run**.
+
+When a step waits for a person, use **Approve** or **Ask for changes**. You can pause, resume or cancel a run at any time.
+
+- **Who can create:** whoever can edit the project.
+- **Who can start and approve:** whoever sees the project, except people with the **Viewer** role. When repairing an automation, only its owner decides.
+- **Limits:** 2 runs at once per workflow, 10 per team, and 20 open runs per workflow. When you create it, you can choose from 1 to 10 at once.
+- **History:** ended runs stay listed for 7 days.
+
+To understand each step and what to do when one fails, see [Workflows](/en/bots/workflows).
+
+## Review watch
+
+When a conversation is linked to a GitHub pull request, the watch follows its checks and review until everything passes. It is on by default.
+
+- If a check fails, someone asks for changes or there is a conflict, the Bot tries to fix it by itself, up to **3 times**.
+- After the third failure, the watch pauses and notifies the conversation's owner on the phone.
+- When everything passes, the owner is told that the pull request is ready to approve.
+
+On Desktop, hover over the pull request tag at the top of the conversation. Only the conversation's owner sees the **Watch review until green** switch, which turns the watch off or on again. Turning it on again resets the attempts.
+
+## Ready-to-send request links
+
+In the **Projects** area, **Copy request link** copies a link with a job's request and project. Whoever opens the link gets a draft to read. Nothing is sent by itself, and no permission changes.
+
+If there is already a draft, choose **Add to draft**, **Replace draft** or **Cancel**. To turn this off, use **Settings → Appearance → Ready-to-send request links**.
+
+## Mobile simulator
+
+**Where it works:** Desktop, in a project conversation that runs on this computer.
+
+See your iPhone or Android app next to the chat while the Bot edits the code. iPhone needs a Mac with Xcode. Android needs Android Studio, on Mac, Windows or Linux.
+
+1. In the conversation menu, choose **Mobile simulator**.
+2. Pick a device and click **Turn on**.
+
+- **On Android:** click the screen to tap, and use **Back**, **Home**, **Rotate** and the text field. The field takes letters, numbers, spaces and `. , @ _ -`.
+- **On iPhone:** to tap and type, use **Open in Simulator**.
+
+The screen pauses while the panel is hidden or the app has been out of focus for 30 seconds. To hide the option, turn off **Mobile simulator** in **Settings → Appearance**.
+
+## Projects with local folders
+
+You can also group jobs by folders on your computer, without GitHub. This part exists only on Desktop.
+
+- **Choose folder:** in **Jobs → Add project**, click **Choose folder**. The project's new jobs use that folder when they run on this computer.
+- **Project memory:** in the same place, bring together up to **8 folders**, a private note of up to 800 characters, and Drive and Wiki documents. **Use project memory in private jobs** sends the model only the relevant excerpts. Local files stay out of Drive.
+- **Synced projects:** keep on the server only the notes and decisions you pick, to use on other devices or with other people. Create one in **Settings → Memories and instructions → Projects**, then link it in the local project memory on each device.
+
+### Project commands
+
+The terminal icon next to a project folder, in the sidebar, opens **Project commands**. Save there the commands you run often, such as the development server.
+
+1. Authorize the folder, if the app asks.
+2. Click **New project command** and fill in the name, the **Executable**, the arguments and the folder.
+3. Use **Start**, **Stop** and **View output**.
+
+- **Start automatically** and **Keep running** are optional. Automatic starts need your approval.
+- After 3 automatic restarts in 60 seconds, the command stops. Use **Restart manually**.
+- Each project keeps up to 100 commands. **Revoke project authorization** takes the permission away.
+
+## Project connectors
+
+When the server offers it, connectors such as **Sentry** and **PostHog** can apply to a single project, with their own organization, region and project. This option is off by default on the server.
 
 ## Edit a project on your phone
 
@@ -38,12 +177,17 @@ On Desktop, **Save** keeps the project page open while a note is not saved yet. 
 ## From the CLI
 
 ```bash
-mexerica projects                        # list visible projects
-mexerica projects "Store API"            # show folder, repos, branches, and instructions
+mexerica projects                        # list the projects you can see
+mexerica projects "Store API"            # show folder, repositories, branches and instructions
 mexerica exec --project "Store API" "Run API tests"
 ```
 
-## Privacy
+## Privacy and deletion
 
-- Never put secrets into instructions or shared project memory — use [Vault](/en/areas/vault) or **Private Notes (“Only me”)**.
-- Deleting a project keeps existing jobs, Bots, and local clones untouched.
+- Do not put secrets in the project's instructions or memory. Use the [Vault](/en/areas/vault).
+- Deleting a project does not delete its jobs, Bots or local clones. Open workflow runs are cancelled, and the project's [deliverables](/en/areas/deliverables) are deleted.
+
+## See also
+
+- [Isolated copies](/en/areas/isolated-copies), to work without touching the main folder.
+- [Deliverables](/en/areas/deliverables), to keep what the project produces.

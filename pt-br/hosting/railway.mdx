@@ -74,7 +74,7 @@ Use um **shell e um projeto Railway separados**, sem compartilhar banco, armazen
 1. No **projeto de dados**, gere um token de entrada:
 
    ```sh
-   railway ssh --service backend -- nuphos-admin join-token --team <team-id> --label railway-runtime
+   railway ssh --service backend -- nuphos-admin join-token --team <team-id> --label railway-runtime --cli-provisioned
    ```
 
 2. Prepare o `runtime.env` com a origem HTTPS do backend em `NUPHOS_API_URL` e o token em `NUPHOS_JOIN_TOKEN`, e aplique a especificação:
@@ -97,6 +97,10 @@ Use um **shell e um projeto Railway separados**, sem compartilhar banco, armazen
 O Dockerfile é buscado por padrão em `guilherme-vasques-ltda/mexerica-power` na branch `main` e parte da imagem `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. Para testar uma branch ou um fork, defina `NUPHOS_GITHUB_REPO` e `NUPHOS_GITHUB_BRANCH` no shell antes do plano.
 
 O motor aparece em **Configurações → Computadores** assim que inicia. Faça login na sua conta Claude por lá. Mantenha `NUPHOS_JOIN_TOKEN` definido: sem ele, o motor descarta a credencial salva e inicia fora da equipe. Preserve o volume home ao reimplantar, porque ele guarda a credencial, o login do Claude e os workspaces.
+
+## Outras variáveis
+
+Para ligar uma função, acrescente a variável dela ao serviço `backend` em `.railway/railway.ts` e aplique de novo. A lista está em [Variáveis de ambiente](/pt-br/hosting/environment-variables). O template define `CLIENT_IP_SOURCE` como `forwarded:1`. Se você puser outro proxy na frente, defina essa variável no `.env` antes do plano, como `forwarded:2` ou `cloudflare`.
 
 ## Limitações
 

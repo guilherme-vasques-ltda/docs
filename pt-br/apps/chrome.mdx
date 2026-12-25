@@ -31,13 +31,18 @@ Pronto. Para sair, abra as **Configurações** da extensão e clique em **Sair**
 ## O que ela faz
 
 - **Conversa ao lado do site.** Escolha a área de trabalho, fale com o Berga ou com um bot e veja a resposta chegando. Dá para anexar arquivos e imagens e gravar áudio, que vira texto.
+  - **Arquivos:** até 10 por mensagem. Escolha, cole ou arraste para o painel, e cite cada um com `@img1` ou `@arq1`.
+  - **Voz:** até 5 minutos por gravação, com pausar e retomar.
+  - **Preferências:** escolha o motor e o modelo de IA da conversa.
+  - **Arquivos do assistente:** baixe os arquivos que a Mexerica criou.
 - **Usar página.** Envia para a conversa o endereço, o título, o texto selecionado e o conteúdo da aba. Ela nunca lê o que você digitou em campos de formulário.
-- **Anotar tela.** Clique em até 10 pontos da página, escreva o que quer mudar em cada um e mande a imagem marcada para a conversa. Para sair, aperte Esc.
-- **Trabalhar no navegador.** A Mexerica pode olhar a página, clicar, digitar e navegar por você. Ela abre o trabalho em abas separadas (num grupo colorido ou numa janela própria) e não tira o seu foco.
+- **Anotar tela.** Clique em até 10 pontos da página, escreva o que quer mudar em cada um (até 1.000 caracteres) e mande a imagem marcada para a conversa. Para sair, aperte Esc.
+- **Trabalhar no navegador.** A Mexerica pode olhar a página, clicar, digitar e navegar por você. Ela abre o trabalho em abas separadas e não tira o seu foco. Em **Configurações → Abas em segundo plano**, escolha **Abas em grupo** ou **Janela dedicada**.
 - **Menções no X.** Responda a um post no x.com mencionando **@mexericabot**, por exemplo "@mexericabot salva isso". Ao clicar em **Responder**, a extensão manda o post e a conversa acima para o painel, e o bot faz o que você pediu. Se você não escrever um pedido, ele resume e analisa o post.
   - Sua resposta é publicada no X normalmente, como qualquer resposta. A extensão só lê o que está na tela; ela não publica nada por você.
+  - **Resposta no próprio X:** para a **@mexericabot** responder à sua menção no X, abra **Configurações → Menções no X (Twitter) → Sua conta do X** e clique em **Ligar minha conta do X**. Ela só responde à conta que você ligar. Alguns servidores não oferecem isso.
   - Só funciona no Chrome onde a extensão está instalada e conectada.
-  - Para desligar ou trocar o nome mencionado, abra **Configurações > Menções no X**.
+  - Para desligar, trocar os nomes monitorados ou escolher o Bot que recebe as menções, abra **Configurações → Menções no X (Twitter)**.
 
 ### Você no controle
 
@@ -51,6 +56,15 @@ Nas **Configurações**, em **Controle do navegador**, escolha como ela age:
 
 Os botões **Aprovar**, **Recusar**, **Parar** e **Continuar** aparecem na própria página. Ao fechar o painel, a Mexerica para de controlar o navegador na hora.
 
+### Usar o seu Chrome inteiro
+
+Por padrão, a Mexerica usa só a aba do painel e as abas que ela mesma abre. Quando o painel pergunta **Deixar o Mexerica usar o seu Chrome?**, você escolhe:
+
+- **Usar meu Chrome:** ela pode trabalhar em todas as abas e contas em que você já entrou, como e-mail e redes sociais, sem perguntar a cada passo. O que ela fizer sai no seu nome. As abas anônimas ficam de fora.
+- **Agora não:** nada muda.
+
+Senhas, Cofre, códigos de segurança e pagamentos continuam pedindo o seu sim. Para tirar a permissão, abra **Configurações → Uso do seu Chrome → Desligar**. O trabalho para na hora. Sair da conta também tira a permissão.
+
 ### Quem pode pedir para um Bot usar o seu Chrome
 
 Só você, o dono do Bot. Quando você pede, o seu Bot pode trabalhar no seu Chrome. Quando outra pessoa pede, ele cuida do resto normalmente, sem usar o seu Chrome.
@@ -59,12 +73,21 @@ Só você, o dono do Bot. Quando você pede, o seu Bot pode trabalhar no seu Chr
 - **Fluxos.** Se um colega inicia uma execução, ou aprova, repete ou retoma uma etapa, as próximas etapas daquela execução não usam o seu Chrome.
 - **Automações.** Elas podem usar o seu Chrome no horário marcado ou quando você mesmo as executa. Não usam quando são iniciadas por um webhook ou por um evento de uma conta conectada.
 
+## Outros ajustes
+
+Nas **Configurações** da extensão há também:
+
+- **Aparência** (**Sistema**, **Claro** ou **Escuro**) e **Idioma**.
+- **Notificar quando precisar de aprovação:** aviso do sistema quando o painel está em segundo plano.
+- **Enter começa uma nova linha:** útil para textos longos.
+- **Diagnóstico técnico:** **Copiar diagnóstico** ajuda quando você fala com o suporte.
+- **Sobre a Mexerica:** a versão, **Copiar versão** e os links de ajuda. O Chrome atualiza a extensão sozinho.
+
 ### Vários passos de uma vez
 
 Com a extensão atualizada, a Mexerica pode mandar junto os passos que já estão claros, como preencher e enviar um formulário (até 20). Ela para no primeiro que falhar, que não tiver efeito, que você recusar ou que abrir outra página. **Parar** interrompe antes do próximo passo.
 
 **Pagamentos:** o cartão de aprovação mostra o total. Se um valor mudar na página, aparece um cartão novo. Quando a extensão não consegue confirmar o total, você termina o pagamento na própria página.
-
 ## Permissões que ela pede
 
 | Permissão | Para quê |
@@ -76,6 +99,7 @@ Com a extensão atualizada, a Mexerica pode mandar junto os passos que já estã
 | Depurador | Ver a tela, clicar e digitar de verdade, e ler os erros da página. O Chrome mostra o aviso "Mexerica para Chrome começou a depurar este navegador" enquanto isso acontece. |
 | Identidade | Entrar com Google ou Apple. |
 | Notificações (opcional) | Avisar quando uma ação precisa da sua aprovação. Só é pedida se você ligar esse aviso nas Configurações. |
+| Downloads (opcional) | Saber em que pasta ficou um arquivo baixado. Se você recusar, o download continua funcionando. |
 | Microfone (opcional) | Gravar áudio. O Chrome pergunta na primeira gravação. |
 
 ## Remover

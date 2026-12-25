@@ -9,20 +9,22 @@ Day to day, you work across three main rail tabs: **Bots**, **Jobs**, and **Inbo
 ## Private chats, groups and converting
 
 - **Private Bot chat:** direct ongoing conversation between you and one Bot.
-- **[Topics with the same Bot](/en/bots/topics):** Open separate conversations with the same Bot, one per topic, on Desktop.
-- **Channels and Bot groups:** bring teammates and multiple Bots together — everyone sees each message and decides whether to reply, with targeted **Reply**, mentions, **Bot templates**, and **External Bots** (private groups only, directed text only).
-- **Convert between Bot and Job:** from the conversation menu you can switch between Bot and Job, follow/unfollow, rename, change avatar, copy link, or **Archive** (browsable under **Archived**).
-- **After a Bot used coding plugins:** if a Bot has access to coding plugins, such as Capy or Devin, or has read data through them, the task it becomes stays only yours. So does any chat only you could read, after the Bot leaves it. The app does not let you share them and tells you why. To work with other people, start a new conversation. Chats already shared with other people do not change.
+- **Channels and Bot groups:** bring teammates and multiple Bots together — everyone sees each message and decides whether to reply, with targeted **Reply**, mentions, and **External Bots** (private groups only, directed text only). See [Groups and people in a conversation](/en/bots/groups).
+- **[Topics with the same Bot](/en/bots/topics):** open separate conversations with the same Bot, one per topic, on Desktop.
+- **Convert between Bot and Job:** from the conversation menu you can switch between Bot and Job, follow/unfollow, rename, change avatar, copy link, or **Archive**. See [Organize conversations](/en/bots/organize).
+- **After a Bot used coding plugins:** if a Bot has access to coding plugins, such as Capy or Devin, or has read data through them, the Job it becomes stays only yours. So does any chat only you could read, after the Bot leaves it. The app does not let you share them and tells you why. To work with other people, start a new conversation. Chats already shared with other people do not change.
 - **Incognito:** open an [end-to-end encrypted private chat](/en/bots/incognito) outside history with zero tools.
 - **[Summarize conversation](/en/bots/summarize):** Get a short summary of the open conversation, with links to the messages it came from.
 
 ## Jobs, Fork, Plans and Sharing
 
 - **Standalone and delegated jobs:** start one via **New job** or let Berga / another Bot spawn a background helper job that reports back when done.
-- **Fork (`/fork`):** use the conversation menu or `/fork` to branch a Bot/job (or **fork into an isolated worktree**) without altering the original thread.
-- **Job plan:** when a Bot proposes a step-by-step plan, you can **Approve**, **Approve step**, **Request changes**, **Pause**, **Resume**, or **Cancel plan**. Anyone who can read the job sees the plan; approving does not trigger a Bot by itself.
-- **Add people:** share a job with **Owner**, **Can view** (read-only), or **Can reply**. Replying on a job bound to your computer requires computer access permission first.
-- **Shared tasks (1:1):** dedicated rail area to assign direct tasks between two teammates (**For me**, **Assigned by me**, **Closed**), visible only to the assigner and assignee.
+- **Fork (`/fork`):** choose **Fork job** (or **Fork Bot**) in the conversation menu, or type `/fork`, to try another path without changing the original. To work on code separately, use an [isolated copy](/en/areas/isolated-copies).
+- **Job plan:** a step-by-step plan with an **Expected result** and up to 20 steps. You can **Approve**, **Accept step**, **Request changes**, **Pause**, **Resume**, or **Cancel plan**, and each step can carry evidence. Anyone who can read the job sees the plan; approving does not trigger a Bot by itself.
+- **[Add people](/en/bots/groups):** share a job with **Owner**, **Can view** (read-only), or **Can reply**. Replying on a job bound to your computer requires computer access permission first.
+- **Shared tasks (1:1):** dedicated rail area to assign direct tasks between two teammates (**Assigned to me**, **Assigned by me**, **Closed tasks**), visible only to the assigner and assignee.
+
+**A job and a task are different things:** a **Job** is what a Bot does. A **task** is what a person does, and lives in **My tasks** or **Shared tasks**.
 
 ## Delete an archived Bot for good (Desktop)
 
@@ -40,8 +42,10 @@ When you no longer need an archived Bot, you can delete it for good and free the
 
 ## Context usage and automatic pruning
 
-- When the engine reports idle state, the context bar shows **`{percent}% context used`**.
+- When the AI reports it, an idle conversation shows **`{percent}% of the conversation space used`**.
 - **Automatic pruning:** once conversation history passes **96 KB**, older tool outputs are trimmed automatically (keeping the **2 most recent steps** intact) so long sessions stay responsive.
+- **Adjust the summary:** type `/auto-compact` on Desktop to open **Automatic conversation summaries**.
+
 - **`/compact`:** send it alone in any chat with an AI to shorten what the AI keeps in memory. It is never sent as a message, and your messages stay in the chat. Mexerica says it worked only when the AI confirms it. When Mexerica finds no way to compact an AI, it asks first whether to start a new session with only the recent messages: the AI loses the older details, and this cannot be undone. If you cancel, nothing changes. In a direct chat it acts on the Bot's own memory, which its other chats share; in a group, only on your own Bots. It works on Desktop, iPhone, Android, the Chrome extension and the CLI (`mexerica compact --session ID`).
 
 ## Send a .zip file
@@ -135,6 +139,47 @@ The detail shows the share used, how much is left, **Total used**, and, only whe
 
 Desktop only for now: iOS, Android and the CLI do not show the ring.
 
+## The Bot's step list (Desktop)
+
+When a Bot writes a step list before working, a strip above the message box shows where it is, such as **Step 2 of 5**. Click **View checklist** to open the whole list.
+
+- **In the summary beside the conversation,** the **Progress** part separates what is done, what is in progress and what is left. Click a step to go to the place in the conversation where it happened.
+- **Who says it is done:** **The app checked** means Mexerica saw the command end without errors or the file being saved. **The Bot says** means there is only the Bot's word. Neither one guarantees that the work is right.
+- **Paused** means there are steps left. The Bot does not continue by itself: send a message.
+
+iPhone, Android and the CLI do not show the strip yet.
+
+## How much technical detail to show (Desktop)
+
+Choose from the eye menu at the top of the conversation, or in **Settings → Appearance → Technical activity**:
+
+- **Show everything:** the default.
+- **Hide successful steps:** keeps running steps, failures, approvals and questions.
+- **Hide technical steps:** only an indicator during the work and the final answer after.
+- **Zen mode:** only your requests, the final answers and the cards where you need to act.
+
+Approvals, questions and errors always show. **Show hidden steps** opens what was hidden. The choice is for this device.
+
+## When a reply stops halfway
+
+An AI can write only so much at once. When a reply reaches that limit, a line under it says it was cut off. What was already written stays.
+
+- On Desktop, iPhone and Android, click **Continue** on the latest reply. The Bot goes on from where it stopped, without redoing what it did. This counts as a message from you.
+- In the CLI, type "continue".
+- OpenCode does not say when it cuts a reply. If one ends in the middle, ask the Bot to continue.
+
+In a Job, if the Bot finishes without writing anything, Mexerica asks it for the answer once, by itself. If nothing comes, the Job shows that there is no answer, and the work already done stays.
+
+If the connection drops and Desktop cannot tell what happened, click **Refresh conversation**. It looks for the saved reply without sending your message again.
+
+## Comment on a line the Bot changed (Desktop)
+
+In a Job, open **What the Bot changed**, click a changed line (or Shift+click for several) and write a comment. The lines and your note become a chip in the message box, and the Bot reads them when you send.
+
+## Bots in the same folder
+
+If two of your Jobs work in the same folder on the same computer at the same time, Mexerica can tell a Bot that another one edited a file it read or changed. The notice goes to the Bot and does not prevent the edit. To keep them fully apart, use [isolated copies](/en/areas/isolated-copies).
+
 ## Tips while you wait
 
 On Desktop, when a reply takes more than 10 seconds, a short line under the working line shows one thing the app can do, such as a keyboard shortcut or how to quote part of a message. You see one tip per reply. It goes away when the reply ends, fails or the Bot needs you.
@@ -176,6 +221,8 @@ Search (**⌘K** / **Ctrl+K**) also finds words inside messages, not only Bot an
 - **Indexing older messages…:** right after a server update, older messages are still being added. Search already works, but some older results may be missing until it finishes.
 - **Older server:** the **Messages** filter shows nothing, and the rest of search works as before.
 
+iPhone and Android have search too, and on Desktop it also finds documents, memories and notes. See [Search Mexerica](/en/bots/search).
+
 ## What goes into Inbox
 
 **Inbox** holds only items waiting on you (**Needs your reply**, **Waiting for you**, **Needs a look**, and **Mentions**):
@@ -184,7 +231,7 @@ Search (**⌘K** / **Ctrl+K**) also finds words inside messages, not only Bot an
 - **I don't understand (Desktop, iPhone and Android):** the Bot explains the same question in simple words, with what happens for each option and an example. The explanation appears on the card, under **In other words**. Asking never counts as an answer: the question stays open with the same options. It works up to 3 times per question and does not appear on secret cards. When the Bot asks permission for an action, that card has the button too: Mexerica AI or your connected Claude explains the action in simple words, up to 3 times per card. Asking never approves or denies it.
 - **Save secret to Vault:** when a Bot requests a credential, the card encrypts and stores it directly in [Vault](/en/areas/vault) on your device — the value **never appears in chat or to the AI**.
 - **Mentions and computer-access requests.**
-- **Snooze:** snooze any item for **1 hour**, **Tomorrow, 9:00**, or **Next Monday, 9:00**. Answering immediately wakes the waiting Bot.
+- **Snooze:** snooze a question for **1 hour**, **Tomorrow, 9:00**, **Next Monday, 9:00** or, on Desktop, a date and time you choose. Answering immediately wakes the waiting Bot.
 
 ## New in the list and in questions (Desktop)
 

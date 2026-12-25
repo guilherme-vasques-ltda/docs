@@ -1,12 +1,14 @@
 ---
-title: "Berga e Torre de controle"
-sidebarTitle: "Berga e Torre de controle"
-description: "Converse com o Berga (CEO da sua equipe), crie especialistas no chat, acompanhe tudo na Torre de controle e use Trabalhos parados e Modo Diretor."
+title: "Berga"
+sidebarTitle: "Berga"
+description: "Converse com o Berga (CEO da sua equipe), crie especialistas no chat, repasse trabalho e escolha o que ele pode fazer sem perguntar."
 ---
 
-O **Berga** é o CEO e coordenador da sua equipe de Bots. Ele fica fixo no topo da lista **Bots** no Mexerica Desktop, em uma conversa privada por pessoa e por equipe.
+O **Berga** é o CEO e coordenador da sua equipe de Bots. Ele fica fixo no topo da lista **Bots** no Desktop, no iPhone e no Android, em uma conversa privada por pessoa e por equipe.
 
 Por padrão no servidor, o Berga consegue tanto **resolver trabalhos diretos com ferramentas** quanto **delegar etapas para especialistas** (os seus Bots) e consolidar o resultado para você. Ele também consulta o manual oficial integrado do Mexerica (`docs.mexerica.app` e referências embutidas) para responder dúvidas sobre o aplicativo com precisão. Em servidores configurados no modo somente-coordenador, o Berga atua exclusivamente delegando para especialistas e sem acesso direto a computador ou arquivos.
+
+O Berga responde perguntas e faz coisas rápidas na hora. Um trabalho longo, como uma pesquisa em várias fontes, ele passa para um especialista e avisa quem ficou com ele, para a conversa continuar livre. O Berga nunca roda com **Acesso total**.
 
 Trocar de equipe troca o histórico do Berga, os especialistas, as regras e as permissões. Um Bot comum que se chame Berga continua independente.
 
@@ -48,6 +50,22 @@ Uma etapa só aparece como **Concluída** quando o Bot fecha a etapa com um resu
 - No chat, o Berga dá só um aviso curto, com bloqueios primeiro, e não interrompe a sua mensagem em andamento.
 - Uma resposta que chega depois de a etapa já ter terminado (por exemplo, a uma pergunta antiga) não reabre a etapa sozinha: ela fica retida e a Torre avisa para você revisar.
 
+## Repetir até as verificações passarem
+
+Peça ao Berga para um Bot repetir uma etapa até todas as verificações de um **pull request que já existe no GitHub** passarem. O Bot precisa ter uma conexão com o GitHub. Vem ligado, mas o administrador do servidor pode desligar.
+
+Diga os três limites no pedido. Todos são obrigatórios:
+
+- **Tentativas:** de 2 a 10.
+- **Tempo:** de 10 a 120 minutos.
+- **Custo estimado:** de 0,10 a 100 dólares.
+
+O servidor lê as verificações direto no GitHub. O Bot dizer que terminou não conta. A repetição para quando as verificações passam, quando um limite é atingido, quando não dá para medir o custo ou ler o GitHub, ou quando o Bot precisa de você. Uma tentativa em andamento pode passar um pouco do custo. **Parar pedido** encerra de vez. No Desktop, a Torre mostra cada tentativa, em **Ver tentativas**.
+
+## Resposta que você já deu
+
+Quando um Bot repete uma pergunta de preferência que você já respondeu nesta equipe, o cartão da pergunta na **Caixa de entrada** do Desktop pode mostrar **O Berga sugere**, com a sua resposta anterior. Clique em **Usar esta resposta** ou em **Não sugerir mais**. Nada é respondido sem o seu clique.
+
 ## Fazer sem perguntar quando dá para desfazer
 
 Vem ligado no app para computador, no iPhone e no Android. Quando você pede na sua conversa particular, o Berga e os Bots em **Aprovar automaticamente** fazem isto na hora, sem cartão de aprovação:
@@ -63,13 +81,17 @@ O chat mostra o que mudou, com **Desfazer**. A mesma linha fica no **Histórico*
 - O Berga e os Bots também perguntam quando não foi você quem começou o pedido, ou quando leram algo de fora naquela resposta, como uma página ou um anexo.
 - No iPhone e no Android, as escolhas ficam em **Áreas → Ajustes → Conversas**, e **Mudanças que dá para desfazer** lista ali os últimos 30 dias.
 - Na CLI, eles continuam perguntando.
+- Uma conversa em **Perguntar antes** também continua perguntando.
 
 ## Aprovações automáticas
 
-Depois de **5 aprovações manuais consecutivas** do mesmo repasse privado em até 30 dias, o Berga sugere criar uma regra na Torre. Até você aceitar, ele continua perguntando.
+Depois de **5 aprovações manuais consecutivas** do mesmo repasse privado em até 30 dias, o Berga sugere criar uma regra. Até você aceitar, ele continua perguntando.
+
+No Desktop, veja e revogue as regras em **Configurações → Privacidade e segurança → Aprovações automáticas**. A página mostra, Bot por Bot, o que está **Aprendendo** (quantas aprovações seguidas já contam), **Sugerida**, **Ativa**, **Pausada**, **Expirada** ou **Revogada**.
 
 - Cada regra vale por **10 usos ou 30 dias** (o que acontecer primeiro) e pode ser revogada a qualquer momento.
 - Alterar título, instruções, permissões de conexão ou configuração do especialista faz o Berga voltar a perguntar.
+- Recusar um pedido igual revoga a regra, e a contagem recomeça.
 - A regra nunca concede acesso total nem autoriza pagamentos, publicações ou envios externos por conta própria.
 
 ## Guia de escolha de IA
@@ -82,30 +104,16 @@ Ao repassar um trabalho para um Bot, o Berga pode olhar um guia escrito em palav
   - **Seu guia:** vale só para você e começa vazio. Quando está vazio, vale o guia da equipe; quando você escreve um, ele passa a valer no lugar do da equipe. **Usar o da equipe** apaga o seu guia, e o guia da equipe volta a valer.
 - Escreva o texto e clique em **Salvar guia**. O contador ao lado mostra quantos caracteres você já usou.
 - O guia é só uma preferência: o Berga nunca liga um Bot ou uma IA que está desligada, nunca dá acesso e continua recusando uma IA desligada. Na dúvida, ele pode manter a IA do próprio Bot.
+- **Para um pedido só:** digite `@` e o nome do modelo na mensagem ao Berga. A escolha vale só para os trabalhos daquele pedido e vem antes dos guias.
 - O recurso vem ligado por padrão, e um servidor próprio pode desligá-lo. Seu guia é apagado quando sua conta é excluída, e os dois são apagados quando a equipe é excluída.
 
-## Trabalhos parados (Autopilot)
+## Torre, trabalhos parados, Diretor e avisos
 
-Em **Trabalhos parados**, o Berga monitora seus trabalhos privados parados há mais de 3 minutos (sem execução ativa, fila nem pergunta aberta; tarefas compartilhadas e trabalhos em Acesso total ficam de fora):
-
-- **Verificar agora** gera propostas na Torre (**Resposta sugerida** ou **Precisa da sua decisão**) sem enviar nada sozinho.
-- **Agenda:** verificações automáticas a cada **15, 30 (padrão), 60 ou 120 minutos** (1 a 24 verificações/dia, padrão **8**), respeitando horário de silêncio e modo Foco.
-- **Respostas automáticas limitadas:** após aceite explícito, permite até **1 a 3 envios/dia** (padrão **3**), com espera por trabalho escolhida entre **15, 30, 60 (padrão), 120 ou 360 min**, bloqueando após **3 cutucões consecutivos** sem resposta humana. Envia apenas uma mensagem curta e fixa do servidor (até 280 caracteres), nunca texto gerado pela IA. Precisa de um servidor atualizado e começa desligado para cada pessoa: ative no Desktop, em **Torre de controle → Trabalhos parados**, depois de ligar as verificações automáticas.
-- **Regras operacionais:** sugestões geradas das suas mensagens privadas dos últimos 30 dias com citações e link **Abrir trabalho**; máximo de **12 regras ativas** por pessoa e equipe.
-
-## Modo Diretor, Avisos e Foco
-
-O **Modo Diretor** vem ligado em **Só me contar** (sem agir sozinho) e acorda a cada **60 minutos** (ajustável de 5 minutos a 1 dia ou desligável), mesmo com o app fechado.
-
-- **Filtro sem modelo:** primeiro checa em código quais trabalhos visíveis na Torre ficaram paradas há ≥ 3 min com atividade nos últimos 7 dias; se nada mudou, nenhum modelo é chamado.
-- **Limites do Diretor:** até **48 acordadas com modelo/dia** (padrão **12**), até **10 avisos/dia** (padrão **3**), até **30 lições** (de trabalho, projeto ou gerais), modelo próprio com até **3 reservas** e freio automático ao passar de **80% no plano grátis** ou **90% nos planos pagos** do uso diário.
-- **Ações na Torre:** **Olhar todos os trabalhos de novo** ignora a memória do Diretor uma vez; **Reiniciar conversa** apaga essa memória.
-- **Avisos, silêncio e Foco:** fontes de aviso começam desligadas até você ativar; o silêncio padrão vai das **22h às 8h** (horário de Brasília), com resumo diário sem IA (cadência progressiva de 1, 1, 2, 4 e 7 dias). O **Modo Foco** segura avisos comuns e deixa passar apenas alertas urgentes (como reunião começando em ≤ 4 minutos).
-- **Ritmo do resumo diário:** antes de passar a chegar menos vezes, o resumo diz em quantos dias vem o próximo. Para receber todo dia, escolha **Manter diário**. Para desfazer, desligue o interruptor de mesmo nome em **Ajustes de avisos**, no Desktop, ou em **Torre de controle**, no iPhone e no Android. Decisões pendentes e avisos urgentes aparecem no mesmo dia em qualquer ritmo.
-- **Aprender com as respostas (Desktop, iPhone, Android):** nos avisos de e-mail, reunião e pull request desbloqueado, escolha **Mais cedo**, **Mais tarde** ou **Não precisava**. Reunião não tem **Mais tarde**. Duas respostas iguais seguidas viram uma regra, sem usar IA. Veja e desfaça cada regra em **Ajustes de avisos → O que o Berga aprendeu**. Os avisos que esperam o resumo ficam em **Guardados para o resumo diário**. Decisões pendentes, reuniões alteradas, pull requests travados e problemas nas fontes nunca são silenciados. No iPhone e no Android, os avisos e as regras ficam em **Torre de controle**, na parte **Para você**.
+- [Torre de controle e trabalhos parados](/pt-br/bots/control-tower): acompanhe os pedidos, dê limites aos especialistas, veja o histórico e deixe o Berga cuidar do que parou.
+- [Modo Diretor, avisos e Foco](/pt-br/bots/director-and-notices): receba um resumo do que precisa de você, ajuste os avisos e segure tudo quando quiser se concentrar.
 
 ## Limites gerais
 
-- Até **5 pedidos simultâneos** por pessoa e equipe, com até **6 etapas** por pedido.
+- Até **5 pedidos simultâneos** por pessoa e equipe, mais 5 pausados, com até **6 etapas** por pedido.
 - Prazo de **2 horas** por pedido (renovado sempre que uma pergunta aberta é respondida).
 - Trabalhos delegados nunca herdam o **Acesso total** do especialista.

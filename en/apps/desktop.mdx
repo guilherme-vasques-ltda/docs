@@ -4,11 +4,19 @@ sidebarTitle: "Desktop"
 description: "Use Mexerica Desktop on Mac, Windows, or Linux: Berga, workspace tabs, Drive, Incognito, GitHub PRs, and settings."
 ---
 
-**Mexerica Desktop** brings **Berga**, your specialist Bots, and everyday engineering and operations tools into a single window on **macOS (Apple Silicon)**, **Windows**, and **Linux**.
+**Mexerica Desktop** brings **Berga**, your specialist Bots, and everyday engineering and operations tools into a single window on **macOS (Apple Silicon and Intel)**, **Windows**, and **Linux**.
 
 ## Install, sync and update
 
-Download the installer at [mexerica.app/download](https://mexerica.app/download). To connect another computer or your phone, install the app and **sign in with the same account** — your teams, Berga, Bots, and history sync automatically. Manage updates under **Settings → Updates** or build from source in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Download the installer at [mexerica.app/download](https://mexerica.app/download). To connect another computer or your phone, install the app and **sign in with the same account** — your teams, Berga, Bots, and history sync automatically. If you prefer, build from source in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+Under **Settings → Updates** you choose **Install updates automatically**, look for a new version and restart the app to install it.
+
+To see your version, open **Settings → Help → About Mexerica**, or the **?** button at the bottom of the sidebar. **Copy version** copies only the version number. The same screen has **Check for updates**, the downloads, the documentation and the links to Terms, privacy and licenses.
+
+### Terms and privacy
+
+When you sign in, you read the Terms of Service and the Privacy Policy and check one box for each. When there is a new required version, the screen appears again over what you are doing. Nothing you were writing is lost. In your account, you can see the status, version and date of each acceptance. Older self-hosted servers do not show this screen.
 
 ## Connect your own server
 
@@ -31,14 +39,14 @@ The server needs Linux (x64 or ARM64) and internet access. It stays only in your
 - **Projects and Shared tasks:** GitHub repos grouped per system plus 1:1 teammate tasks.
 - **Automation calendar:** scheduled triggers, Loops, reminders, and personal tasks.
 - **My tasks, People and Notes:** private personal areas per person and team.
-- **Plugins and Connectors:** toggle personal areas, install the on-demand **WhatsApp** bridge, and enable coding plugins. **Connectors** opens as a page in the main area, like **Plugins**, with **Manage connections** at the top; each connector's detail opens in place of the list, with the **← Connectors** trail. That is where you grant team connectors Bot by Bot.
+- **[Catalog](#catalog):** connectors, plugins, device apps and Marketplace in one place.
 
 ## Workspace tabs (**New tab**)
 
 Beside any conversation, open integrated workspace tabs:
 
 - **Projects** — active project overview and jobs.
-- **Browser** — built-in web tabs with **pin annotations** directly on the page and extension support.
+- **Browser** — built-in web tabs with **pin annotations** directly on the page and extension support (see [Built-in browser](#built-in-browser)).
 - **Files** — Bot/storage files with Trash (up to 100 permanent deletions per request).
 - **Local terminal** — PTY running on your own computer.
 - **AI terminal** — terminal on the computer where the active conversation runs.
@@ -46,6 +54,33 @@ Beside any conversation, open integrated workspace tabs:
 - **Screens** (`/tela` / `/screen`) — clickable screen sets and prototypes.
 - **Monitoring** — uptime and health checks from connected providers (Better Stack, Grafana, etc.).
 - **Desktop** — watch or click **Take over** on a connected computer or Box screen while a Bot works on it.
+
+## Built-in browser
+
+- **Sound:** tabs that Bots open start muted. Your own start with sound. Use the speaker button, or **Mute tab** and **Unmute tab** in the tab menu. The choice applies only to that tab, until you close it.
+- **Bot tabs close by themselves** after **15 minutes** without use. The tab you are looking at, a tab waiting for you (such as a sign-in) and your own tabs are never closed.
+- **Ads:** Bot tabs skip a short list of ad and tracker sites. The sites you visit do not change.
+- **No interruptions:** if a Bot wants to show you a page while you are elsewhere in the app, it waits in that Bot's conversation.
+
+## Mobile simulator
+
+See the iPhone or Android simulator beside the conversation while a Bot works on your app. In a conversation of a project that is on this computer, open the project menu and choose **Mobile simulator**.
+
+- **iPhone:** needs a Mac with Xcode. To touch the iPhone screen, click **Open in Simulator**.
+- **Android:** needs Android Studio.
+- It is on by default. To take it out of the menu, turn it off in **Settings → Appearance**.
+
+## Analyze an image
+
+Ask an AI to describe or read a picture and use the answer in your message.
+
+1. In the message box menu, choose **Analyze an image**.
+2. Pick a PNG, JPEG or WebP picture of up to **25 MB**.
+3. Choose the provider and the model, and say what you want to know.
+4. Click **Send for analysis**, check the text and click **Add to draft**.
+
+- It needs a provider with an image model connected in **Settings → AI for Bots**. The picture goes to that provider, which may charge you.
+- **Reduce large images** fits the picture into 1568 px and 5 MB. Turn it off to send a long screenshot at its original size, up to 5 MB.
 
 ## Catalog
 
@@ -59,7 +94,6 @@ Use the star on an artifact's tab, or **Add to Favorites** in the tab menu, to k
 - If the artifact cannot be loaded, a notice tells you what to do.
 - File previews cannot be favorited.
 - A favorite saved in an earlier version of the app may not know which conversation it came from. Open the conversation, show the artifact, and click the favorite again, or use **Remove from Favorites**.
-
 ## Maps in chat
 
 When a Bot answers with places (addresses, stores, stops on a route), the message can include a **map** with numbered pins, the list of places, and an **Open in map** button that opens OpenStreetMap in your browser.
@@ -82,7 +116,7 @@ To turn it off, go to **Settings → Appearance → Documents** and turn off **�
 
 Sharing your screen or recording? Turn on **Broadcast mode**: it hides emails, IP addresses, keys, tokens, and money amounts on screen.
 
-- Turn it on under **Settings → Privacy**, in the **View** menu, from the command palette (**Cmd/Ctrl+K**), or with **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows and Linux). While it is on, a **Broadcast mode on** badge shows in the corner of the window.
+- Turn it on under **Settings → Privacy and security → Privacy**, in the **View** menu, from the command palette (**Cmd/Ctrl+K**), or with **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows and Linux). While it is on, a **Broadcast mode on** badge shows in the corner of the window.
 - It starts off and is saved on this computer.
 
 <Warning>
@@ -107,7 +141,7 @@ Limits:
 - Files that usually hold passwords or keys (`.env` files, `.pem`, `.key`, `id_rsa` and `.npmrc`) are never kept, so they always stay as they are.
 - In a very large folder (more than 50,000 items), files the reply created may stay as they are instead of going to the Trash, so nothing that was already there is removed by mistake.
 - Versions stay only on this computer, for 7 days. Replies that change a very large number of files are not kept. Bots that run in the cloud are not included, and the phone apps do not show this yet.
-- In **Settings → Security → File versions**, turn off **Keep file versions with each Bot reply** (on by default), or erase every kept version with **Erase versions**.
+- In **Settings → Privacy and security → Security → File versions**, turn off **Keep file versions with each Bot reply** (on by default), or erase every kept version with **Erase versions**.
 
 ## Bot resource use
 
@@ -116,6 +150,33 @@ Open **Bot resource use** near the bottom of the sidebar to see the processor an
 - Search by job or Bot name, and select a column to put the highest use first. Processor use needs two readings. You can select up to 50 jobs at a time.
 - The first version does not show work started by separately installed programs or on other computers, even if they belong to the same team, and it never acts on them.
 - It appears on servers that support it, and the server administrator can turn it off. The readings stay on this computer.
+
+## Team summary in Stats
+
+At the top of **Stats**, **Summary of Bot conversations** says in one or two sentences how many questions are waiting for you and how many jobs were done in the last 7 days.
+
+- The server does the counting, without AI, using only conversations you can open.
+- Questions are only the ones in your own conversations. The number can be lower than in the **Inbox**, which also shows approvals and other requests.
+- A number that could not be read is left out instead of shown as zero.
+
+## Notifications on the computer
+
+The computer tells you when a Bot finishes, fails or is waiting for you, and when someone mentions you. If the window you are using already shows that conversation, there is no notification.
+
+**Clicking a notification** opens the exact place: the message with the mention, the card waiting for approval in the **Inbox**, or the last reply of the job.
+
+- It only works with the same account and team open, and with an app window open. The click never switches account or team.
+- If the request was already answered or expired, the app tells you.
+- If you click several notifications, the last one counts.
+
+## Tips while you wait
+
+When a reply takes more than **10 seconds**, a short line can teach you something about the app. There is one tip per reply. **Close tip** keeps that tip from coming back on this computer. To turn them all off, use **Settings → Appearance → Tips while you wait**.
+
+## If the app closes or a panel fails
+
+- **When you reopen it:** the app goes back to the same conversation in each pane, and to the job that was open. Messages already sent are not sent again. A message you wrote offline is sent when the connection returns.
+- **If a panel does not open:** only that panel shows **This panel could not be displayed.** The rest of the window keeps working. Use **Try again** or **Reload**.
 
 ## Do not disturb
 
@@ -134,8 +195,19 @@ Alongside Kubernetes, Grafana, Linear, GitLab, and databases, Desktop shows chan
 
 - **Voice & Mamute:** dictation, **Live** voice, Berga by voice, and media transcription in [Voice & Mamute](/en/apps/voice).
 - **Skyberga (macOS):** floating bar and Point & Ask screen pins in [Skyberga](/en/apps/skyberga).
-- **Settings:**
-  - **Team:** **General**, **Computers**, **Members**, **Billing**, **Instructions**, **Skills**, **Memories**, **Webhooks**, **Archived**, and **Audit log**.
-  - **My preferences:** **Personal instructions**, **Voice**, and **Sync my setup**.
-  - **Account:** **Profile**, **Signed-in devices**, **Authentication**, and **Vault**.
-  - **This computer:** **Appearance** (Mexerica/Classic style, System/Light/Dark theme, language), **Updates**, **Local exec**, and **Privacy** (crash & usage reports — OFF by default — and **Broadcast mode**).
+- **Shortcuts:** see the full list in [Keyboard shortcuts](/en/apps/shortcuts).
+
+### What is in Settings
+
+Some items only appear when your server offers the feature or when you manage the team. Each item is explained in [Settings](/en/apps/settings).
+
+- **You:** **Profile**, **Appearance**, **Memories and instructions**, **Sync my setup** and **Files and storage**.
+- **Team:** **General**, **Members**, **Projects**, **Billing**, **Skills**, **Archived** and **Audit log**.
+- **Bots:** **Bot settings**.
+- **AI and voice:** **AI for Bots**, **Voice**, **Web research** and **Image creation**.
+- **Computers:** **This computer**, **Device apps**, **Skyberga** and **Computers & AI**.
+- **Connections:** **Webhooks**.
+- **Privacy and security:** **Security**, **Signed-in devices**, **Connected apps**, **Vault**, **Privacy**, **Action approval**, **Automatic approvals** and the [hidden order check](/en/security/hidden-order-check).
+- **Updates**, **Help** and, for whoever runs the server, **Server administration**.
+
+**Appearance** has the theme, the language, **Time format**, **Notices and focus**, **Documents**, **Tips while you wait** and **Enter starts a new line**. **Privacy** has crash and usage reports (off by default) and **Broadcast mode**.

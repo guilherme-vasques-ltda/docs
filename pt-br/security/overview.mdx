@@ -9,16 +9,16 @@ O Mexerica organiza a segurança em camadas claras para que você mantenha contr
 ## Autenticação, 2FA e Passkeys
 
 - **Código por e-mail (OTP):** código de 6 dígitos válido por **10 minutos** (reenvio após 60 s, máx. 5 tentativas, 10/dia por e-mail e 30/hora por IP). Serve tanto para criar conta quanto para entrar.
-- **Google, Apple e OIDC:** criação de conta nova via Google é aceita para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro por código de e-mail e podem vincular Google em **Configurações → Segurança**.
-- **Verificação em duas etapas (2FA TOTP):** aplicativo autenticador de 6 dígitos (30 s) + **10 códigos de recuperação** de uso único.
-- **Passkeys:** até **10 passkeys** por conta nos builds oficiais do Desktop e iOS. **Exigem 2FA (TOTP) ativo primeiro** — funcionam como segundo fator adicional, não como forma de entrar sozinha, sem senha.
-- **Sessões e dispositivos conectados:** tokens expiram após **14 dias ociosos** ou **30 dias no máximo**. Você pode revogar qualquer aparelho ou encerrar todas as outras sessões em **Dispositivos conectados**.
+- **Google, Apple e OIDC:** criação de conta nova via Google é aceita para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro por código de e-mail e podem vincular Google em **Configurações → Privacidade e segurança → Segurança**.
+- **Verificação em duas etapas (2FA TOTP):** aplicativo autenticador de 6 dígitos (30 s) + **10 códigos de recuperação** de uso único. Veja [como ligar](/pt-br/account#ligar-a-verificação-em-duas-etapas).
+- **Passkeys:** até **10 passkeys** por conta, só no app oficial do **Desktop**. No iPhone e no Android ainda não estão disponíveis. **Exigem 2FA (TOTP) ativo primeiro** — funcionam como segundo fator adicional, não como forma de entrar sozinha, sem senha.
+- **Sessões e dispositivos conectados:** tokens expiram após **14 dias ociosos** ou **30 dias no máximo**. Você pode revogar qualquer aparelho ou encerrar todas as outras sessões em **Configurações → Privacidade e segurança → Dispositivos conectados**.
 
 ## Papéis, aprovações e gatilhos seguros
 
-- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Bots, trabalhos, projetos, skills, memórias e gatilhos) e **Leitor** (acompanha conversas e consultas somente leitura).
+- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Bots, trabalhos, projetos, skills, memórias e gatilhos) e **Leitor** (conversa com Bots e faz consultas somente leitura). Veja [o que cada função pode fazer](/pt-br/areas/team#o-que-cada-função-pode-fazer).
 - **Permissões por Bot:** todo Bot novo nasce **sem conexões externas**; você libera cada conector em **Nada**, **Personalizado** ou **Tudo**.
-- **Modo com aprovação (padrão) vs Acesso total:** por padrão, ações sensíveis param e aguardam seu OK na **Caixa de entrada**. Trabalhos delegados pelo Berga nunca herdam Acesso total.
+- **Aprovar automaticamente ou perguntar antes:** você escolhe se os Bots agem sozinhos ou esperam o seu OK. Comandos perigosos, como apagar um disco ou excluir um banco de dados, sempre perguntam. Trabalhos delegados pelo Berga nunca herdam Acesso total. Veja [Aprovação das ações](/pt-br/security/action-approval).
 - **Gatilhos criados por Bots:** nascem sempre **desligados (rascunho)** — um Bot nunca ativa uma automação sozinho.
 
 ## Criptografia ponta a ponta: Cofre, Incógnito e Notas seladas
@@ -58,8 +58,9 @@ Enquanto você segura a tela pelo celular, o bot pausa. Parar uma resposta corta
 
 ## Privacidade, telemetria e exclusão
 
-- **Privacidade (`Configurações → Privacidade`):** **“Enviar relatórios de falhas e dados de uso”**, **desligada por padrão (opt-in)**, e o **Modo apresentação**, que esconde na tela e-mails, endereços IP, chaves, tokens e valores em dinheiro enquanto você compartilha a tela (veja [Desktop](/pt-br/apps/desktop)).
+- **Privacidade (`Configurações → Privacidade e segurança → Privacidade`):** **“Enviar relatórios de falhas e dados de uso”**, **desligada por padrão (opt-in)**, e o **Modo apresentação**, que esconde na tela e-mails, endereços IP, chaves, tokens e valores em dinheiro enquanto você compartilha a tela (veja [Desktop](/pt-br/apps/desktop)).
 - **Exportação:** administradores podem exportar dados da equipe em ZIP (sem credenciais, sessões ativas nem arquivos). Veja a [política de privacidade](https://mexerica.app/privacidade/).
+- **Consentimento de IA no celular:** no iPhone e no Android, você pode parar novos trabalhos de IA por aquele app em **Ajustes → Privacidade → Retirar consentimento de compartilhamento com IA**. Isso não desfaz o que já foi enviado, não para trabalhos agendados nem os de outros aparelhos e apaga os rascunhos não enviados. O Desktop não tem esse botão.
 - **Imagens externas:** o Desktop, o iPhone e o Android não carregam sozinhos as imagens de outros sites nas mensagens. No lugar, aparece um cartão, e a imagem só carrega quando você clica (no Desktop, **Clique para carregar imagem de** seguido do domínio).
 
 ### Dados pessoais nos relatos de erro e de suporte
