@@ -1,0 +1,174 @@
+---
+title: "Les ordinateurs de vos Bots"
+sidebarTitle: "Ordinateurs"
+description: "Connectez un autre ordinateur, voyez ce que les Bots y font, choisissez qui peut l’utiliser et modifiez chacun de ses réglages."
+---
+
+Chaque Bot travaille sur un **ordinateur** : c’est là que se trouvent les fichiers et que les commandes s’exécutent. Cette page explique comment connecter vos ordinateurs et en prendre soin dans l’application Desktop.
+
+- Pour louer un ordinateur dans le cloud, voir [Ordinateurs loués](/fr/bots/rented-computers).
+- Pour choisir l’IA qui tourne sur l’ordinateur, voir [Moteurs et ordinateurs](/fr/bots/runtimes).
+
+## Connecter un autre ordinateur
+
+La méthode est la même sur Mac, Windows et Linux.
+
+<Steps>
+  <Step title="Installez l’application">
+    Sur l’autre ordinateur, téléchargez **Mexerica Desktop** depuis [mexerica.app/download](https://mexerica.app/download).
+  </Step>
+  <Step title="Connectez-vous avec le même compte">
+    Utilisez le même compte Google, Apple ou le même e-mail. L’ordinateur rejoint vos équipes tout seul.
+  </Step>
+  <Step title="Vérifiez">
+    Ouvrez **Paramètres → Ordinateurs et IA**. L’autre ordinateur apparaît dans la liste. Un Bot peut maintenant y tourner.
+  </Step>
+</Steps>
+
+Un ordinateur à vous ne travaille que s’il est allumé et que Mexerica est ouvert.
+
+### Téléphone
+
+Installez l’application sur votre iPhone, iPad ou Android et connectez-vous avec le même compte. Le téléphone suit le travail, répond et approuve. Les Bots ne tournent pas sur les téléphones.
+
+### Serveur Linux ou VPS
+
+Connectez le serveur depuis Desktop, par SSH ou avec une commande. Voir [Connecter un serveur ou un VPS](/fr/bots/connect-server).
+
+Autres façons de garder des Bots au travail quand votre ordinateur est éteint :
+
+- installez Mexerica Desktop sur un second ordinateur qui reste allumé ; ou
+- utilisez un [ordinateur loué](/fr/bots/rented-computers), si votre serveur en propose ; ou
+- si vous savez compiler des programmes, utilisez la commande `agent` de la [ligne de commande (CLI)](/fr/apps/cli).
+
+## Où se trouvent les réglages
+
+- **Paramètres → Cet ordinateur :** le nom de cet ordinateur, ce que les Bots y ont fait, les identifiants pour les intégrations et le déplacement des conversations avec leurs fichiers.
+- **Paramètres → Ordinateurs et IA :** tous les ordinateurs de l’équipe que vous pouvez utiliser, les IA de chacun et la consommation d’IA.
+- **Menu ⋯ de chaque ordinateur → Paramètres… :** les réglages propres à cet ordinateur. Seules les personnes qui le gèrent les voient. S’il est hors ligne, vous voyez les derniers réglages qu’il a transmis et ne pouvez pas les modifier.
+
+Pour renommer un autre ordinateur, utilisez **Renommer** dans son menu **⋯**.
+
+## Ce que le Bot peut faire sans demander
+
+Dans **Paramètres…**, la partie **Ce que le bot peut faire sur cet ordinateur sans te le demander** contient trois options :
+
+- **Voir l’écran**
+- **Ouvrir et utiliser des applications**
+- **Utiliser le terminal**
+
+Elles sont activées au départ sur une nouvelle installation de votre propre ordinateur, et désactivées sur un ordinateur d’équipe. Sur l’ordinateur lui-même, la carte **Liberté de vos bots ici** offre trois autres choix. Ils sont tous détaillés dans [Sécurité et permissions](/fr/security/overview).
+
+Quand un Bot utilise l’ordinateur, cliquez sur **Arrêter les bots** pour les arrêter tous sur cette machine. Ils ne reviennent que lorsque vous cliquez sur **Reprendre**.
+
+## Partager un ordinateur avec votre équipe
+
+<Steps>
+  <Step title="Ouvrez la gestion des accès">
+    Dans **Paramètres → Ordinateurs et IA**, ouvrez le menu **⋯** de l’ordinateur et choisissez **Gérer l’accès…**.
+  </Step>
+  <Step title="Choisissez qui peut l’utiliser">
+    Autorisez toute l’équipe, y compris les futurs arrivants, ou seulement certaines personnes.
+  </Step>
+  <Step title="Choisissez qui le gère">
+    Les gestionnaires peuvent aussi ajouter des IA, renommer l’ordinateur et en autoriser l’usage à d’autres. Seul le propriétaire désigne les gestionnaires.
+  </Step>
+</Steps>
+
+<Warning>
+  Toute personne qui peut utiliser l’ordinateur peut faire lire son contenu par des Bots. Les éléments du [Vault](/fr/areas/vault) partagés avec cet ordinateur sont aussi à leur portée.
+</Warning>
+
+## Démarrage automatique et mises à jour
+
+- **Ouvrir Mexerica à l’ouverture de session :** l’application s’ouvre quand vous ouvrez votre session, et les Bots reviennent donc après un redémarrage. Affiché uniquement sur l’ordinateur lui-même.
+- **Installer les mises à jour automatiquement :** met Mexerica à jour sur cet ordinateur quand rien n’y tourne.
+
+## Éviter que l’ordinateur se fige
+
+- **Protéger contre le manque de mémoire** (activé par défaut) :
+  - au-delà de 80 % de mémoire, il arrête les IA inactives. Elles reviennent au message suivant ;
+  - au-delà de 90 %, il arrête les processus qu’elles ont lancés ;
+  - au-delà de 95 %, il redémarre toutes les IA et interrompt les réponses en cours.
+- **Arrêter aussi tous les conteneurs Docker au-delà de 90 % :** facultatif. Cela inclut les conteneurs que vous avez lancés vous-même.
+- **Retenir les nouvelles conversations quand la mémoire est élevée** (activé par défaut, à 90 %) : au-delà de la limite, rien de nouveau ne démarre. Ce qui tourne déjà continue. Choisissez entre 70 % et 95 % dans **Limite de mémoire**.
+
+Quand un message est retenu, choisissez **Attendre et envoyer** ou **Choisir une autre machine**. Si vous attendez, il part tout seul dès que la mémoire se libère.
+
+Si le disque se remplit, l’ordinateur peut afficher un avis avec **Vider les caches**. Cela supprime les caches de paquets et de compilation, comme ceux de Go, pnpm, pip et Docker. Les fichiers de travail, les connexions aux comptes, ainsi que les images et volumes Docker sont conservés. Les prochaines installations seront plus longues.
+
+## Garder votre Mac éveillé
+
+Sur Mac uniquement, sous **Empêcher la mise en veille du Mac** :
+
+- **Désactivé** (par défaut)
+- **Pendant que des travaux locaux s’exécutent**
+- **Tant que vous êtes connecté à Mexerica**
+
+Avec les deux derniers choix, vous pouvez aussi activer **Uniquement sur secteur** et **Garder l’écran allumé**. L’application doit rester ouverte. Fermer le capot ou choisir Suspendre l’activité met quand même le Mac en veille.
+
+## Terminal et ports
+
+Ces réglages n’apparaissent que sur l’ordinateur lui-même :
+
+- **Ouvrir les liens du terminal dans la conversation** (Mac et Linux, activé par défaut) : une page ouverte par une commande s’affiche comme un onglet du navigateur de la conversation. Un changement s’applique aux prochains terminaux ouverts.
+- **Utiliser la clé d’IA de votre terminal :** désactivé tant que vous n’avez pas dit oui. Voir [comment ça marche](/fr/bots/runtimes).
+- **Dossier de l’espace de travail :** ouvre le dossier où Mexerica conserve le travail des Bots.
+- **Ports locaux :** montre les programmes qui attendent des connexions sur cet ordinateur. La liste s’actualise toutes les 10 secondes. Pour les processus qui le permettent, utilisez **Suspendre** ou **Arrêter le processus**.
+
+## Identifiants pour les intégrations
+
+Laissez un Bot utiliser un service externe sans lui remettre la clé. Cela fonctionne uniquement sur Desktop, sur un ordinateur qui vous appartient.
+
+<Steps>
+  <Step title="Ajoutez l’identifiant">
+    Dans **Paramètres → Cet ordinateur**, sur la carte **Identifiants pour les intégrations**, cliquez sur **Ajouter un identifiant**.
+  </Step>
+  <Step title="Remplissez-le">
+    - **Nom :** majuscules, chiffres et `_`, comme `BILLING_API`.
+    - **Clé :** la clé du service. Elle n’est plus jamais affichée.
+    - **Adresse :** une seule adresse `https://`. Elle seule reçoit la clé.
+    - **Chemin :** seuls les chemins commençant par celui-ci sont autorisés.
+    - **Méthodes autorisées :** par exemple, GET pour lire et POST pour envoyer.
+    - **Comment la clé est envoyée :** selon ce qu’indique la documentation du service.
+  </Step>
+  <Step title="Demandez au Bot">
+    Donnez le nom de l’identifiant dans la conversation. Le Bot demande l’appel et Mexerica utilise la clé pour le faire.
+  </Step>
+</Steps>
+
+- Utilisez **Remplacer la clé** ou **Retirer** à tout moment. Le changement s’applique à l’appel suivant.
+- Si la réponse du service contient la clé sous une forme que Mexerica reconnaît, la réponse est refusée. Les formes non reconnues ne sont pas couvertes.
+- Les identifiants sont liés au compte et au serveur auxquels vous êtes connecté. Si vous en changez, ajoutez-les de nouveau.
+- Le journal ne garde que le nom, la méthode, le résultat et la taille de chaque appel.
+- Cela ne fonctionne pas avec les programmes qui lisent uniquement une clé dans un fichier ou une variable d’environnement.
+
+Le [Vault](/fr/areas/vault) est autre chose et n’alimente pas cette carte.
+
+## Déplacer une conversation avec ses fichiers
+
+Quand vous déplacez vers un autre ordinateur une conversation **sans projet**, ses fichiers peuvent la suivre. Desktop indique combien de fichiers partent et leur taille avant que vous confirmiez.
+
+- **Déplacer avec les fichiers :** jusqu’à **500 fichiers** et **200 Mo**, avec **25 Mo** maximum chacun.
+- **Déplacer sans fichiers :** proposé quand une limite est dépassée, que l’autre ordinateur doit mettre l’application à jour ou que l’option est désactivée.
+
+Les fichiers finissent d’être transférés en arrière-plan. Si certains n’arrivent pas, un message le signale et peut proposer **Réessayer**. La conversation ne revient pas toute seule en arrière.
+
+Pour ne jamais emporter les fichiers, désactivez **Emporter les fichiers de la conversation lors du déplacement** dans **Paramètres → Cet ordinateur**. L’option est activée par défaut. Une conversation dans un projet emporte son dossier de projet, comme toujours.
+
+## Voir l’écran
+
+Dans le menu **⋯**, choisissez **Ouvrir le bureau** quand l’option est présente. Cliquez sur **Prendre le contrôle** pour utiliser vous-même l’ordinateur. Un Mac peut demander une fois d’accepter les connexions réseau.
+
+## Voir la consommation d’IA
+
+Dans **Paramètres → Ordinateurs et IA**, la partie **AI usage** montre ce que les IA de l’équipe ont lu et écrit.
+
+- Regroupez par modèle, membre, IA, ordinateur, Bot, travail, déclencheur, source ou résultat.
+- Comparez avec la période précédente et filtrez comme vous voulez.
+- Le coût est une estimation aux tarifs publics, pas une facture. Les modèles sans prix connu sont exclus.
+- L’option de l’[avis d’utilisation inhabituelle](/fr/bots/unusual-use) s’y trouve aussi.
+
+## Retirer un ordinateur
+
+Dans le menu **⋯**, choisissez **Retirer l’ordinateur**. Les travaux qui s’y trouvent s’arrêtent, mais l’historique reste. Ouvrir Mexerica sur cet ordinateur le remet dans la liste. S’il a été perdu ou volé, terminez aussi sa session dans **Paramètres → Appareils connectés**.

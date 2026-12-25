@@ -1,0 +1,102 @@
+---
+title: "Bots externos"
+sidebarTitle: "Bots externos"
+description: "Charlá con Grok Bot, Muse, Dots, tus Capitanes de Capy y Devin desde un chat privado en Mexerica, mientras siguen corriendo en su propio servicio."
+---
+
+Un **Bot externo** sigue corriendo en su propio servicio, con tu propia cuenta ahí. Mexerica solo lleva la conversación: escribís en un chat privado en Mexerica y la respuesta vuelve al mismo chat. Solo texto.
+
+Se empieza desde **Bots → +**. Cada opción aparece solo cuando tu servidor de Mexerica la ofrece.
+
+<Note>
+Los chats externos (Grok, Muse, Dots, Capy y Devin) cuentan juntos: hasta 12 por persona. Cada uno se renueva solo mientras se usa y termina después de 30 días sin uso.
+</Note>
+
+**Dónde funciona:** se conecta desde Desktop.
+
+## Grok Bot
+
+Grok Bot necesita un plan pago de Grok (también sirve una prueba gratis).
+
+<Steps>
+  <Step title="Abrí la conexión">
+    Hacé clic en **Bots → + → Conectar Bot externo**. Se abre un chat privado llamado "Grok" (después "Grok 2"…) en la página **Conexión con Grok**.
+  </Step>
+  <Step title="Agregá el conector en Grok">
+    Abrí Grok (**Abrir Grok acá** o **Abrir en el navegador**), andá a **Connect apps → Add a custom connector**, ponele "Mexerica", elegí **Remote HTTPS** y pegá la dirección (**Copiar dirección**). En **Headers**, escribí `Authorization` y pegá el valor (**Copiar valor**). El valor se muestra solo justo después de conectar.
+  </Step>
+  <Step title="Dejá que Mexerica despierte a Grok (activado por defecto)">
+    Hacé clic en **Copiar mensaje para Grok** y pegalo en tu chat con Grok. Le explica a Grok qué puede hacer (leer y responder tus mensajes de Mexerica; para lo demás necesita tu OK) y le pide crear una rutina llamada "Mexerica" con un disparador por webhook. Pegá la dirección y la clave del webhook de la sección **Webhook** de la rutina y hacé clic en **Guardar rutina**.
+  </Step>
+</Steps>
+
+Desde entonces, cuando escribís, Mexerica avisa a la rutina. El aviso no lleva el contenido del mensaje: Grok busca el mensaje por el conector y responde en el chat. La clave se guarda cifrada, nunca vuelve a la app y se borra al desconectar. Solo se aceptan direcciones del propio sitio de Grok.
+
+- **Avisar a Grok cuando yo escriba** apaga el aviso. **Probar ahora** manda un aviso. **Cambiar rutina** permite pegar una dirección y una clave nuevas.
+- Si Grok no viene, Mexerica vuelve a avisar algunas veces dentro de la media hora del mensaje (como máximo 20 avisos por hora por conexión). **¿Grok dijo que no o no responde?** lista qué revisar.
+- Sin la rutina, Grok responde solo cuando se lo pedís ahí: "revisá mis mensajes en Mexerica".
+- Cada mensaje espera a Grok hasta 30 minutos, y pueden esperar hasta 40 mensajes a la vez.
+
+## Muse
+
+A Muse no hay forma de avisarle, así que pasa solo cada 15 minutos. Las respuestas tardan un rato.
+
+<Steps>
+  <Step title="Abrí la conexión">
+    Hacé clic en **Bots → + → Conectar Muse**. Se abre un chat privado llamado "Muse" (después "Muse 2"…) en la página de conexión con Muse.
+  </Step>
+  <Step title="Agregá el conector en Muse">
+    En Muse, agregá un conector llamado "Mexerica" con la dirección (**Copiar dirección**). En **Headers**, agregá `Authorization` con el valor (**Copiar valor**, que se muestra solo justo después de conectar).
+  </Step>
+  <Step title="Pedile a Muse que pase">
+    Hacé clic en **Copiar mensaje para Muse** y pegalo en tu chat con Muse. Le pide que pase cada 15 minutos, busque tus mensajes y responda en el chat.
+  </Step>
+</Steps>
+
+El estado muestra cada cuánto pasa Muse y cuándo fue la última vez, por ejemplo "Muse pasó hace 5 min".
+
+En servidores más nuevos, Muse usa solo una **dirección privada**, sin encabezado. Funciona como una contraseña: pegala solo en Muse. Si se filtra, hacé clic en **Generar nueva dirección**; la anterior deja de funcionar enseguida.
+
+## Dots (ChatGPT)
+
+Dots corre en ChatGPT y pasa a horas fijas: por defecto, cada hora de 9 a 17 (hora de Brasilia), todos los días. Un mensaje fuera de ese horario se responde en la siguiente pasada.
+
+Para conectarlo, hacé clic en **Bots → + → Conectar Dots (ChatGPT)** y seguí los pasos de la página de conexión con Dots. Hacelo en una computadora: la app de ChatGPT del teléfono no puede agregar plugins. Los pasos completos están en [Canales](/es-ar/integrations/channels).
+
+- **Cambiar los horarios:** en la página de conexión, configurá **Horarios de paso** y hacé clic en **Guardar horarios**. Después copiá el mensaje de nuevo y pegáselo a Dots.
+- **Si no pasa:** el estado dice, por ejemplo, "Dots no pasó a las 14:00". En ChatGPT, pedile que pase ahora por Mexerica.
+- **Dirección privada:** funciona como una contraseña. Pegala solo en ChatGPT y usá **Generar nueva dirección** si alguien la vio.
+
+## Capitanes de Capy y Devin
+
+Charlá con tus Capitanes de Capy o con Devin. Mexerica manda lo que escribís por la API oficial con tu clave y trae las respuestas.
+
+<Steps>
+  <Step title="Pegá tu clave">
+    Hacé clic en **Bots → + → Charlar con un Capitán de Capy** (o **Charlar con Devin**). La primera vez, pegá tu clave. En Capy está en **Settings › API**. En Devin está en **Settings › API keys**, junto con tu organización (empieza con `org-`). **Probar y guardar** verifica la clave antes de guardarla.
+  </Step>
+  <Step title="Elegí con quién hablar">
+    Capy lista tus Capitanes (los archivados quedan afuera). **Empezar chat** abre un chat privado con el nombre del Capitán. Si ya existe un chat con ese Capitán, **Abrir chat** te lleva a él. Cada chat con Devin es una sesión nueva de Devin.
+  </Step>
+</Steps>
+
+- Todos los chats de Capitanes quedan juntos en una sola fila **Capy** de la lista.
+- Solo se trae lo que viene después de tu primer mensaje en ese chat: el historial anterior del Capitán queda en Capy, sea lo largo que sea. Las respuestas largas se cortan en 8.000 caracteres.
+- La clave se guarda cifrada en el servidor de Mexerica, nunca vuelve a la app ni a los Bots y se borra al desconectar.
+
+### Capitanes de Capy en la barra lateral
+
+En servidores compatibles, la barra lateral tiene un grupo **Capitanes de Capy**. Hacé clic en **Gestionar**, conectá tu clave y elegí hasta 10 Capitanes.
+
+- **Abrís la conversación original de Capy:** leés los mensajes anteriores y enviás hasta 4.000 caracteres. Todas las personas con acceso en Capy también leen lo que mandás.
+- **En cola** quiere decir que Capy aceptó el mensaje. Todavía no es una respuesta.
+- **Trabajos:** desplegá un Capitán para ver sus trabajos activos y sus subagentes.
+- La elección dura hasta que cerrás la app o cambiás de conexión. El uso puede gastar créditos de tu cuenta de Capy.
+
+## Estado y desconexión
+
+El estado arriba de cada chat dice cómo está la conexión. Hacé clic en él para volver a abrir la página de conexión.
+
+- **Desconectar** en la página de un chat frena ese chat. En Grok y Muse, quitá también el conector (y la rutina de Grok) en su servicio. En Dots, quitá el plugin en ChatGPT.
+- **Qué prueba el estado:** "Aviso aceptado" solo dice que Grok recibió el aviso. "Buscó tu mensaje" dice que el Bot tomó el texto. Solo "Respuesta guardada" confirma que llegó la respuesta.
+- **Desconectar Capy** (o Devin) en el diálogo de **+** borra tu clave y frena todos esos chats. Las conversaciones quedan en Capy o Devin. Borrá la clave ahí también si no la usás más.

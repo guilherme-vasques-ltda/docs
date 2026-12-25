@@ -7,7 +7,9 @@ description: "Wybierz, gdzie działa Bot (Twój komputer, własny serwer lub Box
 W Mexerica **komputer** i **silnik** to dwie różne rzeczy:
 
 - **Komputer** to maszyna, na której leżą pliki i wykonywane są polecenia: Twój Mac, komputer z Windowsem lub Linuksem, własny serwer albo **Box** w chmurze.
-- **Silnik** to narzędzie AI zainstalowane na tej maszynie (Claude Code, Codex i inne), które wykonuje tury Bota. W aplikacji widać je jako **Silnik dla tego bota** oraz w sekcji **Silniki**.
+- **Silnik** to narzędzie AI zainstalowane na tej maszynie (Claude Code, Codex i inne), które wykonuje tury Bota. W aplikacji widać je jako **Silnik dla tego bota**, w sekcji **Silniki** lub po prostu jako **AI**.
+
+Jak podłączać, udostępniać i obsługiwać maszyny, opisują [Komputery dla Twoich Botów](/pl/bots/computers) i [Wynajmowane komputery](/pl/bots/rented-computers). Aby Bot używał Twojego Kalendarza lub Notatek, zobacz [Aplikacje na urządzeniu](/pl/apps/device-apps).
 
 ## Obsługiwane silniki
 
@@ -17,12 +19,21 @@ Mexerica korzysta z adapterów działających na koncie lub poświadczeniach, kt
 | :--- | :--- |
 | **Claude Code** | Działa przez adapter ACP na Twoim własnym koncie Claude. |
 | **Codex** | Działa przez adapter ACP na Twoim własnym koncie ChatGPT/OpenAI. |
-| **OpenCode** | Obsługiwany lokalnie lub w oficjalnych obrazach. |
-| **Grok Build** | Obsługiwany lokalnie lub w oficjalnych obrazach. |
-| **Antigravity** | Obsługiwany lokalnie lub w oficjalnych obrazach. |
-| **Hermes** | Dostępny w oficjalnych obrazach projektu. |
+| **OpenCode**, **Grok Build**, **Antigravity**, **DeepSeek Harness** i **Hermes Agent** | Działają na Twoim komputerze lub w oficjalnych obrazach. |
+| **Pi** | Działa na Twoim komputerze. |
+| **Cursor**, **CodeBuddy** i **MiniMax Code** | Działają na Macu i Linuksie. Niedostępne w Windows. |
+| **Custom ACP** | Dla programistów: podłącza inny program zgodny z ACP, na Macu i Linuksie. |
 
 W rozmowie wybierasz **model** i **wysiłek** oferowane przez aktywny silnik. W **Połącz swoją AI** łączysz dostawców własnym kluczem; ten sam dostawca może mieć kilka numerowanych profili, a bezczynny Bot może zmieniać profile bez utraty historii rozmowy.
+
+### Vercel Token Pass
+
+Jeśli masz subskrypcję **Vercel Token Pass**, połącz kartę **Vercel AI Gateway** jednym kluczem. W wyborze modelu w aplikacji na komputer modele wliczone w pakiet są na początku, w grupie **Vercel Token Pass**; pełny katalog jest tuż poniżej. Aby znaleźć grupę, wyszukaj „token pass”.
+
+- Grupa tylko filtruje to, co widać, a nie to, za co się płaci. Ze zwykłym kluczem model spoza pakietu zużywa Twoje płatne kredyty Vercel.
+- Aby nigdy nie wydawać dodatkowych kredytów, utwórz w Vercel klucz z opcją **Restrict to Token Pass only**. **Przetestuj klucz** akceptuje taki klucz, który działa tylko z modelami z pakietu.
+- Zobacz [dokumentację Vercel](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
+
 
 ### Domyślny model dla nowych Botów
 
@@ -32,11 +43,35 @@ Pod listą w **Połącz swoją AI** blok **Domyślny model dla nowych Botów** u
 - Tylko administrator zespołu może to zmienić; pozostali członkowie widzą wybraną wartość.
 - Ustawienie domyślne stosuje się przy tworzeniu nowego Bota na tym połączeniu. Potem zmieniasz model w rozmowie jak zwykle.
 
+## Automatyczne przełączanie połączeń
+
+Kolejność połączeń w **Sztuczna inteligencja dla Botów** ustala kolejność, w jakiej zespół próbuje kolejnego połączenia po awarii.
+
+W Desktop administrator może skonfigurować **Równoważne modele AI**: wybrać po jednym modelu na połączenie (od dwóch do dwunastu modeli) i zapisać. Gdy rozmowa używa modelu z grupy, automatyczne przełączenie wybiera tylko inny model z tej grupy, w zwykłej kolejności zespołu. Jeśli żaden nie jest dostępny, rozmowa pozostaje na obecnym modelu.
+
+- Ręczne wybory i rozmowy używające modelu spoza grupy nie zmieniają się.
+- Ustawienie jest początkowo włączone. Bez grupy lub przy wyłączonym przełączniku obowiązuje zwykła kolejność.
+- Uczestniczą tylko połączenia obsługujące automatyczne przełączanie.
+- Starsze serwery nie pokazują tego ustawienia. Odliczanie i automatyczny powrót do pierwszego modelu nie są jeszcze dostępne.
+
 ## Klucz wklejony u niewłaściwego dostawcy
 
 Jeśli wkleisz klucz, który wyraźnie należy do innej firmy (na przykład klucz Anthropic w polu OpenAI), Desktop mówi, z której firmy wygląda na klucz, i trzyma **Połącz** (albo **Zaloguj się**) wyłączone, dopóki nie wkleisz właściwego klucza lub nie wybierzesz dostawcy tej firmy. Klucz nigdy nie jest wysyłany, a ostrzeżenie nigdy nie pokazuje żadnej jego części.
 
 Bramy, takie jak OpenRouter, **Twój własny adres**, oraz klucze w formacie, którego Desktop nie rozpoznaje, nigdy nie są blokowane. Działa to w **Połącz swoją AI** oraz przy logowaniu kluczem API dla Claude Code i Codex.
+
+## Użyj klucza AI z terminala
+
+**Gdzie działa:** tylko na Desktop (Mac, Windows i Linux), na samym komputerze i z aktualnym serwerem.
+
+Terminal na tym komputerze może już mieć klucz AI dla **Claude Code**, **Codex** lub **Pi**. Jeśli dla tego programu nic nie jest połączone w Mexerica, Desktop zapyta raz, czy Twoje Boty mogą używać tego klucza. Wybierz **Użyj mojego klucza** lub **Nie używaj**.
+
+- **Kiedy jest używany:** tylko w Twoich własnych wiadomościach i w automatyzacjach, które utworzysz. Koszt obciąża Twoje konto w tej AI.
+- **Kiedy nie jest używany:** w wiadomościach innych osób, nawet w grupie z Twoim Botem lub na komputerze, który udostępniasz.
+- **Gdzie zostaje:** tylko na tym komputerze. Jeśli zmienisz klucz w terminalu, nowy zadziała przy następnym uruchomieniu programu.
+- **Co ma pierwszeństwo:** zawsze to, co połączysz w Mexerica.
+- **Aby zmienić zdanie:** w ustawieniach tego komputera włącz lub wyłącz **Używaj klucza AI z terminala**.
+- **Czego to nie obejmuje:** dostępu przez Amazon Bedrock, Google Vertex AI ani Microsoft Foundry.
 
 ## Oficjalne obrazy serwerowe
 
@@ -51,14 +86,27 @@ Publikowane warianty obejmują `claude-code`, `codex`, `grok`, `antigravity`, `o
 ## Komputer lokalny, własny serwer i Box
 
 - **Komputer lokalny:** świetny do pracy w repozytoriach, które już masz na maszynie. Gdy komputer zaśnie lub się wyłączy, tura wstrzymuje się do jego powrotu.
-- **Własny serwer:** utrzymuje silnik dostępny przez całą dobę dla długich zadań, zaplanowanych automatyzacji i kontroli z telefonu.
-- **Box:** komputer Linux w chmurze z własnym pulpitem, który uruchamia Boty i zadania 24 godziny na dobę, gdy Twój laptop jest zamknięty. Każdy Box współdzieli pulpit z osobami mającymi do niego dostęp; wstrzymany Box nie zużywa zasobów zespołu.
+- **Stale włączony komputer:** utrzymuje silnik dostępny przez całą dobę dla długich zleceń, zaplanowanych automatyzacji i kontroli z telefonu. Zobacz [Połącz serwer lub VPS](/pl/bots/connect-server).
+- **Box:** komputer Linux w chmurze z własnym pulpitem, który uruchamia Boty i zlecenia 24 godziny na dobę, gdy Twój laptop jest zamknięty. Każdy Box współdzieli pulpit z osobami mającymi do niego dostęp; wstrzymany Box nie zużywa zasobów zespołu.
+- **Nieaktywne rozmowy zasypiają:** po 30 minutach bez aktywności program AI rozmowy zatrzymuje się i zwalnia pamięć komputera lub serwera. Twoja następna wiadomość budzi ją z tą samą historią; ta pierwsza odpowiedź może potrwać kilka sekund dłużej. Rozmowa, która odpowiada, czeka na zgodę lub pracuje w tle, nie zasypia, a harmonogramy Bota działają dalej. Dotyczy to rozmów ze wszystkich aplikacji, z wyjątkiem AI wbudowanej w Desktop i działającej na samym iPhonie. Osoba prowadząca serwer może to wyłączyć.
+
+## Co Boty robią w Twoich aplikacjach (Mac i Windows)
+
+Gdy opcja **Otwieraj i korzystaj z aplikacji** jest włączona, Twoje Boty otwierają aplikacje, klikają, piszą, używają skrótów, wypełniają arkusze i zapisują pliki na Twoim komputerze. Potrzebna jest aktualna aplikacja Desktop; starsza tylko odczytuje ekran.
+
+- **Włączanie i wyłączanie:** opcja jest w Mexerica, w ustawieniach tego komputera. W nowej instalacji na Twoim własnym komputerze jest od początku włączona.
+- **Jedno okno naraz:** każde działanie wskazuje jedno okno. Jeśli aplikacja nie może go potwierdzić, nic nie zostaje wysłane.
+- **Częściowo zasłonięte okno:** jeśli Bot widzi tylko część okna, Mexerica sprawdza całe okno przed kliknięciem lub przeciągnięciem. Jeśli nadal nie może sprawdzić celu, działanie się zatrzymuje.
+- **W przeglądarce:** Boty przełączają karty i przewijają stronę. Do pracy na samej stronie używają rozszerzenia Mexerica do Chrome albo przeglądarki w rozmowie.
+- **Co zostaje dla Ciebie:** pola haseł, skarbca i płatności, przyciski zakupu i płatności, które aplikacja rozpoznaje, oraz ustawienia systemu.
+- **Terminale i edytory kodu:** Boty w nich nie piszą. Polecenia przechodzą tylko przez **Skorzystaj z terminala**.
+- **Zapytaj przed każdą aplikacją:** w nowej instalacji jest na początku wyłączone, więc Twoje własne Boty w rozmowie, w której jesteś, używają aplikacji bez osobnej karty dla każdej. Boty innych osób i automatyzacje zawsze pytają.
 
 ## Przenoszenie między komputerami lub silnikami
 
 Możesz przenieść rozmowę z jednego komputera lub silnika na inny. Historia rozmowy przenosi się razem z nią; pliki w katalogu roboczym starej maszyny mogą tam pozostać.
 
-Gdy silnik wyczerpie limit, jest offline lub tura się nie powiedzie, jego rozmowy mogą przejść na alternatywny silnik wybrany w ustawieniach, a potem na jego zapasowy. Historia zawsze się przenosi; pliki w katalogu roboczym zostają tam, gdzie były.
+Gdy silnik wyczerpie limit, jest offline lub tura się nie powiedzie, jego rozmowy mogą przejść na silnik wybrany w polu zapasowym w szczegółach AI, w **Ustawienia → Computers & AI**, a potem na jego własny zapasowy. Historia zawsze się przenosi; pliki w katalogu roboczym zostają tam, gdzie były.
 
 <Tip>
   Jeśli zespół nie ma podłączonego żadnego komputera podczas tworzenia Bota, aplikacja podpowie, aby najpierw podłączyć działający silnik.

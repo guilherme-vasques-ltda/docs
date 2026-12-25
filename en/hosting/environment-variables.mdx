@@ -1,0 +1,450 @@
+---
+title: "Environment variables"
+sidebarTitle: "Environment variables"
+description: "Look up the environment variables of a Mexerica server: what each one turns on, its default and what it needs."
+---
+
+This page lists the variables that whoever runs their own server may need. They go in the installation's `.env`. Start with the [self-hosting](/en/hosting/self-host) guide and come back here to turn on or adjust a feature.
+
+## How to change a variable
+
+With Docker Compose:
+
+1. Edit the `.env` in the `deploy/compose` folder.
+2. Apply it with `docker compose up -d backend`.
+3. Check the value that reached the backend:
+
+   ```sh
+   docker compose exec -T backend printenv MEXERICA_REACTIONS
+   ```
+
+On Kubernetes, use `backend.extraEnv` in the values file and run `helm upgrade`. On Railway, add the variable to the `backend` service.
+
+<Warning>
+  With Compose, a variable reaches the backend only if it is in the service's `environment` block. The ones marked with † are not in the repository's recipes. To use one of them, add the line in a Compose file of your own, as below.
+</Warning>
+
+```yaml
+services:
+  backend:
+    environment:
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+```
+
+The `deploy/compose` base passes few variables on. The features on this page reach the backend through the production recipe, in `deploy/mexerica`.
+
+## How to read the tables
+
+- **On** and **off** are the default value. To change it, use `true` or `false`.
+- A dash (—) means the variable is empty by default.
+- `MEXERICA_` names also accept their old name, starting with `NUPHOS_`. If both exist, the new one is used.
+- Never commit the `.env`.
+
+## Docker Compose only
+
+The Compose files read these variables, not the backend.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `S3_ACCESS_KEY`<br />`S3_SECRET_KEY` | Generated | User and password of the stack's storage (RustFS). `init-env.sh` generates both. |
+| `BACKEND_PORT` | `3000` | The backend's port on the machine, on `127.0.0.1` only. |
+| `RUSTFS_PORT` | `9000` | The storage's port on the machine, on `127.0.0.1` only. |
+| `RUSTFS_PUBLIC_URL` | — | The storage address that Desktop, the apps and the engine can reach. Without it, uploads and downloads answer 503. |
+| `RUNTIME_TAG` | `0.1.98-claude-code` | The engine image version. |
+| `MEXERICA_JOIN_TOKEN` | — | The engine's token to join the team. Keep it in `.env` after the first join. |
+| `ARQUIVOS_S3_ENDPOINT`<br />`ARQUIVOS_S3_CHAVE_ID`<br />`ARQUIVOS_S3_CHAVE_SECRETA` | — | In the production recipe, send transfers and skills to outside storage, such as Cloudflare R2. |
+| `ARQUIVOS_TRANSFERENCIAS_BUCKET` | `nuphos-file-transfers` | Transfers bucket in the production recipe. |
+| `ARQUIVOS_SKILLS_BUCKET` | `nuphos-skills` | Skills bucket in the production recipe. |
+| `COMPOSE_PROJECT_NAME` | `mexerica-local` | Use `nuphos-local` on a server installed before the name change. |
+
+## Basics
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MONGODB_URI` | Set by the stack | MongoDB address. It must be a replica set. |
+| `MONGODB_DB` | `atlas` | Database name. The Compose stack uses `nuphos`. |
+| `PORT` | `3000` | Port the backend listens on. |
+| `MEXERICA_LISTEN_HOST` † | Every interface | Address the backend listens on, such as `127.0.0.1`. |
+| `NODE_ENV` | `development` | Use `production` on a real server. The production recipe already sets it. |
+| `MEXERICA_PUBLIC_BACKEND_URL` | — | The backend's public address, such as `https://api.example.com`. Engines outside the server's network use it. Required in the production recipe. |
+| `MEXERICA_BACKEND_URL` | — | The backend's internal address for engines on the same network. |
+| `MEXERICA_AUTH_BASE_URL` | `http://localhost:3000` | Public address used for sign-in and OAuth callbacks. The production recipe copies the public address. |
+| `CLIENT_IP_SOURCE` | `socket` | Where the visitor's IP comes from: `socket`, `cloudflare` or `forwarded:<N>`. An unknown value stops the backend from starting. |
+| `ATLAS_ADMIN_TEAM_ID` | — | The team whose members can access the server's administration. Empty, nobody can. |
+| `MEXERICA_CLI_INSTALL_URL` | — | Address of the CLI installer, on `mexerica.app`. With `https://download.mexerica.app/cli/install.sh`, the server offers one command that installs the CLI and joins the machine. |
+| `MEXERICA_BILLING_URL` † | — | Billing service Desktop opens. Leave it empty on your own server. |
+
+## Redis
+
+Without Redis, schedules, background queues and journal sealing are off, and the backend runs with a single replica.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `ATLAS_REDIS_ENABLED` | Off | Turns Redis on. The production recipe already does. |
+| `ATLAS_REDIS_SENTINELS` | — | Sentinel addresses, such as `redis-sentinel:26379`. |
+| `ATLAS_REDIS_MASTER` | `mymaster` | Name of the main server in Sentinel. The recipe uses `mexerica`. |
+| `REDIS_PASSWORD` | — | Redis password. Required in the production recipe. |
+
+## Sign-in
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_JWT_SECRET` | Generated | Secret that signs access tokens. Keep the same value. |
+| `RESEND_API_KEY`<br />`MEXERICA_EMAIL_FROM` | — | Resend key and verified sender. Both are needed to send codes by email. |
+| `GOOGLE_OAUTH_CLIENT_ID`<br />`GOOGLE_OAUTH_CLIENT_SECRET` | — | Sign in with Google. Callback: `/auth/social/google/callback`. |
+| `APPLE_OAUTH_CLIENT_ID`<br />`APPLE_OAUTH_TEAM_ID`<br />`APPLE_OAUTH_KEY_ID`<br />`APPLE_OAUTH_PRIVATE_KEY` | — | Sign in with Apple: Services ID, team, key id and P8 key. |
+| `OIDC_ISSUER` †<br />`OIDC_CLIENT_ID` †<br />`OIDC_CLIENT_SECRET` † | — | Single sign-on with OpenID Connect. All three are needed. Callback: `/auth/social/oidc/callback`. |
+| `OIDC_DISPLAY_NAME` † | `SSO` | Name on the single sign-on button. |
+| `WEBAUTHN_RP_ID` †<br />`WEBAUTHN_ORIGINS` † | — | Domain of the passkeys, and the addresses allowed to use them, separated by commas. |
+| `MEXERICA_AUTHENTICATOR_ICON_URL` | — | Image an authenticator app may show for the account. |
+
+## Encryption keys
+
+Each key has 32 bytes, in hex or base64. Generate one with `openssl rand -hex 32` and keep a copy in a password manager. If you lose or change a key without the rotation steps, what it protects becomes unreadable.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `LINODE_BYOK_ENCRYPTION_KEY` | — | General key for connector credentials. Used when a connector's own key is empty. |
+| `CLOUDFLARE_BYOK_ENCRYPTION_KEY` † | — | Second choice, after the general key. |
+| `LINEAR_TOKEN_ENCRYPTION_KEY` | — | Protects Linear connections, voice keys, email passwords and coding connections. |
+| `GITHUB_TOKEN_ENCRYPTION_KEY` | — | Protects each person's GitHub access. |
+| `MEXERICA_WEBHOOK_ENCRYPTION_KEY` | — | Protects the headers and secrets of outgoing webhooks. Without a key, saving a webhook with a header answers 503. |
+| `MEXERICA_BOT_STORAGE_ENCRYPTION_KEY` | — | Protects the keys of each person's own storage. |
+| `MEXERICA_OFFICIAL_MCP_ENCRYPTION_KEY` | — | Protects official connector access. Without it, they are not offered. |
+| `MEXERICA_GOOGLE_CALENDAR_ENCRYPTION_KEY` | — | Protects Google Calendar access and calendar links. |
+| `DATABASE_CREDENTIAL_ENCRYPTION_KEY` † | — | Protects database credentials. No other key is used in its place. |
+| `CUSTOM_MCP_BYOK_ENCRYPTION_KEY` † | — | Protects the headers of your own connectors (MCP). Empty, the general key is used. |
+
+## Files and Drive
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_BOT_STORAGE` | Off | Turns Bot files on. |
+| `MEXERICA_BOT_STORAGE_SHARED` | Off | Also turns on group and team spaces. |
+| `MEXERICA_BOT_STORAGE_DIR` | `~/.mexerica/storage` | Folder for the files on the server's disk. The recipe uses `/data/bot-storage`. |
+| `MEXERICA_BOT_STORAGE_MAX_FILE_MB` † | `100` | Largest size of each file, in MiB, from 1 to 5,120. |
+| `MEXERICA_BOT_STORAGE_TRASH_DAYS` † | `30` | Days in the trash, from 1 to 365. |
+| `MEXERICA_BOT_STORAGE_CONCURRENT_UPLOADS` † | `4` | Uploads received at once on the server's disk. |
+| `MEXERICA_BOT_STORAGE_S3` | Off | Lets each person connect [their own storage](/en/storage/overview). Needs the file encryption key. |
+| `MEXERICA_BOT_STORAGE_S3_ENDPOINTS` | — | Other S3 servers allowed, such as MinIO, separated by commas. |
+| `MEXERICA_BOT_STORAGE_MANAGED` | Off | Uses a bucket of the server for people who have not connected their own. |
+| `MEXERICA_BOT_STORAGE_MANAGED_ENDPOINT` †<br />`MEXERICA_BOT_STORAGE_MANAGED_BUCKET` †<br />`MEXERICA_BOT_STORAGE_MANAGED_ACCESS_KEY_ID` †<br />`MEXERICA_BOT_STORAGE_MANAGED_SECRET_ACCESS_KEY` † | — | That bucket's address, name and keys. |
+| `MEXERICA_BOT_STORAGE_MANAGED_REGION` † | `auto` | That bucket's region. |
+| `MEXERICA_BOT_STORAGE_FREE_MB` | 1,024 in the server's bucket; no limit on disk | Space for each person, in MiB. |
+| `MEXERICA_BOT_STORAGE_ALERT_GB` † | — | Warns in the server logs when the total goes over this value. |
+| `MEXERICA_BOT_STORAGE_DEVICE` | Off | Lets a Bot's private files stay on its owner's computer. |
+| `MEXERICA_DRIVE_SERVER_DISK` | Off | Keeps Drive documents on the server's disk. This is the simplest way on your own server. |
+| `MEXERICA_DRIVE_MANAGED` | Off | Keeps Drive documents in the server's bucket. |
+| `MEXERICA_BOT_DELETION` | On | Lets people delete an archived Bot for good, with its files. Needs files on. |
+| `MEXERICA_SEARCH_IN_FILES` | On | Lets people search inside attached PDFs and `.zip` files. |
+
+In the production recipe, before you turn `MEXERICA_BOT_STORAGE` on, give the folder to the backend's user once:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
+```
+
+## Transfers, skills and journal
+
+Outside Compose, fill in these addresses and keys. In Compose, the stack already sets the main ones.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_FILE_TRANSFER_S3_BUCKET`<br />`MEXERICA_FILE_TRANSFER_S3_ACCESS_KEY_ID`<br />`MEXERICA_FILE_TRANSFER_S3_SECRET_ACCESS_KEY` | — | Bucket and keys for files in transit, such as attachments. |
+| `MEXERICA_FILE_TRANSFER_S3_ENDPOINT` | Amazon S3 | Address of another S3-compatible service. |
+| `MEXERICA_FILE_TRANSFER_S3_PUBLIC_ENDPOINT` | Same as above | Address the apps can reach, if it is different. |
+| `ATLAS_SKILLS_BUCKET`<br />`ATLAS_SKILLS_S3_ACCESS_KEY_ID`<br />`ATLAS_SKILLS_S3_SECRET_ACCESS_KEY`<br />`ATLAS_SKILLS_S3_ENDPOINT` | — | Bucket, keys and address of the team's skills. Without a bucket, they are off. |
+| `JOURNAL_S3_BUCKET`<br />`JOURNAL_AWS_ACCESS_KEY_ID`<br />`JOURNAL_AWS_SECRET_ACCESS_KEY`<br />`JOURNAL_S3_ENDPOINT` | — | Where the audit journal is sealed. Needs Redis. |
+| `JOURNAL_HMAC_KEY` † | — | Key of the marks used in place of text removed from the journal. |
+| `JOURNAL_RETENTION_DAYS` † | `400` | Days the journal is kept. |
+
+## Vault
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_VAULT_ENTRIES` | Off | Turns on typed items, such as site logins, documents and notes. The basic Vault already works without it. |
+| `MEXERICA_VAULT_PASSWORD` | On | Lets a new device join the Vault with the Vault password. |
+| `MEXERICA_VAULT_RESTART` | Off | Lets people start an empty Vault after losing every device. |
+| `MEXERICA_VAULT_APPROVAL_V2` | Off | Requires a fresh confirmation to approve and remove devices. Only applies with the option above on. |
+| `MEXERICA_VAULT_HISTORY_SINCE` | — | Date the server started marking Vault use. Older accounts without a mark confirm who they are before the first device. |
+| `MEXERICA_VAULT_FILES_DIR` | — | Folder for Vault documents, already encrypted. The recipe uses `/data/vault-files`. |
+| `MEXERICA_VAULT_FILES_S3_BUCKET`<br />`MEXERICA_VAULT_FILES_S3_ENDPOINT`<br />`MEXERICA_VAULT_FILES_S3_REGION`<br />`MEXERICA_VAULT_FILES_S3_ACCESS_KEY_ID`<br />`MEXERICA_VAULT_FILES_S3_SECRET_ACCESS_KEY` | — | Bucket for those documents. Fill in all five. The bucket is used instead of the folder. |
+
+In the production recipe, before you turn `MEXERICA_VAULT_ENTRIES` on, give the folder to the backend's user once:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
+```
+
+## Conversations and Bots
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_QUEUE_FIRST` | On | A message waits in the queue while the Bot works. |
+| `MEXERICA_QUEUE_REORDER` | On | Lets people change the order of queued messages. |
+| `MEXERICA_OFFLINE_SEND` | On | Delivers messages written offline exactly once. |
+| `MEXERICA_REACTIONS` | On | Reactions on messages. |
+| `MEXERICA_CHAT_SETTINGS` | On | A Bot can propose settings changes in the conversation. |
+| `MEXERICA_CONVERSATION_REWIND` | On | Rewind a conversation to an earlier reply. |
+| `MEXERICA_TURN_UNDO` | On | Undo the file changes of a reply. |
+| `MEXERICA_TURN_PAUSE` | On | Pauses a Bot that keeps repeating itself and waits for your decision. Needs Redis. |
+| `MEXERICA_PRIVATE_ROOMS` | On | Incognito conversations. |
+| `MEXERICA_RESERVED_BOTS` | On | Create reserved Bots. |
+| `MEXERICA_PUBLIC_BOTS` | On | Public Bots in the team. Needs a public `https://` address. |
+| `MEXERICA_PUBLIC_BOTS_DAILY_TURNS` | `20` | Replies per day of a public Bot used without its owner. `0` turns it off. |
+| `MEXERICA_BOT_DATA` | On | Dated numbers kept on the person's computer. |
+| `MEXERICA_DECISION_FILES` | Off | Files attached to a Bot's questions. |
+| `MEXERICA_DEVICE_APPS` | On | Device apps, such as Calendar and Reminders. Each person still has to allow them. |
+| `MEXERICA_MODEL_CATALOG` | On | Reads two public model lists once a day to mark new models. |
+| `MEXERICA_USAGE_SPIKE` | On | Tells people when their use goes far above normal. |
+| `MEXERICA_CUA_ALLOWED_APPS` † | No list | The only apps an agent may use on a computer, separated by commas. |
+| `MEXERICA_ENGINE_ENABLED` | Off | Lets Bots use Mexerica Engine on their owner's computer. |
+| `AGENT_AUTO_ARCHIVE_IDLE_DAYS` † | `7` | Idle days before a conversation is archived, up to 365. `0` turns it off. |
+| `MEXERICA_IDLE_MEMORY_MINUTES` † | `15` | Minutes before finished chats use less memory, from 1 to 55. `0` turns it off. |
+| `MEXERICA_IDLE_HIBERNATION` | On | Stops the agent program after 30 idle minutes and resumes it on the next message. |
+| `ATLAS_AGENT_MAX_OUTPUT_TOKENS` † | `32000` | Output token limit for each reply, up to 128,000. |
+| `MEXERICA_SHARED_TASKS_READ`<br />`MEXERICA_SHARED_TASKS_WRITE` | Off | Tasks shared between people, in testing. Writing requires reading. |
+
+## Personal areas and Projects
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_PERSONAL_TASKS_ENABLED` | On | My tasks. |
+| `MEXERICA_PERSONAL_TASKS_BLOCKS` | On | Set time aside in the calendar for a task. |
+| `MEXERICA_PERSONAL_PEOPLE_ENABLED` | On | People. |
+| `MEXERICA_PERSONAL_NOTES_ENABLED` | On | Notes. |
+| `MEXERICA_PERSONAL_TASKS_PILOT`<br />`MEXERICA_PERSONAL_PEOPLE_PILOT`<br />`MEXERICA_PERSONAL_NOTES_PILOT` | — | Limits each area to a few `team:person` id pairs, separated by commas. |
+| `MEXERICA_PROJECT_MANAGEMENT` | On | Project list in Settings and folders per computer. |
+| `MEXERICA_PROJECTS_AREA` | On | Projects area, with personal groups. |
+| `MEXERICA_PROJECT_NOTES` | On | Project notes and decisions. |
+| `MEXERICA_PROJECT_DELIVERABLES` | On | Deliverables. |
+| `MEXERICA_DELIVERABLE_COMMENTS` | On | Comments on deliverables. |
+| `MEXERICA_WORKFLOWS` | On | Workflows. |
+| `MEXERICA_WORKFLOW_REPAIRS` | On | Template that repairs a stopped automation. |
+
+## Automations
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_LOOPS` | On | Loops. |
+| `MEXERICA_HELD_MESSAGES` | On | Holds a webhook call that reads like a hidden order, for you to decide. |
+| `MEXERICA_SCHEDULED_CHECKS` | On | One-time checks at a set time. |
+| `MEXERICA_SCHEDULED_READS_GATES` | On | Automations that check the person's own data before waking the Bot. |
+| `MEXERICA_SCHEDULED_HTTP_GATES` | Off | Automations that check a web address before waking the Bot. |
+| `MEXERICA_SCHEDULED_EXEC_GATES` | Off | Automations that run an allowed program on the server. Turn it on only if you understand the risk. |
+| `MEXERICA_SCHEDULED_EXEC_GATE_ALLOWLIST` | — | Programs allowed by the option above, separated by commas. Empty, none. |
+| `MEXERICA_SCHEDULED_GATE_MAX_CONCURRENT` | `4` | Checks at once, from 1 to 16. |
+| `MEXERICA_IDLE_WARM_COMPACTION` | Off; on in the recipe | Compacts recurring Claude conversations before the next run, to spend less. |
+
+## Berga
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_BERGA_FULL_ACCESS` | On | Berga uses the same tools and connections as the person's Bots. Off, it only coordinates. |
+| `MEXERICA_BERGA_DIRECTOR` | On | Director mode. |
+| `MEXERICA_BERGA_AUTOPILOT_SCHEDULER` | On | Automatic background checks. Each person still chooses to use them. |
+| `MEXERICA_BERGA_AUTOPILOT_AUTO` | On | Automatic replies with limits. Each person still chooses to use them. |
+| `MEXERICA_BERGA_OUTCOMES` | On | Each step ends with an outcome in the Control tower. |
+| `MEXERICA_BERGA_UNTIL` | On | Ask a Bot to repeat a step until the pull request passes. |
+| `MEXERICA_BERGA_DELEGATION_GUIDE` | On | Guide for which AI to use for each request. |
+
+## Skills and plugins
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_SKILL_PACKS` | On | Skill packs. |
+| `MEXERICA_SKILLS_DISCOVER` | On | Discover skills in the public catalog. |
+| `MEXERICA_SKILL_LINKS` | On | Looks for new versions of GitHub skills every six hours. |
+| `MEXERICA_SKILL_APPROVAL` | On | Each team decides whether new skills need approval. |
+| `MEXERICA_PLUGIN_CATALOG` | On | Plugin catalog, to view only. |
+| `MEXERICA_PLUGIN_PLATFORM` | Off | Plugin tools and jobs. |
+| `MEXERICA_BOT_PACKS` | On | Choose how each Bot loads each connector. |
+| `MEXERICA_MAP_TILE_URL` | OpenStreetMap | Server for maps in chat, with `{z}`, `{x}` and `{y}` in the address. |
+
+## Connectors
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_OFFICIAL_MCP` | On | Official connectors. They need a public address and their encryption key. |
+| `MEXERICA_OFFICIAL_MCP_PROVIDERS` | Every ready one | List of the official connectors offered, separated by commas. |
+| `MEXERICA_BLING`<br />`MEXERICA_RANKAGENTS` | On | Bling and Rank Agents, along with the official connectors. |
+| `MEXERICA_LINEAR`<br />`MEXERICA_CALENDLY` † | On | Linear and Calendly with each person's account. |
+| `MEXERICA_OTTO_ENABLED` † | On | Otto connector. Needs `MEXERICA_OTTO_ENCRYPTION_KEY` or the general key. |
+| `MEXERICA_MAIL` | On | Email plugin. Needs `LINEAR_TOKEN_ENCRYPTION_KEY`. |
+| `MEXERICA_COMPOSIO_API_KEY` | — | Composio key, which turns on the Mexerica Plugins services. |
+| `MEXERICA_COMPOSIO_WEBHOOK_SECRET` † | — | Secret of the Composio webhook, at `/webhooks/composio`. Needed for email and calendar triggers. |
+| `MEXERICA_COMPOSIO_CATALOG` | Off | Full Mexerica Plugins catalog. Needs the Composio key. |
+| `MEXERICA_COMPOSIO_CATALOG_GOOGLEDRIVE`<br />`MEXERICA_COMPOSIO_CATALOG_GOOGLECALENDAR`<br />`MEXERICA_COMPOSIO_CATALOG_GMAIL`<br />`MEXERICA_COMPOSIO_CATALOG_FIGMA`<br />`MEXERICA_COMPOSIO_CATALOG_TRELLO` | Off | Move each service to the catalog. Figma and Trello also need team connections. |
+| `MEXERICA_COMPOSIO_TEAM` | Off | Team connections in the catalog. |
+| `MEXERICA_COMPOSIO_GENERIC_KEYS` | Off | Catalog services that use the person's own key. |
+| `MEXERICA_COMPOSIO_PROJECT_CONNECTORS` | Off | Connectors that apply to a single project. |
+| `MEXERICA_CHAT_CONNECT` | On | Connect a service from a card in the conversation. |
+| `MEXERICA_CONNECTION_NAMES` | On | A name of its own for each connection. |
+| `MEXERICA_GMAIL_ACCOUNTS` | Off | Several Gmail accounts per person, allowed Bot by Bot. |
+| `MEXERICA_GMAIL_REVIEW` | Off | The Bot proposes an email, and its owner reviews and sends it. Needs the general key. |
+| `MEXERICA_GOOGLE_CALENDAR`<br />`MEXERICA_CALENDAR_FEEDS` | On | Each person's Google Calendar, and calendars by link. |
+| `GOOGLE_CALENDAR_OAUTH_CLIENT_ID`<br />`GOOGLE_CALENDAR_OAUTH_CLIENT_SECRET` | — | OAuth client just for the calendar. Callback: `/mexerica/google-calendar/oauth/callback`. |
+| `MEXERICA_GOOGLE_CALENDAR_AGENT` | Off | Calendar reading by Bots. Needs another OAuth client, in another Google Cloud project. |
+| `GOOGLE_CALENDAR_AGENT_OAUTH_CLIENT_ID`<br />`GOOGLE_CALENDAR_AGENT_OAUTH_CLIENT_SECRET` | — | That other client. Callback: `/mexerica/google-calendar/agent/oauth/callback`. |
+| `CONNECTOR_OAUTH_DEFERRED_BIND` | Off | Holds a connector's access until the requester's app completes the connection. |
+| `MEXERICA_MCP_CALL_AUDIT` | On | Records tool calls in the audit log, without their content. |
+| `MEXERICA_MCP_CALL_AUDIT_RETENTION_DAYS` | `7` | Days that record is kept, from 1 to 90. |
+| `MEXERICA_CONNECTOR_USAGE` | Off | Counts each connector's calls per day. |
+| `OUTBOUND_BLOCKED_CIDRS` † | `34.118.224.0/20` | Internal networks connectors may not reach, separated by commas. |
+
+## GitHub and other services
+
+Each service's callback address is on the backend's public address.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `GITHUB_APP_ID`<br />`GITHUB_APP_SLUG`<br />`GITHUB_APP_PRIVATE_KEY_BASE64` | — | The server's GitHub App. Needed for [Projects](/en/areas/projects) with repositories. |
+| `GITHUB_APP_CLIENT_ID`<br />`GITHUB_APP_CLIENT_SECRET` | — | Personal GitHub account. Callback: `/personal-credentials/github/callback`. |
+| `GITHUB_APP_WEBHOOK_SECRET` | — | The GitHub App's webhook secret. |
+| `GITHUB_APP_SETUP_REDIRECT` | — | Address that returns to the app. The recipe uses `mexerica://github-callback`. |
+| `SLACK_SIGNING_SECRET` †<br />`SLACK_OAUTH_CLIENT_ID` †<br />`SLACK_OAUTH_CLIENT_SECRET` †<br />`SLACK_OAUTH_SETUP_REDIRECT` †<br />`SLACK_TOKEN_ENCRYPTION_KEY` † | — | Slack app. Events at `/slack/events`, interactions at `/slack/interactions` and callback at `/slack-app/setup`. |
+| `DISCORD_BOT_TOKEN` †<br />`DISCORD_CLIENT_ID` †<br />`DISCORD_CLIENT_SECRET` †<br />`DISCORD_OAUTH_REDIRECT` †<br />`DISCORD_PUBLIC_KEY` † | — | Discord app. Callback at `/discord-app/setup`. |
+| `LARK_TOKEN_ENCRYPTION_KEY` † | — | Protects Lark (Feishu) credentials. Empty, the Linear key is used. |
+| `LINEAR_OAUTH_CLIENT_ID` †<br />`LINEAR_OAUTH_CLIENT_SECRET` †<br />`LINEAR_OAUTH_SETUP_REDIRECT` †<br />`LINEAR_WEBHOOK_SECRET` † | — | Linear OAuth app. |
+| `GITLAB_OAUTH_CLIENT_ID` †<br />`GITLAB_OAUTH_CLIENT_SECRET` †<br />`GITLAB_OAUTH_SETUP_REDIRECT` †<br />`GITLAB_WEBHOOK_SECRET` †<br />`GITLAB_TOKEN_ENCRYPTION_KEY` † | — | GitLab.com OAuth app. |
+| `JIRA_OAUTH_CLIENT_ID` †<br />`JIRA_OAUTH_CLIENT_SECRET` †<br />`JIRA_OAUTH_SETUP_REDIRECT` †<br />`JIRA_TOKEN_ENCRYPTION_KEY` † | — | Jira OAuth app. |
+| `ASANA_OAUTH_CLIENT_ID` †<br />`ASANA_OAUTH_CLIENT_SECRET` †<br />`ASANA_OAUTH_SETUP_REDIRECT` †<br />`ASANA_TOKEN_ENCRYPTION_KEY` † | — | Asana OAuth app. |
+| `SENTRY_OAUTH_CLIENT_ID` †<br />`SENTRY_OAUTH_CLIENT_SECRET` †<br />`SENTRY_OAUTH_SETUP_REDIRECT` †<br />`SENTRY_TOKEN_ENCRYPTION_KEY` † | — | Sentry OAuth app. |
+| `CLOUDFLARE_OAUTH_CLIENT_ID` †<br />`CLOUDFLARE_OAUTH_CLIENT_SECRET` †<br />`CLOUDFLARE_OAUTH_SETUP_REDIRECT` † | — | Cloudflare OAuth app. |
+| `MEXERICA_CODING_PLUGIN_TEAMS` | Every team | Teams that may connect Capy, Devin, Cursor, Paradev and T3. |
+| `MEXERICA_CODING_PLUGIN_DISABLED` | — | Which of those services to turn off: `capy`, `devin`, `cursor`, `paradev`, `t3`. |
+| `MEXERICA_GROK_BRIDGE_ENABLED` | On in production | Grok as an external Bot. |
+| `MEXERICA_BOT_BRIDGE_DOTS` | On | Dots (ChatGPT) as an external Bot. |
+
+## WhatsApp
+
+The link to WhatsApp Web is unofficial. To use it, add `whatsapp.compose.yml` to the Compose command.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_WHATSAPP` | Off | Turns on WhatsApp per Bot. |
+| `MEXERICA_WHATSAPP_HOST` | Off | Runs the link on the Bot's computer. Messages stay there, and the server keeps only notices. |
+| `MEXERICA_WHATSAPP_BRIDGE_TOKEN` | — | Secret between the server and the bridge, with 32 characters or more. |
+| `MEXERICA_WHATSAPP_SESSION_KEY` | — | 32-byte key that protects WhatsApp sessions. |
+| `MEXERICA_WHATSAPP_KEEP_GROUPS` | On | Keeps group messages for the owner to read, even when the Bot does not reply. |
+| `MEXERICA_WHATSAPP_RUN_TURNS` | Off | The Bot answers received messages, on its Claude Code engine. |
+| `MEXERICA_WHATSAPP_TURN_TEAMS` | — | Teams with replies on while the option above is off. Use it with `whatsapp-turns.compose.yml`. |
+| `MEXERICA_WHATSAPP_MCP_URL` | — | Public address of `/mexerica-whatsapp-turn/mcp`, used for replies. |
+
+## Voice and transcription
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_VOICE` | Off | Turns voice on. The parts below also need it. |
+| `MEXERICA_VOICE_REALTIME` | Off | Live calls with the person's own key. |
+| `MEXERICA_VOICE_REALTIME_PROVIDERS` | `openai` | Live call providers. |
+| `MEXERICA_VOICE_TTS` | Off | Read replies aloud. |
+| `MEXERICA_VOICE_STT` | Off | Dictation with the person's own key. |
+| `MEXERICA_VOICE_READ_ALOUD_PROVIDERS` | All; in the recipe, `google,xai,elevenlabs` | Read-aloud providers. `none` leaves only the device's voice. |
+| `MEXERICA_VOICE_DICTATION_PROVIDERS` | All; in the recipe, without `openrouter` and `vercel` | Dictation providers. |
+| `MEXERICA_VOICE_TRANSCRIPTION_PROVIDERS` | `mamute,deepgram` | Transcription providers. |
+| `MEXERICA_VOICE_MAX_CALL_SECONDS` † | `1800` | Longest call, in seconds. |
+| `MEXERICA_VOICE_MAX_CALLS` † | `20` | Calls at once on the server. `0` turns calls off. |
+| `MEXERICA_VOICE_MAX_CALLS_PER_PERSON` † | `1` | Calls at once per person. |
+| `MEXERICA_VOICE_SILENCE_SECONDS` † | `60` | Silence, in seconds, before a call hangs up. |
+| `MEXERICA_VOICE_BOT_VOICE` | On | A voice for each Bot. |
+| `MEXERICA_VOICE_BERGA` | On | Talk to Berga in a call. |
+| `MEXERICA_VOICE_COST` | On | Approximate cost of the month and an optional cap. |
+| `MEXERICA_VOICE_AUDIO_TOOLS` | On | Audio tools for Bots. Each person still has to turn them on. |
+| `MEXERICA_VOICE_AUDIO_TOOLS_DAILY_LIMIT` | `20` | Uses per Bot per day, from 1 to 1,000. |
+| `OPENAI_API_KEY` † | — | The server's key for standard dictation, with OpenAI. |
+| `MEXERICA_TRANSCRIPTION` | Off | Transcription of received audio and video. |
+| `MEXERICA_TRANSCRIPTION_UPLOAD_HOSTS` | — | Provider hosts that may receive the files. Empty, nothing is sent. |
+| `MEXERICA_TRANSCRIPTION_MANAGED_KEY` | — | The server's key for people without their own. |
+| `MEXERICA_TRANSCRIPTION_FREE_MINUTES` | — | Free minutes per person per month with the server's key. |
+| `MEXERICA_TRANSCRIPTION_MAX_FILE_MINUTES` | `60` | Longest file, in minutes. |
+| `MEXERICA_TRANSCRIPTION_MAX_FILE_MB` | `100` | Largest file, in MB. |
+| `MEXERICA_TRANSLATION` | Off | Translation of transcripts. Needs transcription on. |
+| `MEXERICA_SKYBERGA_ENABLED` | On | Skyberga. |
+| `MEXERICA_SKYBERGA_LIVE` | On | Live conversations with Skyberga. |
+
+## Research and images
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_RESEARCH` | On | Web research with each person's own Exa or Firecrawl key. |
+| `MEXERICA_RESEARCH_CALLS_PER_TURN` | `10` | Searches and page reads per reply. |
+| `MEXERICA_RESEARCH_CALLS_PER_DAY` | `50` | Searches and page reads per day. |
+| `MEXERICA_IMAGES` | On | Image creation with each person's own fal.ai key. Needs Bot files on. |
+| `MEXERICA_IMAGES_PER_DAY` | `10` | Images per day. |
+| `MEXERICA_OUTSIDE_CHECK` | On | Hidden order check, with each person's own keys. Nothing is sent before they turn it on. |
+| `MEXERICA_OUTSIDE_CHECK_READS_PER_DAY` | `2000` | Reads by that check per person per day. |
+| `MEXERICA_OUTSIDE_CHECK_DOUBTS_PER_DAY` | `200` | Second opinions per person per day. |
+| `MEXERICA_WEBSEARCH` | Only confirmed direct search | `true` also turns automatic search on. `false` turns both off. |
+| `MEXERICA_WEBSEARCH_BLOCKED_DOMAINS`<br />`MEXERICA_WEBSEARCH_ALLOWED_DOMAINS` | — | Blocked and allowed sites for search, separated by commas. |
+| `MEXERICA_WEBSEARCH_TURN_CAP_USD` | `0.02` | Most automatic search may spend per reply, in US dollars. |
+| `MEXERICA_WEBSEARCH_TASK_CAP_USD` | `0.10` | Most automatic search may spend per job, in US dollars. |
+| `TAVILY_API_KEY` †<br />`FIRECRAWL_API_KEY` † | — | The server's keys to search and read pages. |
+
+## Meetings
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `RECALL_API_KEY`<br />`RECALL_WEBHOOK_SECRET` | — | The server's Recall.ai account. Both are needed. Webhook at `/meetings/recall/webhook`. |
+| `RECALL_REGION` | `us-west-2` | Region of the Recall.ai account. |
+| `RECALL_ALLOWED_TEAMS` | None | Teams that may use that account. `*` allows every team. |
+| `MEETING_NEW_JOINS_PAUSED` | Off; on in the recipe | Pauses new meeting joins. In the recipe, change it to `false` to use meetings. |
+| `RECALL_MAX_BOTS_PER_TEAM_PER_DAY` | `20` | Meeting joins per team in 24 hours. |
+| `RECALL_MAX_CONCURRENT_BOTS_PER_TEAM` | `1` | Meetings at once per team. |
+| `RECALL_MAX_DURATION_SECONDS` | `7200` | Longest time in a meeting, in seconds. |
+| `RECALL_WAITING_ROOM_TIMEOUT_SECONDS`<br />`RECALL_NOONE_JOINED_TIMEOUT_SECONDS` | `300` | Wait in the waiting room and in an empty call, in seconds. |
+| `RECALL_STT_LANGUAGE` | `multi` | Transcription language, such as `pt-BR`. |
+| `MEETING_GOOGLE_TTS_API_KEY` | — | Google Cloud key so the Bot can speak in the meeting. |
+
+## Cloud computers and remote screen
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `INSTABOX_API_KEY` † | — | instabox key to create cloud computers (Boxes). Empty, the feature is off. |
+| `MEXERICA_BOX_TEAM_ACCOUNT_ONLY` | Off | Uses only each team's own instabox account. Needs `MEXERICA_CLI_INSTALL_URL`. |
+| `BOX_DEFAULT_VCPU_LIMIT` † | No limit | Processors a team's Boxes may use. |
+| `WEBRTC_STUN_URLS` | — | STUN server for the live screen. Use it with `stun.compose.yml`. |
+| `WEBRTC_TURN_URLS` †<br />`WEBRTC_TURN_SECRET` † | — | TURN server and its secret, for networks that block direct connections. |
+| `MEXERICA_WEBRTC_INVITEES` | On | Live screen over WebRTC for guests too. |
+
+## Mexerica AI
+
+Sends requests to a Cloudflare AI Gateway of yours, on your account and at your cost. Leave it off if your Bots use people's own accounts.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_AI_GATEWAY` | Off | Turns the feature on. Needs the next four variables. |
+| `MEXERICA_AI_GATEWAY_URL`<br />`MEXERICA_AI_GATEWAY_TOKEN`<br />`MEXERICA_AI_GATEWAY_ROUTES` | — | Address, key and names of the models offered. |
+| `MEXERICA_AI_GATEWAY_ESTIMATE_USD_PER_MTOK` | — | Estimated input and output price per million tokens, such as `0.5:2`. |
+| `MEXERICA_AI_GATEWAY_ALLOWED_USERS` | Nobody | Ids of the people who may use it, separated by commas. |
+| `MEXERICA_AI_GATEWAY_DAILY_USD` | `20` | Most the server may spend per day, estimated, in US dollars. |
+| `MEXERICA_AI_GATEWAY_DAILY_REQUESTS` | `200` | Requests per person per day. |
+| `MEXERICA_AI_GATEWAY_DAILY_TOKENS` | `1000000` | Tokens per person per day. |
+| `MEXERICA_AI_GATEWAY_MAX_OUTPUT_TOKENS` | `16384` | Longest reply, in tokens. |
+| `MEXERICA_USAGE_PRICES` | — | Cost table, in JSON, for the usage record in **Management**. |
+
+## Notifications, health reports and logs
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `APNS_KEY_ID` †<br />`APNS_TEAM_ID` †<br />`APNS_PRIVATE_KEY` † | — | iPhone notifications. They need an app of yours, signed with your Apple account. |
+| `APNS_BUNDLE_ID` | `computer.mexerica.appios` | That app's identifier. |
+| `FCM_PROJECT_ID` † | — | Firebase project for Android notifications. |
+| `MEXERICA_TELEMETRY_KEY`<br />`MEXERICA_TELEMETRY_URL` † | — | Health report, with numbers only. Both are needed. |
+| `OTEL_ENABLED` | Off | Sends traces, metrics and logs over OpenTelemetry. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`<br />`OTEL_EXPORTER_OTLP_HEADERS` | — | OpenTelemetry destination and access headers. |
+| `POSTHOG_API_KEY` † | — | Error reports in PostHog, without conversation content. |
+| `AGENT_MONGO_TRACE_RETENTION_DAYS` | `0`, keeps everything; in the recipe, `30` | Days full agent traces stay in the database. |
+| `MEXERICA_ORIGIN_ERASURE` | On | Erases for good the data of teams deleted over 30 days ago and of accounts due for deletion. |
+
+## Engine and CLI updates
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_RELEASES_REPOSITORY` † | Official repository | GitHub repository where the server looks for new versions. |
+| `MEXERICA_RELEASES_TOKEN` | — | Read-only GitHub token, for a private repository or to avoid limits. |
+| `MEXERICA_RUNTIME_IMAGE_REPOSITORY` † | Official image | Address of the engine image, if you publish your own. |
+
+## Other variables
+
+The `apps/backend/.env.example` file in the repository has the full list, with fine adjustments, development variables and those that apply only to the official server.

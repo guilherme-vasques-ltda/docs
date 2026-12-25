@@ -1,0 +1,84 @@
+---
+title: "Serveurs MCP"
+sidebarTitle: "Serveurs MCP"
+description: "Connectez à vos Bots un outil interne ou un service absent du catalogue avec un serveur MCP distant."
+---
+
+**MCP** (Model Context Protocol) est un standard qui permet à une IA d’utiliser les outils d’un autre système. Ajoutez un serveur MCP quand votre équipe utilise un outil interne ou un service qui n’est pas dans la [liste des connecteurs](/fr/integrations/connector-catalog).
+
+<Info>
+  Un serveur MCP appartient à l’équipe, et seul un **Administrateur** l’ajoute, le modifie ou le retire. Cela se fait sur Desktop. Le serveur doit être distant et avoir une adresse HTTPS publique.
+</Info>
+
+## Ajouter un serveur
+
+<Steps>
+  <Step title="Ouvrez le formulaire">
+    Dans **Connecteurs**, allez à **Can't find it?** à la fin de la liste et cliquez sur **Ajoutez votre propre serveur MCP**.
+  </Step>
+  <Step title="Donnez-lui un nom">
+    Commencez par une lettre ou un chiffre. N’utilisez que des lettres sans accent, des chiffres, `-` et `_`, 64 caractères maximum. Exemple : `internal-stock`.
+  </Step>
+  <Step title="Collez l’URL">
+    Utilisez l’adresse HTTPS du serveur MCP, pas sa page de connexion. L’URL ne peut contenir ni nom d’utilisateur, ni mot de passe, ni `?` ou `#`.
+  </Step>
+  <Step title="Ajoutez l’identifiant">
+    Sous **Informations supplémentaires (en-têtes)**, cliquez sur **Ajouter un en-tête**. Le plus courant est `Authorization` avec la valeur `Bearer` suivie de votre clé. Les valeurs sont stockées chiffrées et ne sont plus jamais affichées.
+  </Step>
+  <Step title="Testez et enregistrez">
+    Cliquez sur **Tester la connexion** pour voir les outils proposés par le serveur. Puis cliquez sur **Enregistrer**.
+  </Step>
+  <Step title="Autorisez des Bots">
+    Choisissez quels Bots peuvent l’utiliser et ce que chacun peut faire. Voir [Permissions des Bots](/fr/integrations/bot-permissions).
+  </Step>
+</Steps>
+
+## Limites
+
+- Jusqu’à 20 serveurs par équipe et 10 en-têtes chacun.
+- Seulement des serveurs **Streamable HTTP** distants. Une commande qui s’exécute sur votre ordinateur ne peut pas être ajoutée ici.
+- Enregistrer ne vous connecte pas avec OAuth. Si le service n’accepte qu’OAuth, cherchez-le dans le catalogue.
+- Les adresses de réseau interne et les redirections sont refusées.
+- Quand vous changez l’URL, les en-têtes enregistrés sont supprimés. Saisissez-les de nouveau.
+
+<Note>
+  Les serveurs MCP configurés directement dans Claude Code ou Codex restent sur votre ordinateur. Ils n’apparaissent pas dans les **Connecteurs**.
+</Note>
+
+## Quand un serveur vous demande quelque chose (Desktop)
+
+Pendant que vous discutez avec un Bot, un serveur MCP qu’il utilise peut s’interrompre pour vous demander une information. Une carte apparaît au-dessus de la zone de saisie avec le nom du serveur, la mention que la demande vient d’un serveur externe et la question. Il existe deux sortes de cartes :
+
+- **Formulaire court :** jusqu’à 20 champs (texte, nombre, date, un choix ou quelques cases à cocher). Les champs obligatoires portent une `*`. Cliquez sur **Submit** pour répondre ou sur **Refuser**.
+- **Lien externe :** cliquez sur **Open HTTPS link & continue** ou sur **Refuser**. Le lien ne s’ouvre dans votre navigateur que si vous cliquez, et ce doit être une adresse `https://` sur l’internet public.
+
+Bon à savoir :
+
+- Les formulaires ne demandent jamais de mots de passe, de clés, de codes ni de numéros de carte. Un serveur qui essaie est refusé.
+- Si plusieurs demandes attendent, la carte indique combien il en reste.
+- La réponse du Bot vous attend tant que la carte est ouverte. Une demande restée 5 minutes sans réponse est abandonnée, et arrêter la réponse l’annule.
+- Ces cartes n’apparaissent que dans les conversations où vous écrivez vous-même, jamais dans les automatisations ou les canaux. Vous seul pouvez y répondre.
+
+## Avertissement de description suspecte (Desktop)
+
+La description d’un outil est écrite par l’auteur du serveur et peut tenter de donner au Bot des ordres cachés. Quand Mexerica a un doute, la demande d’approbation affiche un avertissement.
+
+1. Cliquez sur **Voir la description de l'outil** et lisez-la.
+2. Choisissez **Approuver une fois** ou **Refuser**.
+
+L’avertissement n’est qu’un indice : son absence ne prouve pas qu’un outil est sûr. Il fonctionne avec Claude Code et Codex et reconnaît les textes en portugais, en anglais et en espagnol.
+
+## Les prompts MCP dans le menu `/` (Desktop)
+
+Les prompts proposés par les serveurs MCP qu’un Bot peut utiliser apparaissent dans le menu `/` de la zone de saisie, avec l’étiquette **MCP** et le nom du serveur.
+
+1. Tapez `/` dans la zone de saisie et choisissez un prompt avec l’étiquette **MCP**.
+2. Remplissez les champs de la fenêtre qui s’ouvre. Les champs obligatoires portent une `*`, et chacun accepte jusqu’à 2 000 caractères.
+3. Cliquez sur **Aperçu** pour voir le texte complet renvoyé par le serveur.
+4. Cliquez sur **Insert into message** pour placer ce texte dans la zone de saisie. Il n’est pas envoyé : vous pouvez d’abord le modifier.
+
+Les images et autres contenus non textuels sont exclus. Les très longs prompts sont coupés à 20 000 caractères, et la fenêtre vous le signale.
+
+## Dans l’autre sens
+
+Pour laisser une autre application d’IA utiliser Mexerica via MCP, voir [API et MCP](/en/developers/api-and-mcp).

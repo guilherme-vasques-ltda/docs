@@ -1,0 +1,97 @@
+---
+title: "Compte et connexion"
+sidebarTitle: "Compte et connexion"
+description: "Modifiez votre profil, activez la validation en deux étapes, ajoutez des clés d’accès, déconnectez d’autres appareils et utilisez votre propre serveur."
+---
+
+Cette page explique comment prendre soin de votre compte. Pour les règles de chaque protection, voir [Sécurité et permissions](/fr/security/overview).
+
+## Utiliser votre propre serveur
+
+Par défaut, les applications se connectent au serveur de Mexerica (`https://api.mexerica.app`). Pour utiliser votre propre serveur, indiquez son adresse sur l’écran de connexion avant de vous connecter :
+
+- **Desktop :** ouvrez le menu **⋯** en haut à droite de l’écran de connexion et cliquez sur **Auto-hébergé ? Définir l’endpoint d’API**.
+- **iPhone et Android :** utilisez **Server settings** sur l’écran de connexion.
+
+La connexion avec Google ne fonctionne pas sur votre propre serveur, car elle passe par une page web hébergée que ce serveur n’a pas. Utilisez plutôt le code par e-mail. Pour installer le serveur, voir [Auto-hébergement](/fr/hosting/self-host).
+
+## Plusieurs comptes sur un même ordinateur
+
+Sur Desktop, utilisez **Ajouter un compte** dans le menu du compte de la barre latérale pour vous connecter avec un autre compte. Vous restez connecté aux autres et pouvez revenir à l’un d’eux à tout moment.
+
+## Modifier votre profil
+
+Dans **Paramètres → Profil**, changez votre photo, votre **nom** et votre **Nom d’utilisateur**, puis cliquez sur **Enregistrer les modifications**. Le nom accepte jusqu’à 100 caractères. Le nom d’utilisateur en accepte jusqu’à 40 : lettres, chiffres, tirets bas et traits d’union.
+
+L’e-mail de connexion ne peut pas être changé à cet endroit. **Se déconnecter** déconnecte le compte sur cet ordinateur uniquement.
+
+## Activer la validation en deux étapes
+
+Une fois activée, la connexion demande aussi un code fourni par une application d’authentification, comme 1Password ou Google Authenticator.
+
+<Steps>
+  <Step title="Ouvrez Sécurité">
+    Sur Desktop, allez dans **Paramètres → Confidentialité et sécurité → Sécurité** et activez la **Validation en deux étapes**. Vous devez vous être connecté au cours des 10 dernières minutes. Sinon, utilisez **Se déconnecter et se reconnecter**.
+  </Step>
+  <Step title="Scannez le code QR">
+    Scannez le code QR avec l’application d’authentification, ou saisissez-y la clé affichée.
+  </Step>
+  <Step title="Saisissez le code">
+    Tapez le code à 6 chiffres et cliquez sur **Activer**.
+  </Step>
+  <Step title="Conservez les codes de récupération">
+    Il y en a 10, et chacun ne sert qu’une fois. Ils ne s’affichent qu’à ce moment-là : cliquez sur **Copier les codes**, rangez-les en lieu sûr, puis cliquez sur **Je les ai enregistrés**.
+  </Step>
+</Steps>
+
+- **Vous avez perdu l’application d’authentification ?** À la connexion, choisissez **Utiliser un code de récupération**.
+- **Il ne vous reste plus beaucoup de codes ?** Utilisez **Nouveaux codes de récupération**. Les anciens cessent de fonctionner.
+- **Trop de codes erronés :** après 10 en 15 minutes, il faut patienter.
+- **Pour la désactiver :** coupez l’option et confirmez avec un code.
+
+## Ajouter une clé d’accès
+
+Une clé d’accès remplace le code de l’application d’authentification par Touch ID, Windows Hello ou une clé de sécurité. Elle fonctionne uniquement sur Desktop et ne vous connecte pas à elle seule : c’est la deuxième étape de la connexion.
+
+1. Activez la validation en deux étapes.
+2. Dans **Sécurité**, cliquez sur **Ajouter une clé d’accès**.
+3. Terminez dans le navigateur qui s’ouvre.
+
+Vous pouvez en avoir jusqu’à 10. Pour en enlever une, cliquez sur **Retirer** et confirmez avec un code.
+
+## Voir et déconnecter les appareils
+
+Dans **Paramètres → Confidentialité et sécurité → Appareils connectés**, voyez où votre compte est ouvert.
+
+- **Se déconnecter**, à côté d’un appareil, ne déconnecte que celui-ci.
+- **Déconnecter tous les autres appareils** ne laisse que cet ordinateur connecté.
+
+Un appareil inactif depuis 14 jours doit se reconnecter. Toute connexion dure au maximum 30 jours.
+
+## Ajouter ou retirer une méthode de connexion
+
+Dans **Paramètres** > **Confidentialité et sécurité** > **Sécurité**, le bloc **Méthodes de connexion** affiche le code par e-mail et chaque méthode proposée par le serveur, avec la mention **Connecté** ou **Non connecté**.
+
+### Ajouter une méthode de connexion
+
+<Steps>
+  <Step title="Cliquez sur Connecter">
+    Dans **Méthodes de connexion**, cliquez sur **Connecter** à côté de la méthode. L’application ouvre votre navigateur.
+  </Step>
+
+  <Step title="Connectez-vous chez le fournisseur">
+    Connectez-vous au compte du fournisseur, comme Google ou Apple, sur la page ouverte dans votre navigateur.
+  </Step>
+
+  <Step title="Confirmez le code reçu par e-mail">
+    Mexerica envoie un code à l’e-mail de votre compte. Saisissez-le sur la page du navigateur. Il expire au bout de cinq minutes. Une fois confirmé, la méthode s’affiche comme **Connecté**.
+  </Step>
+</Steps>
+
+### Retirer une méthode de connexion
+
+Ouvrez le menu à côté d’une méthode connectée (**More for**, suivi de son nom), choisissez **Retirer** et confirmez. Vous pourrez la rajouter quand vous voudrez.
+
+- Retirer une méthode demande une connexion récente. Si vous vous êtes connecté il y a plus de 10 minutes, l’application vous demande de vous déconnecter puis de vous reconnecter.
+- Le serveur ne vous laisse pas retirer votre dernier moyen de vous connecter au compte.
+- Pour Apple et OIDC, **Retirer** n’apparaît que si le serveur autorise le retrait de ces méthodes.

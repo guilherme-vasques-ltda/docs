@@ -4,35 +4,96 @@ sidebarTitle: "Desktop"
 description: "Usá Mexerica Desktop en Mac, Windows o Linux: Berga, pestañas de trabajo, Drive, Incognito, PRs de GitHub y configuración."
 ---
 
-**Mexerica Desktop** junta a **Berga**, tus Bots especialistas y las herramientas diarias en una sola ventana en **macOS (Apple Silicon)**, **Windows** y **Linux**.
+**Mexerica Desktop** junta a **Berga**, tus Bots especialistas y las herramientas diarias en una sola ventana en **macOS (Apple Silicon e Intel)**, **Windows** y **Linux**.
 
 ## Instalar, sincronizar y actualizar
 
-Descargá el instalador en [mexerica.app/download](https://mexerica.app/download). Para sumar otra computadora o el celular, instalá la app e **iniciá sesión con la misma cuenta** — tus equipos, Berga, Bots e historial se sincronizan solos. Gestioná actualizaciones en **Configuración → Actualizaciones** o compilá desde [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Descargá el instalador en [mexerica.app/download](https://mexerica.app/download). Para sumar otra computadora o el celular, instalá la app e **iniciá sesión con la misma cuenta** — tus equipos, Berga, Bots e historial se sincronizan solos. Si preferís, compilá desde [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+En **Configuración → Actualizaciones** elegís **Instalar actualizaciones automáticamente**, buscás una versión nueva y reiniciás la app para instalarla.
+
+Para ver tu versión, abrí **Configuración → Ayuda → Acerca de Mexerica**, o el botón **?** al final de la barra lateral. **Copiar versión** copia solo el número de versión. La misma pantalla tiene **Buscar actualizaciones**, las descargas, la documentación y los enlaces a los Términos, la privacidad y las licencias.
+
+### Términos y privacidad
+
+Cuando iniciás sesión, leés los Términos del Servicio y la Política de Privacidad y marcás una casilla para cada uno. Cuando hay una versión nueva obligatoria, la pantalla vuelve a aparecer sobre lo que estés haciendo. No se pierde nada de lo que estabas escribiendo. En tu cuenta podés ver el estado, la versión y la fecha de cada aceptación. Los servidores propios más viejos no muestran esta pantalla.
+
+## Conectar tu propio servidor
+
+Para que tus Bots trabajen día y noche, conectá un servidor Linux tuyo. En Desktop, abrí **Configuración → Equipos e IA → Agregar computadora → Tu propio computadora** y elegí una forma:
+
+- **SSH:** escribí `usuario@servidor` y hacé clic en **Conectar**. Desktop usa las claves SSH que ya están en tu computadora y nunca las envía a Mexerica. Si nunca entraste a ese servidor, primero ejecutá `ssh usuario@servidor` una vez en una terminal y aceptá su clave.
+- **Comando:** copiá el comando que aparece y ejecutalo en el servidor. Funciona una sola vez y vence en una hora. No lo compartas.
+
+El servidor necesita Linux (x64 o ARM64) y acceso a internet. Queda solo en tu cuenta hasta que lo compartas con un equipo.
+
+<Note>
+  El error 403 significa que Mexerica rechazó la dirección del servidor; pasa con algunos proveedores de nube. Conectá un servidor de otro proveedor o contactá al soporte. No podés iniciar esta conexión desde el celular.
+</Note>
 
 ## Qué hay en la barra lateral
 
-- **Berga, Bots y Tareas:** charlá con Berga (CEO fijado arriba), Bots especialistas, canales grupales, tareas e **Incognito** (chat cifrado de extremo a extremo).
-- **Bandeja de entrada:** solo lo que espera tu decisión — preguntas, aprobaciones, tarjetas de secretos de Vault, menciones y pedidos de acceso a la computadora.
+- **Berga, Bots y Trabajos:** charlá con Berga (CEO fijado arriba), Bots especialistas, canales grupales, trabajos e **Incognito** (chat cifrado de extremo a extremo).
+- **Bandeja de entrada:** solo lo que espera tu decisión — preguntas, aprobaciones, tarjetas de secretos de la Bóveda, menciones y pedidos de acceso a la computadora.
 - **Drive, Documentos y Wiki:** biblioteca Markdown del equipo con historial de revisiones y **Preguntar sobre la selección** (mirá [Drive y Archivos](/es-ar/areas/drive)).
 - **Proyectos y Tareas compartidas:** repositorios de GitHub agrupados por sistema y tareas 1:1 entre colegas.
 - **Calendario de automatizaciones:** disparadores programados, Loops, recordatorios y tareas personales.
 - **Mis tareas, Personas y Notas:** áreas personales privadas por persona y equipo.
-- **Plugins y Conectores:** prendé o apagá áreas personales, instalá el puente **WhatsApp** cuando lo necesites y activá plugins de programación. **Conectores** se abre como página en el área principal, igual que **Plugins**, con **Gestionar conexiones** arriba; el detalle de cada conector reemplaza la lista con la ruta **← Conectores**. Ahí habilitás conectores del equipo Bot por Bot.
+- **[Catálogo](#catálogo):** conectores, plugins, apps de los dispositivos y Marketplace en un solo lugar.
 
 ## Pestañas de trabajo (**Nueva pestaña**)
 
 Al lado de cualquier chat podés abrir pestañas integradas:
 
-- **Proyectos** — vista general del proyecto activo y sus tareas.
-- **Navegador** — pestañas web integradas con **anotaciones con pines** sobre la página y soporte para extensiones.
+- **Proyectos** — vista general del proyecto activo y sus trabajos.
+- **Navegador** — pestañas web integradas con **anotaciones con pines** sobre la página y soporte para extensiones (mirá [Navegador integrado](#navegador-integrado)).
 - **Archivos** — archivos de Bot/almacenamiento con Papelera (hasta 100 borrados definitivos por pedido).
 - **Terminal local** — PTY corriendo en tu propia computadora.
 - **Terminal de IA** — terminal en la computadora donde corre la conversación activa.
 - **Mapas** (`/mapa` / `/map`) — diagramas de flujo y arquitectura (incluye modo 3D isométrico).
 - **Pantallas** (`/tela` / `/screen`) — conjuntos de pantallas clicables y prototipos.
 - **Monitoreo** — chequeos de disponibilidad de proveedores conectados (Better Stack, Grafana, etc.).
-- **Desktop** — mirá o hacé clic en **Tomar control** en la pantalla de una computadora o Box conectada mientras trabaja un Bot.
+- **Desktop** — mirá o hacé clic en **Tomar el control** en la pantalla de una computadora o Box conectada mientras trabaja un Bot.
+
+## Navegador integrado
+
+- **Sonido:** las pestañas que abren los Bots empiezan silenciadas. Las tuyas empiezan con sonido. Usá el botón del parlante, o **Silenciar pestaña** y **Activar el sonido de la pestaña** en el menú de la pestaña. La elección vale solo para esa pestaña, hasta que la cierres.
+- **Las pestañas de los Bots se cierran solas** después de **15 minutos** sin uso. Nunca se cierran la pestaña que estás mirando, una que te está esperando (como un inicio de sesión) ni las tuyas.
+- **Anuncios:** las pestañas de los Bots saltean una lista corta de sitios de anuncios y rastreo. Los sitios que visitás vos no cambian.
+- **Sin interrupciones:** si un Bot quiere mostrarte una página mientras estás en otra parte de la app, espera en la conversación de ese Bot.
+
+## Simulador de celular
+
+Mirá el simulador de iPhone o Android al lado de la conversación mientras un Bot trabaja en tu app. En una conversación de un proyecto que está en esta computadora, abrí el menú del proyecto y elegí **Simulador de celular**.
+
+- **iPhone:** necesita una Mac con Xcode. Para tocar la pantalla del iPhone, hacé clic en **Abrir en Simulator**.
+- **Android:** necesita Android Studio.
+- Viene activado. Para sacarlo del menú, desactivalo en **Configuración → Apariencia**.
+
+## Analizar una imagen
+
+Pedile a una IA que describa o lea una imagen y usá la respuesta en tu mensaje.
+
+1. En el menú del cuadro de mensaje, elegí **Analizar una imagen**.
+2. Elegí una imagen PNG, JPEG o WebP de hasta **25 MB**.
+3. Elegí el proveedor y el modelo, y decí qué querés saber.
+4. Hacé clic en **Enviar para analizar**, revisá el texto y hacé clic en **Sumar al borrador**.
+
+- Necesita un proveedor con un modelo de imágenes conectado en **Configuración → IA de los Bots**. La imagen va a ese proveedor, que puede cobrarte.
+- **Reducir imágenes grandes** ajusta la imagen a 1568 px y 5 MB. Desactivalo para mandar una captura larga en su tamaño original, hasta 5 MB.
+
+## Catálogo
+
+**Catálogo**, en la barra lateral, reúne las pestañas **Conectores**, **Plugins**, **Apps de los dispositivos** y **Marketplace**. Para abrir **Configuración**, hacé clic en tu foto abajo de la barra lateral o usá **⌘,** en Mac y **Ctrl+,** en Windows y Linux.
+
+## Agregar un artefacto a Favoritos
+
+Usá la estrella en la pestaña de un artefacto, o **Agregar a Favoritos** en el menú de la pestaña, para tener ese panel a mano. El favorito guarda el artefacto junto con el chat que lo muestra.
+
+- Al hacer clic en el favorito, incluso después de cerrar y volver a abrir la app, Mexerica abre ese chat con el artefacto al lado, en su versión más reciente.
+- Si el artefacto no se puede cargar, un aviso te dice qué hacer.
+- Las vistas previas de archivos no se pueden agregar a Favoritos.
+- Un favorito guardado en una versión anterior de la app puede no saber de qué chat salió. Abrí el chat, mostrá el artefacto y volvé a hacer clic en el favorito, o usá **Quitar de Favoritos**.
 
 ## Mapas en el chat
 
@@ -52,16 +113,80 @@ En Desktop, los documentos largos como **Artefactos** y **Entregables** tienen u
 
 Para desactivarlo, andá a **Configuración → Apariencia → Documentos** y desactivá **“Muestra un mapa para ir a cualquier parte de un documento largo.”**. Viene activado por defecto.
 
-## Modo presentación
+## Modo transmisión
 
-¿Vas a compartir pantalla o grabar? Activá el **Modo presentación**: oculta mails, direcciones IP, claves, tokens y montos de dinero en pantalla.
+¿Vas a compartir pantalla o grabar? Activá el **Modo transmisión**: oculta mails, direcciones IP, claves, tokens y montos de dinero en pantalla.
 
-- Activalo en **Configuración → Privacidad**, en el menú **Ver**, desde la paleta de comandos (**Cmd/Ctrl+K**) o con **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows y Linux). Mientras está activo, se ve el aviso **Modo presentación activo** en la esquina de la ventana.
+- Activalo en **Configuración → Privacidad y seguridad → Privacidad**, en el menú **Ver**, desde la paleta de comandos (**Cmd/Ctrl+K**) o con **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows y Linux). Mientras está activo, se ve el aviso **Modo transmisión activado** en la esquina de la ventana.
 - Arranca apagado y se guarda en esta computadora.
 
 <Warning>
-  El Modo presentación es **solo visual**. No cambia lo que copiás, escribís o enviás, ni reemplaza la protección del servidor. Tampoco cubre la terminal, páginas del navegador integrado ni bloques muy grandes. Cerrá lo sensible antes de compartir.
+  El Modo transmisión es **solo visual**. No cambia lo que copiás, escribís o enviás, ni reemplaza la protección del servidor. Tampoco cubre la terminal, páginas del navegador integrado ni bloques muy grandes. Cerrá lo sensible antes de compartir.
 </Warning>
+
+## Deshacer una respuesta del Bot
+
+Cuando un Bot que se ejecuta en esta computadora cambia archivos al responder, una línea debajo de la respuesta muestra **Cambios · N archivos**, con la cantidad de archivos creados, modificados y eliminados, y un botón **Deshacer** (bloqueado mientras un Bot trabaja).
+
+- **Deshacer** abre una página en lugar de la conversación. La conversación queda igual; solo los archivos vuelven al estado anterior a la respuesta. Esto incluye todo lo que cambió en la carpeta durante la respuesta, incluso lo que guardaste vos en ese tiempo.
+- Los archivos que se pueden recuperar aparecen con casillas marcadas. Los que **quedan como están** muestran el motivo, por ejemplo: "Modificado en una respuesta posterior. Deshacé esa primero." o "Demasiado grande para guardar (más de 5 MB)."
+- Los archivos creados por la respuesta van a la Papelera. En un sistema sin Papelera, quedan donde están.
+- Justo antes de escribir y otra vez antes de enviar a la Papelera, Mexerica lee cada archivo de nuevo. Si ya no está como lo dejó la respuesta, queda como está en lugar de sobrescribirse.
+- Si funciona, la página muestra cuántos archivos se recuperaron y cuántos fueron a la Papelera. La línea debajo de la respuesta muestra **Deshecho** y tu próximo mensaje le indica al Bot, en una frase fija sin nombres de archivos, que se restauraron archivos.
+- Cuando dos o más respuestas modificaron archivos, **Cambios en esta conversación · N archivos** encima del cuadro de mensaje abre la misma página para toda la conversación.
+
+Límites:
+
+- La línea solo aparece en la respuesta que el servidor marcó como responsable de los cambios. Una respuesta anterior a esta función, interrumpida al final o guardada por un servidor sin actualizar no tiene línea, solo el enlace **Cambios en esta conversación**. Con un servidor sin actualizar, la app no guarda nuevas versiones de archivos.
+- Si la línea no aparece justo después de la respuesta (por ejemplo, si saliste de la conversación y volviste), aparece cuando se actualiza la conversación. Los cambios siempre están en la página de la conversación.
+- Los archivos que suelen guardar contraseñas o claves (archivos `.env`, `.pem`, `.key`, `id_rsa` y `.npmrc`) nunca se guardan y siempre quedan como están.
+- En una carpeta muy grande (más de 50.000 elementos), los archivos creados por la respuesta pueden quedar como están en lugar de ir a la Papelera, para no eliminar por error algo que ya existía.
+- Las versiones solo quedan en esta computadora durante 7 días. No se guardan respuestas que cambian una cantidad muy grande de archivos. Los Bots en la nube no están incluidos y las apps de celular todavía no muestran esta función.
+- En **Configuración → Privacidad y seguridad → Seguridad → Versiones de archivos**, desactivá **Guardar versiones de archivos en cada respuesta del Bot** (activado por defecto) o eliminá todas las versiones guardadas con **Borrar versiones**.
+
+## Uso de recursos de los Bots
+
+Abrí **Uso de recursos de los Bots** cerca del final de la barra lateral para ver el procesador y la memoria que usan los trabajos activos que Mexerica ejecuta directamente en esta computadora.
+
+- Buscá por nombre de trabajo o Bot y seleccioná una columna para ordenar por mayor uso. El uso del procesador necesita dos lecturas. Podés seleccionar hasta 50 trabajos a la vez.
+- La primera versión no muestra trabajos iniciados por programas instalados por separado o en otras computadoras, aunque sean del mismo equipo, y nunca actúa sobre ellos.
+- Aparece en servidores compatibles y el administrador del servidor puede desactivarla. Las lecturas quedan en esta computadora.
+
+## Resumen del equipo en Estadísticas
+
+Arriba de **Estadísticas**, **Resumen de las conversaciones con los Bots** dice en una o dos frases cuántas preguntas te esperan y cuántos trabajos se terminaron en los últimos 7 días.
+
+- El servidor hace la cuenta, sin IA, usando solo conversaciones que podés abrir.
+- Las preguntas son solo las de tus propias conversaciones. El número puede ser menor que el de la **Bandeja de entrada**, que también muestra aprobaciones y otros pedidos.
+- Un número que no se pudo leer se omite en vez de mostrarse como cero.
+
+## Notificaciones en la computadora
+
+La computadora te avisa cuando un Bot termina, falla o te está esperando, y cuando alguien te menciona. Si la ventana que estás usando ya muestra esa conversación, no hay notificación.
+
+**Al hacer clic en una notificación** se abre el lugar exacto: el mensaje con la mención, la tarjeta que espera aprobación en la **Bandeja de entrada** o la última respuesta del trabajo.
+
+- Funciona solo con la misma cuenta y el mismo equipo abiertos, y con una ventana de la app abierta. El clic nunca cambia de cuenta ni de equipo.
+- Si el pedido ya se respondió o venció, la app te lo dice.
+- Si hacés clic en varias notificaciones, vale la última.
+
+## Consejos durante la espera
+
+Cuando una respuesta tarda más de **10 segundos**, una línea corta puede enseñarte algo sobre la app. Hay un consejo por respuesta. **Cerrar consejo** evita que ese consejo vuelva en esta computadora. Para desactivarlos todos, usá **Configuración → Apariencia → Consejos durante la espera**.
+
+## Si la app se cierra o falla un panel
+
+- **Al volver a abrirla:** la app vuelve a la misma conversación en cada panel y al trabajo que estaba abierto. Los mensajes ya enviados no se envían de nuevo. Un mensaje que escribiste sin conexión se envía cuando vuelve internet.
+- **Si un panel no se abre:** solo ese panel muestra **No se pudo mostrar este panel.** El resto de la ventana sigue funcionando. Usá **Volver a intentar** o **Recargar**.
+
+## No molestar
+
+Pausá los avisos por un rato, por ejemplo durante una reunión. Andá a **Configuración → Apariencia → Avisos y enfoque**, hacé clic en **Pausar avisos** y elegí **1 hora**, **2 horas**, hasta las 8 de la mañana o **Hasta que lo desactive**.
+
+- Los avisos vuelven solos a la hora que se muestra. Para que vuelvan antes, hacé clic en **Reanudar avisos ahora**.
+- Te seguimos avisando cuando un Bot necesita tu respuesta o aprobación, y sobre la seguridad de tu cuenta.
+- No se pierde nada: todo queda en la **Bandeja de entrada** y en las conversaciones. Los avisos retenidos no se mandan de nuevo después.
+- La pausa sigue a tu cuenta: vale para todos tus equipos de trabajo, computadoras y celulares.
 
 ## GitHub y paneles de operaciones
 
@@ -71,8 +196,19 @@ Junto a Kubernetes, Grafana, Linear, GitLab y bases de datos, Desktop muestra á
 
 - **Voz y Mamute:** dictado, voz **Live**, Berga por voz y transcripción de medios en [Voz y Mamute](/es-ar/apps/voice).
 - **Skyberga (macOS):** barra flotante y pines en pantalla con Apuntar y Preguntar en [Skyberga](/es-ar/apps/skyberga).
-- **Configuración:**
-  - **Equipo:** **General**, **Computadoras**, **Miembros**, **Facturación**, **Instrucciones**, **Skills**, **Memorias**, **Webhooks**, **Archivados** y **Registro de auditoría**.
-  - **Mis preferencias:** **Instrucciones personales**, **Voz** y **Sincronizar mi configuración**.
-  - **Cuenta:** **Perfil**, **Dispositivos con sesión iniciada**, **Autenticación** y **Vault**.
-  - **Esta computadora:** **Apariencia** (estilo Mexerica/Clásico, tema Sistema/Claro/Oscuro, idioma), **Actualizaciones**, **Ejecución local** y **Privacidad** (informes de fallas y uso — APAGADOS por defecto — y **Modo presentación**).
+- **Atajos:** mirá la lista completa en [Atajos de teclado](/es-ar/apps/shortcuts).
+
+### Qué hay en Configuración
+
+Algunos ítems aparecen solo cuando tu servidor ofrece la función o cuando administrás el equipo. Cada ítem se explica en [Configuración](/es-ar/apps/settings).
+
+- **Vos:** **Perfil**, **Apariencia**, **Memorias e instrucciones**, **Sincronizar mi configuración** y **Archivos y almacenamiento**.
+- **Equipo:** **General**, **Miembros**, **Proyectos**, **Facturación**, **Skills**, **Archivado** y **Registro de auditoría**.
+- **Bots:** **Ajustes de los Bots**.
+- **IA y voz:** **IA de los Bots**, **Voz**, **Búsqueda web** y **Creación de imágenes**.
+- **Computadoras:** **Esta computadora**, **Apps de los dispositivos**, **Skyberga** y **Equipos e IA**.
+- **Conexiones:** **Webhooks**.
+- **Privacidad y seguridad:** **Seguridad**, **Dispositivos con sesión iniciada**, **Apps conectadas**, **Bóveda**, **Privacidad**, **Aprobación de acciones**, **Aprobaciones automáticas** y la [revisión de órdenes ocultas](/es-ar/security/hidden-order-check).
+- **Actualizaciones**, **Ayuda** y, para quien administra el servidor, **Administración del servidor**.
+
+**Apariencia** tiene el tema, el idioma, el **Formato de hora**, **Avisos y enfoque**, **Documentos**, **Consejos durante la espera** y **Enter inicia una nueva línea**. **Privacidad** tiene los informes de fallas y uso (desactivados por defecto) y **Modo transmisión**.

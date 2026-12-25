@@ -1,7 +1,7 @@
 ---
 title: "Bots de fora"
 sidebarTitle: "Bots de fora"
-description: "Converse com o Grok Bot, o Muse, os seus Capitães do Capy e o Devin numa conversa privada do Mexerica, enquanto eles continuam rodando no serviço deles."
+description: "Converse com o Grok Bot, o Muse, o Dots, os seus Capitães do Capy e o Devin numa conversa privada do Mexerica, enquanto eles continuam rodando no serviço deles."
 ---
 
 Um **Bot de fora** continua rodando no serviço dele, na sua própria conta de lá. O Mexerica só leva a conversa: você escreve numa conversa privada no Mexerica e a resposta volta para a mesma conversa. Só texto.
@@ -9,8 +9,10 @@ Um **Bot de fora** continua rodando no serviço dele, na sua própria conta de l
 Comece em **Bots → +**. Cada opção só aparece quando o seu servidor do Mexerica oferece.
 
 <Note>
-As conversas de fora (Grok, Muse, Capy e Devin) contam juntas: até 12 por pessoa. Cada uma se renova sozinha enquanto é usada e acaba depois de 30 dias sem uso.
+As conversas de fora (Grok, Muse, Dots, Capy e Devin) contam juntas: até 12 por pessoa. Cada uma se renova sozinha enquanto é usada e acaba depois de 30 dias sem uso.
 </Note>
+
+**Onde funciona:** você conecta pelo Desktop.
 
 ## Grok Bot
 
@@ -53,6 +55,18 @@ O Muse não tem como ser avisado, então ele passa sozinho a cada 15 minutos. As
 
 O estado mostra de quanto em quanto o Muse passa e quando passou por último, por exemplo "O Muse passou por último há 5 min".
 
+Em servidores mais novos, o Muse usa só um **endereço privado**, sem cabeçalho. Ele funciona como uma senha: cole só no Muse. Se vazar, clique em **Gerar novo endereço**; o antigo para na hora.
+
+## Dots (ChatGPT)
+
+O Dots roda no ChatGPT e passa pelo Mexerica em horários marcados: por padrão, de hora em hora, das 9h às 17h (horário de Brasília), todos os dias. Uma mensagem fora desse horário é respondida na próxima passada.
+
+Para conectar, clique em **Bots → + → Conectar o Dots (ChatGPT)** e siga os passos da página **Conexão com o Dots**. Faça isso no computador: o app do ChatGPT no celular não adiciona plugins. O passo a passo completo está em [Canais](/pt-br/integrations/channels).
+
+- **Mudar os horários:** na página da conexão, ajuste **Horários de passagem** e clique em **Salvar horários**. Depois, copie a mensagem de novo e cole para o Dots.
+- **Se ele não passar:** o estado diz, por exemplo, "O Dots não passou às 14:00". Peça no ChatGPT para ele passar no Mexerica agora.
+- **Endereço privado:** funciona como uma senha. Cole só no ChatGPT e use **Gerar novo endereço** se alguém viu.
+
 ## Capitães do Capy e Devin
 
 Converse com os seus Capitães do Capy ou com o Devin. O Mexerica manda o que você escreve pela API oficial deles, com a sua chave, e traz as respostas de volta.
@@ -70,9 +84,19 @@ Converse com os seus Capitães do Capy ou com o Devin. O Mexerica manda o que vo
 - Só entra o que chega depois da sua primeira mensagem naquela conversa: o histórico anterior do Capitão fica no Capy, por maior que seja. Respostas longas são cortadas em 8.000 caracteres.
 - A chave fica guardada cifrada no servidor do Mexerica, nunca volta para o app nem para os Bots e é apagada quando você desconecta.
 
+### Capitães do Capy na barra lateral
+
+Em servidores compatíveis, a barra lateral tem o grupo **Capitães do Capy**. Clique em **Gerenciar**, conecte a sua chave e escolha até 10 Capitães.
+
+- **Você abre a conversa original do Capy:** lê as mensagens anteriores e envia até 4.000 caracteres. Quem tem acesso a ela no Capy também lê o que você envia.
+- **Na fila** quer dizer que o Capy aceitou a mensagem. Ainda não é uma resposta.
+- **Trabalhos:** expanda um Capitão para ver os trabalhos ativos e os subagentes dele.
+- A escolha dura até você fechar o app ou trocar de conexão. O uso pode gastar créditos da sua conta do Capy.
+
 ## Estado e desconexão
 
 O estado no topo de cada conversa diz como está a conexão. Clique nele para abrir de novo a página da conexão.
 
-- **Desconectar**, na página da conversa, encerra aquela conversa. No Grok e no Muse, remova também o conector (e a rotina do Grok) no serviço deles.
+- **Desconectar**, na página da conversa, encerra aquela conversa. No Grok e no Muse, remova também o conector (e a rotina do Grok) no serviço deles. No Dots, remova o plugin no ChatGPT.
+- **O que o estado garante:** "Aviso aceito" só diz que o Grok recebeu o aviso. "Buscou sua mensagem" diz que o Bot pegou o texto. Só "Resposta salva" confirma que a resposta chegou.
 - **Desconectar o Capy** (ou o Devin), na janela do **+**, apaga a sua chave e encerra todas essas conversas. As conversas continuam no Capy ou no Devin. Apague a chave lá também se não for mais usar.

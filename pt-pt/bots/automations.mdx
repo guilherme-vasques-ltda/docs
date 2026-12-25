@@ -4,12 +4,12 @@ sidebarTitle: "Automações e gatilhos"
 description: "Agende rotinas recorrentes, ative Bots via webhooks ou eventos de contas ligadas e acompanhe tudo no calendário de automações."
 ---
 
-As **Automações** (**gatilhos**) permitem que um Bot execute rotinas agendadas ou reaja a eventos externos sem ter de escrever um prompt de cada vez. Gira-as na vista de automações e veja as próximas execuções no **Calendário de automações**.
+As **Automações** (**gatilhos**) permitem que um Bot execute rotinas agendadas ou reaja a eventos externos sem ter de escrever um prompt de cada vez. Acompanhe-as todas no **Calendário de automações** e edite cada uma na respetiva conversa.
 
 ## Tipos de gatilho
 
 - **Agendamento:** corre um Bot nos dias e horas escolhidos no seu fuso horário (por exemplo, rever itens em aberto todas as manhãs ou resumir tarefas em atraso).
-- **Webhook:** acorda o Bot quando um serviço externo chama o endereço único do gatilho com o segredo gerado na configuração (também suporta notificações AWS SNS assinadas).
+- **[Webhook](/pt-pt/integrations/webhooks):** acorda o Bot quando um serviço externo chama o endereço único do gatilho com o segredo gerado na configuração (também suporta notificações AWS SNS assinadas).
 - **Eventos de contas ligadas:** suporta **5 eventos** das suas contas ligadas:
   - **Gmail:** novo email recebido.
   - **Google Calendar:** evento criado, atualizado, cancelado ou prestes a começar.
@@ -18,19 +18,222 @@ As **Automações** (**gatilhos**) permitem que um Bot execute rotinas agendadas
 
 - **Gatilhos criados por Bots começam DESLIGADOS (rascunho):** um Bot pode preparar um rascunho, mas **nunca o pode ativar sozinho** — um humano tem sempre de rever e ligar.
 - **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro.
+- **Servidor desligado à hora marcada:** a automação é executada uma vez, assim que o servidor volta, e depois retoma o horário normal. Um relatório das 8h pode chegar às 15h, por exemplo. Se falhou vários horários, ou se o seguinte chegar antes de a execução atrasada começar, só a mais recente é executada. Se a execução atrasada já estiver em curso, a seguinte é executada depois dela.
 - **Controlo de ritmo:** quando chegam muitos eventos ao mesmo tempo, o Mexerica agrupa rajadas até **20 entregas** no intervalo mínimo configurado e retém temporariamente o excesso.
 - **Filtros, validade e deduplicação:** na configuração do gatilho, pode filtrar eventos por remetente ou conteúdo, ignorar duplicados, definir data de expiração e escolher que credenciais o Bot pode usar ao correr.
+- **Mensagem de webhook suspeita:** se o texto parecer uma ordem plantada para enganar o Bot, como "ignore all previous instructions", fica retido antes de o Bot acordar. Na Área de trabalho, um cartão na conversa e na **Caixa de entrada** oferece **Executar mesmo assim**, **Marcar como lida**, **Editar** e **Responder**. Os telemóveis mostram só o aviso. São retidas até **20 mensagens por hora** em cada automação. Apanha formulações comuns e não é uma garantia. Vem ligado, mas o administrador do servidor pode desativá-lo. Para pôr uma IA a lê-las, veja [Verificação de ordens escondidas](/pt-pt/security/hidden-order-check).
 - **Lembretes simples:** um lembrete sem Bot apenas publica o texto à hora marcada sem chamar um modelo de IA.
+
+## Um trabalho por item
+
+No Mexerica Desktop, liga **Um trabalho por item** quando uma automação percorre uma lista, como clientes, encomendas ou pull requests. É pedido ao Bot que abra um trabalho separado para cada item, e a execução seguinte salta os que já foram tratados. A opção começa desligada, porque cada trabalho usa a IA que ligaste.
+
+- **Itens que mudaram:** um item que mudou é tratado de novo, desde que a origem indique a sua versão, como a data da última atualização.
+- **Limite:** até **20 trabalhos por execução**. O resto espera pela seguinte.
+- **Falhas:** se um trabalho nem começou, uma execução posterior tenta o item de novo, até **3 trabalhos** para a mesma versão. Se pode ter começado, o item fica à sua espera: verifique o trabalho e escolha **Tratar de novo** se quiser outro.
+- **Ver e refazer:** o editor da automação mostra o que a última execução fez e a lista de itens. **Tratar de novo** faz com que a próxima execução que encontrar o item abra um novo trabalho para ele; **Desfazer** volta atrás.
+- **O que fica guardado:** o identificador do item, a versão, o trabalho e as datas, nunca o conteúdo. Só você vê a lista.
+
+<Note>
+  É o Bot que escolhe o identificador de cada item, por isso um identificador que muda entre execuções pode repetir um item. A opção não está disponível para automações que só publicam num canal.
+</Note>
+
+## Próximos 7 dias
+
+**Onde funciona:** Desktop.
+
+No **Calendário de automações**, mude de **Semana** para **Próximos 7 dias** para ver o que os seus Bots e o Berga vão executar desde agora até ao fim do sexto dia depois de hoje. Escolha os Bots ao lado.
+
+- Uma rotina que corre várias vezes num dia ocupa uma linha, com quantas faltam e a próxima hora.
+- As rotinas pausadas e as execuções passadas não aparecem.
+- Um Loop mostra só a próxima verificação.
+
+## Automações no iPhone
+
+Abra **Áreas → Automações** para as ver todas, agrupadas em **Por lugar**, **Por horário** e **Por aviso de outro serviço**. Use o interruptor para ligar ou pausar uma. Toque numa automação para ver as instruções e as últimas execuções, ou para **Executar agora**, editar ou **Apagar automação**.
+
+1. Toque em **+**.
+2. Escolha **A uma hora certa**, **Quando eu chegar** ou **Quando eu sair**.
+3. Escolha um Bot seu e escreva o que ele deve fazer.
+
+Um agendamento que o formulário não consegue mostrar, como um dia do mês, fica como está. Mude-o no Desktop ou peça ao Bot.
+
+## Automações por lugar
+
+**Onde funciona:** cria-as no iPhone. O Desktop e o Android mostram-nas, pausam-nas, retomam-nas e executam-nas. Vêm disponíveis por predefinição, mas o administrador do servidor pode desligá-las.
+
+Uma automação pode começar quando chega a um lugar ou sai dele, mesmo com a app fechada. Escolha um lugar guardado ou guarde outro enquanto a cria.
+
+- **Por voz, também no CarPlay:** numa chamada aberta no iPhone, diga, por exemplo, "quando chegar ao escritório, diz-me as minhas mensagens". A voz repete o que percebeu e só a cria depois de um sim claro. O lugar tem de estar guardado primeiro.
+- **Permissão:** o iOS precisa da localização em **Sempre**, com a **Localização exata** ligada. Sem isso, a automação fica guardada à espera. **Executar agora** continua a funcionar.
+- **Privacidade:** a morada fica apenas no iPhone. A Mexerica só fica a saber que automação começou e se chegou ou saiu. A pesquisa de moradas é da Apple. Terminar sessão apaga os seus lugares.
+- **Sem internet:** a chegada espera até 1 hora para ser enviada. Depois disso, é descartada.
+- **Sem repetições:** atravessar a mesma fronteira outra vez em menos de 10 minutos conta como a mesma visita.
+- **Pausada no iPhone e ligada noutro dispositivo?** Abra a app no iPhone uma vez para voltar a poder começar por lugar.
+- **Limites:** até **20 lugares**, cerca de 200 metros à volta de cada um.
+- **Permissões dos Bots:** chegar ou sair não aprova nada. A automação usa apenas o que já permitiu.
+- Um Bot não pode criar uma automação por lugar nem ver os seus lugares. A exportação da equipa deixa estas automações de fora.
 
 ## Calendário de automações
 
-O ícone de calendário na barra lateral abre o **Calendário de automações** (vistas de mês, semana e dia), juntando:
+O ícone de calendário na barra lateral abre o **Calendário de automações**, nas vistas **Mês**, **Semana** e **Dia**. Junta:
 
 - execuções passadas e futuras de automações;
 - próximas verificações de **Loops**;
 - lembretes;
-- itens de **As minhas tarefas** quando ativado.
+- tarefas com data e horário reservado de **As minhas tarefas**, quando a área está ativada;
+- eventos do seu **Google Calendar** ligado e das **Agendas por link**;
+- publicações agendadas nas suas contas Otto ligadas, só para leitura.
+
+Em **Filtros**, ao lado, escolha o que aparece. No topo estão os separadores **Loops** e **Verificações únicas**, quando o servidor os oferece. Veja [Loops](/pt-pt/bots/loops) e [Verificações únicas](/pt-pt/bots/one-time-checks).
+
+**No Google Calendar, é você que decide:** um Bot só mexe na sua agenda quando pede numa conversa direta. Convidar pessoas e apagar eventos com convidados só pode ser feito por si, na app. Alguns servidores exigem uma autorização da Google separada para os Bots lerem a agenda. Nesse modo, não podem criar, alterar nem apagar eventos.
+
+**No Android:** abra **Áreas → Agenda de automações**, nas vistas **Mês** e **Dia**. Toque numa automação para ver quando se repete, ligá-la ou pausá-la e abrir a conversa dela. Os telemóveis mostram apenas automações.
 
 <Note>
-  Para rotinas que precisam de correr mesmo com o portátil fechado, corra o Bot numa VPS Linux ou numa Box. Para verificações únicas de seguimento agendadas pelo próprio Bot, veja [Loops](/pt-pt/bots/loops).
+  Para rotinas que precisam de correr mesmo com o portátil fechado, corra o Bot num computador que fique ligado, ou numa Box. Veja [Computadores](/pt-pt/bots/computers). Para verificações únicas de seguimento agendadas pelo próprio Bot, veja [Loops](/pt-pt/bots/loops).
 </Note>
+
+## Criar uma automação no calendário
+
+**Onde funciona:** Desktop (Mac, Windows e Linux). No iPhone e no Android, peça a um Bot, na conversa, para criar a automação.
+
+1. Abra o **Calendário de automações** na vista **Semana** ou **Dia** e clique numa hora vazia.
+2. Escolha **Toda semana** (nesse dia), **Dias úteis** ou **Todos os dias**.
+3. Preencha o nome, o que o Bot deve fazer e a conversa. As próximas execuções aparecem antes de guardar.
+4. Clique em **Criar automatização**. Nada é criado antes disso.
+
+- **Nova automatização**, no topo, abre o mesmo formulário, já com todos os dias às 9h.
+- Com uma conta Google ligada, o menu dessa hora também oferece **Novo evento**.
+- Na vista **Mês**, clicar num dia abre esse dia.
+- O formulário mostra só as suas conversas e serve só para horários. Para um webhook ou evento de conta, peça a um Bot na conversa.
+- Cada equipa tem um limite de automações ativas. Quando o atingir, pause ou elimine uma.
+
+## Editar uma automação
+
+**Onde funciona:** Área de trabalho. Só o dono da automação a pode editar.
+
+1. Abra a automação no painel lateral da conversa, em **Editar Bot → Automações** ou nos detalhes do calendário.
+2. Clique em **Editar**.
+3. Mude o nome, as instruções, a **Data de validade** ou, nas automações agendadas, o horário e o fuso horário.
+4. Clique em **Guardar alterações**.
+
+Guardar não liga nem desliga a automação, e as execuções anteriores mantêm-se.
+
+O **Limite de tempo por execução** é opcional, de **30 segundos a 30 minutos**. O relógio começa quando o Bot aceita a execução, não enquanto espera na fila. Quando o tempo acaba, o Bot para e a execução conta como falha. O que já fez não é desfeito.
+
+## Criar uma automação por webhook ou por evento de conta
+
+**Onde funciona:** peça na conversa do Bot, em qualquer app.
+
+1. Diga ao Bot o que o deve acordar e o que fazer. Por exemplo: "Cria uma automação por webhook que resume cada nova encomenda".
+2. Guarde o segredo. Só é mostrado **uma vez**. Se o perder, peça um novo.
+3. No outro serviço, defina o endereço da automação e envie o segredo no cabeçalho `X-Webhook-Secret`.
+4. Reveja o rascunho e ligue a automação. O Bot não a pode ligar por si.
+
+Para um evento do Gmail ou do Google Calendar, ligue primeiro a sua conta pessoal da Google nos [Mexerica Plugins](/pt-pt/integrations/mexerica-plugins).
+
+## Verificar antes de acordar
+
+**Onde funciona:** configura-se na Área de trabalho, nas automações agendadas. Está disponível por predefinição, mas o administrador do servidor pode desativá-la.
+
+A automação olha primeiro para os seus próprios dados e só acorda o Bot se algo mudou. Sem mudanças, nada começa e não se gastam tokens.
+
+1. Em **Editar**, abra **Verificar antes de acordar** e escolha **Leituras dos meus dados**.
+2. Adicione até **4 passos**: **Mensagens novas numa conversa**, **Notas alteradas** ou **Trabalho alterado**.
+3. Em **Acordar o Bot quando**, escolha **Qualquer passo for verdadeiro** ou **Todos os passos forem verdadeiros**.
+4. Marque a caixa de permissão e guarde.
+5. Use **Testar verificação** para ver o que aconteceria agora. Um teste nunca acorda o Bot nem gasta tokens.
+
+- **Primeira verificação:** só regista o ponto de partida. Não acorda o Bot.
+- **Onde se aplica:** só numa conversa que mais ninguém possa ler, nem sequer um canal externo.
+- **Se o Bot estiver ocupado:** essa vez é saltada, e a mudança seguinte acorda o Bot.
+- **Se a leitura falhar:** o Bot não acorda. Depois de **3 falhas seguidas**, a automação fica em pausa e recebe um aviso.
+- **Para a parar:** desmarque a permissão e guarde. Nesse estado, o Bot também não acorda. Para o voltar a acordar sempre, escolha **Nenhuma**.
+- **Quem pode alterar:** só você. Um Bot nunca pode.
+
+## Executar agora
+
+**Onde funciona:** Desktop, iPhone e Android, com um servidor atualizado.
+
+**Executar agora** executa uma automação uma vez, de imediato. Use para testar ou para compensar uma execução falhada. No Desktop, o botão está no painel lateral da conversa, nos detalhes do calendário e em **Editar**. No iPhone e no Android, abra as automações da conversa e toque numa.
+
+- **É a sério:** a automação pode enviar mensagens e gasta como em qualquer execução. A aplicação pergunta antes de começar.
+- **O horário não muda:** uma automação em pausa é executada esta vez e continua em pausa.
+- **Webhook e evento de conta:** usam um evento de teste, por isso o Bot pode não encontrar nada para fazer.
+- **Se o Bot estiver ocupado:** a execução espera que ele termine.
+- **Quem pode usar:** só o dono da automação. Um Bot nunca usa este botão.
+
+## Avisar só quando houver novidades
+
+**Onde funciona:** ativa no Desktop, com um servidor atualizado. O iPhone e o Android seguem a sua escolha.
+
+Abra **Editar** numa automação e ative **Avisar só quando houver novidades**. Vem desativado, e cada automação tem a sua escolha.
+
+- **Sem novidades:** não recebe aviso e a conversa não fica como não lida. A automação é executada na mesma e gasta o mesmo.
+- **Avisa sempre** quando há um erro, uma pergunta ou uma aprovação à sua espera.
+- **Na dúvida, avisa:** a execução só fica em silêncio quando o Bot regista que não havia novidades.
+- **Para confirmar depois:** **Editar** mostra essas execuções como **Executada, sem novidades**, com o motivo do Bot.
+
+## O que esta automatização pode fazer sozinha
+
+**Onde funciona:** Desktop, em automações com horário e Bots que usam o Claude Code, com um servidor atualizado.
+
+Quando uma automação é executada e não está ninguém presente, um passo que precisa da sua autorização é saltado. Em **Editar**, pode autorizar só aquilo de que essa automação precisa.
+
+- **O que pode autorizar:** **Ler ficheiros de uma pasta**, **Guardar ficheiros numa pasta** e **Abrir um site**, um de cada vez, até 20. A pasta inclui as subpastas; os ficheiros ocultos ficam de fora.
+- **Nomes dos ficheiros:** escreva-os nas instruções, porque o Bot não lista a pasta.
+- **O que precisa sempre de si:** comandos, enviar, publicar, eliminar, gastar, palavras-passe e os ficheiros de instruções do próprio Bot.
+- **Só nesta automação:** não se aplica à conversa nem a outra automação. Autorizar ou retirar tem efeito imediato, mesmo a meio de uma execução.
+- **Quando algo muda:** se mudarem as instruções, a conversa ou o computador, a autorização para até escolher **Permitir novamente**. Mudar só o nome ou o horário não a afeta.
+- **Quem pode autorizar:** só o dono da automação. Um Bot nunca pode.
+
+## Ensaiar
+
+**Onde funciona:** Desktop, nas mesmas automações.
+
+**Ensaiar**, em **Editar**, ao lado de **Executar agora**, executa a automação uma vez consigo presente para responder. Se houver alterações por guardar, o botão diz **Guardar e ensaiar**.
+
+- **É uma execução a sério, não uma simulação:** o Bot guarda ficheiros e abre sites.
+- **Como responder:** cada passo que precisa de si mostra um cartão na conversa e espera até 2 minutos. Sem resposta, o passo é saltado.
+- **Sempre nesta automatização:** inclui só a pasta do cartão, com as subpastas, ou o site. Não aparece nos passos que têm sempre de perguntar.
+- **Se a automação mudar durante o ensaio:** esse botão é recusado. Permita o passo uma vez ou ensaie de novo.
+
+## O que ficou de fora
+
+No fim da mesma lista aparecem até 5 execuções recentes que saltaram algum passo. Ficam ali durante 30 dias.
+
+- **Pasta ou site:** clique em **Permitir** para as próximas execuções, ou veja **Já permitido**.
+- **Uma ação que precisa sempre de si:** não pode ser autorizada ali. Os detalhes estão na conversa.
+- **O que recusou** não aparece.
+- **Não pode repetir só esse passo:** **Executar agora** repete o trabalho todo. Verifique antes se isso enviaria ou guardaria algo duas vezes.
+
+## Parar e perguntar antes de uma ação
+
+**Onde funciona:** escreve os pontos no Desktop, com um servidor atualizado. Pode responder no Desktop, no iPhone e no Android.
+
+Em **Editar**, na automação, use **Pare e pergunte-me antes de…** para dizer onde o Bot deve parar e esperar por si, como "Enviar o e-mail". Escreva um ponto por linha: até 10 pontos, com até 200 caracteres cada.
+
+1. Quando a execução chega a um ponto, é pedido ao Bot que mostre um cartão com exatamente o que vai fazer.
+2. O cartão aparece na conversa, na sua **Caixa de entrada** e no telemóvel.
+3. Aprove, recuse ou escreva uma alteração. O trabalho continua a partir daí.
+
+- **É um pedido, não um bloqueio:** o Bot pode deixar passar um ponto. Para impedir mesmo uma ação, limite as permissões do Bot.
+- **Ninguém responde em seu nome:** nem o Berga nem outro Bot pode aprovar por si. O texto de um email ou webhook não acrescenta nem retira um ponto.
+- **Os outros pontos continuam a valer:** depois da sua resposta, o Bot é lembrado deles.
+- **Se a pergunta mudar enquanto a lê:** uma resposta à versão antiga não é aceite. Leia a pergunta nova e responda outra vez.
+- **Quem altera a lista:** só você. Um Bot pode acrescentar um ponto a um rascunho que criou, mas nunca altera nem remove um.
+- **Quando se aplica:** as alterações contam a partir da próxima execução. As automações que só publicam num canal não têm este campo.
+
+## Automações numa Box em pausa
+
+Se a conversa corre numa Box alugada que está em pausa, o servidor acorda a Box cerca de 2 minutos antes da hora marcada. As automações com verificação não acordam a Box mais cedo, porque a execução pode ser saltada. O seu próprio computador nunca é acordado: a execução espera que ele volte.
+
+Depois da execução, uma Box gratuita entra em pausa após 30 minutos sem uso. Uma Box num plano fica ligada até alguém a pausar.
+
+## Ver também
+
+- [Fluxos de trabalho](/pt-pt/bots/workflows): etapas com aprovação de uma pessoa e como reparar uma automação parada.
+- [Loops](/pt-pt/bots/loops): o Bot volta a verificar algo sozinho.
+- [Verificações únicas](/pt-pt/bots/one-time-checks): ver um endereço web uma vez, sem IA.

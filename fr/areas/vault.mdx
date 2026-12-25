@@ -6,20 +6,22 @@ description: "Gardez vos secrets chiffrés sur vos appareils, partagez-les avec 
 
 Le **Vault** conserve vos secrets — tokens, clés API, mots de passe — chiffrés sur vos propres appareils. Le serveur stocke uniquement des données chiffrées et ne peut jamais ouvrir un élément. Les Bots utilisent un élément par son nom, et la valeur apparaît masquée sous la forme `[vault:NAME]`.
 
-Le Vault se trouve dans **Paramètres → Vault**.
+Le Vault se trouve dans **Paramètres → Confidentialité et sécurité → Coffre**. Il fonctionne aussi sur iPhone et Android, et chaque appareil rejoint le Vault séparément.
+
+Les noms des éléments ne sont pas chiffrés. N’y écrivez rien de secret.
 
 ## Ajouter un appareil
 
-1. Ouvrez **Paramètres → Vault** sur l'ordinateur.
+1. Ouvrez **Paramètres → Confidentialité et sécurité → Coffre** sur l'ordinateur.
 2. Cliquez sur **Ajouter cet ordinateur**.
-3. Le premier appareil est approuvé immédiatement. Les suivants attendent validation : ouvrez le Vault sur un appareil déjà approuvé, vérifiez que les deux codes correspondent et approuvez.
+3. Le premier appareil est approuvé immédiatement. Les suivants attendent validation : ouvrez le Vault sur un appareil déjà approuvé, vérifiez que les deux codes correspondent et approuvez. Quand l’application vous demande de confirmer un appareil, comparez les codes et cliquez sur **Confirmer → Ils correspondent**.
 4. Lorsque vous retirez un appareil, les autres cessent de lui faire confiance. En cas de perte ou de vol, fermez aussi ses sessions dans **Appareils connectés**.
 
 ## Mot de passe du Vault
 
-Dans **Paramètres → Vault**, créez un **mot de passe du Vault** pour l'ouvrir sur un nouvel appareil sans dépendre d'un autre appareil.
+Dans **Paramètres → Confidentialité et sécurité → Coffre**, créez un **mot de passe du Vault** pour l'ouvrir sur un nouvel appareil sans dépendre d'un autre appareil.
 
-- Choisissez un mot de passe connu de vous seul ou une clé générée (plus sûre) à conserver dans un gestionnaire de mots de passe ou sur papier. Le serveur ne voit jamais le mot de passe ni la clé.
+- Choisissez un mot de passe d’au moins 12 caractères connu de vous seul, ou cliquez sur **Utiliser une clé générée (plus sûre)** et conservez-la dans un gestionnaire de mots de passe ou sur papier. Le serveur ne voit jamais le mot de passe ni la clé.
 - Sur un nouvel appareil, saisissez le mot de passe du Vault pour l'ouvrir.
 - Vous pouvez le modifier. S'il a pu être vu, changez-le et retirez tout appareil inconnu.
 
@@ -28,31 +30,52 @@ Dans **Paramètres → Vault**, créez un **mot de passe du Vault** pour l'ouvri
 Dans **Éléments**, donnez un nom et une valeur au secret et choisissez avec qui le partager.
 
 - La valeur est chiffrée sur cet ordinateur avant tout envoi.
+- Chaque valeur peut atteindre 64 Kio.
 - Enregistrer un élément du même nom remplace sa valeur.
+- Au moins un de vos appareils personnels doit toujours pouvoir lire l’élément.
+- Toute personne qui peut utiliser un ordinateur avec lequel vous partagez peut aussi lire l’élément.
+- Retirer un accès n’efface pas une copie que l’appareil a déjà lue. Changez le secret là où il a été émis et enregistrez la nouvelle valeur.
 - Utilisez **Afficher** et **Masquer** pour vérifier une valeur.
+- Sur un Mac, le Mac vous demande de confirmer que c'est bien vous (Touch ID, Apple Watch ou le mot de passe du Mac) avant d'afficher ou de copier une valeur, ou de partager un élément avec un appareil de plus. Une confirmation dure 5 minutes et prend fin quand l'écran se verrouille ou que vous quittez l'app. Annuler n'affiche rien. Retirer un accès ne demande jamais de confirmation. Sur les autres ordinateurs, le Vault fonctionne comme avant.
 - **Supprimer** retire l'élément de tous les appareils de façon définitive.
 - Un secret envoyé directement dans le chat est vu par l'IA. Enregistrez-le plutôt dans le Vault et demandez au Bot de l'utiliser par son nom.
 
 ## Utilisation avec Bots et moteurs
 
 - Les Bots doivent avoir accès à l'élément sur l'ordinateur où ils tournent.
-- Le moteur Claude Code peut se connecter avec un token du Vault : il lit l'élément à chaque démarrage. Utilisez **Ajouter au Vault…** puis choisissez-le dans la liste.
+- Le moteur Claude Code peut se connecter avec un code d’accès du Vault : il lit l’élément à chaque démarrage. Utilisez d’abord **Ajouter au Vault…** pour mettre l’ordinateur dans le Vault et partager l’élément avec lui. Ensuite, à la connexion du moteur, choisissez **Use an access code from the Vault**.
 - L'IA appelle la valeur par nom ; les sorties d'outils affichent `[vault:NAME]` au lieu du secret.
 
 ## Depuis la CLI
 
 ```bash
 mexerica vault enroll                  # ajoute l'ordinateur au Vault
-mexerica vault devices                 # liste les appareils
+mexerica vault devices                 # liste les appareils et leurs codes
+mexerica vault approve DEVICE          # approuve un appareil en attente
+mexerica vault confirm DEVICE          # fait confiance à un appareil déjà approuvé
+mexerica vault remove-device DEVICE    # retire un appareil
+mexerica vault password --help         # affiche les commandes du mot de passe du Vault
 mexerica vault list                    # liste les éléments
-mexerica vault set                    # enregistre une valeur lue sur stdin
+mexerica vault set NAME                # enregistre une valeur lue sur stdin
 mexerica vault get NAME                # affiche un élément
 mexerica vault rm NAME                 # supprime un élément
+mexerica vault restart                 # repart avec un nouveau Vault vide
 ```
 
 ## En cas de perte d'appareils
 
 Si un appareil est retiré du Vault, les anciens éléments restent stockés mais ne s'y ouvrent plus : rajoutez l'appareil pour réutiliser le Vault dessus.
+
+### Recommencer le Vault
+
+S’il ne reste ni appareil ni mot de passe, vous pouvez démarrer un nouveau Vault vide.
+
+1. Ouvrez le Vault et cliquez sur **Recommencer le Coffre**.
+2. Lisez l’avis. **Déconnecter toutes les autres sessions de ce compte** met fin à vos autres sessions.
+3. Cochez que vous avez compris et cliquez sur **Continuer**.
+4. Confirmez votre identité en vous reconnectant au compte.
+
+Les anciens éléments restent stockés, mais aucun appareil ne peut plus les ouvrir. Les ordinateurs et les Box qui lisent le Vault perdent l’accès, et vous partagez de nouveau ce dont vous avez besoin.
 
 <Warning>
   Sans aucun appareil dans le Vault et sans mot de passe du Vault, les anciens éléments ne peuvent pas être récupérés. Conservez le mot de passe ou la clé générée en lieu sûr.

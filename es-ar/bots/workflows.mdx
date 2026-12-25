@@ -1,0 +1,105 @@
+---
+title: "Flujos de trabajo"
+sidebarTitle: "Flujos de trabajo"
+description: "Armá una secuencia corta de pasos en un proyecto: un Bot trabaja, una persona aprueba y el resultado se publica en la conversación."
+---
+
+Un **flujo de trabajo** es una secuencia corta de pasos dentro de un proyecto. Un Bot hace el trabajo y una persona aprueba cuando hace falta. Usalo cuando el mismo proceso se repite, como arreglar un problema, pedir aprobación y avisar que está listo.
+
+**Dónde funciona:** Desktop (Mac, Windows y Linux), con un servidor actualizado. Viene activado, pero el administrador del servidor puede desactivarlo. iPhone y Android no tienen la página de flujos de trabajo.
+
+## Crear un flujo de trabajo
+
+Primero, abrí al menos una conversación con un Bot tuyo en ese proyecto. El flujo usa esa conversación.
+
+1. Abrí el proyecto y hacé clic en **Flujos de trabajo**. El botón aparece solo cuando el servidor ofrece la función.
+2. Hacé clic en **Nuevo flujo de trabajo**.
+3. Elegí una **Plantilla**. Sus pasos aparecen justo abajo.
+4. Revisá el **Nombre del flujo de trabajo**.
+5. En **Conversación con Bot**, elegí el Bot que va a hacer el trabajo.
+6. En **Máximo de ejecuciones a la vez (1 a 10)**, elegí el límite. Por defecto es 2.
+7. Hacé clic en **Crear flujo de trabajo**.
+
+Todo flujo de trabajo sale de una plantilla. Todavía no podés armar tus propios pasos ni editarlos en la app.
+
+## Las plantillas
+
+- **Clasificar, corregir y aprobar un PR:** el Bot lee el issue o pull request, hace el arreglo, espera que una persona apruebe y publica el resultado en la conversación.
+- **Clasificar un incidente:** el Bot lee el incidente, espera la aprobación y publica una novedad en la conversación.
+- **Revisar y publicar:** el Bot revisa los cambios, espera la aprobación y publica que están listos para publicar. El flujo no publica nada por sí solo.
+- **Automatización detenida:** el Bot averigua por qué se frenó una automatización tuya. Mirá [Reparar una automatización detenida](#reparar-una-automatización-detenida).
+
+## Iniciar y seguir una ejecución
+
+1. En la tarjeta del flujo, comprobá que esté en **Activado**.
+2. Hacé clic en **Iniciar ejecución**.
+3. Seguí los pasos ahí mismo. **Última salida** muestra lo último que informó el Bot.
+
+También podés pedirle al Bot que inicie el flujo. Solo puede hacerlo desde la conversación propia del flujo, y solo si está activado.
+
+- **Pausar** y **Reanudar:** al reanudar, el paso actual empieza de nuevo. Se vuelve a llamar al Bot, y lo que diga sobre la llamada anterior no cuenta.
+- **Cancelar:** los pasos siguientes no arrancan. Un Bot que ya está trabajando todavía puede terminar su paso. Para frenar al Bot, usá **Detener** en su conversación.
+- **Quitar el flujo:** abrí el menú de la tarjeta y elegí **Quitar**. No se puede deshacer. Si tiene ejecuciones abiertas, primero terminalas o cancelalas.
+
+Después de cancelar, el paso en el que estaba la ejecución muestra qué pasó: **No se inició**, **Todavía puede terminar**, **Terminó después de la cancelación** o **Sin respuesta**.
+
+## Aprobar un paso
+
+Cuando una ejecución llega a una aprobación, muestra **Esperando tu aprobación** y espera. No cuesta nada mientras espera.
+
+- **Aprobar:** arranca el paso siguiente.
+- **Pedir cambios:** rechaza el paso y termina la ejecución con **Error**. El Bot no vuelve a empezar solo. Decile en la conversación qué cambiar e iniciá otra ejecución.
+
+La aprobación también aparece en tu **Bandeja de entrada**, en **Requiere tu atención**, con **Aprobar** y **Abrir flujo de trabajo**. **Descartar** solo saca el aviso de este dispositivo.
+
+## Cuando falla un paso
+
+Cuando un Bot no puede terminar un paso, la ejecución muestra **Un paso falló** y espera a una persona. Lo que ya está hecho se conserva. Muestra el motivo y lo que dijo el Bot, y vos elegís cómo seguir:
+
+- **Volver a intentar:** el mismo Bot empieza el paso de nuevo. Podés escribir una indicación de hasta **500 caracteres**, como hacer solo la primera parte. El campo aparece solo si podés escribirle a ese Bot. Si el paso envía o publica algo, comprobá antes si ya salió.
+- **Pasar a otro Bot:** otro de tus Bots hace solo este paso.
+- **Lo revisé, seguí:** el paso cuenta como hecho y arranca el siguiente.
+- **Omitir este paso:** al paso siguiente se le avisa que este no tiene resultado.
+- **Cancelar ejecución:** termina la ejecución.
+
+Un Bot nunca toma esta decisión. La ejecución espera hasta que alguien responda.
+
+### Pasárselo a otro Bot
+
+- **Qué Bot:** solo una conversación tuya con un Bot, en el mismo proyecto. Los pasos siguientes vuelven al Bot del flujo.
+- **Qué recibe:** las instrucciones del paso, que ves antes de confirmar, con qué empezó la ejecución, el último resultado y tu indicación. No lee la otra conversación.
+- **Quién lo lee:** todos los que ven el proyecto leen lo que informa el Bot. Solo vos ves qué conversación tiene el paso.
+- **Si el flujo lo escribió otra persona:** tu Bot no puede usar tu Chrome en este paso.
+- **Si perdés el acceso al proyecto:** no se llama a tu Bot, el paso falla y otra persona elige cómo seguir.
+
+## Reparar una automatización detenida
+
+Una automatización se desactiva sola después de fallar 5 veces seguidas. La plantilla **Automatización detenida** te ayuda a volver a activar una automatización tuya de ese proyecto.
+
+1. Creá el flujo con la plantilla **Automatización detenida**, en una conversación que solo vos puedas leer.
+2. Hacé clic en **Iniciar ejecución** y elegí la automatización.
+3. El Bot lee sus ajustes y últimas ejecuciones e informa la causa probable. No cambia nada.
+4. La ejecución te espera y muestra cómo está la automatización ahora y cómo va a quedar.
+5. Elegí **Activar** o **Dejar desactivada**.
+
+- **Activada no quiere decir arreglada:** la ejecución espera hasta **30 días** la próxima ejecución de la automatización. Solo una ejecución que llega al final muestra **Arreglada**.
+- **Si vuelve a fallar:** elegí **Desactivar de nuevo** o **Dejar activada**. Desactivarla no revierte lo que ya envió o cambió.
+- **Si no corre en ese tiempo:** el resultado es **Sin prueba**, y la automatización queda activada.
+- **Quién puede hacerlo:** solo quien creó el flujo, y solo con sus propias automatizaciones. Las demás personas del proyecto ven el avance, sin el nombre ni los detalles de la automatización.
+- **Si la conversación se comparte mientras la ejecución espera:** la ejecución se pausa y lo dice.
+- El administrador del servidor puede desactivar las reparaciones. En ese caso la plantilla no aparece.
+
+## Quién puede hacer qué
+
+- **Ver flujos y ejecuciones:** cualquiera que vea el proyecto.
+- **Crear, activar, desactivar o quitar:** cualquiera que pueda editar el proyecto.
+- **Iniciar, pausar, reanudar, aprobar, cancelar o elegir después de una falla:** cualquiera que vea el proyecto, salvo quienes tienen acceso de solo lectura.
+
+Un flujo llama al Bot de la persona que lo creó. Si esa persona pierde el acceso al proyecto, o saca de él la conversación con el Bot, una ejecución abierta se frena en su próximo paso de Bot y otra persona puede pasárselo a un Bot suyo. No arranca una ejecución nueva: creá otro flujo. Al eliminar el proyecto se cancelan sus ejecuciones abiertas.
+
+## Límites
+
+- Hasta **10 ejecuciones a la vez** por equipo.
+- Hasta **20 ejecuciones abiertas** por flujo, contando las que te esperan.
+- Las ejecuciones terminadas quedan en la lista **7 días**.
+- **Después de leer un plugin:** si le pediste al Bot, en la misma conversación, que lea datos con Mexerica Plugins y no le escribiste desde entonces, sus próximos pasos solo pueden leer, y la ejecución no muestra su resumen. Esto protege tus datos, porque otras personas del proyecto leen la ejecución. Escribile al Bot para volver a lo normal.

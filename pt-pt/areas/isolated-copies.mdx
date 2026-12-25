@@ -29,10 +29,34 @@ Se a pasta do projeto tiver pelo menos dois repositórios Git, **Pastas a inclui
 Cada pasta tem uma etiqueta com o nome e um resumo das alterações. Clique em qualquer etiqueta para abrir **Gerir cópia isolada**. Pode ver o ramo e o estado de cada pasta e usar os respetivos controlos:
 
 - **Abrir pasta** abre a pasta. **Atualizar a partir do projeto principal** traz as alterações mais recentes. **Juntar ao projeto principal** leva as alterações da pasta para o projeto principal.
-- **Enviar para revisão** aparece se a pasta tiver alterações e o **Botão de guardar e enviar** estiver ativo. A aplicação guarda as alterações no seu computador, envia o ramo para o GitHub e abre ou reutiliza um pull request. Se já houver uma revisão aberta, o botão passa a mostrar **Enviar alterações**. Pode escolher **Cancelar** entre etapas. O que já guardou fica no seu computador.
+- **Abrir terminal** abre a cópia no terminal, quando tem um só repositório. **Atualizar** volta a verificar o estado.
+- **Enviar para revisão** aparece quando a pasta tem alterações e o **Botão de guardar e enviar** está ativado. A app guarda as suas alterações no seu computador, envia o ramo para o GitHub e abre ou reutiliza um pull request. Se já houver uma revisão aberta, o botão passa a mostrar **Enviar alterações**. Pode escolher **Cancelar** entre etapas; o que já guardou fica no seu computador. A app recusa guardar ficheiros que pareçam segredos, como ficheiros `.env` e chaves, e lista-os para os juntar ao `.gitignore`.
 - Quando uma atualização é interrompida, use **Continuar atualização** ou **Cancelar atualização**. Se houver conflitos e a opção estiver ativa, também pode escolher **Pedir ao Bot para corrigir**.
 
 **Concluir cópia isolada** e **Descartar cópia isolada** aplicam-se a toda a cópia, não a pastas individuais. Em condições normais, **Concluir cópia isolada** fica indisponível até juntar as alterações de todas as pastas ao projeto principal.
+
+- **Descartar cópia isolada** deita fora a cópia e os ficheiros dela.
+- **Desassociar da conversa** mantém a cópia, mas já não ligada a esta conversa.
+- **Delete finished branch** remove o ramo que sobra depois de terminar.
+
+Quando não pode usar um botão, uma frase por baixo diz porquê.
+
+## Ver o que o Bot mudou
+
+Numa cópia com um só repositório, abra **Gerir cópia isolada** e escolha **O que o Bot mudou**. O painel mostra os ficheiros alterados desde o ramo de onde a cópia partiu.
+
+- Escolha **Empilhado** ou **Lado a lado**. Também pode **Ignorar espaços** e usar **Cores para daltónicos**.
+- Clique numa linha para escrever um comentário. Mantenha Shift e clique noutra linha do mesmo lado para marcar um intervalo. **Adicionar comentário** põe as linhas e a sua nota na caixa de mensagem, e o Bot recebe-as quando enviar.
+- Os ficheiros muito grandes, binários ou gerados aparecem sem o conteúdo, com o motivo.
+- **Última rodada** ainda não está disponível.
+
+Para comentar, abra o painel a partir de uma conversa. Pode desativar o painel em **Definições → Aparência**.
+
+## Ver todas as cópias neste computador
+
+Em **Definições → Este computador**, a lista **Cópias isoladas** mostra o projeto, o ramo, a pasta e as alterações de cada cópia. **Em uso** significa que um Bot está a trabalhar nela.
+
+Use **Abrir conversa** ou **Abrir pasta** para ir até à cópia. A lista não apaga nem termina nada, e as cópias terminadas não aparecem. O tamanho só é medido no Linux; o Mac e o Windows mostram **Tamanho indisponível**.
 
 ## Resolva conflitos
 
@@ -40,7 +64,9 @@ Se os mesmos ficheiros tiverem sido alterados na cópia e no projeto principal, 
 
 ## Altere as suas definições
 
-Abra **Definições** → **Aparência** → **Cópias isoladas**. As duas opções estão ativas por predefinição:
+Para esconder o **Enviar para revisão**, desative o **Botão de guardar e enviar** em **Gerir cópia isolada**.
+
+Para as outras opções, vá a **Definições** → **Aparência** → **Cópias isoladas**. As duas opções vêm ativadas:
 
 - **Mostra o botão para pedir ao Bot que corrija conflitos nas cópias isoladas.**
 - **Permite que uma nova cópia isolada inclua vários repositórios quando a pasta do projeto tem mais do que um.**

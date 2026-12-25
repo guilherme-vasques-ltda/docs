@@ -1,78 +1,214 @@
 ---
 title: "Desktop"
 sidebarTitle: "Desktop"
-description: "Utilisez Mexerica Desktop sur Mac, Windows ou Linux : Berga, onglets d'espace de travail, Drive, Incognito, PRs GitHub et réglages."
+description: "Utilisez Mexerica Desktop sur Mac, Windows ou Linux : Berga, onglets de travail, Drive, Incognito, pull requests GitHub et paramètres."
 ---
 
-**Mexerica Desktop** réunit **Berga**, vos Bots spécialisés et vos outils quotidiens d'ingénierie et d'opérations dans une seule fenêtre sur **macOS (Apple Silicon)**, **Windows** et **Linux**.
+**Mexerica Desktop** réunit **Berga**, vos Bots spécialistes et les outils d’ingénierie et d’exploitation du quotidien dans une seule fenêtre, sur **macOS (Apple Silicon et Intel)**, **Windows** et **Linux**.
 
 ## Installer, synchroniser et mettre à jour
 
-Téléchargez l'installateur sur [mexerica.app/download](https://mexerica.app/download). Pour connecter un autre ordinateur ou votre téléphone, installez l'application et **connectez-vous avec le même compte** — vos équipes, Berga, vos Bots et votre historique se synchronisent automatiquement. Gérez les mises à jour dans **Réglages → Mises à jour** ou compilez depuis les sources dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Téléchargez l’installateur sur [mexerica.app/download](https://mexerica.app/download). Pour connecter un autre ordinateur ou votre téléphone, installez l’application et **connectez-vous avec le même compte** : vos équipes, Berga, vos Bots et l’historique se synchronisent automatiquement. Si vous préférez, compilez depuis les sources dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
-## Ce que contient la barre latérale
+Dans **Paramètres → Mises à jour**, vous choisissez **Installer les mises à jour automatiquement**, cherchez une nouvelle version et redémarrez l’application pour l’installer.
 
-- **Berga, Bots et Tâches :** discutez avec Berga (CEO épinglé en haut), les Bots spécialisés, les canaux de groupe, les tâches et **Incognito** (discussion parallèle chiffrée de bout en bout).
-- **Boîte de réception :** uniquement ce qui attend votre décision — questions, approbations, cartes secrètes du Coffre, mentions et demandes d'accès à l'ordinateur.
-- **Drive, Documents et Wiki :** bibliothèque Markdown d'équipe avec instantanés de révision et **Demander sur la sélection** (voir [Drive et fichiers](/fr/areas/drive)).
-- **Projets et Tâches partagées :** dépôts GitHub regroupés par système ainsi que les tâches 1:1 avec vos collègues.
-- **Calendrier d'automatisation :** déclencheurs planifiés, Loops, rappels et tâches personnelles.
-- **Mes tâches, Personnes et Notes :** espaces personnels privés par personne et par équipe.
-- **Plugins et Connecteurs :** activez ou désactivez les espaces personnels, installez le pont **WhatsApp** à la demande et activez les plugins de code. **Connecteurs** s'ouvre comme une page dans la zone principale, comme **Plugins**, avec **Gérer les connexions** en haut ; le détail de chaque connecteur s'ouvre à la place de la liste, avec le fil d'Ariane **← Connecteurs**. C'est là que vous accordez les connecteurs d'équipe Bot par Bot.
+## Connecter votre propre serveur
 
-## Onglets d'espace de travail (**Nouvel onglet**)
+Pour que vos Bots travaillent jour et nuit, connectez un serveur Linux à vous. Dans Desktop, ouvrez **Paramètres → Ordinateurs et IA → Ajouter un ordinateur → Votre propre ordinateur** et choisissez une méthode :
 
-À côté de n'importe quelle conversation, ouvrez des onglets intégrés :
+- **SSH :** saisissez `utilisateur@serveur` et cliquez sur **Connecter**. Desktop utilise les clés SSH déjà présentes sur votre ordinateur et ne les envoie jamais à Mexerica. Si vous ne vous êtes jamais connecté à ce serveur, exécutez d’abord `ssh utilisateur@serveur` une fois dans un terminal et acceptez sa clé.
+- **Commande :** copiez la commande affichée et exécutez-la sur le serveur. Elle fonctionne une seule fois et expire au bout d’une heure. Ne la partagez pas.
 
-- **Projets** — vue d'ensemble du projet actif et de ses tâches.
-- **Navigateur** — onglets web intégrés avec **annotations épinglées** directement sur la page et prise en charge des extensions.
-- **Fichiers** — fichiers de Bot et stockage avec Corbeille (jusqu'à 100 suppressions définitives par demande).
-- **Terminal local** — PTY exécuté sur votre propre ordinateur.
-- **Terminal d'IA** — terminal sur l'ordinateur où tourne la conversation active.
-- **Cartes** (`/mapa` / `/map`) — diagrammes de flux et d'architecture (y compris le mode 3D isométrique).
-- **Écrans** (`/tela` / `/screen`) — séries d'écrans cliquables et prototypes.
-- **Surveillance** — vérifications de disponibilité et de santé depuis vos fournisseurs connectés (Better Stack, Grafana, etc.).
-- **Bureau** — regardez ou cliquez sur **Prendre la main** sur l'écran d'un ordinateur connecté ou d'une Box pendant qu'un Bot y travaille.
+Le serveur doit tourner sous Linux (x64 ou ARM64) et avoir accès à internet. Il reste uniquement dans votre compte tant que vous ne le partagez pas avec une équipe.
 
-## Cartes dans le chat
+<Note>
+  L’erreur 403 signifie que Mexerica a refusé l’adresse du serveur, ce qui arrive avec certains fournisseurs cloud. Connectez un serveur d’un autre fournisseur ou contactez l’assistance. Vous ne pouvez pas lancer cette connexion depuis un téléphone.
+</Note>
 
-Lorsqu'un Bot répond avec des lieux (adresses, boutiques, étapes d'un itinéraire), le message peut inclure une **carte** avec des repères numérotés, la liste des lieux et un bouton **Ouvrir dans la carte** qui ouvre OpenStreetMap dans votre navigateur.
+Pour voir votre version, ouvrez **Paramètres → Aide → À propos de Mexerica**, ou le bouton **?** en bas de la barre latérale. **Copier la version** ne copie que le numéro. Le même écran propose **Rechercher des mises à jour**, les téléchargements, la documentation et les liens vers les Conditions, la confidentialité et les licences.
 
-- La carte est dessinée par le serveur Mexerica avec des images OpenStreetMap dès que le message apparaît. Votre appareil n'ouvre OpenStreetMap que lorsque vous cliquez sur **Ouvrir dans la carte**.
-- Un administrateur peut désactiver les cartes pour l'équipe dans **Réglages → Général → Cartes dans le chat**. Lorsque c'est désactivé, ou si la carte ne peut pas être dessinée, le message affiche uniquement la liste.
+### Conditions et confidentialité
 
-## Mini-carte dans les longs documents
+À la connexion, vous lisez les Conditions d’utilisation et la Politique de confidentialité et cochez une case pour chacune. Quand une nouvelle version devient obligatoire, l’écran réapparaît par-dessus ce que vous faites. Rien de ce que vous écriviez n’est perdu. Dans votre compte, vous voyez l’état, la version et la date de chaque acceptation. Les anciens serveurs auto-hébergés n’affichent pas cet écran.
 
-Sur Desktop, les longs documents comme les **Artefacts** et les **Livrables** ont un petit bouton **Sections du document** en haut à droite. Il ouvre la liste des titres du document pour aller directement à la partie que vous voulez lire.
+## Ce qu’il y a dans la barre latérale
+
+- **Berga, Bots et travaux :** discutez avec Berga (le CEO, épinglé en haut), vos Bots spécialistes, les canaux de groupe, les travaux et **Incognito** (conversation parallèle chiffrée de bout en bout).
+- **Boîte de réception :** uniquement ce qui attend votre décision : questions, approbations, cartes de secrets du Vault, mentions et demandes d’accès à l’ordinateur.
+- **Drive, Documents et Wiki :** la bibliothèque Markdown de l’équipe, avec des instantanés de révisions et **Poser une question sur la sélection** (voir [Drive et Fichiers](/fr/areas/drive)).
+- **Projets et Tâches partagées :** les dépôts GitHub regroupés par système, plus les tâches en tête-à-tête avec un coéquipier.
+- **Calendrier des automatisations :** déclencheurs planifiés, Loops, rappels et tâches personnelles.
+- **Mes tâches, Personnes et Notes :** des espaces personnels privés, par personne et par équipe.
+- **[Catalogue](#catalogue) :** connecteurs, plugins, apps des appareils et Marketplace au même endroit.
+
+## Onglets de travail (**Nouvel onglet**)
+
+À côté de n’importe quelle conversation, ouvrez des onglets de travail intégrés :
+
+- **Projets** : vue d’ensemble du projet actif et travaux.
+- **Navigateur** : des onglets web intégrés avec des **épingles d’annotation** directement sur la page et la prise en charge des extensions (voir [Navigateur intégré](#navigateur-intégré)).
+- **Fichiers** : les fichiers des Bots et du stockage, avec la Corbeille (jusqu’à 100 suppressions définitives par requête).
+- **Terminal local** : un PTY qui tourne sur votre propre ordinateur.
+- **AI terminal** : un terminal sur l’ordinateur où tourne la conversation active.
+- **Cartes de processus** (`/mapa` / `/map`) : diagrammes de flux et d’architecture (avec un mode 3D isométrique).
+- **Écrans** (`/tela` / `/screen`) : ensembles d’écrans cliquables et prototypes.
+- **Supervision** : disponibilité et contrôles de santé des fournisseurs connectés (Better Stack, Grafana, etc.).
+- **Desktop** : regardez, ou cliquez sur **Prendre le contrôle** de l’écran d’un ordinateur connecté ou d’une Box pendant qu’un Bot y travaille.
+
+## Navigateur intégré
+
+- **Son :** les onglets ouverts par les Bots démarrent en sourdine. Les vôtres démarrent avec le son. Utilisez le bouton haut-parleur, ou **Couper le son de l’onglet** et **Rétablir le son de l’onglet** dans le menu de l’onglet. Le choix ne vaut que pour cet onglet, jusqu’à sa fermeture.
+- **Les onglets des Bots se ferment tout seuls** après **15 minutes** sans utilisation. L’onglet que vous regardez, un onglet qui vous attend (comme une connexion à un compte) et vos propres onglets ne sont jamais fermés.
+- **Publicités :** les onglets des Bots évitent une courte liste de sites de publicité et de pistage. Les sites que vous visitez ne changent pas.
+- **Pas d’interruptions :** si un Bot veut vous montrer une page pendant que vous êtes ailleurs dans l’application, elle attend dans la conversation de ce Bot.
+
+## Simulateur mobile
+
+Voyez le simulateur iPhone ou Android à côté de la conversation pendant qu’un Bot travaille sur votre application. Dans la conversation d’un projet présent sur cet ordinateur, ouvrez le menu du projet et choisissez **Simulateur mobile**.
+
+- **iPhone :** demande un Mac avec Xcode. Pour toucher l’écran de l’iPhone, cliquez sur **Ouvrir dans Simulator**.
+- **Android :** demande Android Studio.
+- L’option est activée par défaut. Pour la retirer du menu, désactivez-la dans **Paramètres → Apparence**.
+
+## Analyser une image
+
+Demandez à une IA de décrire ou de lire une image et utilisez la réponse dans votre message.
+
+1. Dans le menu de la zone de saisie, choisissez **Analyser une image**.
+2. Choisissez une image PNG, JPEG ou WebP de **25 Mo** maximum.
+3. Choisissez le fournisseur et le modèle, et dites ce que vous voulez savoir.
+4. Cliquez sur **Envoyer pour analyse**, vérifiez le texte et cliquez sur **Ajouter au brouillon**.
+
+- Il faut un fournisseur avec un modèle d’image connecté dans **Paramètres → IA des Bots**. L’image part chez ce fournisseur, qui peut vous facturer.
+- **Réduire les grandes images** ramène l’image à 1568 px et 5 Mo. Désactivez-la pour envoyer une longue capture d’écran à sa taille d’origine, jusqu’à 5 Mo.
+
+## Catalogue
+
+**Catalogue**, dans la barre latérale, réunit les onglets **Connecteurs**, **Plugins**, **Apps des appareils** et **Marketplace**. Pour ouvrir les **Paramètres**, cliquez sur votre photo en bas de la barre latérale ou utilisez **⌘,** sur Mac et **Ctrl+,** sous Windows et Linux.
+
+## Ajouter un artefact aux favoris
+
+Utilisez l’étoile sur l’onglet d’un artefact, ou **Ajouter aux favoris** dans le menu de l’onglet, pour garder ce panneau à portée de main. Le favori enregistre l’artefact avec la conversation qui l’affiche.
+
+- Un clic sur le favori, même après avoir fermé et rouvert l’application, ouvre cette conversation avec l’artefact à côté, dans sa version la plus récente.
+- Si l’artefact ne peut pas être chargé, un message vous indique quoi faire.
+- Les aperçus de fichiers ne peuvent pas être ajoutés aux favoris.
+- Un favori enregistré dans une version précédente de l’application peut ne pas savoir de quelle conversation il vient. Ouvrez la conversation, affichez l’artefact et cliquez de nouveau sur le favori, ou utilisez **Retirer des favoris**.
+
+## Cartes géographiques dans la conversation
+
+Quand un Bot répond avec des lieux (adresses, magasins, étapes d’un itinéraire), le message peut inclure une **carte** avec des repères numérotés, la liste des lieux et un bouton **Ouvrir dans la carte** qui ouvre OpenStreetMap dans votre navigateur.
+
+- La carte est dessinée par le serveur de Mexerica avec les images d’OpenStreetMap dès que le message apparaît. Votre appareil n’ouvre OpenStreetMap que si vous cliquez sur **Ouvrir dans la carte**.
+- Un administrateur peut désactiver les cartes pour l’équipe dans **Paramètres → Général → Cartes dans le chat**. Si elles sont désactivées, ou si la carte ne peut pas être dessinée, le message n’affiche que la liste.
+
+## Mini-plan dans les longs documents
+
+Sur Desktop, les longs documents comme les **Artefacts** et les **Livrables** ont un petit bouton **Sections du document** en haut à droite. Il ouvre la liste des titres du document pour sauter directement à la partie voulue.
 
 - Le bouton apparaît quand le document a **3 titres ou plus**.
-- La liste met en évidence la section que vous lisez. Un clic mène directement à cette partie.
-- Au clavier, les flèches haut et bas parcourent la liste, **Enter** va au titre choisi et **Esc** ferme la liste.
-- Quand du nouveau contenu arrive, la mini-carte ne bouge pas votre position de lecture.
+- La liste met en évidence la section que vous lisez. Cliquez sur un titre pour y aller.
+- Au clavier, les flèches haut et bas parcourent la liste, **Enter** saute au titre choisi et **Esc** ferme la liste.
+- Quand du contenu arrive, le mini-plan ne déplace pas votre position de lecture.
 
-Pour la désactiver, allez dans **Paramètres → Apparence → Documents** et désactivez **« Affiche une carte pour aller à n'importe quelle partie d'un document long. »**. Elle est activée par défaut.
+Pour le désactiver, allez dans **Paramètres → Apparence → Documents** et désactivez **« Shows a map to jump to any part of a long document. »**. Il est activé par défaut.
 
 ## Mode diffusion
 
-Vous partagez votre écran ou enregistrez une vidéo ? Activez le **Mode diffusion** : il masque les e-mails, adresses IP, clés, tokens et montants d'argent à l'écran.
+Vous partagez votre écran ou vous enregistrez ? Activez le **Mode diffusion** : il masque à l’écran les e-mails, adresses IP, clés, tokens et montants.
 
-- Activez-le dans **Réglages → Confidentialité**, dans le menu **Affichage**, depuis la palette de commandes (**Cmd/Ctrl+K**), ou avec **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows et Linux). Lorsqu'il est actif, un badge **Mode diffusion activé** s'affiche dans le coin de la fenêtre.
-- Il démarre désactivé et est enregistré sur cet ordinateur.
+- Activez-le dans **Paramètres → Confidentialité et sécurité → Confidentialité**, dans le menu **Afficher**, depuis la palette de commandes (**Cmd/Ctrl+K**) ou avec **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows et Linux). Tant qu’il est actif, un badge **Mode diffusion activé** s’affiche dans un coin de la fenêtre.
+- Il est désactivé au départ et enregistré sur cet ordinateur.
 
 <Warning>
-  Le mode diffusion est **uniquement visuel**. Il ne modifie pas le texte que vous copiez, tapez ou envoyez, et ne remplace pas la protection côté serveur. Il ne couvre pas non plus le terminal, les pages ouvertes dans le navigateur intégré ni les très grands blocs. Fermez toute information sensible avant de partager.
+  Le Mode diffusion est **uniquement visuel**. Il ne change pas le texte que vous copiez, tapez ou envoyez, et ne remplace pas la protection côté serveur. Il ne couvre pas non plus le terminal, les pages ouvertes dans le navigateur intégré ni les très grands blocs. Fermez tout ce qui est sensible avant de partager.
 </Warning>
 
-## GitHub et panneaux d'opérations
+## Annuler une réponse du Bot
 
-À côté de Kubernetes, Grafana, Linear, GitLab et des bases de données, Desktop affiche les arbres de fichiers modifiés, les diffs, l'état des vérifications et les actions PR **GitHub** (**Approuver**, **Demander des changements**, **Commenter** et **Fusionner** via `merge`, `squash` ou `rebase`) grâce à votre session locale `gh auth login`.
+Quand un Bot qui tourne sur cet ordinateur modifie des fichiers pendant qu’il répond, une ligne sous cette réponse indique **Modifications · N fichiers**, avec le nombre de fichiers créés, modifiés et supprimés, et un bouton **Annuler** (verrouillé tant qu’un Bot travaille encore).
 
-## Voix, Skyberga et Réglages
+- **Annuler** ouvre une page à la place de la conversation. La conversation reste la même ; seuls les fichiers reviennent à leur état d’avant cette réponse. Cela inclut tout ce qui a changé dans le dossier pendant la réponse, même ce que vous avez enregistré vous-même pendant ce temps.
+- Les fichiers qui peuvent revenir sont listés avec une case à cocher, toutes cochées. Les fichiers qui **Restent tels quels** expliquent pourquoi, par exemple « Changed in a later reply. Undo that one first. » ou « Too big to keep (over 5 MB). »
+- Les fichiers créés par la réponse vont dans la Corbeille. Sur un système sans Corbeille, ils restent où ils sont.
+- Juste avant d’écrire, puis avant la mise à la Corbeille, Mexerica relit chaque fichier. S’il n’est plus tel que la réponse l’a laissé, il reste tel quel au lieu d’être écrasé.
+- Quand tout se passe bien, la page indique combien de fichiers sont revenus et combien sont allés à la Corbeille. La ligne sous la réponse affiche alors **Annulé**, et votre message suivant dit au Bot, en une phrase fixe sans noms de fichiers, que des fichiers ont été remis en état.
+- Quand au moins deux réponses ont modifié des fichiers, **Modifications dans cette conversation · N fichiers**, au-dessus de la zone de saisie, ouvre la même page pour toute la conversation.
 
-- **Voix et Mamute :** dictée, voix **Live**, Berga à la voix et transcription de médias dans [Voix et Mamute](/fr/apps/voice).
-- **Skyberga (macOS) :** barre flottante et repères Pointer et demander dans [Skyberga](/fr/apps/skyberga).
-- **Réglages :**
-  - **Équipe :** **Général**, **Ordinateurs**, **Membres**, **Facturation**, **Instructions**, **Skills**, **Mémoires**, **Webhooks**, **Archivés** et **Journal d'audit**.
-  - **Mes préférences :** **Instructions personnelles**, **Voix** et **Synchroniser ma configuration**.
-  - **Compte :** **Profil**, **Appareils connectés**, **Authentification** et **Coffre**.
-  - **Cet ordinateur :** **Apparence** (style Mexerica/Classique, thème Système/Clair/Sombre, langue), **Mises à jour**, **Exécution locale** et **Confidentialité** (rapports de plantage et d'usage — DÉSACTIVÉS par défaut — et **Mode diffusion**).
+Limites :
+
+- La ligne n’apparaît que sur une réponse que le serveur a marquée comme auteur des changements. Une réponse antérieure à cette fonction, une réponse dont la fin a été coupée ou une réponse enregistrée par un serveur non mis à jour n’a pas de ligne, seulement le lien **Modifications dans cette conversation**. Avec un serveur non mis à jour, l’application ne conserve aucune nouvelle version de fichier.
+- Si la ligne n’apparaît pas juste après une réponse (par exemple, vous avez quitté la conversation puis êtes revenu), elle apparaît quand la conversation s’actualise. Les changements sont toujours sur la page de la conversation.
+- Les fichiers qui contiennent souvent des mots de passe ou des clés (fichiers `.env`, `.pem`, `.key`, `id_rsa` et `.npmrc`) ne sont jamais conservés : ils restent donc toujours tels quels.
+- Dans un très grand dossier (plus de 50 000 éléments), les fichiers créés par la réponse peuvent rester tels quels au lieu d’aller à la Corbeille, pour que rien de ce qui existait déjà ne soit retiré par erreur.
+- Les versions restent uniquement sur cet ordinateur, pendant 7 jours. Les réponses qui modifient un très grand nombre de fichiers ne sont pas conservées. Les Bots qui tournent dans le cloud ne sont pas concernés, et les applications de téléphone ne montrent pas encore cela.
+- Dans **Paramètres → Confidentialité et sécurité → Sécurité → Versions des fichiers**, désactivez **Conserver les versions des fichiers à chaque réponse du Bot** (activé par défaut), ou supprimez toutes les versions conservées avec **Effacer les versions**.
+
+## Ressources utilisées par les Bots
+
+Ouvrez **Ressources utilisées par les Bots** en bas de la barre latérale pour voir le processeur et la mémoire utilisés par les travaux actifs que Mexerica exécute directement sur cet ordinateur.
+
+- Cherchez par nom de travail ou de Bot, et sélectionnez une colonne pour placer la plus forte consommation en premier. La mesure du processeur demande deux relevés. Vous pouvez sélectionner jusqu’à 50 travaux à la fois.
+- La première version ne montre pas le travail lancé par des programmes installés séparément ni sur d’autres ordinateurs, même de la même équipe, et n’agit jamais dessus.
+- La fonction apparaît sur les serveurs compatibles, et l’administrateur du serveur peut la désactiver. Les relevés restent sur cet ordinateur.
+
+## Résumé d’équipe dans les Statistiques
+
+En haut des **Statistiques**, **Résumé des conversations avec les Bots** dit en une ou deux phrases combien de questions vous attendent et combien de travaux ont été faits ces 7 derniers jours.
+
+- C’est le serveur qui compte, sans IA, en utilisant seulement les conversations que vous pouvez ouvrir.
+- Les questions sont uniquement celles de vos propres conversations. Le nombre peut être inférieur à celui de la **Boîte de réception**, qui affiche aussi les approbations et d’autres demandes.
+- Un nombre qui n’a pas pu être lu est omis au lieu d’être affiché à zéro.
+
+## Notifications sur l’ordinateur
+
+L’ordinateur vous prévient quand un Bot termine, échoue ou vous attend, et quand quelqu’un vous mentionne. Si la fenêtre que vous utilisez affiche déjà cette conversation, il n’y a pas de notification.
+
+**Cliquer sur une notification** ouvre l’endroit exact : le message avec la mention, la carte en attente d’approbation dans la **Boîte de réception** ou la dernière réponse du travail.
+
+- Cela ne fonctionne qu’avec le même compte et la même équipe ouverts, et avec une fenêtre de l’application ouverte. Le clic ne change jamais de compte ni d’équipe.
+- Si la demande a déjà reçu une réponse ou a expiré, l’application vous le dit.
+- Si vous cliquez sur plusieurs notifications, seule la dernière compte.
+
+## Astuces pendant l’attente
+
+Quand une réponse prend plus de **10 secondes**, une courte ligne peut vous apprendre quelque chose sur l’application. Il y a une astuce par réponse. **Fermer l’astuce** empêche cette astuce de revenir sur cet ordinateur. Pour toutes les désactiver, utilisez **Paramètres → Apparence → Astuces pendant l’attente**.
+
+## Si l’application se ferme ou qu’un panneau échoue
+
+- **À la réouverture :** l’application revient à la même conversation dans chaque volet, et au travail qui était ouvert. Les messages déjà envoyés ne sont pas renvoyés. Un message écrit hors ligne part au retour de la connexion.
+- **Si un panneau ne s’ouvre pas :** seul ce panneau affiche **Impossible d’afficher ce panneau.** Le reste de la fenêtre continue de fonctionner. Utilisez **Réessayer** ou **Recharger**.
+
+## Ne pas déranger
+
+Suspendez les alertes un moment, par exemple pendant une réunion. Allez dans **Paramètres → Apparence → Notifications et concentration**, cliquez sur **Suspendre les alertes** et choisissez **1 heure**, **2 heures**, jusqu’à 8 h du matin ou **Jusqu’à ce que je le désactive**.
+
+- Les alertes reviennent toutes seules à l’heure indiquée. Pour les faire revenir plus tôt, cliquez sur **Réactiver les alertes**.
+- Vous êtes quand même averti quand un Bot a besoin de votre réponse ou approbation, et pour la sécurité de votre compte.
+- Rien n’est perdu : tout reste dans la **Boîte de réception** et dans les conversations. Les alertes retenues ne sont pas renvoyées plus tard.
+- La pause suit votre compte : elle vaut pour toutes vos équipes, vos ordinateurs et vos téléphones.
+
+## Panneaux GitHub et exploitation
+
+En plus de Kubernetes, Grafana, Linear, GitLab et des bases de données, Desktop affiche l’arborescence des fichiers modifiés, les diffs, l’état des vérifications et les actions de PR **GitHub** (**Approuver**, **Demander des modifications**, **Commentaire** et **Fusionner** via `merge`, `squash` ou `rebase`) avec votre session locale `gh auth login`.
+
+## Voix, Skyberga et Paramètres
+
+- **Voix et Mamute :** dictée, voix **En direct**, Berga à la voix et transcription de médias dans [Voix et Mamute](/fr/apps/voice).
+- **Skyberga (macOS) :** barre flottante et épingles Point & Ask sur l’écran dans [Skyberga](/fr/apps/skyberga).
+- **Raccourcis :** la liste complète est dans [Raccourcis clavier](/fr/apps/shortcuts).
+
+### Ce qu’il y a dans les Paramètres
+
+Certains éléments n’apparaissent que si votre serveur propose la fonction ou si vous gérez l’équipe. Chacun est expliqué dans [Paramètres](/fr/apps/settings).
+
+- **Vous :** **Profil**, **Apparence**, **Mémoires et instructions**, **Synchroniser ma config** et **Fichiers et stockage**.
+- **Équipe :** **Général**, **Membres**, **Projets**, **Facturation**, **Skills**, **Archives** et **Journal d’audit**.
+- **Bots :** **Réglages des Bots**.
+- **IA et voix :** **IA des Bots**, **Voix**, **Recherche web** et **Création d’images**.
+- **Ordinateurs :** **Cet ordinateur**, **Apps des appareils**, **Skyberga** et **Ordinateurs et IA**.
+- **Connexions :** **Webhooks**.
+- **Confidentialité et sécurité :** **Sécurité**, **Appareils connectés**, **Apps connectées**, **Coffre**, **Confidentialité**, **Approbation des actions**, **Approbations automatiques** et la [vérification des ordres cachés](/fr/security/hidden-order-check).
+- **Mises à jour**, **Aide** et, pour la personne qui fait tourner le serveur, **Administration du serveur**.
+
+**Apparence** contient le thème, la langue, **Format de l’heure**, **Notifications et concentration**, **Documents**, **Astuces pendant l’attente** et **Entrée commence une nouvelle ligne**. **Confidentialité** contient les rapports de plantage et d’utilisation (désactivés par défaut) et le **Mode diffusion**.

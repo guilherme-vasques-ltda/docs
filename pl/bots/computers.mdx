@@ -1,0 +1,174 @@
+---
+title: "Komputery dla Twoich Botów"
+sidebarTitle: "Komputery"
+description: "Podłącz drugi komputer, sprawdź, co robią na nim Boty, wybierz, kto może z niego korzystać, i zmieniaj jego ustawienia."
+---
+
+Każdy Bot pracuje na **komputerze**: tam są pliki i tam uruchamiane są polecenia. Ta strona pokazuje, jak podłączać komputery i dbać o nie w aplikacji na komputer.
+
+- O wynajmowaniu komputera w chmurze mówią [Wynajmowane komputery](/pl/bots/rented-computers).
+- O wyborze AI działającego na komputerze mówią [Silniki i komputery](/pl/bots/runtimes).
+
+## Podłącz drugi komputer
+
+Działa dla Mac, Windows i Linux.
+
+<Steps>
+  <Step title="Zainstaluj aplikację">
+    Na drugim komputerze pobierz **Mexerica Desktop** z [mexerica.app/download](https://mexerica.app/download).
+  </Step>
+  <Step title="Zaloguj się na to samo konto">
+    Użyj tego samego konta Google, Apple lub e-maila. Komputer sam dołączy do Twoich zespołów.
+  </Step>
+  <Step title="Sprawdź">
+    Otwórz **Ustawienia → Computers & AI**. Drugi komputer jest na liście. Bot może już na nim działać.
+  </Step>
+</Steps>
+
+Twój komputer działa tylko, gdy jest włączony i Mexerica jest otwarta.
+
+### Telefon
+
+Zainstaluj aplikację na iPhonie, iPadzie lub Androidzie i zaloguj się na to samo konto. Telefon śledzi, odpowiada i zatwierdza pracę. Boty nie działają na telefonach.
+
+### Serwer Linux lub VPS
+
+Serwer połączysz z aplikacji na komputer, przez SSH lub poleceniem. Zobacz [Połącz serwer lub VPS](/pl/bots/connect-server).
+
+Inne sposoby, aby Boty pracowały przy wyłączonym komputerze:
+
+- zainstaluj Mexerica Desktop na drugim, stale włączonym komputerze; albo
+- użyj [wynajętego komputera](/pl/bots/rented-computers), jeśli serwer to oferuje; albo
+- jeśli umiesz budować programy, użyj polecenia `agent` z [wiersza poleceń (CLI)](/pl/apps/cli).
+
+## Gdzie są ustawienia
+
+- **Ustawienia → Ten komputer:** nazwa tego komputera, co Boty na nim robiły, poświadczenia do integracji i przenoszenie rozmów razem z plikami.
+- **Ustawienia → Computers & AI:** wszystkie komputery zespołu, z których możesz korzystać, AI na każdym i zużycie AI.
+- **Menu ⋯ komputera → Ustawienia…:** ustawienia tego konkretnego komputera. Widzą je tylko osoby nim zarządzające. Gdy komputer jest offline, widać ostatnie zgłoszone ustawienia i nie można ich zmienić.
+
+Aby zmienić nazwę drugiego komputera, użyj **Zmień nazwę** w jego menu **⋯**.
+
+## Co Bot może robić bez pytania
+
+W **Ustawienia…** część **Co bot może zrobić na tym komputerze bez pytania** ma trzy przełączniki:
+
+- **Zobacz ekran**
+- **Otwieraj i korzystaj z aplikacji**
+- **Skorzystaj z terminala**
+
+Przy nowej instalacji na Twoim komputerze są włączone, a na komputerze zespołu wyłączone. Na samym komputerze karta **Jak darmowe są tutaj twoje boty** ma jeszcze trzy opcje. Każdą opisuje [Bezpieczeństwo i uprawnienia](/pl/security/overview#dostęp-do-komputera).
+
+Gdy Bot korzysta z komputera, kliknij **Zatrzymaj boty**, aby zatrzymać tam wszystkie. Wracają dopiero po kliknięciu **Wznów**.
+
+## Udostępnij komputer zespołowi
+
+<Steps>
+  <Step title="Otwórz dostęp">
+    W **Ustawienia → Computers & AI** otwórz menu **⋯** komputera i wybierz **Zarządzaj dostępem…**.
+  </Step>
+  <Step title="Wybierz, kto może korzystać">
+    Zezwól całemu zespołowi, łącznie z osobami dołączającymi później, albo tylko niektórym.
+  </Step>
+  <Step title="Wybierz, kto zarządza">
+    Zarządzający mogą też dodawać AI, zmieniać nazwę komputera i dawać dostęp innym. Zarządzających wybiera tylko właściciel.
+  </Step>
+</Steps>
+
+<Warning>
+  Każdy, kto może korzystać z komputera, może kazać Botom czytać to, co na nim jest. Elementy [Vaultu](/pl/areas/vault) udostępnione temu komputerowi też są w jego zasięgu.
+</Warning>
+
+## Uruchamianie i aktualizacje
+
+- **Otwieranie Mexerica przy logowaniu:** aplikacja otwiera się po zalogowaniu do komputera, więc Boty wracają po restarcie. Widać to tylko na samym komputerze.
+- **Zainstaluj aktualizacje automatycznie:** aktualizuje Mexerica na tym komputerze, gdy nic na nim nie działa.
+
+## Nie pozwól komputerowi się zawiesić
+
+- **Chroń przed małą ilością pamięci** (domyślnie włączone):
+  - powyżej 80% pamięci zatrzymuje bezczynne AI. Wracają przy następnej wiadomości;
+  - powyżej 90% zatrzymuje procesy, które uruchomiły;
+  - powyżej 95% restartuje wszystkie AI i przerywa trwające odpowiedzi.
+- **Zatrzymaj także wszystkie kontenery Docker powyżej 90%:** opcjonalne. Obejmuje też kontenery uruchomione przez Ciebie.
+- **Wstrzymywanie nowych rozmów przy dużym użyciu pamięci** (domyślnie włączone, przy 90%): powyżej limitu nic nowego się nie zaczyna. To, co działa, działa dalej. Wybierz od 70% do 95% w **Limit pamięci**.
+
+Gdy wiadomość jest wstrzymana, wybierz **Poczekaj i wyślij** albo **Wybierz inną maszynę**. Jeśli czekasz, wyjdzie sama, gdy zwolni się pamięć.
+
+Gdy kończy się dysk, komputer może pokazać powiadomienie z **Wyczyść pamięć podręczną**. Usuwa pamięci podręczne pakietów i kompilacji, na przykład Go, pnpm, pip i Docker. Pliki robocze, logowania oraz obrazy i wolumeny Dockera zostają. Następne instalacje potrwają dłużej.
+
+## Nie pozwól Macowi zasnąć
+
+Tylko Mac, w sekcji **Zapobiegaj automatycznemu uśpieniu komputera Mac**:
+
+- wyłączone (domyślnie);
+- gdy działają lokalne zlecenia;
+- gdy jesteś zalogowany do Mexerica.
+
+Przy dwóch ostatnich możesz też włączyć **Tylko po podłączeniu do zasilania** i **Pozostaw ekran włączony**. Aplikacja musi pozostać otwarta. Zamknięcie pokrywy albo wybranie uśpienia i tak usypia Maca.
+
+## Terminal i porty
+
+Te ustawienia widać tylko na samym komputerze:
+
+- **Otwieraj linki terminala w rozmowie** (Mac i Linux, domyślnie włączone): strona otwarta przez polecenie pokazuje się jako karta w przeglądarce rozmowy. Zmiana dotyczy następnych otwieranych terminali.
+- **Używaj klucza AI z terminala:** wyłączone, dopóki nie pozwolisz. Zobacz [jak to działa](/pl/bots/runtimes#użyj-klucza-ai-z-terminala).
+- **Folder obszaru roboczego:** otwiera folder, w którym Mexerica trzyma pracę Botów.
+- **Porty lokalne:** pokazuje programy czekające na połączenia na tym komputerze. Lista odświeża się co 10 sekund. Dla procesów, które na to pozwalają, użyj **Pauza** lub **Zatrzymaj proces**.
+
+## Poświadczenia do integracji
+
+Pozwalają Botowi korzystać z zewnętrznej usługi bez przekazywania mu klucza. Działa tylko w wersji na komputer, na komputerze, który należy do Ciebie.
+
+<Steps>
+  <Step title="Dodaj poświadczenie">
+    W **Ustawienia → Ten komputer**, na karcie **Poświadczenia do integracji**, kliknij **Dodaj poświadczenie**.
+  </Step>
+  <Step title="Wypełnij">
+    - **Nazwa:** wielkie litery, cyfry i `_`, na przykład `BILLING_API`.
+    - **Klucz:** klucz usługi. Nigdy więcej nie jest pokazywany.
+    - **Adres:** jeden adres `https://`. Tylko on dostaje klucz.
+    - **Ścieżka:** dozwolone są tylko ścieżki zaczynające się od tej.
+    - **Dozwolone metody:** na przykład GET do odczytu i POST do wysyłania.
+    - **Sposób wysyłania klucza:** tak, jak mówi dokumentacja usługi.
+  </Step>
+  <Step title="Poproś Bota">
+    Podaj w czacie nazwę poświadczenia. Bot poprosi o wywołanie, a Mexerica użyje do niego klucza.
+  </Step>
+</Steps>
+
+- Użyj **Wymień klucz** lub **Usuń** w dowolnej chwili. Obowiązuje od następnego wywołania.
+- Jeśli odpowiedź usługi zawiera klucz w formie, którą Mexerica rozpoznaje, odpowiedź jest odrzucana. Form nierozpoznanych to nie obejmuje.
+- Poświadczenia należą do konta i serwera, na który jesteś zalogowany. Po zmianie dodaj je ponownie.
+- Zapis przechowuje tylko nazwę, metodę, wynik i rozmiar każdego wywołania.
+- Nie działa z programami, które czytają klucz tylko z pliku lub zmiennej środowiskowej.
+
+[Vault](/pl/areas/vault) to coś innego i nie zasila tej karty.
+
+## Przenoszenie rozmowy z plikami
+
+Gdy przenosisz rozmowę **bez projektu** na inny komputer, jej pliki mogą pójść razem z nią. Przed potwierdzeniem aplikacja pokazuje, ile plików pójdzie i jaki mają rozmiar.
+
+- **Przenieś z plikami:** do **500 plików** i **200 MB**, każdy do **25 MB**.
+- **Przenieś bez plików:** pokazuje się, gdy coś przekracza limit, drugi komputer wymaga aktualizacji aplikacji albo ustawienie jest wyłączone.
+
+Pliki przenoszą się w tle. Jeśli część nie dotrze, informuje o tym wiadomość, która może zaproponować **Spróbuj ponownie**. Rozmowa sama nie wraca.
+
+Aby nigdy nie zabierać plików, wyłącz **Zabieraj pliki rozmowy przy przenoszeniu** w **Ustawienia → Ten komputer**. Domyślnie włączone. Rozmowa w projekcie zawsze zabiera folder projektu.
+
+## Zobacz ekran komputera
+
+W menu **⋯** wybierz **Otwórz pulpit**, jeśli jest dostępne. Kliknij **Przejmij kontrolę**, aby samemu korzystać z komputera. Mac może raz poprosić o zgodę na połączenia sieciowe.
+
+## Zobacz zużycie AI
+
+W **Ustawienia → Computers & AI** część **AI usage** pokazuje, co AI zespołu przeczytały i napisały.
+
+- Grupuj po modelu, członku, AI, komputerze, Bocie, zleceniu, wyzwalaczu, źródle lub wyniku.
+- Porównuj z poprzednim okresem i filtruj dowolnie.
+- Koszt to szacunek według cennika, nie opłata. Modele bez znanej ceny są pomijane.
+- Jest tam też przełącznik [powiadomienia o nietypowym zużyciu](/pl/bots/unusual-use).
+
+## Usuń komputer
+
+W menu **⋯** wybierz **Usuń komputer**. Zlecenia na nim się zatrzymują, ale historia zostaje. Ponowne otwarcie Mexerica na tym komputerze przywraca go na listę. Jeśli zginął lub został skradziony, zakończ też jego sesję w **Ustawienia → Zalogowane urządzenia**.

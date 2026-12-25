@@ -1,0 +1,105 @@
+---
+title: "Arbeitsabläufe"
+sidebarTitle: "Arbeitsabläufe"
+description: "Richte in einem Projekt eine kurze Abfolge von Schritten ein: Ein Bot arbeitet, eine Person genehmigt, und das Ergebnis wird im Gespräch gepostet."
+---
+
+Ein **workflow** ist eine kurze Abfolge von Schritten in einem Projekt. Ein Bot erledigt die Arbeit, und eine Person genehmigt, wo nötig. Nutze einen, wenn sich derselbe Ablauf wiederholt, etwa ein Problem beheben, um Genehmigung bitten und melden, dass es erledigt ist.
+
+**Wo es funktioniert:** Desktop (Mac, Windows und Linux), mit aktualisiertem Server. Die Funktion ist standardmäßig an, die Serveradministration kann sie aber abschalten. iPhone und Android haben die Seite der Arbeitsabläufe nicht.
+
+## Einen Arbeitsablauf erstellen
+
+Öffne zuerst in diesem Projekt mindestens ein Gespräch mit einem deiner Bots. Der Arbeitsablauf nutzt dieses Gespräch.
+
+1. Öffne das Projekt und klicke auf **Arbeitsabläufe**. Die Schaltfläche erscheint nur, wenn der Server die Funktion anbietet.
+2. Klicke auf **Neuer Arbeitsablauf**.
+3. Wähle eine **Vorlage**. Ihre Schritte erscheinen direkt darunter.
+4. Prüfe den **Name des Arbeitsablaufs**.
+5. Wähle unter **Bot-Gespräch** den Bot, der die Arbeit erledigt.
+6. Lege unter **Maximale gleichzeitige Ausführungen (1 bis 10)** die Grenze fest. Standard ist 2.
+7. Klicke auf **Arbeitsablauf erstellen**.
+
+Jeder Arbeitsablauf beginnt mit einer Vorlage. Eigene Schritte bauen oder Schritte in der App bearbeiten kannst du noch nicht.
+
+## Die Vorlagen
+
+- **PR einordnen, beheben und genehmigen:** Der Bot liest das Issue oder den Pull Request, behebt das Problem, wartet auf die Genehmigung einer Person und postet das Ergebnis im Gespräch.
+- **Einen Vorfall einordnen:** Der Bot liest den Vorfall, wartet auf Genehmigung und postet ein Update im Gespräch.
+- **Prüfen und veröffentlichen:** Der Bot prüft die Änderungen, wartet auf Genehmigung und postet, dass sie zur Veröffentlichung bereit sind. Der Arbeitsablauf selbst veröffentlicht nichts.
+- **Angehaltene Automatisierung:** Der Bot findet heraus, warum eine deiner Automatisierungen angehalten hat. Siehe [Eine angehaltene Automatisierung reparieren](#eine-angehaltene-automatisierung-reparieren).
+
+## Eine Ausführung starten und verfolgen
+
+1. Prüfe auf der Karte des Arbeitsablaufs, dass er **An** ist.
+2. Klicke auf **Ausführung starten**.
+3. Verfolge die Schritte direkt dort. **Letzte Ausgabe** zeigt, was der Bot zuletzt gemeldet hat.
+
+Du kannst auch den Bot bitten, den Arbeitsablauf zu starten. Das kann er nur aus dem Gespräch des Arbeitsablaufs heraus und nur, wenn der Arbeitsablauf an ist.
+
+- **Pause** und **Fortsetzen:** Beim Fortsetzen beginnt der aktuelle Schritt neu. Der Bot wird erneut aufgerufen, und was er zum früheren Aufruf sagt, zählt nicht.
+- **Abbrechen:** Die nächsten Schritte starten nicht. Ein Bot, der schon arbeitet, beendet seinen Schritt möglicherweise noch. Um den Bot zu stoppen, nutze **Stopp** in seinem Gespräch.
+- **Den Arbeitsablauf entfernen:** Öffne das Menü der Karte und wähle **Entfernen**. Das lässt sich nicht rückgängig machen. Hat er offene Ausführungen, beende sie oder brich sie zuerst ab.
+
+Nach dem Abbrechen zeigt der Schritt, bei dem die Ausführung war, was passiert ist: **Nicht gestartet**, **Läuft evtl. noch zu Ende**, **Nach dem Abbrechen beendet** oder **Keine Antwort**.
+
+## Einen Schritt genehmigen
+
+Erreicht eine Ausführung eine Genehmigung, zeigt sie **Warten auf Ihre Genehmigung** und wartet. Das Warten kostet nichts.
+
+- **Genehmigen:** Der nächste Schritt startet.
+- **Änderungen anfordern:** lehnt den Schritt ab und beendet die Ausführung als **Fehlgeschlagen**. Der Bot fängt nicht von selbst neu an. Sag ihm im Gespräch, was er ändern soll, und starte eine neue Ausführung.
+
+Die Genehmigung erscheint auch in deinem **Posteingang** unter **Muss mal angeschaut werden**, mit **Genehmigen** und **Arbeitsablauf öffnen**. **Entlassen** entfernt nur den Hinweis auf diesem Gerät.
+
+## Wenn ein Schritt fehlschlägt
+
+Kann ein Bot einen Schritt nicht abschließen, zeigt die Ausführung **Ein Schritt ist fehlgeschlagen** und wartet auf eine Person. Was schon getan ist, bleibt erhalten. Sie zeigt den Grund und was der Bot gesagt hat, und du entscheidest, wie es weitergeht:
+
+- **Erneut versuchen:** Derselbe Bot beginnt den Schritt neu. Du kannst Hinweise mit bis zu **500 characters** schreiben, etwa nur den ersten Teil zu erledigen. Das Feld erscheint nur, wenn du diesem Bot schreiben darfst. Falls der Schritt etwas sendet oder veröffentlicht, prüfe zuerst, ob es schon draußen ist.
+- **An anderen Bot übergeben:** Ein anderer deiner Bots erledigt nur diesen Schritt.
+- **Geprüft, weitermachen:** Der Schritt gilt als erledigt, und der nächste startet.
+- **Diesen Schritt überspringen:** Dem nächsten Schritt wird gesagt, dass dieser kein Ergebnis hat.
+- **Ausführung abbrechen:** beendet die Ausführung.
+
+Ein Bot trifft diese Wahl nie. Die Ausführung wartet, bis jemand antwortet.
+
+### An einen anderen Bot übergeben
+
+- **Welcher Bot:** nur ein Gespräch von dir mit einem Bot, im selben Projekt. Die folgenden Schritte gehen wieder an den Bot des Arbeitsablaufs.
+- **Was er bekommt:** die Anweisungen des Schritts, die du vor der Bestätigung siehst, womit die Ausführung gestartet ist, das letzte Ergebnis und deine Hinweise. Das andere Gespräch liest er nicht.
+- **Wer liest es:** Alle, die das Projekt sehen, lesen, was der Bot meldet. Nur du siehst, welches Gespräch den Schritt hat.
+- **Wenn jemand anderes den Arbeitsablauf geschrieben hat:** Dein Bot kann in diesem Schritt dein Chrome nicht nutzen.
+- **Wenn du den Zugriff auf das Projekt verlierst:** Dein Bot wird nicht aufgerufen, der Schritt schlägt fehl, und jemand anderes entscheidet, wie es weitergeht.
+
+## Eine angehaltene Automatisierung reparieren
+
+Eine Automatisierung schaltet sich ab, nachdem sie 5-mal hintereinander fehlgeschlagen ist. Die Vorlage **Angehaltene Automatisierung** hilft dir, eine deiner Automatisierungen in diesem Projekt wieder einzuschalten.
+
+1. Erstelle den Arbeitsablauf mit der Vorlage **Angehaltene Automatisierung** in einem Gespräch, das nur du lesen kannst.
+2. Klicke auf **Ausführung starten** und wähle die Automatisierung.
+3. Der Bot liest ihre Einstellungen und letzten Läufe und berichtet die wahrscheinliche Ursache. Er ändert nichts.
+4. Die Ausführung wartet auf dich und zeigt, wie die Automatisierung jetzt ist und wie sie sein wird.
+5. Wähle **Einschalten** oder **Ausgeschaltet lassen**.
+
+- **Eingeschaltet heißt nicht repariert:** Die Ausführung wartet bis zu **30 Tage** auf den nächsten Lauf der Automatisierung. Nur ein Lauf, der bis zum Ende geht, zeigt **Repariert**.
+- **Wenn sie erneut fehlschlägt:** Wähle **Wieder ausschalten** oder **Eingeschaltet lassen**. Das Ausschalten nimmt nicht zurück, was sie schon gesendet oder geändert hat.
+- **Wenn sie in dieser Zeit nicht läuft:** Das Ergebnis ist **Nicht nachgewiesen**, und die Automatisierung bleibt an.
+- **Wer das kann:** nur die Person, die den Arbeitsablauf erstellt hat, und nur für ihre eigenen Automatisierungen. Andere im Projekt sehen den Fortschritt ohne Namen und Details der Automatisierung.
+- **Wird das Gespräch geteilt, während die Ausführung wartet:** Die Ausführung wird pausiert und sagt das.
+- Die Serveradministration kann Reparaturen abschalten. Dann erscheint die Vorlage nicht.
+
+## Wer was darf
+
+- **Arbeitsabläufe und Ausführungen sehen:** alle, die das Projekt sehen.
+- **Erstellen, ein- oder ausschalten oder entfernen:** alle, die das Projekt bearbeiten dürfen.
+- **Starten, pausieren, fortsetzen, genehmigen, abbrechen oder nach einem Fehler wählen:** alle, die das Projekt sehen, außer Personen mit reinem Lesezugriff.
+
+Ein Arbeitsablauf ruft den Bot der Person auf, die ihn erstellt hat. Verliert diese Person den Zugriff auf das Projekt oder nimmt sie das Bot-Gespräch heraus, hält eine offene Ausführung beim nächsten Bot-Schritt an, und jemand anderes kann ihn an einen eigenen Bot übergeben. Eine neue Ausführung startet nicht: Erstelle einen neuen Arbeitsablauf. Wird das Projekt gelöscht, werden seine offenen Ausführungen abgebrochen.
+
+## Grenzen
+
+- Bis zu **10 gleichzeitige Ausführungen** pro Team.
+- Bis zu **20 offene Ausführungen** je Arbeitsablauf, einschließlich derer, die auf dich warten.
+- Beendete Ausführungen bleiben **7 Tage** in der Liste.
+- **Nach dem Lesen eines Plugins:** Hast du den Bot im selben Gespräch gebeten, Daten über Mexerica Plugins zu lesen, und ihm seitdem nicht geschrieben, können seine nächsten Schritte nur lesen, und die Ausführung zeigt seine Zusammenfassung nicht. Das schützt deine Daten, weil andere im Projekt die Ausführung lesen. Schreibe dem Bot, um zum Normalzustand zurückzukehren.

@@ -1,0 +1,118 @@
+---
+title: "Équipe et membres"
+sidebarTitle: "Équipe et membres"
+description: "Invitez des personnes, choisissez le rôle de chacune, exportez les données et gérez la facturation de l’équipe."
+---
+
+Une **équipe** réunit des personnes, des Bots, des projets et des ordinateurs. Vous pouvez appartenir à plusieurs. Ces étapes se font sur Desktop.
+
+## Inviter quelqu’un
+
+<Steps>
+  <Step title="Ouvrez les membres">
+    Allez dans **Paramètres → Membres** et cliquez sur **Inviter**.
+  </Step>
+  <Step title="Remplissez l’invitation">
+    Saisissez l’**E-mail** et choisissez un rôle dans **Rejoint en tant que**. Il est sur **Éditeur** au départ et peut être changé plus tard.
+  </Step>
+  <Step title="Envoyez-la">
+    Cliquez sur **Inviter**. La personne se connecte à Mexerica avec ce même e-mail et y trouve l’équipe.
+  </Step>
+</Steps>
+
+Si l’e-mail n’est pas arrivé, ouvrez le menu sur la ligne de la personne :
+
+- **Renvoyer l’e-mail** l’envoie de nouveau.
+- **Copier le lien d’invitation** vous permet d’envoyer le lien vous-même. Il ne fonctionne que pour l’e-mail invité.
+- **Annuler l’invitation** retire l’invitation.
+
+Seuls les administrateurs invitent, changent les rôles et retirent des personnes.
+
+## Ce que peut faire chaque rôle
+
+| | Lecteur | Éditeur | Administrateur |
+| :--- | :---: | :---: | :---: |
+| Voir les membres, les Boards, les tableaux de bord et les comptes connectés | Oui | Oui | Oui |
+| Discuter avec des Bots et travailler dans des travaux | Oui | Oui | Oui |
+| Lancer des requêtes en lecture seule sur les bases de données | Oui | Oui | Oui |
+| Utiliser les identifiants cloud, Kubernetes et Git de l’équipe | Non | Oui | Oui |
+| Créer et modifier des Boards, des designs et des tableaux de bord | Non | Oui | Oui |
+| Préparer, approuver et exécuter des changements de base de données | Non | Oui | Oui |
+| Écrire les Skills, instructions et mémoires de l’équipe | Non | Oui | Oui |
+| Créer des déclencheurs, planifiés ou sur événement | Non | Oui | Oui |
+| Renommer l’équipe et changer son image | Non | Oui | Oui |
+| Connecter ou retirer des intégrations | Non | Non | Oui |
+| Inviter des personnes, changer les rôles et retirer des membres | Non | Non | Oui |
+| Gérer les webhooks, serveurs MCP, IA et domaines e-mail | Non | Non | Oui |
+
+## Changer un rôle ou retirer quelqu’un
+
+Dans **Paramètres → Membres**, ouvrez le menu sur la ligne de la personne :
+
+- **Make Viewer**, **Make Editor** ou **Make Administrator** change le rôle.
+- **Retirer de l’équipe** fait sortir la personne. Elle perd les conversations de l’équipe. Les ordinateurs qu’elle partageait cessent de l’être, et ceux loués via Mexerica reviennent au propriétaire de l’équipe.
+
+## Laisser les collègues rejoindre avec l’e-mail de l’entreprise
+
+Un administrateur peut permettre à toute personne ayant l’e-mail de l’entreprise de trouver l’équipe et de la rejoindre, sans invitation.
+
+1. Ouvrez **Paramètres → Général**.
+2. Dans **Domaines e-mail autorisés**, activez la découverte par domaine.
+
+Le domaine vient de votre propre e-mail. Les fournisseurs publics, comme gmail.com, ne peuvent pas être utilisés.
+
+## Réglages généraux
+
+Dans **Paramètres → Général** :
+
+- **nom** et icône : modifiables par les administrateurs et les éditeurs. Le nom accepte jusqu’à 80 caractères.
+- **Team code :** copiez-le si l’assistance le demande.
+- **Aperçus de liens dans le chat**, **Cartes dans le chat** et **Visuels dans les réponses :** activés par défaut pour toute l’équipe.
+- **Client OAuth Google** (facultatif) : utilisez votre propre projet Google Cloud pour connecter Gmail, Google Drive et Google Agenda, avec un **ID client** et un **Secret client**.
+
+## Exporter et importer les données
+
+Dans **Paramètres → Général → Migration des données**, un administrateur télécharge un ZIP avec **Exporter en ZIP**. Il contient les réglages, les connaissances, le texte des conversations et les éléments de travail. Les mots de passe, les clés, les sessions ouvertes et les fichiers sont exclus.
+
+<Warning>
+  Le ZIP contient les conversations privées de l’équipe et peut contenir des secrets que quelqu’un a collés dans le texte. Conservez-le en lieu sûr.
+</Warning>
+
+**Importer un ZIP dans une nouvelle équipe** crée toujours une autre équipe, avec vous comme seul membre. Ensuite :
+
+- invitez de nouveau les personnes ;
+- reconnectez les comptes et les ordinateurs ;
+- activez les automatisations, qui arrivent désactivées.
+
+N’importez qu’un ZIP auquel vous faites confiance.
+
+## Consulter le journal d’audit
+
+**Paramètres → Journal d’audit** montre l’activité enregistrée par le serveur. Ce n’est pas un historique complet de ce que font les personnes et les Bots.
+
+- Choisissez entre **Jobs** et **Tous les événements**.
+- Voyez l’activité de l’**équipe** ou seulement **Les miennes**.
+- **Mutations uniquement** ne montre que ce qui a modifié quelque chose.
+- La **Période** commence à 7 jours.
+- **Tout exporter** télécharge un ZIP.
+
+## Facturation
+
+**Paramètres → Facturation** ne concerne que les [ordinateurs loués](/fr/bots/rented-computers). Vous payez directement chaque fournisseur d’IA pour l’utilisation de l’IA.
+
+- Le forfait fixe le nombre de **vCPU** qui peuvent tourner en même temps. Les ordinateurs en pause ne comptent pas.
+- Une fois la limite atteinte, ce qui tourne continue. Pour en démarrer un de plus, mettez un ordinateur en pause ou changez de forfait.
+- **Gérer la facturation** ouvre le portail Stripe dans votre navigateur, pour changer de forfait, mettre à jour la carte ou résilier.
+
+Sur un serveur sans forfaits, l’écran indique qu’il n’y a pas de limite ou que les forfaits ne sont pas encore en vente.
+
+## Quitter ou supprimer une équipe
+
+Les deux options sont à la fin de **Paramètres → Général**.
+
+- **Quitter l’équipe :** vous perdez l’accès jusqu’à ce que quelqu’un vous réinvite. Vos ordinateurs cessent d’être partagés, et les ordinateurs loués reviennent au propriétaire de l’équipe.
+- **Supprimer l’équipe :** tout le monde perd l’accès, et les ordinateurs loués sont supprimés avec leurs fichiers. La suppression de l’historique WhatsApp et des connexions des Mexerica Plugins commence tout de suite. Après 30 jours, une partie des données est supprimée, comme les Boards et les mémoires d’équipe. Les conversations restent stockées.
+
+<Warning>
+  La suppression d’une équipe est irréversible.
+</Warning>

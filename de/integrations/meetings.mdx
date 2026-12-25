@@ -4,17 +4,59 @@ sidebarTitle: "Meetings"
 description: "Schicke einen Meeting-Bot in Videoanrufe, um genaue Transkripte zu erfassen, auf Zuruf mitzureden und strukturierte Nachbereitungen zu liefern."
 ---
 
-Mexerica integriert sich mit **Recall.ai** (serverseitig verwaltet oder mit deinem eigenen Schlüssel, den ein Team-Admin unter **Einstellungen → Abrechnung → Werkzeug-Guthaben** einträgt), damit ein Bot Videoanrufen beitreten, das Transkript erfassen und strukturierte Zusammenfassungen und Aufgaben zurück in deinen Chat liefern kann.
+Ein Bot kann an einem Videomeeting teilnehmen, das Gesagte transkribieren und eine Zusammenfassung mit den nächsten Schritten im Gespräch abliefern. Das funktioniert mit **Google Meet**, **Zoom** und **Microsoft Teams**, über den Dienst **Recall.ai**.
 
-## So funktioniert es
+## Das Team einrichten
 
-- **Live-Transkription:** nutzt **Deepgram (`nova-3`)** für präzise Meeting-Transkripte. Wenn du deinen eigenen Recall.ai-Schlüssel verwendest, benötigt Deepgram einen im Recall.ai-Dashboard hinterlegten Schlüssel.
-- **Eigener Schlüssel (BYOK):** nur **Team-Admins** können einen Recall.ai-Schlüssel in der Karte **Werkzeug-Guthaben** unter **Abrechnung** einrichten.
-- **Im Anruf mitwirken:** während des Meetings kann der Bot Nachrichten in den **Meeting-Chat** schreiben und bei aktiviertem **Sprachmodus** kurze **gesprochene Antworten** geben, wenn er direkt angesprochen wird (mit Fallback auf den Chat, falls Audio fehlschlägt).
-- **Gezielte Zustellung:** Transkripte und Zusammenfassungen werden nur an den Bot oder Chat geliefert, den der Eigentümer freigegeben hat.
+Ein **Team-Admin** macht das einmal, auf Desktop:
+
+1. Erstelle ein Recall.ai-Konto und einen API-Schlüssel.
+2. Öffne in Mexerica **Einstellungen → Allgemein → Meeting-Bots (Recall.ai BYOK)**.
+3. Wähle die **Region** deines Recall.ai-Kontos. Ein Schlüssel funktioniert nur in seiner eigenen Region.
+4. Wähle unter **Transkriptionsanbieter** **Deepgram** (mehrere Sprachen) oder die eigene Transkription von **Recall.ai**. Für Deepgram hinterlege zuerst dessen Schlüssel im Recall.ai-Dashboard.
+5. Füge den Schlüssel ein, speichere und klicke auf **Testverbindung**.
+
+Mit eigenem Schlüssel rechnet Recall.ai direkt mit dir ab, und die Werkzeug-Guthaben des Teams werden nicht verbraucht. Manche Server bieten bestimmten Teams schon ein fertiges Konto an; dann kann die Nutzung Werkzeug-Guthaben kosten.
+
+## Einen Bot in ein Meeting schicken
+
+<Steps>
+  <Step title="Im Gespräch bitten">
+    Füge in einem direkten Chat mit dem Bot den Link ein und sag, was du willst. Zum Beispiel: „Geh in dieses Meeting und schick mir die Entscheidungen und wer welche Aufgabe übernommen hat.“
+  </Step>
+  <Step title="Den Beitritt freigeben">
+    Der Bot tritt erst bei, wenn du die Karte freigibst. Der Beitritt eröffnet einen Auftrag.
+  </Step>
+  <Step title="Den Bot hereinlassen">
+    Hat das Meeting einen Warteraum, muss der Gastgeber den Bot zulassen. Nach 5 Minuten gibt er auf.
+  </Step>
+  <Step title="Die Zusammenfassung bekommen">
+    Wenn das Meeting endet, erscheinen Zusammenfassung und Transkript nur im Zielgespräch.
+  </Step>
+</Steps>
+
+<Warning>
+  Sag den Leuten, dass das Meeting transkribiert wird. Das Gesetz kann ihre Zustimmung verlangen.
+</Warning>
+
+## Während des Meetings
+
+- **Chat im Anruf:** Der Bot kann in den Chat des Meetings schreiben.
+- **Sprachmodus:** standardmäßig aus. Wenn du darum bittest, antwortet der Bot kurz laut, wenn ihn jemand anspricht. Klappt der Ton nicht, nutzt er den Chat.
+- **Sprache:** Die Transkription erkennt mehrere Sprachen. Für traditionelles Chinesisch sag das in deiner Anfrage.
+
+## Deine Meetings aus einer anderen KI-App lesen
+
+Eine KI-App, die mit **deinem eigenen Schlüssel** mit Mexerica verbunden ist, kann deine Meeting-Bots auflisten, sehen, wer gesprochen hat, und das Transkript in Teilen lesen, nur lesend. Sie sieht nur die Meetings, die du in diesem Team gestartet hast. Schlüssel eines Bots oder eines Auftrags können keine Meetings lesen. Transkripte werden **90 Tage** aufbewahrt.
+
+Um ein Meeting ohne Bot im Anruf aufzunehmen, nutze **Meeting aufnehmen** in [Notizen](/de/areas/personal).
 
 ## Standardgrenzen und Sicherheit
 
-- **Maximale Meeting-Dauer:** **2 Stunden** (7.200 Sekunden).
-- **Gleichzeitigkeit:** standardmäßig bis zu **1 gleichzeitiger Meeting-Bot pro Team**.
+- **Dauer:** bis zu **2 Stunden** pro Meeting.
+- **Gleichzeitig:** **1 Meeting-Bot** pro Team.
+- **Pro Tag:** bis zu **20 Meeting-Bots** pro Team innerhalb von 24 Stunden.
+- **Leeres Meeting:** Der Bot geht nach 5 Minuten allein.
+- **Abrechnung:** Recall.ai zählt ab dem Moment, in dem der Bot beitritt, Warteraum inklusive.
+- **Eigener Server:** Wer ihn betreibt, kann diese Grenzen ändern.
 - **Eingeschränktes Anrufprofil:** im Anruf darf der Bot nur anrufbezogene Aktionen ausführen (Meeting-Chat, gesprochene Antwort falls aktiviert und Anruf verlassen) — private Werkzeuge und externe Aktionen bleiben gesperrt oder warten im **Posteingang** auf deine Freigabe.

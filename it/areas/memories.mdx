@@ -1,40 +1,84 @@
 ---
-title: "Memorie"
-sidebarTitle: "Memorie"
+title: "Memorie e istruzioni"
+sidebarTitle: "Memorie e istruzioni"
 description: "Vedi, correggi, metti in pausa e dimentica ciò che i Bot possono ricordare su di te, sul team, sui Bot e sui canali."
 ---
 
-In **Impostazioni → Memorie** vedi ciò che l'IA può consultare e scegli cosa conservare. La memoria aiuta i Bot a ricordare decisioni e preferenze tra un'attività e l'altra, ma entra nel contesto inviato al modello — controlla sempre ciò che viene salvato.
+In **Impostazioni → Memorie e istruzioni**, su Desktop, vedi ciò che i Bot possono consultare e scegli cosa conservare. I **Ricordi** sono ciò che i Bot ricordano. Le **Istruzioni** sono regole che devono seguire. La memoria aiuta i Bot a ricordare decisioni e preferenze tra un lavoro e l'altro, ma entra nel contesto inviato al modello — controlla sempre ciò che viene salvato.
 
 ## Ambiti
 
 | Scheda | Cosa conserva |
 | :--- | :--- |
-| **Personale** | Fatti su di te nel team selezionato. Ogni nuovo team parte con un insieme separato. |
-| **Condivisa del team** | Fatti condivisi e **Playbook** per il team. L'IA deve verificarne l'attualità prima di usare una voce. |
-| **Quaderni** | Appunti del **Bot** (il Bot e il suo proprietario; privati per il proprietario) e appunti interni del **canale** (decisioni, riassunti, scadenze, responsabilità e punti in sospeso). |
-| **Revisioni** | Suggerimenti dalla revisione periodica delle memorie personali (spenta per impostazione predefinita). |
+| **Personale → Ricordi** | Fatti su di te nel team selezionato. Ogni nuovo team parte con un insieme separato. |
+| **Personale → Istruzioni personali** | Le tue regole per i tuoi Bot e lavori in questo team. Se usi **Sincronizza la mia configurazione**, qui compare anche il testo del tuo `CLAUDE.md`. |
+| **Personale → Preferenze** | Pausa, fonti bloccate, lavori temporanei, revisioni periodiche e stato della memoria. |
+| **Squadra → Ricordi** | Fatti condivisi e **Playbook** per il team. L'IA deve verificarne l'attualità prima di usare una voce. |
+| **Squadra → Istruzioni del team** | Regole per tutti. I membri le leggono; solo amministratori ed editori le cambiano. |
+| **Taccuini** | Appunti del **Bot** (il Bot e il suo proprietario; privati per il proprietario) e appunti interni del **Canale** (decisioni, riassunti, scadenze, responsabilità e punti in sospeso). |
+| **Recensioni** | Suggerimenti dalla revisione periodica delle memorie personali (spenta per impostazione predefinita). |
 | **Metodi** | Playbook e procedure che possono diventare una Skill personale dopo la conferma. |
-| **Preferenze** | Pausa, fonti bloccate, attività temporanee e la revisione periodica stessa. |
+| **Progetti** | Memorie dei progetti, sincronizzate tra i dispositivi. Scegli quale testo va al server e chi può leggerlo. |
 
-## Richiamo automatico nelle attività private
+In **Personale → Ricordi** e **Squadra → Ricordi**, passa da **Attivo** a **Rimosso** per trovare e ripristinare ciò che è stato rimosso.
 
-Ogni memoria personale ha un controllo per il richiamo automatico nelle attività private:
+## Insegnare qualcosa a un Bot
+
+Di' nella conversazione cosa deve ricordare, per esempio: "Ricorda che preferisco i report brevi". I Bot salvano anche fatti utili mentre lavorano con te. Controlla il risultato in **Personale → Ricordi**.
+
+## Richiamo automatico nei lavori privati
+
+Ogni memoria personale ha un controllo per il richiamo automatico nei lavori privati:
 
 - **Solo ricerca** è l'impostazione predefinita: la voce viene usata solo quando l'IA la cerca esplicitamente.
-- **Quando pertinente** permette all'IA di portarla alla luce quando la domanda corrisponde al contenuto.
-- **Includi nel mio profilo** mantiene i fatti selezionati insieme alle attività private idonee.
+- **Quando rilevante** permette all'IA di portarla alla luce quando la domanda corrisponde al contenuto.
+- **Includi nel mio profilo** mantiene i fatti selezionati insieme ai lavori privati idonei.
 
 Correggere o rimuovere una voce disattiva l'uso automatico; per usarla di nuovo devi riattivarlo manualmente.
 
 ## Correggi, metti in pausa e dimentica
 
 - Apri un fatto per controllarne origine, cronologia e validità. Quando lo **correggi**, il server conserva le versioni precedenti e disattiva il richiamo automatico per quel fatto.
-- Segna un fatto come **non corretto** per rimuoverlo dalla ricerca; una **validità** scaduta ha lo stesso effetto.
-- In **Preferenze**, **Metti in pausa la memoria personale** ferma la memoria in quel team, mentre le **attività temporanee** impediscono a una singola attività di usare la memoria.
-- **Bloccare una fonte** rimuove dalla ricerca fatti e Playbook provenienti da quell'origine. Il blocco è individuale.
-- **Dimentica** rimuove una voce in modo reversibile; in un quaderno finisce in **Dimenticati**. **Elimina definitivamente** cancella il testo, le revisioni e i riferimenti derivati.
+- Segna un fatto come **Utile** per confermare che vale ancora.
+- Segna un fatto come **Errato** per rimuoverlo dalla ricerca; una **Validità** scaduta ha lo stesso effetto.
+- In **Preferenze**, **Metti in pausa la memoria personale** ferma la memoria in quel team, mentre i **lavori temporanei** impediscono a un singolo lavoro di usare la memoria.
+- **Blocca la fonte**, sempre in **Preferenze**, toglie dalla ricerca fatti e Playbook di qualsiasi caso di quell'origine. Il blocco è individuale. Il limite è di **100 fonti bloccate** e **100 lavori temporanei**.
+- **Rimuovi** toglie una memoria in modo reversibile. **Dimenticare definitivamente** cancella la memoria e la sua cronologia e impedisce che lo stesso contenuto torni da solo.
+- In un taccuino, **Dimentica** manda la voce in **Dimenticato**. **Cancella in modo permanente** elimina il testo, le revisioni e i riferimenti derivati.
 - Le informazioni già condivise con altre persone vanno corrette o ritirate nell'ambito condiviso.
+
+Una correzione può avere fino a **2.000 caratteri**. Il motivo di una rimozione è facoltativo, fino a **300**.
+
+## Controllare le memorie vecchie
+
+**Dove funziona:** Desktop, con un server aggiornato.
+
+Nessuna memoria viene eliminata solo perché è vecchia. Ma dopo un po' di tempo senza conferma mostra **Da verificare**, così tu e i tuoi Bot la controllate prima di fidarvi:
+
+- **Fatti:** 90 giorni.
+- **File:** 30 giorni.
+- **Episodi:** 14 giorni.
+- **Non chiedono mai verifica:** preferenze, regole e memorie incluse nel tuo profilo.
+
+La barra in **Validità** si svuota man mano che la data si avvicina. Mostra solo il tempo, non se la memoria è vera.
+
+Per controllarne diverse insieme:
+
+1. In **Personale → Ricordi**, scegli il filtro **Need a check** o **Due in 15 days**.
+2. Seleziona fino a **50** memorie.
+3. Scegli **Ancora valida**, **Imposta validità** o **Rimuovi**.
+
+Le memorie del team non hanno questi filtri.
+
+## Perché è comparsa una memoria
+
+**Dove funziona:** Desktop. iPhone, Android e la CLI per ora non mostrano il motivo.
+
+Sotto una risposta, apri **Looked up N memories** per vedere cosa ha cercato il Bot. Ognuna può mostrare il motivo: **stesse parole**, **stesso significato**, **parole e significato**, **fissata nel tuo profilo** o **l’hai segnata come utile**. Fai clic su una memoria per aprirne i dettagli.
+
+## Stato della memoria
+
+In **Personale → Preferenze**, **Stato della memoria** mostra se la **Ricerca per significato** funziona. Con essa, i Bot trovano una memoria anche se usi parole diverse. Se dice **In preparazione**, **Non disponibile al momento** o **Disattivata su questo server**, trovano solo memorie con parole uguali. Non si perde niente. La attiva chi gestisce il server.
 
 ## Quaderni di canale
 
@@ -46,14 +90,16 @@ I quaderni di canale raccolgono decisioni, riassunti, scadenze, responsabilità 
 
 ## Revisioni e metodi
 
-- La **revisione periodica** parte disattivata. Quando è attiva, il server cerca duplicati, fatti scaduti o inutilizzati, divergenze e correzioni ripetute nelle attività private e mostra le prove in **Revisioni**. Solo tu applichi una correzione, rimuovi una voce o proponi un metodo.
-- In **Metodi**, un Playbook attivo o una procedura ricorrente può diventare una Skill personale. Copia i passaggi e usa la procedura in tre attività private distinte verificando il risultato; il server richiede conferma manuale in ciascuna prima di approvare il recupero privato.
+- La **revisione periodica** parte disattivata. Quando è attiva, il server cerca duplicati, fatti scaduti o inutilizzati, divergenze e correzioni ripetute nei lavori privati e mostra le prove in **Recensioni**. Solo tu applichi una correzione, rimuovi una voce o proponi un metodo.
+- In **Metodi**, un Playbook attivo o una procedura ricorrente può diventare una Skill personale. Copia i passaggi e usa la procedura in tre lavori privati distinti verificando il risultato; il server richiede conferma manuale in ciascuna prima di approvare il recupero privato.
+- In un lavoro privato o nella chat privata con il tuo Bot, il Bot può chiedere **Conservare questo modo di lavorare?** sopra il campo del messaggio nell’app desktop. **Ricorda** aggiunge solo un candidato in **Metodi**, che richiede ancora le tre conferme e la tua approvazione; **No** lo scarta. Una proposta senza risposta scade dopo 14 giorni. Per togliere un metodo che avevi tenuto, usa **Rimuovi** in **Metodi**.
 - Una Skill di metodo personale conserva solo un riferimento alla versione corrente; il testo privato non entra nel pacchetto.
 
 ## Privacy
 
-- La memoria personale si applica solo alle tue attività private aperte nell'app. Canali, attività condivise, webhook, automazioni e origini esterne hanno regole proprie e non la ricevono.
+- La memoria personale si applica solo ai tuoi lavori privati aperti nell'app. Canali, compiti condivisi, webhook, automazioni e origini esterne hanno regole proprie e non la ricevono.
 - Un'automazione personale attiva del proprietario può consultare la memoria del team, senza accedere alla memoria personale e senza salvare apprendimenti.
+- **Bot riservato:** ciò che salva resta con lui. Nessun altro Bot trova quella memoria.
 - Una memoria non approva mai spese, pubblicazioni o azioni esterne.
 - Dimenticare si applica alle nuove ricerche; conversazioni, documenti, testi già inviati al modello e backup precedenti hanno un proprio ciclo di vita.
 

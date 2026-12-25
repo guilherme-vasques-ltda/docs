@@ -1,0 +1,42 @@
+---
+title: "wacli：在終端機中使用 WhatsApp"
+sidebarTitle: "wacli"
+description: "在終端機中使用的 WhatsApp，供你自己使用。"
+---
+
+**[wacli](https://github.com/openclaw/wacli)** 是一個在終端機中使用 WhatsApp 的開放原始碼程式。Mexerica 會在你選擇的電腦上安裝 0.30.2 版本，由你自己執行。它與[你的 Bot 的 WhatsApp](/en/integrations/whatsapp) 彼此獨立，也不是 WhatsApp 官方產品。
+
+<Warning>
+  Mexerica 不會把它連接到任何 Bot。但在你連結手機後，在這台電腦上執行的 Bot 可以讀取你的訊息，並以你的名義傳送。wacli 儲存你的訊息時不加密。若不想讓 Bot 接觸到這些訊息，請在沒有 Bot 執行的電腦上使用它。
+</Warning>
+
+## 在 Desktop 上安裝
+
+1. 開啟 **Plugins**，選擇 **wacli**。
+2. 點選 **安裝**。Mexerica 會先檢查下載的檔案，再保留它。
+3. 複製面板中顯示的指令，並在終端機中執行 (Windows: PowerShell)。用手機上的 WhatsApp 掃描 QR 碼。
+
+## 在伺服器或沒有應用程式的電腦上
+
+在 Linux 和 macOS 上，CLI 無須登入即可完成同樣的操作：
+
+```sh
+mexerica wacli install
+mexerica wacli status
+mexerica wacli uninstall
+```
+
+`install` 也用於更新。`status` 顯示版本和連結手機的指令。
+
+## 需要什麼
+
+- **Desktop：** 比 0.179.0 更新的版本，適用於 Mac、Windows (x64) 或 Linux。
+- **CLI：** 具有 `wacli` 指令的版本。要檢查，請執行 `mexerica wacli --help`。
+- **團隊伺服器：** 無須更新。iPhone 和 Android 不安裝 wacli。
+
+## 限制
+
+- Mexerica 不會替你連結手機、執行 wacli 或讀取其中的訊息。
+- 如果下載或檢查失敗，已安裝的內容會保留。
+- 如果 wacli 的位置已有另一個檔案，Mexerica 會維持原狀，並顯示它的位置。
+- 解除安裝只移除程式。工作階段和訊息會留在電腦上。要終止存取，也請在手機上 WhatsApp 的已連結裝置中將它中斷連結。

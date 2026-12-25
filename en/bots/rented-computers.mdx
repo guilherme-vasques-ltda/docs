@@ -1,0 +1,84 @@
+---
+title: "Rented computers (Box)"
+sidebarTitle: "Rented computers"
+description: "Create a Linux computer in the cloud for your Bots, choose who uses it, pause it, resume it and control spending."
+---
+
+A **Box** is a Linux computer in the cloud with its own screen. Bots keep working on it with your laptop closed. It comes with Claude Code, Codex, OpenCode and other AIs.
+
+<Note>
+  You see it only when the server offers it. It can be a computer rented from Mexerica or a computer on your team's **instabox** account. Mexerica's plans are not on sale yet.
+</Note>
+
+## Create a Box
+
+Only a team administrator can create one.
+
+<Steps>
+  <Step title="Open Add computer">
+    On Desktop, go to **Settings → Computers & AI** and click **Add computer**.
+  </Step>
+  <Step title="Pick the kind">
+    Choose **Rent a computer from Mexerica** or **Computer on your instabox account**. You see only what your server offers. For the second one, first connect the team's instabox account, which bills you directly.
+  </Step>
+  <Step title="Fill it in">
+    Give it a **Name**, pick a **Size** and, under **Who can use it**, choose **Private**, **Everyone** or **Specific people**.
+  </Step>
+  <Step title="Create it and sign in to an AI">
+    Click **Create computer**. It usually takes 10 to 30 seconds. Then pick an AI and sign in to your account for it.
+  </Step>
+</Steps>
+
+Everyone a Box is shared with can open its screen, not only the people who manage it.
+
+## Pause and resume
+
+- **Pause:** in the Box's **⋯** menu. It stops counting toward the plan's vCPU limit.
+- **Resume:** in the same menu. A message to a Bot that runs there also wakes the Box.
+- **While it wakes:** the card shows **Resuming…** and, if it takes long, **Taking longer than usual…**. After 2 minutes, **Try again** appears. Your messages wait in order. Trying again does not start the Box twice.
+
+These steps show only on Desktop.
+
+### Automatic pause
+
+This applies to computers on the team's instabox account, which charges by the hour. A Box nobody uses for 15 minutes pauses on its own.
+
+To change it, open **⋯ → Settings…** and use **Pause when nobody uses it**: 5, 15, 30 or 60 minutes, or **Never, keep it on**. Only people who manage the Box can change it.
+
+- **What keeps it on:** a running job, an open terminal, someone using a site or SSH on it, or a program in the background.
+- **What does not:** a question nobody answered.
+- **If the Box hosts a site with visitors:** choose **Never**. A site does not open while the Box is paused. On all month, it is about 730 hours billed by instabox.
+- **A Box created before this rule:** a notice shows the date when pausing starts.
+
+## What a Bot can do with a Box
+
+Ask in the chat. The Bot can start, stop, create, resize, save a copy of the disks (snapshot), go back to a copy, or delete.
+
+- **Always asks you first, even with Full access:** deleting the Box, deleting a copy and going back to a copy. Only the owner can do these, and they cannot be undone.
+- **Resizing** shuts the Box down first. What was running stops.
+- **Creating and resizing** follow the limits of the team's account. Above them, the Bot asks. On the team's own instabox account, it always asks.
+- It only works in a conversation you started and are in. In automations, the Bot never creates or deletes Boxes.
+
+## Computer accounts
+
+A team can connect its own accounts with computer providers and set limits. The page is under **Connectors → Computer accounts** on Desktop, and shows only when the server offers a provider. None is on by default today.
+
+Only an administrator connects, changes or removes an account. The limits are:
+
+- how many are **Running at once**;
+- **New computers per day**, counted in UTC, including ones already deleted;
+- **Turns off after (hours)**;
+- **Sizes allowed** (empty allows any);
+- **Dollars per day (optional)**, when the provider reports spending.
+
+Within the limits, the Bot creates without asking. Above them, or with no account, it asks for confirmation. If nobody is there to answer, it does not create one. An account that still has computers cannot be removed.
+
+## Plan and vCPU
+
+In **Settings → Billing**, see how many vCPUs your running computers use. Paused computers do not count. When the limit is reached, running ones go on, but you cannot start one that does not fit. Pause one or change the plan. Only administrators change the plan, in **Manage billing**.
+
+## Delete
+
+In the **⋯** menu, choose **Delete computer**. This deletes its files and AI sign-ins, and cannot be undone. Job history stays in Mexerica. If the app says the machine on instabox could not be stopped, check your instabox account, because it may still be charging.
+
+The Box also leaves your [Vault](/en/areas/vault).
