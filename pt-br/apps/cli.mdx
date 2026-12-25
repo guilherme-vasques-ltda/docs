@@ -79,3 +79,41 @@ Todo o trabalho da TUI também existe como comando sem interface, e `--json` imp
 - Para parar, use `systemctl --user disable --now mexerica-agent.service` no Linux ou `launchctl bootout gui/$(id -u)/computer.mexerica.agent` no macOS.
 - Em um Mac com tela, o `agent` também pode servir a tela do computador para o Desktop e o iPhone. O Linux usa um desktop Xvnc compartilhado; o Windows só entrega a tela pelo aplicativo Desktop.
 - O comando passa adiante as variáveis de provedor de modelo que você já configurou (como chaves próprias de nuvem ou gateways), sem mostrá-las nos registros. Em máquina compartilhada, use uma chave dedicada e restrita.
+
+## Opções globais
+
+Estas opções valem para qualquer comando:
+
+| Opção | O que faz |
+| :--- | :--- |
+| `--team EQUIPE` | Usa a equipe informada (id ou nome). Sem ela, a CLI usa a última equipe usada. A variável `MEXERICA_TEAM` tem o mesmo efeito. |
+| `--account CONTA` | Usa uma conta do Mexerica Desktop (e-mail ou chave listada em `auth list`) só neste comando. |
+
+### Variáveis de ambiente
+
+| Variável | O que faz |
+| :--- | :--- |
+| `MEXERICA_API_URL` | Servidor a que a CLI se conecta. Tem prioridade sobre o login salvo e sobre o endereço salvo na tela de login do Desktop. |
+| `MEXERICA_LOGIN_URL` | Página de login no navegador. Deixe sem valor, a menos que aponte para o seu próprio servidor. |
+| `MEXERICA_CLI_TOKEN` | Token de agente usado sem ser salvo. |
+| `MEXERICA_JOIN_TOKEN` | Token de uso único para `agent`, como alternativa a `--join`. |
+| `MEXERICA_TEAM` | Equipe usada, como `--team`. |
+
+Os nomes antigos com o prefixo `NUPHOS_` (por exemplo, `NUPHOS_API_URL`) continuam aceitos. Quando os dois estão definidos, o nome `MEXERICA_` vence.
+
+## Atalhos da interface interativa
+
+| Tecla ou comando | Ação |
+| :--- | :--- |
+| `enter` | Envia a mensagem. |
+| `alt+enter` / `ctrl+j` | Nova linha. |
+| `esc` | Para a resposta, ou volta para a mais recente. |
+| `↑` / `↓`, roda do mouse | Rola a conversa. |
+| `pgup` / `pgdn` | Rola uma página. |
+| `y` / `n` | Responde a um comando que aguarda aprovação. |
+| `/model` | Modelo e nível de esforço. |
+| `/full-access` | Liga ou desliga o Full Access. Agentes novos começam com a última escolha, ou sem Full Access quando não há escolha salva. |
+| `/agents` | Motores da equipe: escolha um, ou pressione `l` para entrar em um deles. |
+| `/new`, `/resume` | Começa ou continua um agente. |
+| `/archive` | Arquiva este agente e começa um novo. |
+| `/logout`, `/quit` | Sai da conta, fecha a CLI. |
