@@ -22,6 +22,20 @@ Les **Automatisations** (**déclencheurs**) permettent à un Bot d'exécuter des
 - **Filtres, expiration et déduplication :** filtrez par expéditeur ou contenu, ignorez les doublons, fixez une date d'expiration et choisissez les identifiants autorisés pour le Bot.
 - **Rappels simples :** un rappel sans Bot publie simplement son texte à l'heure prévue sans appeler de modèle IA.
 
+## Un travail par élément
+
+Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisation parcourt une liste, comme des clients, des commandes ou des pull requests. Le Bot est invité à ouvrir un travail distinct pour chaque élément, et l'exécution suivante passe ceux déjà traités. L'option est désactivée au départ, car chaque travail utilise l'IA que vous avez connectée.
+
+- **Éléments modifiés :** un élément qui a changé est traité à nouveau, si sa source indique sa version, comme la date de dernière mise à jour.
+- **Limite :** jusqu'à **20 travaux par exécution**. Le reste attend la suivante.
+- **Échecs :** si un travail n'a jamais commencé, une exécution ultérieure réessaie l'élément, jusqu'à **3 travaux** pour la même version. S'il a pu commencer, l'élément vous attend : vérifiez le travail, puis choisissez **Traiter à nouveau** si vous en voulez un autre.
+- **Voir et refaire :** l'éditeur de l'automatisation montre ce que la dernière exécution a fait et la liste des éléments. **Traiter à nouveau** demande à la prochaine exécution qui trouve l'élément d'ouvrir un nouveau travail ; **Annuler** revient en arrière.
+- **Ce qui est conservé :** l'identifiant de l'élément, sa version, son travail et les dates, jamais son contenu. Vous seul voyez la liste.
+
+<Note>
+  Le Bot choisit l'identifiant de chaque élément : un identifiant qui change d'une exécution à l'autre peut donc répéter un élément. L'option n'est pas disponible pour les automatisations qui publient seulement dans un canal.
+</Note>
+
 ## Calendrier d'automatisations
 
 L'icône calendrier dans la barre latérale ouvre le **Calendrier d'automatisations** (vues mois, semaine et jour), réunissant :
