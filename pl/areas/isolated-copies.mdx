@@ -29,10 +29,34 @@ Jeśli folder projektu zawiera co najmniej dwa repozytoria Git, w sekcji **Folde
 Przy każdym folderze zobaczysz małą etykietę z jego nazwą i podsumowaniem zmian. Kliknij dowolną etykietę, aby otworzyć **Zarządzaj izolowaną kopią**. Zobaczysz gałąź i stan każdego folderu oraz przyciski, które go dotyczą:
 
 - **Otwórz folder** otwiera dany folder. **Zaktualizuj z głównego projektu** pobiera najnowsze zmiany. **Dodaj do głównego projektu** dodaje zmiany z folderu do głównego projektu.
-- **Wyślij do przeglądu** pojawia się, gdy folder zawiera zmiany i włączona jest opcja **Przycisk zapisywania i wysyłania**. Aplikacja zapisuje zmiany na Twoim komputerze, wysyła gałąź do GitHub i otwiera nowy lub istniejący pull request. Jeśli przegląd jest już otwarty, przycisk ma nazwę **Wyślij zmiany**. Między krokami możesz wybrać **Anuluj**. Zapisane zmiany zostają na Twoim komputerze.
+- **Otwórz terminal** otwiera kopię w terminalu, gdy ma jedno repozytorium. **Odśwież** sprawdza stan jeszcze raz.
+- **Wyślij do przeglądu** pojawia się, gdy folder zawiera zmiany i włączona jest opcja **Przycisk zapisywania i wysyłania**. Aplikacja zapisuje zmiany na Twoim komputerze, wysyła gałąź do GitHub i otwiera nowy lub istniejący pull request. Jeśli przegląd jest już otwarty, przycisk ma nazwę **Wyślij zmiany**. Między krokami możesz wybrać **Anuluj**. Zapisane zmiany zostają na Twoim komputerze. Aplikacja odmawia zapisania plików wyglądających na sekrety, takich jak pliki `.env` i klucze, i wymienia je, aby można było dodać je do `.gitignore`.
 - Gdy aktualizacja się zatrzyma, wybierz **Kontynuuj aktualizację** lub **Anuluj aktualizację**. Jeśli wystąpiły konflikty i opcja jest włączona, możesz też wybrać **Poproś Bota o poprawę**.
 
 **Zakończ izolowaną kopię** i **Odrzuć izolowaną kopię** dotyczą całej kopii, a nie pojedynczego folderu. Zwykle **Zakończ izolowaną kopię** jest nieaktywne, dopóki nie dodasz zmian ze wszystkich folderów do głównego projektu.
+
+- **Odrzuć izolowaną kopię** usuwa kopię i jej pliki.
+- **Odłącz od rozmowy** zachowuje kopię, ale już niepowiązaną z tą rozmową.
+- **Usuń zakończoną gałąź** usuwa gałąź pozostałą po zakończeniu.
+
+Gdy nie można użyć przycisku, jedno zdanie pod nim mówi dlaczego.
+
+## Zobacz, co zmienił Bot
+
+W kopii z jednym repozytorium otwórz **Zarządzaj izolowaną kopią** i wybierz **Co zmienił Bot**. Panel pokazuje pliki zmienione od gałęzi, z której powstała kopia.
+
+- Wybierz widok jeden pod drugim lub obok siebie. Możesz też ignorować białe znaki i użyć kolorów przyjaznych dla daltonistów.
+- Kliknij wiersz, aby napisać komentarz. Przytrzymaj Shift i kliknij inny wiersz po tej samej stronie, aby zaznaczyć zakres. **Dodaj komentarz** wstawia wiersze i Twoją uwagę do pola wiadomości, a Bot dostaje je po wysłaniu.
+- Bardzo duże, binarne lub generowane pliki pokazują się bez treści, z podanym powodem.
+- **Ostatnia runda** nie jest jeszcze dostępna.
+
+Aby komentować, otwórz panel z rozmowy. Panel możesz wyłączyć w **Ustawienia → Wygląd**.
+
+## Zobacz wszystkie kopie na tym komputerze
+
+W **Ustawienia → Ten komputer** lista **Izolowane kopie** pokazuje projekt, gałąź, folder i zmiany każdej kopii. **W użyciu** oznacza, że pracuje w niej Bot.
+
+Do kopii przejdziesz przez **Otwórz rozmowę** lub **Otwórz folder**. Lista niczego nie usuwa ani nie kończy, a zakończonych kopii nie ma na liście. Rozmiar jest mierzony tylko w Linuksie; na Macu i w Windows widać **Rozmiar niedostępny**.
 
 ## Rozwiąż konflikty
 
@@ -40,7 +64,9 @@ Jeśli te same pliki zmieniły się w kopii i w głównym projekcie, aktualizacj
 
 ## Zmień ustawienia
 
-Przejdź do **Ustawienia** → **Wygląd** → **Izolowane kopie**. Obie opcje są domyślnie włączone:
+Aby ukryć **Wyślij do przeglądu**, wyłącz **Przycisk zapisywania i wysyłania** w **Zarządzaj izolowaną kopią**.
+
+Pozostałe opcje są w **Ustawienia** → **Wygląd** → **Izolowane kopie**. Obie są domyślnie włączone:
 
 - **Pokazuje przycisk poproszenia Bota o poprawienie konfliktów w izolowanych kopiach.**
 - **Pozwala nowej izolowanej kopii obejmować kilka repozytoriów, gdy folder projektu ma ich więcej niż jedno.**

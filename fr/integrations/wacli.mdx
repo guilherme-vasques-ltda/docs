@@ -1,0 +1,42 @@
+---
+title: "wacli : WhatsApp dans le terminal"
+sidebarTitle: "wacli"
+description: "WhatsApp dans le terminal, pour votre propre usage."
+---
+
+**[wacli](https://github.com/openclaw/wacli)** est un programme open source pour utiliser WhatsApp dans le terminal. Mexerica installe la version 0.30.2 sur l'ordinateur de votre choix, et c'est vous qui l'utilisez. Il est distinct du [WhatsApp de votre Bot](/fr/integrations/whatsapp) et n'est pas un produit officiel de WhatsApp.
+
+<Warning>
+  Mexerica ne le connecte à aucun Bot. Mais, une fois votre téléphone associé, un Bot qui s’exécute sur cet ordinateur peut lire vos messages et en envoyer en votre nom. wacli conserve vos messages sans chiffrement. Pour les tenir à l'écart des Bots, utilisez-le sur un ordinateur où aucun Bot ne tourne.
+</Warning>
+
+## Installer sur Desktop
+
+1. Ouvrez **Plugins** et choisissez **wacli**.
+2. Cliquez sur **Installer**. Mexerica vérifie le téléchargement avant de le garder.
+3. Copiez la commande affichée dans le panneau et lancez-la dans un terminal (Windows: PowerShell). Scannez le code QR avec WhatsApp sur votre téléphone.
+
+## Sur un serveur ou un ordinateur sans l'app
+
+Sous Linux et macOS, la CLI fait la même chose, sans connexion à un compte :
+
+```sh
+mexerica wacli install
+mexerica wacli status
+mexerica wacli uninstall
+```
+
+`install` met aussi à jour. `status` affiche la version et la commande qui associe votre téléphone.
+
+## Ce qu'il vous faut
+
+- **Desktop :** une version plus récente que la 0.179.0, sur Mac, Windows (x64) ou Linux.
+- **CLI :** une version qui possède la commande `wacli`. Pour vérifier, lancez `mexerica wacli --help`.
+- **Serveur de l'équipe :** aucune mise à jour nécessaire. iPhone et Android n'installent pas wacli.
+
+## Limites
+
+- Mexerica n'associe pas votre téléphone, ne lance pas wacli et ne lit pas ses messages à votre place.
+- Si le téléchargement ou la vérification échoue, ce qui était déjà installé reste.
+- Si un autre fichier occupe déjà la place de wacli, Mexerica le laisse tel quel et indique où il se trouve.
+- La désinstallation retire seulement le programme. La session et les messages restent sur l'ordinateur. Pour mettre fin à l'accès, déconnectez-le aussi sur votre téléphone, dans les appareils connectés de WhatsApp.

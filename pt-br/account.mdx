@@ -1,0 +1,97 @@
+---
+title: "Conta e login"
+sidebarTitle: "Conta e login"
+description: "Mude o seu perfil, ligue a verificação em duas etapas, crie chaves de acesso, encerre aparelhos conectados e use um servidor próprio."
+---
+
+Esta página mostra como cuidar da sua conta. Para as regras de cada proteção, veja [Segurança e permissões](/pt-br/security/overview).
+
+## Usar um servidor próprio
+
+Por padrão, os aplicativos se conectam ao servidor do Mexerica (`https://api.mexerica.app`). Para usar o seu próprio servidor, defina o endereço na tela de login antes de entrar:
+
+- **Desktop:** abra o menu **⋯** no canto superior direito da tela de login e clique em **Servidor próprio? Informe o endereço**.
+- **iPhone e Android:** use **Configurações do servidor** na tela de entrada.
+
+O login com Google não funciona num servidor próprio, porque ele passa por uma página hospedada que esse servidor não tem. Use o código por e-mail. Veja como subir o servidor em [Auto-hospedagem](/pt-br/hosting/self-host).
+
+## Várias contas no mesmo computador
+
+No Desktop, use **Adicionar conta** no menu da conta, na barra lateral, para entrar com outra conta. Você continua conectado nas outras e pode voltar para qualquer uma quando quiser.
+
+## Mudar o seu perfil
+
+Em **Configurações → Perfil**, mude a foto, o **Nome** e o **Nome de usuário** e clique em **Salvar alterações**. O nome tem até 100 caracteres. O nome de usuário tem até 40 e aceita letras, números, sublinhados e hifens.
+
+O e-mail de login não pode ser mudado ali. **Sair** desconecta a conta só neste computador.
+
+## Ligar a verificação em duas etapas
+
+Com ela, entrar na conta pede também um código de um app autenticador, como 1Password ou Google Authenticator.
+
+<Steps>
+  <Step title="Abra Segurança">
+    No Desktop, vá em **Configurações → Privacidade e segurança → Segurança** e ligue **Verificação em duas etapas**. É preciso ter feito login nos últimos 10 minutos. Se não, use **Sair e entrar de novo**.
+  </Step>
+  <Step title="Escaneie o QR code">
+    Leia o QR code com o app autenticador, ou digite nele a chave mostrada.
+  </Step>
+  <Step title="Digite o código">
+    Digite o código de 6 dígitos e clique em **Ativar**.
+  </Step>
+  <Step title="Guarde os códigos de recuperação">
+    São 10 códigos, e cada um funciona uma vez. Eles aparecem só agora: clique em **Copiar códigos**, guarde num lugar seguro e depois clique em **Já salvei**.
+  </Step>
+</Steps>
+
+- **Perdeu o app autenticador?** Ao entrar, escolha **Usar um código de recuperação**.
+- **Códigos acabando?** Use **Novos códigos de recuperação**. Os antigos param de funcionar.
+- **Muitas tentativas erradas:** depois de 10 em 15 minutos, é preciso esperar.
+- **Desligar:** desligue a chave e confirme com um código.
+
+## Criar uma chave de acesso (passkey)
+
+Uma chave de acesso troca o código do autenticador por Touch ID, Windows Hello ou uma chave de segurança. Ela funciona só no Desktop e não entra na conta sozinha: é o segundo passo do login.
+
+1. Ligue a verificação em duas etapas.
+2. Em **Segurança**, clique em **Adicionar chave de acesso**.
+3. Termine no navegador que abrir.
+
+Você pode ter até 10. Para tirar uma, clique em **Remover** e confirme com um código.
+
+## Ver e encerrar dispositivos conectados
+
+Em **Configurações → Privacidade e segurança → Dispositivos conectados**, veja onde a sua conta está aberta.
+
+- **Sair**, ao lado de um aparelho, encerra só aquele.
+- **Sair de todos os outros dispositivos** deixa só este computador conectado.
+
+Um aparelho parado por 14 dias precisa entrar de novo. Todo login vale no máximo 30 dias.
+
+## Conectar ou remover uma forma de entrar
+
+Em **Configurações** > **Privacidade e segurança** > **Segurança**, o bloco **Formas de entrar** mostra o código por e-mail e cada forma de entrar que o servidor oferece, com o estado **Conectado** ou **Não conectado**.
+
+### Conectar uma forma de entrar
+
+<Steps>
+  <Step title="Clique em Conectar">
+    Em **Formas de entrar**, clique em **Conectar** ao lado da forma de entrar. O aplicativo abre o navegador.
+  </Step>
+
+  <Step title="Entre no provedor">
+    Entre na conta do provedor, como Google ou Apple, na página que abriu no navegador.
+  </Step>
+
+  <Step title="Confirme o código enviado ao seu e-mail">
+    O Mexerica envia um código para o e-mail da sua conta. Digite o código na página do navegador. O código expira em cinco minutos. Depois de confirmar, a forma de entrar aparece como **Conectado**.
+  </Step>
+</Steps>
+
+### Remover uma forma de entrar
+
+Abra o menu ao lado de uma forma de entrar conectada (**Mais opções de**, seguido do nome), escolha **Remover** e confirme. Depois, você pode conectá-la de novo quando quiser.
+
+- Remover uma forma de entrar exige um login recente. Se o seu login for mais antigo que 10 minutos, o aplicativo pede para você sair e entrar de novo.
+- O servidor não deixa remover a última forma que você tem para entrar na conta.
+- Para Apple e OIDC, **Remover** só aparece quando o servidor permite remover essas formas de entrar.

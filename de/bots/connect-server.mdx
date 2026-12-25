@@ -1,0 +1,54 @@
+---
+title: "Server oder VPS verbinden"
+sidebarTitle: "Server verbinden"
+description: "Lass deine Bots auf einem Linux-Server weiterarbeiten, über SSH oder mit einem Befehl."
+---
+
+Verbinde einen Linux-Server, damit deine Bots weiterarbeiten, während dein Computer aus ist. Das kann ein VPS eines beliebigen Anbieters oder ein eigener Rechner sein.
+
+## Bevor du beginnst
+
+- Der Server braucht Linux x64 oder ARM64 und Internetzugang.
+- Nutze Desktop. Am Telefon kannst du die Arbeit verfolgen, aber die Verbindung nicht starten.
+- Bots laufen als der Serverbenutzer, der die Installation gemacht hat. Sie erreichen alles, was dieser Benutzer erreichen kann.
+
+## Über SSH verbinden
+
+<Steps>
+  <Step title="Computer hinzufügen öffnen">
+    Geh zu **Einstellungen → Computer und KI**, klicke auf **Computer hinzufügen** und wähle **Dein eigener Computer**.
+  </Step>
+  <Step title="Server eingeben">
+    Tippe `user@address` oder den Namen aus der SSH-Konfiguration dieses Computers ein.
+  </Step>
+  <Step title="Auf Verbinden klicken">
+    Mexerica installiert auf dem Server, was fehlt, und fügt ihn zu deiner Computerliste hinzu.
+  </Step>
+</Steps>
+
+Die App nutzt SSH und die Schlüssel, die schon auf diesem Computer sind. Sie werden nie an Mexerica gesendet.
+
+Erreichst du diesen Server zum ersten Mal, wird die Verbindung abgelehnt. Führe im Terminal `ssh user@address` aus, prüfe und akzeptiere den Schlüssel des Servers und versuche es erneut.
+
+## Mit einem Befehl verbinden
+
+Nutze das, wenn du schon auf dem Server bist.
+
+1. Klicke unter **Dein eigener Computer** neben dem Befehl auf **Kopieren**.
+2. Füge ihn auf dem Server ein und führe ihn aus.
+
+<Warning>
+  Der Befehl funktioniert einmal und läuft nach 1 Stunde ab. Schick ihn niemandem: Er verknüpft den Server mit deinem Konto.
+</Warning>
+
+## Nach dem Verbinden
+
+- Mexerica startet nach einem Neustart des Servers von selbst wieder.
+- Der Server gehört nur zu deinem Konto. Damit das Team ihn nutzen kann, öffne sein Menü **⋯** und wähle **Zugriff verwalten…**.
+- Der Server braucht noch eine KI. Melde dich mit deinem Konto an, wie unter [Motoren & Computer](/de/bots/runtimes) beschrieben. Die KI von Mexerica läuft noch nicht auf einem VPS.
+
+## Wenn etwas schiefgeht
+
+- **Der Server darf Mexerica nicht erreichen:** Das Netzwerk des Hosting-Anbieters wurde abgelehnt. Nutze einen anderen Anbieter oder wende dich an den Support.
+- **Befehl abgelaufen:** Kopiere einen neuen.
+- **Selbst gehosteter Mexerica-Server:** Bietet er das Installationsprogramm nicht an, können nur Computer beitreten, die schon die [CLI](/de/apps/cli) haben. Setze den Haken, dass die Mexerica-CLI auf diesem Computer bereits installiert ist.

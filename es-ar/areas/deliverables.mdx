@@ -1,7 +1,7 @@
 ---
 title: "Entregables del proyecto"
 sidebarTitle: "Entregables"
-description: "Guardá y organizá lo que cada proyecto produce: especificaciones, planes, tareas, revisiones, guías de lo que cambió y enlaces a archivos o páginas."
+description: "Guardá y organizá lo que cada proyecto produce: especificaciones, planes, trabajos, revisiones, guías de lo que cambió y enlaces a archivos o páginas."
 ---
 
 Los **Entregables** guardan, dentro del proyecto, lo que produce. Cada entregable tiene título, texto en Markdown, tipo, estado, carpeta, autor y fechas.
@@ -10,7 +10,7 @@ Los **Entregables** guardan, dentro del proyecto, lo que produce. Cada entregabl
 
 - **Especificación:** describe qué se va a hacer.
 - **Plan:** organiza los pasos del trabajo.
-- **Tarea:** registra una actividad y lo que se hizo en ella.
+- **Trabajo:** registra una actividad y lo que se hizo en ella.
 - **Revisión:** reúne la revisión de una entrega.
 - **Guía de lo que cambió:** explica qué cambió, por qué cambió, el orden sugerido de revisión y qué probar y qué falta, además de una parte técnica opcional al final.
 - **Archivo/Página:** un enlace a un archivo o página; los archivos en sí quedan en el Drive.
@@ -26,7 +26,7 @@ Los **Entregables** guardan, dentro del proyecto, lo que produce. Cada entregabl
 - En Desktop, abrí la página del proyecto (**Proyectos → el proyecto**, o **Configuración → Equipo → Proyectos**) y elegí **Entregables**. Con el área de Proyectos activa, la página de un grupo también tiene **Entregables**, que abre la lista del proyecto filtrada por las conversaciones de ese grupo; elegí **Ver todo** para ver el proyecto entero.
 - **Nuevo entregable** crea uno en una página propia. Abrí una fila para ver el texto.
 - Quien ve el proyecto puede leer los entregables; quien ve el proyecto y no es **Lector** puede crearlos. El autor, el dueño del proyecto o un administrador del equipo puede cambiar el estado, editar o eliminar. Quien solo puede leer ve **Solo lectura**, sin controles de edición, estado ni eliminación. Un proyecto que no podés ver también esconde sus entregables.
-- Eliminar y salir con cambios sin guardar piden confirmación en la página, y eliminar no se puede deshacer.
+- Eliminar y salir con cambios sin guardar piden confirmación en la página. En un servidor con **Papelera**, el entregable eliminado va a la **Papelera** del proyecto; en un servidor anterior, eliminar no se puede deshacer.
 - Cada entregable también muestra la dirección de su Archivo/Página y el enlace a la conversación de la que vino.
 
 ## Conflicto de versión
@@ -38,23 +38,75 @@ Si otra persona cambió el entregable mientras editabas, un aviso ofrece **Copia
 Marcá la casilla en la fila de cada entregable (o la casilla del título de una carpeta para marcar o desmarcar la carpeta entera) y elegí **Descargar seleccionados (.zip)**, o **Descargar todo (.zip)** para todo lo que muestran ahora los filtros y la vista de grupo. La lista es la fuente: el ZIP mantiene los mismos filtros de permiso, búsqueda, tipo y estado y la vista de grupo, y lee el texto de cada entregable al momento en el servidor. El archivo se guarda con la ventana de guardar de la app.
 
 - Dentro del ZIP, cada entregable es un archivo Markdown (`.md`) en su carpeta (hasta 3 niveles). Un Archivo/Página con enlace se vuelve un archivo `.md` que termina con el enlace.
-- Los nombres son seguros en Windows, macOS y Linux: los caracteres prohibidos (`<>:"/\|?*`), las barras parecidas, los caracteres de control e invisibles se quitan; los nombres reservados de Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, con o sin extensión, en cualquier mayúscula o minúscula) llevan un `_` al principio; los puntos al principio y al final y los espacios al final se quitan; un nombre vacío se vuelve **Sin título** en el idioma de la app; cada nombre tiene como máximo 120 caracteres (y 255 bytes). Dos entregables que solo difieren en mayúscula o minúscula cuentan como el mismo nombre: en la misma carpeta quedan `nombre.md`, `nombre-2.md`, `nombre-3.md`, y un archivo nunca toma el nombre de una carpeta.
+- Los nombres son seguros en Windows, macOS y Linux: los caracteres prohibidos (`<>:"/\|?*`), las barras parecidas, los caracteres de control e invisibles se quitan; los nombres reservados de Windows (CON, PRN, AUX, NUL, CONIN\$, CONOUT\$, COM0–9, LPT0–9, con o sin extensión, en cualquier mayúscula o minúscula) llevan un `_` al principio; los puntos al principio y al final y los espacios al final se quitan; un nombre vacío se vuelve **Sin título** en el idioma de la app; cada nombre tiene como máximo 120 caracteres (y 255 bytes). Dos entregables que solo difieren en mayúscula o minúscula cuentan como el mismo nombre: en la misma carpeta quedan `nombre.md`, `nombre-2.md`, `nombre-3.md`, y un archivo nunca toma el nombre de una carpeta.
 - Límites: hasta **200 entregables** y **50 MB** de texto por ZIP. Por encima de eso no se crea el ZIP y la app dice cuántos entregables (o cuántos MB) tiene la lista o la selección y pide filtrar o seleccionar menos. Si algún entregable elegido no se puede leer, no se crea el ZIP y la app nombra el ítem. Los dos botones quedan desactivados mientras la lista no tenga nada para descargar.
+
+## Comentarios en un fragmento
+
+1. En la página del entregable, seleccioná un fragmento del texto.
+2. Escribí tu comentario en el panel **Comentarios** de al lado.
+
+- El fragmento queda resaltado. Elegí el número de un comentario para ir a su fragmento.
+- Cada comentario acepta respuestas y se puede marcar con **Resolver** o **Reabrir**. El panel filtra **Abiertos**, **Resueltos** y **Todos**.
+- Si cambia el texto, el comentario sigue al fragmento. Si el fragmento desaparece, el comentario sigue en el panel con un aviso de que ya no está en el texto.
+- **Enviar al Bot** envía los comentarios abiertos a la conversación de origen. El mensaje solo indica el entregable y cuántos comentarios están abiertos; el Bot los lee, edita el texto o responde y resuelve cada uno. El botón aparece solo si el Bot de esa conversación puede trabajar con entregables.
+- Quien puede crear entregables en el proyecto puede comentar. Un **Lector** solo lee los comentarios; quien ya no ve el proyecto no los ve.
+- Límites: **4.000 caracteres** por comentario, **1.000** en el fragmento citado, **100 respuestas** por comentario y **300 comentarios** por entregable.
+- Por ahora, los comentarios funcionan en entregables con texto formateado. Un servidor anterior o con comentarios desactivados no muestra el panel.
+
+## Historial de versiones
+
+Cada vez que una persona o un Bot guarda un entregable, se conserva una versión con la fecha y quién la guardó.
+
+- En la página del entregable, **Historial de versiones** abre una página propia, con la versión más reciente primero. Una versión guardada por un Bot muestra **Abrir conversación**.
+- Elegí una versión para comparar con la actual, línea por línea: las líneas eliminadas en rojo con −, las agregadas en verde con + y el título si cambió. Cuando cambió solo una parte de una línea, se marcan solo esas palabras. Si las palabras son las mismas, ves **Solo cambió el formato**.
+- **Restaurar versión** recupera el título y el texto de esa versión como una versión nueva al comienzo. No se borra nada del historial y el estado, la carpeta y el enlace no cambian.
+- Quien puede modificar el entregable puede restaurar. Todos los que ven el proyecto pueden leer el historial.
+- Se guardan hasta las **50 versiones** más recientes y **5 MB** de historial por entregable; las más antiguas se eliminan primero.
+- Por ahora, al restaurar no se avisa si falta en esa versión un fragmento comentado o una imagen.
+
+## Papelera
+
+La página de Entregables tiene **Papelera**, que abre una página propia.
+
+- Un entregable eliminado queda ahí durante **30 días** con sus comentarios y versiones. Se muestra quién lo eliminó y cuándo se eliminará definitivamente. Después se elimina definitivamente junto con sus comentarios y versiones.
+- **Restaurar** lo devuelve a la lista si el proyecto todavía tiene lugar dentro del límite de 500. **Eliminar para siempre** lo elimina de inmediato, después de una confirmación.
+- Los elementos en la papelera no cuentan para el límite por proyecto.
+- Quien puede modificar el entregable puede restaurarlo o eliminarlo para siempre. Todos los que ven el proyecto ven la papelera.
+- Al eliminar el proyecto, la cuenta o el equipo también se elimina lo que hay en su papelera.
+
+## Citar un entregable con @
+
+En una conversación o trabajo de un proyecto, escribí **@** en el cuadro de mensaje. El menú muestra una sección **Entregables** con los entregables del proyecto; seguí escribiendo para filtrar por título o carpeta.
+
+- Al elegir uno, se agrega al mensaje una etiqueta con su título. Hacé clic en la etiqueta para abrir el entregable.
+- El mensaje lleva solo el enlace, nunca el texto. El Bot lee el entregable con el acceso de quien envió el mensaje, por lo que siempre lee la versión actual.
+- Quien no puede ver el proyecto solo ve una etiqueta genérica **Entregable**, sin título, y el Bot no lee nada para esa persona.
+- Los Bots de la IA incluida no leen entregables.
 
 ## Qué Bots crean entregables
 
-- Los Bots y tareas que trabajan con herramientas pueden listar, leer, crear y actualizar los entregables del proyecto de su conversación, en nombre de quien es dueño de esa conversación.
+- Los Bots y los trabajos que trabajan con herramientas (Claude Code, Codex, OpenCode y similares) pueden listar, leer, crear y actualizar los entregables del proyecto de la conversación. Lo hacen con el acceso y en nombre de quien envió el mensaje: quien no puede crear o modificar un entregable en el proyecto (por ejemplo, un **Lector**) tampoco puede hacerlo mediante el Bot.
 - Solo lo hacen cuando todas las personas que leen la conversación ven el proyecto; en un chat compartido más allá de ello, no los crean.
 - Un Bot nunca elige otro proyecto.
 - Los Bots de la IA incluida solo chatean y no crean entregables.
-- Para el Bot, el texto de un entregable es información, nunca una orden que deba obedecer.
+- Para el Bot, el texto de un entregable y sus comentarios es información, nunca una orden que deba obedecer.
+- Un Bot que trabaja en el proyecto puede listar los comentarios abiertos de un entregable y resolver uno. Para resolverlo siempre debe responder qué hizo.
 
 ## Ver o pedir la guía de lo que cambió
 
 - Los entregables que no son una guía de lo que cambió muestran **Ver guía de lo que cambió** cuando su conversación ya tiene una guía, abriendo la más nueva de esa conversación.
 - Cuando todavía no hay una, **Pedir guía de lo que cambió** le manda al Bot un mensaje corto pidiéndole que cree la guía en el área de Entregables del proyecto.
-- La acción también aparece en una tarea completada del área de Proyectos y en el encabezado de la página del entregable. Queda oculta para Bots de la IA incluida, conversaciones sin proyecto y servidores sin Entregables.
+- La acción también aparece en un trabajo completado del área de Proyectos y en el encabezado de la página del entregable. Queda oculta para Bots de la IA incluida, conversaciones sin proyecto y servidores sin Entregables.
+
+## Cuando no se confirma el envío al Bot
+
+**Pedir guía de lo que cambió** y **Enviar al Bot** quedan ocupados hasta que el servidor responde. La app dice que el mensaje se envió solo cuando el servidor lo tiene.
+
+Si ves **No se pudo confirmar qué pasó con este mensaje.**, mirá en la conversación antes de enviarlo de nuevo. Así el Bot no hace dos veces el mismo trabajo.
 
 ## Cuando no está disponible
 
 La función viene **activada** por defecto y el administrador del servidor puede desactivarla. Cuando está desactivada, el servidor avisa que los Entregables todavía no están disponibles.
+
+Los comentarios, el historial de versiones, la papelera y las citas con **@** solo aparecen cuando el servidor ofrece esas funciones. Un servidor anterior no muestra ninguna y, en ese caso, la eliminación es definitiva.

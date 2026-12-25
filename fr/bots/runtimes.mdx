@@ -7,7 +7,9 @@ description: "Choisissez où tourne un Bot (votre ordinateur, un serveur auto-h�
 Dans Mexerica, **ordinateur** et **moteur** sont deux choses distinctes :
 
 - **Ordinateur** est la machine où vivent les fichiers et où tournent les commandes : votre Mac, Windows ou Linux, un serveur à vous ou une **Box** dans le cloud.
-- **Moteur** est l'outil IA installé sur cette machine (Claude Code, Codex et autres) qui exécute les tours du Bot. Dans l'application, il apparaît comme **Moteur pour ce Bot** et dans **Moteurs**.
+- **Moteur** est l'outil IA installé sur cette machine (Claude Code, Codex et autres) qui exécute les tours du Bot. Dans l'application, il apparaît comme **Moteur de ce bot**, **Moteurs** ou simplement **IA**.
+
+Pour connecter, partager et entretenir chaque machine, voir [Les ordinateurs de vos Bots](/fr/bots/computers) et [Ordinateurs loués](/fr/bots/rented-computers). Pour laisser un Bot utiliser votre Agenda ou vos Notes, voir [Apps des appareils](/fr/apps/device-apps).
 
 ## Moteurs pris en charge
 
@@ -17,12 +19,20 @@ Mexerica utilise des adaptateurs fonctionnant avec le compte ou les identifiants
 | :--- | :--- |
 | **Claude Code** | Fonctionne via un adaptateur ACP avec votre propre compte Claude. |
 | **Codex** | Fonctionne via un adaptateur ACP avec votre propre compte ChatGPT/OpenAI. |
-| **OpenCode** | Pris en charge en local ou dans les images officielles. |
-| **Grok Build** | Pris en charge en local ou dans les images officielles. |
-| **Antigravity** | Pris en charge en local ou dans les images officielles. |
-| **Hermes** | Disponible dans les images officielles du projet. |
+| **OpenCode**, **Grok Build**, **Antigravity**, **DeepSeek Harness** et **Hermes Agent** | Tournent sur votre ordinateur ou dans les images officielles. |
+| **Pi** | Tourne sur votre ordinateur. |
+| **Cursor**, **CodeBuddy** et **MiniMax Code** | Tournent sur Mac et Linux. Non disponibles sous Windows. |
+| **ACP personnalisé** | Pour les développeurs : connecte un autre programme compatible ACP, sur Mac et Linux. |
 
 Dans une conversation, choisissez le **modèle** et l'**effort** proposés par le moteur actif. Dans **Connecter votre IA**, reliez des fournisseurs avec votre propre clé ; un même fournisseur peut avoir plusieurs profils numérotés, et un Bot inactif peut changer de profil sans perdre son historique.
+
+### Vercel Token Pass
+
+Si vous êtes abonné au **Vercel Token Pass**, connectez la carte **Vercel AI Gateway** avec une seule clé. Dans le sélecteur de modèle de Desktop, les modèles inclus dans le pass viennent en premier, dans le groupe **Vercel Token Pass** ; le catalogue complet reste juste en dessous. Pour trouver le groupe, cherchez « token pass ».
+
+- Le groupe filtre seulement ce qui est affiché, pas ce qui est facturé. Avec une clé standard, un modèle hors du pass utilise vos crédits Vercel payants.
+- Pour ne jamais dépenser de crédits supplémentaires, créez la clé sur Vercel avec **Restrict to Token Pass only**. **Tester la clé** accepte cette clé, qui ne fonctionne qu’avec les modèles du pass.
+- Voir la [documentation Vercel](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
 
 ### Modèle par défaut pour les nouveaux Bots
 
@@ -32,11 +42,35 @@ Sous la liste dans **Connecter votre IA**, le bloc **Modèle par défaut pour le
 - Seul un administrateur d'équipe peut le modifier ; les autres membres voient la valeur choisie.
 - Ce réglage s'applique à la création du Bot sur cette connexion. Ensuite, vous changez le modèle dans le chat comme d'habitude.
 
+## Changement automatique de connexion
+
+L'ordre des connexions dans **IA des Bots** détermine celle que l'équipe essaie ensuite lorsqu'une connexion échoue.
+
+Dans Desktop, un administrateur peut aussi configurer les **Modèles d'IA équivalents** : choisissez un modèle par connexion, de deux à douze modèles, puis enregistrez. Lorsqu'une conversation utilise un modèle du groupe, le changement automatique choisit uniquement un autre modèle du groupe, selon l'ordre habituel de l'équipe. Si aucun n'est disponible, la conversation reste sur le modèle actuel.
+
+- Les choix manuels et les conversations utilisant un modèle hors du groupe ne changent pas.
+- Le réglage est activé par défaut. Sans groupe ou si le réglage est désactivé, l'ordre habituel s'applique.
+- Seules les connexions qui prennent déjà en charge le changement automatique participent.
+- Les anciens serveurs n'affichent pas ce réglage. Un compte à rebours et un retour automatique au premier modèle ne sont pas encore disponibles.
+
 ## Clé collée dans le mauvais fournisseur
 
 Si vous collez une clé qui appartient clairement à une autre entreprise (par exemple une clé Anthropic dans le champ OpenAI), Desktop indique de quelle entreprise elle semble provenir et laisse **Connecter** (ou **Se connecter**) désactivé jusqu'à ce que vous colliez la bonne clé ou choisissiez le fournisseur de cette entreprise. La clé n'est jamais envoyée, et l'avertissement n'en montre jamais aucune partie.
 
 Les passerelles comme OpenRouter, **Votre propre adresse** et les clés dans un format que Desktop ne reconnaît pas ne sont jamais bloquées. Cela vaut dans **Connectez votre IA** et dans la connexion par clé d'API pour Claude Code et Codex.
+
+## Utiliser la clé d'IA de votre terminal
+
+**Où ça marche :** sur Desktop uniquement (Mac, Windows et Linux), sur l'ordinateur lui-même et avec un serveur à jour.
+
+Le terminal de cet ordinateur a peut-être déjà une clé d'IA pour **Claude Code**, **Codex** ou **Pi**. Si rien n'est connecté pour ce programme dans Mexerica, Desktop demande une seule fois si vos Bots peuvent utiliser cette clé. Choisissez **Utiliser ma clé** ou **Ne pas utiliser**.
+
+- **Quand elle sert :** uniquement pour vos propres messages et pour les automatisations que vous avez créées. La dépense va sur votre compte auprès de cette IA.
+- **Quand elle ne sert pas :** pour les messages de vos collègues, même dans un groupe avec votre Bot ou sur un ordinateur que vous partagez.
+- **Où elle reste :** seulement sur cet ordinateur. Si vous changez la clé dans le terminal, la nouvelle s'applique au prochain démarrage du programme.
+- **Ce qui passe en premier :** ce que vous avez connecté dans Mexerica est toujours prioritaire.
+- **Pour changer d'avis :** dans les paramètres de cet ordinateur, activez ou désactivez **Utiliser la clé d'IA de votre terminal**.
+- **Non pris en charge :** les accès par Amazon Bedrock, Google Vertex AI ou Microsoft Foundry.
 
 ## Images serveur officielles
 
@@ -51,14 +85,27 @@ Les variantes publiées incluent `claude-code`, `codex`, `grok`, `antigravity`, 
 ## Ordinateur local, serveur auto-hébergé et Box
 
 - **Ordinateur local :** idéal pour travailler sur des dépôts déjà présents sur votre machine. S'il passe en veille ou s'éteint, le tour se met en pause jusqu'à son retour.
-- **Serveur auto-hébergé :** garde le moteur disponible 24 h/24 pour les tâches longues, les automatisations planifiées et le suivi sur mobile.
-- **Box :** un ordinateur Linux dans le cloud avec son propre bureau qui fait tourner vos Bots et tâches 24 h/24 pendant que votre portable est fermé. Chaque Box partage son bureau avec les personnes autorisées ; une Box en pause ne consomme pas les ressources de l'équipe.
+- **Un ordinateur toujours allumé :** garde le moteur disponible 24 h/24 pour les travaux longs, les automatisations planifiées et le suivi sur mobile. Voir [Connecter un serveur ou un VPS](/fr/bots/connect-server).
+- **Box :** un ordinateur Linux dans le cloud avec son propre bureau qui fait tourner vos Bots et travaux 24 h/24 pendant que votre portable est fermé. Chaque Box partage son bureau avec les personnes autorisées ; une Box en pause ne consomme pas les ressources de l'équipe.
+- **Les conversations inactives s'endorment :** après 30 minutes sans activité, le programme d'IA de la conversation s'arrête et libère la mémoire de l'ordinateur ou du serveur. Votre prochain message la réveille avec le même historique ; cette première réponse peut prendre quelques secondes de plus. Une conversation qui répond, attend une approbation ou travaille en arrière-plan reste éveillée, et les horaires du Bot continuent. Cela vaut pour les conversations de toutes les applications, sauf avec l'IA intégrée à Desktop ou celle qui tourne sur l'iPhone lui-même. La personne qui gère le serveur peut le désactiver.
+
+## Ce que les Bots font dans vos applications (Mac et Windows)
+
+Avec **Ouvrir et utiliser des applications** activé, vos Bots ouvrent des applications, cliquent, écrivent, utilisent des raccourcis, remplissent des tableurs et enregistrent des fichiers sur votre ordinateur. Il faut une application Desktop à jour ; une plus ancienne ne fait que lire l'écran.
+
+- **Activer ou désactiver :** le choix se trouve dans les réglages de cet ordinateur, dans Mexerica. Dans une nouvelle installation sur votre propre ordinateur, il est activé au départ.
+- **Une fenêtre à la fois :** chaque action désigne une fenêtre. Si l'application ne peut pas confirmer cette fenêtre, rien n'est envoyé.
+- **Dans le navigateur :** les Bots changent d'onglet et font défiler la page. Pour agir sur la page elle-même, ils utilisent l'extension Chrome de Mexerica ou le navigateur de la conversation.
+- **Ce qui vous revient :** les champs de mot de passe, de coffre et de paiement, les boutons d'achat et de paiement que l'app reconnaît, ainsi que les réglages du système.
+- **Fenêtre en partie cachée :** si le Bot ne voit qu’une partie de la fenêtre, Mexerica vérifie la fenêtre entière avant un clic ou un glissement. S’il ne peut toujours pas vérifier la destination, l’action s’arrête.
+- **Terminaux et éditeurs de code :** les Bots n'y écrivent pas. Les commandes passent uniquement par **Utiliser le terminal**.
+- **Demander avant chaque app :** dans une nouvelle installation, c'est désactivé au départ : vos propres Bots, dans une conversation où vous êtes, utilisent les applications sans carte pour chacune. Les Bots d'autres personnes et les automatisations demandent toujours.
 
 ## Changer d'ordinateur ou de moteur
 
 Vous pouvez déplacer une conversation d'un ordinateur ou d'un moteur à un autre. L'historique suit ; les fichiers du répertoire de travail de l'ancienne machine peuvent y rester.
 
-Quand un moteur n'a plus de quota, est hors ligne ou échoue, ses conversations peuvent basculer vers le moteur alternatif choisi dans les paramètres, puis vers sa sauvegarde. L'historique suit toujours ; les fichiers restent où ils étaient.
+Quand un moteur n'a plus de quota, est hors ligne ou échoue, ses conversations peuvent basculer vers le moteur choisi dans **Solution de repli**, dans les détails de l’IA sous **Paramètres → Ordinateurs et IA**, puis vers la solution de repli de ce moteur. L'historique suit toujours ; les fichiers restent où ils étaient.
 
 <Tip>
   Si l'équipe n'a aucun ordinateur connecté lors de la création d'un Bot, l'application vous invite à connecter un moteur en ligne avant de commencer.

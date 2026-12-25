@@ -4,17 +4,60 @@ sidebarTitle: "Spotkania"
 description: "Wyślij bota spotkania na rozmowę wideo, aby rejestrował dokładną transkrypcję, odpowiadał na wezwanie i dostarczał uporządkowane podsumowanie."
 ---
 
-Mexerica integruje się z **Recall.ai** (zarządzanym przez serwer albo z własnym kluczem skonfigurowanym przez administratora zespołu w **Ustawienia → Rozliczenia → Środki na narzędzia**), aby Bot mógł dołączać do rozmów wideo, zapisywać transkrypcję i dostarczać podsumowania oraz zadania prosto do rozmowy.
+Bot może dołączyć do spotkania wideo, przepisać to, co zostało powiedziane, i dostarczyć w rozmowie podsumowanie z kolejnymi krokami. Działa z **Google Meet**, **Zoom** i **Microsoft Teams**, przez usługę **Recall.ai**.
 
-## Jak to działa
+## Konfiguracja zespołu
 
-- **Transkrypcja na żywo:** wykorzystuje **Deepgram (`nova-3`)** do dokładnych transkrypcji spotkań. Przy własnym kluczu Recall.ai Deepgram wymaga klucza zarejestrowanego w panelu Recall.ai.
-- **Własny klucz (BYOK):** tylko **administratorzy zespołu** mogą skonfigurować klucz Recall.ai w karcie **Środki na narzędzia** w sekcji **Rozliczenia**.
-- **Udział w rozmowie:** podczas spotkania Bot może wysyłać wiadomości na **czacie spotkania**, a przy włączonym **trybie głosowym** udzielać krótkich **odpowiedzi głosowych**, gdy ktoś go wywoła (z przejściem na czat, jeśli dźwięk zawiedzie).
-- **Bezpieczne dostarczanie:** transkrypcje i podsumowania trafiają wyłącznie do Bota lub rozmowy autoryzowanej przez właściciela.
+**Administrator zespołu** robi to raz, w aplikacji na komputer:
+
+1. Utwórz konto Recall.ai i klucz API.
+2. W Mexerica otwórz **Ustawienia → Generał → Boty spotkań (Recall.ai BYOK)**.
+3. Wybierz **region** swojego konta Recall.ai. Klucz działa tylko w swoim regionie.
+4. W **Dostawca transkrypcji** wybierz **Deepgram** (wiele języków) lub własną transkrypcję **Recall.ai**. Aby używać Deepgram, najpierw zarejestruj jego klucz w panelu Recall.ai.
+5. Wklej klucz, zapisz i kliknij **Połączenie testowe**.
+
+Z własnym kluczem Recall.ai rozlicza się bezpośrednio z Tobą i środki zespołu na narzędzia nie są używane. Niektóre serwery od razu oferują gotowe konto wybranym zespołom; wtedy użycie może zużywać środki na narzędzia.
+
+## Wysyłanie Bota na spotkanie
+
+<Steps>
+  <Step title="Poproś w rozmowie">
+    W bezpośredniej rozmowie z Botem wklej link i napisz, czego chcesz. Na przykład: „Dołącz do tego spotkania i wyślij mi decyzje oraz kto wziął które zadanie”.
+  </Step>
+  <Step title="Zatwierdź dołączenie">
+    Bot dołącza dopiero po zatwierdzeniu karty. Dołączenie otwiera Zlecenie.
+  </Step>
+  <Step title="Wpuść Bota">
+    Jeśli spotkanie ma poczekalnię, gospodarz musi wpuścić Bota. Po 5 minutach Bot rezygnuje.
+  </Step>
+  <Step title="Odbierz podsumowanie">
+    Po zakończeniu spotkania podsumowanie i transkrypcja pojawiają się tylko w rozmowie docelowej.
+  </Step>
+</Steps>
+
+<Warning>
+  Uprzedź uczestników, że spotkanie będzie przepisywane. Prawo może wymagać ich zgody.
+</Warning>
+
+## Podczas spotkania
+
+- **Czat rozmowy:** Bot może pisać na czacie spotkania.
+- **Tryb głosowy:** domyślnie wyłączony. Jeśli o to poprosisz, Bot krótko odpowiada na głos, gdy ktoś go wywoła. Jeśli dźwięk zawiedzie, korzysta z czatu.
+- **Język:** transkrypcja rozpoznaje wiele języków. Przy chińskim tradycyjnym napisz o tym w prośbie.
+
+## Czytanie spotkań z innej aplikacji AI
+
+Aplikacja AI połączona z Mexerica **Twoim własnym kluczem** może wypisać Twoje boty spotkań, zobaczyć, kto mówił, i czytać transkrypcję fragmentami, tylko do odczytu. Widzi wyłącznie spotkania rozpoczęte przez Ciebie w tym zespole. Klucze Bota ani zlecenia nie mogą czytać spotkań. Transkrypcje są przechowywane przez **90 dni**.
+
+Aby nagrać spotkanie bez bota w rozmowie, użyj **Nagraj spotkanie** w [Notatkach](/pl/areas/personal).
+
 
 ## Domyślne limity i bezpieczeństwo
 
-- **Maksymalna długość spotkania:** **2 godziny** (7 200 sekund).
-- **Równoczesność:** domyślnie do **1 równoczesnego bota spotkania na zespół**.
+- **Długość:** do **2 godzin** na spotkanie.
+- **Jednocześnie:** **1 bot spotkania** na zespół.
+- **Dziennie:** do **20 botów spotkań** na zespół w ciągu 24 godzin.
+- **Puste spotkanie:** Bot wychodzi po 5 minutach samotności.
+- **Rozliczenie:** Recall.ai liczy czas od momentu dołączenia bota, razem z poczekalnią.
+- **Własny serwer:** kto go prowadzi, może zmienić te limity.
 - **Ograniczony profil rozmowy:** podczas rozmowy Bot ma tylko akcje związane ze spotkaniem (czat spotkania, odpowiedź głosowa gdy włączona i wyjście ze spotkania) — prywatne narzędzia i akcje zewnętrzne pozostają zablokowane lub czekają na Twoją zgodę w **Skrzynce**.

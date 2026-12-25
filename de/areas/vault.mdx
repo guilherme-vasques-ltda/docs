@@ -6,20 +6,22 @@ description: "Bewahre Geheimnisse verschlüsselt auf deinen eigenen Geräten auf
 
 Der **Vault** verwahrt deine Geheimnisse — Tokens, API-Schlüssel, Passwörter — verschlüsselt auf deinen eigenen Geräten. Der Server speichert nur verschlüsselte Daten und kann einen Eintrag niemals öffnen. Bots nutzen einen Eintrag über seinen Namen, und der Wert wird als `[vault:NAME]` maskiert, sobald die KI ihn verwendet.
 
-Den Vault findest du unter **Einstellungen → Vault**.
+Den Vault findest du unter **Einstellungen → Privatsphäre und Sicherheit → Tresor**. Er funktioniert auch auf iPhone und Android, und jedes Gerät tritt dem Vault einzeln bei.
+
+Die Namen der Einträge sind nicht verschlüsselt. Schreibe nichts Geheimes hinein.
 
 ## Ein Gerät hinzufügen
 
-1. Öffne **Einstellungen → Vault** auf dem Computer.
-2. Klicke auf **Diesen Computer hinzufügen**.
-3. Das erste Gerät im Vault ist sofort vertrauenswürdig. Weitere Geräte warten auf Freigabe: Öffne den Vault auf einem bereits vertrauten Gerät, prüfe, ob beide denselben Code anzeigen, und gib es frei.
+1. Öffne **Einstellungen → Privatsphäre und Sicherheit → Tresor** auf dem Computer.
+2. Klicke auf **Füge diesen Computer hinzu**.
+3. Das erste Gerät im Vault ist sofort vertrauenswürdig. Weitere Geräte warten auf Freigabe: Öffne den Vault auf einem bereits vertrauten Gerät, prüfe, ob beide denselben Code anzeigen, und gib es frei. Bittet dich die App, ein Gerät zu bestätigen, vergleiche die Codes und klicke auf **Bestätigen → Du passen zusammen**.
 4. Wenn du ein Gerät entfernst, vertrauen ihm die anderen beim nächsten Öffnen des Vaults nicht mehr. Falls es verloren oder gestohlen wurde, beende zusätzlich seine Sitzungen unter **Angemeldete Geräte**.
 
 ## Vault-Passwort
 
-Unter **Einstellungen → Vault** kannst du ein **Vault-Passwort** festlegen, um den Vault auf einem neuen Gerät ohne ein anderes bereits verbundenes Gerät zu öffnen.
+Unter **Einstellungen → Privatsphäre und Sicherheit → Tresor** kannst du ein **Tresor-Passwort** festlegen, um den Vault auf einem neuen Gerät ohne ein anderes bereits verbundenes Gerät zu öffnen.
 
-- Wähle ein Passwort, das nur du kennst, oder nutze einen erzeugten Schlüssel (noch sicherer) und bewahre ihn in einem Passwortmanager oder auf Papier auf. Der Server sieht weder Passwort noch Schlüssel.
+- Wähle ein Passwort mit mindestens 12 Zeichen, das nur du kennst, oder klicke auf **Verwende stattdessen einen generierten Schlüssel (sicherer)** und bewahre es in einem Passwortmanager oder auf Papier auf. Der Server sieht weder Passwort noch Schlüssel.
 - Auf einem neuen Gerät gibst du das Vault-Passwort ein, um den Vault zu öffnen.
 - Du kannst das Passwort ändern. Falls jemand das alte gesehen haben könnte, ändere es und entferne jedes unbekannte Gerät.
 
@@ -28,31 +30,52 @@ Unter **Einstellungen → Vault** kannst du ein **Vault-Passwort** festlegen, um
 Unter **Einträge** gibst du dem Geheimnis einen Namen und einen Wert und wählst aus, mit wem du es teilen möchtest.
 
 - Der Wert wird auf diesem Computer verschlüsselt, bevor er ihn verlässt.
+- Jeder Wert darf bis zu 64 KiB groß sein.
 - Speichern unter demselben Namen ersetzt den bisherigen Wert.
+- Mindestens eines deiner persönlichen Geräte muss den Eintrag weiterhin lesen können.
+- Wer einen Computer nutzen darf, mit dem du teilst, kann den Eintrag ebenfalls lesen.
+- Zugriff zu entziehen löscht keine Kopie, die das Gerät schon gelesen hat. Ändere das Geheimnis dort, wo es ausgestellt wurde, und speichere den neuen Wert.
 - In der Liste prüfst du einen Wert mit **Anzeigen** und **Verbergen**.
+- Auf einem Mac bittet dich der Mac zu bestätigen, dass du es bist (Touch ID, Apple Watch oder Mac-Passwort), bevor ein Wert angezeigt oder kopiert oder ein Eintrag mit einem weiteren Gerät geteilt wird. Eine Bestätigung gilt 5 Minuten und endet, wenn der Bildschirm gesperrt wird oder du die App beendest. Abbrechen zeigt nichts an. Zugriff entfernen fragt nie nach. Auf anderen Computern funktioniert der Vault wie bisher.
 - **Löschen** entfernt den Eintrag auf jedem Gerät und kann nicht rückgängig gemacht werden.
 - Ein direkt im Chat gesendetes Geheimnis ist für die KI sichtbar. Damit Bots ein Geheimnis nutzen können, ohne es zu sehen, speichere es im Vault und nenne der KI nur den Namen.
 
 ## Nutzung mit Bots und Motoren
 
 - Bots brauchen Zugriff auf den Eintrag auf dem Computer, auf dem sie laufen.
-- Der Motor Claude Code lässt sich mit einem Vault-Token anmelden: Der Motor liest den Eintrag bei jedem Start aus dem Vault. Nutze **Zum Vault hinzufügen…**, um das Token zu speichern, und wähle es dann in der Auswahl.
+- Der Motor Claude Code lässt sich mit einem Zugangscode aus dem Vault anmelden: Der Motor liest den Eintrag bei jedem Start. Nutze zuerst **Zum Tresor hinzufügen…**, um den Computer in den Vault zu bringen und den Eintrag mit ihm zu teilen. Wähle dann beim Anmelden des Motors **Verwende einen token aus Vault**.
 - Die KI ruft den Wert per Namen ab; die Werkzeugausgabe zeigt `[vault:NAME]` statt des Geheimnisses.
 
 ## Über die CLI
 
 ```bash
 mexerica vault enroll                  # fügt den Computer dem Vault hinzu
-mexerica vault devices                 # listet die Geräte auf
+mexerica vault devices                 # listet die Geräte und ihre Codes auf
+mexerica vault approve DEVICE          # gibt ein wartendes Gerät frei
+mexerica vault confirm DEVICE          # vertraut einem bereits freigegebenen Gerät
+mexerica vault remove-device DEVICE    # entfernt ein Gerät
+mexerica vault password --help         # zeigt die Befehle zum Vault-Passwort
 mexerica vault list                    # listet die Einträge auf
-mexerica vault set                    # speichert einen Wert von der Standardeingabe
+mexerica vault set NAME                # speichert einen Wert von der Standardeingabe
 mexerica vault get NAME                # zeigt einen Eintrag
 mexerica vault rm NAME                 # löscht einen Eintrag
+mexerica vault restart                 # startet neu mit einem leeren Vault
 ```
 
 ## Wenn du deine Geräte verlierst
 
 Wenn ein Gerät den Vault verlässt, bleiben frühere Einträge gespeichert, lassen sich dort aber nicht mehr öffnen: Füge das Gerät erneut hinzu, um den Vault dort wieder zu nutzen.
+
+### Den Vault neu starten
+
+Sind kein Gerät und kein Passwort mehr da, kannst du einen neuen, leeren Vault beginnen.
+
+1. Öffne den Vault und klicke auf **Starte den Tresor erneut**.
+2. Lies den Hinweis. **Melde dich bei jeder zweiten Sitzung dieses Kontos ab** beendet deine anderen Sitzungen.
+3. Bestätige, dass du verstanden hast, und klicke auf **Weiter**.
+4. Bestätige deine Identität, indem du dich erneut beim Konto anmeldest.
+
+Frühere Einträge bleiben gespeichert, aber kein Gerät kann sie mehr öffnen. Computer und Boxes, die den Vault lesen, verlieren den Zugriff, und du teilst erneut, was du brauchst.
 
 <Warning>
   Ohne ein einziges Gerät im Vault und ohne das Vault-Passwort lassen sich alte Einträge nicht wiederherstellen. Bewahre das Passwort oder den erzeugten Schlüssel sicher auf.

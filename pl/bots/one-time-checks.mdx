@@ -1,0 +1,49 @@
+---
+title: "Jednorazowe sprawdzenia"
+sidebarTitle: "Jednorazowe sprawdzenia"
+description: "Serwer zajrzy pod adres internetowy raz, o wybranej porze, bez budzenia Bota i bez użycia AI."
+---
+
+**Jednorazowe sprawdzenie** otwiera adres internetowy raz, o ustalonej porze, i zapisuje wynik w rozmowie. Użyj go, żeby na przykład dowiedzieć się, czy witryna znów działa o 18:00 albo czy strona pokazuje już określony tekst.
+
+Nie budzi Bota i nie używa AI. Aby sprawdzać kilka razy, użyj [Loopu](/pl/bots/loops). Do powtarzalnej pracy służy [automatyzacja](/pl/bots/automations).
+
+**Gdzie działa:** planujesz i anulujesz w wersji na komputer (Mac, Windows i Linux), z aktualnym serwerem. Wynik pojawia się też w rozmowie na iPhonie i Androidzie. Domyślnie włączone, ale administrator serwera może to wyłączyć.
+
+## Zaplanuj sprawdzenie
+
+1. Otwórz **Kalendarz automatyzacji** i przejdź do karty **Jednorazowe sprawdzenia**.
+2. Kliknij **Nowe sprawdzenie**.
+3. Wypełnij **Nazwa** i **Adres**. Musi zaczynać się od `https://`, być publiczny i bez hasła.
+4. Jeśli chcesz, wypełnij **Szukany tekst**.
+5. Wybierz **Rozmowa**, datę i godzinę.
+6. Zaznacz pole, które pozwala serwerowi otworzyć adres raz, tylko do odczytu.
+7. Kliknij **Zaplanuj sprawdzenie**.
+
+Jeśli zmienisz coś w formularzu, zgoda zostaje odznaczona i trzeba zaznaczyć ją ponownie.
+
+## Gdy sprawdzenie proponuje Bot
+
+Bot może tylko zaproponować sprawdzenie. Pojawia się ono jako **Czekam na ciebie**, z pełnym adresem. Nic się nie uruchomi, dopóki nie klikniesz **Zaakceptuj**.
+
+## Zrozum wynik
+
+- **Zgodnie z oczekiwaniem:** adres odpowiedział prawidłowo i, jeśli trzeba było szukać tekstu, tekst tam był.
+- **Inaczej niż oczekiwano:** odpowiedź była inna albo tekstu nie znaleziono.
+- **Brak prawidłowej odpowiedzi:** adresu nie udało się odczytać.
+- **Niedozwolone:** o ustalonej porze coś uniemożliwiło sprawdzenie, na przykład wyjście z zespołu albo archiwizacja rozmowy.
+- **Wynik nieznany:** sprawdzenie zostało przerwane. Nie jest powtarzane.
+- **Wygasło:** serwer był wyłączony dłużej niż dobę po ustalonej porze.
+
+Początek odpowiedzi (do 600 znaków, jako zwykły tekst lub JSON) pojawia się tylko, gdy nikt inny nie może czytać rozmowy.
+
+## Anulowanie
+
+Na karcie **Jednorazowe sprawdzenia** kliknij **Anuluj sprawdzenie** przed ustaloną porą. Nie da się tego cofnąć.
+
+## Limity
+
+- **Tylko do odczytu:** serwer wykonuje jedno żądanie, bez logowania i bez podążania za przekierowaniami. Nigdy niczego nie wysyła, nie płaci, nie zmienia ani nie usuwa.
+- **Kiedy:** od 30 sekund do 90 dni naprzód.
+- **Ile otwartych:** do **10 na rozmowę** i **30 na osobę** w każdym zespole.
+- **Zapisy:** przechowywane przez 30 dni po ustalonej porze.

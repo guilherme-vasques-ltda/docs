@@ -1,0 +1,49 @@
+---
+title: "Vérifications uniques"
+sidebarTitle: "Vérifications uniques"
+description: "Faites consulter une adresse web par le serveur une seule fois, à l’heure choisie, sans réveiller de Bot et sans IA."
+---
+
+Une **vérification unique** ouvre une adresse web une fois, à l’heure prévue, et inscrit le résultat dans une conversation. Elle sert par exemple à savoir si un site est de retour à 18 h ou si une page affiche déjà un certain texte.
+
+Elle ne réveille pas le Bot et n’utilise aucune IA. Pour regarder plusieurs fois, utilisez une [Loop](/fr/bots/loops). Pour un travail qui se répète, utilisez une [automatisation](/fr/bots/automations).
+
+**Où ça marche :** vous programmez et annulez sur Desktop (Mac, Windows et Linux), avec un serveur à jour. Le résultat apparaît aussi dans la conversation sur iPhone et Android. La fonction est activée par défaut, mais l’administrateur du serveur peut la désactiver.
+
+## Programmer une vérification
+
+1. Ouvrez le **Calendrier des automatisations** et allez dans l’onglet **Vérifications uniques**.
+2. Cliquez sur **Nouvelle vérification**.
+3. Remplissez le **nom** et l’**Adresse**. Elle doit commencer par `https://`, être publique et sans mot de passe.
+4. Si vous voulez, remplissez **Texte à trouver**.
+5. Choisissez la **Conversation**, la date et l’heure.
+6. Cochez la case qui autorise le serveur à ouvrir l’adresse une fois, uniquement pour la lire.
+7. Cliquez sur **Programmer la vérification**.
+
+Si vous modifiez quelque chose dans le formulaire, l’autorisation est décochée et il faut la cocher de nouveau.
+
+## Quand un Bot en propose une
+
+Un Bot peut seulement proposer une vérification. Elle apparaît **En attente de vous**, avec l’adresse complète. Rien ne s’exécute tant que vous n’avez pas cliqué sur **Accepter**.
+
+## Comprendre le résultat
+
+- **Comme prévu :** l’adresse a répondu comme il faut et, si vous aviez demandé un texte, il y était.
+- **Différent de ce qui était prévu :** la réponse était différente, ou le texte n’a pas été trouvé.
+- **Pas de réponse valide :** l’adresse n’a pas pu être lue.
+- **Non autorisée :** à l’heure prévue, quelque chose a empêché la vérification. Par exemple, vous avez quitté l’équipe ou archivé la conversation.
+- **Résultat inconnu :** la vérification a été interrompue. Elle n’est pas relancée.
+- **Expirée :** le serveur est resté arrêté plus d’un jour après l’heure prévue.
+
+Le début de la réponse (jusqu’à 600 caractères, en texte brut ou JSON) n’apparaît que si personne d’autre ne peut lire la conversation.
+
+## Annuler
+
+Dans l’onglet **Vérifications uniques**, cliquez sur **Annuler la vérification** avant l’heure prévue. C’est irréversible.
+
+## Limites
+
+- **Lecture seule :** le serveur fait une seule requête, sans identification, et ne suit pas les redirections. Il n’envoie, ne paie, ne modifie et ne supprime jamais rien.
+- **Quand :** de 30 secondes à 90 jours à l’avance.
+- **Combien en attente :** jusqu’à **10 par conversation** et **30 par personne** dans chaque équipe.
+- **Traces :** conservées 30 jours après l’heure prévue.

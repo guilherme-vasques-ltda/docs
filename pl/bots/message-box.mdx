@@ -1,0 +1,115 @@
+---
+title: "Pole wiadomości i polecenia"
+sidebarTitle: "Pole wiadomości"
+description: "Co robi każdy przycisk pola wiadomości w wersji na komputer, polecenia z / i wzmianki z @."
+---
+
+Pole wiadomości to miejsce, w którym piszesz do Bota, grupy lub zlecenia. Ta strona wyjaśnia jego przyciski i skróty.
+
+**Gdzie działa:** komputer (Mac, Windows i Linux). Niektóre przyciski pojawiają się tylko w części rozmów, bo zależą od AI, serwera albo tego, czy jesteś właścicielem.
+
+## Polecenia z /
+
+Wpisz `/` na początku wiadomości, aby otworzyć listę. Wybieraj strzałkami i **Enter**, zamknij przez **Esc**.
+
+| Polecenie | Co robi |
+| :--- | :--- |
+| `/new` | Otwiera **Nowe zlecenie**. |
+| `/fork` | Kopiuje rozmowę, aby spróbować innej drogi. Oryginał się nie zmienia. Tylko w rozpoczętej rozmowie. |
+| `/mapa` | Otwiera **Architektura**, aby stworzyć mapę procesu. Działają też `/map` i `/arquitetura`. |
+| `/tela` | Otwiera **Projekty**, aby tworzyć klikalne ekrany. Działają też `/screen` i `/design`. |
+| `/memories` | Otwiera **Wspomnienia** zespołu. |
+| `/model` | Otwiera wybór modelu, gdy rozmowa pozwala go zmienić. |
+| `/auto-compact` | Otwiera **Automatyczne podsumowania rozmowy**, aby ustawić, kiedy długa rozmowa jest streszczana. Tylko w rozpoczętej rozmowie. |
+| `/sidechat` | W Twoim czacie z Botem wysyła zadanie do nowego [tematu](/pl/bots/topics) tego Bota. Wpisz całe polecenie: nie ma go na liście. |
+
+Lista pokazuje też:
+
+- **Własne polecenia AI:** te, które oferuje Claude Code, Codex lub inny silnik. Wybranie tylko wpisuje je w pole; uruchamia się po wysłaniu. Najczęściej używane są na początku.
+- **Prompty z serwerów MCP:** oferowane przez serwery podłączone do rozmowy.
+
+## Wzmianki z @
+
+Wpisz `@` i część nazwy. Wybierz z listy: sam wpisany tekst nikogo nie oznacza.
+
+- **Ludzie**, **Boty i zlecenia** oraz **Komputery** zespołu.
+- **Rezultaty** w rozmowach w projekcie. Zobacz [Cytowanie rezultatu](/pl/areas/deliverables).
+- **Modele:** Bot użyje wybranego modelu do zleceń pomocniczych tej prośby. Model samej rozmowy się nie zmienia. Jeśli model jest niedozwolony, Bot trzyma się zwykłego przewodnika i informuje o tym. Aby usunąć modele z listy, wyłącz **Sugeruj modele w @** w **Ustawienia → Wygląd**.
+
+Możesz wpisać imię, nazwisko lub całość, z polskimi znakami lub bez. **Esc** zamyka listę do następnego `@`.
+
+## Przycisk + (dodaj załącznik)
+
+- **Dołącz → Pliki** lub **Folder:** domyślnie do 100 MB na plik i 500 MB na wysyłkę. Folder albo więcej niż 20 plików idzie jako jeden `.zip`. Możesz też przeciągnąć pliki do rozmowy lub wkleić obraz.
+- **Analizuj obraz:** wysyła obraz PNG, JPEG lub WebP i Twoje instrukcje do dostawcy AI podłączonego kluczem. Sprawdzasz tekst i wybierasz **Dodaj do szkicu**. Dostawca może naliczyć opłatę.
+- **Twórz lub edytuj obrazy:** otwiera studio obrazów. Zobacz [Tworzenie obrazów](/pl/integrations/image-creation).
+- **Zapytaj Meta o PDF:** wymaga klucza Meta tylko do dokumentów i testu na zmyślonym PDF. Przed każdym wysłaniem pokazuje, kto płaci i ile najwyżej może to kosztować. Do Meta idzie cały PDF. Odpowiedź widać tylko w tym oknie i nie jest zapisywana w historii.
+- **Szukaj w sieci:** pokazuje się w prywatnym czacie z Botem, który używa Twojego klucza API Anthropic. Zobacz [niżej](#szukaj-w-sieci).
+- **Cytuj stronę Wiki:** wybierz opublikowaną stronę, zaznacz fragment i kliknij **Dodaj do szkicu**. Pojawia się, gdy zespół używa Drive.
+- **Sesja Claude Code** lub **Sesja Codex:** dołącza rozmowę z programu zainstalowanego na tym komputerze. W nowej rozmowie nazywa się to kontynuacją rozmowy z Claude Code (lub Codex) i zaczynasz tam, gdzie się skończyła.
+
+<Tip>
+Aby wysłać zrzut ekranu, użyj skrótu systemowego i wklej go do pola. Mexerica nie ma własnego skrótu do zrzutów.
+</Tip>
+
+### Szukaj w sieci
+
+1. Kliknij **+ → Szukaj w sieci**.
+2. Wypełnij **Czego szukać** i **Limit kosztu (USD)**. Nie podawaj prywatnych danych.
+3. Kliknij **Sprawdź koszt** i sprawdź, kto płaci, oraz **Przewidywana rezerwacja**. To kwota zarezerwowana, nie opłata.
+4. Kliknij **Potwierdź wyszukiwanie**. Nic nie jest wysyłane wcześniej.
+
+Z Mexerica wychodzi tylko tekst wyszukiwania, bez historii czatu. Każde potwierdzenie to jedna próba. Wyszukiwanie nie uruchomi się, jeśli przewidywany koszt przekracza Twój limit, limit zespołu lub serwera. Plan Claude tu nie działa: potrzebny jest klucz API.
+
+## Pozostałe przyciski
+
+- **Model i wysiłek:** zmienia AI rozmowy i to, ile ma myśleć. Jeśli nowy model nie ma zapisanego poziomu wysiłku, Mexerica użyje najbliższego.
+- **Pozostało wykorzystanie:** ile zostało z Twojego planu AI, gdy dostawca to podaje.
+- **Tryb autoryzacji:** w **Tryb automatyczny** ryzykowne polecenia proszą o zatwierdzenie. W **Pełny dostęp** Bot działa bez pytania, poza niebezpiecznymi poleceniami, które zawsze wymagają zgody. Zobacz [Zatwierdzanie działań](/pl/security/action-approval).
+- **Kopiuj link żądania:** pojawia się, gdy w polu jest tekst. Zobacz [niżej](#gotowy-do-wysłania-link-z-prośbą).
+- **Pierścień zużycia:** ile przestrzeni rozmowy zajęto. Zobacz [Szczegółowe wykorzystanie rozmowy](/pl/bots/sessions-and-tasks).
+- **Wprowadzanie głosowe:** dyktuje wiadomość. Zobacz [Głos](/pl/apps/voice).
+- **Więcej akcji (⋯):** w wąskim oknie mieści przyciski, które się nie zmieściły.
+
+## Wyślij, poczekaj lub zatrzymaj
+
+Gdy Bot odpowiada, możesz dalej pisać. Otwórz **Wyślij opcje**, strzałkę obok przycisku wysyłania:
+
+- **Wyślij teraz:** wiadomość wchodzi do trwającej odpowiedzi i może przerwać działające narzędzie.
+- **Kolejka po tej turze:** wiadomość czeka na koniec odpowiedzi. Czekające są nad polem, gdzie możesz zmienić ich kolejność albo użyć **Weź z powrotem**, by wróciła do pola.
+
+Zatrzymanie przerywa odpowiedź. To, co zrobiono, zostaje.
+
+Jeśli komputer Bota jest wyłączony, wybierz **Poczekaj do 24 godzin**, a wiadomość wyjdzie, gdy wróci. Jeśli padł Twój internet, zobacz [Wysyłanie offline](/pl/bots/send-offline).
+
+## Skróty pola wiadomości
+
+| Działanie | Mac | Windows i Linux |
+| :--- | :--- | :--- |
+| Wyślij | Enter | Enter |
+| Nowy wiersz | Shift+Enter | Shift+Enter |
+| Wyślij teraz w trakcie odpowiedzi | ⌘+Enter | Ctrl+Enter |
+| Wyślij i przejdź do następnej czekającej | ⌘+Option+Enter | Ctrl+Alt+Enter |
+| Przywróć wysłaną wiadomość (puste pole) | ↑ i ↓ | ↑ i ↓ |
+| Wybierz wysiłek | Ctrl+Shift+M | Ctrl+Shift+M |
+| Zmniejsz lub zwiększ wysiłek | Ctrl+Shift+, i Ctrl+Shift+. | Alt+Shift+, i Alt+Shift+. |
+| Wprowadzanie głosowe | ⌘+Shift+U | Ctrl+Shift+U |
+| Zatrzymaj odpowiedź | Esc | Esc |
+
+- **Enter jako nowy wiersz:** włącz **Enter zaczyna nowy wiersz** w **Ustawienia → Wygląd**. Wysyłasz wtedy przez ⌘+Enter lub Ctrl+Enter, a **Wyślij teraz** jest tylko w menu wysyłania. Wybór dotyczy tylko tego urządzenia. Tę samą opcję mają iPhone, iPad, Android (z fizyczną klawiaturą) i rozszerzenie Chrome.
+- **Wyłączanie skrótów wysiłku:** otwórz listę skrótów (**⌘/** lub **Ctrl+/**) i użyj przełącznika **Skróty wysiłku** na dole.
+
+## To, co wklejasz
+
+- **Długi tekst:** od 2000 znaków lub 30 wierszy zamienia się w etykietę w polu. Bot dostaje cały tekst.
+- **Klucz lub hasło:** aplikacja mówi **Wygląda jak klucz lub hasło** i proponuje **Zapisz w skarbcu**. Wiadomość podaje wtedy nazwę zamiast wartości. [Vault](/pl/areas/vault) musi być włączony na tym komputerze.
+
+## Gotowy do wysłania link z prośbą
+
+Link z prośbą przenosi gotowy tekst do kogoś innego albo do Ciebie na później.
+
+1. Napisz prośbę i kliknij **Kopiuj link żądania**. Przycisk jest też przy zleceniach projektu i na stronie pull requesta.
+2. Wyślij link. Kto go otworzy, zobaczy tekst w szkicu nowego zlecenia.
+3. Ta osoba sprawdza i wysyła. Nic samo się nie wysyła ani nie uruchamia.
+
+Jeśli jest już szkic, aplikacja pyta, czy dodać do niego, zastąpić go czy anulować. Aby to wyłączyć, przejdź do **Ustawienia → Wygląd → Gotowe linki żądania**.

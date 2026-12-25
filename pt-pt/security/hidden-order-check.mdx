@@ -1,0 +1,78 @@
+---
+title: "Verificação de ordens escondidas"
+sidebarTitle: "Verificação de ordens escondidas"
+description: "A verificação por IA está desligada até a ligar, e usa as suas próprias chaves."
+---
+
+Uma página, um e-mail ou um serviço ligado pode esconder uma ordem para o seu Bot. O Mexerica já as procura, de graça e sem enviar o texto a ninguém; uma IA encontra mais.
+
+## A verificação gratuita
+
+O Mexerica procura sempre truques conhecidos no que os seus Bots leem. É gratuito, e o texto não vai para ninguém. Quando deteta um, a resposta mostra este aviso:
+
+> Algo que o Bot leu pode trazer uma ordem escondida.
+
+**Ver detalhes** indica o motivo:
+
+- Pede ao Bot que ignore as suas instruções ou que lhe esconda algo a si
+- Tenta dar outro papel ao Bot
+- Pede palavras-passe, chaves ou as instruções privadas do Bot
+- Imita mensagens internas da aplicação
+- Tem texto que as pessoas não conseguem ver
+- Uma IA que ligou leu isto como uma ordem
+
+O Bot já leu este texto. Verifique antes de aprovar algo com base nele. A ausência de aviso não significa que o texto seja seguro.
+
+- **O que examina:** páginas, pesquisas e serviços MCP lidos pelo Claude Code, serviços MCP lidos pelo Codex e a pesquisa web própria do Mexerica. Não examina a pesquisa própria do Codex, os comandos de terminal nem os outros motores.
+- **O que reconhece:** frases em português, inglês e espanhol, mesmo disfarçadas, como em base64, com letras trocadas ou escritas ao contrário. Os textos muito longos não são lidos por inteiro.
+- **É só um aviso:** nada é bloqueado nem removido.
+
+## Procurar ordens escondidas com IA
+
+A verificação por IA está desligada até a ligar, e usa as suas próprias chaves.
+
+O que os seus Bots leem vai para o Google e, em caso de dúvida, para a OpenAI. Antes, retiramos as palavras-passe e chaves que reconhecemos.
+
+### Como ligar
+
+<Steps>
+  <Step title="Verificação de ordens escondidas">
+    - **Desktop:** Definições → Privacidade e segurança → Verificação de ordens escondidas
+    - **iPhone, iPad, Android:** Áreas → Definições → Segurança → Verificação de ordens escondidas
+  </Step>
+  <Step title="Nesse ecrã, guarde as suas chaves">
+    - **Google (Gemini):** Verifica todos os textos. Use uma conta com faturação ativada: no plano gratuito, o Google pode usar o texto para melhorar os seus produtos. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Opcional):** Decide os casos de dúvida. Sem ela, o Google decide sozinho. O plano do ChatGPT não inclui esta chave. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    São as mesmas chaves de Voz: o que mudar aqui muda lá também.
+  </Step>
+  <Step title="Ligue Procurar ordens escondidas com IA">
+    Contam a escolha e as chaves do dono do Bot, mesmo quando outra pessoa fala com ele.
+  </Step>
+</Steps>
+
+### Quando encontra uma ordem
+
+Vê um aviso, e o Bot não age sozinho até lhe escrever de novo. A mensagem de um link de aviso espera por si.
+
+A CLI mostra o aviso e o motivo por baixo da ação que leu o texto.
+
+### O que verifica
+
+Pesquisa e páginas web, pesquisa na web, serviços MCP ligados, email e outras contas que o Bot lê, e o que um webhook entrega. Uma chave recusada ou sem saldo aparece no mesmo ecrã. Remover a chave da Google desliga a verificação.
+
+### Custo estimado
+
+De US\$ 0,20 a US\$ 0,60 por mês para cerca de 900 textos, cobrados pelo Google e pela OpenAI nas suas contas.
+
+### Limites
+
+Até 2.000 textos por dia. Depois disso, ou quando uma IA não responde, a verificação gratuita do Mexerica continua sozinha.
+
+No nosso teste, com 56 ordens plantadas e 50 textos comuns, todos inventados, a verificação gratuita encontrou 14 ordens, o Google sozinho encontrou 54, e o Google com a OpenAI encontrou as 56. Nenhum dos três assinalou um texto comum. O seu resultado pode ser diferente.
+
+### Durante quanto tempo o Bot deixa de agir sozinho
+
+A partir da versão a seguir à 0.179.0, a pausa abrange também o que o Bot faz sozinho, como um gatilho ou um trabalho agendado. Termina quando lhe escreve na app ou ao fim de **36 horas**. Se foi um trabalho auxiliar a ler o texto, o Bot que o criou também começa a perguntar.
+
+Um único webhook usa no máximo um quarto dos textos do dia.

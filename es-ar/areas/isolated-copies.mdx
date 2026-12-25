@@ -29,10 +29,34 @@ Si la carpeta del proyecto tiene al menos dos repositorios Git, **Carpetas que e
 Cada carpeta tiene una etiqueta con su nombre y un resumen de los cambios. Hacé clic en cualquier etiqueta para abrir **Administrar copia aislada**. Ahí podés ver la rama y el estado de cada carpeta y usar sus controles:
 
 - **Abrir carpeta** abre esa carpeta. **Actualizar desde el proyecto principal** trae los cambios más recientes. **Agregar al proyecto principal** incorpora los cambios de esa carpeta al proyecto principal.
-- **Enviar a revisión** aparece cuando la carpeta tiene cambios y el **Botón de guardar y enviar** está activado. La app guarda los cambios en tu computadora, envía la rama a GitHub y abre o reutiliza un pull request. Si ya hay una revisión abierta, el botón dice **Enviar cambios**. Podés elegir **Cancelar** entre pasos. Lo que ya guardaste queda en tu computadora.
+- **Abrir terminal** abre la copia en la terminal, cuando tiene un solo repositorio. **Actualizar** vuelve a revisar el estado.
+- **Enviar a revisión** aparece cuando la carpeta tiene cambios y el **Botón de guardar y enviar** está activado. La app guarda los cambios en tu computadora, envía la rama a GitHub y abre o reutiliza un pull request. Si ya hay una revisión abierta, el botón dice **Enviar cambios**. Podés elegir **Cancelar** entre pasos. Lo que ya guardaste queda en tu computadora. La app se niega a guardar archivos que parecen secretos, como archivos `.env` y claves, y los lista para que puedas agregarlos a `.gitignore`.
 - Si se pausa una actualización, usá **Continuar actualización** o **Cancelar actualización**. Si hay conflictos y la opción está activada, también podés elegir **Pedir al Bot que lo corrija**.
 
 **Terminar copia aislada** y **Descartar copia aislada** se aplican a toda la copia, no a una sola carpeta. Normalmente, **Terminar copia aislada** no está disponible hasta que agregues los cambios de todas las carpetas al proyecto principal.
+
+- **Descartar copia aislada** borra la copia y sus archivos.
+- **Desvincular de la conversación** conserva la copia, pero ya no queda vinculada a esta conversación.
+- **Borrar rama terminada** quita la rama que queda después de terminar.
+
+Cuando no podés usar un botón, una frase debajo dice por qué.
+
+## Ver qué cambió el Bot
+
+En una copia con un solo repositorio, abrí **Administrar copia aislada** y elegí **Qué cambió el Bot**. El panel muestra los archivos que cambiaron desde la rama de la que partió la copia.
+
+- Elegí **Apilado** o **Lado a lado**. También podés activar **Ocultar cambios solo de espacios** y usar **Colores para daltonismo**.
+- Hacé clic en una línea para escribir un comentario. Mantené Shift y hacé clic en otra línea del mismo lado para marcar un rango. **Agregar comentario** pone las líneas y tu nota en el cuadro de mensaje, y el Bot las recibe cuando enviás.
+- Los archivos muy grandes, binarios o generados se muestran sin su contenido, con el motivo.
+- **Última ronda** todavía no está disponible.
+
+Para comentar, abrí el panel desde una conversación. Podés desactivar el panel en **Configuración → Apariencia**.
+
+## Ver todas las copias de esta computadora
+
+En **Configuración → Esta computadora**, la lista **Copias aisladas** muestra el proyecto, la rama, la carpeta y los cambios de cada copia. **En uso** quiere decir que un Bot está trabajando en ella.
+
+Usá **Abrir conversación** o **Abrir carpeta** para ir a la copia. La lista no borra ni termina nada, y las copias terminadas no aparecen. El tamaño se mide solo en Linux; Mac y Windows muestran **Tamaño no disponible**.
 
 ## Resolvé conflictos
 
@@ -40,7 +64,9 @@ Si cambiaron los mismos archivos en la copia y en el proyecto principal, la actu
 
 ## Cambiá la configuración
 
-Entrá en **Configuración** → **Apariencia** → **Copias aisladas**. Las dos opciones están activadas de forma predeterminada:
+Para ocultar **Enviar a revisión**, desactivá **Botón de guardar y enviar** en **Administrar copia aislada**.
+
+Para las otras opciones, entrá en **Configuración** → **Apariencia** → **Copias aisladas**. Las dos opciones están activadas de forma predeterminada:
 
 - **Muestra el botón para pedir al Bot que corrija conflictos en las copias aisladas.**
 - **Permite que una copia aislada nueva incluya varios repositorios cuando la carpeta del proyecto tiene más de uno.**

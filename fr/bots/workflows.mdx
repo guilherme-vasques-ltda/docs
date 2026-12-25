@@ -1,0 +1,105 @@
+---
+title: "Workflows"
+sidebarTitle: "Workflows"
+description: "Mettez en place une courte suite d’étapes dans un projet : un Bot travaille, une personne approuve et le résultat est publié dans la conversation."
+---
+
+Un **Workflow** est une courte suite d’étapes à l’intérieur d’un projet. Un Bot fait le travail, et une personne approuve quand il le faut. Utilisez-en un quand le même processus se répète, par exemple corriger un problème, demander une approbation et annoncer que c’est fait.
+
+**Où ça marche :** Desktop (Mac, Windows et Linux), avec un serveur à jour. La fonction est activée par défaut, mais l’administrateur du serveur peut la désactiver. L’iPhone et Android n’ont pas la page des workflows.
+
+## Créer un workflow
+
+Ouvrez d’abord au moins une conversation avec un de vos Bots dans ce projet. Le workflow utilise cette conversation.
+
+1. Ouvrez le projet et cliquez sur **Workflows**. Le bouton n’apparaît que si le serveur propose la fonction.
+2. Cliquez sur **Nouveau workflow**.
+3. Choisissez un **Modèle**. Ses étapes s’affichent juste en dessous.
+4. Vérifiez le **Nom du workflow**.
+5. Dans **Conversation avec un Bot**, choisissez le Bot qui fera le travail.
+6. Dans **Maximum d’exécutions simultanées (1 à 10)**, choisissez la limite. Elle est de 2 par défaut.
+7. Cliquez sur **Créer le workflow**.
+
+Tout workflow part d’un modèle. Vous ne pouvez pas encore composer vos propres étapes ni modifier les étapes dans l’application.
+
+## Les modèles
+
+- **Trier, corriger et approuver une PR :** le Bot lit l’issue ou la pull request, fait la correction, attend l’approbation d’une personne et publie le résultat dans la conversation.
+- **Trier un incident :** le Bot lit l’incident, attend l’approbation et publie un point de situation dans la conversation.
+- **Réviser et publier :** le Bot relit les changements, attend l’approbation et annonce qu’ils sont prêts à être publiés. Le workflow ne publie rien de lui-même.
+- **Automatisation arrêtée :** le Bot cherche pourquoi une de vos automatisations s’est arrêtée. Voir [Réparer une automatisation arrêtée](#réparer-une-automatisation-arrêtée).
+
+## Démarrer et suivre une exécution
+
+1. Sur la carte du workflow, vérifiez qu’il est **Activé**.
+2. Cliquez sur **Démarrer l’exécution**.
+3. Suivez les étapes au même endroit. **Dernière sortie** montre ce que le Bot a rapporté en dernier.
+
+Vous pouvez aussi demander au Bot de démarrer le workflow. Il ne peut le faire que depuis la conversation du workflow, et seulement si celui-ci est activé.
+
+- **Suspendre** et **Reprendre :** la reprise recommence l’étape en cours. Le Bot est rappelé, et ce qu’il dit de l’appel précédent ne compte pas.
+- **Annuler :** les étapes suivantes ne démarrent pas. Un Bot déjà au travail peut encore terminer son étape. Pour arrêter le Bot, utilisez **Arrêter** dans sa conversation.
+- **Retirer le workflow :** ouvrez le menu de la carte et choisissez **Retirer**. C’est irréversible. S’il a des exécutions ouvertes, terminez-les ou annulez-les d’abord.
+
+Après une annulation, l’étape sur laquelle se trouvait l’exécution indique ce qui s’est passé : **N’a pas démarré**, **Peut encore se terminer**, **Terminée après l’annulation** ou **Sans réponse**.
+
+## Approuver une étape
+
+Quand une exécution arrive à une approbation, elle affiche **En attente de votre approbation** et patiente. Cette attente ne coûte rien.
+
+- **Approuver :** l’étape suivante démarre.
+- **Demander des modifications :** refuse l’étape et termine l’exécution en **échec**. Le Bot ne recommence pas de lui-même. Dites-lui dans la conversation ce qu’il faut changer et lancez une nouvelle exécution.
+
+L’approbation apparaît aussi dans votre **Boîte de réception**, sous **À examiner**, avec **Approuver** et **Ouvrir le workflow**. **Ignorer** retire seulement l’avis de cet appareil.
+
+## Quand une étape échoue
+
+Quand un Bot ne peut pas terminer une étape, l’exécution affiche **Une étape a échoué** et attend une personne. Ce qui est déjà fait est conservé. La raison et ce qu’a dit le Bot sont affichés, et vous choisissez la suite :
+
+- **Réessayer :** le même Bot recommence l’étape. Vous pouvez donner des consignes de **500 caractères** maximum, par exemple ne faire que la première partie. Le champ n’apparaît que si vous pouvez écrire à ce Bot. Si l’étape envoie ou publie quelque chose, vérifiez d’abord que ce n’est pas déjà parti.
+- **Confier à un autre Bot :** un autre de vos Bots fait seulement cette étape.
+- **J’ai vérifié, continuer :** l’étape est considérée comme faite et la suivante démarre.
+- **Passer cette étape :** l’étape suivante est prévenue que celle-ci n’a pas de résultat.
+- **Annuler l’exécution :** met fin à l’exécution.
+
+Un Bot ne fait jamais ce choix. L’exécution attend qu’une personne réponde.
+
+### Confier à un autre Bot
+
+- **Quel Bot :** seulement une de vos conversations avec un Bot, dans le même projet. Les étapes suivantes reviennent au Bot du workflow.
+- **Ce qu’il reçoit :** les instructions de l’étape, que vous voyez avant de confirmer, ce avec quoi l’exécution a démarré, le dernier résultat et vos consignes. Il ne lit pas l’autre conversation.
+- **Qui la lit :** toutes les personnes qui voient le projet lisent ce que le Bot rapporte. Vous seul voyez quelle conversation a l’étape.
+- **Si quelqu’un d’autre a écrit le workflow :** votre Bot ne peut pas utiliser votre Chrome pendant cette étape.
+- **Si vous perdez l’accès au projet :** votre Bot n’est pas appelé, l’étape échoue et une autre personne choisit la suite.
+
+## Réparer une automatisation arrêtée
+
+Une automatisation se désactive après 5 échecs d’affilée. Le modèle **Automatisation arrêtée** vous aide à réactiver une de vos automatisations dans ce projet.
+
+1. Créez le workflow avec le modèle **Automatisation arrêtée**, dans une conversation que vous êtes la seule personne à pouvoir lire.
+2. Cliquez sur **Démarrer l’exécution** et choisissez l’automatisation.
+3. Le Bot lit ses réglages et ses dernières exécutions et indique la cause probable. Il ne change rien.
+4. L’exécution vous attend et montre comment l’automatisation est maintenant et comment elle sera.
+5. Choisissez **Activer** ou **Laisser désactivée**.
+
+- **Activée ne veut pas dire réparée :** l’exécution attend jusqu’à **30 jours** la prochaine exécution de l’automatisation. Seule une exécution qui va jusqu’au bout affiche **Réparée**.
+- **Si elle échoue de nouveau :** choisissez **Désactiver à nouveau** ou **Laisser activée**. La désactiver ne reprend pas ce qu’elle a déjà envoyé ou modifié.
+- **Si elle ne s’exécute pas dans ce délai :** le résultat est **Non prouvé** et l’automatisation reste activée.
+- **Qui peut le faire :** seulement la personne qui a créé le workflow, et seulement pour ses propres automatisations. Les autres personnes du projet voient l’avancement, sans le nom ni les détails de l’automatisation.
+- **Si la conversation est partagée pendant que l’exécution attend :** l’exécution est mise en pause et le signale.
+- L’administrateur du serveur peut désactiver les réparations. Le modèle n’apparaît alors pas.
+
+## Qui peut faire quoi
+
+- **Voir les workflows et les exécutions :** toute personne qui voit le projet.
+- **Créer, activer, désactiver ou retirer :** toute personne qui peut modifier le projet.
+- **Démarrer, suspendre, reprendre, approuver, annuler ou choisir après un échec :** toute personne qui voit le projet, sauf celles qui ont un accès en lecture seule.
+
+Un workflow appelle le Bot de la personne qui l’a créé. Si cette personne perd l’accès au projet, ou en retire la conversation avec le Bot, une exécution ouverte s’arrête à sa prochaine étape de Bot, et quelqu’un d’autre peut la confier à un de ses propres Bots. Aucune nouvelle exécution ne démarre : créez un autre workflow. Supprimer le projet annule ses exécutions ouvertes.
+
+## Limites
+
+- Jusqu’à **10 exécutions simultanées** par équipe.
+- Jusqu’à **20 exécutions ouvertes** par workflow, en comptant celles qui vous attendent.
+- Les exécutions terminées restent dans la liste pendant **7 jours**.
+- **Après la lecture d’un plugin :** si vous avez demandé au Bot, dans la même conversation, de lire des données via les Mexerica Plugins et que vous ne lui avez pas écrit depuis, ses étapes suivantes ne peuvent que lire, et l’exécution n’affiche pas son résumé. Cela protège vos données, car d’autres personnes du projet lisent l’exécution. Écrivez au Bot pour revenir à la normale.

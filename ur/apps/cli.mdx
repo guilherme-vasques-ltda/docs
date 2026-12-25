@@ -1,81 +1,302 @@
 ---
 title: "کمانڈ لائن (CLI)"
 sidebarTitle: "کمانڈ لائن (CLI)"
-description: "mexerica CLI کے ساتھ ٹرمینل سے سائن ان کریں، چیٹ کریں، آٹومیشن چلائیں اور Vault سنبھالیں — انٹرایکٹو یا کمانڈ کے ذریعے۔"
+description: "mexerica CLI کے ساتھ ٹرمینل سے سائن ان کریں، چیٹ کریں، آٹومیشن چلائیں اور والٹ سنبھالیں — انٹرایکٹو یا کمانڈ کے ذریعے۔"
 ---
 
-`mexerica` CLI دراصل Mexerica کا ٹرمینل کلائنٹ ہے۔ یہ Desktop اور موبائل ایپس والے ہی API سے بات کرتا ہے اور ایک فل اسکرین انٹرفیس (TUI) پیش کرتا ہے، جس میں گفتگو نیچے پن کیے گئے ان پٹ باکس کے اوپر اسکرول ہوتی ہے۔
+`mexerica` CLI Mexerica کا ٹرمینل کلائنٹ ہے۔ یہ Desktop اور موبائل ایپس والے ہی API سے بات کرتا ہے اور فل اسکرین انٹرفیس (TUI) دیتا ہے، جس میں بات چیت نیچے جڑے ٹائپنگ خانے کے اوپر اسکرول ہوتی ہے۔
 
 ## انسٹال کریں
 
-پہلے سے تیار CLI ابھی شائع نہیں ہوا۔ اسے استعمال کرنے کے لیے `apps/cli` میں سورس سے بلڈ کریں (macOS یا Linux):
+انسٹالر macOS اور Linux پر، ARM64 اور x64 پروسیسرز پر کام کرتا ہے۔ Windows کے لیے CLI انسٹالر نہیں۔
+
+```sh
+curl -fsSLo install.sh https://download.mexerica.app/cli/install.sh
+sh install.sh
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+انسٹالر ہر فائل انسٹال کرنے سے پہلے اس کے دستخط اور checksum جانچتا ہے۔ یہ آپ کا `PATH` یا شیل پروفائل نہیں بدلتا، اس لیے اس صفحے کی مثالیں `MEXERICA_CLI` متغیر استعمال کرتی ہیں۔ کمانڈ کا پرانا نام `nuphos` بھی انسٹال ہوتا ہے اور فی الحال چلتا رہتا ہے۔
+
+| انسٹالر متغیر | کیا کرتا ہے |
+| :--- | :--- |
+| `NUPHOS_VERSION` | مخصوص ورژن انسٹال کرتا ہے، `X.Y.Z` کی شکل میں۔ |
+| `NUPHOS_INSTALL_DIR` | انسٹال فولڈر بدلتا ہے۔ |
+
+شائع شدہ ورژن سورس کوڈ سے پرانا ہو سکتا ہے۔ اپنا ورژن `"$MEXERICA_CLI" --version` سے اور کمانڈز `"$MEXERICA_CLI" --help` سے دیکھیں۔
+
+### سورس سے بلڈ کریں
+
+`apps/cli` میں، macOS یا Linux پر، Rust انسٹال ہونے کے ساتھ:
 
 ```sh
 cargo build --release --locked
 (umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
 install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
-MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ```
 
-<Note>
-  انسٹالر بائنری کو `$HOME/.local/share/mexerica/bin` میں رکھتا ہے، آپ کا `PATH` یا شیل پروفائل نہیں بدلتا اور خودکار اپ ڈیٹس بند رہتی ہیں۔
-</Note>
+### اپ ڈیٹ
+
+`"$MEXERICA_CLI" update` دستخط جانچ کر موجودہ پر تازہ ترین ورژن انسٹال کرتا ہے۔ انٹرایکٹو انٹرفیس کھلتے وقت نیا ورژن تلاش کرتا ہے۔ یہ جانچ بند کرنے کے لیے `NUPHOS_NO_UPDATE_CHECK=1` مقرر کریں۔
 
 ## سائن ان کریں
 
-- **براؤزر والی مشین:** `"$MEXERICA_CLI" login` براؤزر کھولتا ہے؛ اگر Desktop کھلا ہو تو CLI اس کا سائن ان دوبارہ استعمال کرتا ہے۔
-- **SSH یا بغیر اسکرین والا سرور:** `"$MEXERICA_CLI" login --device` ایک کوڈ دکھاتا ہے جسے دوسرے ڈیوائس پر اپنے طور پر یا کسی ایک ٹیم کے مخصوص Bot کے طور پر منظور کرنا ہوتا ہے۔
-- **Bot token:** `"$MEXERICA_CLI" bots NAME --token` ایک token بناتا ہے اور `"$MEXERICA_CLI" login --token -` اسے اسٹینڈرڈ ان پٹ سے پڑھتا ہے۔ اپنے token والا Bot صرف وہ نام اور تصویر بدل سکتا ہے جو اس کے پیغامات دکھاتے ہیں۔
-- **رسائی کا انتظام:** `"$MEXERICA_CLI" token list` اس ڈیوائس کے لاگ انز اور Bot tokens کی فہرست دکھاتا ہے؛ `token revoke ID` انہیں ایک ایک کر کے منسوخ کرتا ہے۔
+- **براؤزر والی مشین:** `"$MEXERICA_CLI" login` براؤزر کھولتا ہے۔ اگر Desktop سائن ان ہو تو CLI اس کا سائن ان استعمال کرتا ہے۔
+- **SSH یا بغیر اسکرین سرور:** `"$MEXERICA_CLI" login --device` ایک کوڈ دکھاتا ہے جسے دوسرے آلے پر منظور کرنا ہوتا ہے، اپنے طور پر یا ایک ٹیم میں اپنے نام والے agent کے طور پر۔
+- **Agent token:** `"$MEXERICA_CLI" login --token -` token کو standard input سے پڑھتا ہے، تاکہ وہ شیل ہسٹری میں نہ رہے۔
+- **زیرِ استعمال اکاؤنٹ دیکھیں:** `"$MEXERICA_CLI" auth status` دکھاتا ہے کہ کون سائن ان ہے اور سائن ان کہاں رکھا ہے۔ `auth list` اکاؤنٹس گنواتا ہے اور `auth switch ACCOUNT` اکاؤنٹ بدلتا ہے۔
+- **رسائی کا انتظام:** `"$MEXERICA_CLI" token list` CLI سائن انز اور agent tokens دکھاتا ہے۔ `token revoke ID` ایک وقت میں ایک منسوخ کرتا ہے۔
+- **سائن آؤٹ:** `"$MEXERICA_CLI" logout` صرف CLI سے سائن آؤٹ کرتا ہے۔ Desktop سائن ان رہتا ہے۔
+
+سائن ان سسٹم کے پاس ورڈ اسٹور (Keychain، Credential Manager یا Secret Service) میں رکھا جاتا ہے۔
+
+### Bot token
+
+`"$MEXERICA_CLI" bots NAME --token` ایسا token بناتا ہے جو Bot NAME کے طور پر کام کرتا ہے، تاکہ اسکرپٹ اس کے چینلز پڑھ اور ان میں پوسٹ کر سکے۔ token صرف ایک بار دکھایا جاتا ہے اور Bot آرکائیو ہونے تک چلتا ہے۔
+
+### Agent کا نام اور تصویر
+
+`login --device` سے منظور شدہ agent وہ نام اور تصویر بدل سکتا ہے جو اس کے پیغامات دکھاتے ہیں:
+
+```sh
+"$MEXERICA_CLI" agent-profile --name "On call" --avatar picture.png
+```
+
+تصویر فائل ہو سکتی ہے یا 2 MB تک کی PNG، JPEG یا WebP تصویر کا پتہ۔
 
 ## انٹرایکٹو انٹرفیس
 
 ```sh
-"$MEXERICA_CLI"                    # ڈیفالٹ ٹیم میں نئے Bot پر TUI کھولتا ہے
-"$MEXERICA_CLI" resume [SESSION]   # گفتگو جاری رکھتا ہے یا انتخاب کی فہرست کھولتا ہے
+"$MEXERICA_CLI"                    # آخری استعمال شدہ ٹیم میں نئی بات چیت پر TUI کھولتا ہے
+"$MEXERICA_CLI" resume [SESSION]   # بات چیت جاری رکھتا ہے یا انتخاب کی فہرست کھولتا ہے
 "$MEXERICA_CLI" team NAME          # فعال ٹیم بدلتا ہے (یا TUI کے اندر /team)
 ```
 
-TUI کے اندر `ctrl+\` (یا Kitty کی بورڈ پروٹوکول کے بغیر ٹرمینلز پر `ctrl+4`) آپ کے Bots کو **پن کیے گئے**، **مشترکہ** اور **Bots** کے تحت دکھاتا ہے اور `p` پسندیدہ کو پن یا ان پن کرتا ہے۔ جواب آتے وقت دوسری گفتگو پر جانے سے بھی ٹرن سرور پر چلتا رہتا ہے۔
+TUI کے اندر `ctrl+\` (یا Kitty کی بورڈ پروٹوکول کے بغیر ٹرمینلز پر `ctrl+4`) آپ کی بات چیتیں **پن لگا ہوا**، **Shared** اور **نوکریاں** کے تحت دکھاتا ہے، اور `p` پسندیدہ کو پن یا ان پن کرتا ہے۔ جواب آتے وقت کہیں اور جانے پر بھی ٹرن سرور پر چلتا رہتا ہے۔
 
 ## اسکرپٹس کے لیے کمانڈز
 
-TUI کا ہر عمل بغیر انٹرفیس کے کمانڈ کے طور پر بھی موجود ہے اور `--json` مشین کے پڑھنے کے قابل آؤٹ پٹ پرنٹ کرتا ہے:
+TUI کا تقریباً ہر کام بغیر انٹرفیس کے کمانڈ کے طور پر بھی ہے۔ `--json` آپشن JSON آؤٹ پٹ دکھاتا ہے۔
+
+### پیغام بھیجیں
 
 ```sh
-"$MEXERICA_CLI" exec "list the EKS clusters"          # بھیجیں، جواب دکھائیں اور باہر نکلیں
-"$MEXERICA_CLI" exec --session ID "continue"          # گفتگو جاری رکھیں
-"$MEXERICA_CLI" exec --approve --agent Codex "..."    # منظوری مانگنے والے اعمال کی اجازت دیں
-"$MEXERICA_CLI" exec --project "Store" "run the tests" # پروجیکٹ میں نیا ٹاسک
-"$MEXERICA_CLI" conversations [QUERY]                 # حالیہ گفتگوئیں یا عنوان سے تلاش
-"$MEXERICA_CLI" triggers [SESSION]                    # کسی ٹاسک کے ٹرگرز یا آپ کے اپنے
-"$MEXERICA_CLI" triggers usage TRIGGER                # پچھلے 7 دنوں کا ٹرگر خرچ
-"$MEXERICA_CLI" team [NAME] [--create]                # فہرست، ڈیفالٹ منتخب کریں یا ٹیم بنائیں
-"$MEXERICA_CLI" agents                                # ٹیم کے انجنز کی فہرست
-"$MEXERICA_CLI" agents NAME --session ID              # ٹاسک کو انجن NAME پر منتقل کریں
-"$MEXERICA_CLI" agents NAME --default                 # نئے ٹاسکس کے لیے ڈیفالٹ انجن
-"$MEXERICA_CLI" agents NAME --login                   # انجن میں دوبارہ سائن ان کریں
-"$MEXERICA_CLI" bots                                  # ٹیم میں اپنے Bots کی فہرست
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE]   # ایک Bot بنائیں
-"$MEXERICA_CLI" model                                 # انجن کے ماڈلز کی فہرست
-"$MEXERICA_CLI" model MODEL --effort E --session ID   # ٹاسک میں ماڈل اور کوشش چنیں
-"$MEXERICA_CLI" stop --session ID                     # جاری جواب روکیں
-"$MEXERICA_CLI" projects [NAME]                       # GitHub ریپوزٹری والے پروجیکٹس
-"$MEXERICA_CLI" files list | usage | download | trash | restore  # Bot فائلیں اور ٹریش
-"$MEXERICA_CLI" voice keys | remove                         # وائس BYOK کلیدیں
-"$MEXERICA_CLI" transcription status | key set | test | remove  # ٹرانسکرپشن حالت، منٹس اور کلید
-"$MEXERICA_CLI" private --bot NAME | --room ID             # اینڈ ٹو اینڈ انکوگنیٹو چیٹ (stdin/stdout)
-"$MEXERICA_CLI" auth status | list | switch            # سائن ان شدہ CLI اکاؤنٹس کا انتظام
-"$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NAME | set NAME | rm NAME
-"$MEXERICA_CLI" logout                                # ٹرمینل میں سائن آؤٹ کریں (Desktop سائن ان رہتا ہے)
+"$MEXERICA_CLI" exec "list the EKS clusters"           # بھیجیں، جواب دکھائیں اور باہر نکلیں
+cat request.txt | "$MEXERICA_CLI" exec -               # پیغام standard input سے پڑھیں
+"$MEXERICA_CLI" exec --session ID "continue"           # بات چیت جاری رکھیں
+"$MEXERICA_CLI" exec --agent Codex "..."               # نئے Job کا انجن چنیں
+"$MEXERICA_CLI" exec --approve "..."                   # منظوری مانگنے والے کاموں کی اجازت دیں
+"$MEXERICA_CLI" exec --project "Store" "run the tests" # پروجیکٹ میں نیا Job
+"$MEXERICA_CLI" stop --session ID                      # جاری جواب روکیں
 ```
 
-## اس کمپیوٹر کے انجنز چلائیں
+`--project` کو `--session` کے ساتھ استعمال نہیں کیا جا سکتا۔ جواب standard output پر اور ٹول سرگرمی standard error پر جاتی ہے۔ exit code بتاتا ہے کہ کیسے ختم ہوا:
 
-`"$MEXERICA_CLI" agent` Desktop کی طرح کمپیوٹر کو Mexerica ڈیوائس بنا دیتا ہے: جب `agent` چلتا ہے تو پہلے سے نصب Claude Code اور Codex آپ کی ہر ٹیم میں دکھائی دیتے ہیں۔
+| کوڈ | مطلب |
+| :--- | :--- |
+| `0` | کامیابی سے ختم ہوا۔ |
+| `1` | غلطی ہوئی۔ |
+| `2` | ایک کام کو منظوری چاہیے تھی اور رد ہوئی۔ |
 
-- جس سرور پر کوئی سائن ان نہ ہو، وہاں دوسرے ڈیوائس یا سیلف ہوسٹڈ سرور ایڈمن کے دیے ہوئے ایک بار استعمال ہونے والے token کے ساتھ `"$MEXERICA_CLI" agent --join -` استعمال کریں۔
-- systemd والے Linux پر یہ کمانڈ `mexerica-agent.service` یوزر سروس انسٹال اور شروع کرتی ہے؛ macOS پر یہ `computer.mexerica.agent` LaunchAgent انسٹال کرتی ہے۔ سروس مینیجر کے بغیر (کنٹینر میں) یہ فورگراؤنڈ میں چلتی ہے۔
-- روکنے کے لیے Linux پر `systemctl --user disable --now mexerica-agent.service` یا macOS پر `launchctl bootout gui/$(id -u)/computer.mexerica.agent` چلائیں۔
-- ڈسپلے والے Mac پر `agent` کمپیوٹر کی اسکرین Desktop اور iPhone کو بھی دکھا سکتا ہے۔ Linux مشترکہ Xvnc ڈیسک ٹاپ استعمال کرتا ہے؛ Windows صرف Desktop ایپ کے ذریعے اسکرین شیئر کرتا ہے۔
-- یہ کمانڈ آپ کے پہلے سے سیٹ کردہ ماڈل پرووائیڈر متغیرات (جیسے آپ کی اپنی کلاؤڈ کلیدیں یا گیٹ ویز) لاگز میں دکھائے بغیر آگے بھیجتی ہے۔ مشترکہ مشین پر محدود اختیارات والی الگ کلید استعمال کریں۔
+### بات چیتیں، ٹیمیں، انجن اور Bots
+
+```sh
+"$MEXERICA_CLI" conversations [QUERY]                  # حالیہ بات چیتیں یا عنوان سے تلاش
+"$MEXERICA_CLI" team [NAME]                            # ٹیموں کی فہرست یا زیرِ استعمال ٹیم بدلیں
+"$MEXERICA_CLI" team NAME --create                     # ٹیم بنائیں
+"$MEXERICA_CLI" agents                                 # ٹیم کے انجنوں کی فہرست
+"$MEXERICA_CLI" agents NAME --session ID               # Job کو انجن NAME پر منتقل کریں
+"$MEXERICA_CLI" agents NAME --default                  # نئے Jobs کا پہلے سے مقرر انجن
+"$MEXERICA_CLI" agents NAME --login                    # انجن کے اکاؤنٹ میں دوبارہ سائن ان
+"$MEXERICA_CLI" model --session ID                     # Job کا ماڈل اور کوشش دکھائیں
+"$MEXERICA_CLI" model MODEL --effort E --session ID    # ماڈل اور کوشش بدلیں
+"$MEXERICA_CLI" bots                                   # ٹیم میں اپنے Bots کی فہرست
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # Bot بنائیں
+"$MEXERICA_CLI" projects [NAME]                        # پروجیکٹس کی فہرست یا ایک دکھائیں
+"$MEXERICA_CLI" triggers [SESSION]                     # Job کے triggers یا آپ کے اپنے
+"$MEXERICA_CLI" triggers usage TRIGGER                 # پچھلے 7 دن کا trigger خرچ
+```
+
+- `--session` کے بغیر `model` صرف انجن کے ماڈل گنواتا ہے۔
+- `--avatar` Mexeriquinha کا id لیتا ہے، جیسے `01-vermeer-girl`۔
+- Bot کے نام میں 120 تک حروف ہوتے ہیں۔
+
+### Bot فائلیں
+
+یہ کمانڈز تب کام کرتی ہیں جب سرور [Bot فائلیں](/ur/areas/drive) دیتا ہو۔
+
+```sh
+"$MEXERICA_CLI" files list BOT [--folder FOLDER]       # فائلوں کا نام، سائز، تاریخ اور id
+"$MEXERICA_CLI" files usage BOT                        # ہر فولڈر اور ٹریش میں استعمال شدہ جگہ
+"$MEXERICA_CLI" files upload BOT FILE [--folder FOLDER]
+"$MEXERICA_CLI" files download BOT FILE [--out PATH]
+"$MEXERICA_CLI" files trash BOT [FILE]                 # ٹریش کی فہرست یا فائل ٹریش میں بھیجیں
+"$MEXERICA_CLI" files restore BOT FILE                 # فائل ٹریش سے واپس نکالیں
+"$MEXERICA_CLI" storage                                # بتائیں کہ اپنا اسٹوریج استعمال ہو سکتا ہے یا نہیں
+```
+
+- فولڈرز `recebidos` (موصولہ، پہلے سے مقرر)، `gerados` (بنی ہوئی) اور اس کے ذیلی فولڈرز، `whatsapp`، `conversas` (بات چیتیں)، `backups` اور `exportacoes` (برآمدات) ہیں۔
+- `download` پہلے سے موجود فائل پر کبھی نہیں لکھتا۔
+- [اپنے اسٹوریج](/ur/storage/overview) کی کلیدیں صرف ایپ میں ٹائپ ہوتی ہیں، ٹرمینل میں کبھی نہیں۔
+
+### آواز اور ٹرانسکرپشن
+
+```sh
+"$MEXERICA_CLI" voice keys                             # محفوظ آواز کلیدیں، صرف آخری حصہ دکھا کر
+"$MEXERICA_CLI" voice remove PROVIDER                  # کلید ہٹائیں: openai، google یا xai
+"$MEXERICA_CLI" transcription status                   # حالت، استعمال شدہ منٹ اور کلید
+"$MEXERICA_CLI" transcription key set                  # اپنی ٹرانسکرپشن کلید محفوظ کریں
+"$MEXERICA_CLI" transcription key test                 # کلید آزمائیں
+"$MEXERICA_CLI" transcription key remove               # کلید ہٹائیں
+```
+
+کالز اور [آواز](/ur/apps/voice) کی ترتیبات ایپ میں ہیں۔
+
+### انکوگنیٹو
+
+```sh
+"$MEXERICA_CLI" private --bot NAME                     # انکوگنیٹو بات چیت شروع کریں
+"$MEXERICA_CLI" private --room ID                      # بات چیت جاری رکھیں
+```
+
+[انکوگنیٹو](/ur/bots/incognito) بات چیت end-to-end انکرپٹڈ ہوتی ہے اور صرف متن لیتی ہے، ٹائپ کیا ہوا یا standard input سے پڑھا ہوا، فی پیغام 32 KiB تک۔
+
+- جب آپ کے والٹ میں ایک سے زیادہ دوسرے آلات ہوں تو `--device` Bot کا کمپیوٹر چنتا ہے۔
+- `--wait` بتاتا ہے کہ جواب کا کتنے سیکنڈ انتظار ہو۔ پہلے سے 120 ہے۔
+- پہلی بار آپ ٹرمینل میں آلے کے کوڈ کی تصدیق کرتے ہیں۔ `--yes` یہ تصدیق نہیں چھوڑتا۔
+
+<Warning>
+  اگر آپ آؤٹ پٹ کسی فائل یا دوسرے پروگرام میں بھیجیں تو متن وہاں بغیر انکرپشن کے محفوظ ہوتا ہے۔
+</Warning>
+
+### والٹ
+
+[والٹ](/ur/areas/vault) وہی ہے جو ایپ میں ہے۔ پہلے یہ آلہ شامل کریں:
+
+```sh
+"$MEXERICA_CLI" vault enroll [--name NAME]             # اس آلے کو والٹ میں شامل کریں
+"$MEXERICA_CLI" vault devices                          # آلات اور کوڈ؛ * اس آلے کا نشان ہے
+"$MEXERICA_CLI" vault approve DEVICE                   # نئے آلے کو والٹ پڑھنے دیں
+"$MEXERICA_CLI" vault confirm DEVICE                   # پہلے سے شامل آلے پر اعتماد کریں
+"$MEXERICA_CLI" vault remove-device DEVICE             # آلہ ہٹائیں
+```
+
+پھر آئٹمز استعمال کریں:
+
+```sh
+"$MEXERICA_CLI" vault list                             # آئٹمز کے نام
+"$MEXERICA_CLI" vault get NAME                         # قدر دکھائیں
+printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # standard input سے قدر محفوظ کریں
+"$MEXERICA_CLI" vault rm NAME                          # آئٹم حذف کریں
+```
+
+- نام میں 128 تک حروف، ہندسے، نقطے، dashes اور underscores ہو سکتے ہیں۔ قدر 64 KiB تک۔
+- `approve` اور `confirm` موازنے کے لیے آلے کا کوڈ دکھاتے ہیں۔ `--yes` وہ سوال چھوڑ دیتا ہے: صرف تب استعمال کریں جب پہلے ہی جانچ چکے ہوں۔
+- آلہ ہٹانے سے آپ کے راز نہیں بدلتے۔ آلہ گم ہوا ہو تو وہ پاس ورڈز اور کلیدیں بھی بدلیں جو وہ پڑھ سکتا تھا۔
+
+**والٹ پاس ورڈ** سے نیا آلہ منظوری کے انتظار کے بغیر شامل ہوتا ہے:
+
+```sh
+"$MEXERICA_CLI" vault password status
+"$MEXERICA_CLI" vault password create [--generated]    # پاس ورڈ بنائیں، اپنا یا خودکار
+"$MEXERICA_CLI" vault password unlock                  # اس سے اس آلے پر والٹ کھولیں
+"$MEXERICA_CLI" vault password sync                    # پاس ورڈ سے محفوظ کاپی تازہ کریں
+```
+
+`"$MEXERICA_CLI" vault restart` تمام آلات کھو دینے کے بعد نیا، خالی والٹ شروع کرتا ہے۔ یہ صرف تب چلتا ہے جب سرور اسے دے، اور سرورز پر یہ پہلے سے بند ہوتا ہے۔
+
+Bot جوڑے بغیر ٹرمینل میں خود WhatsApp استعمال کرنے کے لیے [wacli](/ur/integrations/wacli) دیکھیں۔
+
+## AI کی یادداشت مختصر کریں
+
+`mexerica compact --session ID` اس چیز کو مختصر کرتا ہے جو AI کسی Job یا چیٹ کے لیے یادداشت میں رکھتا ہے۔ آپ کے پیغامات وہیں رہتے ہیں۔ انٹرایکٹو انٹرفیس میں `/compact` اکیلا بھیجیں۔
+
+- اگر Mexerica کو اس AI کو مختصر کرنے کا کوئی طریقہ نہ ملے تو انٹرایکٹو انٹرفیس نئی session شروع کرنے سے پہلے پوچھتا ہے۔ اسکرپٹس میں قبول کرنے کے لیے `--new-session` استعمال کریں۔
+- نئی session کو صرف حالیہ پیغامات ملتے ہیں۔ AI پرانی تفصیلات کھو دیتا ہے، اور یہ واپس نہیں ہو سکتا۔
+- یہ کمانڈ انکوگنیٹو بات چیت میں کام نہیں کرتی۔
+
+## ٹرمینل میں پروجیکٹ کے اصول
+
+`mexerica projects NAME` **Rules in force** بھی دکھاتا ہے، پروجیکٹ بنانے والے کو اور جب تک وہ نجی ہو۔ مسودہ اصول ظاہر نہیں ہوتے۔ [پروجیکٹ Bot](/ur/areas/project-bot) دیکھیں۔
+
+## اس کمپیوٹر کے انجن چلائیں
+
+`"$MEXERICA_CLI" agent` Desktop کی طرح کمپیوٹر کو Mexerica آلہ بناتا ہے: `agent` چلتے وقت پہلے سے نصب Claude Code اور Codex آپ کی ہر ٹیم میں دکھتے ہیں۔
+
+- جس سرور پر کوئی سائن ان نہ ہو، وہاں دوسرے آلے یا اپنے ہوسٹ کیے سرور کے ایڈمنسٹریٹر سے ملے ایک بار والے token کے ساتھ `"$MEXERICA_CLI" agent --join -` استعمال کریں۔
+- systemd والے Linux پر کمانڈ یوزر سروس `mexerica-agent.service` انسٹال اور شروع کرتی ہے؛ macOS پر LaunchAgent `computer.mexerica.agent` انسٹال کرتی ہے۔ سروس مینیجر کے بغیر (container) یہ foreground میں چلتی ہے۔
+- **ضرورت:** Node.js 22 یا نیا۔ Node.js نہ ہو تو کمانڈ صرف اپنے لیے ڈاؤن لوڈ کر لیتی ہے۔
+- روکنے کے لیے Linux پر `systemctl --user disable --now mexerica-agent.service` یا macOS پر `launchctl bootout gui/$(id -u)/computer.mexerica.agent` استعمال کریں۔
+- اسکرین والے Mac پر `agent` کمپیوٹر کی اسکرین Desktop اور iPhone کو بھی دے سکتا ہے۔ macOS ترتیبات میں **Screen Recording** اور **Accessibility** کی اجازت دیں۔ Linux مشترکہ Xvnc ڈیسک ٹاپ (Xfce کے ساتھ) یا پہلے سے کھلی X11 اسکرین استعمال کرتا ہے؛ Wayland کام نہیں کرتا۔ Windows صرف Desktop ایپ سے اسکرین شیئر کرتا ہے۔
+- کمانڈ آپ کے مقرر کردہ ماڈل فراہم کنندہ متغیرات (جیسے اپنی کلاؤڈ کلیدیں یا gateways) آگے دیتی ہے، لاگز میں دکھائے بغیر۔ مشترکہ مشین پر محدود دائرے والی الگ کلید استعمال کریں۔
+- join token ایک بار چلتا ہے اور 15 منٹ میں ختم ہو جاتا ہے، جب تک دوسرا وقت نہ دکھے۔ شامل ہونے کے بعد کمپیوٹر اپنی اسناد رکھتا ہے۔
+
+### سروس کے لاگ دیکھیں
+
+```sh
+journalctl --user -u mexerica-agent.service -f         # Linux
+tail -f ~/Library/Logs/mexerica-agent.log              # macOS
+```
+
+Linux پر، سیشن سے سائن آؤٹ کے بعد بھی سروس چلتی رہے، اس کے لیے `sudo loginctl enable-linger "$USER"` چلائیں۔ سروس کے environment variables `~/.config/mexerica/agent.env` میں ہیں۔
+
+## عمومی آپشنز
+
+یہ آپشنز ہر کمانڈ کے ساتھ چلتے ہیں:
+
+| آپشن | کیا کرتا ہے |
+| :--- | :--- |
+| `--team TEAM` | دی گئی ٹیم (id یا نام) استعمال کرتا ہے۔ اس کے بغیر CLI آخری استعمال شدہ ٹیم لیتا ہے۔ `MEXERICA_TEAM` متغیر کا اثر وہی ہے۔ |
+| `--account ACCOUNT` | صرف اس کمانڈ کے لیے Mexerica Desktop اکاؤنٹ (اس کی ای میل، یا `auth list` والی کلید) کے طور پر چلتا ہے۔ `login`، `logout`، `auth` اور `agent` پر لاگو نہیں۔ |
+| `--json` | JSON آؤٹ پٹ دکھاتا ہے۔ |
+| `--help`, `--version` | مدد یا ورژن دکھاتا ہے۔ |
+
+### Environment variables
+
+| متغیر | کیا کرتا ہے |
+| :--- | :--- |
+| `MEXERICA_API_URL` | وہ سرور جس سے CLI جڑتا ہے۔ محفوظ سائن ان اور Desktop سائن ان اسکرین پر محفوظ پتے پر اسے فوقیت ہے۔ |
+| `MEXERICA_LOGIN_URL` | براؤزر سائن ان صفحہ۔ اپنے سرور کی طرف نہ ہو تو خالی چھوڑیں۔ |
+| `MEXERICA_CLI_TOKEN` | محفوظ کیے بغیر استعمال ہونے والا Bot token۔ |
+| `MEXERICA_JOIN_TOKEN` | `agent` کے لیے ایک بار والا token، `--join` کا متبادل۔ |
+| `MEXERICA_TEAM` | استعمال ہونے والی ٹیم، `--team` کی طرح۔ |
+| `MEXERICA_AGENT_HOME` | وہ فولڈر جہاں `agent` اپنا ڈیٹا رکھتا ہے۔ |
+| `NUPHOS_CLI_CONFIG` | config فائل کا دوسرا راستہ۔ پہلے سے `~/.config/mexerica/cli.yaml` ہے۔ |
+| `NUPHOS_NO_UPDATE_CHECK` | `1` ہو تو شروع میں نیا ورژن تلاش نہیں کرتا۔ |
+
+جدول کے `MEXERICA_` متغیرات اپنا پرانا `NUPHOS_` سابقے والا نام بھی قبول کرتے ہیں (مثلاً `NUPHOS_API_URL`)۔ دونوں مقرر ہوں تو `MEXERICA_` نام جیتتا ہے۔
+
+## TUI شارٹ کٹس
+
+| کلید | عمل |
+| :--- | :--- |
+| `enter` | بھیجیں۔ |
+| `alt+enter`, `shift+enter` or `ctrl+j` | نئی سطر۔ |
+| `esc` | جواب روکیں، یا تازہ ترین پر واپس جائیں۔ |
+| `ctrl+c` | جواب روکیں۔ کوئی جواب جاری نہ ہو تو متن صاف کریں۔ خانہ خالی ہو تو باہر نکلیں۔ |
+| `ctrl+d` | خانہ خالی ہو تو باہر نکلیں۔ |
+| `ctrl+u` | متن صاف کریں۔ |
+| `ctrl+a` or `home`, `ctrl+e` or `end` | متن کے آغاز یا آخر پر جائیں۔ |
+| `tab` | `/` سے شروع ہونے والی کمانڈ مکمل کریں۔ |
+| `ctrl+\` or `ctrl+4` | بات چیت فہرست کھولیں۔ |
+| `↑` / `↓`, mouse wheel | بات چیت اسکرول کریں۔ |
+| `pgup` / `pgdn` | ایک صفحہ اسکرول کریں۔ |
+| `y` / `n` | منظوری کی منتظر کمانڈ کا جواب دیں۔ |
+
+فہرستوں میں `↑` اور `↓` چنتے ہیں، `enter` تصدیق کرتا ہے اور `esc` بند کرتا ہے۔
+
+| کمانڈ | عمل |
+| :--- | :--- |
+| `/model` | ماڈل اور سوچ کی کوشش۔ |
+| `/full-access` | مکمل رسائی آن یا بند کریں۔ |
+| `/team` | ٹیم بدلیں۔ |
+| `/agents` | ٹیم کے انجن: ایک چنیں، یا سائن ان کے لیے `l` دبائیں۔ |
+| `/new`, `/resume` | بات چیت شروع یا جاری رکھیں۔ |
+| `/archive` | اس بات چیت کو آرکائیو کر کے نئی شروع کریں۔ |
+| `/logout`, `/quit` | سائن آؤٹ، باہر نکلیں۔ |
+
+آپ کمانڈ کا صرف آغاز بھی لکھ سکتے ہیں۔
+
+### نئی بات چیتوں میں مکمل رسائی
+
+نئی بات چیتیں آپ کے آخری انتخاب سے شروع ہوتی ہیں۔ کبھی نہ چنا ہو تو سرور میں خطرناک کمانڈ کی جانچ ہونے پر مکمل رسائی میں شروع ہوتی ہیں، اور CLI ایک بار بتاتا ہے۔ وہ جانچ نہ ہو تو منظوری مانگنے سے شروع ہوتی ہیں۔ مکمل رسائی میں بھی خطرناک کمانڈ آپ کی ہاں کا انتظار کرتی ہے۔

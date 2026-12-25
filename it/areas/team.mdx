@@ -1,0 +1,118 @@
+---
+title: "Team e membri"
+sidebarTitle: "Team e membri"
+description: "Invita persone, scegli il ruolo di ognuna, esporta i dati e gestisci la fatturazione del team."
+---
+
+Un **team** riunisce persone, Bot, progetti e computer. Puoi far parte di più team. Questi passaggi si fanno su Desktop.
+
+## Invitare qualcuno
+
+<Steps>
+  <Step title="Apri Membri">
+    Vai in **Impostazioni → Membri** e fai clic su **Invita**.
+  </Step>
+  <Step title="Compila l'invito">
+    Scrivi l'**E-mail** e scegli un ruolo in **Si unisce come**. Parte come **Editore** e si può cambiare dopo.
+  </Step>
+  <Step title="Invialo">
+    Fai clic su **Invita**. La persona accede a Mexerica con quella stessa email e trova il team.
+  </Step>
+</Steps>
+
+Se l'email non è arrivata, apri il menu sulla riga della persona:
+
+- **Invia nuovamente l'e-mail** la rimanda.
+- **Copia il link di invito** ti permette di inviare tu il link. Funziona solo per l'email invitata.
+- **Annulla invito** ritira l'invito.
+
+Solo gli amministratori invitano, cambiano ruoli e rimuovono persone.
+
+## Cosa può fare ogni ruolo
+
+| | Visualizzatore | Editore | Amministratore |
+| :--- | :---: | :---: | :---: |
+| Vedere membri, Board, dashboard e account collegati | Sì | Sì | Sì |
+| Chattare con i Bot e lavorare nei lavori | Sì | Sì | Sì |
+| Eseguire query in sola lettura sui database | Sì | Sì | Sì |
+| Usare le credenziali cloud, Kubernetes e Git del team | No | Sì | Sì |
+| Creare e modificare Board, design e dashboard | No | Sì | Sì |
+| Preparare, approvare ed eseguire modifiche ai database | No | Sì | Sì |
+| Scrivere Skills, istruzioni e memorie del team | No | Sì | Sì |
+| Creare trigger, a orario o su evento | No | Sì | Sì |
+| Rinominare il team e cambiarne l'immagine | No | Sì | Sì |
+| Collegare o rimuovere integrazioni | No | No | Sì |
+| Invitare persone, cambiare ruoli e rimuovere membri | No | No | Sì |
+| Gestire webhook, server MCP, IA e domini email | No | No | Sì |
+
+## Cambiare un ruolo o rimuovere qualcuno
+
+In **Impostazioni → Membri**, apri il menu sulla riga della persona:
+
+- **Make Viewer**, **Make Editor** o **Make Administrator** cambiano il ruolo.
+- **Rimuovere dalla squadra** fa uscire la persona. Perde le conversazioni del team. I computer che aveva condiviso non sono più condivisi e quelli noleggiati tramite Mexerica passano al proprietario del team.
+
+## Far entrare i colleghi con l'email aziendale
+
+Un amministratore può permettere a chiunque abbia l'email aziendale di trovare il team ed entrare, senza invito.
+
+1. Apri **Impostazioni → Generale**.
+2. In **Domini di posta elettronica consentiti**, attiva la scoperta per dominio.
+
+Il dominio viene dalla tua email. I provider pubblici, come gmail.com, non si possono usare.
+
+## Impostazioni generali
+
+In **Impostazioni → Generale**:
+
+- **Nome** e icona: li cambiano amministratori ed editori. Il nome può avere fino a 80 caratteri.
+- **Team code:** copialo se te lo chiede l'assistenza.
+- **Collega le anteprime in chat**, **Mappe in chat** e **Immagini nelle risposte:** attivi per impostazione predefinita per tutto il team.
+- **Client Google OAuth** (facoltativo): usa un tuo progetto Google Cloud per collegare Gmail, Google Drive e Google Calendar, con **ID cliente** e **Segreto del cliente**.
+
+## Esportare e importare i dati
+
+In **Impostazioni → Generale → Migrazione dei dati**, un amministratore scarica un file ZIP con **Esporta CAP**. Contiene impostazioni, conoscenze, testo delle conversazioni ed elementi di lavoro. Password, chiavi, sessioni aperte e file restano fuori.
+
+<Warning>
+  Lo ZIP contiene le conversazioni private del team e può contenere segreti che qualcuno ha incollato nel testo. Conservalo in un posto sicuro.
+</Warning>
+
+**Importa ZIP in un nuovo team** crea sempre un altro team, con te come unico membro. Dopo:
+
+- invita di nuovo le persone;
+- ricollega account e computer;
+- attiva le automazioni, che arrivano disattivate.
+
+Importa solo uno ZIP di cui ti fidi.
+
+## Vedere il registro di controllo
+
+**Impostazioni → Registro di controllo** mostra l'attività registrata dal server. Non è una cronologia completa di ciò che fanno le persone e i Bot.
+
+- Scegli tra **Lavori** e **Tutti gli eventi**.
+- Vedi l'attività della **Squadra** o solo **Il mio**.
+- **Solo mutazioni** mostra solo ciò che ha cambiato qualcosa.
+- Il **Periodo** parte da 7 giorni.
+- **Esporta tutto** scarica uno ZIP.
+
+## Fatturazione
+
+**Impostazioni → Fatturazione** riguarda solo i [computer a noleggio](/it/bots/rented-computers). L'uso dell'IA lo paghi direttamente a ogni provider.
+
+- Il piano stabilisce quante **vCPU** possono essere in funzione insieme. I computer in pausa non contano.
+- Al limite, quello che è già in funzione continua. Per avviarne un altro, metti in pausa un computer o cambia piano.
+- **Gestisci la fatturazione** apre il portale Stripe nel browser, per cambiare piano, aggiornare la carta o annullare.
+
+Su un server senza piani, la schermata dice che non c'è limite o che non si possono ancora comprare piani.
+
+## Lasciare o eliminare un team
+
+Entrambe le opzioni sono in fondo a **Impostazioni → Generale**.
+
+- **Lascia la squadra:** perdi l'accesso finché qualcuno non ti invita di nuovo. I tuoi computer non sono più condivisi e quelli a noleggio passano al proprietario del team.
+- **Elimina squadra:** tutti perdono l'accesso e i computer a noleggio vengono eliminati con i loro file. La cronologia WhatsApp e gli accessi di Mexerica Plugins iniziano a essere rimossi subito. Dopo 30 giorni viene eliminata una parte dei dati, come Board e memorie del team. Le conversazioni restano salvate.
+
+<Warning>
+  L'eliminazione di un team non si può annullare.
+</Warning>

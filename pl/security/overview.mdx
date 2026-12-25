@@ -9,16 +9,16 @@ Mexerica układa zabezpieczenia warstwami, abyś zawsze miał bezpośrednią kon
 ## Logowanie, 2FA i Passkeys
 
 - **E-mail OTP:** 6-cyfrowy kod ważny **10 minut** (60 s przerwy na ponowne wysłanie, maks. 5 prób, 10/dzień na e-mail, 30/godz. na IP). Działa przy rejestracji i logowaniu.
-- **Google, Apple i OIDC:** nowe rejestracje przez Google są dozwolone dla `@gmail.com` / `@googlemail.com`; inne domeny logują się najpierw kodem e-mail i mogą połączyć Google w **Ustawienia → Bezpieczeństwo**.
-- **Weryfikacja dwuetapowa (2FA TOTP):** standardowa aplikacja uwierzytelniająca (6 cyfr / 30 s) + **10 jednorazowych kodów odzyskiwania**.
-- **Passkeys:** do **10 kluczy Passkey** na konto w oficjalnych wersjach Desktop i iOS. **Wymaga najpierw włączonego 2FA (TOTP)** — Passkeys działają jako dodatkowy drugi składnik, a nie samodzielne logowanie bez hasła.
-- **Sesje i zalogowane urządzenia:** tokeny wygasają po **14 dniach bezczynności** lub **30 dniach łącznie**. Unieważniaj pojedyncze urządzenia lub wyloguj pozostałe w **Zalogowane urządzenia**.
+- **Google, Apple i OIDC:** nowe rejestracje przez Google są dozwolone dla `@gmail.com` / `@googlemail.com`; inne domeny logują się najpierw kodem e-mail i mogą połączyć Google w **Ustawienia → Prywatność i bezpieczeństwo → Bezpieczeństwo**.
+- **Weryfikacja dwuetapowa (2FA TOTP):** standardowa aplikacja uwierzytelniająca (6 cyfr / 30 s) + **10 jednorazowych kodów odzyskiwania**. Zobacz, [jak ją włączyć](/pl/account#włącz-weryfikację-dwuetapową).
+- **Passkeys:** do **10 kluczy Passkey** na konto, tylko w oficjalnej aplikacji na **komputer**. Na iPhonie i Androidzie nie są jeszcze dostępne. **Wymaga najpierw włączonego 2FA (TOTP)** — Passkeys działają jako dodatkowy drugi składnik, a nie samodzielne logowanie bez hasła.
+- **Sesje i zalogowane urządzenia:** tokeny wygasają po **14 dniach bezczynności** lub **30 dniach łącznie**. Unieważniaj pojedyncze urządzenia lub wyloguj pozostałe w **Ustawienia → Prywatność i bezpieczeństwo → Zalogowane urządzenia**.
 
 ## Role, zatwierdzenia i bezpieczne wyzwalacze
 
-- **Role w zespole:** **Administrator** (członkowie, konektory, webhooks, własne MCP, silniki), **Edytor** (Boty, zadania, projekty, skills, wspomnienia, wyzwalacze) i **Obserwator** (rozmowy i odczyt).
+- **Role w zespole:** **Administrator** (członkowie, konektory, webhooks, własne MCP, silniki), **Edytor** (Boty, zlecenia, projekty, skills, wspomnienia, wyzwalacze) i **Obserwator** (rozmawia z Botami i wykonuje zapytania tylko do odczytu). Zobacz, [co może każda rola](/pl/areas/team#co-może-każda-rola).
 - **Dostęp do konektorów dla Bota:** każdy nowy Bot startuje **bez zewnętrznych połączeń**; ustaw każdy konektor jako **Nic**, **Własne** lub **Wszystko**.
-- **Tryb zatwierdzania (domyślny) vs Pełny dostęp:** domyślnie wrażliwe akcje czekają na Twoje OK w **Skrzynce**. Zadania delegowane przez Berga nigdy nie dziedziczą Pełnego dostępu.
+- **Zatwierdzaj automatycznie lub najpierw pytaj:** wybierasz, czy Boty działają same, czy czekają na Twoją zgodę. Niebezpieczne polecenia, takie jak wyczyszczenie dysku czy usunięcie bazy danych, zawsze pytają. Zlecenia delegowane przez Bergę nigdy nie dziedziczą Pełnego dostępu. Zobacz [Zatwierdzanie działań](/pl/security/action-approval).
 - **Wyzwalacze tworzone przez Boty:** zawsze startują **WYŁĄCZONE (szkic)** — Bot nigdy sam nie włączy wyzwalacza.
 
 ## Szyfrowanie end-to-end: Vault, Incognito i szyfrowane notatki
@@ -33,10 +33,36 @@ Mexerica układa zabezpieczenia warstwami, abyś zawsze miał bezpośrednią kon
   - **Prywatne notatki projektu („Tylko ja”):** szyfrowane za pomocą **`A256GCM`** kluczami Vaultu.
 </Accordion>
 
+## Dostęp do komputera
+
+Każdy komputer ma trzy stałe przełączniki dostępu. Na Twoim komputerze są domyślnie włączone, a na komputerze zespołu wyłączone:
+
+- **Zobacz ekran:** bot może patrzeć na to, co jest na ekranie, i czytać okna. Zrzuty ekranu mogą przenieść to, co widać, na czat.
+- **Otwieraj i korzystaj z aplikacji:** bot może klikać i pisać w aplikacjach na tym komputerze. Może działać w Twoim imieniu we wszystkim, co jest otwarte.
+- **Skorzystaj z terminala:** bot może wykonywać polecenia w terminalu na tym komputerze. Polecenie może czytać, zmieniać lub usuwać pliki.
+
+To, co włączone, bot robi sam, także pod Twoją nieobecność. Przy wyłączonym w rozmowie pojawia się karta zatwierdzenia i nic się nie dzieje bez Twojej odpowiedzi. Zgoda dotyczy tylko tej rozmowy: udostępniona rozmowa nie dziedziczy cudzego dostępu. Mac sprawdza przełącznik ponownie przy każdej akcji.
+
+Te przełączniki mogą zmieniać tylko osoby zarządzające komputerem (właściciel i wskazani zarządcy):
+
+- **Komputer:** w **Komputery** otwórz menu **⋯** komputera i wybierz **Ustawienia…**. Przełączniki są w sekcji **Co bot może zrobić na tym komputerze bez pytania**.
+- **iOS i Android:** w swoim profilu otwórz **Dostęp do komputera**.
+
+Na samym komputerze okno aplikacji pokazuje też kartę **Jak darmowe są tutaj twoje boty**, tylko osobom, które mogą zarządzać dostępem. Nie pojawia się dla Boxa:
+
+- **Trzymaj boty z dala od przeglądarek:** boty nie czytają ani nie piszą w przeglądarkach na tym komputerze. Pola haseł i kart i tak są niedostępne. Na Twoim komputerze domyślnie wyłączone.
+- **Zapytaj przed każdą aplikacją:** Twoje boty pytają na czacie, zanim użyją każdej aplikacji. Goście, boty innych osób i zadania automatyczne pytają zawsze. Na Twoim komputerze domyślnie wyłączone.
+- **Wznów z telefonu:** po wstrzymaniu możesz wznowić boty na tym komputerze także z telefonu. Na Twoim komputerze domyślnie włączone.
+
+Gdy trzymasz ekran z telefonu, bot czeka. Zatrzymanie tury od razu odcina mu dostęp do komputera, a wyłączenie przełącznika zamyka to, co jest otwarte.
+
+
 ## Prywatność, telemetria i usuwanie
 
-- **Prywatność (`Ustawienia → Prywatność`):** **„Wysyłaj raporty o awariach i dane dotyczące użytkowania”**, **domyślnie WYŁĄCZONE (opt-in)**, oraz **Tryb transmisji**, który ukrywa e-maile, adresy IP, klucze, tokeny i kwoty na ekranie podczas udostępniania ekranu (zobacz [Desktop](/pl/apps/desktop)).
-- **Eksport i usuwanie:** administratorzy mogą eksportować dane zespołu do ZIP (bez poświadczeń, aktywnych sesji i plików); usuwanie zespołu i konta ma 30-dniowe okno. Zobacz [politykę prywatności](https://www.mexerica.app/privacy).
+- **Prywatność (`Ustawienia → Prywatność i bezpieczeństwo → Prywatność`):** **„Wysyłaj raporty o awariach i dane dotyczące użytkowania”**, **domyślnie WYŁĄCZONE (opt-in)**, oraz **Tryb nadawania**, który ukrywa e-maile, adresy IP, klucze, tokeny i kwoty na ekranie podczas udostępniania ekranu (zobacz [Desktop](/pl/apps/desktop)).
+- **Eksport:** administratorzy mogą eksportować dane zespołu do ZIP (bez poświadczeń, aktywnych sesji i plików). Zobacz [politykę prywatności](https://www.mexerica.app/privacy).
+- **Zgoda na AI na telefonach:** na iPhonie i Androidzie możesz zatrzymać nową pracę AI z tej aplikacji w **Ustawienia → Prywatność → Cofnij zgodę na udostępnianie danych AI**. Nie cofa to tego, co już wysłano, nie zatrzymuje zaplanowanej pracy ani pracy na innych urządzeniach i czyści niewysłane szkice. Aplikacja na komputer nie ma takiego przycisku.
+- **Zewnętrzne obrazy:** aplikacje na komputer, iPhone'a i Androida nie ładują automatycznie obrazów z innych stron w wiadomościach. Zamiast nich widać kartę, a obraz ładuje się dopiero po kliknięciu (na komputerze **Kliknij, aby załadować obraz z** i domena).
 
 ### Dane osobowe w raportach błędów i pomocy
 
@@ -51,13 +77,17 @@ Zanim raport o awarii, raport o błędzie, zdarzenie diagnostyczne lub raport do
 
 Diagnostyka odsłon stron nigdy nie zawiera tytułu rozmowy, dokumentu ani arkusza.
 
-To jest zawsze włączone i nie wymaga żadnego ustawienia. Nie zależy od **„Wysyłaj raporty o awariach i dane dotyczące użytkowania”**, które znajduje się w **Ustawienia → Prywatność** i jest domyślnie wyłączone. Na karcie wysyłania raportu do pomocy aplikacja informuje: **„Dokładnie to zostanie wysłane. Twoje imię w folderach, hasła w linkach i klucze zostały już usunięte.”** Na starszych serwerach karta zachowuje starsze czyszczenie i nie pokazuje tej informacji.
+To jest zawsze włączone i nie wymaga żadnego ustawienia. Nie zależy od **„Wysyłaj raporty o awariach i dane dotyczące użytkowania”**, które znajduje się w **Ustawienia → Prywatność i bezpieczeństwo → Prywatność** i jest domyślnie wyłączone. Na karcie wysyłania raportu do pomocy aplikacja informuje: **„Dokładnie to zostanie wysłane. Twoje imię w folderach, hasła w linkach i klucze zostały już usunięte.”** Na starszych serwerach karta zachowuje starsze czyszczenie i nie pokazuje tej informacji.
 
 ### Usunięcie konta
 
-Usunięcia możesz zażądać w aplikacji, w swoim profilu, potwierdzając hasłem lub kodem z e-maila. Od razu odłączamy Twoje osobiste konta GitHub i Linear i usuwamy Twoje zdjęcie. W ciągu 30 dni konto zostaje wyłączone i zanonimizowane: trwale usuwamy Twój adres e-mail, imię i nazwisko, zdjęcie, numer telefonu i sposoby logowania (hasło, Apple, Google i logowanie firmowe), a także automatycznie usuwamy Twoje logowania i sesje, sejf haseł, osobiste wspomnienia i instrukcje, urządzenia zarejestrowane do powiadomień, niedokończone połączenia z innymi usługami, dane, które Mexerica przechowuje o Tobie, oraz powiązane z Tobą zapisy techniczne działania AI.
+Usunięcia możesz zażądać w aplikacji: otwórz **Obszary → Ustawienia → Usuń konto**, potwierdź hasłem lub kodem z e-maila, wpisz **DELETE** i dotknij **Poproś o trwałe usunięcie**. Aplikacja pokazuje status i termin. Ponowne zalogowanie nie anuluje prośby.
 
-Wiadomości, które zostawiłeś w dalej działających zespołach, zostają w zespole i są widoczne jako „Usunięta osoba”, bez imienia, e-maila i zdjęcia. Zespoły, których jesteś jedynym właścicielem, również są usuwane, a ich dane znikają 30 dni później. Jeśli jesteś właścicielem zespołu z innymi członkami, najpierw go przekaż. Pozostałe rozmowy i część zapisów integracji są usuwane w późniejszym kroku, już bez Twojego imienia, e-maila i zdjęcia; skontaktuj się z pomocą, jeśli chcesz, by zniknęły wcześniej.
+- **Od razu:** odłączamy Twoje osobiste konta GitHub i Linear i usuwamy Twoje zdjęcie.
+- **W ciągu 30 dni:** konto zostaje wyłączone i zanonimizowane. Trwale usuwamy Twój e-mail, imię i nazwisko, zdjęcie, numer telefonu i sposoby logowania (hasło, Apple, Google i logowanie firmowe). Usuwamy też Twoje dostępy i sesje, sejf haseł, osobiste wspomnienia i instrukcje, urządzenia zarejestrowane do powiadomień, niedokończone połączenia z innymi usługami, dane, które Mexerica przechowuje o Tobie, oraz powiązane z Tobą zapisy działania AI.
+- **„Usunięta osoba”:** wiadomości zostawione w dalej działających zespołach zostają w zespole i są widoczne jako **Usunięta osoba**, bez imienia, e-maila i zdjęcia.
+- **Zespoły:** zespoły, których jesteś właścicielem i w których nie ma nikogo innego, też są usuwane, a część ich danych jest kasowana po 30 dniach. Jeśli w Twoim zespole są inne osoby, najpierw usuń je w **Członkowie** albo usuń zespół w **Ustawienia → Generał** na komputerze. Potem złóż prośbę.
+- **Co zostaje:** pozostałe rozmowy i część rekordów integracji pozostają zapisane, już bez Twojego imienia, e-maila i zdjęcia. Ich automatyczne usuwanie nie jest jeszcze gotowe. Aby poprosić o ich usunięcie, skontaktuj się ze wsparciem.
 
 ### Zapisy działania AI
 
