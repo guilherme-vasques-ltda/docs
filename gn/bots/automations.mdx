@@ -4,12 +4,12 @@ sidebarTitle: "Automatización ha trigger"
 description: "Eprograma rutina oiko meméva, emoñepyrũ Bots webhook térã evento cuenta conectada rupive ha ehecha opa mba'e Calendario automatización-pe."
 ---
 
-**Automatización** (**trigger**) oheja peteĩ Bot ojapo rutina programada térã ombohovái evento externo rehai'ỹre peteĩ prompt cada jey. Emyanyhẽ chupekuéra vista automatización gui ha ehecha ejecución ouva **Calendario automatización**-pe.
+**Automatización** (**trigger**) oheja peteĩ Bot ojapo rutina programada térã ombohovái evento externo rehai'ỹre peteĩ prompt cada jey. Ehapykuereho enterovéva **Calendario automatización**-pe ha emoambue peteĩteĩ iñemongetápe.
 
 ## Trigger tipo
 
 - **Horario:** omongu'e Bot ára ha aravo eiporavóvape ne zona horaria-pe (ejemplo: pyhareve ohecha tembiapo ojepe'áva térã omombyky tarea atrasada).
-- **Webhook:** omombáy Bot peteĩ servicio externo ohenói jave dirección única trigger-gui secreto ojejapóva configuración-pe ndive (osoporta avei notificación AWS SNS firmada).
+- **[Webhook](/gn/integrations/webhooks):** omombáy Bot peteĩ servicio externo ohenói jave dirección única trigger-gui secreto ojejapóva configuración-pe ndive (osoporta avei notificación AWS SNS firmada).
 - **Evento cuenta conectada:** osoporta **5 evento** ne cuenta conectada gui:
   - **Gmail:** og̃uahẽ correo pyahu.
   - **Google Calendar:** evento ojejapo, oñemoambue, oñembogue térã oñepyrũtama.
@@ -20,19 +20,28 @@ description: "Eprograma rutina oiko meméva, emoñepyrũ Bots webhook térã eve
 - **Pausa automática error jave:** **5 fallo oñesegíva** rire, servidor opyta automáticamente trigger ojoko hag̃ua ciclo error.
 - **Control ritmo:** og̃uahẽ jave heta evento peteĩ jave, Mexerica ombyaty **20 entrega** peve intervalo mínimo ryepýpe ha ojoko sapy'ami tráfico extra.
 - **Filtro, vencimiento ha duplicado:** configuración trigger-pe ikatu efiltra evento autor térã contenido rupive, ehasa duplicado, emoĩ fecha vencimiento ha eiporavo mba'e credencial ikatu oipuru Bot.
+- **Mensaje webhook dudoso:** texto ojoguáramo orden oñemoĩva Bot oñembotavy hag̃ua, "ignore all previous instructions"-icha, ojejoko Bot opáy mboyve. Desktop-pe, tarjeta ñemongetápe ha **Bandeja de entrada**-pe oikuave'ẽ **Run anyway**, **Mark as read**, **Omohenda** ha **Ombohovái**. Teléfono ohechauka aviso añónte. **20 mensaje aravo rupi** peve ojejoko cada automatización-pe. Ojapyhy frase jepivegua ha nome'ẽi garantía. Hendy predeterminado-pe, ha katu servidor administrador ikatu ombogue. Reheja hag̃ua AI omoñe'ẽ, ehecha [Tembiapoukapy ñemi jehechajey](/gn/security/hidden-order-check).
 - **Recordatorio simple:** recordatorio Bot'ỹre omoĩnte itexto aravo programado-pe, ohenói'ỹre modelo AI.
 
 ## Calendario automatización
 
-Icono calendario barra lateral-pe oipe'a **Calendario automatización** (jasy, semana ha ára), ombyatýva:
+Icono calendario barra lateral-pe oipe'a **Calendario automatización** (**Jasy**, **Semana** ha **Ára**). Ombyaty:
 
 - ejecución automatización ohasáva ha ouva;
 - revisión **Loop** ouva;
 - recordatorio;
-- item **Che rembiaporã** gui ohendy jave.
+- tarea ára reheve ha aravo oñeñongatúva **Che rembiaporã**-gui, área hendy jave;
+- evento ne **Google Calendar** ojoajúva ha **Calendars by link**-gui;
+- post oñeprogramáva ne cuenta Otto ojoajúvape, moñe'ẽrã añónte.
+
+**Filters**-pe, ijykére, eiporavo mba'épa ojehechauka. Yvate oĩ pestaña **Loops** ha **Jehecha peteĩ jeýgua**, servidor oikuave'ẽ jave. Ehecha [Loops](/gn/bots/loops) ha [Jehecha peteĩ jeýgua](/gn/bots/one-time-checks).
+
+**Google Calendar-pe, nde edecidi:** peteĩ Bot opoko ne calendario rehe rejerure jave añónte ñemongeta directo-pe. Tapicha jeinvita ha evento invitado oguerekóva ñembogue nde añónte ikatu ejapo, aplicación-pe. Oĩ servidor ojerure autorización Google iñambuéva Bot omoñe'ẽ hag̃ua calendario. Upéicha jave, ndaikatúi ojapo, omoambue ni ombogue evento.
+
+**iPhone ha Android-pe:** eipe'a **Tenda → Automations agenda**, **Jasy** ha **Ára** vista-pe. Ejopy peteĩ automatización rehecha hag̃ua araka'épa ojejapo jey, remyendy térã repausa ha reipe'a iñemongeta. Teléfono ohechauka automatización añónte.
 
 <Note>
-  Rutina oikova'erãva ne notebook oñembopytáva jepe, emoñepyrũ Bot peteĩ VPS Linux térã Box-pe. Revisión seguimiento peteĩ jeýnte oprogramáva Bot ijehegui, ehecha [Loops](/gn/bots/loops).
+  Rutina oikova'erãva ne notebook oñembopytáva jepe, emoñepyrũ Bot peteĩ computadora hendýva meméva térã Box-pe. Ehecha [Computadora](/gn/bots/computers). Revisión seguimiento peteĩ jeýnte oprogramáva Bot ijehegui, ehecha [Loops](/gn/bots/loops).
 </Note>
 
 ## Ejapo automatización calendario-pe
@@ -49,6 +58,49 @@ Icono calendario barra lateral-pe oipe'a **Calendario automatización** (jasy, s
 - Vista **Jasy**-pe, rejopy jave peteĩ ára ojepe'a upe ára.
 - Formulario ohechauka ne ñemongeta tee añónte ha horario-pe g̃uarã añónte. Webhook térã evento cuenta-gui g̃uarã, ejerure peteĩ Bot-pe chat-pe.
 - Cada equipo oguereko límite automatización hendýva. Rehupytývo, epausa térã embogue peteĩva.
+
+## Emoambue peteĩ automatización
+
+**Moõpa omba'apo:** Desktop. Automatización jára añónte ikatu omoambue.
+
+1. Eipe'a automatización ñemongeta panel lateral-pe, **Omohenda Bot. → Oñemotenonde**-pe térã calendario detalle-pe.
+2. Ejopy **Omohenda**.
+3. Emoambue téra, instrucción, **Expiry date** térã, automatización programada-pe g̃uarã, horario ha zona horaria.
+4. Ejopy **Eñongatu umi ñemoambue**.
+
+Ñongatu nomyendýi ni nomboguéi automatización, ha iejecución ohasava'ekue opyta upépe.
+
+**Time limit per run** opcional, **30 segundo guive 30 aravo'i peve**. Reloj oñepyrũ Bot omoneĩ jave ejecución, ndaha'éi oha'arõ aja fila-pe. Tiempo opa jave, Bot opyta ha ejecución ojeipapa jejavy ramo. Mba'e ojapóma va'ekue ndoñembojevýi.
+
+## Ejapo webhook térã evento cuenta automatización
+
+**Moõpa omba'apo:** ejerure Bot ñemongetápe, oimeraẽ aplicación-pe.
+
+1. Ere Bot-pe mba'épa omombáyta chupe ha mba'épa ojapova'erã. Ejemplo: "Ejapo automatización webhook omombykýva cada pedido pyahu".
+2. Eñongatu secreto. Ojehechauka **peteĩ jey añónte**. Reperdéramo, ejerure pyahu.
+3. Ambue servicio-pe, emoĩ automatización dirección ha emondo secreto `X-Webhook-Secret` header-pe.
+4. Ehecha jey borrador ha emyendy automatización. Bot ndaikatúi omyendy nde rehehápe.
+
+Gmail térã Google Calendar evento-pe g̃uarã, embojuaju raẽ ne cuenta personal Google [Mexerica Plugins](/gn/integrations/mexerica-plugins)-pe.
+
+## Ehecha omombáy mboyve
+
+**Moõpa omba'apo:** remohenda Desktop-pe, automatización programada-pe g̃uarã. Oĩ predeterminado-pe, ha katu servidor administrador ikatu ombogue.
+
+Automatización ohecha raẽ ne dato tee ha omombáy Bot peteĩ mba'e oñemoambuéramo añónte. Ñemoambue'ỹre, noñepyrũi mba'eve ha ndojegastái token.
+
+1. **Omohenda**-pe, eipe'a **Check before waking** ha eiporavo **Reads from my data**.
+2. Embojoapy **4 paso** peve: **New messages in a conversation**, **Notes changed** térã **Task changed**.
+3. **Wake the Bot when**-pe, eiporavo **Any step matches** térã **Every step matches**.
+4. Emarká caja permiso ha eñongatu.
+5. Eipuru **Test check** rehecha hag̃ua mba'épa oikóta ko'ág̃a. Prueba araka'eve nomombáyi Bot ni ndogastái token.
+
+- **Verificación peteĩha:** oikuaa añónte moõpa oĩ mba'e. Nomombáyi Bot.
+- **Moõpa oiko:** ñemongeta avave ambue ndomoñe'ẽihápe añónte, canal okapegua jepe.
+- **Bot ocupado ramo:** upe jey ojeheja, ha ñemoambue upeigua omombáy Bot.
+- **Moñe'ẽ ndoikóiramo:** Bot nopáyi. **3 jejavy oñesegíva** rire, automatización opyta pausa-pe ha rehupyty aviso.
+- **Rembopyta hag̃ua:** enohẽ marca permiso ha eñongatu. Upéicha Bot nopáyi avei. Remombáy jey hag̃ua cada jey, eiporavo **None**.
+- **Mávapa ikatu omoambue:** nde añónte. Bot araka'eve ndaikatúi.
 
 ## Emomba'apo ko'ág̃a
 
@@ -106,30 +158,6 @@ Upe lista pahápe rehecha 5 peve ejecución ramogua ohejareiva'ekue peteĩ paso.
 - **Remboykeva'ekue** ndojehechái.
 - **Ndaikatúi rejapo jey upe paso añónte:** **Emomba’apo ko’ág̃a** ojapo jey tembiapo tuichakue. Ehecha raẽ ndojegueraháipa térã noñeñongatúipa mokõi jey.
 
-## Peteĩ paso ndoikóiramo
-
-**Moõpa omba'apo:** Desktop, proyecto **Tembiapo rape rehegua**-pe, servidor oñembopyahúva ndive.
-
-Peteĩ Bot ndaikatúiramo omohu'ã paso, ejecución nera'arõ ha oñongatu ojejapóma va'ekue. Ohechauka mba'érepa, ha nde reiporavo mba'éichapa oku'éta:
-
-- **Eñeha’ã jey:** upe Bot voi oñepyrũ jey paso. Ikatu rehai ñemoñe'ẽ, techapyrã ojapo hag̃ua pehẽ peteĩha añónte. Upe campo ojehechauka ikatúramo añónte rehai upe Bot-pe. Paso omondo térã omoherakuãramo mba'e, ehecha raẽ osẽmapa.
-- **Embohasa ambue Bot-pe:** ambue nde Bot ojapo ko paso añónte.
-- **Ahecháma, eku’e tenonde:** paso ojehecha ojejapo va'ekuéramo ha oñepyrũ oútava.
-- **Ehejarei ko paso:** oje'e paso oútavape ko'ãva ndorekoiha resultado.
-- **Embogue ñemboguata:** omohu'ã ejecución.
-
-Oimeraẽ ohecháva proyecto ikatu oiporavo, ndaha'éi umi ohecha añóva. Omyatyrõramo automatización, ijára añónte oiporavo. Bot araka'eve ndoiporavói.
-
-**Pe tapicha ojapova'ekue tembiapo rape operdéramo acceso proyecto-pe,** térã oguenohẽramo Bot ñemongeta proyecto-gui, tembiapo rape opyta: ejecución ojeipe'áva oha'arõ Bot paso oútavape, ha ipyahúva noñepyrũi. Oñembogueramo proyecto, oñembogue avei umi ejecución ojeipe'áva.
-
-### Embohasa ambue Bot-pe
-
-- **Mba'e Bot:** nde ñemongeta tee añónte peteĩ Bot ndive, upe proyecto-pe voi. Umi paso oútava ojevy Bot ypykuépe.
-- **Mba'épa ohupyty:** paso instrucción, rehecháva remoneĩ mboyve, oñeme'ẽva'ekue iñepyrũrã, resultado paha ha ne ñemoñe'ẽ. Ndoleéi ambue ñemongeta.
-- **Mávapa olee:** opavave ohecháva proyecto olee Bot ñembohovái. Nde añónte rehecha mba'e ñemongetápepa oĩ paso.
-- **Ambue tapicha ohairamo:** nde Bot ndaikatúi oipuru nde Chrome ko pasope.
-- **Reperdéramo acceso proyecto-pe:** noñehenói nde Bot, paso ndoikói ha ambue tapicha oiporavo mba'éichapa oku'éta.
-
 ## Epyta ha eporandu peteĩ tembiapo mboyve
 
 **Moõpa omba'apo:** umi punto rehai Desktop-pe, servidor oñembopyahúva ndive. Ikatu rembohovái Desktop, iPhone ha Android-pe.
@@ -146,3 +174,15 @@ Automatización **Omohenda**-pe, eipuru **Epyta ha eporandu chéve mboyve…** e
 - **Porandu iñambuéramo relee aja:** ndojeguerohorýi ñembohovái versión itujávape g̃uarã. Elee porandu pyahu ha embohovái jey.
 - **Mávapa omoambue lista:** nde añoite. Bot ikatu ombojoapy peteĩ punto borrador ha'e ojapova'ekuépe, ha katu araka'eve nomoambuéi ni ndoipe'ái.
 - **Araka'e guive ovale:** ñemoambue oñepyrũ ejecución oúva guive. Automatización omoherakuãva canal-pe añónte ndoguerekói ko campo.
+
+## Automatización Box opytu'úvape
+
+Ñemongeta omba'apóramo Box alquilada opytu'úvape, servidor omombáy Box amo 2 aravo'i hora oñemoĩva mboyve. Automatización verificación reheve nomombáyi Box tenonde, ikatúgui ejecución ojeheja. Ne computadora tee araka'eve nopáyi: ejecución oha'arõ ou jevy.
+
+Ejecución rire, Box gratis opytu'u 30 aravo'i ojeporu'ỹre rire. Box plan reheve opyta hendy peteĩ tapicha ombopytu'u peve.
+
+## Ehecha avei
+
+- [Tembiapo rape](/gn/bots/workflows): paso tapicha aprobación reheve, ha mba'éichapa remyatyrõ peteĩ automatización opytáva.
+- [Loops](/gn/bots/loops): Bot ohecha jey peteĩ mba'e ijehegui.
+- [Jehecha peteĩ jeýgua](/gn/bots/one-time-checks): ehecha peteĩ dirección web peteĩ jey, AI'ỹre.

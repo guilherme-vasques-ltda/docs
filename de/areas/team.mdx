@@ -1,0 +1,118 @@
+---
+title: "Team und Mitglieder"
+sidebarTitle: "Team und Mitglieder"
+description: "Lade Personen ein, lege die Rolle jeder Person fest, exportiere die Daten und kümmere dich um die Abrechnung des Teams."
+---
+
+Ein **Team** bringt Personen, Bots, Projekte und Computer zusammen. Du kannst mehreren angehören. Diese Schritte erledigst du am Desktop.
+
+## Jemanden einladen
+
+<Steps>
+  <Step title="Mitglieder öffnen">
+    Gehe zu **Einstellungen → Mitglieder** und klicke auf **Einladen**.
+  </Step>
+  <Step title="Einladung ausfüllen">
+    Gib die **E-Mail** ein und wähle unter **Tritt bei als** eine Rolle. Voreingestellt ist **Herausgeber**; du kannst das später ändern.
+  </Step>
+  <Step title="Absenden">
+    Klicke auf **Einladen**. Die Person meldet sich mit genau dieser E-Mail bei Mexerica an und findet dort das Team.
+  </Step>
+</Steps>
+
+Falls die E-Mail nicht angekommen ist, öffne das Menü in der Zeile der Person:
+
+- **E-Mail erneut senden** schickt sie noch einmal.
+- Mit **Einladungslink kopieren** verschickst du den Link selbst. Er funktioniert nur für die eingeladene E-Mail-Adresse.
+- **Einladung abbrechen** zieht die Einladung zurück.
+
+Nur Administratoren laden ein, ändern Rollen und entfernen Personen.
+
+## Was jede Rolle darf
+
+| | Zuschauer | Herausgeber | Administrator |
+| :--- | :---: | :---: | :---: |
+| Mitglieder, Boards, Dashboards und verbundene Konten ansehen | Ja | Ja | Ja |
+| Mit Bots chatten und in Aufträgen arbeiten | Ja | Ja | Ja |
+| Nur lesende Abfragen auf Datenbanken ausführen | Ja | Ja | Ja |
+| Cloud-, Kubernetes- und Git-Zugangsdaten des Teams nutzen | Nein | Ja | Ja |
+| Boards, Designs und Dashboards erstellen und bearbeiten | Nein | Ja | Ja |
+| Datenbankänderungen entwerfen, freigeben und ausführen | Nein | Ja | Ja |
+| Skills, Anweisungen und Erinnerungen des Teams schreiben | Nein | Ja | Ja |
+| Auslöser erstellen, nach Zeitplan oder Ereignis | Nein | Ja | Ja |
+| Das Team umbenennen und sein Bild ändern | Nein | Ja | Ja |
+| Integrationen verbinden oder entfernen | Nein | Nein | Ja |
+| Personen einladen, Rollen ändern und Mitglieder entfernen | Nein | Nein | Ja |
+| Webhooks, MCP-Server, KIs und E-Mail-Domains verwalten | Nein | Nein | Ja |
+
+## Rolle ändern oder jemanden entfernen
+
+Öffne unter **Einstellungen → Mitglieder** das Menü in der Zeile der Person:
+
+- **Make Viewer**, **Make Editor** oder **Make Administrator** ändert die Rolle.
+- **Aus dem Team entfernen** nimmt die Person heraus. Sie verliert die Gespräche des Teams. Computer, die sie geteilt hat, sind nicht mehr geteilt, und über Mexerica gemietete gehen an die Person, der das Team gehört.
+
+## Kolleginnen und Kollegen mit der Firmen-E-Mail beitreten lassen
+
+Ein Administrator kann allen mit einer Firmen-E-Mail erlauben, das Team zu finden und ohne Einladung beizutreten.
+
+1. Öffne **Einstellungen → Allgemein**.
+2. Aktiviere unter **Zulässige E-Mail-Domänen** die Domain-Erkennung.
+
+Die Domain stammt aus deiner eigenen E-Mail-Adresse. Öffentliche Anbieter wie gmail.com sind nicht möglich.
+
+## Allgemeine Einstellungen
+
+Unter **Einstellungen → Allgemein**:
+
+- **Name** und Symbol: Administratoren und Herausgeber ändern sie. Der Name darf bis zu 80 Zeichen lang sein.
+- **Team-ID:** Kopiere sie, wenn der Support danach fragt.
+- **Linkvorschauen im Chat**, **Karten im Chat** und **Visuals in Antworten:** standardmäßig für das ganze Team an.
+- **Google OAuth-Client** (optional): Verbinde Gmail, Google Drive und Google Calendar über dein eigenes Google-Cloud-Projekt mit **Kunden-ID** und **Client-Geheimnis**.
+
+## Daten exportieren und importieren
+
+Unter **Einstellungen → Allgemein → Datenmigration** lädt ein Administrator mit **ZIP exportieren** eine ZIP-Datei herunter. Sie enthält Einstellungen, Wissen, Gesprächstexte und Arbeitselemente. Passwörter, Schlüssel, offene Sitzungen und Dateien sind nicht enthalten.
+
+<Warning>
+  Die ZIP-Datei enthält die privaten Gespräche des Teams und möglicherweise Geheimnisse, die jemand in einen Text eingefügt hat. Bewahre sie sicher auf.
+</Warning>
+
+**ZIP in ein neues Team importieren** legt immer ein weiteres Team an, in dem du das einzige Mitglied bist. Danach:
+
+- lade die Personen erneut ein;
+- verbinde Konten und Computer neu;
+- schalte die Automatisierungen ein, die ausgeschaltet ankommen.
+
+Importiere nur eine ZIP-Datei, der du vertraust.
+
+## Das Audit-Protokoll ansehen
+
+**Einstellungen → Audit-Protokoll** zeigt, was Personen und Bots getan haben.
+
+- Wähle zwischen **Aufträge** und **Alle Veranstaltungen**.
+- Sieh die Aktivität des **Teams** oder nur **Meins**.
+- **Nur Mutationen** zeigt nur, was etwas verändert hat.
+- Der **Zeitraum** beginnt bei 7 Tagen.
+- **Alles exportieren** lädt eine ZIP-Datei herunter.
+
+## Abrechnung
+
+**Einstellungen → Abrechnung** betrifft nur [gemietete Computer](/de/bots/rented-computers). Die KI-Nutzung bezahlst du direkt bei jedem KI-Anbieter.
+
+- Der Tarif legt fest, wie viele **vCPU** gleichzeitig laufen können. Pausierte Computer zählen nicht.
+- Ist die Grenze erreicht, läuft weiter, was schon läuft. Um einen weiteren zu starten, pausiere einen Computer oder wechsle den Tarif.
+- **Abrechnung verwalten** öffnet das Stripe-Portal in deinem Browser, um den Tarif zu wechseln, die Karte zu aktualisieren oder zu kündigen.
+
+Auf einem Server ohne Tarife steht auf dem Bildschirm, dass es keine Grenze gibt oder dass noch keine Tarife gekauft werden können.
+
+## Ein Team verlassen oder löschen
+
+Beide Optionen stehen am Ende von **Einstellungen → Allgemein**.
+
+- **Team verlassen:** Du verlierst den Zugriff, bis dich jemand wieder einlädt. Deine Computer sind nicht mehr geteilt, und die gemieteten gehen an die Person, der das Team gehört.
+- **Team löschen:** Alle verlieren den Zugriff, und gemietete Computer werden samt ihren Dateien gelöscht. Der WhatsApp-Verlauf und die Anmeldungen bei Mexerica Plugins werden sofort entfernt. Nach 30 Tagen wird ein Teil der Daten gelöscht, etwa Boards und Team-Erinnerungen. Die Gespräche bleiben gespeichert.
+
+<Warning>
+  Das Löschen eines Teams lässt sich nicht rückgängig machen.
+</Warning>

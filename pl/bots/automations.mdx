@@ -4,12 +4,12 @@ sidebarTitle: "Automatyzacje i wyzwalacze"
 description: "Planuj powtarzalne rutyny, uruchamiaj Boty przez webhooki lub zdarzenia połączonych kont i sprawdzaj wszystko w Kalendarzu automatyzacji."
 ---
 
-**Automatyzacje** (**wyzwalacze**) pozwalają Botowi wykonywać zaplanowane rutyny lub reagować na zdarzenia zewnętrzne bez wpisywania promptu za każdym razem. Zarządzaj nimi w widoku automatyzacji i sprawdzaj nadchodzące uruchomienia w **Kalendarzu automatyzacji**.
+**Automatyzacje** (**wyzwalacze**) pozwalają Botowi wykonywać zaplanowane rutyny lub reagować na zdarzenia zewnętrzne bez wpisywania promptu za każdym razem. Wszystkie śledzisz w **Kalendarzu automatyzacji**, a każdą edytujesz w jej rozmowie.
 
 ## Typy wyzwalaczy
 
 - **Harmonogram:** uruchamia Bota w wybrane dni i godziny w Twojej strefie czasowej (np. przeglądanie otwartych spraw każdego ranka lub podsumowanie zaległych zadań).
-- **Webhook:** budzi Bota, gdy zewnętrzna usługa wywoła unikalny adres wyzwalacza z sekretem wygenerowanym przy konfiguracji (obsługuje też podpisane powiadomienia AWS SNS).
+- **[Webhook](/pl/integrations/webhooks):** budzi Bota, gdy zewnętrzna usługa wywoła unikalny adres wyzwalacza z sekretem wygenerowanym przy konfiguracji (obsługuje też podpisane powiadomienia AWS SNS).
 - **Zdarzenia połączonych kont:** obsługuje **5 zdarzeń** z połączonych kont:
   - **Gmail:** otrzymano nową wiadomość e-mail.
   - **Kalendarz Google:** utworzono, zaktualizowano, odwołano lub wkrótce zaczyna się wydarzenie.
@@ -20,19 +20,28 @@ description: "Planuj powtarzalne rutyny, uruchamiaj Boty przez webhooki lub zdar
 - **Automatyczna pauza przy powtarzających się błędach:** po **5 kolejnych błędach** serwer automatycznie wstrzymuje wyzwalacz, aby zatrzymać pętle błędów.
 - **Kontrola tempa:** gdy jednocześnie napływa wiele zdarzeń, Mexerica łączy serie do **20 dostarczeń** w ustawionym minimalnym odstępie i chwilowo wstrzymuje nadmiarowy ruch.
 - **Filtry, wygasanie i deduplikacja:** w konfiguracji wyzwalacza możesz filtrować zdarzenia według nadawcy lub treści, pomijać duplikaty, ustawiać datę wygaśnięcia i wybierać, jakich poświadczeń Bot może używać podczas działania.
+- **Podejrzana wiadomość z webhooka:** jeśli tekst wygląda na polecenie podłożone, by oszukać Bota, na przykład „zignoruj wszystkie poprzednie instrukcje”, jest wstrzymywany, zanim Bot się obudzi. Na komputerze karta w rozmowie i w **Skrzynka odbiorcza** oferuje uruchomienie mimo to, oznaczenie jako przeczytane, **Edytuj** i **Odpowiedz**. Telefony pokazują tylko powiadomienie. Dla każdej automatyzacji wstrzymywanych jest do **20 wiadomości na godzinę**. Wychwytuje typowe sformułowania i nie daje gwarancji. Domyślnie włączone, ale administrator serwera może to wyłączyć. Aby czytała je AI, zobacz [Wykrywanie ukrytych poleceń](/pl/security/hidden-order-check).
 - **Zwykłe przypomnienia:** przypomnienie bez Bota po prostu publikuje swój tekst o zaplanowanej porze bez wywoływania modelu AI.
 
 ## Kalendarz automatyzacji
 
-Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** (widok miesiąca, tygodnia i dnia), który łączy:
+Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** w widokach **Miesiąc**, **Tydzień** i **Dzień**. Łączy:
 
 - minione i nadchodzące uruchomienia automatyzacji;
 - nadchodzące sprawdzenia **Loop**;
 - przypomnienia;
-- pozycje z **Moich zadań**, gdy są włączone.
+- zadania z datą i zarezerwowanym czasem z **Moich zadań**, gdy obszar jest włączony;
+- wydarzenia z podłączonego **Kalendarz Google** i z **Kalendarze według linku**;
+- posty zaplanowane na podłączonych kontach Otto, tylko do odczytu.
+
+W filtrach z boku wybierasz, co się pokazuje. Na górze są karty **Loopy** i **Jednorazowe sprawdzenia**, gdy serwer je oferuje. Zobacz [Loopy](/pl/bots/loops) i [Jednorazowe sprawdzenia](/pl/bots/one-time-checks).
+
+**W Kalendarzu Google decydujesz Ty:** Bot rusza Twój kalendarz tylko, gdy poprosisz w rozmowie bezpośredniej. Zapraszać osoby i usuwać wydarzenia z gośćmi możesz tylko Ty, w aplikacji. Niektóre serwery wymagają osobnej autoryzacji Google, by Boty mogły czytać kalendarz. W tym trybie nie mogą tworzyć, zmieniać ani usuwać wydarzeń.
+
+**Na iPhonie i Androidzie:** otwórz terminarz automatyzacji w **Obszary**, w widokach **Miesiąc** i **Dzień**. Stuknij automatyzację, aby zobaczyć, kiedy się powtarza, włączyć ją lub wstrzymać i otworzyć jej rozmowę. Telefony pokazują tylko automatyzacje.
 
 <Note>
-  Dla rutyn, które muszą działać nawet przy zamkniętym laptopie, uruchamiaj Bota na VPS Linux lub w Boxie. Jednorazowe sprawdzenia planowane przez samego Bota opisuje sekcja [Loopy](/pl/bots/loops).
+  Dla rutyn, które muszą działać nawet przy zamkniętym laptopie, uruchamiaj Bota na stale włączonym komputerze albo w Boxie. Zobacz [Komputery](/pl/bots/computers). Jednorazowe sprawdzenia planowane przez samego Bota opisuje [Loopy](/pl/bots/loops).
 </Note>
 
 ## Utwórz automatyzację w kalendarzu
@@ -49,6 +58,49 @@ Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** (widok mie
 - W widoku **Miesiąc** kliknięcie dnia otwiera ten dzień.
 - Formularz pokazuje tylko Twoje rozmowy i służy tylko do harmonogramów. W sprawie webhooka lub zdarzenia z konta poproś Bota na czacie.
 - Każdy zespół ma limit aktywnych automatyzacji. Po jego osiągnięciu wstrzymaj lub usuń jedną z nich.
+
+## Edytuj automatyzację
+
+**Gdzie działa:** komputer. Edytować może tylko właściciel automatyzacji.
+
+1. Otwórz automatyzację w panelu bocznym rozmowy, w **Edytuj Bot → Zaawansowane** albo w szczegółach kalendarza.
+2. Kliknij **Edytuj**.
+3. Zmień nazwę, instrukcje, datę wygaśnięcia albo, dla automatyzacji z harmonogramem, harmonogram i strefę czasową.
+4. Kliknij **Zapisz zmiany**.
+
+Zapisanie nie włącza ani nie wyłącza automatyzacji, a wcześniejsze uruchomienia zostają.
+
+**Limit czasu na uruchomienie** jest opcjonalny, od **30 sekund do 30 minut**. Zegar rusza, gdy Bot przyjmie uruchomienie, nie gdy czeka w kolejce. Po upływie czasu Bot się zatrzymuje, a uruchomienie liczy się jako błąd. Tego, co już zrobił, nie cofa się.
+
+## Utwórz automatyzację z webhookiem lub zdarzeniem z konta
+
+**Gdzie działa:** poproś w rozmowie z Botem, w dowolnej aplikacji.
+
+1. Powiedz Botowi, co ma go budzić i co ma zrobić. Na przykład: „Utwórz automatyzację z webhookiem, która podsumowuje każde nowe zamówienie”.
+2. Zapisz sekret. Jest pokazywany **tylko raz**. Jeśli go zgubisz, poproś o nowy.
+3. W drugiej usłudze ustaw adres automatyzacji i wysyłaj sekret w nagłówku `X-Webhook-Secret`.
+4. Sprawdź szkic i włącz automatyzację. Bot nie może jej włączyć za Ciebie.
+
+Dla zdarzenia z Gmaila lub Kalendarza Google najpierw podłącz swoje osobiste konto Google w [Mexerica Plugins](/pl/integrations/mexerica-plugins).
+
+## Sprawdź przed obudzeniem
+
+**Gdzie działa:** ustawiasz na komputerze, dla automatyzacji z harmonogramem. Domyślnie dostępne, ale administrator serwera może to wyłączyć.
+
+Automatyzacja najpierw patrzy na Twoje dane i budzi Bota tylko, gdy coś się zmieniło. Bez zmian nic nie rusza i nie zużywa się tokenów.
+
+1. W **Edytuj** otwórz sprawdzanie przed obudzeniem i wybierz odczyt z Twoich danych.
+2. Dodaj do **4 kroków**: nowe wiadomości w rozmowie, zmienione notatki albo zmienione zadanie.
+3. Wybierz, czy Bot budzi się, gdy pasuje którykolwiek krok, czy każdy.
+4. Zaznacz pole zgody i zapisz.
+5. Użyj testu sprawdzania, aby zobaczyć, co by się teraz stało. Test nigdy nie budzi Bota ani nie zużywa tokenów.
+
+- **Pierwsze sprawdzenie:** tylko zapisuje stan. Nie budzi Bota.
+- **Gdzie działa:** tylko w rozmowie, której nikt inny nie może czytać, nawet zewnętrzny kanał.
+- **Jeśli Bot jest zajęty:** ten termin jest pomijany, a następna zmiana obudzi Bota.
+- **Jeśli odczyt się nie uda:** Bot się nie budzi. Po **3 błędach z rzędu** automatyzacja jest wstrzymywana i dostajesz powiadomienie.
+- **Aby wyłączyć:** odznacz zgodę i zapisz. W tym stanie Bot też się nie budzi. Aby budzić go zawsze, wybierz **Brak**.
+- **Kto może zmieniać:** tylko Ty. Bot nigdy.
 
 ## Uruchom teraz
 
@@ -106,30 +158,6 @@ Na końcu tej samej listy widać do 5 ostatnich uruchomień, które pominęły j
 - **To, czego odmówisz**, się nie pojawia.
 - **Nie można powtórzyć tylko tego kroku:** **Uruchom teraz** powtarza całą pracę. Najpierw sprawdź, czy coś nie zostałoby wysłane lub zapisane dwa razy.
 
-## Gdy krok przepływu się nie powiedzie
-
-**Gdzie działa:** Desktop, w sekcji **Przepływy pracy** projektu, z aktualnym serwerem.
-
-Gdy Bot nie może dokończyć kroku, wykonanie czeka na Ciebie i zachowuje to, co już gotowe. Pokazuje powód, a Ty wybierasz, co dalej:
-
-- **Spróbuj ponownie:** ten sam Bot zaczyna krok od nowa. Możesz dodać wskazówkę, na przykład żeby zrobił tylko pierwszą część. Pole pojawia się tylko wtedy, gdy możesz pisać do tego Bota. Jeśli krok coś wysyła lub publikuje, najpierw sprawdź, czy już to zrobił.
-- **Przekaż innemu Botowi:** inny z Twoich Botów wykonuje tylko ten krok.
-- **Sprawdzone, kontynuuj:** krok liczy się jako wykonany i zaczyna się następny.
-- **Pomiń ten krok:** następny krok dostaje informację, że ten nie ma wyniku.
-- **Anuluj wykonanie:** kończy wykonanie.
-
-Wybrać może każdy, kto widzi projekt, oprócz osób, które mogą tylko przeglądać. Gdy przepływ naprawia automatyzację, wybiera tylko jej właściciel. Bot nigdy nie wybiera.
-
-**Jeśli osoba, która utworzyła przepływ, straci dostęp do projektu** lub wyjmie z niego rozmowę z Botem, przepływ się zatrzymuje: otwarte wykonanie czeka przy następnym kroku Bota, a nowe się nie zaczyna. Usunięcie projektu anuluje jego otwarte wykonania.
-
-### Przekaż innemu Botowi
-
-- **Który Bot:** tylko Twoja własna rozmowa z Botem w tym samym projekcie. Następne kroki wracają do Bota przepływu.
-- **Co dostaje:** instrukcje kroku, które widzisz przed potwierdzeniem, dane podane na początku, ostatni wynik i Twoją wskazówkę. Nie czyta drugiej rozmowy.
-- **Kto to czyta:** odpowiedź Bota czytają wszyscy, którzy widzą projekt. Tylko Ty widzisz, w której rozmowie jest krok.
-- **Jeśli przepływ napisał ktoś inny:** Twój Bot nie może w tym kroku używać Twojego Chrome.
-- **Jeśli stracisz dostęp do projektu:** Twój Bot nie zostanie wywołany, krok się nie powiedzie i ktoś inny wybierze, co dalej.
-
 ## Zatrzymaj się i zapytaj przed działaniem
 
 **Gdzie działa:** punkty wpisujesz na Desktop, z aktualnym serwerem. Odpowiedzieć możesz na Desktop, iPhonie i Androidzie.
@@ -146,3 +174,15 @@ W **Edytuj** w automatyzacji użyj pola **Zatrzymaj się i zapytaj mnie przed…
 - **Jeśli pytanie zmieni się, gdy je czytasz:** odpowiedź na starą wersję nie zostanie przyjęta. Przeczytaj nowe pytanie i odpowiedz ponownie.
 - **Kto zmienia listę:** tylko Ty. Bot może dodać punkt do szkicu, który sam utworzył, ale nigdy żadnego nie zmienia ani nie usuwa.
 - **Od kiedy obowiązuje:** zmiany działają od następnego uruchomienia. Automatyzacje, które tylko publikują na kanale, nie mają tego pola.
+
+## Automatyzacje na wstrzymanym Boxie
+
+Jeśli rozmowa działa na wynajętym, wstrzymanym Boxie, serwer budzi Box około 2 minuty przed ustaloną porą. Automatyzacje ze sprawdzaniem nie budzą Boxa wcześniej, bo uruchomienie może zostać pominięte. Twój własny komputer nigdy nie jest budzony: uruchomienie czeka, aż wróci.
+
+Po uruchomieniu darmowy Box wstrzymuje się po 30 minutach bez użycia. Box w planie działa, dopóki ktoś go nie wstrzyma.
+
+## Zobacz też
+
+- [Przepływy pracy](/pl/bots/workflows): kroki z zatwierdzeniem przez człowieka i naprawa zatrzymanej automatyzacji.
+- [Loopy](/pl/bots/loops): Bot sam wraca do sprawy.
+- [Jednorazowe sprawdzenia](/pl/bots/one-time-checks): zajrzenie pod adres internetowy raz, bez AI.

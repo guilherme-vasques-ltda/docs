@@ -6,20 +6,22 @@ description: "Conserva i segreti cifrati sui tuoi dispositivi, condividi le voci
 
 Il **Vault** custodisce i tuoi segreti — token, chiavi API, password — cifrati sui tuoi dispositivi. Il server salva solo dati cifrati e non può mai aprire una voce. I Bot usano un elemento per nome e il valore viene mascherato come `[vault:NAME]` quando l'IA lo usa.
 
-Il Vault si trova in **Impostazioni → Vault**.
+Il Vault si trova in **Impostazioni → Privacy e sicurezza → Vault**. Funziona anche su iPhone e Android, e ogni dispositivo entra nel Vault separatamente.
+
+I nomi delle voci non sono cifrati. Non scriverci niente di segreto.
 
 ## Aggiungi un dispositivo
 
-1. Apri **Impostazioni → Vault** sul computer.
+1. Apri **Impostazioni → Privacy e sicurezza → Vault** sul computer.
 2. Fai clic su **Aggiungi questo computer**.
-3. Il primo dispositivo nel Vault è considerato attendibile appena lo aggiungi. I dispositivi successivi aspettano approvazione: apri il Vault su un dispositivo già autorizzato, controlla che entrambi mostrino lo stesso codice e approva.
+3. Il primo dispositivo nel Vault è considerato attendibile appena lo aggiungi. I dispositivi successivi aspettano approvazione: apri il Vault su un dispositivo già autorizzato, controlla che entrambi mostrino lo stesso codice e approva. Quando l'app ti chiede di confermare un dispositivo, confronta i codici e fai clic su **Conferma → Coincidono**.
 4. Quando rimuovi un dispositivo, gli altri smettono di fidarsi di lui alla successiva apertura del Vault. Se è stato perso o rubato, chiudi anche le sue sessioni in **Dispositivi collegati**.
 
 ## Password del Vault
 
-In **Impostazioni → Vault** puoi creare una **password del Vault** per aprire il Vault su un nuovo dispositivo senza dipendere da un altro dispositivo già presente.
+In **Impostazioni → Privacy e sicurezza → Vault** puoi creare una **password del Vault** per aprire il Vault su un nuovo dispositivo senza dipendere da un altro dispositivo già presente.
 
-- Scegli una password che conosci solo tu, oppure usa una chiave generata (più sicura) e salvala in un gestore di password o su carta. Il server non vede mai la password né la chiave.
+- Scegli una password di almeno 12 caratteri che conosci solo tu, oppure fai clic su **Usa invece una chiave generata (più sicura)** e salvala in un gestore di password o su carta. Il server non vede mai la password né la chiave.
 - Su un nuovo dispositivo, digita la password del Vault per aprirlo.
 - Puoi cambiare la password. Se qualcuno potrebbe aver visto la vecchia password, cambiala e rimuovi ogni dispositivo che non riconosci.
 
@@ -28,7 +30,11 @@ In **Impostazioni → Vault** puoi creare una **password del Vault** per aprire 
 In **Voci**, dai al segreto un nome e un valore e scegli con chi condividerlo.
 
 - Il valore viene cifrato su questo computer prima di lasciarlo.
+- Ogni valore può essere di massimo 64 KiB.
 - Salvare una voce con lo stesso nome ne sostituisce il valore.
+- Almeno un tuo dispositivo personale deve poter ancora leggere la voce.
+- Chiunque possa usare un computer con cui condividi può leggere la voce.
+- Togliere l'accesso non cancella una copia già letta dal dispositivo. Cambia il segreto dove è stato emesso e salva il nuovo valore.
 - Nell'elenco usa **Mostra** e **Nascondi** per controllare un valore.
 - Su un Mac, il Mac ti chiede di confermare che sei tu (Touch ID, Apple Watch o la password del Mac) prima di mostrare o copiare un valore, o di condividere una voce con un dispositivo in più. Una conferma vale 5 minuti e finisce quando lo schermo si blocca o chiudi l'app. Se annulli, non viene mostrato nulla. Togliere un accesso non chiede mai conferma. Sugli altri computer, il Vault funziona come prima.
 - **Elimina** rimuove la voce da ogni dispositivo e non può essere annullato.
@@ -37,23 +43,39 @@ In **Voci**, dai al segreto un nome e un valore e scegli con chi condividerlo.
 ## Usarlo con Bot e motori
 
 - I Bot devono avere accesso alla voce sul computer su cui girano.
-- Il motore Claude Code può essere autenticato con un token del Vault: il motore legge la voce dal Vault ogni volta che si avvia. Usa **Aggiungi al Vault…** per salvare il token e poi sceglilo nel selettore.
+- Il motore Claude Code può accedere con un codice di accesso del Vault: il motore legge la voce ogni volta che si avvia. Prima usa **Aggiungi al Vault…** per mettere il computer nel Vault e condividere la voce con lui. Poi, quando accedi al motore, scegli **Usa un codice di accesso dal Vault**.
 - L'IA richiama il valore per nome; l'output degli strumenti mostra `[vault:NAME]` al posto del segreto.
 
 ## Dalla CLI
 
 ```bash
 mexerica vault enroll                  # aggiunge il computer al Vault
-mexerica vault devices                 # elenca i dispositivi
+mexerica vault devices                 # elenca i dispositivi e i loro codici
+mexerica vault approve DEVICE          # approva un dispositivo in attesa
+mexerica vault confirm DEVICE          # si fida di un dispositivo già approvato
+mexerica vault remove-device DEVICE    # rimuove un dispositivo
+mexerica vault password --help         # mostra i comandi della password del Vault
 mexerica vault list                    # elenca le voci
-mexerica vault set                    # salva un valore letto dallo standard input
+mexerica vault set NAME                # salva un valore letto dallo standard input
 mexerica vault get NAME                # mostra una voce
 mexerica vault rm NAME                 # elimina una voce
+mexerica vault restart                 # ricomincia con un Vault nuovo e vuoto
 ```
 
 ## Se perdi i tuoi dispositivi
 
 Se un dispositivo è uscito dal Vault, le voci precedenti restano salvate ma non si aprono più su di esso: aggiungilo di nuovo per usare il Vault lì.
+
+### Ricominciare il Vault
+
+Se non restano né dispositivi né password, puoi iniziare un Vault nuovo e vuoto.
+
+1. Apri il Vault e fai clic su **Ricomincia il Vault**.
+2. Leggi l'avviso. **Esci da tutte le altre sessioni di questo account** chiude le altre sessioni.
+3. Conferma di aver capito e fai clic su **Continua**.
+4. Conferma la tua identità accedendo di nuovo all'account.
+
+Le voci precedenti restano salvate, ma nessun dispositivo può più aprirle. I computer e i Box che leggono il Vault perdono l'accesso e condividi di nuovo ciò che ti serve.
 
 <Warning>
   Senza alcun dispositivo nel Vault e senza la password del Vault, le vecchie voci non possono essere recuperate. Conserva la password o la chiave generata in un luogo sicuro.

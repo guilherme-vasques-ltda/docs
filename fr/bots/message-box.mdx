@@ -1,0 +1,115 @@
+---
+title: "Zone de saisie et commandes"
+sidebarTitle: "Zone de saisie"
+description: "Ce que fait chaque bouton de la zone de saisie de Desktop, les commandes / et les mentions @."
+---
+
+La zone de saisie est l’endroit où vous écrivez à un Bot, à un groupe ou à un Travail. Cette page explique chacun de ses boutons et raccourcis.
+
+**Où ça marche :** Desktop (Mac, Windows et Linux). Certains boutons n’apparaissent que dans certaines conversations, car ils dépendent de l’IA, du serveur ou du fait que vous soyez le propriétaire.
+
+## Commandes avec /
+
+Tapez `/` au début d’un message pour ouvrir la liste. Utilisez les flèches et **Enter** pour choisir, ou **Esc** pour la fermer.
+
+| Commande | Ce qu’elle fait |
+| :--- | :--- |
+| `/new` | Ouvre un **New job**. |
+| `/fork` | Crée une copie de la conversation pour essayer une autre piste. L’original ne change pas. Seulement dans une conversation déjà commencée. |
+| `/mapa` | Ouvre **Architecture** pour créer une carte de processus. `/map` et `/arquitetura` fonctionnent aussi. |
+| `/tela` | Ouvre **Designs** pour créer des écrans cliquables. `/screen` et `/design` fonctionnent aussi. |
+| `/memories` | Ouvre les **Mémoires** de votre équipe. |
+| `/model` | Ouvre le choix du modèle, quand la conversation permet d’en changer. |
+| `/auto-compact` | Ouvre les **Résumés automatiques de la conversation**, pour régler le moment où une longue conversation est résumée. Seulement dans une conversation déjà commencée. |
+| `/sidechat` | Dans votre chat avec un Bot, envoie un travail vers un nouveau [sujet](/fr/bots/topics) de ce Bot. Tapez la commande en entier : elle n’est pas dans la liste. |
+
+La liste montre aussi :
+
+- **Les commandes propres à l’IA :** celles de Claude Code, Codex ou d’un autre moteur. En choisir une ne fait que l’écrire dans la zone ; elle s’exécute à l’envoi. Les plus utilisées viennent en premier.
+- **Les prompts des serveurs MCP :** ceux que proposent les serveurs connectés à la conversation.
+
+## Mentions avec @
+
+Tapez `@` puis une partie du nom. Choisissez dans la liste : un texte seulement tapé ne mentionne personne.
+
+- Des **Personnes**, des **Bots et travaux** et des **Ordinateurs** de l’équipe.
+- Des **Livrables**, dans les conversations d’un projet. Voir [Citer un livrable](/fr/areas/deliverables).
+- Des **Modèles :** le Bot utilise le modèle choisi pour les travaux annexes de cette demande. Le modèle de la conversation reste le même. Si le modèle n’est pas autorisé, le Bot suit le guide habituel et vous le signale. Pour retirer les modèles de la liste, désactivez **Suggérer des modèles avec @** dans **Paramètres → Apparence**.
+
+Vous pouvez taper un prénom, un nom de famille ou le nom complet, avec ou sans accents. **Esc** ferme la liste jusqu’au prochain `@`.
+
+## Le bouton + (Ajouter une pièce jointe)
+
+- **Joindre → Fichiers** ou **Dossier :** jusqu’à 100 Mo par fichier et 500 Mo par envoi, selon la valeur par défaut du serveur. Un dossier, ou plus de 20 fichiers, part sous forme d’un seul `.zip`. Vous pouvez aussi glisser des fichiers dans la conversation ou coller une image.
+- **Analyser une image :** envoie une image PNG, JPEG ou WebP et vos instructions à un fournisseur d’IA que vous avez connecté avec une clé. Vous relisez le texte et choisissez **Ajouter au brouillon**. Le fournisseur peut vous facturer.
+- **Créer ou modifier des images :** ouvre le studio d’images. Voir [Création d’images](/fr/integrations/image-creation).
+- **Demander à Meta à propos d’un PDF :** demande une clé Meta réservée aux documents et un test avec un PDF fictif. Avant chaque envoi, l’écran indique qui paie et le coût maximal. Le PDF entier part chez Meta. La réponse s’affiche uniquement dans cette fenêtre et n’est pas enregistrée dans l’historique.
+- **Rechercher sur le web :** apparaît dans votre chat privé avec un Bot qui utilise votre clé d’API Anthropic. Voir [ci-dessous](#rechercher-sur-le-web).
+- **Citer une page Wiki :** choisissez une page publiée, sélectionnez le passage et cliquez sur **Ajouter au brouillon**. L’option apparaît quand l’équipe utilise Drive.
+- **Session Claude Code** ou **Session Codex :** joint une conversation que vous avez eue dans le programme installé sur cet ordinateur. Dans une nouvelle conversation, le nom devient **Continue a Claude Code conversation** (ou **Codex**), et vous reprenez là où elle s’était arrêtée.
+
+<Tip>
+Pour envoyer une capture d’écran, utilisez le raccourci de votre système et collez-la dans la zone. Mexerica n’a pas de raccourci de capture à lui.
+</Tip>
+
+### Rechercher sur le web
+
+1. Cliquez sur **+ → Rechercher sur le web**.
+2. Remplissez **Que rechercher** et le **Plafond de coût (USD)**. N’y mettez aucune donnée privée.
+3. Cliquez sur **Vérifier le coût** et regardez qui paie et la **Réservation prévue**. C’est un montant mis de côté, pas une facture.
+4. Cliquez sur **Confirmer la recherche**. Rien n’est envoyé avant.
+
+Seul le texte de la recherche quitte Mexerica ; l’historique de la conversation, non. Chaque confirmation permet une seule tentative. La recherche ne s’exécute pas si le coût prévu dépasse votre limite, celle de l’équipe ou celle du serveur. Un abonnement Claude ne fonctionne pas ici : il faut une clé d’API.
+
+## Les autres boutons
+
+- **Modèle et effort :** change l’IA de la conversation et la quantité de réflexion. Si le nouveau modèle n’a pas le niveau d’effort enregistré, Mexerica prend le plus proche.
+- **Utilisation restante :** montre ce qu’il reste de votre abonnement d’IA, quand le fournisseur l’indique.
+- **Mode d’autorisation :** en **Mode automatique**, les commandes risquées demandent votre accord. En **Accès complet**, le Bot agit sans demander, sauf pour les commandes dangereuses, qui exigent toujours un accord. Voir [Approbation des actions](/fr/security/action-approval).
+- **Copier le lien de la demande :** apparaît quand la zone contient du texte. Voir [ci-dessous](#lien-de-demande-prêt-à-envoyer).
+- **Anneau d’utilisation :** montre la part utilisée de l’espace de la conversation. Voir [Utilisation détaillée de la conversation](/fr/bots/sessions-and-tasks).
+- **Saisie vocale :** dicte le message. Voir [Voix](/fr/apps/voice).
+- **Plus d’actions (⋯) :** dans une fenêtre étroite, contient les boutons qui ne tenaient pas.
+
+## Envoyer, attendre ou arrêter
+
+Pendant que le Bot répond, vous pouvez continuer à écrire. Ouvrez les **Options d’envoi**, la flèche à côté du bouton d’envoi :
+
+- **Envoyer maintenant :** le message entre dans la réponse en cours et peut interrompre l’outil utilisé.
+- **Mettre en file après ce tour :** le message attend la fin de la réponse. Les messages en attente restent au-dessus de la zone, où vous pouvez changer leur ordre ou utiliser **Reprendre** pour en ramener un dans la zone.
+
+**Arrêter** interrompt la réponse. Ce qui a déjà été fait reste fait.
+
+Si l’ordinateur du Bot est éteint, choisissez **Attendre jusqu’à 24 heures** et le message partira à son retour. Si c’est votre propre connexion Internet qui est coupée, voir [Envoyer hors ligne](/fr/bots/send-offline).
+
+## Raccourcis de la zone de saisie
+
+| Action | Mac | Windows et Linux |
+| :--- | :--- | :--- |
+| Envoyer | Enter | Enter |
+| Nouvelle ligne | Shift+Enter | Shift+Enter |
+| Envoyer maintenant, pendant une réponse | ⌘+Enter | Ctrl+Enter |
+| Envoyer et passer à l’élément en attente suivant | ⌘+Option+Enter | Ctrl+Alt+Enter |
+| Reprendre un message envoyé (zone vide) | ↑ et ↓ | ↑ et ↓ |
+| Choisir l’effort | Ctrl+Shift+M | Ctrl+Shift+M |
+| Baisser ou augmenter l’effort | Ctrl+Shift+, et Ctrl+Shift+. | Alt+Shift+, et Alt+Shift+. |
+| Saisie vocale | ⌘+Shift+U | Ctrl+Shift+U |
+| Arrêter la réponse | Esc | Esc |
+
+- **Entrée pour aller à la ligne :** activez **Entrée commence une nouvelle ligne** dans **Paramètres → Apparence**. Vous envoyez alors avec ⌘+Enter ou Ctrl+Enter, et **Envoyer maintenant** se trouve uniquement dans le menu d’envoi. Ce choix vaut pour cet appareil seulement. L’iPhone, l’iPad, Android (avec un clavier physique) et l’extension Chrome ont la même option.
+- **Désactiver les raccourcis d’effort :** ouvrez la liste des raccourcis (**⌘/** ou **Ctrl+/**) et utilisez l’interrupteur **Raccourcis d’effort** en bas.
+
+## Ce que vous collez
+
+- **Un long texte :** à partir de 2 000 caractères ou 30 lignes, il devient une pastille dans la zone. Le Bot reçoit tout le texte.
+- **Une clé ou un mot de passe :** l’application indique **Ceci ressemble à une clé ou à un mot de passe** et propose **Enregistrer dans le Coffre**. Le message cite alors son nom au lieu d’afficher la valeur. Le [Vault](/fr/areas/vault) doit être activé pour cet ordinateur.
+
+## Lien de demande prêt à envoyer
+
+Un lien de demande transmet un texte tout prêt à quelqu’un d’autre, ou à vous-même pour plus tard.
+
+1. Rédigez la demande et cliquez sur **Copier le lien de la demande**. Le bouton se trouve aussi sur les travaux d’un projet et sur la page d’une pull request.
+2. Envoyez le lien. La personne qui l’ouvre voit le texte dans le brouillon d’un nouveau travail.
+3. Elle le vérifie et l’envoie. Rien n’est envoyé ni exécuté tout seul.
+
+S’il y a déjà un brouillon, l’application demande s’il faut ajouter le texte, le remplacer ou annuler. Pour désactiver cette fonction, allez dans **Paramètres → Apparence → Liens de demande prêts**.

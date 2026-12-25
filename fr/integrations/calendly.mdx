@@ -1,0 +1,89 @@
+---
+title: "Calendly"
+sidebarTitle: "Calendly"
+description: "Connectez votre Calendly avec une clé personnelle, voyez vos rendez-vous dans Mexerica et choisissez ce que chaque Bot peut faire."
+---
+
+Mexerica se connecte directement à **votre** Calendly. Vous voyez vos rendez-vous, recevez un avis quand quelqu’un réserve, annule ou déplace, et choisissez, Bot par Bot, qui peut utiliser le compte et pour quoi.
+
+<Info>
+  Calendly se trouve dans **Connecteurs → Agendas → Calendly**. Il est activé par défaut ; l’administrateur du serveur peut le désactiver.
+</Info>
+
+## Comment obtenir votre clé Calendly
+
+La connexion utilise une **Clé personnelle** : un code que Calendly crée pour vous (Calendly l’appelle *personal access token*). Vous la créez une fois et la collez dans Mexerica.
+
+<Steps>
+  <Step title="Ouvrez la page des clés de Calendly">
+    Dans Mexerica, cliquez sur **Ouvrir Calendly** sur la page Calendly. Ou connectez-vous à Calendly et allez dans **Integrations › API and webhooks**.
+  </Step>
+  <Step title="Créez une nouvelle clé">
+    Sous **Personal access tokens**, générez une nouvelle clé et donnez-lui un nom que vous reconnaîtrez, comme « Mexerica ».
+  </Step>
+  <Step title="Cochez les autorisations">
+    Cochez les autorisations que liste la page de Mexerica :
+
+    | Ce que fait Mexerica | Nom dans Calendly |
+    | --- | --- |
+    | Voir votre compte | `users:read` |
+    | Voir vos types d’événements et créneaux libres | `event_types:read` |
+    | Voir vos rendez-vous | `scheduled_events:read` |
+    | Réserver et annuler des rendez-vous | `scheduled_events:write` |
+    | Créer des liens à usage unique | `scheduling_links:write` |
+    | Vous prévenir quand quelqu’un réserve ou annule | `webhooks:write` |
+
+    S’il en manque une, Mexerica se connecte quand même. La carte du compte indique ce que Mexerica ne peut pas faire sans elle et affiche **Ouvrir Calendly** : créez une nouvelle clé avec tout coché et cliquez sur **Coller une nouvelle clé**.
+  </Step>
+  <Step title="Copiez la clé">
+    Calendly n’affiche la clé **qu’une seule fois**. Copiez-la tout de suite.
+  </Step>
+  <Step title="Collez-la dans Mexerica">
+    Revenez à Mexerica, collez la clé et cliquez sur **Connecter**. Mexerica vérifie la clé auprès de Calendly avant d’afficher le compte.
+  </Step>
+</Steps>
+
+<Warning>
+  Traitez la clé comme un mot de passe : ne l’envoyez pas dans un message et ne la collez nulle part ailleurs. Mexerica la stocke chiffrée sur le serveur et ne la réaffiche jamais ; l’écran n’en montre que les 4 derniers caractères. Les Bots ne la reçoivent jamais.
+</Warning>
+
+## Comptes et Bots
+
+- Vous pouvez connecter jusqu’à **10 comptes Calendly**, chacun avec le nom de votre choix (« Calendly », « Calendly 2 »).
+- Chaque compte démarre avec **aucun Bot autorisé**. Chaque Bot affiche **Peut utiliser** ou **Ne peut pas utiliser**. Quand vous autorisez un Bot, vous choisissez :
+  - **Lecture** : il consulte seulement (il voit vos rendez-vous, les invités et les créneaux libres).
+  - **Personnalisé** : vous cochez les actions. **Créer** réserve des rendez-vous et crée des liens à usage unique ; **Modifier** déplace des rendez-vous et marque les absents ; **Supprimer** annule des rendez-vous.
+  - **Tout** : autorise toutes les actions, y compris les nouvelles.
+
+  **Personnalisé** et **Tout** demandent toujours confirmation.
+- Un Bot autorisé utilise Calendly dans n’importe laquelle de vos conversations et automatisations, uniquement avec ce que vous avez coché.
+- Si la clé appartient à un administrateur d’organisation Calendly, Mexerica n’utilise quand même que **votre** agenda.
+
+## Ce que le Bot fait sur votre Calendly
+
+- **Réserver** (avec Créer) : le Bot réserve un rendez-vous sur un créneau libre d’un de vos types d’événements, pour l’invité que vous indiquez. Calendly envoie l’invitation à l’invité, et le Bot vous dit ce qu’il a réservé, avec qui et quand.
+- **Déplacer** (avec Modifier) : quand vous avez déjà choisi le nouvel horaire, le Bot le réserve puis annule l’ancien. L’invité reçoit un e-mail d’annulation et une nouvelle invitation. Pour le laisser choisir l’horaire, demandez au Bot de lui envoyer son lien de report.
+- **Marquer une absence** (avec Modifier) : le Bot marque, ou démarque, un invité qui ne s’est pas présenté.
+- **Annuler** (avec Supprimer) : le Bot annule le rendez-vous pour tous les invités, avec la raison que vous donnez. Calendly envoie un e-mail aux invités, et c’est irréversible.
+- **Partager** : le Bot envoie votre lien de réservation, un lien à usage unique ou un lien de report dans la conversation ou là où vous le demandez.
+
+<Note>
+  Avec le forfait gratuit de Calendly, le Bot peut réserver jusqu’à **5 rendez-vous par jour** et par compte. Au-delà, rien n’est réservé et le Bot propose un lien à usage unique.
+</Note>
+
+## Avis de réservation
+
+Quand quelqu’un réserve, annule ou déplace un rendez-vous sur votre Calendly, votre téléphone et votre ordinateur reçoivent un avis avec le prénom de l’invité, le rendez-vous et son heure. Un déplacement donne un seul avis avec l’ancien et le nouvel horaire.
+
+- Chaque compte a trois options, toutes activées au départ : **Nouveaux rendez-vous**, **Annulations** et **Rendez-vous déplacés**.
+- Les annulations que vous faites vous-même ne vous sont pas signalées.
+- Les avis demandent l’autorisation « Vous prévenir quand quelqu’un réserve ou annule » et un serveur que Calendly peut joindre. Si quelque chose bloque, la carte du compte explique quoi.
+
+## Remplacer ou supprimer la clé
+
+- Si Calendly n’accepte plus la clé, la carte affiche **Coller une nouvelle clé**. Créez-en une autre dans Calendly et collez-la au même endroit : le compte reste le même.
+- **Déconnecter** supprime aussitôt la clé dans Mexerica. Elle existe encore dans Calendly tant que vous ne l’y supprimez pas, sous **Integrations › API and webhooks**.
+
+## Autres façons d’utiliser Calendly
+
+Calendly est aussi dans les **Mexerica Plugins**. Seule la connexion de cette page affiche vos rendez-vous dans Mexerica et vous laisse choisir ce que chaque Bot peut faire.

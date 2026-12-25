@@ -1,53 +1,95 @@
 ---
 title: "WhatsApp par Bot"
 sidebarTitle: "WhatsApp"
-description: "Connectez un numéro WhatsApp dédié à un Bot avec des réglages prudents, validation avant envoi et limites de débit des réponses."
+description: "Connectez un numéro WhatsApp dédié à un Bot, avec des réglages prudents, une approbation avant envoi et des limites de rythme de réponse."
 ---
 
-Mexerica vous permet de connecter un numéro **WhatsApp** directement à un Bot précis via le pont WhatsApp (installé à la demande depuis **Plugins** sur Desktop ou hébergé sur le serveur).
+Mexerica permet de connecter un numéro **WhatsApp** directement à un Bot précis grâce au pont WhatsApp (installé à la demande depuis **Plugins** sur Desktop ou hébergé sur le serveur).
 
 <Warning>
-  Cette connexion utilise WhatsApp Web via un client non officiel — ce n'est **pas** un produit officiel de WhatsApp. WhatsApp peut limiter ou bloquer le numéro. Utilisez toujours un **numéro dédié** que vous pouvez vous permettre de perdre et lisez l'avis de risque avant l'association.
+  Cette connexion utilise WhatsApp Web via un client non officiel. Ce n’est **pas** un produit officiel WhatsApp. WhatsApp peut limiter ou bloquer le numéro. Utilisez toujours un **numéro dédié** que vous pouvez vous permettre de perdre et lisez l’avis de risque avant l’association.
 </Warning>
+
+<Info>
+  WhatsApp est **désactivé** par défaut sur le serveur. S’il n’apparaît ni dans **Plugins** ni dans les détails du Bot, demandez à la personne qui gère le serveur de l’activer. Seul le propriétaire du Bot voit et modifie cette partie.
+</Info>
+
+## Avant de commencer
+
+- un numéro réservé au Bot, avec WhatsApp ouvert sur un téléphone ;
+- un ordinateur avec Mexerica Desktop ouvert, où tourne le Bot ;
+- une IA **Claude Code** choisie pour le Bot.
+
+## Connecter le numéro
+
+<Steps>
+  <Step title="Installez-le">
+    Sur Desktop, ouvrez **Plugins**, trouvez **WhatsApp** et cliquez sur **Installer**.
+  </Step>
+  <Step title="Ouvrez le WhatsApp du Bot">
+    Allez dans **Détails du Bot → WhatsApp**. Lisez l’avis de risque et cliquez sur **J’ai compris, continuer**.
+  </Step>
+  <Step title="Associez le téléphone">
+    Cliquez sur **Associer avec un code QR**. Sur le téléphone, ouvrez WhatsApp, allez dans **Linked devices → Link a device** et scannez le code. Vous pouvez aussi associer avec un code : tapez le numéro avec l’indicatif du pays et utilisez **Link with phone number** sur le téléphone.
+  </Step>
+  <Step title="Indiquez qui réveille le Bot">
+    Sous **Contacts**, activez **Réveille le bot** pour les bonnes personnes. Les messages des personnes non marquées ne réveillent pas le Bot.
+  </Step>
+  <Step title="Choisissez ce qu’il peut faire">
+    Sous **Paramètres**, regardez les réglages par défaut ci-dessous. Le Bot commence en lecture seule.
+  </Step>
+</Steps>
+
+Dans l’espace WhatsApp, vous voyez aussi les conversations, avec recherche et filtres, et les médias reçus.
 
 ## Où tourne la connexion
 
-- **Sur l'ordinateur du Bot (par défaut sur Desktop) :** installée depuis la page **Plugins** de Desktop. La session WhatsApp et la boîte de réception restent **locales et chiffrées** sur votre ordinateur ; le serveur ne reçoit que de légères notifications de réveil avec un identifiant de discussion anonymisé. Quand une photo, un audio ou un fichier arrive, il reçoit aussi son type, sa durée et sa taille.
-- **Sur le serveur :** la connexion fonctionne à côté du serveur, qui stocke la session chiffrée au repos.
+- **Sur l’ordinateur du Bot (par défaut sur Desktop) :** installé depuis la page **Plugins** de Desktop. La session WhatsApp et la boîte de réception restent **locales et scellées** sur votre ordinateur ; le serveur ne reçoit que des avis de réveil minimaux avec un identifiant de discussion anonymisé. Quand une photo, un audio ou un fichier arrive, il reçoit aussi son type, sa durée et sa taille.
+- **Sur le serveur :** uniquement dans les installations auto-hébergées qui ont choisi ce mode. Le serveur stocke la session chiffrée.
 
-## Association et réglages prudents
+Si l’ordinateur du Bot est éteint, WhatsApp est en pause. Les messages continuent d’arriver sur le téléphone, et le Bot les relit quand l’ordinateur est rallumé.
 
-Associez le numéro par **code QR** ou **code d'association**. Chaque Bot connecté démarre avec des réglages prudents :
+## Réglages prudents par défaut
 
-- **Quand le Bot se réveille :** **Seulement quand on le lui demande dans le chat** (par défaut), **À chaque nouveau message** ou **À intervalle fixe** (15 à 1 440 min, par défaut 60 min).
-- **Ce que le Bot peut faire :** **Lire uniquement** (par défaut), **Répondre dans les discussions directes** ou **Répondre dans les discussions directes et les groupes**.
-- **Envoi :** **Demander avant d'envoyer** (par défaut, en attendant votre OK dans la Boîte de réception) ou **Envoyer tout seul**.
-- **Conservation de la boîte de réception :** 7, **30 (par défaut)** ou 90 jours. Les anciens messages importés depuis le téléphone ne sont visibles par le Bot que si vous activez la lecture de l'historique.
-- **Transcription audio et vidéo :** lorsqu'elle est activée, les audios et vidéos reçus sont transcrits et enregistrés chiffrés à côté du message.
+Tout Bot connecté démarre avec des réglages prudents :
 
-## Limites d'envoi des réponses
+- **Quand le bot se réveille :** **Seulement quand on le demande dans le chat** (par défaut), **À chaque nouveau message** ou **À intervalle fixe** (de 15 à 1 440 min, 60 min par défaut).
+- **Ce que le bot peut faire :** **Lire uniquement** (par défaut), **Répondre dans les discussions individuelles** ou **Répondre dans les discussions individuelles et les groupes**.
+- **Envoi :** **Demander avant d’envoyer** (par défaut, en attendant votre accord dans la Boîte de réception) ou **Envoyer tout seul**.
+- **Rétention :** 7, 30 ou 90 jours. Sur l’ordinateur du Bot, elle commence à **Pas encore choisi**, et rien n’est supprimé en raison de son ancienneté tant que vous n’avez pas choisi. Sur le serveur, la valeur par défaut est de 30 jours.
+- **Anciens messages :** le Bot lit ce qui vient du téléphone seulement si vous activez **Laisser le bot lire les anciens messages**.
+- **Transcription audio et vidéo :** quand elle est activée, les audios et vidéos reçus sont transcrits et stockés scellés avec le message.
 
-Pour garder des échanges naturels et éviter tout blocage, Mexerica applique des limites de rythme configurables :
+## Limites des réponses sortantes
 
-- **Délai après le dernier message du contact :** 0–600 s (**par défaut : 20 s**).
-- **Messages par minute glissante :** 1–20 (**par défaut : 3**).
-- **Pause entre deux réponses dans la même discussion :** 0–3 600 s (**par défaut : 30 s**).
-- **Pause entre deux réponses toutes discussions confondues :** 0–600 s (**par défaut : 10 s**).
+Pour que la messagerie reste naturelle et éviter le bridage, Mexerica applique des limites de rythme configurables :
+
+- **Délai après le dernier message du contact :** de 0 à 600 s (**par défaut : 20 s**).
+- **Messages par minute glissante :** de 1 à 20 (**par défaut : 3**).
+- **Intervalle entre les réponses à la même discussion :** de 0 à 3 600 s (**par défaut : 30 s**).
+- **Intervalle entre les réponses à toute discussion :** de 0 à 600 s (**par défaut : 10 s**).
 
 ## Photos, audios et fichiers
 
-**Où ça marche :** quand WhatsApp tourne sur l'ordinateur du Bot (Mac, Windows ou Linux), via Desktop ou la CLI, avec un serveur à jour. La transcription et l'envoi de fichiers demandent la dernière version de WhatsApp : sur Desktop, mettez-la à jour dans **Plugins**.
+**Où ça marche :** quand WhatsApp tourne sur l’ordinateur du Bot (Mac, Windows ou Linux), via Desktop ou la CLI, avec un serveur à jour. La transcription et l’envoi de fichiers demandent la version la plus récente de WhatsApp : sur Desktop, mettez-la à jour dans **Plugins**.
 
-- **Recevoir :** photos, vidéos, audios et documents vont dans les **Fichiers** du Bot si le stockage est activé sur le serveur.
-- **Transcrire :** avec la transcription activée, le texte des audios et vidéos reste sur l'ordinateur du Bot et s'affiche tant que celui-ci est allumé. Si l'ordinateur reste éteint plus d'une heure après l'arrivée de l'audio, la transcription échoue.
-- **Envoyer :** dans votre chat avec le Bot, demandez-lui d'envoyer à un contact marqué une photo, une vidéo, un audio ou un document de ses **Fichiers**. Les mêmes permissions, la même approbation et le même rythme que pour le texte s'appliquent.
-- **Texte seulement :** le Bot ne répond que par du texte quand un message reçu le réveille et quand la connexion tourne sur le serveur.
+- **Recevoir :** les photos, vidéos, audios et documents vont dans les **Fichiers** du Bot si le serveur a le stockage activé.
+- **Transcrire :** avec la transcription activée, le texte des audios et vidéos reste sur l’ordinateur du Bot et s’affiche quand cet ordinateur est allumé. Si l’ordinateur est éteint plus d’une heure après l’arrivée de l’audio, la transcription échoue.
+- **Envoyer :** dans votre conversation avec le Bot, demandez-lui d’envoyer à un contact marqué une photo, une vidéo, un audio ou un document de ses **Fichiers**. Les mêmes permissions, approbation et rythme que pour le texte s’appliquent.
+- **Texte seulement :** le Bot répond uniquement par du texte quand un message entrant le réveille et quand la connexion tourne sur le serveur.
 
-## Mettre à jour WhatsApp sur l'ordinateur du Bot
+## Déconnecter
+
+1. Dans l’espace WhatsApp du Bot, déconnectez le numéro.
+2. Sur le téléphone, ouvrez **Linked devices** et retirez l’appareil.
+
+Retirer WhatsApp dans **Plugins** enlève seulement le programme de l’ordinateur. Le numéro reste associé et fonctionne de nouveau si vous le réinstallez.
+
+## Mettre à jour WhatsApp sur l’ordinateur du Bot
 
 - **Sur Desktop :** mettez-le à jour dans **Plugins**.
-- **Avec la CLI :** il se met à jour tout seul, à la prochaine connexion de WhatsApp. C'est activé par défaut et cela suit les mises à jour automatiques de la CLI : si elles sont désactivées, WhatsApp n'est pas mis à jour non plus.
-- **Si la nouvelle version ne s'ouvre pas :** la version actuelle continue de fonctionner et le terminal vous prévient.
-- **Votre numéro reste connecté :** pas besoin de scanner à nouveau le code QR.
+- **Avec la CLI :** il se met à jour tout seul, à la prochaine connexion de WhatsApp. C’est activé par défaut et suit les mises à jour automatiques de la CLI : si elles sont désactivées, WhatsApp n’est pas mis à jour non plus.
+- **Si la nouvelle version ne s’ouvre pas :** la version actuelle continue de fonctionner, et le terminal le signale.
+- **Votre numéro reste connecté :** inutile de scanner à nouveau le code QR.
 
-Si la connexion reste ouverte longtemps, redémarrez la CLI pour utiliser la nouvelle version.
+Si une connexion reste ouverte longtemps, redémarrez la CLI pour utiliser la nouvelle version.

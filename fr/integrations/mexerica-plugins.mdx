@@ -1,98 +1,94 @@
 ---
-title: "Connecteurs : Plugins Mexerica et MCP"
-sidebarTitle: "Connecteurs et Plugins Mexerica"
-description: "Connectez vos services via le catalogue Plugins Mexerica ou enregistrez vos propres serveurs MCP, avec un accès contrôlé Bot par Bot."
+title: "Connecteurs : Mexerica Plugins et MCP"
+sidebarTitle: "Connecteurs et Mexerica Plugins"
+description: "Connectez des services via le catalogue Mexerica Plugins ou enregistrez vos propres serveurs MCP, avec un accès contrôlé Bot par Bot."
 ---
 
-Pour permettre aux Bots d'utiliser les outils de l'entreprise sans disperser de clés API sur les ordinateurs de chacun, Mexerica regroupe les intégrations dans **Connecteurs**, avec deux voies : **Plugins Mexerica** et les serveurs **MCP** personnalisés. Ouvrez **Connecteurs** depuis la barre latérale ou les réglages de l'équipe.
+Pour que les Bots utilisent les outils de l’entreprise sans éparpiller des clés d’API sur les ordinateurs de tout le monde, Mexerica rassemble les intégrations dans **Connecteurs**, avec deux voies : les **Mexerica Plugins** et les serveurs **MCP** personnalisés. Ouvrez **Connecteurs** depuis la barre latérale.
 
-## Plugins Mexerica
+- Vous voulez savoir quoi connecter ? Voir la [liste des connecteurs](/fr/integrations/connector-catalog).
+- Vous voulez choisir ce que fait chaque Bot ? Voir les [permissions des Bots](/fr/integrations/bot-permissions).
+- Vous voulez prévenir un autre système ou être prévenu par lui ? Voir les [Webhooks](/fr/integrations/webhooks).
 
-Le catalogue **Plugins Mexerica** rassemble des connecteurs gérés pour les outils d'ingénierie, produit et opérations — comme **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, les fournisseurs cloud, les bases de données et les comptes **Google** (Gmail et Agenda).
+## Trouver un connecteur
+
+La page a trois onglets : **Tous**, **Connecté** et **Shared**. Cherchez par nom, filtrez par **Catégories** ou changez l’ordre sous **Trier**. **Gérer les connexions**, en haut, rassemble tout ce qui est déjà connecté.
+
+## Mexerica Plugins
+
+Le catalogue **Mexerica Plugins** rassemble des services que vous connectez avec votre propre compte, comme HubSpot, Airtable, Zoom, ClickUp et Stripe. Il apparaît quand le serveur le propose.
 
 ### Connecter un service
 
 <Steps>
-  <Step title="Ouvrir Connecteurs">
-    Choisissez la portée : l'équipe (la connexion est disponible pour les Bots que vous autorisez) ou votre espace personnel (vous seul l'utilisez).
+  <Step title="Ouvrez Connecteurs">
+    Cherchez le service et ouvrez sa page.
   </Step>
-  <Step title="Choisir le service et autoriser">
-    Connectez-vous avec le compte du service ou saisissez la clé API demandée. Le service affiche les autorisations accordées ; lisez-les avant de confirmer.
+  <Step title="Choisissez le service et autorisez">
+    Connectez-vous avec le compte du service. S’il utilise une clé, saisissez-la sur la page sécurisée qui s’ouvre, jamais dans la conversation. Lisez les permissions avant de confirmer. Vous avez 10 minutes pour terminer.
   </Step>
-  <Step title="Nommer la connexion">
-    Utilisez un nom court qui identifie le compte ou l'organisation, comme « Boutique Bling » ou « GitHub Entreprise ». Vous pouvez garder plusieurs connexions vers le même service, chacune avec son propre nom et ses propres droits.
+  <Step title="Nommez la connexion">
+    Utilisez un nom court qui identifie le compte ou l’organisation, comme « HubSpot ventes » ou « GitHub de l’entreprise ». Vous pouvez garder plus d’une connexion au même service, chacune avec son nom et ses autorisations.
   </Step>
-  <Step title="Autoriser des Bots">
-    Choisissez exactement quels Bots peuvent utiliser cette connexion. Un nouveau Bot démarre sans aucun accès.
+  <Step title="Autorisez des Bots">
+    Choisissez quels Bots peuvent utiliser cette connexion et ce que chacun peut faire. Un nouveau Bot démarre sans aucun accès.
   </Step>
 </Steps>
+
+Limites : jusqu’à 50 connexions par personne et 50 pour l’équipe, et jusqu’à 60 actions par minute.
+
+### Partager avec l’équipe
+
+Toute nouvelle connexion est seulement à vous. Pour que l’équipe l’utilise aussi :
+
+- **Si vous êtes administrateur :** utilisez **Connecter pour l’équipe** ou **Partager avec l’équipe** et choisissez les membres sous **Who can use**.
+- **Si vous n’êtes pas administrateur :** cliquez sur **Partager avec l’équipe**. La demande apparaît chez un administrateur sous **Demandes de partage**, pour approbation ou refus.
+
+Une fois partagée, seuls les administrateurs gèrent la connexion. **Rendre privée** annule le partage.
+
+<Warning>
+  Quiconque utilise une connexion partagée agit avec le compte que vous avez connecté. Partagez un compte de l’entreprise, pas votre compte personnel.
+</Warning>
 
 ### Connecteurs officiels
 
 Certains services se connectent avec votre propre compte, et les Bots ne peuvent que les lire : **Bling**, **Conty**, **Dinzo**, **Helium 10**, **Himetrica**, **Jungle Scout**, **Rank Agents** et **Titanos**.
 
-- **Activés par défaut :** ils apparaissent dans **Connecteurs** sans rien configurer, lorsque le serveur est prêt pour eux. Chaque compte commence sans aucun Bot autorisé, et vous choisissez lesquels peuvent l'utiliser.
-- **Pas encore activé :** s'affiche sur un service que le serveur n'a pas activé, après ceux qui fonctionnent. Ouvrez-le et choisissez **Copier la demande** pour obtenir un message prêt à envoyer à la personne qui gère le serveur. Disponible sur Desktop, iPhone et Android.
-- **Votre propre serveur :** il lui faut une adresse HTTPS publique et une clé de chiffrement. La personne qui le gère peut désactiver ces connecteurs ou n'en proposer que certains.
+- **Actifs dès le départ :** ils apparaissent dans **Connecteurs** sans rien à configurer quand le serveur est prêt pour eux. Chaque compte démarre sans aucun Bot autorisé, et vous choisissez lesquels peuvent l’utiliser.
+- **Pas encore activé :** cette mention apparaît sur un service que le serveur n’a pas activé, après ceux qui fonctionnent. Ouvrez-le et choisissez **Copier la demande** pour obtenir un message prêt à envoyer à la personne qui gère le serveur. Cela marche sur Desktop, iPhone et Android.
+- **Plusieurs comptes :** sur Desktop, vous connectez jusqu’à 10 comptes par service. L’iPhone et Android ne gèrent que le premier.
+- **Reconnexion :** si l’accès expire, le compte garde son nom, mais vous devez autoriser les Bots de nouveau.
+- **Accès étendu :** Helium 10 et Himetrica demandent une permission plus large que la lecture. L’application vous prévient d’abord, et les Bots ne font toujours que lire.
+- **Dinzo :** quand vous déconnectez, retirez aussi Mexerica dans Dinzo, sous **Settings → AI & API connections → Connected AIs**.
+- **Votre propre serveur :** il lui faut une adresse HTTPS publique et une clé de chiffrement. La personne qui le gère peut désactiver ces connecteurs ou n’en proposer que certains.
 
 <Note>
-  La connexion à **Bling** se fait dans l'application Mexerica sur un ordinateur. Sur iPhone et Android, Bling apparaît dans **Connecteurs** sans bouton pour le connecter, seulement avec le message invitant à connecter le compte dans Mexerica sur votre ordinateur. Une fois le compte connecté, vos Bots continuent de l'utiliser même si cet ordinateur est éteint.
+  Connectez-vous à **Bling** dans l’application Mexerica sur votre ordinateur. Sur iPhone et Android, Bling apparaît dans **Connecteurs** sans bouton de connexion, seulement avec le message pour connecter le compte dans Mexerica sur votre ordinateur. Une fois connecté, vos Bots continuent à l’utiliser même avec cet ordinateur éteint.
 </Note>
 
-### Connecter depuis le chat
+### Connecter depuis la conversation
 
-Dans une de vos conversations avec un Bot, demandez-lui de connecter un service, par exemple « connecte mon Notion ». Une carte apparaît dans le chat, sur Desktop, iPhone, iPad et Android.
+Dans une conversation avec un Bot, demandez-lui de connecter un service, par exemple « connecte mon Notion ». Une carte apparaît dans la conversation, sur Desktop, iPhone, iPad et Android.
 
-- **Sur la carte :** choisissez un compte déjà connecté ou connectez-en un nouveau, donnez-lui un nom, choisissez quels Bots peuvent l'utiliser et ce qu'ils peuvent faire, puis sélectionnez **Terminé**. Le Bot reprend ce que vous aviez demandé. Si le service utilise une clé, saisissez-la sur la page sécurisée ouverte par la carte, jamais dans le chat.
-- **Service absent du catalogue :** la carte propose **Votre propre serveur MCP**. Un administrateur de l'équipe peut en choisir un que l'équipe possède déjà ou en ajouter un autre.
-- **Sans carte :** dans la CLI, dans Slack et dans les autres canaux, le Bot pose une simple question. Ouvrez la conversation dans l'application Mexerica pour connecter le service.
+- **Sur la carte :** choisissez un compte déjà connecté ou connectez-en un nouveau, nommez-le, choisissez quels Bots peuvent l’utiliser et ce qu’ils peuvent faire, puis sélectionnez **Terminé**. Le Bot poursuit ce que vous aviez demandé. Si le service utilise une clé, saisissez-la sur la page sécurisée qu’ouvre la carte, jamais dans la conversation.
+- **Service absent du catalogue :** la carte propose **Your own connector (MCP)**. Un administrateur d’équipe peut en choisir un que l’équipe a déjà ou en ajouter un autre.
+- **Pas de carte :** dans la CLI, dans Slack et dans les autres canaux, le Bot pose à la place une simple question. Ouvrez la conversation dans l’application Mexerica pour connecter.
 
 ### Ce que vous contrôlez
 
-- **Accès par Bot :** seuls les Bots autorisés voient les outils de cette connexion. Vous pouvez modifier l'autorisation à tout moment.
-- **Équipe vs personnel :** les connexions d'équipe restent dans le périmètre de l'équipe ; les connexions personnelles restent dans votre espace et ne sont visibles par personne d'autre.
-- **Autorisations du service :** ce qu'un Bot peut faire correspond à ce que le compte a autorisé auprès du service. Appliquez le principe du moindre privilège : choisissez des comptes et des droits adaptés au travail.
-- **Révoquer ou supprimer :** supprimer une connexion efface les identifiants stockés dans Mexerica et coupe l'accès des Bots. Pour invalider l'accès chez le service lui-même, révoquez-le aussi dans les réglages du service.
+- **Accès par Bot :** seuls les Bots autorisés voient les outils de cette connexion. Voir les [permissions des Bots](/fr/integrations/bot-permissions).
+- **Équipe ou personnel :** un administrateur connecte les connecteurs d’équipe. Vos connexions personnelles ne sont pas montrées aux autres.
+- **Permissions du service :** ce qu’un Bot peut faire, c’est ce que le compte a autorisé chez le service. Appliquez le moindre privilège : choisissez des comptes et des portées adaptés au travail.
+- **Révoquer ou retirer :** retirer une connexion supprime l’identifiant enregistré dans Mexerica et coupe l’accès des Bots. Pour invalider l’accès chez le service lui-même, révoquez-le aussi dans ses réglages.
 
 <Tip>
-  Donnez au Bot produit l'accès uniquement à Linear et Notion, et au Bot ingénierie uniquement aux dépôts et outils de code dont il a réellement besoin.
+  Donnez au Bot produit seulement l’accès à Linear et Notion, et au Bot d’ingénierie seulement les dépôts et outils de code dont il a vraiment besoin.
 </Tip>
 
 ## Serveurs MCP
 
-Lorsque l'équipe utilise un outil interne ou un service hors catalogue, enregistrez n'importe quel serveur **MCP (Model Context Protocol)** dans **Connecteurs** :
-
-1. Saisissez l'adresse distante ou la commande locale du serveur, ainsi que les en-têtes ou identifiants requis.
-2. Choisissez la portée : équipe ou personnel.
-3. Autorisez exactement quels Bots peuvent appeler les outils exposés par ce serveur.
-
-Le serveur peut exiger ses propres identifiants ; ils sont stockés dans Mexerica et n'apparaissent jamais dans la conversation ni dans les instructions du Bot.
-
-### Quand un serveur MCP vous demande quelque chose (Desktop)
-
-Pendant que vous discutez avec un Bot, un serveur MCP qu'il utilise peut faire une pause et vous demander une information. Une carte apparaît au-dessus de la zone de message, avec le nom du serveur, une mention indiquant que la demande vient d'un serveur externe, et la question. La carte est de l'un de ces deux types :
-
-- **Formulaire court :** jusqu'à 20 champs (texte, nombre, date, un choix ou quelques cases à cocher). Les champs obligatoires portent un `*`. Cliquez sur **Envoyer** pour répondre ou sur **Refuser**.
-- **Lien externe :** cliquez sur **Ouvrir le lien HTTPS et continuer** ou sur **Refuser**. Le lien ne s'ouvre dans votre navigateur que si vous cliquez, et il doit s'agir d'une adresse `https://` sur l'internet public.
-
-Bon à savoir :
-
-- Les formulaires ne demandent jamais de mots de passe, de clés, de codes ni de numéros de carte. Un serveur qui essaie est refusé.
-- Si plusieurs demandes attendent, la carte indique combien il en reste.
-- La réponse du Bot vous attend tant que la carte est ouverte. Une demande sans réponse pendant 5 minutes est abandonnée, et arrêter la réponse l'annule.
-- Ces cartes n'apparaissent que dans les conversations où vous écrivez vous-même, jamais dans les automatisations ni les canaux. Vous êtes la seule personne à pouvoir y répondre.
-
-### Prompts MCP dans le menu `/` (Desktop)
-
-Les prompts proposés par les serveurs MCP qu'un Bot peut utiliser apparaissent dans le menu `/` de la zone de message, avec l'étiquette **MCP** et le nom du serveur.
-
-1. Tapez `/` dans la zone de message et choisissez un prompt avec l'étiquette **MCP**.
-2. Remplissez les champs dans la fenêtre qui s'ouvre. Les champs obligatoires portent un `*`, et chacun accepte jusqu'à 2 000 caractères.
-3. Cliquez sur **Aperçu** pour voir le texte complet renvoyé par le serveur.
-4. Cliquez sur **Insérer dans le message** pour placer ce texte dans la zone de message. Il n'est pas envoyé : vous pouvez donc le modifier avant.
-
-Les images et les autres parties qui ne sont pas du texte sont laissées de côté. Les prompts très longs sont coupés à 20 000 caractères, et la fenêtre le signale.
+Quand l’équipe utilise un outil interne ou un service hors catalogue, un administrateur peut ajouter un serveur MCP distant. Les étapes, les limites, les demandes qu’un serveur vous adresse et les prompts du menu `/` sont dans [Serveurs MCP](/fr/integrations/mcp-servers).
 
 <Note>
-  Le catalogue et les connecteurs disponibles dépendent du serveur. Dans une installation auto-hébergée, l'opérateur choisit quelles connexions et quels fournisseurs activer.
+  Le catalogue et les connecteurs disponibles dépendent du serveur. Dans une installation auto-hébergée, l’opérateur choisit les connexions et fournisseurs à activer.
 </Note>

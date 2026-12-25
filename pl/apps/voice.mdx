@@ -10,19 +10,55 @@ Mexerica łączy **dyktowanie**, **zamianę tekstu na mowę (TTS)**, **głos na 
   W **Mexerica Cloud** głos jest włączony. Na **własnym serwerze** funkcje głosowe (dyktowanie, zamiana tekstu na mowę, głos **Live**, **Gemini Live** i głosowe akcje Berga) pozostają wyłączone, dopóki administrator ich nie włączy. W **Ustawienia → Głos** widzisz tylko opcje oferowane przez Twój serwer.
 </Note>
 
+## Gdzie jest każde ustawienie
+
+W aplikacji na komputer **Ustawienia → Głos** mają cztery karty:
+
+- **Czytanie i dyktowanie:** posłuchaj napisanej odpowiedzi i mów zamiast pisać.
+- **Głos na żywo:** rozmawiaj z Botem w obie strony.
+- **Transkrypcja i tłumaczenie:** kto zamienia nagrania na tekst.
+- **Narzędzia dźwiękowe:** które Boty mogą tworzyć lub czyścić dźwięk.
+
+Użyj **Dodaj połączenie**, aby raz zapisać klucz usługi i korzystać z niego do wszystkiego, co ta usługa oferuje. Jeśli nie widzisz kart, aplikacja lub serwer nadal używa starszego ekranu z osobnymi sekcjami.
+
+### Głos dla każdego Bota
+
+Wybierz kartę, a potem utworzonego przez siebie Bota albo **Wszystkie** dla widocznych tam Botów. **Cofnij** wycofuje zmianę. Dyktowanie to zawsze Twoje ustawienie, a nie Bota.
+
+- W panelu Bota, w sekcji **Głos**, **Otwarty głos** prowadzi prosto do tych ustawień.
+- **Użyj mojego zwykłego głosu** usuwa własny głos Bota.
+- Kto słucha lub dzwoni, używa własnego klucza i za niego płaci.
+- Na iPhonie i Androidzie otwórz **Obszary → Ustawienia → Głos i mikrofon**. Potrzebny jest serwer z głosami dla poszczególnych Botów.
+
+
 ## Dyktowanie i zamiana tekstu na mowę (własny klucz)
 
 Gdy serwer udostępnia te funkcje, możesz użyć własnych kluczy API, aby mówić do Botów i słuchać odpowiedzi:
 
-- **Mowa na tekst (dyktowanie):** w **Ustawienia → Głos → Dyktowanie** blok **Kto zamienia Twoją mowę na tekst** pokazuje **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** i **Muse (Meta)** — zależnie od serwera. Każdy dostawca pokazuje swój status (**Wliczone**, **Płatne u dostawcy, z Twoim kluczem** lub **Wymaga połączenia**) i jedno zdanie o tym, co robi z nagraniem. Mexerica nie przechowuje audio na serwerze.
+- **Standardowe dyktando:** użyj mikrofonu w polu wiadomości albo **⇧⌘U** na Macu i **Ctrl+Shift+U** w Windows i Linux. Do **10 minut** i **25 MiB** na nagranie. Przed wysłaniem sprawdzasz tekst.
+- **Mowa na tekst z własnym kluczem:** w **Ustawienia → Głos → Czytanie i dyktowanie** blok **Kto zamienia Twoją mowę na tekst** pokazuje **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**, **OpenRouter** i **Vercel AI Gateway** — zależnie od serwera. Każdy dostawca pokazuje swój status (**Uwzględnione**, **Płatne dostawcy za pomocą klucza** lub **Wymaga połączenia**) i jedno zdanie o tym, co robi z nagraniem. Mexerica nie przechowuje audio na serwerze.
   - **Deepgram:** korzysta z tego samego klucza co transkrypcja audio i wideo; jeden klucz służy do obu.
   - **ElevenLabs:** korzysta z klucza ElevenLabs zapisanego w Głosie. ElevenLabs może przechowywać audio i tekst zgodnie ze swoimi warunkami.
-  - **Muse (Meta):** użyj klucza Meta (**Uzyskaj klucz Meta**). Przed pierwszym użyciem czytasz i akceptujesz informację: Twoje audio trafia do Meta, która może je przechowywać bez określonego limitu czasu, a jeśli klucz pochodzi z subskrypcji codingowej Meta, dane mogą służyć do trenowania. Każde nagranie Muse może trwać do 10 minut.
+  - **Google:** każde nagranie może mieć do **14 MiB**.
+  - **Muse (Meta):** użyj klucza utworzonego w panelu Meta (**Zdobądź klucz Meta**). Klucz z subskrypcji Muse Code nie działa przy dyktowaniu. Przed pierwszym użyciem czytasz i akceptujesz informację: Twoje audio trafia do Meta, która nie trenuje na nim, ale może je przechowywać bez ogólnego terminu usunięcia. **Wycofaj akceptację** zatrzymuje kolejne wysyłki, ale nie usuwa tego, co już wysłano. Każde nagranie może trwać do 10 minut.
+  - **OpenRouter** i **Vercel AI Gateway:** dźwięk przechodzi przez nie do twórcy modelu, a płatność idzie z ich konta.
+- **Zmiana rozmowy bez przerywania dyktowania (komputer):** nagrywanie trwa, a tekst trafia do szkicu rozmowy, w której się zaczęło. Pływające powiadomienie pokazuje **Przejdź do rozmowy**, **Zatrzymaj i zapisz wersję roboczą** i **Odrzuć nagranie**. Naraz trwa tylko jedno nagranie.
 - **Dyktuj w innych aplikacjach (Desktop, włączone od początku):** w dowolnej aplikacji naciśnij **⌥⇧⌘D** na Macu albo **Ctrl+Alt+Shift+D** w Windows i Linux, powiedz tekst i naciśnij ponownie. Tekst trafia do schowka, gotowy do wklejenia. Jedno dyktowanie trwa do **5 minut** i korzysta z tej samej transkrypcji co zwykłe dyktowanie, także z Twoim własnym kluczem, więc może go używać również zespół bez subskrypcji. Gdy aplikacja działa w tle, powiadomienie systemowe informuje, że mikrofon słucha.
-  - Zmień klawisze lub wyłącz tę funkcję w **Ustawienia → Głos → Dyktuj w innych aplikacjach**: kliknij skrót i naciśnij nowe klawisze (skrót zawsze wymaga klawisza modyfikującego, takiego jak Ctrl, ⌘, Alt lub Shift).
+  - Zmień klawisze lub wyłącz tę funkcję w **Ustawienia → Głos → Czytanie i dyktowanie → Dyktuj w innych aplikacjach**: kliknij skrót i naciśnij nowe klawisze (skrót zawsze wymaga klawisza modyfikującego, takiego jak Ctrl, ⌘, Alt lub Shift).
   - Jeśli inna aplikacja używa już tych klawiszy, przełącznik pozostaje wyłączony, a ekran o tym informuje. Skrót jest wstrzymany, gdy w Notatkach trwa nagrywanie spotkania. W Linux z Wayland system może nie pozwolić aplikacji na używanie skrótów.
-- **Tekst na mowę (TTS):** obsługuje **ElevenLabs**, **Google** i **xAI (Grok)** (TTS OpenAI jest domyślnie wyłączony).
-- **Narzędzia ElevenLabs:** po połączeniu autoryzowane zlecenia mogą bezpośrednio generować dźwięk.
+- **Przeczytaj na głos:** kliknij głośnik pod odpowiedzią. Jedno żądanie czyta do **4000 znaków**.
+  - **Głos tego komputera (bezpłatny):** głos samego systemu, bez wysyłania tekstu komukolwiek.
+  - Z własnym kluczem: **ElevenLabs**, **Google**, **xAI (Grok)**, **Deepgram**, **OpenRouter** lub **Vercel AI Gateway**, zależnie od serwera. Czytanie przez **OpenAI**, gdy jest oferowane, działa tylko do 6 stycznia 2027.
+  - Odsłuch próbny płatnego głosu może kosztować.
+
+### Usługa zapasowa do czytania i dyktowania
+
+Jeśli serwer to oferuje, możesz wybrać drugą usługę. Na początku jest wyłączona.
+
+1. W **Czytanie i dyktowanie** połącz inną usługę i wybierz ją w **Usługa zapasowa (opcjonalna)**.
+2. Kliknij **Włącz usługę zapasową**, przeczytaj informację i kliknij **Zezwól na usługę zapasową**.
+
+Usługa zapasowa działa tylko, gdy serwer nie może znaleźć adresu usługi głównej, zanim cokolwiek zostanie wysłane. Brak klucza, osiągnięty limit ani odmowa usługi jej nie uruchamiają. Dostaje tekst lub dźwięk i może naliczyć opłatę. Nie dotyczy rozmów ani transkrypcji plików. Aby ją usunąć, użyj **Usuń usługę zapasową**.
 
 ## Wybierz mikrofon
 
@@ -50,12 +86,48 @@ Zapytaj o coś, co widać na ekranie, bez wychodzenia z bieżącej aplikacji:
 - **Co i kiedy jest wysyłane:** nagranie trafia do transkrypcji, gdy tylko skończysz mówić, przez tę samą usługę co dyktowanie, także z Twoim własnym kluczem. Obraz i pytanie są wysyłane dopiero po kliknięciu **Wyślij**. Esc lub **Odrzuć** je usuwa.
 - **Chronione okna:** gdy otwarte jest okno banku, płatności lub menedżera haseł, aplikacja odmawia zrobienia obrazu. Zminimalizuj je i spróbuj ponownie. Okna są rozpoznawane po nazwie, więc sprawdź obraz przed wysłaniem.
 - Na Macu potrzebne jest uprawnienie do nagrywania ekranu. Skrót jest wstrzymany podczas nagrywania spotkania.
-- Zmień klawisze lub wyłącz tę funkcję w **Ustawienia → Głos → Pokaż na ekranie**.
+- Zmień klawisze lub wyłącz tę funkcję w **Ustawienia → Głos → Czytanie i dyktowanie → Pokaż na ekranie**.
 
 ## Głos na żywo i Berga głosowo
 
-- **Live:** ciągła rozmowa głosowa o niskim opóźnieniu (w tym **Gemini Live**, gdy serwer ją udostępnia i zaakceptujesz warunki dostawcy).
+- **Live:** rozmowa głosowa w obie strony, z własnym kluczem **OpenAI** lub **Google** (**Gemini Live**, po zaakceptowaniu warunków). Zwykle kosztuje więcej niż słuchanie napisanej odpowiedzi.
+- **Jak zadzwonić:** w bezpośredniej rozmowie z Botem lub z Bergą kliknij telefon obok mikrofonu (**Zadzwoń do Bot**). Nie działa w grupach.
 - **Berga głosowo:** zapytaj, jak idzie praca, poproś o zrobienie czegoś lub przekaż zlecenie jednemu ze swoich Botów. W samochodzie, w **Dla ciebie**, zatwierdzenie wymaga dotknięcia ekranu (zobacz [W samochodzie](/pl/apps/carplay)).
+
+### Podczas rozmowy
+
+- **Mówienie liczy się jak pisanie:** prośba trafia do tego samego Bota, z tymi samymi narzędziami i uprawnieniami. Z OpenAI praca trwa, gdy dalej mówisz. Jeśli się rozłączysz, praca trwa dalej, a wynik jest w rozmowie.
+- **Zatwierdzanie głosem:** gdy Bot poprosiłby o zgodę na czacie, głos odczytuje wszystko, co się stanie, a Ty odpowiadasz. Hasła, klucze i logowania zawsze zostają na ekranie. Kto mówi w Twojej rozmowie, mówi za Ciebie, więc rozłącz się, zanim zostawisz komuś urządzenie.
+- **Tempo mówienia** (komputer, rozmowy OpenAI): wybierz **Wolno**, **Normalne** lub **Szybko** na pasku rozmowy. Działa od kolejnych zdań.
+- **Gdy połączenie się zerwie:** z OpenAI serwer łączy się ponownie i po kilku sekundach rozmowa trwa dalej. Z Gemini rozmowa się kończy. Jeśli połączenie straci Twoje urządzenie, rozmowa też się kończy.
+
+Limity: jedna rozmowa na osobę, domyślnie **30 minut**, około **10 minut** w Gemini, a po **60 sekundach** ciszy kończy się sama. Serwer musi używać HTTPS.
+
+**Rozmowa nie działała na iPhonie?** W **Obszary → Ustawienia → Głos i mikrofon → Głos** dotknij **Udostępnij raport**. Podsumowanie obejmuje tylko ostatnią próbę i nie zawiera dźwięku, wiadomości ani danych konta. Nic nie jest wysyłane, dopóki sam wybór tego nie potwierdzi.
+
+## Użycie, koszt i miesięczny limit
+
+W aplikacji na komputer, w **Ustawienia → Głos**, karta **Użycie i koszt w tym miesiącu** pokazuje, ile w tym miesiącu zużyto **z Twoimi kluczami**: minuty dyktowania, znaki czytane na głos, minuty rozmów na żywo, minuty transkrypcji i użycia narzędzi dźwiękowych. Obok jest przybliżony koszt (≈) w dolarach, według publicznych cen dostawców. To szacunek: liczy się faktura od dostawcy. Gdy brak ceny za użycie, widać **Brak szacunku**.
+
+- **Miesięczny limit (opcjonalny):** w **Miesięczny limit** wybierz kwotę albo zostaw **Bez limitu** (domyślnie). Od 80% limitu ekran Cię ostrzega. Po jego osiągnięciu czytanie na głos, dyktowanie z Twoim kluczem, odsłuchy głosów i nowe rozmowy **Live** zatrzymują się do następnego miesiąca. Narzędzia dźwiękowe dla Botów i transkrypcja audio i wideo nie zatrzymują się: tylko liczą się do szacunku.
+- **Limit pomaga, ale nie jest gwarancją:** opiera się na szacunkach, a rzeczywiste wydatki mogą go nieco przekroczyć.
+- **Kalkulator:** pokazuje, ile dane zużycie kosztowałoby miesięcznie przy tych samych cenach. Sam nic nie kosztuje.
+- **Dla Bota:** w ustawieniach Bota tylko osoba, która go utworzyła, widzi **Użycie głosu w tym miesiącu**.
+- **Co nie jest liczone:** użycie wliczone przez serwer (plan zespołu). Administrator serwera może wyłączyć ten ekran, a starsze serwery nie pokazują kosztu.
+
+## Narzędzia dźwiękowe dla Botów
+
+Z własnym kluczem **ElevenLabs** Bot może tworzyć i czyścić dźwięk. Nie zmienia to głosu Bota. Na początku jest to wyłączone.
+
+1. W **Ustawienia → Głos → Narzędzia dźwiękowe** połącz ElevenLabs.
+2. Włącz tylko to, czego chcesz:
+   - **Utwórz dźwięk mowy:** do **2500 znaków**.
+   - **Efekty dźwiękowe:** opis do **450 znaków**, dźwięk od **0,5 do 30 sekund**.
+   - **Wyczyść nagranie:** plik do **25 MiB**. Może o to poprosić tylko osoba, która utworzyła Bota.
+3. W **Który Bots może z niego korzystać** wybierz Boty.
+
+Potem poproś w rozmowie, na przykład „przeczytaj ten akapit jako lektor”. Każdy Bot może użyć tych narzędzi do **20 razy dziennie**.
+
 
 ## Transkrypcja mediów (Mamute i Deepgram)
 
@@ -63,6 +135,10 @@ Transkrypcja zamienia audio i wideo otrzymane przez Bota (np. notatki głosowe z
 
 - **Mamute (domyślny dostawca):** może korzystać z minut wliczonych przez serwer lub z Twojego własnego klucza dostępu.
 - **Deepgram:** dostępny z własnym kluczem Deepgram; przechowuje audio tylko podczas transkrypcji, a Mexerica prosi go, aby nie używał nagrania do ulepszania usługi.
+- **Wybierz jedną usługę:** w **Ustawienia → Głos → Transkrypcja i tłumaczenie** użyj **Kto dokonuje transkrypcji**. Mexerica nigdy sama nie przełącza się między nimi: gdy wybrany jest Deepgram i nie ma klucza, nic nie jest transkrybowane.
+- **Gdzie zezwolić na transkrypcję:** włącz lub wyłącz **WhatsApp**, **Pliki na czatach** i **Spotkania**. Na początku wszystkie są włączone. Gdy **Spotkania** są wyłączone, Boty nie dołączają za Ciebie do spotkań.
+- **Tłumaczenie:** wyślij nagranie w rozmowie i poproś na przykład „przepisz to i przetłumacz podsumowanie na hiszpański”. Tłumaczenie korzysta z Mamute i obsługuje od 1 do 10 języków.
+- **Domyślne limity:** **60 minut** i **100 MiB** na plik. Serwer może używać innych.
 - **Z CLI:** uruchom `mexerica transcription status`, aby sprawdzić ofertę serwera i miesięczne minuty, oraz `mexerica transcription key set | test | remove`, aby zarządzać kluczem (CLI nie transkrybuje bezpośrednio lokalnych plików).
 
 <Note>

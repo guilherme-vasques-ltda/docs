@@ -4,28 +4,51 @@ sidebarTitle: "Connettori e Plugin Mexerica"
 description: "Collega i servizi tramite il catalogo Plugin Mexerica o registra i tuoi server MCP, con accesso controllato Bot per Bot."
 ---
 
-Per permettere ai Bot di usare gli strumenti aziendali senza spargere chiavi API sui computer di tutti, Mexerica raccoglie le integrazioni in **Connettori**, con due strade: **Plugin Mexerica** e server **MCP** personalizzati. Apri **Connettori** dalla barra laterale o dalle impostazioni del team.
+Per permettere ai Bot di usare gli strumenti aziendali senza spargere chiavi API sui computer di tutti, Mexerica raccoglie le integrazioni in **Connettori**, con due strade: **Plugin Mexerica** e server **MCP** personalizzati. Apri **Connettori** dalla barra laterale.
+
+- Vuoi sapere cosa puoi collegare? Vedi l'[elenco dei connettori](/it/integrations/connector-catalog).
+- Vuoi scegliere cosa fa ogni Bot? Vedi [Permessi dei Bot](/it/integrations/bot-permissions).
+- Vuoi avvisare un altro sistema o essere avvisato da lui? Vedi [Webhooks](/it/integrations/webhooks).
+
+## Trovare un connettore
+
+La pagina ha tre schede: **Tutte**, **Connesso** e **Condiviso**. Cerca per nome, filtra per **Categorie** o cambia l'ordine in **Ordina**. **Gestisci connessioni**, in alto, raccoglie tutto ciò che è già collegato.
 
 ## Plugin Mexerica
 
-Il catalogo **Plugin Mexerica** riunisce connettori gestiti per strumenti di sviluppo, prodotto e operazioni — come **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, provider cloud, database e account **Google** (Gmail e Calendar).
+Il catalogo **Plugin Mexerica** riunisce i servizi che colleghi con il tuo account, come HubSpot, Airtable, Zoom, ClickUp e Stripe. Compare quando il server lo offre.
 
 ### Collega un servizio
 
 <Steps>
   <Step title="Apri Connettori">
-    Scegli l'ambito: il team (la connessione è disponibile per i Bot che autorizzi) oppure la tua area personale (la usi solo tu).
+    Cerca il servizio e apri la sua pagina.
   </Step>
   <Step title="Scegli il servizio e autorizza">
-    Accedi con l'account del servizio o inserisci la chiave API richiesta. Il servizio mostra i permessi che concede; leggili prima di confermare.
+    Accedi con l'account del servizio. Se usa una chiave, inseriscila nella pagina sicura che si apre, mai nella chat. Leggi i permessi prima di confermare. Hai 10 minuti per finire.
   </Step>
   <Step title="Dai un nome alla connessione">
-    Usa un nome breve che identifichi l'account o l'organizzazione, come «Negozio Bling» o «GitHub Azienda». Puoi mantenere più connessioni allo stesso servizio, ognuna con nome e permessi propri.
+    Usa un nome breve che identifichi l'account o l'organizzazione, come «HubSpot vendite» o «GitHub Azienda». Puoi mantenere più connessioni allo stesso servizio, ognuna con nome e permessi propri.
   </Step>
   <Step title="Autorizza i Bot">
-    Scegli esattamente quali Bot possono usare quella connessione. Un nuovo Bot parte senza alcun accesso.
+    Scegli quali Bot possono usare quella connessione e cosa può fare ognuno. Un nuovo Bot parte senza alcun accesso.
   </Step>
 </Steps>
+
+Limiti: fino a 50 connessioni per persona e 50 per il team, e fino a 60 azioni al minuto.
+
+### Condividere con il team
+
+Ogni nuova connessione è solo tua. Perché la usi anche il team:
+
+- **Se sei amministratore:** usa **Collega per il team** o **Condividi con il team** e scegli i membri in **Chi può usare**.
+- **Se non sei amministratore:** fai clic su **Condividi con il team**. La richiesta compare a un amministratore in **Richieste di condivisione**, da approvare o rifiutare.
+
+Una volta condivisa, la gestiscono solo gli amministratori. **Rendi privata** annulla la condivisione.
+
+<Warning>
+  Chi usa una connessione condivisa agisce con l'account che hai collegato. Condividi un account aziendale, non quello personale.
+</Warning>
 
 ### Connettori ufficiali
 
@@ -33,6 +56,10 @@ Alcuni servizi si collegano con il tuo account, e i Bot possono solo leggerli: *
 
 - **Attivi da subito:** appaiono in **Connettori** senza configurare nulla, quando il server è pronto. Ogni account parte senza Bot autorizzati, e scegli tu quali possono usarlo.
 - **Non ancora acceso:** appare su un servizio che il server non ha attivato, dopo quelli che funzionano. Aprilo e scegli **Copia richiesta** per avere un messaggio pronto da mandare a chi gestisce il server. Vale su Desktop, iPhone e Android.
+- **Più account:** su Desktop colleghi fino a 10 account per servizio. iPhone e Android gestiscono solo il primo.
+- **Accedere di nuovo:** se l'accesso scade, l'account mantiene il nome, ma devi autorizzare di nuovo i Bot.
+- **Accesso ampio:** Helium 10 e Himetrica chiedono un permesso più ampio della lettura. L'app ti avvisa prima, e i Bot comunque leggono soltanto.
+- **Dinzo:** quando scolleghi, rimuovi Mexerica anche in Dinzo, in **Settings → AI & API connections → Connected AIs**.
 - **Server tuo:** serve un indirizzo HTTPS pubblico e una chiave di cifratura. Chi lo gestisce può disattivare questi connettori o offrirne solo alcuni.
 
 <Note>
@@ -44,13 +71,13 @@ Alcuni servizi si collegano con il tuo account, e i Bot possono solo leggerli: *
 In una tua conversazione con un Bot, chiedigli di collegare un servizio, per esempio “collega il mio Notion”. Nella chat appare una scheda, su Desktop, iPhone, iPad e Android.
 
 - **Nella scheda:** scegli un account già collegato o accedi a uno nuovo, dagli un nome, scegli quali Bot possono usarlo e cosa possono fare, poi seleziona **Fatto**. Il Bot continua con ciò che avevi chiesto. Se il servizio usa una chiave, inseriscila nella pagina sicura aperta dalla scheda, mai nella chat.
-- **Servizio non presente nel catalogo:** la scheda offre **Il tuo server MCP**. Un amministratore del team può sceglierne uno che il team ha già o aggiungerne un altro.
+- **Servizio non presente nel catalogo:** la scheda offre **Your own connector (MCP)**. Un amministratore del team può sceglierne uno che il team ha già o aggiungerne un altro.
 - **Senza scheda:** nella CLI, in Slack e negli altri canali, il Bot fa una semplice domanda. Apri la conversazione nell'app Mexerica per collegare il servizio.
 
 ### Cosa controlli
 
-- **Accesso per Bot:** solo i Bot autorizzati vedono gli strumenti di quella connessione. Puoi cambiare l'autorizzazione in qualsiasi momento.
-- **Team vs personale:** le connessioni del team vivono nell'ambito del team; quelle personali restano nella tua area e non vengono mostrate agli altri.
+- **Accesso per Bot:** solo i Bot autorizzati vedono gli strumenti di quella connessione. Vedi [Permessi dei Bot](/it/integrations/bot-permissions).
+- **Team vs personale:** i connettori del team li collega un amministratore. Le tue connessioni personali non vengono mostrate agli altri.
 - **Permessi del servizio:** ciò che un Bot può fare corrisponde a quanto autorizzato sull'account del servizio. Segui il principio del minimo privilegio: scegli account e permessi adatti al lavoro.
 - **Revoca o rimuovi:** rimuovere una connessione elimina le credenziali salvate in Mexerica e taglia l'accesso ai Bot. Per invalidare l'accesso anche sul servizio, revocalo nelle impostazioni del servizio stesso.
 
@@ -60,38 +87,7 @@ In una tua conversazione con un Bot, chiedigli di collegare un servizio, per ese
 
 ## Server MCP
 
-Quando il team usa uno strumento interno o un servizio fuori catalogo, registra qualsiasi server **MCP (Model Context Protocol)** in **Connettori**:
-
-1. Inserisci l'indirizzo remoto o il comando locale del server e le intestazioni o credenziali richieste.
-2. Scegli l'ambito: team o personale.
-3. Autorizza esattamente quali Bot possono chiamare gli strumenti esposti da quel server.
-
-Il server può richiedere credenziali proprie; vengono salvate in Mexerica e non appaiono mai in chat né nelle istruzioni del Bot.
-
-### Quando un server MCP ti chiede qualcosa (Desktop)
-
-Mentre chatti con un Bot, un server MCP che usa può fermarsi e chiederti un'informazione. Sopra la casella del messaggio compare una scheda con il nome del server, un avviso che la richiesta arriva da un server esterno e la domanda. La scheda può essere di due tipi:
-
-- **Modulo breve:** fino a 20 campi (testo, numero, data, una scelta o alcune caselle di spunta). I campi obbligatori hanno un `*`. Fai clic su **Invia** per rispondere o su **Rifiuta**.
-- **Link esterno:** fai clic su **Apri il link HTTPS e continua** o su **Rifiuta**. Il link si apre nel browser solo quando fai clic, e deve essere un indirizzo `https://` su internet pubblico.
-
-Buono a sapersi:
-
-- I moduli non chiedono mai password, chiavi, codici o numeri di carta. Un server che ci prova viene rifiutato.
-- Se ci sono più richieste in attesa, la scheda mostra quante ne restano.
-- La risposta del Bot ti aspetta finché la scheda è aperta. Una richiesta senza risposta per 5 minuti viene scartata, e fermare la risposta la annulla.
-- Queste schede compaiono solo nelle conversazioni in cui scrivi tu, mai nelle automazioni o nei canali. Solo tu puoi rispondere.
-
-### Prompt MCP nel menu `/` (Desktop)
-
-I prompt offerti dai server MCP che un Bot può usare compaiono nel menu `/` della casella del messaggio, con l'etichetta **MCP** e il nome del server.
-
-1. Scrivi `/` nella casella del messaggio e scegli un prompt con l'etichetta **MCP**.
-2. Compila i campi nella finestra che si apre. Quelli obbligatori hanno un `*`, e ognuno accetta fino a 2.000 caratteri.
-3. Fai clic su **Anteprima** per vedere il testo completo che il server restituisce.
-4. Fai clic su **Inserisci nel messaggio** per mettere quel testo nella casella del messaggio. Non viene inviato, quindi puoi modificarlo prima.
-
-Le immagini e le altre parti che non sono testo vengono escluse. I prompt molto lunghi vengono tagliati a 20.000 caratteri, e la finestra te lo dice.
+Quando il team usa uno strumento interno o un servizio fuori catalogo, un amministratore può aggiungere un server MCP remoto. I passaggi, i limiti, le richieste che un server ti fa e i prompt del menu `/` sono in [Server MCP](/it/integrations/mcp-servers).
 
 <Note>
   Il catalogo e i connettori disponibili dipendono dal server. In un'installazione self-hosted, l'operatore sceglie quali connessioni e fornitori abilitare.

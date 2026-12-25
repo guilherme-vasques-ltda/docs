@@ -1,0 +1,89 @@
+---
+title: "Calendly"
+sidebarTitle: "Calendly"
+description: "Verbinde dein Calendly mit einem persönlichen Schlüssel, sieh deine Termine in Mexerica und lege fest, was jeder Bot tun darf."
+---
+
+Mexerica verbindet sich direkt mit **deinem** Calendly. Du siehst deine Termine, bekommst einen Hinweis, wenn jemand bucht, absagt oder verschiebt, und legst Bot für Bot fest, wer das Konto wofür nutzen darf.
+
+<Info>
+  Calendly findest du unter **Anschlüsse → Kalender → Calendly**. Die Funktion ist standardmäßig an; die Serveradministration kann sie abschalten.
+</Info>
+
+## So bekommst du deinen Calendly-Schlüssel
+
+Die Verbindung nutzt einen **Persönlicher Schlüssel**: einen Code, den Calendly für dich erstellt (Calendly nennt ihn *personal access token*). Du erstellst ihn einmal und fügst ihn in Mexerica ein.
+
+<Steps>
+  <Step title="Die Schlüsselseite von Calendly öffnen">
+    Klicke in Mexerica auf der Calendly-Seite auf **Calendly öffnen**. Oder melde dich bei Calendly an und gehe zu **Integrations › API and webhooks**.
+  </Step>
+  <Step title="Neuen Schlüssel erstellen">
+    Erstelle unter **Personal access tokens** einen neuen Schlüssel und gib ihm einen Namen, den du wiedererkennst, etwa „Mexerica“.
+  </Step>
+  <Step title="Berechtigungen markieren">
+    Markiere die Berechtigungen, die die Mexerica-Seite auflistet:
+
+    | Was Mexerica tut | Name in Calendly |
+    | --- | --- |
+    | Dein Konto ansehen | `users:read` |
+    | Deine Termintypen und freien Zeiten ansehen | `event_types:read` |
+    | Deine Termine ansehen | `scheduled_events:read` |
+    | Termine buchen und absagen | `scheduled_events:write` |
+    | Einmal-Links erstellen | `scheduling_links:write` |
+    | Dir sagen, wenn jemand bucht oder absagt | `webhooks:write` |
+
+    Fehlt eine, verbindet sich Mexerica trotzdem. Die Kontokarte sagt, was Mexerica ohne sie nicht kann, und zeigt **Calendly öffnen**: Erstelle einen neuen Schlüssel mit allen Häkchen und klicke auf **Neuen Schlüssel einfügen**.
+  </Step>
+  <Step title="Schlüssel kopieren">
+    Calendly zeigt den Schlüssel **only once**. Kopiere ihn sofort.
+  </Step>
+  <Step title="In Mexerica einfügen">
+    Gehe zurück zu Mexerica, füge den Schlüssel ein und klicke auf **Verbinden**. Mexerica prüft den Schlüssel bei Calendly, bevor das Konto erscheint.
+  </Step>
+</Steps>
+
+<Warning>
+  Behandle den Schlüssel wie ein Passwort: Schicke ihn nicht in einer Nachricht und füge ihn nirgendwo sonst ein. Mexerica speichert ihn verschlüsselt auf dem Server und zeigt ihn nie wieder an; der Bildschirm zeigt nur die letzten 4 Zeichen. Bots erhalten ihn nie.
+</Warning>
+
+## Konten und Bots
+
+- Du kannst bis zu **10 Calendly-Konten** verbinden, jedes mit einem Namen deiner Wahl („Calendly“, „Calendly 2“).
+- Bei jedem Konto ist anfangs **kein Bot erlaubt**. Jeder Bot zeigt **Darf nutzen** oder **Darf nicht nutzen**. Wenn du einen Bot erlaubst, wählst du:
+  - **Lesen:** sieht nur nach (deine Termine, Gäste und freien Zeiten).
+  - **Benutzerdefiniert:** Du markierst die Aktionen. **Erstellen** bucht Termine und macht Einmal-Links; **Bearbeiten** verschiebt Termine und markiert, wer nicht erschienen ist; **Löschen** sagt Termine ab.
+  - **Alles:** erlaubt jede Aktion, auch neue.
+
+  **Benutzerdefiniert** und **Alles** verlangen immer eine Bestätigung.
+- Ein erlaubter Bot nutzt Calendly in allen deinen Gesprächen und Automatisierungen, nur mit dem, was du markiert hast.
+- Gehört der Schlüssel einem Administrator einer Calendly-Organisation, nutzt Mexerica trotzdem nur **deinen** Kalender.
+
+## Was der Bot in deinem Calendly tut
+
+- **Buchen** (mit Erstellen): Der Bot bucht einen Termin zu einer freien Zeit eines deiner Termintypen für den Gast, den du nennst. Calendly schickt dem Gast die Einladung, und der Bot sagt dir, was er mit wem und wann gebucht hat.
+- **Verschieben** (mit Bearbeiten): Hast du die neue Zeit schon gewählt, bucht der Bot sie und sagt dann die alte ab. Der Gast bekommt eine Absage-E-Mail und eine neue Einladung. Soll der Gast die Zeit wählen, bitte den Bot, ihm seinen Link zum Verschieben zu schicken.
+- **Nichterscheinen markieren** (mit Bearbeiten): Der Bot markiert einen Gast, der nicht erschienen ist, oder hebt die Markierung auf.
+- **Absagen** (mit Löschen): Der Bot sagt den Termin für alle Gäste mit dem von dir genannten Grund ab. Calendly schickt den Gästen eine E-Mail, und das lässt sich nicht rückgängig machen.
+- **Teilen:** Der Bot schickt deinen Buchungslink, einen Einmal-Link oder einen Link zum Verschieben in den Chat oder wohin du willst.
+
+<Note>
+  Im kostenlosen Tarif von Calendly kann der Bot je Konto bis zu **5 Termine pro Tag** buchen. Darüber wird nichts gebucht, und der Bot bietet stattdessen einen Einmal-Link an.
+</Note>
+
+## Hinweise zu Buchungen
+
+Bucht, verschiebt oder storniert jemand in deinem Calendly, bekommen Telefon und Computer einen Hinweis mit dem Vornamen des Gasts, dem Termin und der Uhrzeit. Eine Verschiebung wird zu einem einzigen Hinweis mit alter und neuer Zeit.
+
+- Jedes Konto hat drei Schalter, anfangs alle an: **Neue Buchungen**, **Absagen** und **Verschobene Termine**.
+- Absagen, die du selbst machst, benachrichtigen dich nicht.
+- Hinweise brauchen die Berechtigung „Dir sagen, wenn jemand bucht oder absagt“ und einen Server, den Calendly erreichen kann. Steht etwas im Weg, sagt die Kontokarte, warum.
+
+## Den Schlüssel ersetzen oder löschen
+
+- Akzeptiert Calendly den Schlüssel nicht mehr, zeigt die Karte **Neuen Schlüssel einfügen**. Erstelle in Calendly einen neuen und füge ihn an derselben Stelle ein: Das Konto bleibt dasselbe.
+- **Trennen** löscht den Schlüssel in Mexerica sofort. In Calendly existiert er weiter, bis du ihn dort unter **Integrations › API and webhooks** löschst.
+
+## Andere Wege, Calendly zu nutzen
+
+Calendly gibt es auch in **Mexerica Plugins**. Nur die Verbindung auf dieser Seite zeigt deine Termine in Mexerica und lässt dich festlegen, was jeder Bot tun darf.

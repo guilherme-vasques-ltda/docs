@@ -7,7 +7,9 @@ description: "Choisissez où tourne un Bot (votre ordinateur, un serveur auto-h�
 Dans Mexerica, **ordinateur** et **moteur** sont deux choses distinctes :
 
 - **Ordinateur** est la machine où vivent les fichiers et où tournent les commandes : votre Mac, Windows ou Linux, un serveur à vous ou une **Box** dans le cloud.
-- **Moteur** est l'outil IA installé sur cette machine (Claude Code, Codex et autres) qui exécute les tours du Bot. Dans l'application, il apparaît comme **Moteur pour ce Bot** et dans **Moteurs**.
+- **Moteur** est l'outil IA installé sur cette machine (Claude Code, Codex et autres) qui exécute les tours du Bot. Dans l'application, il apparaît comme **Moteur de ce bot**, **Moteurs** ou simplement **IA**.
+
+Pour connecter, partager et entretenir chaque machine, voir [Les ordinateurs de vos Bots](/fr/bots/computers) et [Ordinateurs loués](/fr/bots/rented-computers). Pour laisser un Bot utiliser votre Agenda ou vos Notes, voir [Apps des appareils](/fr/apps/device-apps).
 
 ## Moteurs pris en charge
 
@@ -17,12 +19,20 @@ Mexerica utilise des adaptateurs fonctionnant avec le compte ou les identifiants
 | :--- | :--- |
 | **Claude Code** | Fonctionne via un adaptateur ACP avec votre propre compte Claude. |
 | **Codex** | Fonctionne via un adaptateur ACP avec votre propre compte ChatGPT/OpenAI. |
-| **OpenCode** | Pris en charge en local ou dans les images officielles. |
-| **Grok Build** | Pris en charge en local ou dans les images officielles. |
-| **Antigravity** | Pris en charge en local ou dans les images officielles. |
-| **Hermes** | Disponible dans les images officielles du projet. |
+| **OpenCode**, **Grok Build**, **Antigravity**, **DeepSeek Harness** et **Hermes Agent** | Tournent sur votre ordinateur ou dans les images officielles. |
+| **Pi** | Tourne sur votre ordinateur. |
+| **Cursor**, **CodeBuddy** et **MiniMax Code** | Tournent sur Mac et Linux. Non disponibles sous Windows. |
+| **ACP personnalisé** | Pour les développeurs : connecte un autre programme compatible ACP, sur Mac et Linux. |
 
 Dans une conversation, choisissez le **modèle** et l'**effort** proposés par le moteur actif. Dans **Connecter votre IA**, reliez des fournisseurs avec votre propre clé ; un même fournisseur peut avoir plusieurs profils numérotés, et un Bot inactif peut changer de profil sans perdre son historique.
+
+### Vercel Token Pass
+
+Si vous êtes abonné au **Vercel Token Pass**, connectez la carte **Vercel AI Gateway** avec une seule clé. Dans le sélecteur de modèle de Desktop, les modèles inclus dans le pass viennent en premier, dans le groupe **Vercel Token Pass** ; le catalogue complet reste juste en dessous. Pour trouver le groupe, cherchez « token pass ».
+
+- Le groupe filtre seulement ce qui est affiché, pas ce qui est facturé. Avec une clé standard, un modèle hors du pass utilise vos crédits Vercel payants.
+- Pour ne jamais dépenser de crédits supplémentaires, créez la clé sur Vercel avec **Restrict to Token Pass only**. **Tester la clé** accepte cette clé, qui ne fonctionne qu’avec les modèles du pass.
+- Voir la [documentation Vercel](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
 
 ### Modèle par défaut pour les nouveaux Bots
 
@@ -75,7 +85,7 @@ Les variantes publiées incluent `claude-code`, `codex`, `grok`, `antigravity`, 
 ## Ordinateur local, serveur auto-hébergé et Box
 
 - **Ordinateur local :** idéal pour travailler sur des dépôts déjà présents sur votre machine. S'il passe en veille ou s'éteint, le tour se met en pause jusqu'à son retour.
-- **Serveur auto-hébergé :** garde le moteur disponible 24 h/24 pour les travaux longs, les automatisations planifiées et le suivi sur mobile.
+- **Un ordinateur toujours allumé :** garde le moteur disponible 24 h/24 pour les travaux longs, les automatisations planifiées et le suivi sur mobile. Dans cette version, Desktop ne connecte pas encore un VPS tout seul. Voir [les options actuelles](/fr/bots/computers#serveur-linux-ou-vps).
 - **Box :** un ordinateur Linux dans le cloud avec son propre bureau qui fait tourner vos Bots et travaux 24 h/24 pendant que votre portable est fermé. Chaque Box partage son bureau avec les personnes autorisées ; une Box en pause ne consomme pas les ressources de l'équipe.
 - **Les conversations inactives s'endorment :** après 30 minutes sans activité, le programme d'IA de la conversation s'arrête et libère la mémoire de l'ordinateur ou du serveur. Votre prochain message la réveille avec le même historique ; cette première réponse peut prendre quelques secondes de plus. Une conversation qui répond, attend une approbation ou travaille en arrière-plan reste éveillée, et les horaires du Bot continuent. Cela vaut pour les conversations de toutes les applications, sauf avec l'IA intégrée à Desktop ou celle qui tourne sur l'iPhone lui-même. La personne qui gère le serveur peut le désactiver.
 
@@ -94,7 +104,7 @@ Avec **Ouvrir et utiliser des applications** activé, vos Bots ouvrent des appli
 
 Vous pouvez déplacer une conversation d'un ordinateur ou d'un moteur à un autre. L'historique suit ; les fichiers du répertoire de travail de l'ancienne machine peuvent y rester.
 
-Quand un moteur n'a plus de quota, est hors ligne ou échoue, ses conversations peuvent basculer vers le moteur alternatif choisi dans les paramètres, puis vers sa sauvegarde. L'historique suit toujours ; les fichiers restent où ils étaient.
+Quand un moteur n'a plus de quota, est hors ligne ou échoue, ses conversations peuvent basculer vers le moteur choisi dans **Solution de repli**, dans les détails de l’IA sous **Paramètres → Ordinateurs et IA**, puis vers la solution de repli de ce moteur. L'historique suit toujours ; les fichiers restent où ils étaient.
 
 <Tip>
   Si l'équipe n'a aucun ordinateur connecté lors de la création d'un Bot, l'application vous invite à connecter un moteur en ligne avant de commencer.

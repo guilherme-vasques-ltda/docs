@@ -13,7 +13,7 @@ Skyberga działa tylko na macOS i jest włączony na każdym koncie. Włączony 
 - **Używaj Skyberga na tym Macu** włącza pływający panel i skrót do wskazywania.
 - **Zezwól na tryby wykonujące akcje** jest domyślnie włączone. Gdy jest włączone, każda sesja startuje w trybie **Działaj**, a możesz przełączyć się na **Pokaż mi** lub **W tle**. Gdy jest wyłączone, Skyberga tylko pokazuje.
 - macOS poprosi o trzy uprawnienia: **Nagrywanie ekranu** (aby widzieć, co wskazujesz; uruchom ponownie aplikację po przyznaniu), **Dostępność** (do klikania i pisania) oraz **Mikrofon** (dla **Live** i do mówienia do panelu).
-- W sekcji **Chronione aplikacje** zobaczysz aplikacje zawsze chronione przez Mexerica (menedżery haseł, Ustawienia systemowe, aplikacje i strony bankowe oraz samą Mexerica) i możesz dodać własne. W chronionych aplikacjach Skyberga nie czyta ekranu, nie wskazuje ani nie działa.
+- W sekcji **Chronione aplikacje** zobaczysz aplikacje zawsze chronione przez Mexerica (menedżery haseł, Ustawienia systemowe, aplikacje i strony bankowe oraz samą Mexerica) i możesz dodać do 100 własnych przez **Dodaj aplikację**. W chronionych aplikacjach Skyberga nie czyta ekranu, nie wskazuje ani nie działa.
 
 ## Pokaż mi, W tle i Działaj
 
@@ -37,6 +37,20 @@ W takich sytuacjach pojawia się karta z linią **Dlaczego**, a Ty wybierasz **Z
 
 Ruch myszy ani używanie klawiatury nie wstrzymuje sesji, którą otworzysz. Aby ją wstrzymać, naciśnij **dwa razy Esc**: Skyberga pokaże **Wznów** (**Resume**). Nigdy nie wznawia się sam.
 
+Po każdym kroku Skyberga sprawdza ekran. Jeśli nie może potwierdzić, że się udało, mówi o tym zamiast twierdzić, że gotowe.
+
+## Szybkie decyzje
+
+Gdy dwa przyciski na ekranie wyglądają podobnie, szybka AI może pomóc Skyberdze wybrać właściwy. Na początku jest to wyłączone. Bez tego Skyberga decyduje tylko na podstawie tego, co rozstrzygnie Mac, a w razie wątpliwości pyta.
+
+1. W **Ustawienia → Skyberga → Szybkie decyzje (Jev)** wybierz, kto pomaga: **TypeSafe** (zalecane), **Gemini**, **OpenAI** lub **OpenRouter**. Serwer może też oferować opcję wliczoną w plan.
+2. Dodaj swój klucz. Zostaje tylko w pęku kluczy tego Maca, a rachunek wystawia dostawca.
+3. Włącz **Wysyłaj etykiety ekranu do Jev**. Najpierw zajrzyj do **Zobacz przykład wysyłanych danych**.
+4. Kliknij **Sprawdź połączenie**.
+
+To, co zostało wpisane, nigdy nie jest wysyłane. Po zmianie dostawcy Skyberga ponownie prosi o zgodę. Nigdy sama nie zmienia dostawcy.
+
+
 ## Skyberga Live
 
 **Live** łączy głos i ekran w jednej sesji. Skyberga:
@@ -50,7 +64,23 @@ Ruch myszy ani używanie klawiatury nie wstrzymuje sesji, którą otworzysz. Aby
 
 Panel pokazuje wiersze **Ty**, **Skyberga** i **Teraz**. Wiersz **Teraz** mówi, co robi w tej chwili, np. „Teraz: Klikam Wyślij”. Gdy coś się nie uda, Live mówi o tym na głos, a wiersz **Teraz** wyjaśnia powód prostymi słowami. Na chronionym celu (hasło, Vault lub płatność) klawisze, przewijanie i otwieranie aplikacji lub stron nie pytają o zgodę: Live zatrzymuje się i mówi, że ta część należy do Ciebie.
 
-Dostawcę głosu dla Live i to, co ma być przesyłane (tylko głos albo głos i ekran), wybierasz w **Ustawienia → Skyberga**, razem z limitem wydatków na sesję. **Zablokuj tryb Live** wyłącza Live bez wpływu na dyktowanie w czacie.
+### Konfiguracja Live
+
+W **Ustawienia → Skyberga** wybierz dostawcę i to, co ma być przesyłane, a potem włącz **Zezwól na tryb Live**. Po każdej zmianie aplikacja ponownie prosi o zgodę.
+
+- **Gemini Live** lub **OpenAI Realtime:** głos i ekran, z własnym kluczem albo, gdy jest to oferowane, przez **Mexerica Cloud**, bez klucza.
+- **Naturalna rozmowa (beta):** słucha, widzi i mówi jednocześnie. Tylko z własnym kluczem Google. Kosztuje około 0,11 USD za minutę z ekranem, naliczane nawet w ciszy, i najlepiej działa po angielsku.
+- **GPT-Live 1.2:** tylko głos, z własnym kluczem lub połączeniem OpenAI zapisanym w Głosie. Przez zapisane połączenie każda rozmowa trwa do 5 minut.
+
+Jeśli Twój klucz Google pochodzi z darmowego planu, Google może używać Twojego głosu i ekranu do ulepszania swoich produktów, a ludzie mogą je przeglądać.
+
+Co jest przesyłane: **Głos**, **Ekran** lub oba. Przynajmniej jedno pozostaje włączone. Ekran jest wysyłany z prędkością do 1 klatki na sekundę, tylko gdy się zmienia. Aby działać w aplikacjach przez Live, włącz też **Otwieraj i korzystaj z aplikacji** w ustawieniach tego Maca, w **Ustawienia → Komputery i AI**.
+
+- **Limit kosztu na sesję:** domyślnie **1 USD**, do wyboru od 0,50 do 20 USD. Panel ostrzega przy 80%, a po osiągnięciu limitu Live się wstrzymuje. To szacunek: rachunek wystawia dostawca.
+- **Zablokuj tryb Live** wyłącza Live bez wpływu na dyktowanie w czacie.
+- **Gdy brakuje uprawnienia:** jeśli mikrofon lub **Nagrywanie ekranu** są wyłączone w macOS, Live się wstrzymuje i pokazuje powód. Po zezwoleniu użyj **Kontynuuj Live**, albo **Zakończ Live**, aby zakończyć.
+
+### Wstrzymywanie Live
 
 Wstrzymanie Skybergi wyłącza też Live. **Wznów** przywraca oba, z mikrofonem i ekranem, które były włączone. Aby Live pozostał wyłączony, najpierw kliknij **Zakończ Live**. Live wraca jako nowa rozmowa, więc powiedz mu ponownie, co robisz. Pozostaje wyłączony, jeśli był już przez Ciebie zakończony, jeśli zatrzymał się z innego powodu, na przykład przez limit wydatków, albo jeśli używa GPT-Live 1.2 przez zapisane połączenie OpenAI, które za każdym razem wymaga nowego kliknięcia.
 
@@ -78,7 +108,7 @@ Przytrzymaj skrót **Wskaż i zapytaj** (domyślnie: **Control+Shift**, do zmian
 W **Ustawienia → Skyberga**:
 
 - **Rysuj na ekranie** (włączone): strzałki, ramki, karty i linie nad oknem. Tylko wizualne: nigdy nie klika, nie pisze i nie otwiera linków.
-- **Polecenia błyskawiczne** (włączone): czyszczenie rysunków, pauza, stop lub anulowanie bez wywoływania modelu. W trybie **Działaj** otwiera też stronę lub aplikację, przewija, przełącza karty, powiększa i cofa/przechodzi dalej. Pozostałe polecenia trafiają do wybranego modelu AI. Możesz podać codzienną nazwę aplikacji, np. „otwórz Chrome”. Jeśli żadna aplikacja tak się nie nazywa, niektóre znane strony, np. YouTube, otwierają się w Twojej przeglądarce.
+- **Polecenia błyskawiczne** (włączone): czyszczenie rysunków, pauza, stop lub anulowanie bez wywoływania modelu. W trybie **Działaj** otwiera też stronę lub aplikację, przewija, przełącza karty, powiększa, cofa i przechodzi dalej oraz otwiera wyszukiwanie na stronie (szukane słowo wpisujesz Ty). Pozostałe polecenia trafiają do wybranego modelu AI. Możesz podać codzienną nazwę aplikacji, np. „otwórz Chrome”. Jeśli żadna aplikacja tak się nie nazywa, niektóre znane strony, np. YouTube, otwierają się w Twojej przeglądarce.
 - **Głos na tym Macu** (włączone): przytrzymaj przycisk mikrofonu na panelu, powiedz coś i puść. Mac sam zamienia mowę na tekst, a dźwięk nigdy go nie opuszcza. Po angielsku i portugalsku krótkie polecenia, takie jak zatrzymanie czy przewijanie, wykonują się od razu; reszta trafia do pola tekstowego, a wysyłasz ją Ty. Za pierwszym razem macOS poprosi o uprawnienie **Rozpoznawanie mowy**. Jeśli Mac nie rozumie jeszcze sam Twojego języka, panel powie, co zrobić.
 - **Odpowiadaj, gdy powiem „Skyberga”** (wyłączone): po włączeniu mikrofon pozostaje otwarty, dopóki otwarty jest panel. Powiedz „Skyberga”, a potem czego chcesz, na przykład otwarcia kalendarza; po nazwie masz do **6 sekund**, aby zacząć, a panel powie, jeśli nie usłyszy żadnej prośby. Polecenie wykonuje się od razu, a reszta trafia do rozmowy bez czekania, aż ją sprawdzisz. Prośba dłuższa niż **15 sekund** nie jest wysyłana: tekst zostaje w polu z powiadomieniem, aby można było go sprawdzić i wysłać. To, co padnie bez nazwy, jest usuwane na Macu. **Liczy się każdy głos w pobliżu Maca, nawet z filmu.** Mikrofon zamyka się, gdy startuje Live, kończy się sesja, ekran zostaje zablokowany lub Mac przechodzi w uśpienie.
 
@@ -90,7 +120,7 @@ W **Ustawienia → Skyberga**:
 | **Przenieś fokus na Skyberga** | **Control+Shift+Spacja** |
 | **Wstrzymaj wszystko** | **Esc, Esc** (stały) |
 
-Inne skróty możesz nagrać w **Ustawienia → Komputery → Skyberga**. Kombinacje z **Control+Option** nie są akceptowane, ponieważ należą do VoiceOver.
+Inne skróty możesz nagrać w **Ustawienia → Komputery → Skyberga**. Użyj co najmniej dwóch modyfikatorów albo jednego modyfikatora i klawisza. Kombinacje z **Control+Option** nie są akceptowane, ponieważ należą do VoiceOver, ani te, których macOS już używa.
 
 ## Prywatność
 

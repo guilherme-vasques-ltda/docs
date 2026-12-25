@@ -1,0 +1,67 @@
+---
+title: "Approbation des actions"
+sidebarTitle: "Approbation des actions"
+description: "Choisissez si les Bots agissent seuls ou demandent d’abord, et voyez ce qui exige toujours votre accord."
+---
+
+Un Bot peut agir de deux façons :
+
+- **Approuver automatiquement :** il agit sans demander. Les commandes dangereuses demandent quand même confirmation.
+- **Demander avant :** il demande avant les actions qui modifient quelque chose.
+
+## Choisir comment démarrent les nouvelles conversations
+
+- **Desktop :** **Paramètres → Confidentialité et sécurité → Approbation des actions**. Cela s’applique aux nouvelles conversations sur cet ordinateur.
+- **iPhone et Android :** **Paramètres → Conversations → Approbation des actions**.
+- **CLI :** utilisez `/full-access` dans la conversation. Votre dernier choix est conservé.
+
+Si vous n’avez jamais choisi, les nouvelles conversations démarrent sur **Approuver automatiquement** quand votre serveur contrôle les commandes dangereuses. L’application vous le dit une fois, avant le premier message. Sur un serveur sans ce contrôle, elles démarrent sur **Demander avant**. Votre propre choix l’emporte toujours sur cette valeur par défaut.
+
+## Changer pour une seule conversation
+
+Dans la zone de saisie, basculez entre **Mode automatique** et **Accès complet** :
+
+- **Mode automatique :** les actions qui modifient quelque chose attendent votre accord.
+- **Accès complet :** le Bot agit sans demander, sauf pour la liste ci-dessous.
+
+Les demandes s’affichent dans la conversation et dans la [Boîte de réception](/fr/bots/inbox).
+
+## Ce qui exige toujours votre accord
+
+Même en **Accès complet**, le Bot s’arrête et demande avant de :
+
+- effacer le disque, votre dossier personnel ou un dossier système ;
+- formater ou effacer un lecteur ;
+- forcer un push sur la branche `main` ou `master` d’un dépôt, ou la supprimer ;
+- supprimer un dépôt, une base de données, un projet cloud, un cluster ou une [Box](/fr/bots/rented-computers).
+
+Ces demandes n’ont pas d’option pour toujours autoriser. Dans une réponse automatique, sans personne dans la conversation, la commande n’est pas exécutée.
+
+Quand Mexerica ne peut pas savoir avec certitude ce que fait une commande, il demande.
+
+## Les travaux qu’un Bot a confiés à un autre
+
+Dans un travail délégué, le Bot a aussi besoin de votre accord avant de :
+
+- pousser du code vers `main` ou `master`, ou fusionner une pull request ;
+- créer un tag ou une release ;
+- publier un paquet ou mettre quelque chose en ligne ;
+- ouvrir un élément du [Vault](/fr/areas/vault).
+
+Les travaux transmis par Berga et les conversations ouvertes par un service externe n’héritent jamais de l’**Accès complet**.
+
+## Limites
+
+<Warning>
+  Ce contrôle aide à éviter les accidents. Il ne remplace pas une sauvegarde.
+</Warning>
+
+- Certains programmes d’IA, comme Codex, ont leur propre terminal. Ce qu’ils y exécutent ne passe pas par ce contrôle.
+- Mexerica lit la commande, mais pas le contenu d’un fichier de script qu’elle appelle.
+- Une commande trop longue à vérifier ne s’exécute pas.
+
+## Voir aussi
+
+- [Approbations automatiques](/fr/bots/berga) : les règles que Berga apprend de vos réponses.
+- [Accès à l’ordinateur](/fr/security/overview) : voir l’écran, utiliser des applications et le terminal.
+- [Vérification des ordres cachés](/fr/security/hidden-order-check).

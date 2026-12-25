@@ -1,0 +1,176 @@
+---
+title: "Computadores para os seus Bots"
+sidebarTitle: "Computadores"
+description: "Ligue outro computador, veja o que os Bots fazem nele, escolha quem o pode usar e mude cada uma das suas definições."
+---
+
+Cada Bot trabalha num **computador**: é lá que os ficheiros ficam e os comandos correm. Esta página mostra como ligar os seus computadores e cuidar deles na app da Área de trabalho.
+
+- Para alugar um computador na cloud, veja [Computadores alugados](/pt-pt/bots/rented-computers).
+- Para escolher a IA que corre no computador, veja [Motores e computadores](/pt-pt/bots/runtimes).
+
+## Ligar outro computador
+
+Funciona no Mac, no Windows e no Linux.
+
+<Steps>
+  <Step title="Instale a app">
+    No outro computador, transfira o **Mexerica Desktop** em [mexerica.app/download](https://mexerica.app/download).
+  </Step>
+  <Step title="Inicie sessão com a mesma conta">
+    Use a mesma conta Google, Apple ou email. O computador entra sozinho nas suas equipas.
+  </Step>
+  <Step title="Confirme">
+    Abra **Definições → Computadores e IA**. O outro computador aparece na lista. Agora um Bot já pode trabalhar nele.
+  </Step>
+</Steps>
+
+Um computador seu só funciona enquanto está ligado e com a Mexerica aberta.
+
+### Telemóvel
+
+Instale a app no seu iPhone, iPad ou Android e inicie sessão com a mesma conta. O telemóvel acompanha, responde e aprova trabalhos. Os Bots não correm em telemóveis.
+
+### Servidor Linux ou VPS
+
+<Note>
+  **Em breve na Área de trabalho.** Em **Adicionar computador**, a opção **Seu próprio computador** (por SSH ou com um comando) mostra **Em breve** nesta versão.
+</Note>
+
+Até lá, para os Bots continuarem a trabalhar com o seu computador desligado:
+
+- instale o Mexerica Desktop num segundo computador que fique ligado; ou
+- use um [computador alugado](/pt-pt/bots/rented-computers), se o seu servidor o oferecer; ou
+- se souber compilar programas, use o comando `agent` da [linha de comandos (CLI)](/pt-pt/apps/cli).
+
+## Onde estão as definições
+
+- **Definições → Este computador:** o nome deste computador, o que os Bots fizeram nele, as credenciais para integrações e a mudança de conversas com os ficheiros.
+- **Definições → Computadores e IA:** todos os computadores da equipa que pode usar, as IAs de cada um e a utilização de IA.
+- **Menu ⋯ de cada computador → Definições…:** as definições próprias desse computador. Só as vê quem gere o computador. Se o computador estiver offline, veja as últimas definições que ele comunicou e não as pode alterar.
+
+Para mudar o nome de outro computador, use **Renomear** no menu **⋯** dele.
+
+## O que o Bot pode fazer sem perguntar
+
+Em **Definições…**, a parte **O que o bot pode fazer neste computador sem pedir a si** tem três interruptores:
+
+- **Ver o ecrã**
+- **Abrir e usar apps**
+- **Usar o terminal**
+
+Vêm ligados numa instalação nova no seu próprio computador, e desligados num computador da equipa. No próprio computador, o cartão **Quanta liberdade seus Bots têm aqui** tem mais três opções. Veja cada uma em [Segurança e permissões](/pt-pt/security/overview).
+
+Quando um Bot está a usar o computador, clique em **Parar Bots** para os parar a todos ali. Só voltam quando clicar em **Retomar**.
+
+## Partilhar um computador com a equipa
+
+<Steps>
+  <Step title="Abra o acesso">
+    Em **Definições → Computadores e IA**, abra o menu **⋯** do computador e escolha **Gerir acesso…**.
+  </Step>
+  <Step title="Escolha quem o pode usar">
+    Permite a toda a equipa, incluindo quem entrar mais tarde, ou só a algumas pessoas.
+  </Step>
+  <Step title="Escolha quem o gere">
+    Os gestores também podem adicionar IAs, mudar o nome do computador e deixar outros usá-lo. Só o dono escolhe os gestores.
+  </Step>
+</Steps>
+
+<Warning>
+  Quem puder usar o computador pode pôr Bots a ler o que lá está. Os itens do [Cofre](/pt-pt/areas/vault) partilhados com esse computador também ficam ao alcance.
+</Warning>
+
+## Arrancar sozinho e atualizar
+
+- **Open Mexerica at login:** a app abre quando inicia sessão no computador, para os Bots voltarem depois de reiniciar. Só aparece no próprio computador.
+- **Instalar atualizações automaticamente:** atualiza a Mexerica nesse computador quando não há nada a correr nele.
+
+## Evitar que o computador bloqueie
+
+- **Proteger contra pouca memória** (ligado por predefinição):
+  - acima de 80% de memória, para as IAs paradas. Voltam na mensagem seguinte;
+  - acima de 90%, para os processos que elas iniciaram;
+  - acima de 95%, reinicia todas as IAs e interrompe as respostas em curso.
+- **Também parar todos os contêineres Docker acima de 90%:** opcional. Inclui os contentores que você próprio iniciou.
+- **Hold new conversations when memory is high** (ligado por predefinição, nos 90%): acima do limite, não começa nada novo. O que já está a correr continua. Escolha entre 70% e 95% em **Limite de memória**.
+
+Quando uma mensagem fica retida, escolha **Esperar e enviar** ou **Escolher outra máquina**. Se esperar, segue sozinha quando houver memória livre.
+
+Se o disco estiver a encher, o computador pode mostrar um aviso com **Limpar caches**. Apaga caches de pacotes e de compilação, como Go, pnpm, pip e Docker. Os ficheiros de trabalho, os inícios de sessão e as imagens e volumes do Docker ficam. As instalações seguintes demoram mais.
+
+## Manter o Mac acordado
+
+Só no Mac, em **Impedir o repouso automático do Mac**:
+
+- **Desativado** (predefinido)
+- **While local jobs are running**
+- **While signed in to Mexerica**
+
+Com as duas últimas, também pode ativar **Só quando estiver ligado na energia** e **Manter a ecrã acesa**. A app tem de ficar aberta. Fechar a tampa ou escolher Suspender continua a pôr o Mac em repouso.
+
+## Terminal e portas
+
+Estas definições só aparecem no próprio computador:
+
+- **Abrir links do terminal na conversa** (Mac e Linux, ligado por predefinição): uma página aberta por um comando aparece como separador no navegador da conversa. A alteração aplica-se aos próximos terminais que abrir.
+- **Usar a chave de IA do seu terminal:** desligado até dizer que sim. Veja [como funciona](/pt-pt/bots/runtimes).
+- **Pasta do espaço de trabalho:** abra a pasta onde a Mexerica guarda o trabalho dos Bots.
+- **Portas locais:** mostra os programas que estão à espera de ligações neste computador. A lista é atualizada a cada 10 segundos. Nos processos que o permitem, use **Pausar** ou **Encerrar processo**.
+
+## Credenciais para integrações
+
+Deixe um Bot usar um serviço externo sem lhe entregar a chave. Só funciona na Área de trabalho, num computador que seja seu.
+
+<Steps>
+  <Step title="Adicione a credencial">
+    Em **Definições → Este computador**, no cartão **Credenciais para integrações**, clique em **Adicionar credencial**.
+  </Step>
+  <Step title="Preencha">
+    - **Nome:** letras maiúsculas, algarismos e `_`, como `BILLING_API`.
+    - **Chave:** a chave do serviço. Nunca mais é mostrada.
+    - **Endereço:** um único endereço `https://`. Só ele recebe a chave.
+    - **Caminho:** só são permitidos caminhos que comecem por este.
+    - **Métodos permitidos:** por exemplo, GET para ler e POST para enviar.
+    - **Como a chave é enviada:** como a documentação do serviço indicar.
+  </Step>
+  <Step title="Peça ao Bot">
+    Diga o nome da credencial no chat. O Bot pede a chamada e a Mexerica usa a chave para a fazer.
+  </Step>
+</Steps>
+
+- Use **Substituir chave** ou **Remover** quando quiser. Aplica-se à chamada seguinte.
+- Se a resposta do serviço trouxer a chave numa forma que a Mexerica reconheça, a resposta é recusada. As formas que não reconhece não ficam abrangidas.
+- As credenciais pertencem à conta e ao servidor em que tem sessão iniciada. Se mudar, adicione-as outra vez.
+- O registo guarda apenas o nome, o método, o resultado e o tamanho de cada chamada.
+- Não funciona com programas que só leem a chave de um ficheiro ou de uma variável de ambiente.
+
+O [Cofre](/pt-pt/areas/vault) é outra coisa e não alimenta este cartão.
+
+## Mover uma conversa com os ficheiros
+
+Quando move uma conversa **sem projeto** para outro computador, os ficheiros dela podem ir junto. A Área de trabalho mostra quantos ficheiros vão e o tamanho antes de confirmar.
+
+- **Mover com ficheiros:** até **500 ficheiros** e **200 MB**, com um máximo de **25 MB** cada.
+- **Mover sem ficheiros:** aparece quando algo passa o limite, o outro computador precisa de atualizar a app ou a opção está desligada.
+
+Os ficheiros acabam de ser movidos em segundo plano. Se alguns não chegarem, uma mensagem avisa e pode oferecer **Tentar de novo**. A conversa não volta para trás sozinha.
+
+Para nunca levar ficheiros, desligue **Levar os ficheiros da conversa ao mover** em **Definições → Este computador**. Vem ligado. Uma conversa de um projeto leva a pasta do projeto, como sempre.
+
+## Ver o ecrã
+
+No menu **⋯**, escolha **Abrir área de trabalho**, quando existir. Clique em **Assumir o controlo** para usar o computador. Um Mac pode pedir uma vez para aceitar ligações de rede.
+
+## Ver a utilização de IA
+
+Em **Definições → Computadores e IA**, a parte **AI usage** mostra o que as IAs da equipa leram e escreveram.
+
+- Agrupe por modelo, membro, IA, computador, Bot, trabalho, gatilho, origem ou resultado.
+- Compare com o período anterior e filtre como quiser.
+- O custo é uma estimativa a preços de tabela, não uma cobrança. Os modelos sem preço conhecido ficam de fora.
+- O interruptor do [aviso de utilização fora do normal](/pt-pt/bots/unusual-use) também está ali.
+
+## Remover um computador
+
+No menu **⋯**, escolha **Remover computador**. Os trabalhos nele param, mas o histórico fica. Se voltar a abrir a Mexerica nesse computador, ele volta à lista. Se foi perdido ou roubado, termina também a sessão dele em **Definições → Dispositivos ligados**.

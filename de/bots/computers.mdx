@@ -1,0 +1,176 @@
+---
+title: "Computer für deine Bots"
+sidebarTitle: "Computer"
+description: "Verbinde einen weiteren Computer, sieh, was Bots darauf tun, lege fest, wer ihn nutzen darf, und ändere jede seiner Einstellungen."
+---
+
+Jeder Bot arbeitet auf einem **Computer**: Dort liegen die Dateien und dort laufen die Befehle. Diese Seite zeigt, wie du deine Computer in der Desktop-App verbindest und pflegst.
+
+- Wie du einen Computer in der Cloud mietest, steht unter [Gemietete Computer](/de/bots/rented-computers).
+- Wie du die KI wählst, die auf dem Computer läuft, steht unter [Motoren & Computer](/de/bots/runtimes).
+
+## Einen weiteren Computer verbinden
+
+Das funktioniert mit Mac, Windows und Linux.
+
+<Steps>
+  <Step title="App installieren">
+    Lade auf dem anderen Computer **Mexerica Desktop** von [mexerica.app/download](https://mexerica.app/download) herunter.
+  </Step>
+  <Step title="Mit demselben Konto anmelden">
+    Nutze dasselbe Google-, Apple- oder E-Mail-Konto. Der Computer tritt deinen Teams von selbst bei.
+  </Step>
+  <Step title="Prüfen">
+    Öffne **Einstellungen → Computer und KI**. Der andere Computer erscheint in der Liste. Jetzt kann ein Bot darauf laufen.
+  </Step>
+</Steps>
+
+Ein Computer von dir arbeitet nur, solange er eingeschaltet und Mexerica geöffnet ist.
+
+### Telefon
+
+Installiere die App auf deinem iPhone, iPad oder Android-Gerät und melde dich mit demselben Konto an. Das Telefon verfolgt die Arbeit, antwortet und gibt frei. Auf Telefonen laufen keine Bots.
+
+### Linux-Server oder VPS
+
+<Note>
+  **Am Desktop bald verfügbar.** Unter **Computer hinzufügen** zeigt die Option **Dein eigener Computer** (über SSH oder mit einem Befehl) in dieser Version **Kommt bald**.
+</Note>
+
+Bis dahin hast du diese Möglichkeiten, damit Bots weiterarbeiten, während dein Computer aus ist:
+
+- installiere Mexerica Desktop auf einem zweiten Computer, der eingeschaltet bleibt; oder
+- nutze einen [gemieteten Computer](/de/bots/rented-computers), falls dein Server das anbietet; oder
+- falls du Programme bauen kannst, nutze den Befehl `agent` der [Kommandozeile (CLI)](/de/apps/cli).
+
+## Wo die Einstellungen liegen
+
+- **Einstellungen → Dieser Computer:** der Name dieses Computers, was Bots darauf getan haben, Zugangsdaten für Integrationen und das Umziehen von Gesprächen samt Dateien.
+- **Einstellungen → Computer und KI:** alle Computer des Teams, die du nutzen kannst, die KIs darauf und die Token-Nutzung.
+- **Menü ⋯ jedes Computers → Einstellungen…:** die Einstellungen dieses Computers. Das sehen nur Personen, die den Computer verwalten. Ist der Computer offline, siehst du die zuletzt gemeldeten Einstellungen und kannst sie nicht ändern.
+
+Um einen anderen Computer umzubenennen, nutze **Umbenennen** in seinem Menü **⋯**.
+
+## Was der Bot ohne Nachfrage tun darf
+
+Unter **Einstellungen…** hat der Abschnitt **Was der Bot auf diesem Computer tun darf, ohne zu fragen** drei Schalter:
+
+- **Bildschirm ansehen**
+- **Apps öffnen und verwenden**
+- **Terminal verwenden**
+
+Bei einer Neuinstallation auf deinem eigenen Computer sind sie an, auf einem Team-Computer aus. Am Computer selbst bietet die Karte **Wie kostenlos deine Bots hier sind** drei weitere Optionen. Jede einzelne findest du unter [Sicherheit und Berechtigungen](/de/security/overview#computerzugriff).
+
+Während ein Bot den Computer benutzt, klicke auf **Stoppe Bots**, um dort alle anzuhalten. Sie kommen erst zurück, wenn du auf **Fortsetzen** klickst.
+
+## Einen Computer mit dem Team teilen
+
+<Steps>
+  <Step title="Zugriff öffnen">
+    Öffne unter **Einstellungen → Computer und KI** das Menü **⋯** des Computers und wähle **Zugriff verwalten…**.
+  </Step>
+  <Step title="Festlegen, wer ihn nutzen darf">
+    Erlaube das ganze Team, auch Personen, die später dazukommen, oder nur einige Personen.
+  </Step>
+  <Step title="Festlegen, wer ihn verwaltet">
+    Verwalter können außerdem KIs hinzufügen, den Computer umbenennen und anderen die Nutzung erlauben. Nur die Person, der der Computer gehört, bestimmt die Verwalter.
+  </Step>
+</Steps>
+
+<Warning>
+  Wer den Computer nutzen darf, kann Bots lesen lassen, was darauf liegt. Auch [Vault](/de/areas/vault)-Einträge, die mit diesem Computer geteilt sind, sind für sie erreichbar.
+</Warning>
+
+## Von selbst starten und aktualisieren
+
+- **Open Mexerica at login:** Die App öffnet sich, wenn du dich am Computer anmeldest, sodass Bots nach einem Neustart wieder da sind. Wird nur am Computer selbst angezeigt.
+- **Updates automatisch installieren:** aktualisiert Mexerica auf diesem Computer, wenn darauf nichts läuft.
+
+## Damit der Computer nicht einfriert
+
+- **Schütze sich vor zu wenig Speicher** (standardmäßig an):
+  - über 80 % Arbeitsspeicher beendet es untätige KIs. Sie kommen bei der nächsten Nachricht zurück;
+  - über 90 % beendet es die Prozesse, die sie gestartet haben;
+  - über 95 % startet es alle KIs neu und unterbricht laufende Antworten.
+- **Stoppe außerdem alle Docker-Container über 90 %.:** optional. Das betrifft auch Container, die du selbst gestartet hast.
+- **Hältst du neue Sitzungen ab, wenn der Speicher voll ist** (standardmäßig an, bei 90 %): Oberhalb der Grenze startet nichts Neues. Was schon läuft, läuft weiter. Wähle unter **Speicherlimit** zwischen 70 % und 95 %.
+
+Wird eine Nachricht zurückgehalten, wähle **Warten und senden** oder **Wähle eine andere Maschine**. Wenn du wartest, geht sie von selbst raus, sobald wieder Speicher frei ist.
+
+Wird die Festplatte voll, zeigt der Computer eventuell einen Hinweis mit **Caches löschen**. Das löscht Paket- und Build-Caches, etwa von Go, pnpm, pip und Docker. Arbeitsdateien, Anmeldungen sowie Docker-Images und -Volumes bleiben. Die nächsten Installationen dauern länger.
+
+## Den Mac wach halten
+
+Nur Mac, unter **Verhindre den automatischen Ruhezustand des Mac**:
+
+- **Aus** (Standard)
+- **Während lokale Aufträge ausgeführt werden**
+- **While signed in to Mexerica**
+
+Bei den letzten beiden kannst du zusätzlich **Nur bei Stromanschluss** und **Lässt du den Bildschirm eingeschaltet** aktivieren. Die App muss geöffnet bleiben. Deckel zuklappen oder „Ruhezustand“ wählen versetzt den Mac trotzdem in den Ruhezustand.
+
+## Terminal und Ports
+
+Diese Einstellungen erscheinen nur am Computer selbst:
+
+- **Terminal-Links im Gespräch öffnen** (Mac und Linux, standardmäßig an): Eine Seite, die ein Befehl öffnet, erscheint als Tab im Browser des Gesprächs. Eine Änderung gilt für die nächsten Terminals, die du öffnest.
+- **KI-Schlüssel aus Ihrem Terminal verwenden:** aus, bis du zustimmst. Siehe [wie das funktioniert](/de/bots/runtimes#den-ki-schlüssel-aus-deinem-terminal-verwenden).
+- **Arbeitsbereichsordner:** öffnet den Ordner, in dem Mexerica die Arbeit der Bots ablegt.
+- **Lokale Häfen:** zeigt, welche Programme auf diesem Computer auf Verbindungen warten. Die Liste wird alle 10 Sekunden aktualisiert. Bei Prozessen, die das zulassen, nutze **Pause** oder **Prozess stoppen**.
+
+## Zugangsdaten für Integrationen
+
+Lass einen Bot einen externen Dienst nutzen, ohne ihm den Schlüssel zu geben. Das geht nur am Desktop, auf einem Computer, der dir gehört.
+
+<Steps>
+  <Step title="Zugangsdaten hinzufügen">
+    Klicke unter **Einstellungen → Dieser Computer** auf der Karte **Zugangsdaten für Integrationen** auf **Zugangsdaten hinzufügen**.
+  </Step>
+  <Step title="Ausfüllen">
+    - **Name:** Großbuchstaben, Ziffern und `_`, etwa `BILLING_API`.
+    - **Schlüssel:** der Schlüssel des Dienstes. Er wird nie wieder angezeigt.
+    - **Adresse:** eine einzelne `https://`-Adresse. Nur sie erhält den Schlüssel.
+    - **Pfad:** Erlaubt sind nur Pfade, die so beginnen.
+    - **Erlaubte Methoden:** zum Beispiel GET zum Lesen und POST zum Senden.
+    - **Wie der Schlüssel gesendet wird:** so, wie es die Dokumentation des Dienstes beschreibt.
+  </Step>
+  <Step title="Den Bot bitten">
+    Nenne im Chat den Namen der Zugangsdaten. Der Bot fordert den Aufruf an, und Mexerica setzt dafür den Schlüssel ein.
+  </Step>
+</Steps>
+
+- Nutze jederzeit **Schlüssel ersetzen** oder **Entfernen**. Das gilt ab dem nächsten Aufruf.
+- Enthält die Antwort des Dienstes den Schlüssel in einer Form, die Mexerica erkennt, wird die Antwort abgewiesen. Formen, die es nicht erkennt, sind nicht abgedeckt.
+- Zugangsdaten gehören zu dem Konto und Server, bei dem du angemeldet bist. Wechselst du, füge sie neu hinzu.
+- Protokolliert werden nur Name, Methode, Ergebnis und Größe jedes Aufrufs.
+- Es funktioniert nicht mit Programmen, die einen Schlüssel nur aus einer Datei oder Umgebungsvariable lesen.
+
+Der [Vault](/de/areas/vault) ist etwas anderes und speist diese Karte nicht.
+
+## Ein Gespräch samt Dateien umziehen
+
+Ziehst du ein Gespräch **ohne Projekt** auf einen anderen Computer um, können seine Dateien mitgehen. Der Desktop zeigt vor der Bestätigung, wie viele Dateien mitgehen und wie groß sie sind.
+
+- **Mit Dateien verschieben:** bis zu **500 Dateien** und **200 MB**, je Datei bis zu **25 MB**.
+- **Ohne Dateien verschieben:** erscheint, wenn etwas über dem Limit liegt, der andere Computer ein App-Update braucht oder die Einstellung aus ist.
+
+Die Dateien werden im Hintergrund fertig übertragen. Kommen manche nicht an, sagt dir das eine Meldung und bietet eventuell **Erneut versuchen** an. Das Gespräch zieht nicht von selbst zurück.
+
+Sollen nie Dateien mitgehen, deaktiviere unter **Einstellungen → Dieser Computer** die Option **Dateien der Unterhaltung beim Verschieben mitnehmen**. Sie ist standardmäßig an. Ein Gespräch in einem Projekt bringt wie immer seinen Projektordner mit.
+
+## Den Bildschirm sehen
+
+Wähle im Menü **⋯** **Desktop öffnen**, wenn der Punkt vorhanden ist. Klicke auf **Übernehmen**, um den Computer selbst zu bedienen. Ein Mac fragt eventuell einmal, ob er Netzwerkverbindungen annehmen soll.
+
+## KI-Nutzung ansehen
+
+Unter **Einstellungen → Computer und KI** zeigt der Abschnitt **Token-Nutzung**, was die KIs des Teams gelesen und geschrieben haben.
+
+- Gruppiere nach Modell, Mitglied, KI, Computer, Bot, Auftrag, Auslöser, Quelle oder Ergebnis.
+- Vergleiche mit dem vorherigen Zeitraum und filtere, wie du willst.
+- Die Kosten sind eine Schätzung nach Listenpreisen, keine Abrechnung. Modelle ohne bekannten Preis fehlen.
+- Dort liegt auch der Schalter für den [Hinweis auf ungewöhnliche Nutzung](/de/bots/unusual-use).
+
+## Einen Computer entfernen
+
+Wähle im Menü **⋯** **Computer entfernen**. Aufträge darauf werden angehalten, der Verlauf bleibt aber erhalten. Öffnest du Mexerica wieder auf diesem Computer, steht er erneut in der Liste. Ging er verloren oder wurde gestohlen, beende außerdem seine Sitzung unter **Einstellungen → Angemeldete Geräte**.

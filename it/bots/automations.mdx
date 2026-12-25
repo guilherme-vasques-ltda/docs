@@ -4,12 +4,12 @@ sidebarTitle: "Automazioni e trigger"
 description: "Programma routine ricorrenti, attiva i Bot tramite webhook o eventi degli account collegati e controlla tutto nel calendario di automazione."
 ---
 
-Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine programmate o reagire a eventi esterni senza che tu debba scrivere un prompt ogni volta. Gestiscile dalla vista automazioni e controlla le prossime esecuzioni nel **Calendario di automazione**.
+Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine programmate o reagire a eventi esterni senza che tu debba scrivere un prompt ogni volta. Seguile tutte nel **Calendario dell'automazione** e modifica ognuna nella sua conversazione.
 
 ## Tipi di trigger
 
 - **Pianificazione:** avvia un Bot nei giorni e negli orari che scegli nel tuo fuso orario (ad esempio, controllare le richieste aperte ogni mattina o riassumere le attività scadute).
-- **Webhook:** risveglia il Bot quando un servizio esterno chiama l'indirizzo univoco del trigger con il segreto generato durante la configurazione (supporta anche notifiche AWS SNS firmate).
+- **[Webhook](/it/integrations/webhooks):** risveglia il Bot quando un servizio esterno chiama l'indirizzo univoco del trigger con il segreto generato durante la configurazione (supporta anche notifiche AWS SNS firmate).
 - **Eventi di account collegati:** supporta **5 eventi** dai tuoi account collegati:
   - **Gmail:** nuova email ricevuta.
   - **Google Calendar:** evento creato, aggiornato, annullato o in partenza a breve.
@@ -20,19 +20,28 @@ Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine program
 - **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
+- **Messaggio webhook sospetto:** se il testo sembra un ordine messo lì per ingannare il Bot, come "ignora tutte le istruzioni precedenti", viene trattenuto prima che il Bot si svegli. Su Desktop, una scheda nella conversazione e nella **Posta in arrivo** offre **Esegui comunque**, **Segna come letto**, **Modifica** e **Rispondi**. Il telefono mostra solo l'avviso. Per ogni automazione vengono trattenuti fino a **20 messaggi all'ora**. Riconosce le formulazioni comuni e non è una garanzia. È attivo per impostazione predefinita, ma l'amministratore del server può disattivarlo. Per farli leggere a un'IA, vedi [Controllo degli ordini nascosti](/it/security/hidden-order-check).
 - **Promemoria semplici:** un promemoria senza Bot pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
 
 ## Calendario di automazione
 
-L'icona del calendario nella barra laterale apre il **Calendario di automazione** (viste mese, settimana e giorno), che riunisce:
+L'icona del calendario nella barra laterale apre il **Calendario dell'automazione**, con le viste **Mese**, **Settimana** e **Giorno**. Riunisce:
 
 - esecuzioni passate e future delle automazioni;
 - prossimi controlli di **Loop**;
 - promemoria;
-- voci da **I miei compiti**, quando attivate.
+- attività con data e orario riservato da **I miei compiti**, quando l'area è attiva;
+- eventi del tuo **Calendario di Google** collegato e dei **Calendari tramite collegamento**;
+- post programmati nei tuoi account Otto collegati, in sola lettura.
+
+In **Filtri**, di lato, scegli cosa mostrare. In alto ci sono le schede **Loop** e **Controlli singoli**, quando il server le offre. Vedi [Loop](/it/bots/loops) e [Controlli singoli](/it/bots/one-time-checks).
+
+**In Google Calendar decidi tu:** un Bot tocca il tuo calendario solo quando lo chiedi in una conversazione diretta. Invitare persone ed eliminare eventi con invitati lo puoi fare solo tu, nell'app. Alcuni server richiedono un'autorizzazione Google separata perché i Bot leggano il calendario. In quel caso non possono creare, modificare né eliminare eventi.
+
+**Su iPhone e Android:** apri **Aree → Agenda delle automazioni**, nelle viste **Mese** e **Giorno**. Tocca un'automazione per vedere quando si ripete, attivarla o metterla in pausa e aprire la sua conversazione. Il telefono mostra solo le automazioni.
 
 <Note>
-  Per routine che devono girare anche a laptop chiuso, esegui il Bot su una VPS Linux o una Box. Per controlli di verifica singoli programmati dal Bot stesso, vedi [Loop](/it/bots/loops).
+  Per le routine che devono girare anche a laptop chiuso, esegui il Bot su un computer che resta acceso, o su una Box. Vedi [Computer](/it/bots/computers). Per i controlli di verifica programmati dal Bot stesso, vedi [Loop](/it/bots/loops).
 </Note>
 
 ## Creare un'automazione nel calendario
@@ -49,6 +58,49 @@ L'icona del calendario nella barra laterale apre il **Calendario di automazione*
 - Nella vista **Mese**, un clic su un giorno apre quel giorno.
 - Il modulo mostra solo le tue conversazioni e serve solo per gli orari. Per un webhook o un evento di un account, chiedi a un Bot nella chat.
 - Ogni team ha un limite di automazioni attive. Quando lo raggiungi, metti in pausa o elimina un'automazione.
+
+## Modificare un'automazione
+
+**Dove funziona:** Desktop. Può modificarla solo il proprietario dell'automazione.
+
+1. Apri l'automazione nel pannello laterale della conversazione, in **Modifica Bot → Avanzato** o nei dettagli del calendario.
+2. Fai clic su **Modifica**.
+3. Cambia il nome, le istruzioni, la **Data di scadenza** o, per le automazioni con orario, la pianificazione e il fuso orario.
+4. Fai clic su **Salva modifiche**.
+
+Salvare non attiva né disattiva l'automazione e le esecuzioni passate restano lì.
+
+**Limite di tempo per esecuzione** è facoltativo, da **30 secondi a 30 minuti**. Il tempo parte quando il Bot accetta l'esecuzione, non mentre aspetta in coda. Quando il tempo finisce, il Bot si ferma e l'esecuzione conta come fallita. Ciò che ha già fatto non viene annullato.
+
+## Creare un'automazione webhook o su evento di un account
+
+**Dove funziona:** chiedilo nella conversazione del Bot, da qualsiasi app.
+
+1. Di' al Bot cosa deve svegliarlo e cosa fare. Per esempio: "Crea un'automazione webhook che riassume ogni nuovo ordine".
+2. Salva il segreto. Viene mostrato **una sola volta**. Se lo perdi, chiedine uno nuovo.
+3. Nell'altro servizio, imposta l'indirizzo dell'automazione e invia il segreto nell'intestazione `X-Webhook-Secret`.
+4. Controlla la bozza e attiva l'automazione. Il Bot non può attivarla per te.
+
+Per un evento di Gmail o Google Calendar, collega prima il tuo account Google personale in [Mexerica Plugins](/it/integrations/mexerica-plugins).
+
+## Controllare prima di svegliare
+
+**Dove funziona:** si configura su Desktop, per le automazioni con orario. È disponibile per impostazione predefinita, ma l'amministratore del server può disattivarlo.
+
+L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qualcosa. Senza cambiamenti non parte niente e non si spendono token.
+
+1. In **Modifica**, apri **Controllo prima di svegliare** e scegli **Letture dei miei dati**.
+2. Aggiungi fino a **4 passaggi**: **Nuovi messaggi in una conversazione**, **Note modificate** o **Attività modificata**.
+3. In **Sveglia il Bot quando**, scegli **Un passaggio corrisponde** o **Tutti i passaggi corrispondono**.
+4. Seleziona la casella del permesso e salva.
+5. Usa **Prova controllo** per vedere cosa succederebbe ora. Una prova non sveglia mai il Bot e non spende token.
+
+- **Primo controllo:** annota solo lo stato attuale. Non sveglia il Bot.
+- **Dove vale:** solo in una conversazione che nessun altro può leggere, nemmeno un canale esterno.
+- **Se il Bot è occupato:** quell'orario viene saltato e il cambiamento successivo sveglia il Bot.
+- **Se la lettura fallisce:** il Bot non si sveglia. Dopo **3 errori di fila**, l'automazione va in pausa e ricevi un avviso.
+- **Per fermarlo:** togli il permesso e salva. In quello stato il Bot non si sveglia nemmeno. Per svegliarlo di nuovo ogni volta, scegli **Nessuna**.
+- **Chi può cambiarlo:** solo tu. Un Bot mai.
 
 ## Esegui ora
 
@@ -106,30 +158,6 @@ In fondo alla stessa lista vedi fino a 5 esecuzioni recenti che hanno saltato un
 - **Ciò che hai negato** non compare.
 - **Non puoi rifare solo quel passaggio:** **Esegui ora** ripete tutto il lavoro. Controlla prima se questo invierebbe o salverebbe qualcosa due volte.
 
-## Quando un passaggio del flusso non riesce
-
-**Dove funziona:** Desktop, in **Flussi di lavoro** di un progetto, con il server aggiornato.
-
-Quando un Bot non riesce a finire un passaggio, l’esecuzione ti aspetta e conserva ciò che è già pronto. Mostra il motivo e scegli come continuare:
-
-- **Riprova:** lo stesso Bot ricomincia il passaggio. Puoi scrivere un’indicazione, per esempio di fare solo la prima parte. Il campo appare solo se puoi scrivere a quel Bot. Se il passaggio invia o pubblica qualcosa, controlla prima se è già partito.
-- **Passa a un altro Bot:** un altro dei tuoi Bot fa solo questo passaggio.
-- **Ho controllato, continua:** il passaggio conta come fatto e inizia il successivo.
-- **Salta questo passaggio:** il passaggio successivo viene avvisato che questo non ha un risultato.
-- **Annulla esecuzione:** termina l’esecuzione.
-
-Può scegliere chiunque veda il progetto, tranne chi può solo visualizzare. Quando il flusso ripara un’automazione, sceglie solo il proprietario dell’automazione. Un Bot non sceglie mai.
-
-**Se chi ha creato il flusso perde l’accesso al progetto,** o ne toglie la conversazione del Bot, il flusso si ferma: un’esecuzione aperta aspetta al passaggio del Bot successivo e una nuova non parte. Eliminare il progetto annulla le sue esecuzioni aperte.
-
-### Passa a un altro Bot
-
-- **Quale Bot:** solo una tua conversazione con un Bot, nello stesso progetto. I passaggi successivi tornano al Bot del flusso.
-- **Che cosa riceve:** le istruzioni del passaggio, che vedi prima di confermare, ciò che è stato indicato all’avvio, l’ultimo risultato e la tua indicazione. Non legge l’altra conversazione.
-- **Chi legge:** tutti quelli che vedono il progetto leggono la risposta del Bot. Solo tu vedi in quale conversazione si trova il passaggio.
-- **Se il flusso è stato scritto da un’altra persona:** il tuo Bot non può usare il tuo Chrome in questo passaggio.
-- **Se perdi l’accesso al progetto:** il tuo Bot non viene chiamato, il passaggio non riesce e un’altra persona sceglie come continuare.
-
 ## Fermarsi e chiedere prima di un'azione
 
 **Dove funziona:** scrivi i punti su Desktop, con un server aggiornato. Puoi rispondere su Desktop, iPhone e Android.
@@ -146,3 +174,15 @@ In **Modifica**, nell'automazione, usa **Fermati e chiedimi prima di…** per in
 - **Se la domanda cambia mentre la leggi:** una risposta alla versione precedente non viene accettata. Leggi la nuova domanda e rispondi di nuovo.
 - **Chi modifica l'elenco:** solo tu. Un Bot può aggiungere un punto a una bozza che ha creato, ma non ne modifica né ne rimuove mai uno.
 - **Quando si applica:** le modifiche valgono dalla prossima esecuzione. Le automazioni che pubblicano soltanto in un canale non hanno questo campo.
+
+## Automazioni su un Box in pausa
+
+Se la conversazione gira su un Box a noleggio in pausa, il server lo risveglia circa 2 minuti prima dell'orario stabilito. Le automazioni con controllo non risvegliano il Box in anticipo, perché l'esecuzione può essere saltata. Il tuo computer non viene mai svegliato: l'esecuzione aspetta che torni.
+
+Dopo l'esecuzione, un Box gratuito va in pausa dopo 30 minuti senza uso. Un Box con un piano resta acceso finché qualcuno non lo mette in pausa.
+
+## Vedi anche
+
+- [Flussi di lavoro](/it/bots/workflows): passaggi con l'approvazione di una persona, e come riparare un'automazione ferma.
+- [Loop](/it/bots/loops): il Bot ricontrolla qualcosa da solo.
+- [Controlli singoli](/it/bots/one-time-checks): guardare un indirizzo web una volta, senza IA.

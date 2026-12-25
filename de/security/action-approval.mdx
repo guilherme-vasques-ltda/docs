@@ -1,0 +1,67 @@
+---
+title: "Freigabe von Aktionen"
+sidebarTitle: "Freigabe von Aktionen"
+description: "Lege fest, ob Bots selbst handeln oder zuerst fragen, und sieh, was immer dein Ja braucht."
+---
+
+Ein Bot kann auf zwei Arten handeln:
+
+- **Automatisch freigeben:** Er handelt ohne Nachfrage. Gefährliche Befehle verlangen trotzdem eine Bestätigung.
+- **Vorher fragen:** Er fragt vor Aktionen, die etwas verändern.
+
+## Festlegen, wie neue Gespräche beginnen
+
+- **Desktop:** **Einstellungen → Privatsphäre und Sicherheit → Freigabe von Aktionen**. Gilt für neue Gespräche auf diesem Computer.
+- **iPhone und Android:** **Einstellungen → Gespräche → Freigabe von Aktionen**.
+- **CLI:** Nutze `/full-access` im Gespräch. Deine letzte Wahl bleibt erhalten.
+
+Hast du nie gewählt, beginnen neue Gespräche mit **Automatisch freigeben**, wenn dein Server gefährliche Befehle prüft. Die App sagt dir das einmal, vor der ersten Nachricht. Auf einem Server ohne diese Prüfung beginnen sie mit **Vorher fragen**. Deine eigene Wahl geht immer vor.
+
+## Für ein Gespräch ändern
+
+Wechsle im Nachrichtenfeld zwischen **Auto-Modus** und **Voller Zugriff**:
+
+- **Auto-Modus:** Aktionen, die etwas verändern, warten auf dein OK.
+- **Voller Zugriff:** Der Bot handelt ohne Nachfrage, außer bei der Liste unten.
+
+Anfragen erscheinen im Gespräch und im [Posteingang](/de/bots/inbox).
+
+## Was immer dein Ja braucht
+
+Auch bei **Voller Zugriff** hält der Bot an und fragt, bevor er:
+
+- die Festplatte, deinen persönlichen Ordner oder einen Systemordner löscht;
+- ein Laufwerk formatiert oder leert;
+- per Force-Push den Branch `main` oder `master` eines Repositorys überschreibt oder ihn löscht;
+- ein Repository, eine Datenbank, ein Cloud-Projekt, einen Cluster oder eine [Box](/de/bots/rented-computers) löscht.
+
+Bei diesen Anfragen gibt es keine Option „immer erlauben“. In einer automatischen Antwort, bei der niemand im Gespräch ist, läuft der Befehl nicht.
+
+Ist Mexerica nicht sicher, was ein Befehl tut, fragt es.
+
+## Aufträge, die ein Bot an einen anderen übergeben hat
+
+In einem delegierten Auftrag braucht der Bot auch dein Ja, bevor er:
+
+- Code nach `main` oder `master` pusht oder einen Pull Request mergt;
+- ein Tag oder Release erstellt;
+- ein Paket veröffentlicht oder etwas live schaltet;
+- einen [Vault](/de/areas/vault)-Eintrag öffnet.
+
+Von Berga weitergegebene Aufträge und von einem externen Dienst geöffnete Gespräche erben nie **Voller Zugriff**.
+
+## Grenzen
+
+<Warning>
+  Diese Prüfung hilft, Unfälle zu vermeiden. Sie ersetzt kein Backup.
+</Warning>
+
+- Manche KI-Programme wie Codex haben ein eigenes Terminal. Was sie dort ausführen, läuft nicht durch diese Prüfung.
+- Mexerica liest den Befehl, aber nicht den Inhalt einer Skriptdatei, die der Befehl aufruft.
+- Ein Befehl, der zum Prüfen zu lang ist, läuft nicht.
+
+## Siehe auch
+
+- [Automatische Genehmigungen](/de/bots/berga#automatische-freigaben): Regeln, die Berga aus deinen Antworten lernt.
+- [Computerzugriff](/de/security/overview#computerzugriff): Bildschirm sehen, Apps nutzen und das Terminal verwenden.
+- [Prüfung auf versteckte Anweisungen](/de/security/hidden-order-check).

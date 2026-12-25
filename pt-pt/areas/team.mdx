@@ -1,0 +1,118 @@
+---
+title: "Equipa e membros"
+sidebarTitle: "Equipa e membros"
+description: "Convide pessoas, escolha o papel de cada uma, exporte os dados e trate da faturação da equipa."
+---
+
+Uma **equipa** junta pessoas, Bots, projetos e computadores. Pode pertencer a várias. Estes passos fazem-se na Área de trabalho.
+
+## Convidar alguém
+
+<Steps>
+  <Step title="Abra os Membros">
+    Vá a **Definições → Membros** e clique em **Convidar**.
+  </Step>
+  <Step title="Preencha o convite">
+    Escreva o **E-mail** e escolha um papel em **Entra como**. Começa em **Editor** e pode ser alterado depois.
+  </Step>
+  <Step title="Envie">
+    Clique em **Convidar**. A pessoa inicia sessão na Mexerica com esse mesmo email e encontra lá a equipa.
+  </Step>
+</Steps>
+
+Se o email não chegou, abra o menu na linha da pessoa:
+
+- **Reenviar e-mail** envia-o outra vez.
+- **Copiar link de convite** permite-lhe enviar você a ligação. Só funciona para o email convidado.
+- **Cancelar convite** retira o convite.
+
+Só os administradores convidam, mudam papéis e removem pessoas.
+
+## O que cada papel pode fazer
+
+| | Leitor | Editor | Administrador |
+| :--- | :---: | :---: | :---: |
+| Ver membros, Boards, painéis e contas ligadas | Sim | Sim | Sim |
+| Conversar com Bots e trabalhar em trabalhos | Sim | Sim | Sim |
+| Fazer consultas só de leitura em bases de dados | Sim | Sim | Sim |
+| Usar as credenciais de cloud, Kubernetes e Git da equipa | Não | Sim | Sim |
+| Criar e editar Boards, designs e painéis | Não | Sim | Sim |
+| Preparar, aprovar e executar alterações em bases de dados | Não | Sim | Sim |
+| Escrever as skills, instruções e memórias da equipa | Não | Sim | Sim |
+| Criar gatilhos, por horário ou por evento | Não | Sim | Sim |
+| Mudar o nome e a imagem da equipa | Não | Sim | Sim |
+| Ligar ou remover integrações | Não | Não | Sim |
+| Convidar pessoas, mudar papéis e remover membros | Não | Não | Sim |
+| Gerir webhooks, servidores MCP, IAs e domínios de email | Não | Não | Sim |
+
+## Mudar um papel ou remover alguém
+
+Em **Definições → Membros**, abra o menu na linha da pessoa:
+
+- **Make Viewer**, **Make Editor** ou **Make Administrator** muda o papel.
+- **Remover da equipa** tira a pessoa. Ela perde as conversas da equipa. Os computadores que partilhou deixam de estar partilhados, e os alugados através da Mexerica passam para o dono da equipa.
+
+## Deixar os colegas entrarem com o email da empresa
+
+Um administrador pode deixar qualquer pessoa com o email da empresa encontrar a equipa e entrar, sem convite.
+
+1. Abra **Definições → Geral**.
+2. Em **Domínios de e-mail permitidos**, ative a descoberta por domínio.
+
+O domínio vem do seu próprio email. Não se podem usar fornecedores públicos, como o gmail.com.
+
+## Definições gerais
+
+Em **Definições → Geral**:
+
+- **Nome** e ícone: os administradores e editores podem alterá-los. O nome pode ter até 80 caracteres.
+- **Team code:** copie-o se o suporte o pedir.
+- **Prévias de link no chat**, **Mapas no chat** e **Visuais nas respostas:** ligados por predefinição para toda a equipa.
+- **Cliente OAuth do Google** (opcional): use o seu próprio projeto da Google Cloud para ligar o Gmail, o Google Drive e o Google Calendar, com um **ID do cliente** e um **Secret do cliente**.
+
+## Exportar e importar os dados
+
+Em **Definições → Geral → Migração de dados**, um administrador transfere um ZIP com **Exportar ZIP**. Inclui definições, conhecimento, texto das conversas e itens de trabalho. Ficam de fora palavras-passe, chaves, sessões abertas e ficheiros.
+
+<Warning>
+  O ZIP tem as conversas privadas da equipa e pode conter segredos que alguém colou no texto. Guarde-o num sítio seguro.
+</Warning>
+
+**Importar ZIP para uma nova equipa** cria sempre outra equipa, em que é o único membro. Depois:
+
+- convide outra vez as pessoas;
+- volte a ligar as contas e os computadores;
+- ative as automações, que chegam desativadas.
+
+Importe apenas um ZIP em que confie.
+
+## Ver o registo de auditoria
+
+**Definições → Log de auditoria** mostra o que as pessoas e os Bots fizeram.
+
+- Escolha entre **Trabalhos** e **Todos os eventos**.
+- Veja a atividade da **Equipa** ou só as **Minhas**.
+- **Somente mutações** mostra só o que alterou alguma coisa.
+- O **Período** começa em 7 dias.
+- **Exportar tudo** transfere um ZIP.
+
+## Faturação
+
+**Definições → Cobrança** trata só dos [computadores alugados](/pt-pt/bots/rented-computers). A utilização de IA é paga diretamente a cada fornecedor.
+
+- O plano define quantos **vCPU** podem funcionar ao mesmo tempo. Os computadores em pausa não contam.
+- No limite, o que já está a funcionar continua. Para ligar mais um, coloque um computador em pausa ou mude de plano.
+- **Gerir cobrança** abre o portal da Stripe no navegador, para mudar de plano, atualizar o cartão ou cancelar.
+
+Num servidor sem planos, o ecrã diz que não há limite ou que ainda não é possível comprar planos.
+
+## Sair ou eliminar uma equipa
+
+As duas opções estão no fim de **Definições → Geral**.
+
+- **Sair da equipa:** perde o acesso até alguém o voltar a convidar. Os seus computadores deixam de estar partilhados, e os alugados passam para o dono da equipa.
+- **Eliminar equipa:** toda a gente perde o acesso, e os computadores alugados são apagados com os respetivos ficheiros. O histórico do WhatsApp e os inícios de sessão dos Mexerica Plugins começam logo a ser removidos. Passados 30 dias, parte dos dados é apagada, como Boards e memórias da equipa. As conversas ficam guardadas.
+
+<Warning>
+  Não é possível anular a eliminação de uma equipa.
+</Warning>

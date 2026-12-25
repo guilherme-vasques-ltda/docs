@@ -1,29 +1,168 @@
 ---
 title: "Projekty"
 sidebarTitle: "Projekty"
-description: "Grupuj repozytoria GitHub, instrukcje zespołu, wspólną pamięć projektu, prywatne notatki szyfrowane Vaultem i konektory projektowe."
+description: "Zgrupuj repozytoria GitHub, instrukcje, pamięć, przepływy pracy i foldery na każdym komputerze w jednym projekcie."
 ---
 
-**Projekt** grupuje repozytoria GitHub jednego systemu (każde na swojej gałęzi), instrukcje zespołu, wspólne notatki i decyzje, prywatne notatki szyfrowane Vaultem oraz konektory przypisane do projektu.
+**Projekt** grupuje repozytoria GitHub jednego systemu, każde na swojej gałęzi, z instrukcjami i pamięcią zespołu. Zlecenia i Boty projektu od razu wiedzą, których repozytoriów używać i jakich instrukcji się trzymać.
 
-## Tworzenie, edycja i limity
+<Note>
+  Aby podłączyć repozytoria, aplikacja GitHub Mexerica musi być zainstalowana na koncie lub w organizacji, które są ich właścicielami.
+</Note>
 
-- **Desktop:** przejdź do **Zlecenia → Dodaj projekt → Projekt GitHub** (lub **Projekty** na pasku bocznym).
-- **Mobile:** przejdź do **Zlecenia → Projekty**.
+## Utwórz projekt
+
+1. W wersji na komputer otwórz **Zlecenia → Dodaj projekt → Projekt GitHub**. Możesz też użyć **Nowy projekt** w obszarze **Projekty** lub w **Ustawienia → Zespół → Projekty**. Na telefonie otwórz **Zlecenia → Projekty**.
+2. Nazwij projekt.
+3. W **Połącz repozytorium GitHub** wpisz część nazwy i wybierz repozytorium. Sprawdź gałąź.
+4. Jeśli chcesz, napisz **Instrukcje projektu**.
+5. W **Kto to widzi** wybierz, kto ma dostęp.
+6. Kliknij **Utwórz projekt**.
 
 | Pole | Limit i zachowanie |
 | :--- | :--- |
-| **Nazwa i folder** | Do **80 znaków**. Odpowiada `~/Mexerica/<nazwa>` na każdym komputerze (folder jest ustalany przy tworzeniu i nie zmienia się po zmianie nazwy). |
-| **Repozytoria GitHub** | Do **20 repozytoriów** na projekt, każde ze sprawdzoną gałęzią. |
-| **Instrukcje projektu** | Do **8 000 znaków**, łączone z instrukcjami zespołu oraz plikiem `AGENTS.md` każdego repozytorium. |
-| **Widoczność** | **Cały zespół**, **Tylko ja** lub **Wybrane osoby**. |
+| **Nazwa projektu** | Do **80 znaków**. Nazwa ustala domyślny folder `~/Mexerica/<name>`. Nie zmienia się po późniejszej zmianie nazwy projektu. |
+| **Kategoria** (komputer) | Wybierz z listy albo **Niestandardowe**, aby wpisać nazwę do 40 znaków. Bez kategorii projekt jest w **Generał**. Kategoria nie zmienia tego, kto widzi projekt. |
+| **GitHub repozytoria** | Do **20 repozytoriów**, każde na swojej gałęzi. |
+| **Instrukcje projektu** | Do **8000 znaków**. Obowiązują razem z instrukcjami zespołu i plikiem `AGENTS.md` każdego repozytorium. |
+| **Kto to widzi** | **Wszyscy w zespole**, **Tylko ja** lub **Ludzie, których wybieram**. |
 
-## Pamięć projektu, Prywatne notatki (Vault) i Konektory
+Boty, z którymi rozmawiają inni, mogą dołączać tylko do projektów widocznych dla całego zespołu.
 
-- **Wspólna pamięć projektu:** mieści do **24 notatek** (maks. 800 znaków każda) i **24 decyzji** (maks. 500 znaków każda) z wyszukiwaniem hybrydowym. Jawne dane logowania są automatycznie odrzucane.
-- **Prywatne notatki („Tylko ja”):** szyfrowane end-to-end za pomocą **AES-256-GCM (`A256GCM`)** przez [Vault](/pl/areas/vault) — serwer nigdy ich nie czyta ani nie indeksuje. Wymaga komputera dodanego do Vaultu.
-- **Konektory projektowe:** obsługiwane zestawy narzędzi (np. **Sentry** i **PostHog**) można przypisać bezpośrednio do projektu (`organization`, `region`, `projectId`).
-- **Obszar Projektów:** osobiste grupowanie wizualne widoczne tylko dla Ciebie — do **50 grup** (nazwy do 80 znaków) i **2 000 umieszczonych pozycji**; niepogrupowane pojawiają się w **Nieposortowane**.
+### Zacznij od zera
+
+**Gdzie działa:** komputer, z włączoną opcją **Git z aplikacji**.
+
+Jeśli kod jeszcze nie istnieje, przy tworzeniu projektu zaznacz **Zacznij od zera** i nazwij repozytorium. Aplikacja utworzy na tym komputerze folder z `README.md`, plikiem `.gitignore` ignorującym pliki `.env` i pierwszym commitem.
+
+Jeśli zespół ma połączony GitHub, **Utwórz repozytorium na GitHubie** jest już zaznaczone, a repozytorium jest prywatne. Aby było publiczne, trzeba zaznaczyć **Rozumiem**. Jeśli GitHub zawiedzie, folder i projekt i tak są gotowe, a opublikować możesz później.
+
+## Znajdź i zarządzaj
+
+**Ustawienia → Zespół → Projekty** pokazuje wszystkie projekty, które widzisz, od ostatnio zmienianych. Możesz szukać po nazwie lub repozytorium i filtrować po kategorii. Kliknij projekt, aby otworzyć jego stronę. **Tylko do odczytu** oznacza projekty, których nie możesz zmieniać.
+
+Administrator serwera może ukryć tę listę.
+
+## Wybierz, czego używają Boty
+
+Każde repozytorium ma przełącznik włączający lub wyłączający jego użycie przez Boty. Wyłączone pozostaje połączone, ale zlecenia i Boty projektu nie dostają już do niego dostępu z Mexerica.
+
+- Zmiana działa od następnej prośby Bota o dostęp. Dostęp już przyznany trwa do godziny.
+- Nie blokuje to plików, które Bot już ma na komputerze, ani Twojego konta GitHub podłączonego do Bota.
+- Usunięcie repozytorium z projektu nie kasuje klonów na komputerach.
+
+## Foldery na każdym komputerze
+
+**Gdzie działa:** komputer, w sekcji **Foldery** na stronie projektu.
+
+Zlecenie klonuje repozytorium, gdy pierwszy raz go potrzebuje. Możesz też przygotować je wcześniej:
+
+- **Klonuj teraz** pobiera repozytorium na ten komputer. **Zatrzymywać się** przerywa, a **Spróbuj ponownie** powtarza po błędzie.
+- **Klonuj z linku** przyjmuje link GitHub, na przykład `github.com/owner/repo`. Jeśli repozytorium nie było w projekcie, zostaje dodane.
+- **Wybierz folder…** używa innego folderu na tym komputerze. **Użyj folderu domyślnego** wraca do `~/Mexerica/<name>`.
+- **Opublikuj na GitHubie** pojawia się dla folderu Git, którego nie ma jeszcze na GitHubie. Repozytorium jest na początku prywatne. Aplikacja odrzuca foldery z plikami wyglądającymi na sekrety.
+
+Jeśli widzisz **Folder został przeniesiony. Wybierz go ponownie.**, nowe zlecenia projektu nie ruszą na tym komputerze, dopóki nie wybierzesz folderu jeszcze raz.
+
+**Twoje inne komputery** pokazują tylko stan każdego z nich. Aby zmienić folder komputera, użyj na nim wersji na komputer. Wyłączenie **Git z aplikacji** ukrywa przyciski klonowania, zaczynania od zera i publikowania.
+
+## Folder na Drive
+
+**Folder na Drive** to skrót do folderu w zespołowym [Drive](/pl/areas/drive). Wybrać, zmienić lub usunąć go może każdy, kto może edytować projekt.
+
+Skrót nie zmienia tego, kto może otworzyć folder, i nie daje Botom dostępu. Jeśli ktoś zmieni nazwę folderu, wybierz go ponownie. Nie można używać folderów osobistych, grupowych ani Botów.
+
+## Pamięć i notatki
+
+- **Pamięć projektu:** do **24 notatek** po 800 znaków i **24 decyzji** po 500 znaków. Serwer odrzuca hasła i klucze w zwykłym tekście. W zleceniu używane są tylko notatki osób, które mogą edytować projekt lub uczestniczą w tym zleceniu.
+- **Notatki „Tylko ja”:** szyfrowane na Twoich urządzeniach kluczem [Vaultu](/pl/areas/vault). Serwer nie może ich czytać. Ten komputer musi być w Twoim Vaulcie.
+- **Czytanie notatek „Tylko ja” na innym komputerze:** aplikacja pokazuje kod. Porównaj go z kodem klucza notatek na urządzeniu, które już je czyta, i wybierz **Ten sam kod**. Jeśli żadne Twoje urządzenie ich nie czyta, nie potwierdzaj.
+
+Jeśli stracisz wszystkie urządzenia w Vaulcie, notatek „Tylko ja” nie da się odzyskać.
+
+## Obszar Projekty
+
+Obszar **Projekty** pokazuje zlecenia projektu jako listę lub karty, według grupy lub stanu. Kolumna z tym, co czeka na Ciebie, jest pierwsza.
+
+- **Nowa grupa** tworzy Twoją własną grupę. Przeciągnij zlecenie, aby zmienić jego grupę. Tylko Ty widzisz swoje grupy.
+- To, co nie jest w grupie, zostaje w **Luźne**. Usunięcie grupy odsyła tam jej zlecenia.
+- Limity: do **50 grup** o nazwach do 80 znaków i **2000 umieszczonych pozycji**.
+
+Administrator serwera może wyłączyć ten obszar.
+
+## Przepływy pracy
+
+Przepływ pracy to sekwencja kroków, które Bot wykonuje w projekcie, w razie potrzeby z Twoim zatwierdzeniem.
+
+**Gdzie działa:** komputer, z funkcją włączoną na serwerze.
+
+1. Na stronie projektu otwórz **Przepływy pracy** i kliknij **Nowy przepływ pracy**.
+2. Wybierz szablon: **Klasyfikuj incydent**, **Klasyfikuj, napraw i zatwierdź PR** lub **Napraw automatyzację**.
+3. Nazwij go i wybierz jedną ze swoich rozmów z Botem w tym projekcie.
+4. Kliknij **Utwórz przepływ pracy**, a potem **Rozpocznij wykonanie**.
+
+Gdy krok czeka na człowieka, użyj **Zatwierdź** lub **Poproś o zmiany**. Wykonanie możesz w każdej chwili wstrzymać, wznowić lub anulować.
+
+- **Kto może tworzyć:** każdy, kto może edytować projekt.
+- **Kto może uruchamiać i zatwierdzać:** każdy, kto widzi projekt, poza osobami z rolą **Przeglądarka**. Przy naprawie automatyzacji decyduje tylko jej właściciel.
+- **Limity:** 2 wykonania jednocześnie na przepływ, 10 na zespół i 20 otwartych wykonań na przepływ. Przy tworzeniu możesz wybrać od 1 do 10 jednocześnie.
+- **Historia:** zakończone wykonania są na liście przez 7 dni.
+
+Kroki i postępowanie po błędzie opisują [Przepływy pracy](/pl/bots/workflows).
+
+## Obserwowanie przeglądu
+
+Gdy rozmowa jest powiązana z pull requestem na GitHubie, obserwowanie śledzi jego testy i przegląd, aż wszystko przejdzie. Jest domyślnie włączone.
+
+- Jeśli test nie przejdzie, ktoś poprosi o zmiany lub jest konflikt, Bot sam próbuje to naprawić, do **3 razy**.
+- Po trzeciej porażce obserwowanie się wstrzymuje i powiadamia właściciela rozmowy na telefonie.
+- Gdy wszystko przejdzie, właściciel dostaje informację, że pull request jest gotowy do zatwierdzenia.
+
+W wersji na komputer najedź na etykietę pull requesta u góry rozmowy. Tylko właściciel rozmowy widzi przełącznik **Obserwuj przegląd, aż będzie zielony**, który wyłącza i ponownie włącza obserwowanie. Ponowne włączenie zeruje liczbę prób.
+
+## Gotowe do wysłania linki z prośbą
+
+W obszarze **Projekty** przycisk **Kopiuj link żądania** kopiuje link z prośbą o zlecenie i projektem. Kto otworzy link, dostaje szkic do przeczytania. Nic samo się nie wysyła i nie zmieniają się żadne uprawnienia.
+
+Jeśli jest już szkic, wybierz **Dodaj do szkicu**, **Zastąp szkic** lub **Anuluj**. Aby to wyłączyć, użyj **Ustawienia → Wygląd → Gotowe linki żądania**.
+
+## Symulator telefonu
+
+**Gdzie działa:** komputer, w rozmowie projektu działającej na tym komputerze.
+
+Oglądaj aplikację na iPhone'a lub Androida obok czatu, gdy Bot edytuje kod. iPhone wymaga Maca z Xcode. Android wymaga Android Studio, na Macu, w Windows lub Linuksie.
+
+1. W menu rozmowy wybierz **Symulator telefonu**.
+2. Wybierz urządzenie i kliknij **Włącz**.
+
+- **Na Androidzie:** klikaj ekran, aby stukać, i używaj **Powrót**, **Ekran główny**, **Obróć** oraz pola tekstowego. Pole przyjmuje litery, cyfry, spacje i `. , @ _ -`.
+- **Na iPhonie:** aby stukać i pisać, użyj **Otwórz w Simulator**.
+
+Ekran się wstrzymuje, gdy panel jest ukryty albo aplikacja nie jest aktywna przez 30 sekund. Aby ukryć opcję, wyłącz **Symulator telefonu** w **Ustawienia → Wygląd**.
+
+## Projekty z folderami lokalnymi
+
+Zlecenia można też grupować według folderów na komputerze, bez GitHuba. Ta część istnieje tylko w wersji na komputer.
+
+- **Wybór folderu:** w **Zlecenia → Dodaj projekt** kliknij **Wybierz folder**. Nowe zlecenia projektu używają tego folderu, gdy działają na tym komputerze.
+- **Pamięć projektu:** w tym samym miejscu zbierz do **8 folderów**, prywatną notatkę do 800 znaków oraz dokumenty z Drive i Wiki. Opcja używania pamięci projektu w prywatnych zleceniach wysyła modelowi tylko istotne fragmenty. Pliki lokalne nie trafiają do Drive.
+- **Zsynchronizowane projekty:** na serwerze trzymasz tylko wybrane notatki i decyzje, aby używać ich na innych urządzeniach lub z innymi. Utwórz taki projekt w **Ustawienia → Pamięć i instrukcje → Projects**, a potem powiąż go w lokalnej pamięci projektu na każdym urządzeniu.
+
+### Polecenia projektu
+
+Ikona terminala obok folderu projektu na pasku bocznym otwiera **Polecenia projektu**. Zapisz tam często uruchamiane polecenia, na przykład serwer deweloperski.
+
+1. Autoryzuj folder, jeśli aplikacja o to poprosi.
+2. Kliknij **Nowe polecenie projektu** i wypełnij nazwę, **Wykonywalny**, argumenty i folder.
+3. Używaj **Zacznij**, **Zatrzymywać się** i **Zobacz dane wyjściowe**.
+
+- **Uruchom automatycznie** i **Biegnij dalej** są opcjonalne. Automatyczne uruchamianie wymaga Twojej zgody.
+- Po 3 automatycznych restartach w 60 sekund polecenie się zatrzymuje. Użyj **Uruchom ponownie ręcznie**.
+- Każdy projekt przechowuje do 100 poleceń. **Cofnij autoryzację projektu** odbiera pozwolenie.
+
+## Konektory projektowe
+
+Gdy serwer to oferuje, konektory takie jak **Sentry** i **PostHog** mogą dotyczyć jednego projektu, z własną organizacją, regionem i projektem. Na serwerze ta opcja jest domyślnie wyłączona.
 
 ## Z CLI
 
@@ -33,7 +172,12 @@ mexerica projects "Store API"            # pokaż folder, repozytoria, gałęzie
 mexerica exec --project "Store API" "Run API tests"
 ```
 
-## Prywatność
+## Prywatność i usuwanie
 
-- Nigdy nie wpisuj sekretów do instrukcji ani wspólnej pamięci projektu — użyj [Vaultu](/pl/areas/vault) lub **Prywatnych notatek („Tylko ja”)**.
-- Usunięcie projektu nie narusza istniejących zleceń, Botów ani lokalnych klonów.
+- Nie wpisuj sekretów do instrukcji ani pamięci projektu. Użyj [Vaultu](/pl/areas/vault).
+- Usunięcie projektu nie usuwa jego zleceń, Botów ani lokalnych klonów. Otwarte wykonania przepływów są anulowane, a [rezultaty](/pl/areas/deliverables) projektu usuwane.
+
+## Zobacz też
+
+- [Izolowane kopie](/pl/areas/isolated-copies), aby pracować bez ruszania głównego folderu.
+- [Rezultaty](/pl/areas/deliverables), aby zachować to, co projekt wytwarza.

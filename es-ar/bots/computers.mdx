@@ -1,0 +1,176 @@
+---
+title: "Computadoras para tus Bots"
+sidebarTitle: "Computadoras"
+description: "Conectá otra computadora, mirá qué hacen los Bots en ella, elegí quién puede usarla y cambiá cada uno de sus ajustes."
+---
+
+Todo Bot trabaja en una **computadora**: ahí están los archivos y corren los comandos. Esta página muestra cómo conectar y cuidar tus computadoras en la app Desktop.
+
+- Para alquilar una computadora en la nube, mirá [Computadoras alquiladas](/es-ar/bots/rented-computers).
+- Para elegir la IA que corre en la computadora, mirá [Motores y computadoras](/es-ar/bots/runtimes).
+
+## Conectar otra computadora
+
+Esto funciona en Mac, Windows y Linux.
+
+<Steps>
+  <Step title="Instalá la app">
+    En la otra computadora, descargá **Mexerica Desktop** desde [mexerica.app/download](https://mexerica.app/download).
+  </Step>
+  <Step title="Iniciá sesión con la misma cuenta">
+    Usá el mismo Google, Apple o correo. La computadora se suma sola a tus equipos.
+  </Step>
+  <Step title="Comprobá">
+    Abrí **Configuración → Equipos e IA**. La otra computadora aparece en la lista. Ahora un Bot puede correr en ella.
+  </Step>
+</Steps>
+
+Una computadora tuya solo funciona mientras está encendida y con Mexerica abierto.
+
+### Teléfono
+
+Instalá la app en tu iPhone, iPad o Android e iniciá sesión con la misma cuenta. El teléfono sigue, responde y aprueba trabajos. Los Bots no corren en teléfonos.
+
+### Servidor Linux o VPS
+
+<Note>
+  **Próximamente en Desktop.** En **Agregar computadora**, la opción **Tu propio computadora** (por SSH o con un comando) muestra **Próximamente** en esta versión.
+</Note>
+
+Hasta entonces, para que los Bots sigan trabajando con tu computadora apagada:
+
+- instalá Mexerica Desktop en una segunda computadora que quede encendida; o
+- usá una [computadora alquilada](/es-ar/bots/rented-computers), si tu servidor la ofrece; o
+- si sabés compilar programas, usá el comando `agent` de la [línea de comandos (CLI)](/es-ar/apps/cli).
+
+## Dónde están los ajustes
+
+- **Configuración → Esta computadora:** el nombre de esta computadora, lo que los Bots hicieron en ella, las credenciales para integraciones y el traslado de conversaciones con sus archivos.
+- **Configuración → Equipos e IA:** todas las computadoras del equipo que podés usar, las IA de cada una y el uso de la IA.
+- **Menú ⋯ de cada computadora → Configuración…:** los ajustes propios de esa computadora. Solo los ve quien la administra. Si la computadora está sin conexión, ves los últimos ajustes que informó y no los podés cambiar.
+
+Para cambiarle el nombre a otra computadora, usá **Cambiar nombre** en su menú **⋯**.
+
+## Qué puede hacer el Bot sin preguntar
+
+En **Configuración…**, la parte **Lo que el bot puede hacer en esta computadora sin pedirte permiso** tiene tres interruptores:
+
+- **Ver la pantalla**
+- **Abrir y usar aplicaciones**
+- **Usar la terminal**
+
+Vienen activados en una instalación nueva en tu propia computadora, y desactivados en una computadora del equipo. En la computadora misma, la tarjeta **Cuánta libertad tienen tus bots aquí** tiene tres opciones más. Mirá cada una en [Seguridad y permisos](/es-ar/security/overview).
+
+Cuando un Bot está usando la computadora, hacé clic en **Detener bots** para frenar a todos ahí. Solo vuelven cuando hacés clic en **Reanudar**.
+
+## Compartir una computadora con tu equipo
+
+<Steps>
+  <Step title="Abrí el acceso">
+    En **Configuración → Equipos e IA**, abrí el menú **⋯** de la computadora y elegí **Administrar acceso…**.
+  </Step>
+  <Step title="Elegí quién puede usarla">
+    Permitila a todo el equipo, incluidas las personas que entren después, o solo a algunas.
+  </Step>
+  <Step title="Elegí quién la administra">
+    Los administradores de la computadora también pueden agregar IA, cambiarle el nombre y permitir que otros la usen. Solo el dueño elige quién la administra.
+  </Step>
+</Steps>
+
+<Warning>
+  Cualquiera que pueda usar la computadora puede hacer que los Bots lean lo que hay en ella. Los ítems de la [Bóveda](/es-ar/areas/vault) compartidos con esa computadora también quedan a su alcance.
+</Warning>
+
+## Arrancar sola y actualizarse
+
+- **Abrir Mexerica al iniciar sesión:** la app se abre cuando iniciás sesión en la computadora, así los Bots vuelven después de reiniciar. Solo se muestra en la computadora misma.
+- **Instalar actualizaciones automáticamente:** actualiza Mexerica en esa computadora cuando no hay nada corriendo.
+
+## Evitar que la computadora se cuelgue
+
+- **Proteger contra falta de memoria** (activado por defecto):
+  - por encima del 80% de memoria, frena las IA sin uso. Vuelven con el siguiente mensaje;
+  - por encima del 90%, frena los procesos que iniciaron;
+  - por encima del 95%, reinicia todas las IA e interrumpe las respuestas en curso.
+- **Detener también todos los contenedores Docker por encima del 90%:** opcional. Incluye los contenedores que arrancaste vos.
+- **Retener conversaciones nuevas con la memoria alta** (activado por defecto, al 90%): por encima del límite, no arranca nada nuevo. Lo que ya está corriendo sigue. Elegí entre 70% y 95% en **Límite de memoria**.
+
+Cuando un mensaje queda retenido, elegí **Esperar y enviar** o **Elegir otra máquina**. Si esperás, sale solo apenas se libera memoria.
+
+Si el disco se está llenando, la computadora puede mostrar un aviso con **Borrar cachés**. Borra las cachés de paquetes y de compilación, como las de Go, pnpm, pip y Docker. Los archivos de trabajo, los inicios de sesión y las imágenes y volúmenes de Docker quedan. Las próximas instalaciones tardan más.
+
+## Mantener tu Mac despierta
+
+Solo en Mac, en **Evitar el reposo automático del Mac**:
+
+- **Desactivado** (por defecto)
+- **Mientras haya trabajos locales en curso**
+- **Mientras haya sesión iniciada en Mexerica**
+
+Con las dos últimas, también podés activar **Solo mientras esté conectado a la corriente** y **Mantener la pantalla encendida**. La app tiene que quedar abierta. Cerrar la tapa o elegir Reposo igual duerme la Mac.
+
+## Terminal y puertos
+
+Estos ajustes solo se muestran en la computadora misma:
+
+- **Abrir enlaces de la terminal en la conversación** (Mac y Linux, activado por defecto): una página que abre un comando aparece como pestaña en el navegador de la conversación. El cambio vale para las próximas terminales que abras.
+- **Usar la clave de IA de tu terminal:** desactivado hasta que digas que sí. Mirá [cómo funciona](/es-ar/bots/runtimes).
+- **Carpeta de trabajo:** abre la carpeta donde Mexerica guarda el trabajo de los Bots.
+- **Puertos locales:** muestra qué programas están esperando conexiones en esta computadora. La lista se actualiza cada 10 segundos. En los procesos que lo permiten, usá **Pausar** o **Finalizar proceso**.
+
+## Credenciales para integraciones
+
+Permití que un Bot use un servicio externo sin darle la clave. Funciona solo en Desktop, en una computadora tuya.
+
+<Steps>
+  <Step title="Agregá la credencial">
+    En **Configuración → Esta computadora**, en la tarjeta **Credenciales para integraciones**, hacé clic en **Agregar credencial**.
+  </Step>
+  <Step title="Completala">
+    - **Nombre:** mayúsculas, números y `_`, como `BILLING_API`.
+    - **Clave:** la clave del servicio. No se vuelve a mostrar.
+    - **Dirección:** una sola dirección `https://`. Solo ella recibe la clave.
+    - **Ruta:** solo se permiten las rutas que empiezan con esta.
+    - **Métodos permitidos:** por ejemplo, GET para leer y POST para enviar.
+    - **Cómo se envía la clave:** como diga la documentación del servicio.
+  </Step>
+  <Step title="Pedíselo al Bot">
+    Decí el nombre de la credencial en el chat. El Bot pide la llamada y Mexerica usa la clave para hacerla.
+  </Step>
+</Steps>
+
+- Usá **Reemplazar clave** o **Quitar** cuando quieras. Vale desde la próxima llamada.
+- Si la respuesta del servicio trae la clave en un formato que Mexerica reconoce, la respuesta se rechaza. Los formatos que no reconoce no están cubiertos.
+- Las credenciales pertenecen a la cuenta y al servidor en los que iniciaste sesión. Si cambiás, agregalas de nuevo.
+- El registro guarda solo el nombre, el método, el resultado y el tamaño de cada llamada.
+- No funciona con programas que solo leen una clave desde un archivo o una variable de entorno.
+
+La [Bóveda](/es-ar/areas/vault) es otra cosa y no alimenta esta tarjeta.
+
+## Mover una conversación con sus archivos
+
+Cuando movés una conversación **sin proyecto** a otra computadora, sus archivos pueden ir con ella. Desktop muestra cuántos archivos van y su tamaño antes de que confirmes.
+
+- **Mover con archivos:** hasta **500 archivos** y **200 MB**, con hasta **25 MB** cada uno.
+- **Mover sin archivos:** aparece cuando algo supera el límite, la otra computadora necesita actualizar la app o el ajuste está desactivado.
+
+Los archivos terminan de moverse en segundo plano. Si algunos no llegan, un mensaje lo avisa y puede ofrecer **Volver a intentar**. La conversación no vuelve sola.
+
+Para no llevar nunca los archivos, desactivá **Llevar los archivos de la conversación al moverla** en **Configuración → Esta computadora**. Viene activado. Una conversación de un proyecto lleva la carpeta del proyecto, como siempre.
+
+## Ver la pantalla
+
+En el menú **⋯**, elegí **Abrir escritorio** cuando esté. Hacé clic en **Tomar el control** para usar la computadora vos. Una Mac puede pedirte una vez que aceptes conexiones de red.
+
+## Ver el uso de la IA
+
+En **Configuración → Equipos e IA**, la parte **Uso de la IA** muestra cuánto leyeron y escribieron las IA del equipo.
+
+- Agrupá por modelo, miembro, IA, computadora, Bot, trabajo, disparador, origen o resultado.
+- Compará con el período anterior y filtrá como quieras.
+- El costo es una estimación a precios de lista, no un cobro. Los modelos sin precio conocido quedan afuera.
+- Ahí también está el interruptor del [aviso de uso inusual](/es-ar/bots/unusual-use).
+
+## Quitar una computadora
+
+En el menú **⋯**, elegí **Quitar computadora**. Los trabajos que corren en ella se frenan, pero el historial queda. Al abrir Mexerica de nuevo en esa computadora, vuelve a la lista. Si se perdió o te la robaron, cerrá también su sesión en **Configuración → Dispositivos con sesión iniciada**.

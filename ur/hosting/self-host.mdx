@@ -23,14 +23,20 @@ Mexerica Power اوپن سورس (Apache-2.0) ہے اور تیسرے فریق ک
 | `producao.md` | رول بیک مراحل کے ساتھ ڈیولپمنٹ سے پروڈکشن میں منتقلی کا مرحلہ وار طریقہ۔ |
 | `arquivos-r2.md` اور `arquivos-r2.sh` | لوکل اسٹوریج اور Cloudflare R2 کے درمیان فائلوں اور Skills کی اختیاری منتقلی۔ |
 | `backup/README.md` | S3 سے ہم آہنگ بکٹ میں انکرپٹڈ بیک اپ اور بحالی کی مشق۔ |
-| `README.md` | ریسیپی کا جائزہ اور سرور کو ظاہر کرنے سے پہلے چیک لسٹ۔ |
+| `conferir-arquivos.sh` | بیک اینڈ شروع ہونے سے پہلے جانچتا ہے کہ ہر اسٹوریج کی منزل اور کلید ملتی ہیں۔ |
+| `stun.compose.yml` اور `stun.md` | WebRTC پر لائیو اسکرین کے لیے اختیاری STUN سرور۔ |
+| `whatsapp.compose.yml` | فی Bot WhatsApp کے لیے اختیاری پل۔ |
+| `whatsapp-turns.compose.yml` | WhatsApp پیغامات پر Bots کے جواب۔ |
+| `README.md` | ریسیپی کا جائزہ اور سرور کو ظاہر کرنے سے پہلے کیا جانچیں۔ |
 
-Mexerica کے ماحولیاتی متغیرات `MEXERICA_` سابقہ استعمال کرتے ہیں اور تفصیل کے ساتھ `deploy/mexerica/env.exemplo` میں درج ہیں۔
+environment variables `deploy/mexerica/env.exemplo` میں ہیں۔ [Environment variables](/en/hosting/environment-variables) صفحہ بتاتا ہے کہ ہر ایک کیا آن کرتا ہے، اس کی پہلے سے مقرر قدر اور اسے کیا چاہیے۔
 
 ## ضروری متغیرات اور احتیاطیں
 
 - **واضح عوامی URL:** `docker-compose.override.yml` کے لیے `.env` میں `MEXERICA_PUBLIC_BACKEND_URL` کو اپنے عوامی بیک اینڈ URL پر سیٹ کرنا ضروری ہے (مثلاً `https://api.example.com`)۔
-- **انجن انکرپشن کلید:** ڈیولپمنٹ سے پروڈکشن میں جاتے وقت انجن انکرپشن کلید محفوظ رکھنے کے لیے `producao.md` پر عمل کریں؛ اسی کلید کے بغیر محفوظ کردہ انجن اسناد ناقابلِ خواندگی ہو جاتی ہیں۔
+- **Redis پاس ورڈ:** پروڈکشن ریسیپی کو `REDIS_PASSWORD` بھی چاہیے۔ اس کے بغیر اسٹیک شروع نہیں ہوتا۔
+- **منظور شدہ origins:** ریسیپی صرف `deploy/compose` فولڈر میں `arquivos-origens-aprovadas` فائل کے ساتھ شروع ہوتی ہے۔ اس میں ہر سطر میں ایک `https://` origin ہوتا ہے، اور سرور صرف اسی فہرست کے origins کو فائلیں بھیجتا ہے۔ اسٹیک کا اپنا اسٹوریج فہرست میں ہونا ضروری نہیں۔
+- **محفوظ اسناد کی حفاظت کرنے والی کلید:** ڈیولپمنٹ سے پروڈکشن میں جاتے وقت `producao.md` پر عمل کر کے وہی اندرونی انکرپشن کلید رکھیں؛ اس کے بغیر پہلے سے محفوظ اسناد (جیسے کمپیوٹرز اور انجنوں کی) پڑھی نہیں جا سکتیں۔
 - **راز Git سے باہر رکھیں:** `.env`، انکرپشن کلید اور ٹنل اسناد صرف اپنے سیکرٹ مینیجر اور ہوسٹ پر رکھیں۔
 - **اختیاری سہولیات:** Drive اور مشترکہ اسٹوریج، Vault، کنیکٹرز اور دیگر سہولیات `deploy/mexerica/` اور `env.exemplo` میں بیان کردہ متغیرات اور اضافی compose فائلوں پر منحصر ہیں۔ جانچ کر کے ایک ایک آن کریں۔
 
@@ -55,3 +61,179 @@ Mexerica کے ماحولیاتی متغیرات `MEXERICA_` سابقہ استع�
 | Bot چیٹ میں اپنی ترتیبات میں تبدیلی تجویز کرتا ہے، اور فیصلہ آپ کرتے ہیں | `MEXERICA_CHAT_SETTINGS` |
 | ہر کنکشن کا اپنا نام | `MEXERICA_CONNECTION_NAMES` |
 | ڈیوائس ایپس، ہر ایک تمام Bots کے لیے بند، جب تک آپ اجازت نہ دیں | `MEXERICA_DEVICE_APPS` |
+
+Kubernetes کلسٹر یا Railway پر چلانے کے لیے [Kubernetes with Helm](/en/hosting/kubernetes) اور [Railway](/en/hosting/railway) دیکھیں۔
+
+## پروڈکشن ریسیپی کی مزید احتیاطیں
+
+- **Client IP:** بیک اینڈ دوبارہ بنانے سے پہلے `.env` میں `CLIENT_IP_SOURCE=cloudflare` مقرر کریں۔ پھر rate limits ٹنل کے بجائے Cloudflare کا بتایا ملاقاتی پتہ استعمال کرتے ہیں۔ اس موڈ میں بیک اینڈ صرف ٹنل سے قابلِ رسائی رکھیں اور اس کا port کبھی براہِ راست شائع نہ کریں۔
+- **نام بدلنے سے پہلے نصب سرور:** Compose پروجیکٹ `nuphos-local` سے `mexerica-local` ہو گیا۔ volumes کے پرانے جسمانی نام (`nuphos-local_*`) رہتے ہیں، اس لیے کوئی ڈیٹا منتقل نہیں ہوتا۔ پہلے سے چلتے سرور پر `.env` میں `COMPOSE_PROJECT_NAME=nuphos-local` شامل کریں تاکہ `docker compose` چلتے containers اور networks ڈھونڈ لے۔ اس کے بغیر دوبارہ بنا بیک اینڈ نئے network پر جاتا ہے، جہاں ڈیٹا بیس، Redis یا ٹنل تک رسائی نہیں۔
+- **Bucket نام:** `ARQUIVOS_S3_ENDPOINT` مقرر ہو تو ٹرانسفرز اور Skills Cloudflare R2 میں پہلے سے مقرر buckets `nuphos-file-transfers` اور `nuphos-skills` میں جاتے ہیں۔ `mexerica-file-transfers` اور `mexerica-skills` پر (`ARQUIVOS_TRANSFERENCIAS_BUCKET` اور `ARQUIVOS_SKILLS_BUCKET` میں) تبھی جائیں جب `arquivos-r2.md` کے مطابق objects کاپی کر لیں۔ ہر ٹرانسفر اپنا bucket نام ڈیٹا بیس میں رکھتا ہے، اس لیے کاپی کے بغیر نام بدلنے سے فائلیں گم ہوتی ہیں۔ audit journal RustFS پر `nuphos-journal` bucket میں رہتا ہے۔
+- **انجن والے اکاؤنٹ کا پاس ورڈ:** انجن join token بنانے والے کے اکاؤنٹ سے سائن ان کرتا ہے۔ وہ شخص پاس ورڈ بدلے تو انجن کا سیشن ختم ہو جاتا ہے۔ نیا token بنائیں، `.env` میں قدر بدلیں اور `runtime` سروس دوبارہ بنائیں۔ وہ نئے کمپیوٹر کے طور پر شامل ہو گا: پرانا ہٹانے سے پہلے اپنے Bots اس پر منتقل کریں۔
+- **عارضی ٹرانسفرز:** ٹرانسفر bucket ہر فائل صرف گزرتے ہوئے رکھتا ہے۔ Bot کا کمپیوٹر ڈاؤن لوڈ کی تصدیق کرے تو بیک اینڈ object حذف کرتا ہے۔ bucket میں lifecycle rule لگائیں جو 1 دن سے پرانے objects حذف کرے، تاکہ کبھی تصدیق نہ ہونے والی فائلیں نہ رہیں۔
+
+## اختیاری سہولیات آن کریں
+
+`.env` میں ایک وقت میں ایک سہولت بدلیں، انہی Compose فائلوں کے ساتھ لاگو کریں جو آپ پہلے استعمال کرتے ہیں اور نتیجہ جانچیں۔
+
+### فائلیں، Drive اور والٹ دستاویزات
+
+بیک اینڈ root کے طور پر نہیں چلتا۔ Bot فائلیں یا ٹائپ شدہ والٹ آئٹمز آن کرنے سے پہلے فولڈرز ایک بار اس کے صارف کو دیں:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
+```
+
+پھر فائلوں کے لیے `MEXERICA_BOT_STORAGE=true` اور والٹ کے لیے `MEXERICA_VAULT_ENTRIES=true` مقرر کریں۔ Drive دستاویزات سرور کی ڈسک پر رکھنے کے لیے `MEXERICA_DRIVE_SERVER_DISK=true` بھی مقرر کریں۔ دوسرے آپشنز [Files and Drive](/en/hosting/environment-variables#files-and-drive) میں دیکھیں۔
+
+### Google سے سائن ان
+
+1. Google Cloud میں **Web application** قسم کا OAuth client بنائیں۔
+2. اپنے ڈومین کے ساتھ callback پتہ `https://api.example.com/auth/social/google/callback` رجسٹر کریں۔
+3. `GOOGLE_OAUTH_CLIENT_ID` اور `GOOGLE_OAUTH_CLIENT_SECRET` بھریں اور لاگو کریں۔
+
+### GitHub ریپوزٹریز
+
+ریپوزٹریز والے [پروجیکٹس](/ur/areas/projects) کو آپ کی اپنی GitHub App چاہیے۔ `GITHUB_APP_*` متغیرات بھریں اور `openssl rand -hex 32` سے `GITHUB_TOKEN_ENCRYPTION_KEY` بنائیں۔ ذاتی اکاؤنٹس کا callback، بیک اینڈ کے عوامی پتے پر، `/personal-credentials/github/callback` ہے۔
+
+### WebRTC پر لائیو اسکرین
+
+STUN سرور کے بغیر بھی ریموٹ اسکرین عام راستے سے چلتی ہے۔ WebRTC استعمال کرنے کے لیے:
+
+1. STUN کے لیے DNS نام بنائیں، Cloudflare proxy کے بغیر۔
+2. firewall میں port 3478/UDP کھولیں۔
+3. `.env` میں `WEBRTC_STUN_URLS=stun:stun.example.com:3478` مقرر کریں۔
+4. Compose کمانڈ میں `-f ../mexerica/stun.compose.yml` شامل کریں۔
+
+ویڈیو STUN سرور سے نہیں گزرتی۔ تفصیل `deploy/mexerica/stun.md` میں ہے۔
+
+## Docker Compose بنیادی اسٹیک
+
+`deploy/compose/` میں ایک `docker compose up` مکمل، مختصر Mexerica چلا دیتا ہے:
+
+| سروس | Image | مقصد |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | ایک node والا replica set (`rs0`)، transactions کے لیے ضروری۔ |
+| `rustfs` | `rustfs/rustfs:1.0.0` | S3 سے ہم آہنگ اسٹوریج؛ شروع ہوتے ہی اپنے buckets بناتا ہے۔ |
+| `backend` | `apps/backend/Dockerfile` سے بنتا ہے | Mexerica بیک اینڈ، ایک replica۔ |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Claude Code انجن، جو آپ کی ٹیم میں کمپیوٹر کے طور پر شامل ہوتا ہے۔ |
+
+Compose پروجیکٹ کا نام `mexerica-local` ہے، اور اس کے volumes جسمانی نام `nuphos-local_*` رکھتے ہیں، اس لیے موجودہ انسٹالیشن اپنا ڈیٹا رکھتی ہے۔ سارا ڈیٹا لوکل volumes میں ہے۔ Redis نہیں: بیک اینڈ ایک replica والے in-memory موڈ میں چلتا ہے۔ Mongo صرف اندرونی `data` network پر ہے، اور agent کوڈ چلانے والا `runtime` اس network پر نہیں۔
+
+### پیشگی ضروریات
+
+- Docker Desktop، یا Compose v2.24 یا نئے والا Docker Engine۔
+- `openssl`۔
+- host پر ports `127.0.0.1:3000` (بیک اینڈ) اور `127.0.0.1:9000` (RustFS) خالی ہوں۔ ورنہ `.env` میں `BACKEND_PORT` اور `RUSTFS_PORT` بدلیں۔
+
+### شروع کریں
+
+```sh
+cd deploy/compose
+./init-env.sh                 # نئے بنے رازوں کے ساتھ .env لکھتا ہے
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # rustfs اور backend کے صحت مند ہونے تک انتظار کریں
+```
+
+`init-env.sh` کے بغیر `.env.example` کو `.env` میں کاپی کریں اور ہر قدر اس کی سطر پر لکھی `openssl` کمانڈ سے بھریں۔ انجن ورژن بدلنے کے لیے `.env` میں `RUNTIME_TAG` بدلیں اور `docker compose up -d runtime` چلائیں۔
+
+| `.env` متغیر | مقصد |
+| :--- | :--- |
+| `MEXERICA_JWT_SECRET` | سیشن دستخط کا راز۔ بیک اینڈ اسی سے وہ کلید بھی بناتا ہے جو انجن پاس ورڈز اور Claude tokens انکرپٹ کرتی ہے، اس لیے اسے مستحکم رکھیں۔ |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | RustFS کی root اسناد، بیک اینڈ بھی استعمال کرتا ہے۔ |
+| `RUNTIME_TAG` | انجن image tag (Claude Code قسم)۔ |
+| `BACKEND_PORT` | بیک اینڈ کا host port (`127.0.0.1` سے بندھا)۔ |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | RustFS port اور وہ origin جس سے Desktop اور انجن اس تک پہنچتے ہیں۔ |
+| `MEXERICA_JOIN_TOKEN` | وہ token جس سے انجن آپ کی ٹیم میں شامل ہوتا ہے۔ |
+| `CLIENT_IP_SOURCE` | بیک اینڈ client IP کہاں سے پڑھتا ہے، جو فی IP rate limits استعمال کرتے ہیں۔ پہلے سے `socket` براہِ راست کنکشن استعمال کرتا ہے۔ قابلِ اعتماد proxies کے پیچھے `cloudflare` یا `forwarded:<N>` (`X-Forwarded-For` میں دائیں سے Nواں پتہ) استعمال کریں اور بیک اینڈ کو براہِ راست ظاہر نہ کریں۔ |
+| `MEXERICA_SKILLS_BUCKET` / `MEXERICA_JOURNAL_BUCKET` | skills اور journal buckets کے اختیاری نام۔ پہلے سے `nuphos-skills` اور `nuphos-journal` ہیں، صرف یہی اسٹیک کا RustFS بناتا ہے۔ نئے نام والے buckets بننے کے بعد ہی بدلیں۔ |
+
+پوری فہرست [Environment variables](/en/hosting/environment-variables) میں ہے۔ `MEXERICA_*` موجودہ نام ہیں۔ پرانے `NUPHOS_*` نام بھی قبول ہیں، اور دونوں مقرر ہوں تو نیا جیتتا ہے۔ اسی طرح `nuphos-admin` `mexerica-admin` کے عرف کے طور پر چلتا رہتا ہے۔
+
+### پہلا سائن ان
+
+لوکل اسٹیک میں میل سروس نہیں۔ بیک اینڈ `NUPHOS_DEV_EMAIL_OTP_LOG=true` کے ساتھ چلتا ہے اور سائن ان کوڈ ای میل کرنے کے بجائے اپنے لاگ میں لکھتا ہے (`NODE_ENV=production` میں اثر نہیں):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+آپ بیک اینڈ container سے صارف اور ٹیم بھی بنا سکتے ہیں، جو بغیر میل سروس والے پروڈکشن اسٹیک پر بھی ایسے ہی کام کرتا ہے:
+
+```sh
+docker compose exec backend mexerica-admin bootstrap --email me@example.com --team Local
+```
+
+کمانڈ ٹیم id، 10 منٹ کے لیے درست سائن ان کوڈ اور `ATLAS_ADMIN_TEAM_ID=<id>` سطر دکھاتی ہے۔ وہ سطر `.env` میں شامل کر کے `docker compose up -d backend` چلائیں تاکہ ٹیم کے لیے `/admin` آن ہو۔ دوسرے لوگوں کے لیے `mexerica-admin sign-in-code --email <email>` کوڈ دکھاتا ہے۔
+
+### Desktop کو اسٹیک سے جوڑیں
+
+Mexerica Desktop سائن ان اسکرین پر **Self-hosted? Set API endpoint** پر کلک کریں، `http://localhost:3000` لکھیں اور محفوظ کریں۔ Desktop localhost پر سادہ http قبول کرتا ہے اور پہلے سے مقرر سرور پر ری سیٹ تک endpoint یاد رکھتا ہے۔
+
+### انجن جوڑیں
+
+`runtime` سروس آپ کی ٹیم میں کمپیوٹر کے طور پر شامل ہوتی ہے اور کسی بھی سرور کی طرح **ترتیبات → کمپیوٹرز** میں آتی ہے۔ یہ کوئی port شائع نہیں کرتی۔
+
+1. اپنی ٹیم کے لیے join token بنائیں:
+
+   ```sh
+   docker compose exec backend mexerica-admin join-token --team <team-id> --label compose-runtime --cli-provisioned
+   ```
+
+2. `nbj_…` token کو `.env` میں `MEXERICA_JOIN_TOKEN=` کے طور پر رکھیں اور `docker compose up -d runtime` سے انجن شروع کریں۔ token `.env` میں رہنے دیں: اس کے بغیر انجن محفوظ اسناد چھوڑ کر غیر شامل حالت میں شروع ہوتا ہے۔
+3. انجن کو ایک بار Claude میں سائن ان کریں:
+
+   ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   لاگ ان `runtime-home` volume پر رہتا ہے اور دوبارہ شروع ہونے پر برقرار رہتا ہے۔
+
+`--cli-provisioned` آپشن بتاتا ہے کہ مشین پر CLI پہلے سے ہے، جیسے انجن image میں۔ اس کے بغیر کمانڈ صرف `MEXERICA_CLI_INSTALL_URL` مقرر ہونے پر token بناتی ہے۔
+
+دوسرا سرور شامل کرنے کے لیے بیک اینڈ پر `MEXERICA_CLI_INSTALL_URL=https://download.mexerica.app/cli/install.sh` مقرر کریں اور `mexerica-admin join-token --team <team-id>` چلائیں۔ جو کمانڈ وہ دکھاتا ہے وہ CLI انسٹال کر کے مشین شامل کرتی ہے۔ اسے دوسرے سرور پر چلائیں۔ token ایک بار چلتا ہے اور ختم ہو جاتا ہے۔
+
+### انتظامی کمانڈز
+
+انہیں آگے `docker compose exec backend mexerica-admin` لگا کر چلائیں:
+
+| کمانڈ | کیا کرتی ہے |
+| :--- | :--- |
+| `bootstrap --email <email> --team <name>` | شخص اور ٹیم بناتی اور سائن ان کوڈ دکھاتی ہے۔ |
+| `sign-in-code --email <email>` | کسی شخص کا سائن ان کوڈ دکھاتی ہے۔ |
+| `join-token --team <id> --label <name>` | token اور کمپیوٹر شامل کرنے کی کمانڈ بناتی ہے۔ |
+| `telemetry`, `telemetry on`, `telemetry off` | صحت کی رپورٹ دکھاتی، آن یا بند کرتی ہے۔ |
+
+### تصدیق
+
+Python 3 انسٹال ہو تو اسٹیک صحت مند ہونے پر `python3 smoke.py` چلائیں۔ ٹیسٹ صارف اور ٹیم بناتا، کوڈ سے سائن ان کرتا، انجن جوڑتا اور RustFS سے فائل اپ لوڈ و ڈاؤن لوڈ کرتا ہے، ادا شدہ ماڈلز کو بلائے بغیر۔ فوری جانچ کے لیے `curl -s localhost:3000/health/ready` کو جواب دینا چاہیے۔
+
+### فائل ٹرانسفر
+
+اپ لوڈ اور ڈاؤن لوڈ presigned URLs استعمال کرتے ہیں جنہیں Desktop، موبائل ایپس اور انجن براہِ راست لیتے ہیں۔ بیک اینڈ RustFS تک اندرونی نام `http://rustfs:9000` سے پہنچتا ہے اور URLs پر تبھی دستخط کرتا ہے جب `RUSTFS_PUBLIC_URL` clients کا استعمال کردہ origin بتائے۔ اس کے بغیر فائل ٹرانسفر 503 (`file_transfer_unconfigured`) دیتے ہیں۔
+
+Desktop اسی مشین پر چلے تو `.env` میں `RUSTFS_PUBLIC_URL=http://rustfs:9000` مقرر کریں، hosts اندراج شامل کریں اور `docker compose up -d backend` چلائیں:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+Desktop دوسری مشین پر چلے تو `RUSTFS_PUBLIC_URL` کو ایسا origin دیں جس تک وہ پہنچ سکے (مثلاً `http://mexerica-host.lan:9000`)، RustFS کو `127.0.0.1` سے آگے شائع کریں اور `docker compose up -d backend` چلائیں۔
+
+### صحت کی telemetry (اختیاری)
+
+instance ہر 5 منٹ بعد آپ کے ترتیب دیے collector کو صحت کی رپورٹ بھیج سکتا ہے۔ پہلے سے کوئی collector نہیں: `MEXERICA_TELEMETRY_KEY` اور `MEXERICA_TELEMETRY_URL` دونوں مقرر ہوئے بغیر کچھ نہیں بھیجا جاتا۔ بنیادی اسٹیک بیک اینڈ کو صرف کلید دیتا ہے۔ اپنی Compose فائل میں `backend` سروس کے `environment` بلاک میں `MEXERICA_TELEMETRY_URL` شامل کریں۔ رپورٹ میں صرف اعداد ہیں (ورژن، Mongo حالت، درخواستوں کی گنتی اور latencies)، صارف یا ٹیم ids، ای میلز، بات چیت کا مواد یا prompts کبھی نہیں۔ آخری رپورٹ دیکھنے کو `docker compose exec backend mexerica-admin telemetry`، اور روکنے یا دوبارہ چلانے کو `telemetry off` یا `telemetry on` چلائیں۔
+
+### ری سیٹ
+
+```sh
+docker compose down -v        # containers اور ہر volume ہٹائیں
+rm .env                       # نئے رازوں کے ساتھ نئے سرے سے شروع کریں
+```
+
+### بنیادی اسٹیک کی حدود
+
+- Redis نہیں: cron شیڈولنگ، پس منظر thread قطاریں اور audit journal sealing بند ہیں۔
+- Bedrock کلیدیں نہیں: بیک اینڈ کی اپنی ماڈل calls (بات چیت کے عنوان، starter مشورے) دستیاب نہیں۔ انجن پر چیٹ متاثر نہیں۔
+- یہ ڈیولپمنٹ اسٹیک ہے: `NODE_ENV=development`، لوکل `.env` میں راز، اور ہر port صرف `127.0.0.1` سے بندھا۔ اسے عوامی طور پر ظاہر نہ کریں؛ پروڈکشن کے لیے اوپر بیان کردہ `deploy/mexerica/` ریسیپی استعمال کریں۔

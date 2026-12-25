@@ -9,16 +9,16 @@ Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kon
 ## Anmeldung, 2FA und Passkeys
 
 - **E-Mail-OTP:** 6-stelliger Code, **10 Minuten** gültig (60 s Wartezeit vor erneutem Versand, max. 5 Versuche, 10/Tag je E-Mail, 30/Stunde je IP). Gilt für Registrierung und Anmeldung.
-- **Google, Apple und OIDC:** neue Google-Anmeldungen sind für `@gmail.com` / `@googlemail.com` erlaubt; andere Domains melden sich zuerst per E-Mail-OTP an und können Google unter **Einstellungen → Sicherheit** verknüpfen.
-- **Zwei-Faktor-Anmeldung (2FA TOTP):** übliche Authenticator-App (6 Ziffern / 30 s) + **10 Einmal-Wiederherstellungscodes**.
-- **Passkeys:** bis zu **10 Passkeys** je Konto in offiziellen Desktop- und iOS-Versionen. **Erfordert zuerst aktiviertes 2FA (TOTP)** — Passkeys dienen als zusätzlicher zweiter Faktor, nicht als passwortloser Einzel-Login.
-- **Sitzungen & angemeldete Geräte:** Tokens laufen nach **14 Tagen Inaktivität** oder **30 Tagen insgesamt** ab. Widerrufe einzelne Geräte oder melde alle anderen unter **Angemeldete Geräte** ab.
+- **Google, Apple und OIDC:** neue Google-Anmeldungen sind für `@gmail.com` / `@googlemail.com` erlaubt; andere Domains melden sich zuerst per E-Mail-OTP an und können Google unter **Einstellungen → Privatsphäre und Sicherheit → Sicherheit** verknüpfen.
+- **Zwei-Faktor-Anmeldung (2FA TOTP):** übliche Authenticator-App (6 Ziffern / 30 s) + **10 Einmal-Wiederherstellungscodes**. Siehe [wie du sie einschaltest](/de/account).
+- **Passkeys:** bis zu **10 Passkeys** je Konto, nur in der offiziellen **Desktop**-App. Auf iPhone und Android gibt es sie noch nicht. **Erfordert zuerst aktiviertes 2FA (TOTP)** — Passkeys dienen als zusätzlicher zweiter Faktor, nicht als passwortloser Einzel-Login.
+- **Sitzungen & angemeldete Geräte:** Tokens laufen nach **14 Tagen Inaktivität** oder **30 Tagen insgesamt** ab. Widerrufe einzelne Geräte oder melde alle anderen unter **Einstellungen → Privatsphäre und Sicherheit → Angemeldete Geräte** ab.
 
 ## Rollen, Freigaben und sichere Auslöser
 
-- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Editor** (Bots, Aufträge, Projekte, Skills, Erinnerungen, Auslöser) und **Betrachter** (Chats und reines Lesen).
+- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Herausgeber** (Bots, Aufträge, Projekte, Skills, Erinnerungen, Auslöser) und **Zuschauer** (chattet mit Bots und führt Abfragen aus, die nur lesen). Siehe [was jede Rolle darf](/de/areas/team).
 - **Connector-Zugriff je Bot:** jeder neue Bot startet **ohne externe Verbindungen**; vergib jeden Connector als **Nichts**, **Benutzerdefiniert** oder **Alles**.
-- **Freigabemodus (Standard) vs. Vollzugriff:** standardmäßig pausieren sensible Aktionen für dein OK im **Posteingang**. Von Berga delegierte Aufträge erben niemals Vollzugriff.
+- **Automatisch freigeben oder erst fragen:** Du wählst, ob Bots von selbst handeln oder auf dein OK warten. Gefährliche Befehle, etwa eine Festplatte löschen oder eine Datenbank entfernen, fragen immer. Von Berga delegierte Aufträge erben niemals **Voller Zugriff**. Siehe [Aktionen freigeben](/de/security/action-approval).
 - **Von Bots erstellte Auslöser:** starten immer **AUS (Entwurf)** — ein Bot kann einen Auslöser niemals selbst einschalten.
 
 ## Ende-zu-Ende-Verschlüsselung: Vault, Inkognito und versiegelte Notizen
@@ -33,10 +33,35 @@ Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kon
   - **Private Projektnotizen („Nur ich“):** verschlüsselt mit **`A256GCM`** über Vault-Schlüssel.
 </Accordion>
 
+## Computerzugriff
+
+Jeder Computer hat drei dauerhafte Zugriffsschalter. Auf deinem eigenen Computer sind sie von Anfang an an, auf einem Team-Computer aus:
+
+- **Bildschirm ansehen:** Der Bot kann sehen, was auf dem Bildschirm ist, und Fenster lesen. Screenshots können den Bildschirminhalt in den Chat zurückbringen.
+- **Apps öffnen und verwenden:** Der Bot kann in Apps auf diesem Computer klicken und tippen. Er kann in deinem Namen in allem handeln, was offen ist.
+- **Terminal verwenden:** Der Bot kann Befehle in einem Terminal auf diesem Computer ausführen. Ein Befehl kann Dateien lesen, ändern oder löschen.
+
+Was eingeschaltet ist, macht der Bot von selbst, auch wenn du weg bist. Alles Ausgeschaltete zeigt eine Freigabekarte im Gespräch, und ohne deine Antwort läuft nichts. Ein Ja gilt nur für dieses Gespräch: Ein geteiltes Gespräch erbt nicht den Zugriff einer anderen Person. Der Mac prüft den Schalter bei jeder Aktion erneut.
+
+Nur wer den Computer verwaltet (Besitzer und benannte Verwalter), kann diese Schalter ändern:
+
+- **Desktop:** Öffne unter **Computer** das Menü **⋯** des Computers und wähle **Einstellungen…**. Die Schalter stehen unter **Was der Bot auf diesem Computer tun darf, ohne zu fragen**.
+- **iOS und Android:** Öffne in deinem Profil **Computerzugriff**.
+
+Am Computer selbst zeigt das Desktop-Fenster außerdem die Karte **Wie kostenlos deine Bots hier sind**, nur für Personen, die den Zugriff verwalten dürfen. Bei einer Box erscheint sie nicht:
+
+- **Hältst du Bots von Browsern fern:** Bots lesen und tippen auf diesem Computer nicht in Webbrowsern. Passwort- und Kartenfelder bleiben in jedem Fall tabu. Auf deinem eigenen Computer anfangs aus.
+- **Frag vor jeder App:** Deine eigenen Bots fragen im Chat, bevor sie eine App verwenden. Gäste, Bots anderer Personen und automatische Aufträge fragen immer. Auf deinem eigenen Computer anfangs aus.
+- **Fortsetzen von deinem Telefon aus:** Nach einer Pause kannst du die Bots auf diesem Computer auch vom Telefon aus fortsetzen. Auf deinem eigenen Computer anfangs an.
+
+Während du den Bildschirm vom Telefon aus steuerst, pausiert der Bot. Eine Antwort zu stoppen kappt seinen Zugriff auf den Computer sofort, und einen Schalter auszuschalten schließt, was offen ist.
+
 ## Datenschutz, Telemetrie und Löschung
 
-- **Datenschutz (`Einstellungen → Privatsphäre`):** **„Absturzberichte und Nutzungsdaten senden“**, **standardmäßig AUS (Opt-in)**, und **Broadcast-Modus**, der E-Mails, IP-Adressen, Schlüssel, Tokens und Geldbeträge während der Bildschirmfreigabe verdeckt (siehe [Desktop](/de/apps/desktop)).
+- **Datenschutz (`Einstellungen → Privatsphäre und Sicherheit → Privatsphäre`):** **„Absturzberichte und Nutzungsdaten senden“**, **standardmäßig AUS (Opt-in)**, und **Broadcast-Modus**, der E-Mails, IP-Adressen, Schlüssel, Tokens und Geldbeträge während der Bildschirmfreigabe verdeckt (siehe [Desktop](/de/apps/desktop)).
 - **Export & Löschung:** Admins können Teamdaten als ZIP exportieren (ohne Zugangsdaten, aktive Sitzungen und Dateien); Team- und Kontolöschungen folgen einer 30-Tage-Frist. Siehe die [Datenschutzerklärung](https://www.mexerica.app/privacy).
+- **KI-Einwilligung am Telefon:** Auf iPhone und Android kannst du neue KI-Arbeit aus dieser App unter **Einstellungen → Privatsphäre → Zustimmung widerrufen** stoppen. Das macht nichts bereits Gesendetes rückgängig, stoppt weder geplante Arbeit noch Arbeit auf anderen Geräten und löscht nicht gesendete Entwürfe. Desktop hat keine solche Schaltfläche.
+- **Externe Bilder:** Desktop, iPhone und Android laden Bilder von anderen Websites in Nachrichten nicht automatisch. Stattdessen erscheint eine Karte, und das Bild wird erst geladen, wenn du darauf klickst (auf Desktop **Klicke hier, um das Bild von** und der Domain **zu laden**).
 
 ### Persönliche Daten in Fehler- und Supportberichten
 
@@ -55,9 +80,13 @@ Das ist immer an und braucht keine Einstellung. Es hängt nicht von **„Absturz
 
 ### Kontolöschung
 
-Du kannst die Löschung in der App über dein Profil beantragen und mit deinem Passwort oder einem E-Mail-Code bestätigen. Deine persönlichen GitHub- und Linear-Verbindungen trennen wir sofort, und dein Foto wird gelöscht. Innerhalb von 30 Tagen wird das Konto deaktiviert und anonymisiert: Wir entfernen dauerhaft deine E-Mail-Adresse, deinen Namen, dein Foto, deine Telefonnummer und deine Anmeldemethoden (Passwort, Apple, Google und Firmenanmeldung), und wir löschen automatisch deine Anmeldungen und Sitzungen, deinen Passwort-Tresor, persönliche Erinnerungen und Anweisungen, für Benachrichtigungen registrierte Geräte, unfertige Verbindungen zu anderen Diensten, die Daten, die Mexerica über dich speichert, und die mit dir verknüpften Protokolle der KI-Ausführungen. Auf iPhone und Android: **Bereiche → Einstellungen → Konto löschen**.
+Du kannst die Löschung in der App beantragen: Öffne **Bereiche → Einstellungen → Konto löschen**, bestätige mit deinem Passwort oder einem per E-Mail gesendeten Code, tippe **DELETE** ein und tippe auf **Dauerhafte Löschung anfordern**. Die App zeigt den Status und die Frist. Eine erneute Anmeldung storniert den Antrag nicht.
 
-Nachrichten, die du in weiter bestehenden Teams hinterlassen hast, bleiben im Team und erscheinen als „Entfernte Person“, ohne Namen, E-Mail oder Foto. Teams, die dir gehören und in denen sonst niemand ist, werden ebenfalls gelöscht, und ein Teil ihrer Daten wird 30 Tage später entfernt. Wenn dir ein Team gehört, in dem noch andere Personen sind, entferne sie zuerst unter Mitglieder oder lösche das Team am Computer unter Einstellungen → Allgemein. Der Rest deiner Unterhaltungen und einige Integrationsdaten bleiben gespeichert, bereits ohne Name, E-Mail oder Foto: Das automatische Löschen dafür ist noch nicht fertig. Wenn sie gelöscht werden sollen, wende dich an den Support.
+- **Sofort:** Wir trennen deine persönlichen GitHub- und Linear-Konten und löschen dein Foto.
+- **Innerhalb von 30 Tagen:** Das Konto wird deaktiviert und anonymisiert. Wir entfernen dauerhaft deine E-Mail-Adresse, deinen Namen, dein Foto, deine Telefonnummer und deine Anmeldemethoden (Passwort, Apple, Google und Firmenanmeldung). Außerdem löschen wir deine Zugänge und Sitzungen, deinen Passwort-Tresor, persönliche Erinnerungen und Anweisungen, für Benachrichtigungen registrierte Geräte, unfertige Verbindungen zu anderen Diensten, die Daten, die Mexerica über dich speichert, und die mit dir verknüpften Protokolle der KI-Ausführungen.
+- **„Person entfernt“:** Nachrichten, die du in weiter bestehenden Teams hinterlassen hast, bleiben im Team und erscheinen als **Person entfernt**, ohne Namen, E-Mail oder Foto.
+- **Teams:** Teams, die dir gehören und in denen sonst niemand ist, werden ebenfalls gelöscht, und ein Teil ihrer Daten wird 30 Tage später entfernt. Gehört dir ein Team mit anderen Personen, entferne sie zuerst unter **Mitglieder** oder lösche das Team am Computer unter **Einstellungen → Allgemein**. Stelle dann den Antrag.
+- **Was bleibt:** Der Rest deiner Unterhaltungen und einige Integrationsdaten bleiben gespeichert, bereits ohne Name, E-Mail oder Foto. Das automatische Löschen dafür ist noch nicht fertig. Wenn sie gelöscht werden sollen, wende dich an den Support.
 
 ### Protokolle der KI-Ausführungen
 

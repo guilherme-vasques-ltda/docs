@@ -61,7 +61,7 @@ Todos los servicios piden lo mismo. La guía de cada uno te muestra dónde encon
 
 <Steps>
   <Step title="Abrí la página">
-    - **Desktop:** **Configuración → Archivos y almacenamiento → Conectar mi almacenamiento**.
+    - **Desktop:** **Configuración → Vos → Archivos y almacenamiento → Conectar mi almacenamiento**.
     - **iPhone y Android:** en **Archivos** de un Bot, en la tarjeta "A dónde van los archivos nuevos", tocá **Conectar mi almacenamiento**.
   </Step>
   <Step title="Elegí el servicio">
@@ -81,8 +81,34 @@ Si la prueba falla, el mensaje te dice qué corregir: bucket no encontrado, clav
 - **Desconectar** vuelve a mandar los archivos nuevos al almacenamiento de Mexerica. Los archivos que ya están en tu bucket siguen ahí y siguen abriéndose en la app. No se borra nada.
 - Si el servicio rechaza las claves más adelante (por ejemplo, si borraste la clave en su panel), la app te avisa que hay que reconectar el bucket.
 
+- Podés tener una conexión por equipo.
+
+## Traer los archivos que ya tenés
+
+Conectar un bucket cambia solo dónde van los archivos nuevos. Para traer los viejos:
+
+1. En Desktop, abrí **Configuración → Vos → Archivos y almacenamiento**.
+2. En **Archivos que ya tenés**, hacé clic en **Mover mis archivos aquí**.
+3. Seguí la copia. **Detener** la interrumpe, y lo que ya se movió queda en el lugar nuevo.
+4. Al final, revisá los archivos y elegí **Eliminar copiás antiguas**. No se borra nada antes de que confirmes.
+
+## Espacio y límites
+
+Estos son los valores por defecto. El administrador del servidor puede cambiarlos.
+
+- **Tamaño de cada archivo:** hasta 100 MiB.
+- **Papelera:** los archivos quedan 30 días y cuentan en el espacio usado.
+- **Espacio gratis en el almacenamiento de Mexerica:** 1 GiB por persona, cuando el servidor usa un bucket propio.
+
+La pantalla no mide el espacio usado en tu bucket. Miralo en el panel del servicio.
+
 ## Consejos de seguridad
 
 - Creá una clave **solo para este bucket**, con lectura y escritura. No uses la clave principal de tu cuenta.
+- Escribí las claves solo en la página de conexión de la app. Nunca las mandes en un chat, ni siquiera a un Bot.
 - Mantené el bucket **privado**. Mexerica no necesita acceso público.
 - Si una clave se filtra, borrala en el panel del servicio, creá otra y usá **Cambiar** en la app.
+
+## Para quien administra el servidor
+
+En tu propio servidor, esta opción viene desactivada. Para activarla, mirá [archivos y Drive](/en/hosting/environment-variables#files-and-drive) en las variables de entorno.

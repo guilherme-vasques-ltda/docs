@@ -23,14 +23,20 @@ Repositorio ome'ẽ mokõi nivel ojoajúva:
 | `producao.md` | Paso a paso migración desarrollo-gui producción-pe, rollback ndive. |
 | `arquivos-r2.md` ha `arquivos-r2.sh` | Migración opcional archivo ha Skills almacenamiento local ha Cloudflare R2 mbytépe. |
 | `backup/README.md` | Rutina respaldo cifrado bucket compatible S3-pe ha prueba restauración. |
+| `conferir-arquivos.sh` | Ohecha, backend oñepyrũ mboyve, cada almacenamiento destino ha clave ojoajúpa. |
+| `stun.compose.yml` ha `stun.md` | STUN servidor opcional, pantalla en vivo WebRTC rupive g̃uarã. |
+| `whatsapp.compose.yml` | Puente opcional WhatsApp-pe g̃uarã Bot rupi. |
+| `whatsapp-turns.compose.yml` | Bot mbohovái WhatsApp mensaje-pe. |
 | `README.md` | Resumen receta ha mba'épa ehechava'erã eipe'a mboyve servidor. |
 
-Variable entorno Mexerica oipuru prefijo `MEXERICA_` ha oĩ descripción ndive `deploy/mexerica/env.exemplo`-pe.
+Entorno variable oĩ `deploy/mexerica/env.exemplo`-pe. [Variable entorno](/en/hosting/environment-variables) página omyesakã mba'épa omyendy cada uno, ipredeterminado ha mba'épa oikotevẽ.
 
 ## Variable esencial ha precaución
 
 - **URL pública explícita:** `docker-compose.override.yml` oikotevẽ `MEXERICA_PUBLIC_BACKEND_URL` `.env`-pe ne URL backend pública ndive (ejemplo `https://api.example.com`).
-- **Llave cifrado motor:** rehasávo desarrollo-gui producción-pe, esegi `producao.md` eñongatu hag̃ua llave cifrado motor; llave'ỹre, credencial motor ndaikatúi oñemoñe'ẽ.
+- **Redis contraseña:** producción receta ojerure avei `REDIS_PASSWORD`. Upéva'ỹre, stack noñepyrũi.
+- **Origen oñemoneĩva:** receta oñepyrũ peteĩ `arquivos-origens-aprovadas` archivo ndive `deploy/compose` carpeta-pe añónte. Oguereko peteĩ `https://` origen línea rupi, ha servidor omondo archivo upe lista-pe oĩva origen-pe añónte. Stack almacenamiento tee ndoikotevẽi oĩ upépe.
+- **Credencial oñongatúva oñangarekóva clave:** rehasávo desarrollo-gui producción-pe, esegi `producao.md` reñongatu hag̃ua clave cifrado interno peteĩchagua; upéva'ỹre, credencial oñeñongatúmava (computadora ha motor mba'e-icha) ndaikatuvéima oñemoñe'ẽ.
 - **Eñongatu secreto Git okápe:** eñongatu `.env`, llave cifrado ha credencial túnel ne gestor secreto ha host-pe añónte.
 - **Función opcional:** Drive ha almacenamiento compartido, Vault, conector ha ambue odepende variable ha archivo compose extra oĩva `deploy/mexerica/` ha `env.exemplo`-pe. Emyendy peteĩteĩ ehecha rire.
 
@@ -55,3 +61,179 @@ Oñembopyahu rire, ko’ã función hendy opavavépe g̃uarã. Embogue hag̃ua p
 | Bot oikuave’ẽ chat-pe moambue iñemboheko teépe, ha nde rejapo decisión | `MEXERICA_CHAT_SETTINGS` |
 | Téra tee káda joaju-pe g̃uarã | `MEXERICA_CONNECTION_NAMES` |
 | Aplicación tembipuru rehegua, peteĩteĩ mboty opa Bot-pe g̃uarã remoneĩ peve | `MEXERICA_DEVICE_APPS` |
+
+Remomba'apo hag̃ua Kubernetes cluster térã Railway-pe, ehecha [Kubernetes Helm ndive](/en/hosting/kubernetes) ha [Railway](/en/hosting/railway).
+
+## Ambue ñeñangareko producción receta-pe g̃uarã
+
+- **Cliente IP:** emoĩ `CLIENT_IP_SOURCE=cloudflare` `.env`-pe rejapo jey mboyve backend. Upéi límite oipuru visitante dirección Cloudflare he'íva, ndaha'éi túnel mba'e. Ko modo-pe, eheja backend ojehupytýva túnel rupive añónte ha araka'eve ani emosarambi ipuerto directo.
+- **Servidor oñemohendáva téra ñemoambue mboyve:** Compose proyecto oñemoambue `nuphos-local`-gui `mexerica-local`-pe. Volumen oñongatu itéra físico ymaguare (`nuphos-local_*`), upévare mba'eve dato ndoku'éi. Servidor omba'apómava-pe, embojoapy `COMPOSE_PROJECT_NAME=nuphos-local` `.env`-pe `docker compose` ojuhu hag̃ua contenedor ha red omba'apóva. Upéva'ỹre, backend ojejapo jeýva ho'a red pyahu-pe jeike'ỹre base de datos, Redis térã túnel-pe.
+- **Bucket réra:** `ARQUIVOS_S3_ENDPOINT` oñemoĩ jave, transferencia ha skill oho Cloudflare R2-pe bucket predeterminado `nuphos-file-transfers` ha `nuphos-skills`-pe. Emoambue `mexerica-file-transfers` ha `mexerica-skills`-pe (`ARQUIVOS_TRANSFERENCIAS_BUCKET` ha `ARQUIVOS_SKILLS_BUCKET`-pe) rekopia rire objeto, `arquivos-r2.md` he'iháicha. Cada transferencia oñongatu ibucket réra base de datos-pe, upévare rembohéra jey rekopia'ỹre ombokañy archivo. Auditoría journal opyta RustFS-pe, `nuphos-journal` bucket-pe.
+- **Motor jára cuenta contraseña:** motor oike join token ojapova'ekue cuenta reheve. Upe tapicha omoambúramo icontraseña, motor sesión opa. Ejapo ambue token, emyengovia valor `.env`-pe ha ejapo jey `runtime` servicio. Oike computadora pyahu ramo: ehasa ne Bot upépe renohẽ mboyve tuja.
+- **Transferencia sapy'agua:** transferencia bucket oguereko cada archivo ohasa aja añónte. Bot computadora omoañete vove omboguejy hague peteĩ archivo, backend ombogue objeto. Embojoapy bucket-pe lifecycle regla ombogue hag̃ua objeto 1 ára-gui itujavéva, red de seguridad ramo araka'eve noñemoañetéiva archivo-pe g̃uarã.
+
+## Emyendy función opcional
+
+Emoambue peteĩ función peteĩ jave `.env`-pe, eaplika Compose archivo conjunto reipurúmava voi reheve ha ehecha resultado.
+
+### Archivo, Drive ha Vault kuatia
+
+Backend ndomba'apói root ramo. Remyendy mboyve Bot archivo térã Vault item ojehaíva, eme'ẽ carpeta iusuario-pe peteĩ jey:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
+```
+
+Upéi emoĩ `MEXERICA_BOT_STORAGE=true` archivo-pe g̃uarã ha `MEXERICA_VAULT_ENTRIES=true` Vault-pe g̃uarã. Reñongatu hag̃ua Drive kuatia servidor disco-pe, emoĩ avei `MEXERICA_DRIVE_SERVER_DISK=true`. Ehecha ambue opción [Archivo ha Drive](/en/hosting/environment-variables#files-and-drive)-pe.
+
+### Eike Google reheve
+
+1. Google Cloud-pe, ejapo OAuth client **Web application** tipo-va.
+2. Emboheraguapy callback dirección `https://api.example.com/auth/social/google/callback`, ne dominio reheve.
+3. Emyanyhẽ `GOOGLE_OAUTH_CLIENT_ID` ha `GOOGLE_OAUTH_CLIENT_SECRET` ha eaplika.
+
+### GitHub ñongatuha
+
+[Proyecto](/gn/areas/projects) repositorio reheve oikotevẽ ne GitHub App tee. Emyanyhẽ `GITHUB_APP_*` variable ha ejapo `GITHUB_TOKEN_ENCRYPTION_KEY` `openssl rand -hex 32` reheve. Cuenta personal callback ha'e `/personal-credentials/github/callback`, backend dirección pública-pe.
+
+### Pantalla en vivo WebRTC rupive
+
+STUN servidor'ỹre, pantalla remota omba'apo gueteri tape jepivegua rupive. Reipuru hag̃ua WebRTC:
+
+1. Ejapo DNS téra STUN-pe g̃uarã, Cloudflare proxy'ỹre.
+2. Eipe'a puerto 3478/UDP firewall-pe.
+3. Emoĩ `WEBRTC_STUN_URLS=stun:stun.example.com:3478` `.env`-pe.
+4. Embojoapy `-f ../mexerica/stun.compose.yml` Compose comando-pe.
+
+Video ndohasái STUN servidor rupive. Detalle oĩ `deploy/mexerica/stun.md`-pe.
+
+## Docker Compose stack básico
+
+Peteĩ `docker compose up` `deploy/compose/`-pe omopu'ã Mexerica michĩva ha kompleto:
+
+| Servicio | Ta'anga (image) | Mba'erãpa |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | Replica set peteĩ nodo-va (`rs0`), transacción oikotevẽva. |
+| `rustfs` | `rustfs/rustfs:1.0.0` | S3 ndive ojoajúva almacenamiento; ojapo ibucket oñepyrũvo. |
+| `backend` | `apps/backend/Dockerfile`-gui ojejapóva | Mexerica backend, peteĩ réplica. |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Claude Code motor, oikéva ne equipo-pe computadora ramo. |
+
+Compose proyecto héra `mexerica-local`, ha ivolumen oñongatu téra físico `nuphos-local_*`, péicha instalación oĩmava oñongatu idato. Opa dato oĩ volumen local-pe. Ndaipóri Redis: backend omba'apo peteĩ réplica memoria-pe modo-pe. Mongo oĩ red interna `data`-pe añónte, ha `runtime`, agente código omomba'apóva, ndoĩri upe red-pe.
+
+### Mba'e oikotevẽva
+
+- Docker Desktop, térã Docker Engine Compose v2.24 térã ipyahuvéva reheve.
+- `openssl`.
+- Puerto `127.0.0.1:3000` (backend) ha `127.0.0.1:9000` (RustFS) nandi host-pe. Ndaha'éiramo, emoambue `BACKEND_PORT` ha `RUSTFS_PORT` `.env`-pe.
+
+### Eñepyrũ
+
+```sh
+cd deploy/compose
+./init-env.sh                 # ohai .env secreto pyahu reheve
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # eha'arõ rustfs ha backend hesãi peve
+```
+
+`init-env.sh`'ỹre, ekopia `.env.example` `.env`-pe ha emyanyhẽ cada valor `openssl` comando ojehaíva ilínea-pe reheve. Remoambue hag̃ua motor versión, emoambue `RUNTIME_TAG` `.env`-pe ha emomba'apo `docker compose up -d runtime`.
+
+| `.env` variable | Mba'erãpa |
+| :--- | :--- |
+| `MEXERICA_JWT_SECRET` | Sesión firma secreto. Backend onohẽ avei chugui clave omocifráva motor contraseña ha Claude token, upévare ani emoambue. |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | RustFS root credencial, backend oipuru jeýva. |
+| `RUNTIME_TAG` | Motor image tag (Claude Code variante). |
+| `BACKEND_PORT` | Host puerto backend-pe g̃uarã (ojoajúva `127.0.0.1`-pe). |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | RustFS puerto ha origen Desktop ha motor oipurúva ohupyty hag̃ua. |
+| `MEXERICA_JOIN_TOKEN` | Token motor oipurúva oike hag̃ua ne equipo-pe. |
+| `CLIENT_IP_SOURCE` | Moõguipa backend omoñe'ẽ cliente IP, IP rupi límite-pe ojeporúva. Predeterminado `socket` oipuru conexión directa. Proxy confiable kupépe, eipuru `cloudflare` térã `forwarded:<N>` (N-ha dirección `X-Forwarded-For` derecha guive) ha ani emosarambi backend directo. |
+| `MEXERICA_SKILLS_BUCKET` / `MEXERICA_JOURNAL_BUCKET` | Téra opcional skill ha journal bucket-pe g̃uarã. Predeterminado `nuphos-skills` ha `nuphos-journal`, stack RustFS ojapóva añónte. Emoambue oĩ rire añónte bucket téra pyahu reheve. |
+
+Lista kompleto oĩ [Variable entorno](/en/hosting/environment-variables)-pe. `MEXERICA_*` variable ha'e téra ko'ag̃agua. `NUPHOS_*` téra ymaguare oñemoneĩ gueteri, ha pyahu ogana mokõivéva oĩramo. Upéicha avei, `nuphos-admin` omba'apo gueteri `mexerica-admin` alias ramo.
+
+### Peteĩha jeike
+
+Stack local ndoguerekói correo servicio. Backend omba'apo `NUPHOS_DEV_EMAIL_OTP_LOG=true` reheve ha ohai sign-in código ilog-pe correo-pe omondo rangue (ndoikói `NODE_ENV=production` jave):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+Ikatu avei rejapo usuario ha equipo backend contenedor-gui, omba'apóva peteĩchagua producción stack correo servicio'ỹvape:
+
+```sh
+docker compose exec backend mexerica-admin bootstrap --email me@example.com --team Local
+```
+
+Comando ohai equipo id, peteĩ sign-in código oikóva 10 minuto ha peteĩ `ATLAS_ADMIN_TEAM_ID=<id>` línea. Embojoapy upe línea `.env`-pe ha emomba'apo `docker compose up -d backend` remyendy hag̃ua `/admin` equipo-pe g̃uarã. Ambue tapicha-pe g̃uarã, `mexerica-admin sign-in-code --email <email>` ohai peteĩ código.
+
+### Embohovake Desktop stack-pe
+
+Mexerica Desktop sign-in pantalla-pe, ejopy **Self-hosted? Set API endpoint**, ehai `http://localhost:3000` ha eñongatu. Desktop omoneĩ http simple localhost-pe ha imandu'a endpoint-re rerreseta peve servidor predeterminado-pe.
+
+### Embojoaju motor
+
+`runtime` servicio oike ne equipo-pe computadora ramo ha ojehechauka **Ñemboheko → Computadora-kuéra rehegua** guýpe oimeraẽ servidor-icha. Nomosarambíri puerto.
+
+1. Ejapo join token ne equipo-pe g̃uarã:
+
+   ```sh
+   docker compose exec backend mexerica-admin join-token --team <team-id> --label compose-runtime --cli-provisioned
+   ```
+
+2. Emoĩ `nbj_…` token `.env`-pe `MEXERICA_JOIN_TOKEN=` ramo ha emomba'apo motor `docker compose up -d runtime` reheve. Eñongatu token `.env`-pe: upéva'ỹre, motor omboyke icredencial oñongatúva ha oñepyrũ ojoaju'ỹre.
+3. Emoinge motor Claude-pe peteĩ jey:
+
+   ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   Login opyta `runtime-home` volumen-pe ha osegi oñepyrũ jey rire.
+
+`--cli-provisioned` opción he'i máquina oguerekómaha CLI, motor image-icha. Upéva'ỹre, comando ojapo token `MEXERICA_CLI_INSTALL_URL` oñemoĩramo añónte.
+
+Rembojoaju hag̃ua ambue servidor, emoĩ `MEXERICA_CLI_INSTALL_URL=https://download.mexerica.app/cli/install.sh` backend-pe ha emomba'apo `mexerica-admin join-token --team <team-id>`. Comando ohaíva omohenda CLI ha ombojoaju máquina. Emomba'apo ambue servidor-pe. Token oiko peteĩ jey ha opa.
+
+### Administración comando
+
+Emomba'apo `docker compose exec backend mexerica-admin` reheve tenondépe:
+
+| Comando | Mba'épa ojapo |
+| :--- | :--- |
+| `bootstrap --email <email> --team <name>` | Ojapo tapicha ha equipo ha ohai peteĩ sign-in código. |
+| `sign-in-code --email <email>` | Ohai peteĩ sign-in código peteĩ tapichápe g̃uarã. |
+| `join-token --team <id> --label <name>` | Ojapo token ha comando ombojoaju hag̃ua computadora. |
+| `telemetry`, `telemetry on`, `telemetry off` | Ohechauka, omyendy térã ombogue salud marandu. |
+
+### Ehechajey
+
+Python 3 oñemohendáva reheve, emomba'apo `python3 smoke.py` stack hesãi vove. Prueba ojapo usuario ha equipo, oike código reheve, ombojoaju motor ha ohupi ha omboguejy archivo RustFS rupive, ohenói'ỹre modelo pagado. Ñehecha pya'erã, `curl -s localhost:3000/health/ready` ombohovái va'erã.
+
+### Archivo transferencia
+
+Ñehupi ha ñemboguejy oipuru presigned URL Desktop, aplicación móvil ha motor ogueru directo. Backend ohupyty RustFS téra interno `http://rustfs:9000`-pe ha ofirma URL `RUSTFS_PUBLIC_URL` he'i jave añónte origen cliente oipurúva. Upéva'ỹre, archivo transferencia ombojevy 503 (`file_transfer_unconfigured`).
+
+Desktop omba'apo jave máquina voi-pe, emoĩ `RUSTFS_PUBLIC_URL=http://rustfs:9000` `.env`-pe, embojoapy hosts entrada ha emomba'apo `docker compose up -d backend`:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+Desktop omba'apo jave ambue máquina-pe, emoĩ `RUSTFS_PUBLIC_URL` peteĩ origen ohupytykuaávape (techapyrã `http://mexerica-host.lan:9000`), emosarambi RustFS `127.0.0.1` okápe ha emomba'apo `docker compose up -d backend`.
+
+### Salud telemetría (opcional)
+
+Peteĩ instancia ikatu omondo salud marandu cada 5 minuto peteĩ collector remohendáva-pe. Ndaipóri collector predeterminado: mba'eve ndoñemondói `MEXERICA_TELEMETRY_KEY` ha `MEXERICA_TELEMETRY_URL` mokõivéva oñemoĩ peve. Stack básico ombohasa clave añónte backend-pe. Embojoapy `MEXERICA_TELEMETRY_URL` `backend` servicio `environment` bloque-pe peteĩ ne Compose archivo tee-pe. Marandu oguereko papapy añónte (versión, Mongo estado, pedido papapy ha latencia) ha araka'eve ndaha'éi usuario térã equipo id, correo, ñemongeta contenido térã prompt. Emomba'apo `docker compose exec backend mexerica-admin telemetry` rehecha hag̃ua marandu paha, ha `telemetry off` térã `telemetry on` rembopyta térã remboguata jey hag̃ua.
+
+### Eñepyrũ jey
+
+```sh
+docker compose down -v        # ombogue contenedor ha opaite volumen
+rm .env                       # eñepyrũ jey secreto pyahu reheve avei
+```
+
+### Stack básico límite
+
+- Ndaipóri Redis: cron programación, hilo cola segundo plano-pe ha auditoría journal sealing ogue.
+- Ndaipóri Bedrock clave: backend modelo ñehenói tee (ñemongeta título, ñepyrũ sugerencia) ndaipóri. Chat motor-pe ndoñembyaíri.
+- Ko'ãva desarrollo stack: `NODE_ENV=development`, secreto `.env` local-pe, ha opaite puerto ojoajúva `127.0.0.1`-pe añónte. Ani emosarambi opavavépe; producción-pe g̃uarã, eipuru `deploy/mexerica/` receta yvate oñemyesakãva.

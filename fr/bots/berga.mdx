@@ -1,92 +1,111 @@
 ---
-title: "Berga et la Tour de contrôle"
-sidebarTitle: "Berga et Tour de contrôle"
-description: "Discutez avec Berga (CEO de votre équipe), approuvez des spécialistes dans le chat, suivez le travail dans la Tour et configurez Travaux en pause et mode Directeur."
+title: "Berga"
+sidebarTitle: "Berga"
+description: "Discutez avec Berga (le CEO de votre équipe), créez des spécialistes dans la conversation, confiez du travail et choisissez ce qu’il peut faire sans demander."
 ---
 
-**Berga** est le CEO et coordinateur de votre équipe de Bots. Il reste épinglé en haut de **Bots** dans Mexerica Desktop dans une conversation privée par personne et par équipe.
+**Berga** est le CEO et le coordinateur de votre équipe de Bots. Il reste épinglé en haut de **Bots** sur Desktop, iPhone et Android, dans une conversation privée par personne et par équipe.
 
-Par défaut sur le serveur, Berga peut à la fois **traiter des travaux directs avec des outils** et **déléguer un travail en plusieurs étapes à des spécialistes** (vos Bots), puis vous ramener le résultat consolidé. Il lit également le manuel interne de Mexerica et `docs.mexerica.app` pour répondre précisément sur le produit. Sur un serveur configuré en mode coordinateur seul, Berga délègue exclusivement aux spécialistes sans accès direct à l'ordinateur ni aux fichiers.
+Par défaut sur le serveur, Berga peut à la fois **traiter des travaux directs avec des outils** et **déléguer un travail en plusieurs étapes à des spécialistes** (vos Bots), puis vous rapporter le résultat consolidé. Il lit aussi le manuel intégré de Mexerica et `docs.mexerica.app` pour répondre précisément aux questions sur le produit. Sur les serveurs configurés en mode coordinateur seul, Berga délègue uniquement à des spécialistes, sans accès direct à l’ordinateur ni aux fichiers.
 
-Changer d'équipe change l'historique, les spécialistes, les règles et les permissions de Berga. Un Bot classique nommé Berga reste indépendant.
+Berga répond tout de suite aux questions et fait les petites choses. Les longs travaux, comme une recherche dans plusieurs sources, vont à un spécialiste. Berga vous dit qui s’en charge, et la conversation reste libre. Berga ne s’exécute jamais avec l’**Accès complet**.
+
+Changer d’équipe change l’historique de Berga, les spécialistes, les règles et les permissions. Un Bot ordinaire nommé Berga reste indépendant.
 
 ## Faire des demandes et approuver des spécialistes
 
 <Steps>
-  <Step title="Décrivez le résultat attendu">
-    Ouvrez Berga et expliquez votre besoin — par exemple : « Aide-moi à trier les demandes clients du jour » ou « Vérifie si l'API correspond au contrat, propose deux créneaux de réunion et laisse un brouillon à relire. »
+  <Step title="Dites le résultat voulu">
+    Ouvrez Berga et décrivez ce qu’il vous faut, par exemple : « Aide-moi à organiser les demandes des clients d’aujourd’hui » ou « Vérifie que l’API respecte le contrat, propose deux créneaux de réunion et laisse un brouillon que je relirai. »
   </Step>
-  <Step title="Approuvez les spécialistes dans le chat">
-    Lorsqu'un spécialiste manque, Berga peut proposer jusqu'à **4 Bots par tour** directement dans une carte du chat (et dans la **Tour de contrôle**). Dépliez **Instructions** pour lire le texte exact avant de cliquer sur **Créer** ou **Pas maintenant**. Chaque Bot démarre **sans connexion externe** tant que vous ne l'autorisez pas.
+  <Step title="Approuvez les spécialistes proposés">
+    Quand il manque un spécialiste, Berga peut proposer jusqu’à **4 Bots par tour** directement sur une carte dans la conversation (et dans la **Tour de contrôle**). Dépliez **Instructions** pour lire le texte exact avant de cliquer sur **Créer** ou **Plus tard**. Chaque Bot démarre **sans aucune connexion externe** tant que vous ne l’autorisez pas.
   </Step>
   <Step title="Suivez les étapes dans la Tour">
-    Chaque demande crée jusqu'à **6 étapes**, un travail par spécialiste. Les étapes dépendantes attendent le rapport de la précédente. Les questions arrivent dans la **Boîte de réception** et les approbations d'outils dans la conversation du travail.
+    Chaque demande devient jusqu’à **6 étapes**, un travail par spécialiste. Les étapes dépendantes attendent le rapport de la précédente. Les questions arrivent dans la **Boîte de réception**, et les approbations d’outils apparaissent dans la conversation du travail.
   </Step>
   <Step title="Lisez le résultat">
-    La réponse consolidée revient dans le chat de Berga. **Arrêter la demande** bloque les étapes suivantes et demande l'arrêt de celles en cours ; les actions déjà terminées restent valides.
+    La réponse consolidée revient dans la conversation de Berga. **Arrêter la requête** bloque les étapes suivantes et demande aux étapes en cours de s’arrêter ; les actions déjà faites restent valables.
   </Step>
 </Steps>
 
-Si un travail sort du périmètre d'un Bot, il peut proposer un **transfert** vers un autre Bot. Vérifiez le destinataire et le texte avant de confirmer. Pour impliquer le Bot d'un collègue, utilisez un chat de groupe.
+Si un travail sort du périmètre d’un Bot, il peut proposer un **passage de relais** à un autre Bot. Vérifiez le destinataire et le texte avant de confirmer. Pour impliquer le Bot d’un coéquipier, utilisez une conversation de groupe.
 
-## Agir sans demander quand c’est annulable
+## Comment se termine chaque étape
 
-Activé par défaut dans l’app de bureau, sur iPhone et sur Android. Quand vous le demandez dans votre discussion privée, Berga et les Bots réglés sur **Approuver automatiquement** font ceci tout de suite, sans carte d’approbation :
+Une étape n’apparaît comme **Terminé** que lorsque le Bot la clôt avec un résumé, les preuves de ce qu’il a vérifié et ce qui reste à faire. C’est ce que dit le Bot, pas une vérification automatique.
 
-- Remplacer un élément déjà enregistré dans **Notes** ou **Personnes**.
+- Si le Bot ne peut pas finir, il met l’étape en pause avec le statut **Bloquée**, **Incomplet** ou **Needs handoff**, toujours avec les prochaines actions. L’étape suivante ne démarre pas.
+- Si le Bot cesse simplement de répondre, l’étape n’est pas terminée : Mexerica réessaie une fois et, s’il s’arrête encore, l’étape échoue.
+- Si le Bot dit avoir fini sans montrer de preuve, l’étape attend avec le statut **Prêt pour la revue**.
+- Dans la Tour, ouvrez **Voir les détails** sur l’étape pour lire les preuves et la suite.
+- Dans la conversation, Berga ne donne qu’un court avis, les blocages d’abord, et n’interrompt jamais le message que vous écrivez.
+- Une réponse arrivée après la fin de l’étape (par exemple à une ancienne question) ne rouvre pas l’étape d’elle-même : elle est retenue et la Tour vous demande de l’examiner.
+
+## Répéter jusqu’à ce que les vérifications passent
+
+Demandez à Berga qu’un Bot répète une étape jusqu’à ce que toutes les vérifications d’une **pull request qui existe déjà sur GitHub** passent. Le Bot a besoin d’une connexion GitHub. C’est activé par défaut, mais l’administrateur du serveur peut le désactiver.
+
+Donnez les trois limites dans votre demande. Elles sont toutes obligatoires :
+
+- **Tentatives :** de 2 à 10.
+- **Heure :** de 10 à 120 minutes.
+- **Coût estimé :** de 0,10 à 100 dollars américains.
+
+Le serveur lit lui-même les vérifications sur GitHub. Que le Bot dise avoir fini ne compte pas. La répétition s’arrête quand les vérifications passent, quand une limite est atteinte, quand le coût ne peut pas être mesuré ou que GitHub ne peut pas être lu, ou quand le Bot a besoin de vous. Une tentative en cours peut légèrement dépasser le coût. **Arrêter la requête** y met fin pour de bon. Sur Desktop, la Tour montre chaque tentative dans **Voir les tentatives**.
+
+## Une réponse déjà donnée
+
+Quand un Bot repose une question de préférence à laquelle vous avez déjà répondu dans cette équipe, la carte de la question dans la **Boîte de réception** de Desktop peut afficher **Berga suggests**, avec votre réponse précédente. Cliquez sur **Utiliser cette réponse** ou **Ne plus proposer**. Rien n’est répondu sans votre clic.
+
+## Agir sans demander quand c’est réversible
+
+Activé par défaut dans les applications Desktop, iPhone et Android. Quand vous le demandez dans votre chat privé, Berga et les Bots réglés sur **Approuver automatiquement** font ces actions tout de suite, sans carte d’approbation :
+
+- Remplacer un élément enregistré dans **Notes** ou **Personnes**.
 - Changer le visage du Bot lui-même, quand l’actuel vient du catalogue.
 - Renommer une conversation (Berga uniquement).
 
-La discussion montre ce qui a changé, avec **Annuler**. La même ligne reste dans **Historique**, dans la Tour, pendant **30 jours**. Si l’élément a changé depuis, rien n’est annulé et votre travail plus récent reste.
+La conversation montre ce qui a changé, avec **Annuler**. La même ligne reste dans l’**Historique** de la Tour pendant **30 jours**. Si l’élément a changé après, rien n’est annulé et votre travail ultérieur est conservé.
 
-- Pour que l’on vous demande à nouveau, allez dans **Paramètres → Confidentialité et sécurité → Approbations automatiques**. Désactivez tout, ou choisissez **Toujours demander avant** pour un type.
+- Pour qu’on vous redemande, allez dans **Paramètres → Confidentialité et sécurité → Approbations automatiques**. Désactivez tout, ou choisissez **Toujours demander avant** pour un type d’action.
 - Supprimer, publier, envoyer à l’extérieur, dépenser et utiliser des identifiants demandent toujours votre approbation.
-- Berga et les Bots demandent aussi quand la demande ne vient pas de vous, ou quand ils ont lu quelque chose de l’extérieur pendant cette réponse, comme une page ou une pièce jointe.
-- Sur iPhone et Android, les choix se trouvent dans **Espaces → Réglages → Conversations**, et **Changements annulables** y affiche les 30 derniers jours.
+- Berga et les Bots demandent aussi quand ce n’est pas vous qui avez lancé la demande, ou quand ils ont lu quelque chose d’extérieur pendant ce tour, comme une page ou une pièce jointe.
+- Sur iPhone et Android, les choix sont dans **Espaces → Réglages → Conversations**, et **Changements annulables** y liste les 30 derniers jours.
 - Dans la CLI, ils continuent de demander.
+- Une conversation réglée sur **Demander avant** continue aussi de demander.
 
 ## Approbations automatiques
 
-Après **5 approbations manuelles consécutives** du même transfert privé en 30 jours, Berga suggère une règle dans la Tour. Tant que vous n'acceptez pas, il continue de demander.
+Après **5 approbations manuelles d’affilée** du même passage de relais privé en 30 jours, Berga suggère une règle. Tant que vous n’acceptez pas, il continue de demander.
 
-- Les règles durent **10 utilisations ou 30 jours** (selon la première échéance) et sont révocables à tout moment.
-- Modifier le titre, les instructions, les permissions de connexion ou la configuration du spécialiste oblige Berga à redemander.
-- Les règles de transfert n'accordent jamais l'Accès complet et n'autorisent jamais seules des paiements, publications ou messages externes.
+Sur Desktop, consultez et révoquez les règles dans **Paramètres → Confidentialité et sécurité → Approbations automatiques**. La page montre, Bot par Bot, ce qui est **en apprentissage** (combien d’approbations d’affilée comptent à ce jour), **suggéré**, **Actif**, **En pause**, **Expirée** ou **Révoqué**.
+
+- Les règles durent **10 utilisations ou 30 jours** (au premier terme atteint) et peuvent être révoquées à tout moment.
+- Changer le titre, les instructions, les permissions de connexion ou la configuration du spécialiste amène Berga à redemander.
+- Refuser une demande identique révoque la règle, et le compte repart de zéro.
+- Les règles de passage de relais n’accordent jamais l’Accès complet et n’autorisent d’elles-mêmes ni paiements, ni publications, ni messages externes.
 
 ## Guide pour choisir une IA
 
-Quand Berga confie un travail à un Bot, il peut lire un guide en mots simples qui indique quelle IA choisir pour chaque type de travail — par exemple une IA plus rapide et moins chère pour une recherche rapide et la plus forte pour une revue importante.
+Quand Berga confie un travail à un Bot, il peut lire un guide en langage simple qui dit quelle IA choisir pour chaque type de travail : par exemple, une IA rapide et moins chère pour une recherche rapide et la plus puissante pour une relecture importante.
 
-- Pour l'ouvrir, allez dans **Paramètres → IA des Bots → Guide pour choisir une IA**. La page apparaît quand le serveur propose la fonction.
+- Pour l’ouvrir, allez dans **Paramètres → IA des Bots → Guide pour choisir une IA**. La page apparaît quand le serveur propose la fonction.
 - Il y a deux guides, de **2 000 caractères** maximum chacun :
-  - **Guide de l’équipe :** s’applique à toute l’équipe. Seul un administrateur peut le modifier ; les autres membres peuvent seulement le lire. Il commence par un texte par défaut, et **Rétablir par défaut** remet ce texte.
-  - **Votre guide :** rien que pour vous, et il commence vide. Quand il est vide, le guide de l’équipe s’applique ; quand vous en écrivez un, il s’applique à la place du guide de l’équipe. **Utiliser celui de l’équipe** supprime votre guide, et le guide de l’équipe s’applique de nouveau.
-- Écrivez le texte et cliquez sur **Enregistrer le guide**. Le compteur à côté indique combien de caractères vous avez déjà utilisés.
-- Le guide est seulement une préférence : Berga n’active jamais un Bot ni une IA qui est désactivée, ne donne jamais d’accès et continue de refuser une IA désactivée. En cas de doute, il peut garder l’IA du Bot lui-même.
-- La fonction est activée par défaut, et un serveur auto-hébergé peut la désactiver. Votre guide est supprimé avec votre compte, et les deux le sont quand l’équipe est supprimée.
+  - **Guide de l’équipe :** vaut pour toute l’équipe. Seul un administrateur peut le modifier ; les autres membres peuvent seulement le lire. Il part d’un texte par défaut, que **Rétablir par défaut** restaure.
+  - **Votre guide :** seulement pour vous, vide au départ. Vide, c’est le guide de l’équipe qui s’applique ; quand vous en écrivez un, il remplace celui de l’équipe. **Utiliser celui de l’équipe** retire votre guide, et celui de l’équipe s’applique de nouveau.
+- Écrivez le texte et cliquez sur **Enregistrer le guide**. Le compteur à côté montre le nombre de caractères utilisés.
+- Le guide n’est qu’une préférence : Berga n’active jamais un Bot ou une IA désactivés, ne donne jamais d’accès et continue de refuser une IA désactivée. En cas de doute, il peut garder l’IA propre au Bot.
+- **Pour une seule demande :** tapez `@` et le nom du modèle dans votre message à Berga. Ce choix ne vaut que pour les travaux de cette demande et passe avant les guides.
+- La fonction est activée par défaut, et un serveur auto-hébergé peut la désactiver. Votre guide est supprimé avec votre compte, et les deux sont supprimés avec l’équipe.
 
-## Travaux en pause (Pilote automatique)
+## Tour, travaux bloqués, Directeur et avis
 
-Sous **Travaux en pause**, Berga surveille vos travaux privés inactifs depuis plus de 3 minutes (hors exécutions actives, tours en file, questions ouvertes, tâches partagées et travaux en Accès complet) :
-
-- **Vérifier maintenant** crée des propositions dans la Tour (**Réponse suggérée** ou **Nécessite votre décision**) sans rien envoyer seul.
-- **Planification :** vérifications automatiques toutes les **15, 30 (défaut), 60 ou 120 minutes** (1–24/jour, défaut **8**), en respectant les heures calmes et le mode Focus.
-- **Réponses automatiques limitées :** après consentement explicite, autorise **1–3 envois/jour** (défaut **3**) avec un délai par travail au choix (**15, 30, 60 (défaut), 120 ou 360 min**), arrêt après **3 relances consécutives** sans réponse humaine. Envoie uniquement un message fixe sûr du serveur (max 280 caractères), jamais de texte rédigé par IA. Il faut un serveur à jour, et c'est désactivé au départ pour chaque personne : activez-le sur Desktop, dans **Tour de contrôle → Travaux à l’arrêt**, une fois les vérifications automatiques activées.
-- **Règles opérationnelles :** suggérées depuis vos messages privés des 30 derniers jours avec citations et lien **Ouvrir le travail** ; max **12 règles actives** par personne et équipe.
-
-## Mode Directeur, Avis et Focus
-
-Le **mode Directeur** démarre en **Dis-le-moi seulement** (n'agit jamais seul) et se réveille toutes les **60 minutes** (réglable de 5 minutes à 1 jour, ou désactivé), même application fermée.
-
-- **Filtre par code d'abord :** vérifie les travaux visibles dans la Tour inactives ≥ 3 min avec activité sur les 7 derniers jours ; si rien n'a changé, aucun appel au modèle n'est effectué.
-- **Limites du Directeur :** jusqu'à **48 réveils de modèle/jour** (défaut **12**), jusqu'à **10 avis/jour** (défaut **3**), jusqu'à **30 leçons** (travail, projet ou général), modèle dédié avec jusqu'à **3 secours**, et frein automatique à **80 % sur le plan gratuit** ou **90 % sur les plans payants** de l'usage IA quotidien.
-- **Actions de la Tour :** **Revoir tous les travaux** contourne une fois la mémoire du Directeur ; **Redémarrer la conversation** efface cette mémoire.
-- **Avis, heures calmes et Focus :** les sources d'avis démarrent désactivées ; les heures calmes par défaut sont **22:00–08:00** (`America/Sao_Paulo`), avec résumé quotidien sans IA (cadence progressive 1, 1, 2, 4, 7 jours). Le **mode Focus** retient les avis ordinaires et laisse passer les alertes urgentes (réunion dans ≤ 4 minutes).
-- **Rythme du résumé quotidien :** avant d’arriver moins souvent, le résumé indique dans combien de jours viendra le prochain. Pour le recevoir chaque jour, choisissez **Garder quotidien**. Pour annuler, désactivez l’interrupteur du même nom dans **Réglages des avis** sur Desktop, ou dans **Tour de contrôle** sur iPhone et Android. Les décisions en attente et les avis urgents apparaissent le jour même, quel que soit le rythme.
-- **Apprendre de vos réponses (Desktop, iPhone, Android) :** sur les avis d’e-mail, de réunion et de pull request débloquée, choisissez **Plus tôt**, **Plus tard** ou **Pas nécessaire**. Les réunions n’ont pas **Plus tard**. Deux réponses identiques de suite deviennent une règle, sans IA. Consultez et annulez chaque règle dans **Réglages des avis → Ce que Berga a appris**. Les avis en attente du résumé sont dans **Gardés pour le résumé quotidien**. Les décisions en attente, les réunions modifiées, les pull requests bloquées et les problèmes de source ne sont jamais masqués. Sur iPhone et Android, les avis et les règles se trouvent dans **Tour de contrôle**, sous **Pour vous**.
+- [Tour de contrôle et travaux bloqués](/fr/bots/control-tower) : suivez les demandes, fixez des limites aux spécialistes, consultez l’historique et laissez Berga s’occuper de ce qui s’est arrêté.
+- [Mode Directeur, avis et Concentration](/fr/bots/director-and-notices) : recevez un résumé de ce qui a besoin de vous, réglez vos avis et retenez-les quand vous voulez vous concentrer.
 
 ## Limites générales
 
-- Jusqu'à **5 demandes simultanées** par personne et équipe, jusqu'à **6 étapes** par demande.
-- Délai de **2 heures** par demande (renouvelé dès qu'une question ouverte reçoit une réponse).
-- Les travaux délégués n'héritent jamais de l'**Accès complet** du spécialiste.
+- Jusqu’à **5 demandes simultanées** par personne et par équipe, plus 5 en pause, et jusqu’à **6 étapes** par demande.
+- Échéance de **2 heures** par demande (renouvelée chaque fois qu’une question ouverte reçoit une réponse).
+- Les travaux délégués n’héritent jamais de l’**Accès complet** du spécialiste.

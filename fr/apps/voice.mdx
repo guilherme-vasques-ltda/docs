@@ -1,70 +1,144 @@
 ---
 title: "Voix, Live et Mamute"
 sidebarTitle: "Voix et Mamute"
-description: "Dictez vos messages, tenez des conversations vocales en direct avec Berga ou vos Bots, et transcrivez les audios et vidéos reçus avec Mamute ou Deepgram."
+description: "Dictez des messages, tenez des conversations vocales en direct avec Berga ou vos Bots et transcrivez l’audio et la vidéo reçus avec Mamute ou Deepgram."
 ---
 
-Mexerica réunit la **dictée**, la **synthèse vocale (TTS)**, la **voix en direct** et la **transcription des audios et vidéos reçus** dans **Réglages → Voix**.
+Mexerica réunit la **Dictée**, la **lecture à voix haute (TTS)**, la **Voix en direct** et la **transcription de l’audio et de la vidéo reçus** dans **Paramètres → Voix**.
 
 <Note>
-  Sur **Mexerica Cloud**, la voix est activée. Sur un **serveur auto-hébergé**, les fonctions vocales (dictée, synthèse vocale, voix **Live**, **Gemini Live** et actions vocales de Berga) restent désactivées jusqu'à ce que l'administrateur les active. Dans **Réglages → Voix**, vous ne voyez que les options proposées par votre serveur.
+  Sur **Mexerica Cloud**, la voix est activée. Sur un **serveur auto-hébergé**, les fonctions vocales (dictée, lecture à voix haute, voix **En direct**, **Gemini Live** et actions parlées de Berga) restent désactivées tant que l’administrateur ne les active pas. Dans **Paramètres → Voix**, vous ne voyez que les options proposées par votre serveur.
 </Note>
 
-## Dictée et synthèse vocale (votre propre clé)
+## Où se trouve chaque réglage
 
-Lorsque la fonction est activée sur le serveur, apportez vos propres clés API pour parler à vos Bots et écouter leurs réponses :
+Sur Desktop, **Paramètres → Voix** a quatre onglets :
 
-- **Reconnaissance vocale (dictée) :** dans **Réglages → Voix → Dictée**, le bloc **Qui transforme votre voix en texte** liste **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** et **Muse (Meta)**, selon ce que le serveur propose. Chaque fournisseur affiche son état (**Inclus**, **Facturé par le fournisseur, avec votre clé** ou **À connecter**) et une phrase sur l'usage de l'audio. Mexerica ne conserve pas l'audio sur le serveur.
+- **Lecture et dictée :** écouter une réponse écrite, et parler au lieu de taper.
+- **Voix en direct :** parler et écouter un Bot en direct.
+- **Transcription et traduction :** qui transforme les enregistrements en texte.
+- **Outils audio :** quels Bots peuvent créer ou nettoyer de l’audio.
+
+Utilisez **Ajouter une connexion** pour enregistrer une fois la clé d’un service et vous en servir pour tout ce qu’il propose. Si vous ne voyez pas les onglets, votre application ou serveur utilise encore l’ancien écran, avec des sections séparées.
+
+### Une voix pour chaque Bot
+
+Choisissez un onglet puis un Bot que vous avez créé, ou **Tous** pour les Bots qui y sont affichés. **Annuler** rétablit le réglage précédent. La dictée est toujours votre propre réglage, pas celui du Bot.
+
+- Dans le panneau du Bot, sous **Voix**, **Ouvrir Voix** vous amène directement à ces réglages.
+- **Utiliser ma voix habituelle** retire la voix propre au Bot.
+- La personne qui écoute ou appelle utilise et paie sa propre clé.
+- Sur iPhone et Android, ouvrez **Espaces → Réglages → Voix et micro**. Il faut un serveur avec des voix par Bot.
+
+## Dictée et lecture à voix haute (votre propre clé)
+
+Quand le serveur l’active, apportez vos propres clés d’API pour parler à vos Bots et écouter les réponses :
+
+- **Dictée standard :** utilisez le micro de la zone de saisie, ou **⇧⌘U** sur Mac et **Ctrl+Shift+U** sous Windows et Linux. Jusqu’à **10 minutes** et **25 Mio** par enregistrement. Vous vérifiez le texte avant de l’envoyer.
+- **Transcription de la dictée avec votre clé :** dans **Paramètres → Voix → Lecture et dictée**, le bloc **Qui transforme votre voix en texte** liste **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**, **OpenRouter** et **Vercel AI Gateway**, selon ce que propose le serveur. Chaque fournisseur affiche son état (**Inclus**, **Payé au fournisseur, avec votre clé** ou **À connecter**) et une phrase sur ce qu’il fait de l’audio. Mexerica ne conserve pas l’audio sur le serveur.
   - **Deepgram :** utilise la même clé enregistrée pour la transcription audio et vidéo ; une seule clé sert aux deux.
-  - **ElevenLabs :** utilise la clé ElevenLabs enregistrée dans Voix. ElevenLabs peut conserver l'audio et le texte selon ses propres conditions.
-  - **Muse (Meta) :** utilisez une clé Meta (**Obtenir une clé Meta**). Avant la première utilisation, vous lisez et acceptez un avis : votre audio est envoyé à Meta, qui peut le conserver sans limite de temps définie et, si votre clé provient d'un abonnement de code Meta, Meta peut utiliser vos données pour l'entraînement. Chaque enregistrement Muse peut durer jusqu'à 10 minutes.
-- **Dicter dans d’autres applications (Desktop, activé par défaut) :** appuyez sur **⌥⇧⌘D** sur Mac ou **Ctrl+Alt+Shift+D** sur Windows et Linux dans n'importe quelle application, parlez, puis appuyez de nouveau. Le texte va dans le presse-papiers, prêt à coller. Chaque dictée dure jusqu'à **5 minutes** et utilise la même transcription que la dictée, y compris avec votre propre clé ; une équipe sans abonnement peut donc aussi l'utiliser. Quand l'application est en arrière-plan, une notification du système indique que le micro écoute.
-  - Changez les touches ou désactivez-la dans **Paramètres → Voix → Dicter dans d’autres applications** : cliquez sur le raccourci et appuyez sur les nouvelles touches (un raccourci demande toujours une touche de modification, comme Ctrl, ⌘, Alt ou Maj).
-  - Si une autre application utilise déjà ces touches, l'interrupteur reste désactivé et l'écran le dit. Le raccourci se met en pause pendant l'enregistrement d'une réunion dans Notes. Sous Linux avec Wayland, le système peut empêcher l'application d'utiliser des raccourcis.
-- **Synthèse vocale (TTS) :** prend en charge **ElevenLabs**, **Google** et **xAI (Grok)** (la TTS d'OpenAI est désactivée par défaut).
-- **Outils ElevenLabs :** une fois connectés, les travaux autorisés peuvent générer de l'audio directement.
+  - **ElevenLabs :** utilise la clé ElevenLabs enregistrée dans Voix. ElevenLabs peut conserver l’audio et le texte selon ses propres conditions.
+  - **Google :** chaque enregistrement peut aller jusqu’à **14 Mio**.
+  - **Muse (Meta) :** utilisez une clé créée dans le tableau de bord de Meta (**Obtenir une clé Meta**). La clé d’un abonnement Muse Code ne fonctionne pas pour la dictée. Avant la première utilisation, vous lisez et acceptez un avis : votre audio va chez Meta, qui ne s’en sert pas pour l’entraînement mais peut le conserver sans délai général de suppression. **Retirer l’acceptation** arrête les prochains envois mais n’efface pas ce qui a déjà été envoyé. Chaque enregistrement peut durer jusqu’à 10 minutes.
+  - **OpenRouter** et **Vercel AI Gateway :** l’audio passe par eux jusqu’au créateur du modèle, et c’est leur compte qui paie.
+- **Changer de conversation sans arrêter la dictée (Desktop) :** l’enregistrement continue, et le texte va dans le brouillon de la conversation où il a commencé. Un avis flottant affiche **Aller à la conversation**, **Arrêter et enregistrer le brouillon** et **Supprimer l’enregistrement**. Un seul enregistrement à la fois.
+- **Dicter dans d’autres applications (Desktop, activé par défaut) :** appuyez sur **⌥⇧⌘D** sur Mac ou **Ctrl+Alt+Shift+D** sous Windows et Linux dans n’importe quelle application, parlez, et appuyez de nouveau. Le texte va dans votre presse-papiers, prêt à être collé. Chaque dictée dure jusqu’à **5 minutes** et utilise la même transcription que la dictée, votre clé comprise : une équipe sans abonnement peut donc aussi s’en servir. Quand l’application est en arrière-plan, un avis système indique que le micro écoute.
+  - Changez les touches ou désactivez l’option dans **Paramètres → Voix → Lecture et dictée → Dicter dans d’autres applications** : cliquez sur le raccourci et appuyez sur les nouvelles touches (un raccourci demande toujours une touche de modification, comme Ctrl, ⌘, Alt ou Shift).
+  - Si une autre application utilise déjà ces touches, l’option reste désactivée et l’écran le signale. Le raccourci est suspendu pendant l’enregistrement d’une réunion dans Notes. Sous Linux avec Wayland, le système peut empêcher les applications d’utiliser des raccourcis.
+- **Lire à voix haute :** cliquez sur le haut-parleur sous une réponse. Chaque demande lit jusqu’à **4 000 caractères**.
+  - **Voix de cet ordinateur (gratuite) :** la voix du système lui-même, sans envoyer le texte à qui que ce soit.
+  - Avec votre propre clé : **ElevenLabs**, **Google**, **xAI (Grok)**, **Deepgram**, **OpenRouter** ou **Vercel AI Gateway**, selon le serveur. La lecture via **OpenAI**, quand elle est proposée, ne fonctionne que jusqu’au 6 janvier 2027.
+  - L’écoute d’un aperçu d’une voix payante peut coûter de l’argent.
+
+### Secours pour la lecture et la dictée
+
+Si le serveur le propose, vous pouvez choisir un second service. Il est désactivé au départ.
+
+1. Dans **Lecture et dictée**, connectez un autre service et choisissez-le sous **Secours (facultatif)**.
+2. Cliquez sur **Activer le secours**, lisez l’avis et cliquez sur **Autoriser le secours**.
+
+Le secours ne sert que lorsque le serveur ne trouve pas l’adresse du service principal, avant tout envoi. Une clé manquante, un plafond atteint ou un refus du service ne le déclenchent pas. Il reçoit le texte ou l’audio et peut vous facturer. Il ne s’applique ni aux appels ni à la transcription de fichiers. Pour le retirer, utilisez **Retirer le secours**.
 
 ## Choisir le micro
 
-**Où ça marche :** sur Desktop uniquement (Mac, Windows et Linux). Sur iPhone et Android, c'est le téléphone qui choisit le micro.
+**Où ça marche :** sur Desktop uniquement (Mac, Windows et Linux). Sur iPhone et Android, c’est le téléphone qui choisit le micro.
 
-Dans **Paramètres → Voix**, choisissez-en un sous **Micro**. Il sert à la dictée, dans Mexerica et dans les autres applications, à l'enregistrement des réunions et aux appels en direct. Il vaut aussi pour **Montrer à l’écran**.
+Dans **Paramètres → Voix**, choisissez-en un sous **Micro**. Il sert à la dictée, dans Mexerica et dans d’autres applications, à l’enregistrement des réunions et aux appels en direct. Il s’applique aussi à **Montrer à l’écran**.
 
-- **Par défaut du système** suit le micro de l'ordinateur.
-- Le choix reste sur cet ordinateur et s'applique dès le prochain enregistrement ou appel.
-- **Si les noms n'apparaissent pas :** cliquez sur **Afficher les noms** et autorisez le micro. Il s'ouvre un instant et rien n'est enregistré.
-- **Si le micro choisi est débranché :** Mexerica s'arrête et vous prévient. Il ne change jamais de micro tout seul.
-- Skyberga n'utilise pas encore ce choix.
+- **Par défaut du système** suit le micro de votre ordinateur.
+- Le choix reste sur cet ordinateur et s’applique à partir du prochain enregistrement ou appel.
+- **Si les noms n’apparaissent pas :** cliquez sur **Afficher les noms** et autorisez le micro. Il s’ouvre un instant et rien n’est enregistré.
+- **Si le micro choisi est débranché :** Mexerica s’arrête et vous le dit. Il ne change jamais de micro de lui-même.
+- Skyberga n’utilise pas encore ce choix.
 
 ## Montrer à l’écran
 
-**Où ça marche :** sur Desktop uniquement (Mac, Windows et Linux), activé par défaut. Cela ne marche pas sous Linux avec Wayland, sur téléphone, dans la CLI ni dans l'extension Chrome.
+**Où ça marche :** sur Desktop uniquement (Mac, Windows et Linux), activé par défaut. Cela ne fonctionne pas sous Linux avec Wayland, sur téléphone, dans la CLI ni dans l’extension Chrome.
 
-Posez une question sur ce qui est à l'écran sans quitter l'application où vous êtes :
+Posez une question sur quelque chose à l’écran sans quitter l’application où vous êtes :
 
 1. Ouvrez la conversation qui doit recevoir la question.
-2. Dans n'importe quelle application, appuyez sur **⌥⇧⌘S** sur Mac ou **Ctrl+Alt+Shift+S** sur Windows et Linux. L'écran se fige : faites glisser pour encadrer la partie voulue.
-3. Posez la question à voix haute, pendant **5 minutes** au plus, puis appuyez de nouveau sur le raccourci ou cliquez sur **Examiner**.
-4. Vérifiez l'image, le texte (modifiable) et le nom de la conversation, puis cliquez sur **Envoyer**.
+2. Dans n’importe quelle application, appuyez sur **⌥⇧⌘S** sur Mac ou **Ctrl+Alt+Shift+S** sous Windows et Linux. L’écran se fige : faites glisser pour encadrer la partie voulue.
+3. Posez la question à voix haute, pendant **5 minutes** au maximum, puis appuyez de nouveau sur le raccourci ou cliquez sur **Examiner**.
+4. Vérifiez l’image, le texte (modifiable) et le nom de la conversation, puis cliquez sur **Envoyer**.
 
-- **Ce qui est envoyé, et quand :** l'enregistrement part à la transcription dès que vous avez fini de parler, par le même service que votre dictée, y compris avec votre propre clé. L'image et la question ne partent que lorsque vous cliquez sur **Envoyer**. Échap ou **Ignorer** les abandonne.
-- **Fenêtres protégées :** si une fenêtre de banque, de paiement ou de gestionnaire de mots de passe est ouverte, l'application refuse de prendre l'image. Réduisez-la et réessayez. Les fenêtres sont reconnues par leur nom : vérifiez donc l'image avant l'envoi.
-- Sur Mac, il faut l'autorisation d'enregistrement de l'écran. Le raccourci se met en pause pendant l'enregistrement d'une réunion.
-- Changez les touches ou désactivez la fonction dans **Paramètres → Voix → Montrer à l’écran**.
+- **Ce qui est envoyé, et quand :** l’enregistrement part en transcription dès que vous avez fini de parler, avec le même service que votre dictée, votre clé comprise. L’image et la question ne partent que quand vous cliquez sur **Envoyer**. Esc ou **Ignorer** les abandonne.
+- **Fenêtres protégées :** avec une fenêtre de banque, de paiement ou de gestionnaire de mots de passe ouverte, l’application refuse de prendre l’image. Réduisez-la et réessayez. Les fenêtres sont reconnues par leur nom : vérifiez donc l’image avant de l’envoyer.
+- Sur Mac, il faut l’autorisation d’enregistrement de l’écran. Le raccourci est suspendu pendant l’enregistrement d’une réunion.
+- Changez les touches ou désactivez la fonction dans **Paramètres → Voix → Lecture et dictée → Montrer à l’écran**.
 
 ## Voix en direct et Berga à la voix
 
-- **Live :** conversation vocale continue à faible latence (y compris **Gemini Live**, lorsqu'il est activé sur le serveur et après acceptation des conditions du fournisseur).
-- **Berga à la voix :** demandez où en est le travail, faites-lui faire quelque chose ou confiez un travail à l'un de vos Bots. En voiture, dans **Pour vous**, approuver exige de toucher l'écran (voir [En voiture](/fr/apps/carplay)).
+- **Live :** une conversation vocale dans les deux sens, avec votre propre clé **OpenAI** ou **Google** (**Gemini Live**, après acceptation des conditions). Elle coûte généralement plus cher qu’écouter une réponse écrite.
+- **Comment appeler :** dans la conversation directe avec le Bot ou avec Berga, cliquez sur le téléphone à côté du micro (**Appeler le Bot**). Cela ne fonctionne pas dans les groupes.
+- **Berga à la voix :** demandez où en est votre travail, faites-lui faire quelque chose ou confiez du travail à l’un de vos Bots. En voiture, sous **Pour vous**, approuver demande de toucher l’écran (voir [En voiture](/fr/apps/carplay)).
+
+### Pendant l’appel
+
+- **Parler vaut écrire :** la demande va au même Bot, avec les mêmes outils et permissions. Avec OpenAI, il travaille pendant que vous continuez à parler. Si vous raccrochez, le travail continue et le résultat est dans la conversation.
+- **Approuver à la voix :** quand le Bot demanderait une approbation dans la conversation, la voix lit tout ce qui va se passer et vous répondez. Les mots de passe, les clés et les connexions aux comptes restent toujours à l’écran. La personne qui parle dans votre appel parle pour vous : raccrochez avant de laisser l’appareil à quelqu’un.
+- **Rythme de la parole** (Desktop, appels OpenAI) : choisissez **Lent**, **Normal** ou **Rapide** dans la barre d’appel. Il s’applique à partir des phrases suivantes.
+- **Si la connexion coupe :** avec OpenAI, le serveur se reconnecte et l’appel continue après quelques secondes. Avec Gemini, l’appel se termine. Si votre propre appareil perd sa connexion, l’appel se termine aussi.
+
+Limites : un appel par personne, **30 minutes** par défaut, environ **10 minutes** avec Gemini, et il se termine tout seul après **60 secondes** de silence. Le serveur doit utiliser HTTPS.
+
+**L’appel a échoué sur iPhone ?** Dans **Espaces → Réglages → Voix et micro → Voix**, touchez **Partager le rapport d’appel**. Le résumé ne couvre que la dernière tentative et ne contient ni audio, ni messages, ni détails du compte. Rien n’est envoyé sans que vous le choisissiez.
+
+## Utilisation, coût et plafond mensuel
+
+Sur Desktop, dans **Paramètres → Voix**, la carte **Utilisation et coût du mois** montre votre consommation du mois **avec vos propres clés** : minutes dictées, caractères lus, minutes d’appels en direct, minutes transcrites et utilisations des outils audio. À côté figure un coût approximatif (≈), en dollars américains, aux tarifs publics des fournisseurs. C’est une estimation : la facture de votre fournisseur fait foi. Quand il n’existe pas de prix à l’usage, elle affiche **Pas d’estimation**.
+
+- **Plafond mensuel (facultatif) :** sous **Plafond mensuel**, choisissez un montant ou laissez **Aucun plafond**, la valeur par défaut. À partir de 80 % du plafond, l’écran vous avertit. Une fois atteint, la lecture à voix haute, la dictée avec votre clé, les aperçus de voix et les nouvelles conversations **En direct** s’arrêtent jusqu’au mois suivant. Les outils audio des Bots et la transcription d’audio et de vidéo ne s’arrêtent pas : ils comptent seulement dans l’estimation.
+- **Le plafond aide mais ne garantit rien :** il repose sur des estimations, et la dépense réelle peut le dépasser un peu.
+- **Calculatrice :** montre combien coûterait une certaine utilisation par mois, aux mêmes tarifs publics. Elle ne coûte rien.
+- **Par Bot :** dans les réglages d’un Bot, seule la personne qui l’a créé voit **Utilisation de la voix ce mois-ci**.
+- **Ce qui n’est pas compté :** l’utilisation incluse par le serveur (le forfait de l’équipe). L’administrateur du serveur peut désactiver cet écran, et les anciens serveurs n’affichent pas le coût.
+
+## Outils audio pour les Bots
+
+Avec votre propre clé **ElevenLabs**, un Bot peut créer et nettoyer de l’audio. Cela ne change pas la voix du Bot. La fonction est désactivée au départ.
+
+1. Dans **Paramètres → Voix → Outils audio**, connectez ElevenLabs.
+2. Activez seulement ce que vous voulez :
+   - **Créer un audio parlé :** jusqu’à **2 500 caractères**.
+   - **Effets sonores :** une description de **450 caractères** maximum, un son de **0,5 à 30 secondes**.
+   - **Nettoyer un enregistrement :** un fichier de **25 Mio** maximum. Seule la personne qui a créé le Bot peut le demander.
+3. Sous **Quels Bots peuvent l’utiliser**, choisissez les Bots.
+
+Demandez ensuite dans la conversation, par exemple « lis ce paragraphe à voix haute dans un fichier audio ». Chaque Bot peut les utiliser jusqu’à **20 fois par jour**.
 
 ## Transcription de médias (Mamute et Deepgram)
 
-La transcription transforme les audios et vidéos reçus par un Bot (comme les notes vocales **WhatsApp**) en texte à côté du message, et peut aussi être activée comme outil de transcription par Bot (désactivé par défaut).
+La transcription transforme l’audio et la vidéo reçus par un Bot (comme les messages vocaux **WhatsApp**) en texte à côté du message, et peut aussi être activée comme outil de transcription par Bot (désactivé par défaut).
 
-- **Mamute (fournisseur standard) :** peut utiliser les minutes incluses par le serveur ou votre propre clé d'accès.
-- **Deepgram :** disponible avec votre propre clé Deepgram ; ne conserve l'audio que pendant la transcription, et Mexerica lui demande de ne pas l'utiliser pour améliorer son service.
-- **Depuis la CLI :** lancez `mexerica transcription status` pour voir ce que le serveur propose et vos minutes mensuelles, et `mexerica transcription key set | test | remove` pour gérer votre propre clé (la CLI ne transcrit pas directement de fichiers locaux).
+- **Mamute (fournisseur standard) :** peut utiliser les minutes incluses par le serveur ou votre propre clé d’accès.
+- **Deepgram :** disponible avec votre propre clé Deepgram ; il ne garde l’audio que le temps de le transcrire, et Mexerica lui demande de ne pas s’en servir pour améliorer son service.
+- **Choisissez-en un :** dans **Paramètres → Voix → Transcription et traduction**, utilisez **Qui transcrit**. Mexerica ne passe jamais de l’un à l’autre de lui-même : avec Deepgram choisi et sans clé, rien n’est transcrit.
+- **Où autoriser la transcription :** activez ou désactivez **WhatsApp**, **Fichiers dans les discussions** et **Réunions**. Les trois sont activés au départ. Avec **Réunions** désactivé, les Bots ne rejoignent pas de réunions pour vous.
+- **Traduire :** envoyez l’enregistrement dans la conversation et demandez, par exemple, « transcris ceci et traduis le résumé en espagnol ». La traduction utilise Mamute et accepte de 1 à 10 langues.
+- **Limites par défaut :** **60 minutes** et **100 Mio** par fichier. Le serveur peut utiliser d’autres valeurs.
+- **Depuis la CLI :** lancez `mexerica transcription status` pour voir ce que propose le serveur et vos minutes du mois, et `mexerica transcription key set | test | remove` pour gérer votre propre clé (la CLI ne transcrit pas directement des fichiers locaux).
 
 <Note>
-  **Confidentialité de Mamute :** Mamute conserve l'audio et le texte pendant **7 jours**, puis les supprime automatiquement ; il n'est pas possible de les supprimer plus tôt.
+  **Confidentialité de Mamute :** Mamute conserve l’audio et le texte pendant **7 jours** puis les supprime automatiquement ; on ne peut pas les supprimer plus tôt.
 </Note>

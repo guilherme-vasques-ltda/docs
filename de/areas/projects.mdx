@@ -1,39 +1,183 @@
 ---
 title: "Projekte"
 sidebarTitle: "Projekte"
-description: "Gruppiere GitHub-Repositories, Team-Anweisungen, geteilte Projekt-Erinnerungen, per Vault verschlüsselte Privatnotizen und projektbezogene Connectors."
+description: "Bündle GitHub-Repositories, Anweisungen, Erinnerungen, Arbeitsabläufe und die Ordner jedes Computers in einem Projekt."
 ---
 
-Ein **Projekt** bündelt die GitHub-Repositories eines Systems (jeweils auf ihrem Branch), Team-Anweisungen, geteilte Notizen und Entscheidungen, per Vault verschlüsselte Privatnotizen und projektbezogene Connectors.
+Ein **Projekt** bündelt die GitHub-Repositories eines Systems, jedes auf seinem eigenen Branch, mit den Anweisungen und Erinnerungen des Teams. Die Aufträge und Bots des Projekts wissen dann schon, welche Repositories sie nutzen und welchen Anweisungen sie folgen sollen.
 
-## Erstellen, Bearbeiten und Grenzen
+<Note>
+  Um Repositories zu verknüpfen, muss die Mexerica-GitHub-App auf dem Konto oder der Organisation installiert sein, der sie gehören.
+</Note>
 
-- **Desktop:** gehe zu **Aufträge → Projekt hinzufügen → GitHub-Projekt** (oder **Projekte** in der Seitenleiste).
-- **Mobil:** gehe zu **Aufträge → Projekte**.
+## Ein Projekt erstellen
 
-| Feld | Grenze & Verhalten |
+1. Öffne am Desktop **Aufträge → Projekt hinzufügen → GitHub-Projekt**. Du kannst auch **Neues Projekt** im Bereich **Projekte** oder unter **Einstellungen → Team → Projekte** nutzen. Auf dem Telefon öffne **Aufträge → Projekte**.
+2. Gib dem Projekt einen Namen.
+3. Tippe unter **Verknüpfe ein GitHub-Repository** einen Teil des Namens und wähle das Repository. Prüfe den Branch.
+4. Schreibe die **Projektanweisungen**, wenn du möchtest.
+5. Wähle unter **Wer sieht es**, wer Zugriff hat.
+6. Klicke auf **Projekt erstellen**.
+
+| Feld | Grenze und Verhalten |
 | :--- | :--- |
-| **Name & Ordner** | Bis zu **80 Zeichen**. Entspricht `~/Mexerica/<name>` auf jedem Computer (der Ordner wird beim Erstellen festgelegt und ändert sich beim Umbenennen nicht). |
-| **GitHub-Repositories** | Bis zu **20 Repositories** pro Projekt, jeweils mit geprüftem Branch. |
-| **Projektanweisungen** | Bis zu **8.000 Zeichen**, kombiniert mit den Team-Anweisungen und der jeweiligen `AGENTS.md`. |
-| **Sichtbarkeit** | **Gesamtes Team**, **Nur ich** oder **Ausgewählte Personen**. |
+| **Projektname** | Bis zu **80 Zeichen**. Der Name legt den Standardordner `~/Mexerica/<name>` fest. Er ändert sich nicht, wenn du das Projekt später umbenennst. |
+| **Kategorie** (Desktop) | Wähle eine aus der Liste oder **Benutzerdefiniert**, um einen Namen mit bis zu 40 Zeichen zu schreiben. Ohne Kategorie erscheint das Projekt als **Allgemein**. Die Kategorie ändert nicht, wer das Projekt sieht. |
+| **GitHub-Repositorys** | Bis zu **20 Repositories**, jedes auf seinem Branch. |
+| **Projektanweisungen** | Bis zu **8.000 Zeichen**. Sie gelten zusammen mit den Team-Anweisungen und der `AGENTS.md` jedes Repositorys. |
+| **Wer sieht es** | **Jeder im Team**, **Nur ich** oder **Menschen, die ich wähle**. |
 
-## Projekt-Erinnerung, Privatnotizen (Vault) und Connectors
+Bots, mit denen andere Personen sprechen, können nur Projekten beitreten, die das ganze Team sieht.
 
-- **Geteilte Projekt-Erinnerung:** speichert bis zu **24 Notizen** (max. 800 Zeichen je Eintrag) und **24 Entscheidungen** (max. 500 Zeichen je Eintrag) mit hybrider Suche. Zugangsdaten im Klartext werden automatisch abgelehnt.
-- **Privatnotizen („Nur ich“):** Ende-zu-Ende verschlüsselt mit **AES-256-GCM (`A256GCM`)** über [Vault](/de/areas/vault) — der Server liest oder indiziert sie niemals. Erfordert einen im Vault registrierten Computer.
-- **Projekt-Connectors:** unterstützte Dienste (wie **Sentry** und **PostHog**) lassen sich direkt an ein Projekt binden (`organization`, `region`, `projectId`).
-- **Projektbereich:** persönliche visuelle Gruppierung, nur für dich sichtbar — bis zu **50 Gruppen** (80 Zeichen pro Name) und **2.000 eingeordnete Einträge**; nicht zugeordnete Einträge stehen unter **Unsortiert**.
+### Bei null anfangen
+
+**Wo es funktioniert:** Desktop, mit aktiviertem **Git aus der App**.
+
+Gibt es den Code noch nicht, markiere beim Erstellen des Projekts **Fange bei Null an** und benenne das Repository. Die App legt den Ordner auf diesem Computer mit einer `README.md`, einer `.gitignore`, die `.env`-Dateien ignoriert, und dem ersten Commit an.
+
+Ist im Team GitHub verbunden, ist **Repository auf GitHub erstellen** schon markiert, und das Repository ist privat. Um es öffentlich zu machen, musst du **Ich verstehe** markieren. Schlägt GitHub fehl, sind Ordner und Projekt trotzdem bereit, und du kannst später veröffentlichen.
+
+## Finden und verwalten
+
+**Einstellungen → Team → Projekte** listet alle Projekte, die du siehst, die zuletzt geänderten zuerst. Du kannst nach Name oder Repository suchen und nach Kategorie filtern. Klicke auf ein Projekt, um seine Seite zu öffnen. **Nur lesen** markiert die Projekte, die du nicht ändern kannst.
+
+Die Serveradministration kann diese Liste ausblenden.
+
+## Festlegen, was die Bots nutzen
+
+Jedes Repository hat einen Schalter, der seine Nutzung durch Bots ein- oder ausschaltet. Ist er aus, bleibt es verknüpft, aber die Aufträge und Bots des Projekts bekommen von Mexerica keinen Zugriff mehr darauf.
+
+- Die Änderung gilt, wenn der Bot das nächste Mal nach Zugriff fragt. Schon gewährter Zugriff hält bis zu eine Stunde.
+- Das sperrt weder Dateien, die ein Bot auf einem Computer ohnehin erreicht, noch dein eigenes, mit dem Bot verbundenes GitHub-Konto.
+- Nimmst du ein Repository aus dem Projekt, werden die Klone auf den Computern nicht gelöscht.
+
+## Ordner auf jedem Computer
+
+**Wo es funktioniert:** Desktop, im Abschnitt **Ordner** der Projektseite.
+
+Ein Auftrag klont das Repository, wenn er es zum ersten Mal braucht. Du kannst es auch vorher bereitstellen:
+
+- **Jetzt klonen** lädt das Repository auf diesen Computer. **Stoppen** bricht ab, und **Erneut versuchen** wiederholt es nach einem Fehler.
+- **Per Link klonen** nimmt einen GitHub-Link wie `github.com/owner/repo`. War das Repository nicht im Projekt, wird es hinzugefügt.
+- **Ordner wählen…** nutzt einen anderen Ordner auf diesem Computer. **Standardordner verwenden** geht zurück zu `~/Mexerica/<name>`.
+- **Auf GitHub veröffentlichen** erscheint bei einem Git-Ordner, der noch nicht auf GitHub ist. Das Repository ist anfangs privat. Die App lehnt Ordner mit Dateien ab, die wie Geheimnisse aussehen.
+
+Siehst du **The folder moved. Choose it again.**, starten neue Aufträge des Projekts auf diesem Computer erst, wenn du den Ordner erneut wählst.
+
+**Deine anderen Computer** zeigt nur den Stand jedes einzelnen. Um den Ordner eines Computers zu ändern, nutze den Desktop darauf. Wird **Git aus der App** ausgeschaltet, verschwinden die Schaltflächen zum Klonen, Neuanfangen und Veröffentlichen.
+
+## Drive-Ordner
+
+**Drive-Ordner** hält eine Verknüpfung zu einem Ordner im [Drive](/de/areas/drive) des Teams. Wer das Projekt bearbeiten darf, wählt, ändert oder entfernt sie.
+
+Die Verknüpfung ändert nicht, wer den Ordner öffnen kann, und gibt den Bots keinen Zugriff. Benennt jemand den Ordner um, wähle ihn neu. Persönliche, Gruppen- und Bot-Ordner lassen sich nicht verwenden.
+
+## Erinnerungen und Notizen
+
+- **Projektspeicher:** bis zu **24 Notizen** mit je 800 Zeichen und **24 Entscheidungen** mit je 500 Zeichen. Der Server lehnt Passwörter und Schlüssel im Klartext ab. In einem Auftrag werden nur Notizen von Personen genutzt, die das Projekt bearbeiten dürfen oder an diesem Auftrag teilnehmen.
+- **„Nur ich“-Notizen:** auf deinen Geräten mit deinem [Vault](/de/areas/vault)-Schlüssel verschlüsselt. Der Server kann sie nicht lesen. Dieser Computer muss in deinem Vault sein.
+- **„Nur ich“-Notizen auf einem anderen Computer lesen:** Die App zeigt einen Code. Vergleiche ihn mit dem Code des Notizschlüssels auf einem Gerät, das sie schon liest, und wähle **Gleicher Code**. Liest keines deiner Geräte diese Notizen, bestätige nicht.
+
+Verlierst du alle Geräte in deinem Vault, lassen sich „Nur ich“-Notizen nicht wiederherstellen.
+
+## Projektbereich
+
+Der Bereich **Projekte** zeigt die Aufträge des Projekts als Liste oder als Karten, nach Gruppe oder nach Status. Die Spalte mit dem, was auf dich wartet, steht zuerst.
+
+- **Neue Gruppe** legt eine eigene Gruppe an. Ziehe einen Auftrag, um seine Gruppe zu ändern. Deine Gruppen siehst nur du.
+- Was in keiner Gruppe ist, bleibt unter **Locker**. Löschst du eine Gruppe, gehen ihre Aufträge dorthin zurück.
+- Grenzen: bis zu **50 Gruppen** mit Namen von bis zu 80 Zeichen und **2.000 eingeordnete Einträge**.
+
+Die Serveradministration kann diesen Bereich abschalten.
+
+## Arbeitsabläufe
+
+Ein Arbeitsablauf ist eine Abfolge von Schritten, die ein Bot im Projekt ausführt, bei Bedarf mit deiner Genehmigung.
+
+**Wo es funktioniert:** Desktop, mit der auf dem Server aktivierten Funktion.
+
+1. Öffne auf der Projektseite **Arbeitsabläufe** und klicke auf **Neuer Arbeitsablauf**.
+2. Wähle eine Vorlage: **Einen Vorfall einordnen**, **PR einordnen, beheben und genehmigen** oder **Automatisierung reparieren**.
+3. Gib ihm einen Namen und wähle eines deiner Bot-Gespräche in diesem Projekt.
+4. Klicke auf **Arbeitsablauf erstellen** und dann auf **Ausführung starten**.
+
+Wartet ein Schritt auf eine Person, nutze **Genehmigen** oder **Änderungen anfordern**. Du kannst eine Ausführung jederzeit pausieren, fortsetzen oder abbrechen.
+
+- **Wer erstellen darf:** wer das Projekt bearbeiten darf.
+- **Wer starten und genehmigen darf:** wer das Projekt sieht, außer Personen mit der Rolle **Zuschauer**. Beim Reparieren einer Automatisierung entscheidet nur die Person, der sie gehört.
+- **Grenzen:** 2 gleichzeitige Ausführungen je Arbeitsablauf, 10 pro Team und 20 offene Ausführungen je Arbeitsablauf. Beim Erstellen kannst du 1 bis 10 gleichzeitige wählen.
+- **Verlauf:** beendete Ausführungen bleiben 7 Tage aufgeführt.
+
+Wie jeder Schritt funktioniert und was bei einem Fehler zu tun ist, steht unter [Arbeitsabläufe](/de/bots/workflows).
+
+## Review-Überwachung
+
+Ist ein Gespräch mit einem GitHub-Pull-Request verknüpft, verfolgt die Überwachung dessen Checks und Review, bis alles durchläuft. Sie ist standardmäßig an.
+
+- Schlägt ein Check fehl, verlangt jemand Änderungen oder gibt es einen Konflikt, versucht der Bot, das selbst zu beheben, bis zu **3-mal**.
+- Nach dem dritten Fehlschlag pausiert die Überwachung und benachrichtigt die Person, der das Gespräch gehört, auf dem Telefon.
+- Läuft alles durch, erfährt sie, dass der Pull Request zur Genehmigung bereit ist.
+
+Am Desktop fahre mit der Maus über das Pull-Request-Etikett oben im Gespräch. Nur die Person, der das Gespräch gehört, sieht den Schalter **Review bis grün überwachen**, der die Überwachung aus- oder wieder einschaltet. Erneutes Einschalten setzt die Versuche zurück.
+
+## Fertige Anfragelinks
+
+Im Bereich **Projekte** kopiert **Anfragelink kopieren** einen Link mit der Anfrage und dem Projekt eines Auftrags. Wer den Link öffnet, bekommt einen Entwurf zum Lesen. Nichts wird von selbst gesendet, und keine Berechtigung ändert sich.
+
+Gibt es schon einen Entwurf, wähle **Zum Entwurf hinzufügen**, **Entwurf ersetzen** oder **Abbrechen**. Zum Abschalten nutze **Einstellungen → Aussehen → Fertige Anfragelinks**.
+
+## Handy-Simulator
+
+**Wo es funktioniert:** Desktop, in einem Projektgespräch, das auf diesem Computer läuft.
+
+Sieh deine iPhone- oder Android-App neben dem Chat, während der Bot den Code bearbeitet. Das iPhone braucht einen Mac mit Xcode. Android braucht Android Studio, auf Mac, Windows oder Linux.
+
+1. Wähle im Menü des Gesprächs **Handy-Simulator**.
+2. Wähle ein Gerät und klicke auf **Einschalten**.
+
+- **Unter Android:** Klicke zum Tippen auf den Bildschirm und nutze **Zurück**, **Startbildschirm**, **Drehen** und das Textfeld. Das Feld nimmt Buchstaben, Zahlen, Leerzeichen und `. , @ _ -`.
+- **Auf dem iPhone:** Zum Tippen und Schreiben nutze **In Simulator öffnen**.
+
+Die Anzeige pausiert, solange das Panel verborgen ist oder die App 30 Sekunden nicht im Vordergrund war. Um die Option auszublenden, deaktiviere **Handy-Simulator** unter **Einstellungen → Aussehen**.
+
+## Projekte mit lokalen Ordnern
+
+Du kannst Aufträge auch nach Ordnern auf deinem Computer gruppieren, ohne GitHub. Diesen Teil gibt es nur am Desktop.
+
+- **Ordner wählen:** Klicke unter **Aufträge → Projekt hinzufügen** auf **Ordner auswählen**. Neue Aufträge des Projekts nutzen diesen Ordner, wenn sie auf diesem Computer laufen.
+- **Projektspeicher:** Führe dort bis zu **8 Ordner**, eine private Notiz mit bis zu 800 Zeichen und Drive- und Wiki-Dokumente zusammen. **Nutze den Projektspeicher für private Aufträge** schickt dem Modell nur die relevanten Auszüge. Lokale Dateien bleiben außerhalb von Drive.
+- **Synchronisierte Projekte:** Auf dem Server liegen nur die Notizen und Entscheidungen, die du auswählst, um sie auf anderen Geräten oder mit anderen Personen zu nutzen. Lege eines unter **Einstellungen → Erinnerungen und Anweisungen → Projekte** an und verknüpfe es dann auf jedem Gerät im lokalen Projektspeicher.
+
+### Projektbefehle
+
+Das Terminal-Symbol neben einem Projektordner in der Seitenleiste öffnet **Projektbefehle**. Speichere dort die Befehle, die du oft ausführst, etwa den Entwicklungsserver.
+
+1. Autorisiere den Ordner, wenn die App fragt.
+2. Klicke auf **Neuer Projektbefehl** und fülle Name, **Ausführbar**, Argumente und Ordner aus.
+3. Nutze **Starten**, **Stoppen** und **Ausgabe anzeigen**.
+
+- **Automatisch starten** und **Läufst du weiter** sind optional. Automatische Starts brauchen deine Freigabe.
+- Nach 3 automatischen Neustarts in 60 Sekunden stoppt der Befehl. Nutze **Manuell neu starten**.
+- Jedes Projekt behält bis zu 100 Befehle. **Projektberechtigung entziehen** nimmt die Erlaubnis zurück.
+
+## Projekt-Connectors
+
+Wenn der Server es anbietet, können Connectors wie **Sentry** und **PostHog** für ein einzelnes Projekt gelten, mit eigener Organisation, Region und eigenem Projekt. Diese Option ist auf dem Server standardmäßig aus.
 
 ## Über die CLI
 
 ```bash
-mexerica projects                        # sichtbare Projekte auflisten
-mexerica projects "Store API"            # Ordner, Repos, Branches und Anweisungen anzeigen
+mexerica projects                        # list the projects you can see
+mexerica projects "Store API"            # show folder, repositories, branches and instructions
 mexerica exec --project "Store API" "Run API tests"
 ```
 
-## Datenschutz
+## Datenschutz und Löschen
 
-- Lege niemals Geheimnisse in Anweisungen oder geteilte Projekt-Erinnerungen — nutze [Vault](/de/areas/vault) oder **Privatnotizen („Nur ich“)**.
-- Das Löschen eines Projekts lässt bestehende Aufträge, Bots und lokale Klone unberührt.
+- Lege keine Geheimnisse in die Anweisungen oder Erinnerungen des Projekts. Nutze den [Vault](/de/areas/vault).
+- Das Löschen eines Projekts löscht weder seine Aufträge noch Bots noch lokale Klone. Offene Ausführungen von Arbeitsabläufen werden abgebrochen, und die [Ergebnisse](/de/areas/deliverables) des Projekts werden gelöscht.
+
+## Siehe auch
+
+- [Isolierte Kopien](/de/areas/isolated-copies), um zu arbeiten, ohne den Hauptordner anzufassen.
+- [Ergebnisse](/de/areas/deliverables), um aufzubewahren, was das Projekt hervorbringt.

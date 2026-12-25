@@ -1,0 +1,118 @@
+---
+title: "Zespół i członkowie"
+sidebarTitle: "Zespół i członkowie"
+description: "Zapraszaj ludzi, wybieraj rolę każdej osoby, eksportuj dane i zarządzaj rozliczeniami zespołu."
+---
+
+**Zespół** łączy ludzi, Boty, projekty i komputery. Możesz należeć do kilku zespołów. Opisane tu kroki wykonuje się w wersji na komputer.
+
+## Zaproś kogoś
+
+<Steps>
+  <Step title="Otwórz Członkowie">
+    Przejdź do **Ustawienia → Członkowie** i kliknij **Zaproś**.
+  </Step>
+  <Step title="Wypełnij zaproszenie">
+    Wpisz **E-mail** i wybierz rolę w **Dołącza jako**. Domyślnie jest to **Redaktor**, można to później zmienić.
+  </Step>
+  <Step title="Wyślij">
+    Kliknij **Zaproś**. Ta osoba loguje się do Mexerica tym samym e-mailem i znajduje tam zespół.
+  </Step>
+</Steps>
+
+Jeśli e-mail nie dotarł, otwórz menu w wierszu tej osoby:
+
+- **Wyślij ponownie e-mail** wysyła go jeszcze raz.
+- **Skopiuj link z zaproszeniem** pozwala wysłać link samodzielnie. Działa tylko dla zaproszonego e-maila.
+- **Anuluj zaproszenie** wycofuje zaproszenie.
+
+Tylko administratorzy zapraszają, zmieniają role i usuwają osoby.
+
+## Co może każda rola
+
+| | Obserwator | Redaktor | Administrator |
+| :--- | :---: | :---: | :---: |
+| Podgląd członków, Tablic, pulpitów i połączonych kont | Tak | Tak | Tak |
+| Rozmowy z Botami i praca w zleceniach | Tak | Tak | Tak |
+| Zapytania tylko do odczytu w bazach danych | Tak | Tak | Tak |
+| Używanie zespołowych poświadczeń chmury, Kubernetes i Git | Nie | Tak | Tak |
+| Tworzenie i edycja Tablic, projektów graficznych i pulpitów | Nie | Tak | Tak |
+| Przygotowywanie, zatwierdzanie i uruchamianie zmian w bazie | Nie | Tak | Tak |
+| Zapisywanie skills, instrukcji i pamięci zespołu | Nie | Tak | Tak |
+| Tworzenie wyzwalaczy, według harmonogramu lub zdarzenia | Nie | Tak | Tak |
+| Zmiana nazwy i zdjęcia zespołu | Nie | Tak | Tak |
+| Podłączanie i usuwanie integracji | Nie | Nie | Tak |
+| Zapraszanie osób, zmiana ról i usuwanie członków | Nie | Nie | Tak |
+| Zarządzanie webhookami, serwerami MCP, AI i domenami e-mail | Nie | Nie | Tak |
+
+## Zmień rolę lub usuń kogoś
+
+W **Ustawienia → Członkowie** otwórz menu w wierszu osoby:
+
+- **Make Viewer**, **Make Editor** lub **Make Administrator** zmienia rolę.
+- **Usuń z zespołu** usuwa osobę. Traci ona dostęp do rozmów zespołu. Udostępniane przez nią komputery przestają być udostępniane, a wynajęte przez Mexerica przechodzą na właściciela zespołu.
+
+## Pozwól dołączać z firmowym e-mailem
+
+Administrator może pozwolić każdemu z firmowym e-mailem znaleźć zespół i dołączyć bez zaproszenia.
+
+1. Otwórz **Ustawienia → Ogólne**.
+2. W **Dozwolone domeny e-mail** włącz odnajdywanie przez domenę.
+
+Domena pochodzi z Twojego własnego e-maila. Publicznych dostawców, takich jak gmail.com, nie można użyć.
+
+## Ustawienia ogólne
+
+W **Ustawienia → Ogólne**:
+
+- **Nazwa** i ikona: zmieniają je administratorzy i redaktorzy. Nazwa może mieć do 80 znaków.
+- **Kod zespołu:** skopiuj go, jeśli poprosi o to pomoc techniczna.
+- **Podgląd linków na czacie**, **Mapy na czacie** i **Wizualizacje w odpowiedziach:** domyślnie włączone dla całego zespołu.
+- **Klient Google OAuth** (opcjonalnie): użyj własnego projektu Google Cloud do łączenia Gmaila, Dysku Google i Kalendarza Google, podając **Identyfikator klienta** i **Sekret klienta**.
+
+## Eksport i import danych
+
+W **Ustawienia → Ogólne → Migracja danych** administrator pobiera ZIP przyciskiem **Eksportuj ZIP**. Zawiera on ustawienia, wiedzę, tekst rozmów i elementy pracy. Hasła, klucze, otwarte sesje i pliki są pomijane.
+
+<Warning>
+  ZIP zawiera prywatne rozmowy zespołu i może zawierać sekrety, które ktoś wkleił do tekstu. Trzymaj go w bezpiecznym miejscu.
+</Warning>
+
+**Zaimportuj ZIP do nowego zespołu** zawsze tworzy inny zespół, w którym jesteś jedynym członkiem. Potem:
+
+- zaproś ludzi od nowa;
+- podłącz ponownie konta i komputery;
+- włącz automatyzacje, które przychodzą wyłączone.
+
+Importuj tylko ZIP, któremu ufasz.
+
+## Zobacz dziennik audytu
+
+**Ustawienia → Dziennik audytu** pokazuje, co robili ludzie i Boty.
+
+- Wybierz **Zlecenia** albo **Wszystkie wydarzenia**.
+- Zobacz aktywność **Zespół** albo tylko **Mój**.
+- **Tylko mutacje** pokazuje wyłącznie to, co coś zmieniło.
+- **Okres** zaczyna się od 7 dni.
+- **Eksportuj wszystko** pobiera ZIP.
+
+## Rozliczenia
+
+**Ustawienia → Rozliczenia** dotyczy tylko [wynajmowanych komputerów](/pl/bots/rented-computers). Za korzystanie z AI płacisz bezpośrednio każdemu dostawcy.
+
+- Plan określa, ile **vCPU** może działać jednocześnie. Wstrzymane komputery się nie liczą.
+- Po osiągnięciu limitu to, co już działa, działa dalej. Aby uruchomić kolejny, wstrzymaj któryś komputer albo zmień plan.
+- **Zarządzaj rozliczeniami** otwiera w przeglądarce portal Stripe, gdzie zmienisz plan, zaktualizujesz kartę lub anulujesz.
+
+Na serwerze bez planów ekran informuje, że nie ma limitu albo że planów jeszcze nie można kupić.
+
+## Opuść lub usuń zespół
+
+Obie opcje są na końcu **Ustawienia → Ogólne**.
+
+- **Opuść zespół:** tracisz dostęp, dopóki ktoś nie zaprosi Cię ponownie. Twoje komputery przestają być udostępniane, a wynajęte przechodzą na właściciela zespołu.
+- **Usuń zespół:** wszyscy tracą dostęp, a wynajęte komputery są usuwane razem z plikami. Historia WhatsApp i logowania Mexerica Plugins zaczynają być usuwane od razu. Po 30 dniach część danych jest kasowana, na przykład Tablice i pamięci zespołu. Rozmowy pozostają przechowywane.
+
+<Warning>
+  Usunięcia zespołu nie można cofnąć.
+</Warning>

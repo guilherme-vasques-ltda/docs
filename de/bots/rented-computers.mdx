@@ -1,0 +1,84 @@
+---
+title: "Gemietete Computer (Box)"
+sidebarTitle: "Gemietete Computer"
+description: "Erstelle für deine Bots einen Linux-Computer in der Cloud, lege fest, wer ihn nutzt, pausiere ihn, setze ihn fort und behalte die Ausgaben im Griff."
+---
+
+Eine **Box** ist ein Linux-Computer in der Cloud mit eigenem Bildschirm. Bots arbeiten darauf weiter, während dein Laptop zugeklappt ist. Claude Code, Codex, OpenCode und weitere KIs sind schon dabei.
+
+<Note>
+  Du siehst sie nur, wenn der Server sie anbietet. Das kann ein bei Mexerica gemieteter Computer sein oder ein Computer auf dem **instabox**-Konto deines Teams. Die Tarife von Mexerica werden noch nicht verkauft.
+</Note>
+
+## Eine Box erstellen
+
+Nur ein Teamadministrator kann eine erstellen.
+
+<Steps>
+  <Step title="Computer hinzufügen öffnen">
+    Gehe am Desktop zu **Einstellungen → Computer und KI** und klicke auf **Computer hinzufügen**.
+  </Step>
+  <Step title="Art wählen">
+    Wähle **Miete einen Computer bei Mexerica** oder **Computer auf deinem Instabox-Konto**. Du siehst nur, was dein Server anbietet. Für Letzteres verbinde zuerst das instabox-Konto des Teams, das dir direkt in Rechnung stellt.
+  </Step>
+  <Step title="Ausfüllen">
+    Gib einen **Namen** ein, wähle eine **Größe** und unter **Wer kann es nutzen?** die Option **Privat**, **Jeder** oder **Bestimmte Personen**.
+  </Step>
+  <Step title="Erstellen und bei einer KI anmelden">
+    Klicke auf **Computer erstellen**. Das dauert meist 10 bis 30 Sekunden. Wähle dann eine KI und melde dich dort mit deinem Konto an.
+  </Step>
+</Steps>
+
+Alle, mit denen eine Box geteilt ist, können ihren Bildschirm öffnen, nicht nur die Verwalter.
+
+## Pausieren und fortsetzen
+
+- **Pause:** im Menü **⋯** der Box. Sie zählt dann nicht mehr zur vCPU-Grenze des Tarifs.
+- **Fortsetzen:** im selben Menü. Auch eine Nachricht an einen Bot, der darauf läuft, weckt die Box.
+- **Während sie aufwacht:** Die Karte zeigt **Fortsetzung...** und, falls es lange dauert, **Dauert länger als üblich…**. Nach 2 Minuten erscheint **Erneut versuchen**. Deine Nachrichten warten der Reihe nach. Ein erneuter Versuch startet die Box nicht doppelt.
+
+Diese Schritte gibt es nur am Desktop.
+
+### Automatische Pause
+
+Das gilt für Computer auf dem instabox-Konto des Teams, das stundenweise abrechnet. Eine Box, die 15 Minuten niemand nutzt, pausiert von selbst.
+
+Zum Ändern öffne **⋯ → Einstellungen…** und nutze **Pausieren, wenn ihn niemand nutzt**: 5, 15, 30 oder 60 Minuten oder **Nie, eingeschaltet lassen**. Nur Verwalter der Box können das ändern.
+
+- **Was sie wach hält:** ein laufender Auftrag, ein offenes Terminal, jemand, der eine Website oder SSH darauf nutzt, oder ein Programm im Hintergrund.
+- **Was nicht:** eine Frage, die niemand beantwortet hat.
+- **Wenn die Box eine Website mit Besuchern hostet:** Wähle **Niemals**. Eine Website öffnet sich nicht, solange die Box pausiert ist. Den ganzen Monat an sind das etwa 730 Stunden, die instabox berechnet.
+- **Eine vor dieser Regel erstellte Box:** Ein Hinweis zeigt das Datum, ab dem die Pause gilt.
+
+## Was ein Bot mit einer Box tun kann
+
+Frag im Chat. Der Bot kann die Box starten, stoppen, erstellen, ihre Größe ändern, eine Kopie der Festplatten (Snapshot) speichern, zu einer Kopie zurückkehren oder sie löschen.
+
+- **Fragt immer zuerst, auch bei Voller Zugriff:** beim Löschen der Box, beim Löschen einer Kopie und beim Zurückkehren zu einer Kopie. Das kann nur die Person, der sie gehört, und es lässt sich nicht rückgängig machen.
+- **Größe ändern** fährt die Box zuerst herunter. Was lief, wird beendet.
+- **Erstellen und Größe ändern** folgen den Grenzen des Teamkontos. Darüber fragt der Bot. Beim eigenen instabox-Konto des Teams fragt er immer.
+- Es funktioniert nur in einem Gespräch, das du begonnen hast und an dem du teilnimmst. In Automatisierungen erstellt oder löscht der Bot nie Boxes.
+
+## Computer-Konten
+
+Ein Team kann eigene Konten bei Computeranbietern verbinden und Grenzen festlegen. Die Seite liegt am Desktop unter **Anschlüsse → Computer-Konten** und erscheint nur, wenn der Server einen Anbieter anbietet. Derzeit ist keiner standardmäßig aktiv.
+
+Nur ein Administrator verbindet, ändert oder entfernt ein Konto. Die Grenzen sind:
+
+- wie viele **Gleichzeitig an** sein dürfen;
+- **Neue Computer pro Tag**, gezählt in UTC, auch bereits gelöschte;
+- **Schaltet sich ab nach (Stunden)**;
+- **Erlaubte Größen** (leer erlaubt jede);
+- **Dollar pro Tag (optional)**, wenn der Anbieter Ausgaben meldet.
+
+Innerhalb der Grenzen erstellt der Bot ohne Nachfrage. Darüber oder ohne Konto bittet er um Bestätigung. Ist niemand da, der antwortet, erstellt er keinen. Ein Konto, das noch Computer hat, lässt sich nicht entfernen.
+
+## Tarif und vCPU
+
+Unter **Einstellungen → Abrechnung** siehst du, wie viele vCPUs deine laufenden Computer belegen. Pausierte Computer zählen nicht. Ist die Grenze erreicht, laufen die laufenden weiter, aber du kannst keinen starten, der nicht hineinpasst. Pausiere einen oder wechsle den Tarif. Nur Administratoren ändern den Tarif, unter **Abrechnung verwalten**.
+
+## Löschen
+
+Wähle im Menü **⋯** **Computer löschen**. Damit werden seine Dateien und KI-Anmeldungen gelöscht, und das lässt sich nicht rückgängig machen. Der Auftragsverlauf bleibt in Mexerica. Sagt die App, dass die Maschine bei instabox nicht gestoppt werden konnte, prüfe dein instabox-Konto, denn sie wird möglicherweise noch berechnet.
+
+Die Box verlässt außerdem deinen [Vault](/de/areas/vault).

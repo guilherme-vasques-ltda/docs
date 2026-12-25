@@ -23,16 +23,22 @@ El repositorio trae dos capas complementarias:
 | `producao.md` | Paso a paso para pasar de desarrollo a producción, con pasos de reversión. |
 | `arquivos-r2.md` y `arquivos-r2.sh` | Migración opcional de archivos y Skills entre almacenamiento local y Cloudflare R2. |
 | `backup/README.md` | Rutina de backup cifrado a un bucket compatible con S3 y prueba de restauración. |
+| `conferir-arquivos.sh` | Chequea, antes de que arranque el backend, que el destino y la clave de cada almacenamiento coincidan. |
+| `stun.compose.yml` y `stun.md` | Servidor STUN opcional, para la pantalla en vivo por WebRTC. |
+| `whatsapp.compose.yml` | Puente opcional para WhatsApp por Bot. |
+| `whatsapp-turns.compose.yml` | Respuestas de los Bots a mensajes de WhatsApp. |
 | `README.md` | Resumen de la receta y qué chequear antes de exponer el servidor. |
 
-Las variables de entorno de Mexerica usan el prefijo `MEXERICA_` y están listadas con su descripción en `deploy/mexerica/env.exemplo`.
+Las variables de entorno están en `deploy/mexerica/env.exemplo`. La página [Variables de entorno](/en/hosting/environment-variables) explica qué activa cada una, su valor predeterminado y qué necesita.
 
 ## Variables esenciales y cuidados
 
 - **URL pública explícita:** `docker-compose.override.yml` pide `MEXERICA_PUBLIC_BACKEND_URL` en `.env` con la URL pública de tu backend (por ejemplo, `https://api.ejemplo.com`).
-- **Clave de cifrado de motores:** al pasar de desarrollo a producción, seguí `producao.md` para conservar la clave; sin la misma clave, las credenciales guardadas quedan ilegibles.
+- **Contraseña de Redis:** la receta de producción también pide `REDIS_PASSWORD`. Sin ella, el stack no arranca.
+- **Orígenes aprobados:** la receta arranca solo con un archivo `arquivos-origens-aprovadas` en la carpeta `deploy/compose`. Tiene un origen `https://` por línea, y el servidor envía archivos solo a los orígenes de esa lista. El almacenamiento propio del stack no necesita estar ahí.
+- **Clave que protege las credenciales guardadas:** al pasar de desarrollo a producción, seguí `producao.md` para conservar la misma clave de cifrado interna; sin ella, las credenciales ya guardadas (como las de computadoras y motores) quedan ilegibles.
 - **Secretos fuera de Git:** guardá `.env`, la clave de cifrado y las credenciales del túnel solo en tu gestor de secretos y en el servidor.
-- **Funciones opcionales:** Drive y almacenamiento compartido, Vault, conectores y otras funciones dependen de las variables y archivos compose extra descritos en `deploy/mexerica/` y `env.exemplo`. Prendé una función por vez después de revisar qué está activo.
+- **Funciones opcionales:** Drive y almacenamiento compartido, Bóveda, conectores y otras funciones dependen de las variables y archivos compose extra descritos en `deploy/mexerica/` y `env.exemplo`. Prendé una función por vez después de revisar qué está activo.
 
 <Warning>
   La receta base no activa backups por defecto. Antes de guardar datos de producción, configurá `deploy/mexerica/backup/README.md` y hacé una prueba completa de restauración.
@@ -55,3 +61,179 @@ Después de la actualización, estas funciones quedan activadas para todos. Para
 | El Bot propone cambios en sus propios ajustes desde el chat, y vos decidís | `MEXERICA_CHAT_SETTINGS` |
 | Nombre propio para cada conexión | `MEXERICA_CONNECTION_NAMES` |
 | Apps del dispositivo, cada una cerrada para todos los Bots hasta que la permitas | `MEXERICA_DEVICE_APPS` |
+
+Para correrlo en un clúster de Kubernetes o en Railway, mirá [Kubernetes con Helm](/en/hosting/kubernetes) y [Railway](/en/hosting/railway).
+
+## Más cuidados de la receta de producción
+
+- **IP del cliente:** poné `CLIENT_IP_SOURCE=cloudflare` en `.env` antes de recrear el backend. Así los límites de frecuencia usan la dirección del visitante que informa Cloudflare en vez de la del túnel. En este modo, el backend tiene que ser accesible solo por el túnel y nunca publiques su puerto directamente.
+- **Servidores instalados antes del cambio de nombre:** el proyecto de Compose pasó de `nuphos-local` a `mexerica-local`. Los volúmenes conservan sus nombres físicos viejos (`nuphos-local_*`), así que no se mueve ningún dato. En un servidor que ya estaba corriendo, agregá `COMPOSE_PROJECT_NAME=nuphos-local` al `.env` para que `docker compose` encuentre los contenedores y redes en ejecución. Sin eso, un backend recreado queda en una red nueva sin acceso a la base de datos, Redis ni el túnel.
+- **Nombres de los buckets:** con `ARQUIVOS_S3_ENDPOINT` configurado, las transferencias y las Skills van a Cloudflare R2 en los buckets predeterminados `nuphos-file-transfers` y `nuphos-skills`. Cambiá a `mexerica-file-transfers` y `mexerica-skills` (en `ARQUIVOS_TRANSFERENCIAS_BUCKET` y `ARQUIVOS_SKILLS_BUCKET`) solo después de copiar los objetos, como describe `arquivos-r2.md`. Cada transferencia guarda el nombre de su bucket en la base de datos, así que renombrar sin copiar pierde los archivos. El diario de auditoría queda en RustFS, en el bucket `nuphos-journal`.
+- **Contraseña de la cuenta dueña del motor:** el motor inicia sesión con la cuenta de quien creó el token de unión. Si esa persona cambia su contraseña, la sesión del motor se termina. Creá otro token, reemplazá el valor en `.env` y recreá el servicio `runtime`. Se une como una computadora nueva: pasá tus Bots a ella antes de quitar la vieja.
+- **Transferencias temporales:** el bucket de transferencias solo guarda cada archivo de paso. Cuando la computadora del Bot confirma que descargó un archivo, el backend borra el objeto. Agregá al bucket una regla de ciclo de vida que borre los objetos de más de 1 día, como red de seguridad para archivos nunca confirmados.
+
+## Activar funciones opcionales
+
+Cambiá una función por vez en `.env`, aplicala con el mismo conjunto de archivos Compose que ya usás y revisá el resultado.
+
+### Archivos, Drive y documentos de la Bóveda
+
+El backend no corre como root. Antes de activar los archivos de los Bots o los ítems tipados de la Bóveda, dale las carpetas a su usuario una vez:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
+```
+
+Después poné `MEXERICA_BOT_STORAGE=true` para los archivos y `MEXERICA_VAULT_ENTRIES=true` para la Bóveda. Para guardar los documentos de Drive en el disco del servidor, poné también `MEXERICA_DRIVE_SERVER_DISK=true`. Mirá las otras opciones en [Archivos y Drive](/en/hosting/environment-variables#files-and-drive).
+
+### Iniciar sesión con Google
+
+1. En Google Cloud, creá un cliente OAuth de tipo **Web application**.
+2. Registrá la dirección de retorno `https://api.example.com/auth/social/google/callback`, con tu dominio.
+3. Completá `GOOGLE_OAUTH_CLIENT_ID` y `GOOGLE_OAUTH_CLIENT_SECRET` y aplicá.
+
+### Repositorios de GitHub
+
+Los [Proyectos](/es-ar/areas/projects) con repositorios necesitan una GitHub App propia. Completá las variables `GITHUB_APP_*` y generá `GITHUB_TOKEN_ENCRYPTION_KEY` con `openssl rand -hex 32`. El retorno para cuentas personales es `/personal-credentials/github/callback`, en la dirección pública del backend.
+
+### Pantalla en vivo por WebRTC
+
+Sin un servidor STUN, la pantalla remota igual funciona por el camino habitual. Para usar WebRTC:
+
+1. Creá un nombre DNS para STUN, sin el proxy de Cloudflare.
+2. Abrí el puerto 3478/UDP en el firewall.
+3. Poné `WEBRTC_STUN_URLS=stun:stun.example.com:3478` en `.env`.
+4. Agregá `-f ../mexerica/stun.compose.yml` al comando de Compose.
+
+El video no pasa por el servidor STUN. Los detalles están en `deploy/mexerica/stun.md`.
+
+## Stack base con Docker Compose
+
+Un solo `docker compose up` en `deploy/compose/` levanta un Mexerica completo y mínimo:
+
+| Servicio | Imagen | Para qué sirve |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | Replica set de un solo nodo (`rs0`), requerido por las transacciones. |
+| `rustfs` | `rustfs/rustfs:1.0.0` | Almacenamiento compatible con S3; crea sus buckets al arrancar. |
+| `backend` | se construye desde `apps/backend/Dockerfile` | Backend de Mexerica, una réplica. |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Motor Claude Code, que se une a tu equipo como una computadora. |
+
+El proyecto de Compose se llama `mexerica-local`, y sus volúmenes conservan los nombres físicos `nuphos-local_*`, así que una instalación existente mantiene sus datos. Todos los datos viven en volúmenes locales. No hay Redis: el backend corre en modo de una sola réplica en memoria. Mongo está solo en la red interna `data`, y el `runtime`, que ejecuta el código del agente, no está en esa red.
+
+### Requisitos previos
+
+- Docker Desktop, o Docker Engine con Compose v2.24 o más nuevo.
+- `openssl`.
+- Los puertos `127.0.0.1:3000` (backend) y `127.0.0.1:9000` (RustFS) libres en el host. Si no lo están, cambiá `BACKEND_PORT` y `RUSTFS_PORT` en `.env`.
+
+### Arrancar
+
+```sh
+cd deploy/compose
+./init-env.sh                 # writes .env with freshly generated secrets
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # wait until rustfs and backend are healthy
+```
+
+Sin `init-env.sh`, copiá `.env.example` a `.env` y completá cada valor con el comando `openssl` indicado en su línea. Para cambiar la versión del motor, editá `RUNTIME_TAG` en `.env` y ejecutá `docker compose up -d runtime`.
+
+| Variable de `.env` | Para qué sirve |
+| :--- | :--- |
+| `MEXERICA_JWT_SECRET` | Secreto para firmar sesiones. El backend también deriva de él la clave que cifra las contraseñas de los motores y los tokens de Claude, así que mantenelo estable. |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Credenciales root de RustFS, reutilizadas por el backend. |
+| `RUNTIME_TAG` | Etiqueta de la imagen del motor (variante Claude Code). |
+| `BACKEND_PORT` | Puerto del host para el backend (vinculado a `127.0.0.1`). |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | Puerto de RustFS y el origen que usan Desktop y el motor para llegar a él. |
+| `MEXERICA_JOIN_TOKEN` | Token que usa el motor para unirse a tu equipo. |
+| `CLIENT_IP_SOURCE` | De dónde lee el backend la IP del cliente, usada por los límites de frecuencia por IP. El valor predeterminado `socket` usa la conexión directa. Detrás de proxies de confianza, usá `cloudflare` o `forwarded:<N>` (la dirección N desde la derecha de `X-Forwarded-For`) y no expongas el backend directamente. |
+| `MEXERICA_SKILLS_BUCKET` / `MEXERICA_JOURNAL_BUCKET` | Nombres opcionales para los buckets de Skills y del diario. Los predeterminados son `nuphos-skills` y `nuphos-journal`, los únicos que crea el RustFS del stack. Cambialos solo cuando ya existan buckets con los nombres nuevos. |
+
+La lista completa está en [Variables de entorno](/en/hosting/environment-variables). Las variables `MEXERICA_*` son los nombres actuales. Los nombres viejos `NUPHOS_*` todavía se aceptan, y gana el nuevo cuando están los dos. Del mismo modo, `nuphos-admin` sigue funcionando como alias de `mexerica-admin`.
+
+### Primer inicio de sesión
+
+El stack local no tiene servicio de correo. El backend corre con `NUPHOS_DEV_EMAIL_OTP_LOG=true` y escribe los códigos de inicio de sesión en su log en vez de enviarlos por correo (no tiene efecto cuando `NODE_ENV=production`):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+También podés crear el usuario y el equipo desde el contenedor del backend, que funciona igual en un stack de producción sin servicio de correo:
+
+```sh
+docker compose exec backend mexerica-admin bootstrap --email me@example.com --team Local
+```
+
+El comando imprime el id del equipo, un código de inicio de sesión válido por 10 minutos y una línea `ATLAS_ADMIN_TEAM_ID=<id>`. Agregá esa línea al `.env` y ejecutá `docker compose up -d backend` para activar `/admin` para el equipo. Para otras personas, `mexerica-admin sign-in-code --email <email>` imprime un código.
+
+### Apuntar Desktop al stack
+
+En la pantalla de inicio de sesión de Mexerica Desktop, hacé clic en **Self-hosted? Set API endpoint**, ingresá `http://localhost:3000` y guardá. Desktop acepta http simple en localhost y recuerda la dirección hasta que vuelvas al servidor predeterminado.
+
+### Conectar el motor
+
+El servicio `runtime` se une a tu equipo como una computadora y aparece en **Configuración → Computadoras** como cualquier servidor. No publica ningún puerto.
+
+1. Creá un token de unión para tu equipo:
+
+   ```sh
+   docker compose exec backend mexerica-admin join-token --team <team-id> --label compose-runtime --cli-provisioned
+   ```
+
+2. Poné el token `nbj_…` en `.env` como `MEXERICA_JOIN_TOKEN=` y arrancá el motor con `docker compose up -d runtime`. Dejá el token en `.env`: sin él, el motor descarta su credencial guardada y arranca sin unirse.
+3. Iniciá sesión del motor en Claude una vez:
+
+   ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   La sesión queda en el volumen `runtime-home` y sobrevive a los reinicios.
+
+La opción `--cli-provisioned` indica que la máquina ya tiene la CLI, como la imagen del motor. Sin ella, el comando crea un token solo si `MEXERICA_CLI_INSTALL_URL` está configurada.
+
+Para unir otro servidor, configurá `MEXERICA_CLI_INSTALL_URL=https://download.mexerica.app/cli/install.sh` en el backend y ejecutá `mexerica-admin join-token --team <team-id>`. El comando que imprime instala la CLI y une la máquina. Ejecutalo en el otro servidor. El token funciona una sola vez y vence.
+
+### Comandos de administración
+
+Ejecutalos con `docker compose exec backend mexerica-admin` adelante:
+
+| Comando | Qué hace |
+| :--- | :--- |
+| `bootstrap --email <email> --team <name>` | Crea la persona y el equipo e imprime un código de inicio de sesión. |
+| `sign-in-code --email <email>` | Imprime un código de inicio de sesión para una persona. |
+| `join-token --team <id> --label <name>` | Crea el token y el comando para unir una computadora. |
+| `telemetry`, `telemetry on`, `telemetry off` | Muestra, activa o desactiva el informe de estado. |
+
+### Verificar
+
+Con Python 3 instalado, ejecutá `python3 smoke.py` cuando el stack esté sano. La prueba crea un usuario y un equipo, inicia sesión con un código, une el motor y sube y descarga un archivo por RustFS, sin llamar a modelos pagos. Para un chequeo rápido, `curl -s localhost:3000/health/ready` debería responder.
+
+### Transferencias de archivos
+
+Las subidas y descargas usan URL prefirmadas que Desktop, las apps móviles y el motor piden directamente. El backend llega a RustFS por el nombre interno `http://rustfs:9000` y firma URL solo cuando `RUSTFS_PUBLIC_URL` indica el origen que usan los clientes. Sin él, las transferencias de archivos devuelven 503 (`file_transfer_unconfigured`).
+
+Cuando Desktop corre en la misma máquina, poné `RUSTFS_PUBLIC_URL=http://rustfs:9000` en `.env`, agregá una entrada en hosts y ejecutá `docker compose up -d backend`:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+Cuando Desktop corre en otra máquina, poné en `RUSTFS_PUBLIC_URL` un origen que pueda alcanzar (por ejemplo `http://mexerica-host.lan:9000`), publicá RustFS más allá de `127.0.0.1` y ejecutá `docker compose up -d backend`.
+
+### Telemetría de estado (opcional)
+
+Una instancia puede enviar un informe de estado cada 5 minutos a un colector que configures. No hay un colector predeterminado: no se envía nada a menos que estén configuradas `MEXERICA_TELEMETRY_KEY` y `MEXERICA_TELEMETRY_URL`. El stack base le pasa al backend solo la clave. Agregá `MEXERICA_TELEMETRY_URL` al bloque `environment` del servicio `backend` en un archivo Compose propio. El informe tiene solo números (versión, estado de Mongo, cantidad de pedidos y latencias) y nunca ids de usuarios o equipos, correos, contenido de conversaciones ni prompts. Ejecutá `docker compose exec backend mexerica-admin telemetry` para ver el último informe, y `telemetry off` o `telemetry on` para frenarlo o retomarlo.
+
+### Reiniciar de cero
+
+```sh
+docker compose down -v        # remove the containers and every volume
+rm .env                       # start over with new secrets too
+```
+
+### Limitaciones del stack base
+
+- Sin Redis: la programación con cron, las colas de hilos en segundo plano y el sellado del diario de auditoría están desactivados.
+- Sin claves de Bedrock: las llamadas propias del backend a modelos (títulos de conversaciones, sugerencias para empezar) no están disponibles. El chat en el motor no se ve afectado.
+- Es un stack de desarrollo: `NODE_ENV=development`, secretos en un `.env` local y todos los puertos vinculados solo a `127.0.0.1`. No lo expongas públicamente; para producción, usá la receta `deploy/mexerica/` descrita más arriba.
