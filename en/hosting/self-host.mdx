@@ -65,6 +65,26 @@ To run on a Kubernetes cluster or on Railway, see [Kubernetes with Helm](/en/hos
 - **Bucket names:** with `ARQUIVOS_S3_ENDPOINT` set, transfers and skills go to Cloudflare R2 in the default buckets `nuphos-file-transfers` and `nuphos-skills`. Switch to `mexerica-file-transfers` and `mexerica-skills` (in `ARQUIVOS_TRANSFERENCIAS_BUCKET` and `ARQUIVOS_SKILLS_BUCKET`) only after copying the objects, as `arquivos-r2.md` describes. Each transfer stores its bucket name in the database, so renaming without copying loses the files. The audit journal stays on RustFS, in the `nuphos-journal` bucket.
 - **Temporary transfers:** the transfer bucket only holds each file in passing. When the bot's computer confirms it downloaded a file, the backend deletes the object. Add a lifecycle rule to the bucket that deletes objects older than 1 day, as a safety net for files never confirmed.
 
+## Gmail, Outlook, Todoist and automations by place
+
+These features are on by default, but some appear only after you fill in their keys. The production recipe already passes every variable below to the backend.
+
+| Variable | Default | What it does |
+| :--- | :--- | :--- |
+| `MEXERICA_MAIL_GMAIL_DIRECT` | On | Gmail in [E-mail](/en/integrations/email), straight to Google. Appears only with the two keys below. |
+| `GOOGLE_GMAIL_OAUTH_CLIENT_ID`<br />`GOOGLE_GMAIL_OAUTH_CLIENT_SECRET` | — | Google OAuth client. Callback: `/mexerica-mail/oauth/gmail/callback`. |
+| `MEXERICA_MAIL_OUTLOOK_DIRECT` | On | Outlook.com and Microsoft 365 in E-mail, straight to Microsoft. Appears only with the two keys below. |
+| `MICROSOFT_MAIL_OAUTH_CLIENT_ID`<br />`MICROSOFT_MAIL_OAUTH_CLIENT_SECRET` | — | Microsoft app registration. Callback: `/mexerica-mail/oauth/outlook/callback`. |
+| `MEXERICA_TODOIST` | On | Each person's [Todoist](/en/integrations/todoist). Needs `MEXERICA_GOOGLE_CALENDAR_ENCRYPTION_KEY` and a public `https://` address. You do not need to create an app in Todoist. |
+| `MEXERICA_PLACE_AUTOMATIONS` | On | Automations that start when the person's iPhone arrives at a place or leaves it. |
+| `MEXERICA_MCP_MINTLIFY_SEARCH` | On | Search of [Mintlify](/en/integrations/mintlify)'s public documentation, with no account. |
+
+- **Gmail:** use a Google Cloud project for this alone. Google ends permissions by project, so disconnecting Gmail would also end whatever shares the project with it. If it is the calendar's project, Gmail is not offered.
+- **Outlook:** the registration must accept personal and organization accounts, with the delegated permissions `User.Read`, `Mail.Read`, `Mail.ReadWrite` and `Mail.Send`. Do not add application permissions. Many organizations ask an administrator to approve it.
+- **Turning off:** `false` turns the feature off and keeps what people already connected in E-mail.
+
+The Monid connector is offered only if you include it in `MEXERICA_OFFICIAL_MCP_PROVIDERS`.
+
 ## Docker Compose base stack
 
 A single `docker compose up` in `deploy/compose/` brings up a complete, minimal Mexerica:

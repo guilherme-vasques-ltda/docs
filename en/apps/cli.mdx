@@ -72,6 +72,18 @@ Every TUI action also exists as a command without an interface, and `--json` pri
 
 To use WhatsApp yourself in the terminal, without connecting a Bot, see [wacli](/en/integrations/wacli).
 
+## Compact the AI's memory
+
+`mexerica compact --session ID` shortens what the AI keeps in memory for a job or chat. Your messages stay there. In the interactive interface, send `/compact` on its own.
+
+- If Mexerica finds no way to compact that AI, the interactive interface asks before it starts a new session. In scripts, use `--new-session` to accept.
+- A new session gets only the recent messages. The AI loses the older details, and this cannot be undone.
+- The command does not work in Incognito conversations.
+
+## Project rules in the terminal
+
+`mexerica projects NAME` also shows **Rules in force**, to the person who made the project and while it is private. Draft rules do not appear. See [Project Bot](/en/areas/project-bot).
+
 ## Run this computer's engines
 
 `"$MEXERICA_CLI" agent` makes the computer a Mexerica device, as Desktop does: the Claude Code and Codex already installed show up in every team you belong to while `agent` runs.

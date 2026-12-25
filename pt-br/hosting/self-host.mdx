@@ -65,6 +65,26 @@ Para rodar em um cluster Kubernetes ou no Railway, veja [Kubernetes com Helm](/p
 - **Nomes dos buckets:** com `ARQUIVOS_S3_ENDPOINT` preenchido, transferências e skills vão para o Cloudflare R2 nos buckets padrão `nuphos-file-transfers` e `nuphos-skills`. Use os nomes `mexerica-file-transfers` e `mexerica-skills` (em `ARQUIVOS_TRANSFERENCIAS_BUCKET` e `ARQUIVOS_SKILLS_BUCKET`) somente depois de copiar os objetos, como descreve `arquivos-r2.md`. Cada transferência guarda no banco o nome do bucket, então trocar o nome sem copiar faz os arquivos sumirem. O diário de auditoria continua no RustFS, no bucket `nuphos-journal`.
 - **Transferências temporárias:** o bucket de transferências guarda cada arquivo só de passagem. Quando o computador do bot confirma que baixou o arquivo, o backend apaga o objeto. Crie no bucket uma regra de ciclo de vida que apague objetos com mais de 1 dia, como rede de segurança para o que nunca foi confirmado.
 
+## Gmail, Outlook, Todoist e automações por lugar
+
+Estas funções vêm ligadas, mas algumas só aparecem depois que você preenche as chaves. A receita de produção já repassa todas as variáveis abaixo ao backend.
+
+| Variável | Padrão | O que faz |
+| :--- | :--- | :--- |
+| `MEXERICA_MAIL_GMAIL_DIRECT` | Ligado | Gmail no [E-mail](/pt-br/integrations/email), direto com o Google. Aparece só com as duas chaves abaixo. |
+| `GOOGLE_GMAIL_OAUTH_CLIENT_ID`<br />`GOOGLE_GMAIL_OAUTH_CLIENT_SECRET` | — | Cliente OAuth do Google. Retorno: `/mexerica-mail/oauth/gmail/callback`. |
+| `MEXERICA_MAIL_OUTLOOK_DIRECT` | Ligado | Outlook.com e Microsoft 365 no E-mail, direto com a Microsoft. Aparece só com as duas chaves abaixo. |
+| `MICROSOFT_MAIL_OAUTH_CLIENT_ID`<br />`MICROSOFT_MAIL_OAUTH_CLIENT_SECRET` | — | Registro de aplicativo na Microsoft. Retorno: `/mexerica-mail/oauth/outlook/callback`. |
+| `MEXERICA_TODOIST` | Ligado | [Todoist](/pt-br/integrations/todoist) de cada pessoa. Precisa de `MEXERICA_GOOGLE_CALENDAR_ENCRYPTION_KEY` e de um endereço público `https://`. Você não precisa criar um app no Todoist. |
+| `MEXERICA_PLACE_AUTOMATIONS` | Ligado | Automações que começam quando o iPhone da pessoa chega a um lugar ou sai dele. |
+| `MEXERICA_MCP_MINTLIFY_SEARCH` | Ligado | Busca na documentação pública do [Mintlify](/pt-br/integrations/mintlify), sem conta. |
+
+- **Gmail:** use um projeto do Google Cloud só para isso. O Google encerra as permissões por projeto, então desconectar o Gmail também derrubaria o que divide o projeto com ele. Se for o mesmo projeto da agenda, o Gmail não é oferecido.
+- **Outlook:** o registro precisa aceitar contas pessoais e de organizações, com as permissões delegadas `User.Read`, `Mail.Read`, `Mail.ReadWrite` e `Mail.Send`. Não adicione permissões de aplicativo. Muitas organizações pedem a aprovação de um administrador.
+- **Desligar:** `false` desliga a função e mantém o que as pessoas já conectaram no E-mail.
+
+O conector Monid só é oferecido se você o incluir em `MEXERICA_OFFICIAL_MCP_PROVIDERS`.
+
 ## Pilha base com Docker Compose
 
 Um único `docker compose up` em `deploy/compose/` sobe um Mexerica completo e mínimo:

@@ -74,6 +74,18 @@ bun run format:check                                                 # Prettier
 
 If you change `apps/runtime/openab`, also run `cargo test --locked` in that directory.
 
+## Shortcuts to check a pull request
+
+From the repository root:
+
+```sh
+bun run check:changed         # runs only the checks your change can break
+bun run check:changed --fix   # also fixes what can be fixed automatically
+bun run pr:status 123 --wait  # waits and shows the state of pull request 123
+```
+
+`pr:status` only reads. It shows the checks, the open review threads and the lines that failed.
+
 ## Conventions
 
 - **Pull request titles** follow Semantic Commit Messages, for example `fix(agent): improve agent chat traces`.
