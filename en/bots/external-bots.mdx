@@ -1,7 +1,7 @@
 ---
 title: "External Bots"
 sidebarTitle: "External Bots"
-description: "Chat with Grok Bot, Muse, your Capy Captains and Devin from a private chat in Mexerica, while they keep running in their own service."
+description: "Chat with Grok Bot, Muse, Dots, your Capy Captains and Devin from a private chat in Mexerica, while they keep running in their own service."
 ---
 
 An **external Bot** keeps running in its own service, on your own account there. Mexerica only carries the conversation: you write in a private chat in Mexerica, and the answer comes back to the same chat. Text only.
@@ -9,8 +9,10 @@ An **external Bot** keeps running in its own service, on your own account there.
 Start from **Bots → +**. Each option appears only when your Mexerica server offers it.
 
 <Note>
-External chats (Grok, Muse, Capy and Devin) count together: up to 12 per person. Each one renews by itself while it is used and ends after 30 days without use.
+External chats (Grok, Muse, Dots, Capy and Devin) count together: up to 12 per person. Each one renews by itself while it is used and ends after 30 days without use.
 </Note>
+
+**Where it works:** you connect from Desktop.
 
 ## Grok Bot
 
@@ -53,6 +55,18 @@ Muse has no way to be notified, so it comes by on its own every 15 minutes. Answ
 
 The status shows how often Muse comes by and when it last did, for example "Muse last came by 5 min ago".
 
+On newer servers, Muse uses only a **private address**, with no header. It works like a password: paste it only in Muse. If it leaks, click **Make a new address**; the old one stops at once.
+
+## Dots (ChatGPT)
+
+Dots runs in ChatGPT and checks in at set times: by default, every hour from 9 AM to 5 PM (Brasília time), every day. A message outside those hours is answered at the next check-in.
+
+To connect, click **Bots → + → Connect Dots (ChatGPT)** and follow the steps on the **Connection with Dots** page. Do this on a computer: the ChatGPT phone app cannot add plugins. The full steps are in [Channels](/en/integrations/channels).
+
+- **Change the times:** on the connection page, set **Check-in times** and click **Save times**. Then copy the message again and paste it for Dots.
+- **If it does not come by:** the status says, for example, "Dots did not check in at 14:00". In ChatGPT, ask it to check in on Mexerica now.
+- **Private address:** it works like a password. Paste it only in ChatGPT and use **Make a new address** if someone saw it.
+
 ## Capy Captains and Devin
 
 Chat with your Capy Captains or with Devin. Mexerica sends what you write through their official API with your key and brings the answers back.
@@ -70,9 +84,19 @@ Chat with your Capy Captains or with Devin. Mexerica sends what you write throug
 - Only what comes after your first message in that chat is brought in: the Captain's earlier history stays in Capy, however long it is. Long answers are cut at 8,000 characters.
 - The key is stored encrypted on the Mexerica server, never comes back to the app or to the Bots, and is deleted when you disconnect.
 
+### Capy Captains in the sidebar
+
+On compatible servers, the sidebar has a **Capy Captains** group. Click **Manage**, connect your key and choose up to 10 Captains.
+
+- **You open the original Capy conversation:** read earlier messages and send up to 4,000 characters. Everyone with access to it in Capy also reads what you send.
+- **Queued** means Capy accepted the message. It is not a reply yet.
+- **Jobs:** expand a Captain to see its active jobs and their subagents.
+- The choice lasts until you close the app or switch connections. Use may spend credits from your Capy account.
+
 ## Status and disconnecting
 
 The status at the top of each chat says where the connection stands. Click it to open the connection page again.
 
-- **Disconnect** on a chat's page stops that chat. For Grok and Muse, also remove the connector (and Grok's routine) in their service.
+- **Disconnect** on a chat's page stops that chat. For Grok and Muse, also remove the connector (and Grok's routine) in their service. For Dots, remove the plugin in ChatGPT.
+- **What the status proves:** "Notice accepted" only says Grok got the notice. "Fetched your message" says the Bot picked up the text. Only "Reply saved" confirms that the answer arrived.
 - **Disconnect Capy** (or Devin) in the **+** dialog deletes your key and stops all those chats. The conversations stay in Capy or Devin. Delete the key there too if you no longer use it.

@@ -8,19 +8,91 @@ Le **Skills** sono istruzioni riutilizzabili che insegnano ai Bot a lavorare a m
 
 ## Usare le Skills
 
-- Chiedi al tuo Bot di creare una Skill quando ripeti le stesse indicazioni; oppure carica una cartella di skill nello spazio del team.
-- Una Skill del team si applica ai Bot che vi hanno accesso, insieme alle istruzioni del team e del progetto. Le istruzioni specifiche dell'attività restano comunque valide.
+- Una Skill del team si applica ai Bot che vi hanno accesso, insieme alle istruzioni del team e del progetto. Le istruzioni specifiche del lavoro restano comunque valide.
 - Ogni Bot riceve le skills utilizzabili nella conversazione in cui opera.
+
+- Una Skill **Personale** vale solo per i tuoi messaggi, nei tuoi Bot e lavori. Se una Skill del team ha lo stesso nome, si usa quella del team.
+
+## Aggiungere una Skill
+
+**Dove funziona:** Desktop. Il server deve avere configurato l'archiviazione delle skills. Nel team possono aggiungerle amministratori ed editori. Nel tuo spazio **Personale** aggiungi le tue.
+
+In **Impostazioni → Skills**, scegli **Squadra** o **Personale** e usa uno di questi modi:
+
+- **Chiedi a Bot:** fai clic su **Crea un'abilità per me** o chiedilo nella conversazione.
+- **Dal tuo computer:** fai clic su **Importa da questo computer** e scegli tra le skills in `~/.claude/skills` e `~/.agents/skills`. Per tenere tutto sempre uguale, usa **Impostazioni → Sincronizza la mia configurazione**.
+- **Da GitHub:** fai clic su **Installa da GitHub** e incolla l'indirizzo di un repository o di una cartella pubblici.
+- **Pacchetti di Skill:** raccolte ufficiali già controllate. Vedi sotto.
+- **Scopri:** il catalogo pubblico. Vedi in fondo a questa pagina.
+
+Per passare una Skill personale al team, usa **Passare alle Skills di squadra**.
+
+### Pacchetti di Skill
+
+**Dove funziona:** Desktop, iPhone e Android. Sul telefono sono in cima alla pagina dei connettori. È attivo per impostazione predefinita, ma l'amministratore del server può disattivarlo.
+
+1. Apri **Pacchetti di Skill** e scegli un pacchetto.
+2. Fai clic su **Scegli le Skills** e seleziona quelle che vuoi.
+3. Controlla la licenza e gli eventuali file eseguibili e fai clic su **Installa**.
+
+I pacchetti di oggi sono **Matt Pocock skills** (ingegneria e produttività) e **Cinetic** (video animati fatti con il codice). Cinetic richiede Python 3.10 o successivo. Sul tuo computer, installa prima anche FFmpeg.
+
+Puoi installare fino a **50 skills** alla volta. **Controlla gli aggiornamenti** porta le nuove versioni. Una Skill che hai modificato non viene più aggiornata dal suo pacchetto.
+
+### Ricevere nuove versioni da GitHub
+
+**Dove funziona:** Desktop, solo con repository pubblici.
+
+1. Apri la Skill e fai clic su **Collegamento a GitHub**.
+2. Inserisci repository, branch e cartella.
+3. In **Quando GitHub ha una nuova versione**, scegli **Dimmelo e aspetta la mia recensione** o **Non controllare**.
+
+Quando c'è una nuova versione, guarda i file cambiati e scegli se aggiornare o **Salta questa versione**. **Scollega** chiude il collegamento e tiene la Skill.
+
+### Controllo di sicurezza
+
+Ogni Skill che carichi o importi passa da un controllo automatico. Viene rifiutata se contiene password o chiavi, percorsi di file pericolosi o istruzioni per far trapelare credenziali. Richiede revisione se cerca di aggirare i permessi o di scaricare ed eseguire codice. Non è disponibile se ha file non testuali, come PDF e GIF, o se manca `SKILL.md`.
+
+I limiti sono **1.000 file**, **25 MB** in totale e **10 MB** per file.
+
+## Scegliere cosa vede ogni Bot
+
+**Dove funziona:** Desktop, con un server aggiornato. Solo per il proprietario del Bot.
+
+1. Vai in **Impostazioni → Bot** e apri il Bot.
+2. In **Connessioni e skill**, scegli per ogni elemento:
+   - **Sempre** (predefinito): sempre pronto.
+   - **Su richiesta:** il Bot vede una breve riga e lo carica solo quando serve, in quella conversazione.
+   - **Spento:** il Bot non lo vede e non può caricarlo.
+
+La scelta non dà mai nuovi accessi e le approvazioni restano le stesse. Per le skills, **Su richiesta** e **Spento** smettono solo di offrire la Skill. Non bloccano i suoi file, quindi non usarli per nascondere un segreto al Bot.
+
+## Approvazione delle Skills del team
+
+Su Desktop, il pulsante **Approvazione**, in **Impostazioni → Skills → Squadra**, apre la pagina dove un amministratore del team sceglie come accettare nuove Skills e modifiche:
+
+- **Consenti** (predefinito): le nuove Skills e le modifiche funzionano subito.
+- **Chiedi approvazione**: una nuova Skill viene salvata ma resta in attesa, con un conteggio sul pulsante. Non funziona e i Bot non la vedono finché un amministratore non la approva. Una modifica di un membro a una Skill esistente, dall'app, da un Bot o da un aggiornamento GitHub, diventa una **nuova versione** in attesa, indicata come **Nuova versione in attesa**. La versione approvata continua a funzionare fino all'approvazione della nuova. L'amministratore vede chi l'ha aggiunta o modificata, o se l'ha fatto un Bot, esamina i file uno alla volta e sceglie **Approva** o **Rifiuta**. Rifiutare una nuova Skill la elimina; rifiutare una nuova versione elimina solo quella. Se la Skill cambia durante la revisione, va esaminata di nuovo.
+- **Blocca**: nessuno può aggiungere una Skill al team dall'app, da un Bot, GitHub, Scopri, pacchetti o spostando una Skill personale al team. Solo un amministratore può modificare le Skills esistenti.
+
+Con **Chiedi approvazione** e **Blocca**, solo un amministratore può eliminare una Skill del team o un suo file; un membro, un Bot o un lavoro programmato non può farlo. Una nuova Skill ancora in attesa può comunque essere eliminata.
+
+- Le modifiche di un amministratore nell'app vengono sempre applicate subito.
+- Solo un amministratore può cambiare l'impostazione o decidere nell'app. I membri vedono la pagina in sola lettura e un Bot non approva mai.
+- Una modifica o eliminazione da parte di un Bot, un lavoro o un accesso CLI conta come quella di un membro, anche se appartiene a un amministratore.
+- Le Skills personali non sono interessate. Anche le app più vecchie rispettano l'impostazione, perché viene applicata dal server.
+- Una nuova Skill in attesa non viene inclusa nell'esportazione del team.
 
 ## Scopri
 
 **Scopri** cerca le skills condivise nel catalogo pubblico `skills.sh` tramite il tuo server.
 
 1. Nella pagina Skills, fai clic su **Scopri**.
-2. Digita un termine di ricerca. I risultati mostrano nome, autore e descrizione della skill.
-3. Apri una skill per vedere l'anteprima e fai clic su **Installa** per portarla nello spazio scelto alla conferma.
+2. Digita un termine di ricerca o scegli una categoria, come **Popolare** o **Documenti**. I risultati mostrano nome, autore e descrizione della skill.
+3. Apri una skill per vedere l'anteprima dei file.
+4. Seleziona **Ho controllato da dove viene questa abilità** e fai clic su **Installa**. Durante l'installazione non viene eseguito niente.
 
-La ricerca usa il catalogo pubblico; aprire l'anteprima e installare richiede il ruolo di editor o amministratore del team, perché scrive file nello spazio del team. Quando il server non ha Scopri abilitato, la voce non compare.
+La ricerca usa il catalogo pubblico; per il team, aprire l'anteprima e installare richiede il ruolo di editor o amministratore. Nel tuo spazio **Personale** può farlo qualsiasi membro. Quando il server non ha Scopri abilitato, la voce non compare.
 
 <Note>
   Le Skills sono istruzioni: guidano il comportamento del Bot ma non concedono strumenti né permessi oltre a quelli che il Bot già possiede.

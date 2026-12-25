@@ -1,0 +1,49 @@
+---
+title: "One-time checks"
+sidebarTitle: "One-time checks"
+description: "Have the server look at a web address once, at the time you choose, without waking a Bot and without using AI."
+---
+
+A **one-time check** opens a web address once, at the set time, and writes the result in a conversation. Use it to find out, for example, whether a site is back at 6 PM or whether a page already shows a certain text.
+
+It does not wake the Bot and uses no AI. To look several times, use a [Loop](/en/bots/loops). For work that repeats, use an [automation](/en/bots/automations).
+
+**Where it works:** you schedule and cancel on Desktop (Mac, Windows and Linux), with an updated server. The result also appears in the conversation on iPhone and Android. It is on by default, but the server administrator can turn it off.
+
+## Schedule a check
+
+1. Open the **Automation calendar** and go to the **One-time checks** tab.
+2. Click **New check**.
+3. Fill in the **Name** and the **Address**. It must start with `https://`, be public and have no password.
+4. If you want, fill in **Text to find**.
+5. Choose the **Conversation**, the date and the time.
+6. Tick the box that allows the server to open the address once, only to read it.
+7. Click **Schedule check**.
+
+If you change something in the form, the permission is unticked and you need to tick it again.
+
+## When a Bot suggests one
+
+A Bot can only suggest a check. It appears as **Waiting for you**, with the full address. Nothing runs until you click **Accept**.
+
+## Understand the result
+
+- **As expected:** the address answered as it should and, if you asked for a text, it was there.
+- **Not as expected:** the answer was different, or the text was not found.
+- **No valid answer:** the address could not be read.
+- **Not allowed:** at the set time, something prevented the check. For example, you left the team or archived the conversation.
+- **Unknown result:** the check was cut short. It is not repeated.
+- **Expired:** the server was down for more than a day after the set time.
+
+The start of the answer (up to 600 characters, in plain text or JSON) appears only when nobody else can read the conversation.
+
+## Cancel
+
+In the **One-time checks** tab, click **Cancel check** before the set time. This cannot be undone.
+
+## Limits
+
+- **Read only:** the server makes a single request, with no login, and does not follow redirects. It never sends, pays, changes or deletes anything.
+- **When:** from 30 seconds to 90 days ahead.
+- **How many open:** up to **10 per conversation** and **30 per person** in each team.
+- **Records:** kept for 30 days after the set time.

@@ -1,42 +1,67 @@
 ---
 title: "Sécurité et permissions"
 sidebarTitle: "Sécurité et permissions"
-description: "Authentification, 2FA et Passkeys, rôles d'équipe, approbations, Vault, Incognito E2E, notes scellées et confidentialité."
+description: "Authentification, 2FA et clés d’accès, rôles d’équipe, approbations, Vault, Incognito E2E, notes scellées et confidentialité."
 ---
 
-Mexerica empile des couches de sécurité claires pour que vous gardiez la main sur vos identifiants, connexions et actions externes des Bots.
+Mexerica superpose clairement les protections pour que vous gardiez le contrôle direct des identifiants, des connexions et des actions externes des Bots.
 
-## Authentification, 2FA et Passkeys
+## Authentification, 2FA et clés d’accès
 
-- **OTP par e-mail :** code à 6 chiffres valable **10 minutes** (renvoi après 60 s, max 5 essais, 10/jour par e-mail, 30/heure par IP). Sert à l'inscription et à la connexion.
-- **Google, Apple et OIDC :** les nouvelles inscriptions Google sont ouvertes à `@gmail.com` / `@googlemail.com` ; les autres domaines passent d'abord par l'OTP e-mail et peuvent lier Google dans **Paramètres → Sécurité**.
-- **Double authentification (2FA TOTP) :** application d'authentification standard à 6 chiffres / 30 s + **10 codes de récupération** à usage unique.
-- **Passkeys :** jusqu'à **10 Passkeys** par compte sur Desktop et iOS officiels. **Nécessite le 2FA (TOTP) activé d'abord** — les Passkeys jouent le rôle d'un second facteur supplémentaire.
-- **Sessions et appareils connectés :** les tokens expirent après **14 jours d'inactivité** ou **30 jours maximum**. Révoquez un appareil ou déconnectez tous les autres depuis **Appareils connectés**.
+- **Code OTP par e-mail :** code à 6 chiffres valable **10 minutes** (60 s avant de pouvoir le renvoyer, 5 tentatives au maximum, 10 par jour par adresse, 30 par heure par IP). Fonctionne pour l’inscription et la connexion.
+- **Google, Apple et OIDC :** les nouvelles inscriptions Google sont autorisées pour `@gmail.com` / `@googlemail.com` ; les autres domaines se connectent d’abord par code OTP et peuvent lier Google dans **Paramètres → Confidentialité et sécurité → Sécurité**.
+- **Authentification à deux facteurs (2FA TOTP) :** application d’authentification standard à 6 chiffres renouvelés toutes les 30 s et **10 codes de récupération à usage unique**. Voir [comment l’activer](/fr/account#activer-la-validation-en-deux-étapes).
+- **Clés d’accès :** jusqu’à **10 clés d’accès** par compte, seulement dans l’application **Desktop** officielle. Elles ne sont pas encore disponibles sur iPhone ni Android. **La 2FA (TOTP) doit être activée d’abord** : les clés d’accès servent de second facteur supplémentaire, pas de connexion autonome sans mot de passe.
+- **Sessions et appareils connectés :** les jetons expirent après **14 jours d’inactivité** ou **30 jours au total**. Révoquez des appareils un à un ou déconnectez tous les autres dans **Paramètres → Confidentialité et sécurité → Appareils connectés**.
 
 ## Rôles, approbations et déclencheurs sûrs
 
-- **Rôles d'équipe :** **Administrateur** (membres, connecteurs, webhooks, MCP personnalisés, moteurs), **Éditeur** (Bots, tâches, projets, Skills, mémoires, déclencheurs) et **Lecteur** (conversations et lecture seule).
-- **Accès connecteurs par Bot :** chaque nouveau Bot démarre **sans connexion externe** ; réglez chaque connecteur sur **Rien**, **Personnalisé** ou **Tout**.
-- **Mode approbation (défaut) vs Accès complet :** les actions sensibles attendent votre accord dans la **Boîte de réception**. Les tâches déléguées par Berga n'héritent jamais de l'Accès complet.
-- **Déclencheurs créés par des Bots :** démarrent toujours **DÉSACTIVÉS (brouillon)**.
+- **Rôles d’équipe :** **Administrateur** (membres, connecteurs, webhooks, MCP personnalisés, moteurs), **Éditeur** (Bots, Jobs, projets, Skills, mémoires, déclencheurs) et **Lecteur** (discute avec les Bots et lance des requêtes en lecture seule). Voir [ce que peut faire chaque rôle](/fr/areas/team#ce-que-peut-faire-chaque-rôle).
+- **Accès aux connecteurs par Bot :** tout nouveau Bot démarre **sans aucune connexion externe** ; accordez chaque connecteur en choisissant **Nothing**, **Personnalisé** ou **Everything**.
+- **Approuver automatiquement ou demander d’abord :** vous choisissez si les Bots agissent seuls ou attendent votre accord. Les commandes dangereuses, comme effacer un disque ou supprimer une base de données, demandent toujours. Les Jobs délégués par Berga n’héritent jamais de l’Accès complet. Voir [Approbation des actions](/fr/security/action-approval).
+- **Déclencheurs créés par un Bot :** ils démarrent toujours **DÉSACTIVÉS (brouillon)**. Un Bot ne peut jamais activer un déclencheur lui-même.
 
 ## Chiffrement de bout en bout : Vault, Incognito et notes scellées
 
-- **Vault :** secrets chiffrés de bout en bout uniquement pour vos appareils confirmés (le serveur ne lit jamais les valeurs ; les sorties affichent `[vault:NAME]`). Au moins un appareil personnel confirmé doit rester lecteur. Voir [Vault](/fr/areas/vault).
-- **Incognito :** chat texte seul chiffré de bout en bout entre votre appareil et l'ordinateur du Bot — zéro outil, hors historique, jamais en mémoire. Voir [Incognito](/fr/bots/incognito).
-- **Notes privées de projet (« Moi uniquement ») :** chiffrées de bout en bout via Vault (contrairement aux **Notes** personnelles stockées sans E2E).
+- **Vault :** stocke les secrets et les clés, chiffrés de bout en bout pour vos seuls appareils confirmés (le serveur ne lit jamais les valeurs ; les sorties d’outils affichent `[vault:NAME]`). Un élément ne peut jamais être accordé uniquement à des Bots ou à des Box : au moins un appareil personnel confirmé doit rester lecteur. Voir [Vault](/fr/areas/vault).
+- **Incognito :** conversation parallèle en texte seul, chiffrée de bout en bout entre votre appareil et l’ordinateur du Bot, sans aucun outil, hors de l’historique et jamais dans la Mémoire. Voir [Incognito](/fr/bots/incognito).
+- **Notes privées de projet (« Moi uniquement ») :** chiffrées de bout en bout via le Vault (contrairement aux **Notes** personnelles, stockées sur le serveur sans chiffrement de bout en bout).
 
 <Accordion title="Détails techniques de cryptographie">
-  - **Vault :** clés **X25519** par appareil (clé privée dans le trousseau du système), enveloppe **HPKE (RFC 9180)** et contenu **AES-256-GCM** (max **64 Kio** par élément ; les noms ne sont pas chiffrés).
-  - **Incognito :** clé symétrique de 32 octets par conversation enveloppée avec **HPKE**.
-  - **Notes privées de projet (« Moi uniquement ») :** chiffrées en **`A256GCM`** via les clés du Vault.
+  - **Vault :** clés **X25519** par appareil (clé privée dans le trousseau du système), enveloppement de clé **HPKE (RFC 9180)** et contenus en **AES-256-GCM** (**64 Kio** au maximum par élément ; les noms des éléments ne sont pas chiffrés).
+  - **Incognito :** clé symétrique de 32 octets par conversation, enveloppée avec **HPKE** pour votre appareil et l’ordinateur du Bot.
+  - **Notes privées de projet (« Moi uniquement ») :** chiffrées en **`A256GCM`** avec les clés du Vault.
 </Accordion>
+
+## Accès à l’ordinateur
+
+Chaque ordinateur a trois interrupteurs d’accès permanents. Ils sont activés par défaut sur votre propre ordinateur et désactivés sur un ordinateur d’équipe :
+
+- **Voir l’écran :** le bot peut regarder ce qui est à l’écran et lire les fenêtres. Les captures peuvent rapporter dans la conversation ce qui est affiché.
+- **Ouvrir et utiliser des applications :** le bot peut cliquer et taper dans les applications de cet ordinateur. Il peut agir en votre nom dans tout ce qui est ouvert.
+- **Utiliser le terminal :** le bot peut lancer des commandes dans un terminal de cet ordinateur. Une commande peut lire, modifier ou supprimer des fichiers.
+
+Ce qui est activé, le bot le fait de lui-même, même quand vous n’êtes pas là. Tout ce qui est désactivé affiche une carte d’approbation dans la conversation, et rien ne s’exécute sans votre réponse. Un oui ne vaut que pour cette conversation : une conversation partagée n’hérite pas de l’accès de quelqu’un d’autre. Le Mac revérifie l’interrupteur à chaque action.
+
+Seules les personnes qui gèrent l’ordinateur (le propriétaire et les gestionnaires désignés) peuvent changer ces interrupteurs :
+
+- **Desktop :** dans **Ordinateurs**, ouvrez le menu **⋯** de l’ordinateur et choisissez **Paramètres…**. Les interrupteurs sont sous **Ce que le bot peut faire sur cet ordinateur sans te le demander**.
+- **iOS et Android :** dans votre profil, ouvrez **Computer access**.
+
+Sur l’ordinateur lui-même, la fenêtre Desktop affiche aussi la carte **Liberté de vos bots ici**, seulement aux personnes qui peuvent gérer les accès. Elle n’apparaît pas pour une Box :
+
+- **Tenir les bots à l’écart des navigateurs :** les bots ne lisent ni ne tapent dans les navigateurs web de cet ordinateur. Les champs de mot de passe et de carte restent interdits dans tous les cas. Désactivé par défaut sur votre propre ordinateur.
+- **Demander avant chaque app :** vos propres bots demandent dans la conversation avant d’utiliser chaque application. Les invités, les bots d’autres personnes et les tâches automatiques demandent toujours. Désactivé par défaut sur votre propre ordinateur.
+- **Reprendre depuis votre téléphone :** après une pause, vous pouvez aussi relancer les bots de cet ordinateur depuis votre téléphone. Activé par défaut sur votre propre ordinateur.
+
+Tant que vous tenez l’écran depuis votre téléphone, le bot est en pause. Arrêter un tour coupe aussitôt son accès à l’ordinateur, et désactiver un interrupteur ferme ce qui est ouvert.
 
 ## Confidentialité, télémétrie et suppression
 
-- **Confidentialité (`Paramètres → Confidentialité`) :** **« Envoyer les rapports de plantage et les données d’utilisation »**, **DÉSACTIVÉ par défaut (opt-in)**, et **Mode présentation**, qui masque e-mails, adresses IP, clés, tokens et montants lors d'un partage d'écran (voir [Desktop](/fr/apps/desktop)).
-- **Export et suppression :** les administrateurs peuvent exporter l'équipe en ZIP (hors identifiants, sessions et fichiers) ; la suppression de compte/équipe suit un délai de 30 jours. Voir la [politique de confidentialité](https://www.mexerica.app/privacy).
+- **Confidentialité (`Settings → Privacy and security → Privacy`) :** **« Send crash reports and usage data »**, **désactivé par défaut (opt-in)**, et **Mode diffusion**, qui masque à l’écran les e-mails, adresses IP, clés, jetons et montants pendant que vous partagez votre écran (voir [Desktop](/fr/apps/desktop)).
+- **Exportation :** les administrateurs peuvent exporter les données de l’équipe en ZIP (sans identifiants, sessions en cours ni fichiers). Voir la [politique de confidentialité](https://www.mexerica.app/privacy).
+- **Consentement IA sur téléphone :** sur iPhone et Android, vous pouvez arrêter tout nouveau travail d’IA depuis cette application dans **Paramètres → Confidentialité → Withdraw AI sharing consent**. Cela n’annule pas ce qui a déjà été envoyé, n’arrête ni le travail planifié ni le travail sur d’autres appareils, et efface les brouillons non envoyés. Desktop n’a pas ce bouton.
+- **Images externes :** Desktop, iPhone et Android ne chargent pas automatiquement les images d’autres sites dans les messages. Une carte s’affiche à la place, et l’image ne se charge que lorsque vous cliquez dessus (sur Desktop, **Click to load image from** suivi du domaine).
 
 ### Données personnelles dans les rapports d’erreur et d’assistance
 
@@ -45,28 +70,32 @@ Avant qu’un rapport de plantage, un rapport d’erreur, un événement de diag
 - votre nom dans les chemins de dossiers ;
 - les adresses e-mail ;
 - les noms d’utilisateur et mots de passe dans les liens ;
-- les paramètres sensibles des liens, comme `token`, `key`, `secret`, `password`, `code`, `signature` et similaires ;
+- les paramètres de lien sensibles comme `token`, `key`, `secret`, `password`, `code`, `signature` et similaires ;
 - les en-têtes de sécurité comme `Authorization`, `Cookie` et `Set-Cookie` ;
-- les formats connus de clés et de tokens.
+- les formats connus de clés et de jetons.
 
-Les diagnostics de visite de page ne contiennent jamais le titre d’une conversation, d’un document ou d’une feuille.
+Les diagnostics de consultation de pages ne contiennent jamais le titre d’une conversation, d’un document ou d’une feuille.
 
-C’est toujours actif et ne demande aucun réglage. Cela ne dépend pas de **« Envoyer les rapports de plantage et les données d’utilisation »**, qui se trouve dans **Paramètres → Confidentialité** et est désactivé par défaut. Sur la carte d’envoi du rapport d’assistance, l’application indique : **« Voici exactement ce qui sera envoyé. Votre nom dans les dossiers, les mots de passe dans les liens et les clés ont déjà été retirés. »** Sur les serveurs plus anciens, la carte garde l’ancien nettoyage et n’affiche pas cette phrase.
+C’est toujours actif et ne demande aucun réglage. Cela ne dépend pas de **« Send crash reports and usage data »**, qui se trouve dans **Paramètres → Confidentialité** et est désactivé par défaut. Sur la carte d’envoi du rapport d’assistance, l’application indique : **« This is exactly what will be sent. Your name in folders, passwords in links and keys were already removed. »** Sur les anciens serveurs, la carte conserve l’ancien nettoyage et n’affiche pas cette ligne.
 
 ### Suppression du compte
 
-Vous pouvez demander la suppression dans l’app, depuis votre profil, en confirmant avec votre mot de passe ou un code reçu par e-mail. Nous déconnectons immédiatement vos comptes personnels GitHub et Linear et supprimons votre photo. Dans les 30 jours, le compte est désactivé et anonymisé : nous supprimons définitivement votre adresse e-mail, votre nom, votre photo, votre numéro de téléphone et vos moyens de connexion (mot de passe, Apple, Google et connexion d’entreprise), et nous supprimons automatiquement vos connexions et sessions, votre coffre de mots de passe, vos mémoires et instructions personnelles, les appareils enregistrés pour les notifications, les connexions inachevées à d’autres services, les données que Mexerica conserve sur vous et les journaux d’exécution de l’IA liés à vous.
+Vous pouvez demander la suppression dans l’application : ouvrez **Espaces → Réglages → Delete account**, confirmez avec votre mot de passe ou un code envoyé par e-mail, tapez **DELETE** et touchez **Request permanent deletion**. L’application montre l’état et l’échéance. Vous reconnecter n’annule pas la demande.
 
-Les messages que vous avez laissés dans des équipes qui continuent restent dans l’équipe et apparaissent comme « Personne retirée », sans nom, e-mail ni photo. Les équipes dont vous êtes le seul propriétaire sont aussi supprimées, et leurs données sont effacées 30 jours plus tard. Si vous possédez une équipe avec d’autres membres, transférez-la d’abord. Le reste de vos conversations et certains enregistrements d’intégrations sont effacés lors d’une étape ultérieure, déjà sans votre nom, e-mail ni photo ; contactez l’assistance si vous voulez qu’ils soient supprimés plus tôt.
+- **Tout de suite :** nous déconnectons vos comptes GitHub et Linear personnels et supprimons votre photo.
+- **Sous 30 jours :** le compte est désactivé et anonymisé. Nous supprimons définitivement votre e-mail, votre nom, votre photo, votre numéro de téléphone et vos moyens de connexion (mot de passe, Apple, Google et connexion d’entreprise). Nous supprimons aussi vos accès et sessions, votre coffre de mots de passe, vos mémoires et instructions personnelles, les appareils enregistrés pour les notifications, les connexions inachevées à d’autres services, les données que Mexerica garde sur vous et les registres d’exécution d’IA liés à vous.
+- **« Personne supprimée » :** les messages laissés dans des équipes qui continuent restent à l’équipe et apparaissent comme **Personne supprimée**, sans nom, e-mail ni photo.
+- **Équipes :** les équipes dont vous êtes propriétaire et où personne d’autre n’est membre sont aussi supprimées, et une partie de leurs données est effacée 30 jours plus tard. Si vous êtes propriétaire d’une équipe avec d’autres personnes, retirez-les d’abord dans **Membres**, ou supprimez l’équipe dans **Paramètres → Général** sur un ordinateur. Faites ensuite la demande.
+- **Ce qui reste :** le reste de vos conversations et certains enregistrements d’intégration restent conservés, déjà sans votre nom, e-mail ni photo. Leur suppression automatique n’est pas encore prête. Contactez l’assistance pour demander qu’ils soient supprimés.
 
-### Journaux d’exécution de l’IA
+### Registres d’exécution d’IA
 
-Nous conservons le journal technique de chaque exécution d’un Bot (étapes, outils utilisés et résultats) pendant 30 jours pour l’assistance et le dépannage, puis nous le supprimons. Il est aussi supprimé quand l’équipe ou le compte est supprimé.
+Nous conservons pendant 30 jours le registre technique de chaque exécution de Bot (étapes, outils utilisés et résultats) pour l’assistance et le dépannage, puis nous le supprimons. Il est aussi supprimé quand l’équipe ou le compte est supprimé.
 
 ## Licence et signalement de vulnérabilités
 
-- Le code source de Mexerica Power est sous licence **Apache-2.0** ; les visuels suivent `brand/LICENCA-DA-ARTE.md`. Les contributions exigent la signature **DCO 1.1**.
+- Le code source de Mexerica Power est sous **Apache-2.0** ; les éléments de marque suivent `brand/LICENCA-DA-ARTE.md`. Les contributions demandent la signature **DCO 1.1**.
 
 <Warning>
-  Vous avez trouvé une faille de sécurité ? **N'ouvrez pas d'issue publique.** Suivez `SECURITY.md` dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) pour la signaler en privé.
+  Vous avez trouvé une faille de sécurité ? **N’ouvrez pas de ticket public.** Suivez `SECURITY.md` dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power) pour la signaler en privé.
 </Warning>

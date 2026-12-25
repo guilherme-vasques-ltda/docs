@@ -1,0 +1,67 @@
+---
+title: "Action approval"
+sidebarTitle: "Action approval"
+description: "Choose whether Bots act on their own or ask first, and see what always needs your yes."
+---
+
+A Bot can act in two ways:
+
+- **Approve automatically:** it acts without asking. Dangerous commands still ask for confirmation.
+- **Ask first:** it asks before actions that change something.
+
+## Choose how new conversations start
+
+- **Desktop:** **Settings → Privacy and security → Action approval**. It applies to new conversations on this computer.
+- **iPhone and Android:** **Settings → Conversations → Action approval**.
+- **CLI:** use `/full-access` in the conversation. Your last choice is kept.
+
+If you never chose, new conversations start in **Approve automatically** when your server checks dangerous commands. The app tells you once, before the first message. On a server without that check, they start in **Ask first**. Your own choice always wins over this default.
+
+## Change it for one conversation
+
+In the message box, switch between **Auto Mode** and **Full Access**:
+
+- **Auto Mode:** actions that change something wait for your OK.
+- **Full Access:** the Bot acts without asking, except for the list below.
+
+Requests show in the conversation and in the [Inbox](/en/bots/inbox).
+
+## What always needs your yes
+
+Even with **Full Access**, the Bot stops and asks before it:
+
+- wipes the disk, your home folder or a system folder;
+- formats or erases a drive;
+- force-pushes to, or deletes, a repository's `main` or `master` branch;
+- deletes a repository, a database, a cloud project, a cluster or a [Box](/en/bots/rented-computers).
+
+These requests have no option to always allow. In an automatic reply, with nobody in the conversation, the command does not run.
+
+When Mexerica cannot be sure what a command does, it asks.
+
+## Jobs one Bot passed to another
+
+In a delegated job, the Bot also needs your yes before it:
+
+- pushes code to `main` or `master`, or merges a pull request;
+- creates a tag or a release;
+- publishes a package or puts something live;
+- opens a [Vault](/en/areas/vault) item.
+
+Jobs passed on by Berga and conversations opened by an outside service never inherit **Full Access**.
+
+## Limits
+
+<Warning>
+  This check helps prevent accidents. It does not replace a backup.
+</Warning>
+
+- Some AI programs, such as Codex, have their own terminal. What they run there does not go through this check.
+- Mexerica reads the command, but not the contents of a script file the command calls.
+- A command too long to check does not run.
+
+## See also
+
+- [Automatic approvals](/en/bots/berga#automatic-approvals): rules Berga learns from your answers.
+- [Computer access](/en/security/overview#computer-access): see the screen, use apps and use the terminal.
+- [Hidden order check](/en/security/hidden-order-check). After a warning, **Full Access** pauses until you write in the app again, or for 36 hours.

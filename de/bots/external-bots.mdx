@@ -1,0 +1,102 @@
+---
+title: "Externe Bots"
+sidebarTitle: "Externe Bots"
+description: "Chatte aus einem privaten Chat in Mexerica mit Grok Bot, Muse, Dots, deinen Capy Captains und Devin, während sie in ihrem eigenen Dienst weiterlaufen."
+---
+
+Ein **external Bot** läuft weiter in seinem eigenen Dienst, mit deinem eigenen Konto dort. Mexerica leitet nur das Gespräch weiter: Du schreibst in einem privaten Chat in Mexerica, und die Antwort kommt in denselben Chat zurück. Nur Text.
+
+Starte unter **Bots → +**. Jede Option erscheint nur, wenn dein Mexerica-Server sie anbietet.
+
+<Note>
+Externe Chats (Grok, Muse, Dots, Capy und Devin) zählen zusammen: bis zu 12 pro Person. Jeder verlängert sich von selbst, solange er genutzt wird, und endet nach 30 Tagen ohne Nutzung.
+</Note>
+
+**Wo es funktioniert:** Du verbindest sie am Desktop.
+
+## Grok Bot
+
+Grok Bot braucht einen bezahlten Grok-Tarif (auch eine kostenlose Testphase funktioniert).
+
+<Steps>
+  <Step title="Verbindung öffnen">
+    Klicke auf **Bots → + → Externes Bot anschließen**. Ein privater Chat namens „Grok“ (dann „Grok 2“ …) öffnet sich auf der Seite **Verbindung mit Grok**.
+  </Step>
+  <Step title="Den Connector in Grok hinzufügen">
+    Öffne Grok (**Grok hier öffnen** oder **Im Browser öffnen**), gehe zu **Connect apps → Add a custom connector**, nenne ihn „Mexerica“, wähle **Remote HTTPS** und füge die Adresse ein (**Adresse kopieren**). Gib unter **Zusätzliche Angaben (Header)** `Authorization` ein und füge den Wert ein (**Wert kopieren**). Der Wert wird nur direkt nach dem Verbinden angezeigt.
+  </Step>
+  <Step title="Mexerica Grok wecken lassen (standardmäßig an)">
+    Klicke auf **Nachricht für Grok kopieren** und füge sie in deinen Chat mit Grok ein. Sie sagt Grok, was es darf (deine Mexerica-Nachrichten lesen und beantworten; alles andere braucht dein OK), und bittet es, eine Routine namens „Mexerica“ mit einem Webhook-Auslöser anzulegen. Füge Webhook-Adresse und -Schlüssel der Routine aus ihrem Abschnitt **Webhook** ein und klicke auf **Routine speichern**.
+  </Step>
+</Steps>
+
+Von da an benachrichtigt Mexerica die Routine, wenn du schreibst. Der Hinweis enthält keinen Nachrichteninhalt: Grok holt die Nachricht über den Connector und antwortet im Chat. Der Schlüssel wird verschlüsselt gespeichert, kommt nie in die App zurück und wird beim Trennen gelöscht. Es werden nur Adressen auf Groks eigener Website akzeptiert.
+
+- **Grok benachrichtigen, wenn ich schreibe** schaltet den Hinweis ab. **Jetzt testen** sendet einen Hinweis. Mit **Routine ändern** fügst du eine neue Adresse und einen neuen Schlüssel ein.
+- Kommt Grok nicht, benachrichtigt Mexerica es innerhalb der halben Stunde der Nachricht noch einige Male (höchstens 20 Hinweise pro Stunde und Verbindung). **Hat Grok abgelehnt oder antwortet es nicht?** listet auf, was du prüfen solltest.
+- Ohne die Routine antwortet Grok nur, wenn du es dort darum bittest: „check my messages on Mexerica“.
+- Jede Nachricht wartet bis zu 30 Minuten auf Grok, und bis zu 40 Nachrichten können gleichzeitig warten.
+
+## Muse
+
+Muse kann nicht benachrichtigt werden, deshalb schaut es von selbst alle 15 Minuten vorbei. Antworten dauern eine Weile.
+
+<Steps>
+  <Step title="Verbindung öffnen">
+    Klicke auf **Bots → + → Muse verbinden**. Ein privater Chat namens „Muse“ (dann „Muse 2“ …) öffnet sich auf der Seite **Connection with Muse**.
+  </Step>
+  <Step title="Den Connector in Muse hinzufügen">
+    Füge in Muse einen Connector namens „Mexerica“ mit der Adresse hinzu (**Adresse kopieren**). Füge unter **Zusätzliche Angaben (Header)** `Authorization` mit dem Wert hinzu (**Wert kopieren**, nur direkt nach dem Verbinden sichtbar).
+  </Step>
+  <Step title="Muse bitten, vorbeizuschauen">
+    Klicke auf **Nachricht für Muse kopieren** und füge sie in deinen Chat mit Muse ein. Sie bittet Muse, alle 15 Minuten vorbeizuschauen, deine Nachrichten abzuholen und im Chat zu antworten.
+  </Step>
+</Steps>
+
+Der Status zeigt, wie oft Muse vorbeischaut und wann zuletzt, zum Beispiel „Muse zuletzt vor 5 Min. da“.
+
+Auf neueren Servern nutzt Muse nur eine **private address**, ohne Header. Sie funktioniert wie ein Passwort: Füge sie nur in Muse ein. Gelangt sie nach außen, klicke auf **Neue Adresse erstellen**; die alte funktioniert sofort nicht mehr.
+
+## Dots (ChatGPT)
+
+Dots läuft in ChatGPT und schaut zu festen Zeiten vorbei: standardmäßig jede Stunde von 9 bis 17 Uhr (Zeit von Brasília), jeden Tag. Eine Nachricht außerhalb dieser Zeiten wird beim nächsten Vorbeischauen beantwortet.
+
+Zum Verbinden klicke auf **Bots → + → Dots verbinden (ChatGPT)** und folge den Schritten auf der Seite **Connection with Dots**. Mach das an einem Computer: Die ChatGPT-App auf dem Telefon kann keine Plugins hinzufügen. Die vollständigen Schritte stehen unter [Kanäle](/de/integrations/channels).
+
+- **Zeiten ändern:** Stelle auf der Verbindungsseite die **Zeiten fürs Vorbeischauen** ein und klicke auf **Zeiten speichern**. Kopiere dann die Nachricht erneut und füge sie für Dots ein.
+- **Wenn es nicht vorbeischaut:** Der Status sagt zum Beispiel „Dots hat um 14:00 nicht vorbeigeschaut“. Bitte es in ChatGPT, jetzt auf Mexerica nachzusehen.
+- **Private Adresse:** Sie funktioniert wie ein Passwort. Füge sie nur in ChatGPT ein und nutze **Neue Adresse erstellen**, falls jemand sie gesehen hat.
+
+## Capy Captains und Devin
+
+Chatte mit deinen Capy Captains oder mit Devin. Mexerica sendet, was du schreibst, mit deinem Schlüssel über deren offizielle API und bringt die Antworten zurück.
+
+<Steps>
+  <Step title="Schlüssel einfügen">
+    Klicke auf **Bots → + → Mit einem Capy-Kapitän sprechen** (oder **Mit Devin sprechen**). Beim ersten Mal fügst du deinen Schlüssel ein. Bei Capy findest du ihn unter **Settings › API**. Bei Devin unter **Settings › API keys**, zusammen mit deiner Organisation (sie beginnt mit `org-`). **Testen und speichern** prüft den Schlüssel vor dem Speichern.
+  </Step>
+  <Step title="Gesprächspartner wählen">
+    Capy listet deine Captains auf (archivierte fehlen). **Chat starten** öffnet einen privaten Chat mit dem Namen des Captains. Gibt es schon einen Chat mit diesem Captain, führt dich **Chat öffnen** dorthin. Jeder Chat mit Devin ist eine neue Devin-Sitzung.
+  </Step>
+</Steps>
+
+- Alle Captain-Chats stehen zusammen unter einer Zeile **Capy** in der Liste.
+- Übernommen wird nur, was nach deiner ersten Nachricht in diesem Chat kommt: Der frühere Verlauf des Captains bleibt in Capy, egal wie lang er ist. Lange Antworten werden bei 8.000 Zeichen abgeschnitten.
+- Der Schlüssel wird verschlüsselt auf dem Mexerica-Server gespeichert, kommt nie in die App oder zu den Bots zurück und wird beim Trennen gelöscht.
+
+### Capy Captains in der Seitenleiste
+
+Auf kompatiblen Servern hat die Seitenleiste eine Gruppe **Capy-Kapitäne**. Klicke auf **Verwalten**, verbinde deinen Schlüssel und wähle bis zu 10 Captains.
+
+- **You open the original Capy conversation:** Lies frühere Nachrichten und sende bis zu 4.000 Zeichen. Alle mit Zugriff darauf in Capy lesen auch, was du sendest.
+- **In der Warteschlange** bedeutet, dass Capy die Nachricht angenommen hat. Das ist noch keine Antwort.
+- **Aufträge:** Klappe einen Captain auf, um seine aktiven Aufträge und deren Unteragenten zu sehen.
+- Die Auswahl gilt, bis du die App schließt oder die Verbindung wechselst. Die Nutzung kann Guthaben deines Capy-Kontos verbrauchen.
+
+## Status und Trennen
+
+Der Status oben in jedem Chat zeigt, wie es um die Verbindung steht. Klicke darauf, um die Verbindungsseite wieder zu öffnen.
+
+- **Trennen** auf der Seite eines Chats beendet diesen Chat. Bei Grok und Muse entferne außerdem den Connector (und die Routine von Grok) in deren Dienst. Bei Dots entferne das Plugin in ChatGPT.
+- **What the status proves:** „Notice accepted“ sagt nur, dass Grok den Hinweis erhalten hat. „Fetched your message“ sagt, dass der Bot den Text abgeholt hat. Nur „Reply saved“ bestätigt, dass die Antwort angekommen ist.
+- **Disconnect Capy** (oder Devin) im Dialog **+** löscht deinen Schlüssel und beendet alle diese Chats. Die Gespräche bleiben in Capy oder Devin. Lösche den Schlüssel auch dort, wenn du ihn nicht mehr nutzt.

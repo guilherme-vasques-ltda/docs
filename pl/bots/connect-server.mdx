@@ -1,0 +1,54 @@
+---
+title: "Połącz serwer lub VPS"
+sidebarTitle: "Połącz serwer"
+description: "Utrzymuj Boty przy pracy na serwerze Linux, przez SSH lub jednym poleceniem."
+---
+
+Połącz serwer Linux, aby Boty pracowały, gdy Twój komputer jest wyłączony. Może to być VPS od dowolnej firmy lub Twój własny komputer.
+
+## Zanim zaczniesz
+
+- Serwer wymaga systemu Linux x64 lub ARM64 i dostępu do internetu.
+- Użyj aplikacji na komputer. Na telefonie możesz śledzić pracę, ale nie rozpoczniesz połączenia.
+- Boty działają jako użytkownik serwera, który wykonał instalację. Mają dostęp do wszystkiego, do czego ma go ten użytkownik.
+
+## Połącz przez SSH
+
+<Steps>
+  <Step title="Otwórz Dodaj komputer">
+    Przejdź do **Ustawienia → Computers & AI**, kliknij **Dodaj komputer** i wybierz **Twój własny komputer**.
+  </Step>
+  <Step title="Podaj serwer">
+    Wpisz `user@address` albo nazwę z konfiguracji SSH tego komputera.
+  </Step>
+  <Step title="Kliknij Połącz">
+    Mexerica instaluje na serwerze to, czego brakuje, i dodaje go do listy komputerów.
+  </Step>
+</Steps>
+
+Aplikacja używa SSH i kluczy, które już są na tym komputerze. Nigdy nie są wysyłane do Mexerica.
+
+Jeśli łączysz się z tym serwerem pierwszy raz, połączenie zostaje odrzucone. Uruchom w terminalu `ssh user@address`, sprawdź i zaakceptuj klucz serwera i spróbuj ponownie.
+
+## Połącz poleceniem
+
+Użyj tego, jeśli jesteś już na serwerze.
+
+1. W **Twój własny komputer** kliknij **Kopiuj** obok polecenia.
+2. Wklej je i uruchom na serwerze.
+
+<Warning>
+  Polecenie działa raz i wygasa po godzinie. Nie wysyłaj go nikomu: łączy serwer z Twoim kontem.
+</Warning>
+
+## Po połączeniu
+
+- Mexerica wraca sama po restarcie serwera.
+- Serwer należy tylko do Twojego konta. Aby zespół mógł go używać, otwórz jego menu **⋯** i wybierz **Zarządzaj dostępem…**.
+- Serwer nadal potrzebuje AI. Zaloguj się na swoje konto, jak opisano w [Silnikach i komputerach](/pl/bots/runtimes). Mexerica AI nie działa jeszcze na VPS.
+
+## Gdy coś pójdzie nie tak
+
+- **Serwer ma zablokowany dostęp do Mexerica:** sieć firmy hostingowej została odrzucona. Użyj innej firmy lub skontaktuj się ze wsparciem.
+- **Polecenie wygasło:** skopiuj nowe.
+- **Własny serwer Mexerica:** gdy nie oferuje instalatora, dołączyć mogą tylko komputery, które mają już [CLI](/pl/apps/cli). Zaznacz pole mówiące, że CLI Mexerica jest już zainstalowane na tym komputerze.

@@ -1,0 +1,67 @@
+---
+title: "Approvazione delle azioni"
+sidebarTitle: "Approvazione delle azioni"
+description: "Scegli se i Bot agiscono da soli o chiedono prima, e scopri cosa richiede sempre il tuo sì."
+---
+
+Un Bot può agire in due modi:
+
+- **Approva automaticamente:** agisce senza chiedere. I comandi pericolosi richiedono comunque conferma.
+- **Chiedi prima:** chiede prima delle azioni che cambiano qualcosa.
+
+## Scegliere come partono le nuove conversazioni
+
+- **Desktop:** **Impostazioni → Privacy e sicurezza → Approvazione delle azioni**. Vale per le nuove conversazioni su questo computer.
+- **iPhone e Android:** **Impostazioni → Conversazioni → Approvazione delle azioni**.
+- **CLI:** usa `/full-access` nella conversazione. La tua ultima scelta viene mantenuta.
+
+Se non hai mai scelto, le nuove conversazioni partono in **Approva automaticamente** quando il server controlla i comandi pericolosi. L'app te lo dice una volta, prima del primo messaggio. Su un server senza quel controllo, partono in **Chiedi prima**. La tua scelta vale sempre più di quella predefinita.
+
+## Cambiarlo per una conversazione
+
+Nella casella del messaggio, passa tra **Modalità automatica** e **Accesso completo**:
+
+- **Modalità automatica:** le azioni che cambiano qualcosa aspettano il tuo OK.
+- **Accesso completo:** il Bot agisce senza chiedere, salvo per l'elenco qui sotto.
+
+Le richieste compaiono nella conversazione e nella [Posta in arrivo](/it/bots/inbox).
+
+## Cosa richiede sempre il tuo sì
+
+Anche con **Accesso completo**, il Bot si ferma e chiede prima di:
+
+- cancellare il disco, la tua cartella personale o una cartella di sistema;
+- formattare o azzerare un'unità;
+- fare force push sul branch `main` o `master` di un repository, o eliminarlo;
+- eliminare un repository, un database, un progetto cloud, un cluster o un [Box](/it/bots/rented-computers).
+
+Queste richieste non hanno l'opzione per permettere sempre. In una risposta automatica, senza nessuno nella conversazione, il comando non viene eseguito.
+
+Quando Mexerica non può essere sicuro di cosa fa un comando, chiede.
+
+## Lavori passati da un Bot a un altro
+
+In un lavoro delegato, il Bot ha bisogno del tuo sì anche prima di:
+
+- fare push del codice su `main` o `master`, o unire una pull request;
+- creare un tag o una release;
+- pubblicare un pacchetto o mettere online qualcosa;
+- aprire un elemento del [Vault](/it/areas/vault).
+
+I lavori passati da Berga e le conversazioni aperte da un servizio esterno non ereditano mai l'**Accesso completo**.
+
+## Limiti
+
+<Warning>
+  Questo controllo aiuta a evitare incidenti. Non sostituisce un backup.
+</Warning>
+
+- Alcuni programmi di IA, come Codex, hanno un proprio terminale. Ciò che eseguono lì non passa da questo controllo.
+- Mexerica legge il comando, ma non il contenuto di uno script che il comando richiama.
+- Un comando troppo lungo per essere controllato non viene eseguito.
+
+## Vedi anche
+
+- [Approvazioni automatiche](/it/bots/berga): regole che Berga impara dalle tue risposte.
+- [Accesso al computer](/it/security/overview): guardare lo schermo, usare le app e usare il terminale.
+- [Controllo degli ordini nascosti](/it/security/hidden-order-check). Dopo un avviso, **Accesso completo** va in pausa finché non scrivi di nuovo nell'app, o per 36 ore.

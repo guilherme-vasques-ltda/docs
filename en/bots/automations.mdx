@@ -4,12 +4,12 @@ sidebarTitle: "Automations & triggers"
 description: "Schedule recurring routines, trigger Bots via webhooks or connected account events, and review everything in the Automation calendar."
 ---
 
-**Automations** (**triggers**) let a Bot run scheduled routines or react to external events without you typing a prompt each time. Manage them from the automations view and inspect upcoming runs in the **Automation calendar**.
+**Automations** (**triggers**) let a Bot run scheduled routines or react to external events without you typing a prompt each time. Follow them all in the **Automation calendar** and edit each one in its conversation.
 
 ## Trigger types
 
 - **Schedule:** runs a Bot on the days and times you choose in your time zone (for example, reviewing open items every morning or summarizing overdue tasks).
-- **Webhook:** wakes the Bot when an external service calls the trigger's unique address with the secret generated in its setup (also supports signed AWS SNS notifications).
+- **[Webhook](/en/integrations/webhooks):** wakes the Bot when an external service calls the trigger's unique address with the secret generated in its setup (also supports signed AWS SNS notifications).
 - **Connected account events:** supports **5 events** from your connected accounts:
   - **Gmail:** new email received.
   - **Google Calendar:** event created, updated, cancelled, or starting soon.
@@ -18,19 +18,222 @@ description: "Schedule recurring routines, trigger Bots via webhooks or connecte
 
 - **Bot-created triggers start OFF (draft):** a Bot may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
 - **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops.
+- **Server off at the scheduled time:** the automation runs once, as soon as the server is back, and then follows its schedule again. An 8:00 report may arrive at 15:00, for example. If it missed several times, or the next time comes before the late run starts, only the newest one runs. If the late run is already working, the next one runs after it.
 - **Rate control:** when many events arrive at once, Mexerica batches bursts of up to **20 deliveries** within the configured minimum interval and temporarily holds excess traffic.
 - **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Bot may use when it runs.
+- **Suspicious webhook message:** if the text looks like an order planted to trick the Bot, such as "ignore all previous instructions", it is held before the Bot wakes. On Desktop, a card in the conversation and in the **Inbox** offers **Run anyway**, **Mark as read**, **Edit** and **Reply**. Phones show only the notice. Up to **20 messages per hour** are held for each automation. It catches common wording and is not a guarantee. It is on by default, but the server administrator can turn it off. To have an AI read them, see [Hidden order check](/en/security/hidden-order-check).
 - **Plain reminders:** a reminder without a Bot simply posts its text at the scheduled time without calling an AI model.
+
+## One job per item
+
+In Mexerica Desktop, turn on **One job per item** when an automation goes through a list, such as clients, orders, or pull requests. The Bot is asked to open a separate job for each item, and the next run skips the ones already handled. It starts off, because each job uses the AI you connected.
+
+- **Changed items:** an item that changed is handled again, as long as its source tells its version, such as the time of its last update.
+- **Limit:** up to **20 jobs per run**. The rest waits for the next run.
+- **Failures:** if a job never started, a later run tries the item again, up to **3 jobs** for the same version. If it may have begun, the item waits for you: check the job, then choose **Handle again** if you want another.
+- **See and redo:** the automation's editor shows what the last run did and the list of items. **Handle again** makes the next run that finds the item open a new job for it; **Undo** takes that back.
+- **What is kept:** the item's id, version, job, and dates, never its content. Only you see the list.
+
+<Note>
+  The Bot chooses the id of each item, so an id that changes between runs can repeat an item. The option is not available for automations that only post to a channel.
+</Note>
+
+## Next 7 days
+
+**Where it works:** Desktop.
+
+In the **Automation calendar**, switch from **Week** to **Next 7 days** to see what your Bots and Berga will run from now through the end of the sixth day after today. Choose the Bots on the side.
+
+- A routine that runs several times in a day takes one row, with how many are left and the next time.
+- Paused routines and past runs do not appear.
+- A Loop shows only its next check.
+
+## Automations on iPhone
+
+Open **Areas → Automations** to see them all, grouped **By place**, **By time** and **By a notice from another service**. Use the switch to turn one on or pause it. Tap an automation to see its instructions and last runs, or to **Run now**, edit or **Delete automation**.
+
+1. Tap **+**.
+2. Choose **At a time**, **When I arrive** or **When I leave**.
+3. Choose a Bot of yours and write what it should do.
+
+A schedule the form cannot show, such as one day of the month, stays as it is. Change it on Desktop or ask the Bot.
+
+## Automations by place
+
+**Where it works:** you create them on iPhone. Desktop and Android show, pause, resume and run them. They are available by default, but the server administrator can turn them off.
+
+An automation can start when you arrive at a place or leave it, even with the app closed. Choose a saved place or save another while creating it.
+
+- **By voice, also in CarPlay:** in a call opened on the iPhone, say, for example, "when I get to the office, tell me my messages". The voice reads back what it understood and creates it only after a clear yes. The place must be saved first.
+- **Permission:** iOS needs location set to **Always**, with **Precise Location** on. Without it, the automation is saved and waits. **Run now** still works.
+- **Privacy:** the address stays only on the iPhone. Mexerica only learns which automation started and whether you arrived or left. The address search is Apple's. Signing out erases your places.
+- **Without internet:** the arrival waits up to 1 hour to be sent. After that, it is dropped.
+- **No repeats:** crossing the same border again within 10 minutes counts as the same visit.
+- **Paused on the iPhone and turned on from another device?** Open the app on the iPhone once so it can start by place again.
+- **Limits:** up to **20 places**, about 200 meters around each one.
+- **Bot permissions:** arriving or leaving approves nothing. The automation uses only what you already allowed.
+- A Bot cannot create an automation by place or see your places. The team export leaves these automations out.
 
 ## Automation calendar
 
-The calendar icon in the rail opens the **Automation calendar** (month, week, and day views), combining:
+The calendar icon in the rail opens the **Automation calendar**, in **Month**, **Week** and **Day** views. It combines:
 
 - past and upcoming automation runs;
 - upcoming **Loop** checks;
 - reminders;
-- items from **My tasks** when enabled.
+- tasks with a date and reserved time from **My tasks**, when the area is on;
+- events from your connected **Google Calendar** and from **Calendars by link**;
+- posts scheduled in your connected Otto accounts, read only.
+
+In **Filters**, on the side, choose what appears. At the top are the **Loops** and **One-time checks** tabs, when the server offers them. See [Loops](/en/bots/loops) and [One-time checks](/en/bots/one-time-checks).
+
+**In Google Calendar, you decide:** a Bot only touches your calendar when you ask in a direct conversation. Inviting people and deleting events with guests can only be done by you, in the app. Some servers require a separate Google authorization for Bots to read the calendar. In that mode, they cannot create, change or delete events.
+
+**On Android:** open **Areas → Automations agenda**, in **Month** and **Day** views. Tap an automation to see when it repeats, turn it on or pause it, and open its conversation. Phones show automations only.
 
 <Note>
-  For routines that must run even while your laptop is closed, run the Bot on a Linux VPS or a Box. For one-off follow-up checks scheduled by the Bot itself, see [Loops](/en/bots/loops).
+  For routines that must run even while your laptop is closed, run the Bot on a computer that stays on, or on a Box. See [Computers](/en/bots/computers). For one-off follow-up checks scheduled by the Bot itself, see [Loops](/en/bots/loops).
 </Note>
+
+## Create an automation in the calendar
+
+**Where it works:** Desktop (Mac, Windows and Linux). On iPhone and Android, ask a Bot in the chat to create the automation.
+
+1. Open the **Automation calendar** in **Week** or **Day** view and click an empty time.
+2. Choose **Every week** (on that day), **Weekdays** or **Every day**.
+3. Fill in the name, what the Bot should do and the conversation. The next runs appear before you save.
+4. Click **Create automation**. Nothing is created before that.
+
+- **New automation**, at the top, opens the same form, already set to every day at 9:00.
+- With a Google account connected, the menu for that time also offers **New event**.
+- In **Month** view, clicking a day opens that day.
+- The form lists only your own conversations and is only for schedules. For a webhook or an account event, ask a Bot in the chat.
+- Each team has a limit of active automations. When you reach it, pause or delete one.
+
+## Edit an automation
+
+**Where it works:** Desktop. Only the owner of the automation can edit it.
+
+1. Open the automation in the conversation's side panel, in **Edit Bot → Automations** or in the calendar details.
+2. Click **Edit**.
+3. Change the name, the instructions, the **Expiry date** or, for scheduled automations, the schedule and the time zone.
+4. Click **Save changes**.
+
+Saving does not turn the automation on or off, and its past runs stay there.
+
+**Time limit per run** is optional, from **30 seconds to 30 minutes**. The clock starts when the Bot accepts the run, not while it waits in the queue. When time runs out, the Bot stops and the run counts as a failure. What it already did is not undone.
+
+## Create a webhook or an account event automation
+
+**Where it works:** ask in the Bot's conversation, in any app.
+
+1. Tell the Bot what should wake it and what to do. For example: "Create a webhook automation that summarizes each new order".
+2. Save the secret. It is shown **only once**. If you lose it, ask for a new one.
+3. In the other service, set the automation's address and send the secret in the `X-Webhook-Secret` header.
+4. Review the draft and turn the automation on. The Bot cannot turn it on for you.
+
+For a Gmail or Google Calendar event, first connect your personal Google account in [Mexerica Plugins](/en/integrations/mexerica-plugins).
+
+## Check before waking
+
+**Where it works:** you set it up on Desktop, for scheduled automations. It is available by default, but the server administrator can turn it off.
+
+The automation looks at your own data first and wakes the Bot only if something changed. With no change, nothing starts and no tokens are spent.
+
+1. In **Edit**, open **Check before waking** and choose **Reads from my data**.
+2. Add up to **4 steps**: **New messages in a conversation**, **Notes changed** or **Task changed**.
+3. In **Wake the Bot when**, choose **Any step matches** or **Every step matches**.
+4. Tick the permission box and save.
+5. Use **Test check** to see what would happen now. A test never wakes the Bot or spends tokens.
+
+- **First check:** it only notes where things stand. It does not wake the Bot.
+- **Where it applies:** only in a conversation nobody else can read, not even an outside channel.
+- **If the Bot is busy:** that time is skipped, and the next change wakes the Bot.
+- **If the read fails:** the Bot does not wake. After **3 failures in a row**, the automation is paused and you get a notice.
+- **To stop it:** untick the permission and save. In that state the Bot does not wake either. To wake it every time again, choose **None**.
+- **Who can change it:** only you. A Bot never can.
+
+## Run now
+
+**Where it works:** Desktop, iPhone and Android, with an updated server.
+
+**Run now** runs an automation once, right away. Use it to test, or to make up for a missed run. On Desktop, the button is in the conversation's side panel, in the calendar details and in **Edit**. On iPhone and Android, open the conversation's automations and tap one.
+
+- **It is a real run:** the automation can send messages and costs the same as any other run. The app asks before it starts.
+- **The schedule does not change:** a paused automation runs this once and stays paused.
+- **Webhooks and account events:** they use a test event, so the Bot may find nothing to do.
+- **If the Bot is busy:** the run waits until it finishes.
+- **Who can use it:** only the owner of the automation. A Bot never uses this button.
+
+## Notify only when there is news
+
+**Where it works:** you turn it on in Desktop, with an updated server. iPhone and Android follow your choice.
+
+Open **Edit** on an automation and turn on **Notify only when there is news**. It is off by default, and each automation has its own choice.
+
+- **With nothing new:** you get no notification and the conversation is not marked as unread. The automation still runs and costs the same.
+- **It always notifies you** about an error, a question or an approval waiting for you.
+- **When in doubt, it notifies you:** a run stays quiet only when the Bot records that there was nothing new.
+- **To check later:** **Edit** lists those runs as **Ran, nothing new**, with the Bot's reason.
+
+## What this automation can do alone
+
+**Where it works:** Desktop, for scheduled automations and Bots that use Claude Code, with an updated server.
+
+When an automation runs and nobody is there, a step that needs your permission is skipped. In **Edit**, you can allow just what that automation needs.
+
+- **What you can allow:** **Read files in a folder**, **Save files in a folder** and **Open a site**, one at a time, up to 20. A folder includes its subfolders; hidden files stay out.
+- **File names:** write them in the instructions, because the Bot does not list the folder.
+- **What always needs you:** commands, sending, publishing, deleting, spending, passwords and the Bot's own instruction files.
+- **Only in this automation:** it does not apply to the chat or to another automation. Adding or removing works right away, even in the middle of a run.
+- **When something changes:** if the instructions, the conversation or the computer change, the permission stops until you choose **Allow again**. Changing only the name or the time keeps it.
+- **Who can allow:** only the owner of the automation. A Bot never can.
+
+## Rehearse
+
+**Where it works:** Desktop, for the same automations.
+
+**Rehearse**, in **Edit** next to **Run now**, runs the automation once with you there to answer. If you have unsaved changes, the button says **Save and rehearse**.
+
+- **It is a real run, not a simulation:** the Bot saves files and opens sites.
+- **How to answer:** each step that needs you shows a card in the conversation and waits up to 2 minutes. Without an answer, the step is skipped.
+- **Always in this automation:** adds only the folder on the card, with its subfolders, or the site. It does not appear on steps that must always ask.
+- **If the automation changes during the rehearsal:** that button is refused. Allow the step once, or rehearse again.
+
+## What was left out
+
+At the end of the same list, you see up to 5 recent runs that skipped a step. They stay for 30 days.
+
+- **Folder or site:** click **Allow** for the next runs, or see **Allowed now**.
+- **An action that always needs you:** it cannot be allowed here. The conversation has the details.
+- **What you denied** is not listed.
+- **You cannot redo only that step:** **Run now** repeats the whole job. Check first whether that would send or save something twice.
+
+## Stop and ask before an action
+
+**Where it works:** you write the points on Desktop, with an updated server. You can answer on Desktop, iPhone and Android.
+
+In the automation's **Edit**, use **Stop and ask me before…** to say where the Bot should stop and wait for you, such as "Sending the email". Write one point per line: up to 10 points, with up to 200 characters each.
+
+1. When a run reaches a point, the Bot is asked to show a card with exactly what it is about to do.
+2. The card appears in the conversation, in your **Inbox** and on your phone.
+3. Approve it, refuse it or write a change. The work goes on from there.
+
+- **It is a request, not a lock:** the Bot can miss a point. To really prevent an action, limit the Bot's permissions.
+- **Nobody answers in your name:** neither Berga nor another Bot can approve for you. The text of an email or webhook cannot add or remove a point.
+- **The other points still hold:** after your answer, the Bot is reminded of them.
+- **If the question changes while you read it:** an answer to the old version is not accepted. Read the new question and answer again.
+- **Who changes the list:** only you. A Bot can add a point to a draft it made, but never changes or removes one.
+- **When it applies:** changes count from the next run. Automations that only post to a channel do not have this field.
+
+## Automations on a paused Box
+
+If the conversation runs on a rented Box that is paused, the server wakes the Box about 2 minutes before the set time. Automations with a check do not wake the Box early, because the run may be skipped. Your own computer is never woken: the run waits for it to come back.
+
+After the run, a free Box pauses after 30 minutes without use. A Box on a plan stays on until someone pauses it.
+
+## See also
+
+- [Workflows](/en/bots/workflows): steps with a person's approval, and how to repair a stopped automation.
+- [Loops](/en/bots/loops): the Bot checks back on something by itself.
+- [One-time checks](/en/bots/one-time-checks): look at a web address once, without AI.

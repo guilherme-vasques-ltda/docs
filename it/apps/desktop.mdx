@@ -4,28 +4,49 @@ sidebarTitle: "Desktop"
 description: "Usa Mexerica Desktop su Mac, Windows o Linux: Berga, schede dello spazio di lavoro, Drive, Incognito, PR di GitHub e impostazioni."
 ---
 
-**Mexerica Desktop** riunisce **Berga**, i tuoi Bot specializzati e gli strumenti quotidiani di sviluppo e operazioni in un'unica finestra su **macOS (Apple Silicon)**, **Windows** e **Linux**.
+**Mexerica Desktop** riunisce **Berga**, i tuoi Bot specializzati e gli strumenti quotidiani di sviluppo e operazioni in un'unica finestra su **macOS (Apple Silicon e Intel)**, **Windows** e **Linux**.
 
 ## Installa, sincronizza e aggiorna
 
-Scarica il programma di installazione su [mexerica.app/download](https://mexerica.app/download). Per collegare un altro computer o il telefono, installa l'app e **accedi con lo stesso account**: team, Berga, Bot e cronologia si sincronizzano automaticamente. Gestisci gli aggiornamenti in **Impostazioni → Aggiornamenti** o compila dal sorgente in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Scarica il programma di installazione su [mexerica.app/download](https://mexerica.app/download). Per collegare un altro computer o il telefono, installa l'app e **accedi con lo stesso account**: team, Berga, Bot e cronologia si sincronizzano automaticamente. Se preferisci, compila dal sorgente in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+In **Impostazioni → Aggiornamenti** scegli **Installa gli aggiornamenti automaticamente**, cerchi una nuova versione e riavvii l'app per installarla.
+
+Per vedere la tua versione, apri **Impostazioni → Aiuto → Informazioni su Mexerica**, o il pulsante **?** in fondo alla barra laterale. **Copia versione** copia solo il numero di versione. Nella stessa schermata ci sono **Controlla gli aggiornamenti**, i download, la documentazione e i link a termini, privacy e licenze.
+
+### Termini e privacy
+
+Quando accedi, leggi i Termini di servizio e l'Informativa sulla privacy e selezioni una casella per ciascuno. Quando c'è una nuova versione obbligatoria, la schermata ricompare sopra ciò che stai facendo. Non si perde nulla di ciò che stavi scrivendo. Nel tuo account puoi vedere stato, versione e data di ogni accettazione. I vecchi server self-hosted non mostrano questa schermata.
+
+## Connettere il tuo server
+
+Per far lavorare i tuoi Bot giorno e notte, connetti un tuo server Linux. In Desktop, apri **Impostazioni → Computer e IA → Aggiungi computer → Il tuo computer** e scegli un modo:
+
+- **SSH:** scrivi `utente@server` e fai clic su **Connettiti**. Desktop usa le chiavi SSH già presenti sul tuo computer e non le invia mai a Mexerica. Se non ti sei mai collegato a quel server, esegui prima `ssh utente@server` una volta in un terminale e accetta la sua chiave.
+- **Comando:** copia il comando mostrato ed eseguilo sul server. Funziona una sola volta e scade dopo un’ora. Non condividerlo.
+
+Il server deve avere Linux (x64 o ARM64) e accesso a internet. Resta solo nel tuo account finché non lo condividi con un team.
+
+<Note>
+  L’errore 403 significa che Mexerica ha rifiutato l’indirizzo del server; succede con alcuni fornitori cloud. Connetti un server di un altro fornitore o contatta l’assistenza. Non puoi avviare questa connessione dal telefono.
+</Note>
 
 ## Cosa trovi nella barra laterale
 
-- **Berga, Bot e Attività:** chatta con Berga (CEO fissato in alto), i Bot specializzati, i canali di gruppo, le attività e **Incognito** (chat laterale cifrata end-to-end).
+- **Berga, Bot e Lavori:** chatta con Berga (CEO fissato in alto), i Bot specializzati, i canali di gruppo, i lavori e **Incognito** (chat laterale cifrata end-to-end).
 - **Posta in arrivo:** solo ciò che aspetta una tua decisione — domande, approvazioni, schede segrete del Vault, menzioni e richieste di accesso al computer.
 - **Drive, Documenti e Wiki:** libreria Markdown del team con cronologia delle versioni e **Chiedi sulla selezione** (vedi [Drive e file](/it/areas/drive)).
-- **Progetti e Attività condivise:** repository GitHub raggruppati per sistema e attività 1:1 con i colleghi.
+- **Progetti e Compiti condivisi:** repository GitHub raggruppati per sistema e attività 1:1 con i colleghi.
 - **Calendario di automazione:** trigger programmati, Loop, promemoria e attività personali.
-- **Le mie attività, Persone e Note:** aree personali private per persona e per team.
-- **Plugin e Connettori:** attiva o disattiva le aree personali, installa il bridge **WhatsApp** su richiesta e abilita i plugin di codice. **Connettori** si apre come pagina nell'area principale, come **Plugin**, con **Gestisci connessioni** in alto; il dettaglio di ciascun connettore si apre al posto dell'elenco con il percorso **← Connettori**. È qui che assegni i connettori del team Bot per Bot.
+- **I miei compiti, Persone e Note:** aree personali private per persona e per team.
+- **[Catalogo](#catalogo):** connettori, plugin, app per dispositivi e Marketplace in un solo posto.
 
 ## Schede dello spazio di lavoro (**Nuova scheda**)
 
 Accanto a qualsiasi conversazione puoi aprire schede integrate:
 
-- **Progetti** — panoramica e attività del progetto attivo.
-- **Browser** — schede web integrate con **annotazioni fissate** direttamente sulla pagina e supporto alle estensioni.
+- **Progetti** — panoramica e lavori del progetto attivo.
+- **Browser** — schede web integrate con **annotazioni fissate** direttamente sulla pagina e supporto alle estensioni (vedi [Browser integrato](#browser-integrato)).
 - **File** — file dei Bot e archiviazione con Cestino (fino a 100 eliminazioni definitive per richiesta).
 - **Terminale locale** — PTY eseguito sul tuo computer.
 - **Terminale IA** — terminale sul computer in cui gira la conversazione attiva.
@@ -33,6 +54,46 @@ Accanto a qualsiasi conversazione puoi aprire schede integrate:
 - **Schermate** (`/tela` / `/screen`) — serie di schermate cliccabili e prototipi.
 - **Monitoraggio** — controlli di disponibilità e stato dai fornitori collegati (Better Stack, Grafana, ecc.).
 - **Desktop** — osserva o fai clic su **Prendi il controllo** sullo schermo di un computer o Box collegato mentre un Bot ci lavora.
+
+## Browser integrato
+
+- **Suono:** le schede aperte dai Bot partono senza audio. Le tue partono con l'audio. Usa il pulsante dell'altoparlante, oppure **Disattiva audio della scheda** e **Riattiva audio della scheda** nel menu della scheda. La scelta vale solo per quella scheda, finché non la chiudi.
+- **Le schede dei Bot si chiudono da sole** dopo **15 minuti** senza uso. La scheda che stai guardando, una scheda che ti aspetta (per esempio per un accesso) e le tue schede non vengono mai chiuse.
+- **Pubblicità:** le schede dei Bot saltano un breve elenco di siti di annunci e tracciamento. I siti che visiti tu non cambiano.
+- **Nessuna interruzione:** se un Bot vuole mostrarti una pagina mentre sei altrove nell'app, la pagina aspetta nella conversazione di quel Bot.
+
+## Simulatore mobile
+
+Guarda il simulatore iPhone o Android accanto alla conversazione mentre un Bot lavora alla tua app. In una conversazione di un progetto che si trova su questo computer, apri il menu del progetto e scegli **Simulatore mobile**.
+
+- **iPhone:** serve un Mac con Xcode. Per toccare lo schermo dell'iPhone, fai clic su **Apri in Simulator**.
+- **Android:** serve Android Studio.
+- È attivo per impostazione predefinita. Per toglierlo dal menu, disattivalo in **Impostazioni → Aspetto**.
+
+## Analizzare un'immagine
+
+Chiedi a un'IA di descrivere o leggere un'immagine e usa la risposta nel tuo messaggio.
+
+1. Nel menu della casella del messaggio, scegli **Analizzare un'immagine**.
+2. Scegli un'immagine PNG, JPEG o WebP fino a **25 MB**.
+3. Scegli il fornitore e il modello e scrivi cosa vuoi sapere.
+4. Fai clic su **Invia per analisi**, controlla il testo e fai clic su **Aggiungi alla bozza**.
+
+- Serve un fornitore con un modello per immagini collegato in **Impostazioni → AI per Bot**. L'immagine viene inviata a quel fornitore, che potrebbe addebitarti il costo.
+- **Riduci le immagini grandi** porta l'immagine entro 1568 px e 5 MB. Disattivalo per inviare uno screenshot lungo nelle dimensioni originali, fino a 5 MB.
+
+## Catalogo
+
+**Catalogo**, nella barra laterale, riunisce le schede **Connettori**, **Plugin**, **App per dispositivi** e **Marketplace**. Per aprire **Impostazioni**, fai clic sulla tua immagine in fondo alla barra laterale o usa **⌘,** su Mac e **Ctrl+,** su Windows e Linux.
+
+## Aggiungere un artefatto ai preferiti
+
+Usa la stella sulla scheda di un artefatto, oppure **Aggiungi ai preferiti** nel menu della scheda, per tenere quel pannello a portata di mano. Il preferito salva l'artefatto insieme alla conversazione che lo mostra.
+
+- Facendo clic sul preferito, anche dopo aver chiuso e riaperto l'app, Mexerica apre quella conversazione con l'artefatto accanto, nella versione più recente.
+- Se l'artefatto non può essere caricato, un avviso ti dice cosa fare.
+- Le anteprime dei file non possono essere aggiunte ai preferiti.
+- Un preferito salvato in una versione precedente dell'app potrebbe non sapere da quale conversazione proviene. Apri la conversazione, mostra l'artefatto e fai di nuovo clic sul preferito, oppure usa **Rimuovi dai preferiti**.
 
 ## Mappe in chat
 
@@ -56,12 +117,76 @@ Per disattivarla, vai in **Impostazioni → Aspetto → Documenti** e disattiva 
 
 Stai condividendo lo schermo o registrando? Attiva la **Modalità trasmissione**: nasconde email, indirizzi IP, chiavi, token e importi in denaro sullo schermo.
 
-- Attivala in **Impostazioni → Privacy**, nel menu **Vista**, dalla palette dei comandi (**Cmd/Ctrl+K**) o con **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows e Linux). Quando è attiva compare un badge **Modalità trasmissione attiva** nell'angolo della finestra.
+- Attivala in **Impostazioni → Privacy e sicurezza → Privacy**, nel menu **Vista**, dalla palette dei comandi (**Cmd/Ctrl+K**) o con **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows e Linux). Quando è attiva compare un badge **Modalità trasmissione attiva** nell'angolo della finestra.
 - Parte disattivata e viene salvata su questo computer.
 
 <Warning>
   La modalità trasmissione è **solo visiva**. Non cambia il testo che copi, digiti o invii e non sostituisce la protezione lato server. Inoltre non copre il terminale, le pagine aperte nel browser integrato o blocchi molto grandi. Chiudi tutto ciò che è sensibile prima di condividere.
 </Warning>
+
+## Annullare una risposta del Bot
+
+Quando un Bot eseguito su questo computer modifica file durante una risposta, una riga mostra **Modifiche · N file**, quanti file sono stati creati, modificati ed eliminati e il pulsante **Annulla**, bloccato mentre un Bot lavora.
+
+- **Annulla** apre una pagina al posto della conversazione. La conversazione resta invariata; solo i file tornano allo stato precedente alla risposta, comprese le modifiche che hai salvato tu nella cartella durante quel tempo.
+- I file ripristinabili sono tutti selezionati. Per quelli che **restano invariati** viene indicato il motivo, per esempio «Modificato in una risposta successiva. Annulla prima quella.» o «Troppo grande da conservare (oltre 5 MB).»
+- I file creati dalla risposta vanno nel Cestino. Su un sistema senza Cestino restano dove sono.
+- Prima di scrivere e prima di spostare nel Cestino, Mexerica rilegge ogni file. Se non è più come lo aveva lasciato la risposta, resta invariato.
+- Al termine, la pagina indica quanti file sono stati ripristinati e quanti spostati nel Cestino. La riga mostra **Annullato** e il tuo prossimo messaggio informa il Bot del ripristino con una frase fissa senza nomi di file.
+- Se almeno due risposte hanno modificato file, **Modifiche in questa conversazione · N file** sopra la casella del messaggio apre la stessa pagina per l'intera conversazione.
+
+Limiti:
+
+- La riga appare solo sulla risposta che il server ha segnato come responsabile delle modifiche. Una risposta precedente alla funzione, interrotta o salvata da un vecchio server mostra solo il link **Modifiche in questa conversazione**. Con un vecchio server l'app non conserva nuove versioni dei file.
+- Se la riga non appare subito, per esempio dopo aver lasciato e riaperto la conversazione, appare al suo aggiornamento. Le modifiche restano sulla pagina della conversazione.
+- I file che di solito contengono password o chiavi (`.env`, `.pem`, `.key`, `id_rsa` e `.npmrc`) non vengono mai conservati e restano invariati.
+- In una cartella molto grande, con oltre 50.000 elementi, i file creati dalla risposta possono restare al loro posto invece di andare nel Cestino, per evitare eliminazioni accidentali.
+- Le versioni restano solo su questo computer per 7 giorni. Le risposte che modificano moltissimi file non vengono conservate. I Bot nel cloud non sono inclusi e le app per telefono non mostrano ancora questa funzione.
+- In **Impostazioni → Privacy e sicurezza → Sicurezza → Versioni dei file**, disattiva **Conserva le versioni dei file a ogni risposta del Bot**, attivo per impostazione predefinita, oppure cancella tutte le versioni con **Cancella versioni**.
+
+## Uso delle risorse dei Bot
+
+Apri **Risorse usate dai Bot** vicino al fondo della barra laterale per vedere processore e memoria usati dai lavori attivi che Mexerica esegue direttamente su questo computer.
+
+- Cerca per nome del lavoro o del Bot e seleziona una colonna per ordinare dal consumo più alto. Il processore richiede due rilevazioni. Puoi selezionare fino a 50 lavori alla volta.
+- La prima versione non mostra i lavori avviati da programmi installati separatamente o su altri computer, anche dello stesso team, e non interviene mai su di essi.
+- Appare sui server compatibili e l'amministratore del server può disattivarla. Le misurazioni restano su questo computer.
+
+## Riepilogo del team nelle Statistiche
+
+In cima alle **Statistiche**, **Riepilogo delle conversazioni con i Bot** dice in una o due frasi quante domande ti aspettano e quanti lavori sono stati conclusi negli ultimi 7 giorni.
+
+- Il conteggio lo fa il server, senza IA, usando solo le conversazioni che puoi aprire.
+- Le domande sono solo quelle nelle tue conversazioni. Il numero può essere più basso che nella **Posta in arrivo**, che mostra anche approvazioni e altre richieste.
+- Un numero che non è stato possibile leggere viene omesso invece di apparire come zero.
+
+## Notifiche sul computer
+
+Il computer ti avvisa quando un Bot finisce, fallisce o ti sta aspettando, e quando qualcuno ti menziona. Se la finestra che stai usando mostra già quella conversazione, non c'è notifica.
+
+**Un clic su una notifica** apre il punto esatto: il messaggio con la menzione, la scheda in attesa di approvazione nella **Posta in arrivo** o l'ultima risposta del lavoro.
+
+- Funziona solo con lo stesso account e team aperti, e con una finestra dell'app aperta. Il clic non cambia mai account né team.
+- Se la richiesta ha già avuto risposta o è scaduta, l'app te lo dice.
+- Se fai clic su più notifiche, vale l'ultima.
+
+## Suggerimenti durante l’attesa
+
+Quando una risposta richiede più di **10 secondi**, una breve riga può insegnarti qualcosa sull'app. C'è un suggerimento per risposta. **Chiudi suggerimento** fa sì che quel suggerimento non torni più su questo computer. Per disattivarli tutti, usa **Impostazioni → Aspetto → Suggerimenti durante l’attesa**.
+
+## Se l'app si chiude o un pannello non funziona
+
+- **Quando la riapri:** l'app torna alla stessa conversazione in ogni riquadro e al lavoro che era aperto. I messaggi già inviati non vengono inviati di nuovo. Un messaggio scritto offline viene inviato quando torna la connessione.
+- **Se un pannello non si apre:** solo quel pannello mostra **Impossibile mostrare questo pannello.** Il resto della finestra continua a funzionare. Usa **Riprova** o **Ricarica**.
+
+## Non disturbare
+
+Sospendi gli avvisi per un po', per esempio durante una riunione. Vai in **Impostazioni → Aspetto → Avvisi e focus**, fai clic su **Sospendi avvisi** e scegli **1 ora**, **2 ore**, fino alle 8 del mattino o **Finché non lo disattivo**.
+
+- Gli avvisi tornano da soli all'ora indicata. Per riattivarli prima, fai clic su **Riattiva subito gli avvisi**.
+- Ricevi comunque un avviso quando un Bot ha bisogno della tua risposta o approvazione, e per la sicurezza del tuo account.
+- Non si perde nulla: tutto resta nella **Posta in arrivo** e nelle conversazioni. Gli avvisi trattenuti non vengono inviati di nuovo.
+- La pausa segue il tuo account: vale per tutti i tuoi team, computer e telefoni.
 
 ## GitHub e pannelli operativi
 
@@ -71,8 +196,19 @@ Insieme a Kubernetes, Grafana, Linear, GitLab e database, Desktop mostra alberi 
 
 - **Voce e Mamute:** dettatura, voce **Live**, Berga a voce e trascrizione di media in [Voce e Mamute](/it/apps/voice).
 - **Skyberga (macOS):** barra flottante e indicatori Punta e chiedi in [Skyberga](/it/apps/skyberga).
-- **Impostazioni:**
-  - **Team:** **Generali**, **Computer**, **Membri**, **Fatturazione**, **Istruzioni**, **Skills**, **Memorie**, **Webhook**, **Archiviati** e **Registro audit**.
-  - **Le mie preferenze:** **Istruzioni personali**, **Voce** e **Sincronizza la configurazione**.
-  - **Account:** **Profilo**, **Dispositivi collegati**, **Autenticazione** e **Vault**.
-  - **Questo computer:** **Aspetto** (stile Mexerica/Classico, tema Sistema/Chiaro/Scuro, lingua), **Aggiornamenti**, **Esecuzione locale** e **Privacy** (report di arresto e utilizzo — DISATTIVATI per impostazione predefinita — e **Modalità trasmissione**).
+- **Scorciatoie:** vedi l'elenco completo in [Scorciatoie da tastiera](/it/apps/shortcuts).
+
+### Cosa c'è in Impostazioni
+
+Alcune voci compaiono solo quando il tuo server offre la funzione o quando gestisci il team. Ogni voce è spiegata in [Impostazioni](/it/apps/settings).
+
+- **Tu:** **Profilo**, **Aspetto**, **Memorie e istruzioni**, **Sincronizza la mia configurazione** e **File e archiviazione**.
+- **Squadra:** **Generale**, **Membri**, **Progetti**, **Fatturazione**, **Skills**, **Archiviato** e **Registro di controllo**.
+- **Bot:** **Impostazioni Bot**.
+- **IA e voce:** **AI per Bot**, **Voce**, **Ricerca web** e **Creazione di immagini**.
+- **Computer:** **Questo computer**, **App per dispositivi**, **Skyberga** e **Computer e IA**.
+- **Connessioni:** **Webhooks**.
+- **Privacy e sicurezza:** **Sicurezza**, **Dispositivi su cui è stato effettuato l'accesso**, **App collegate**, **Volta**, **Privacy**, **Approvazione delle azioni**, **Approvazioni automatiche** e il [controllo degli ordini nascosti](/it/security/hidden-order-check).
+- **Aggiornamenti**, **Aiuto** e, per chi gestisce il server, **Amministrazione del server**.
+
+In **Aspetto** ci sono il tema, la lingua, **Formato dell’ora**, **Avvisi e focus**, **Documenti**, **Suggerimenti durante l’attesa** e **Invio va a capo**. In **Privacy** ci sono i report di arresto e utilizzo (disattivati per impostazione predefinita) e la **Modalità trasmissione**.

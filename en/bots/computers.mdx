@@ -1,0 +1,174 @@
+---
+title: "Computers for your Bots"
+sidebarTitle: "Computers"
+description: "Connect another computer, see what Bots do on it, choose who can use it and change each of its settings."
+---
+
+Every Bot works on a **computer**: that is where files live and commands run. This page shows how to connect and look after your computers in the Desktop app.
+
+- To rent a computer in the cloud, see [Rented computers](/en/bots/rented-computers).
+- To choose the AI that runs on the computer, see [Engines & computers](/en/bots/runtimes).
+
+## Connect another computer
+
+This works for Mac, Windows and Linux.
+
+<Steps>
+  <Step title="Install the app">
+    On the other computer, download **Mexerica Desktop** from [mexerica.app/download](https://mexerica.app/download).
+  </Step>
+  <Step title="Sign in with the same account">
+    Use the same Google, Apple or email. The computer joins your teams on its own.
+  </Step>
+  <Step title="Check">
+    Open **Settings → Computers & AI**. The other computer shows in the list. A Bot can now run on it.
+  </Step>
+</Steps>
+
+A computer of yours only works while it is on and Mexerica is open.
+
+### Phone
+
+Install the app on your iPhone, iPad or Android and sign in with the same account. The phone follows, answers and approves work. Bots do not run on phones.
+
+### Linux server or VPS
+
+Connect the server from Desktop, over SSH or with a command. See [Connect a server or VPS](/en/bots/connect-server).
+
+Other ways to keep Bots working while your computer is off:
+
+- install Mexerica Desktop on a second computer that stays on; or
+- use a [rented computer](/en/bots/rented-computers), if your server offers it; or
+- if you know how to build programs, use the `agent` command of the [command line (CLI)](/en/apps/cli).
+
+## Where the settings are
+
+- **Settings → This computer:** this computer's name, what Bots did on it, credentials for integrations, and moving conversations with their files.
+- **Settings → Computers & AI:** every computer in the team you can use, the AIs on each one, and AI usage.
+- **Each computer's ⋯ menu → Settings…:** that computer's own settings. Only people who manage the computer see it. If the computer is offline, you see the last settings it reported and cannot change them.
+
+To rename another computer, use **Rename** in its **⋯** menu.
+
+## What the Bot may do without asking
+
+In **Settings…**, the part **What the bot may do on this computer without asking** has three switches:
+
+- **See the screen**
+- **Open and use apps**
+- **Use the terminal**
+
+They start on in a new install on your own computer, and off on a team computer. On the computer itself, the **How free your bots are here** card has three more choices. See each one in [Security and permissions](/en/security/overview#computer-access).
+
+When a Bot is using the computer, click **Stop bots** to stop all of them there. They only come back when you click **Resume**.
+
+## Share a computer with your team
+
+<Steps>
+  <Step title="Open access">
+    In **Settings → Computers & AI**, open the computer's **⋯** menu and choose **Manage access…**.
+  </Step>
+  <Step title="Choose who can use it">
+    Allow the whole team, including people who join later, or only some people.
+  </Step>
+  <Step title="Choose who manages it">
+    Managers can also add AIs, rename the computer and let others use it. Only the owner chooses managers.
+  </Step>
+</Steps>
+
+<Warning>
+  Anyone who can use the computer can have Bots read what is on it. [Vault](/en/areas/vault) items shared with that computer are also within their reach.
+</Warning>
+
+## Start on its own and update
+
+- **Open Mexerica at login:** the app opens when you sign in to the computer, so Bots come back after a restart. Shown only on the computer itself.
+- **Install updates automatically:** updates Mexerica on that computer when nothing is running on it.
+
+## Keep the computer from freezing
+
+- **Protect against low memory** (on by default):
+  - above 80% memory, it stops idle AIs. They come back on the next message;
+  - above 90%, it stops the processes they started;
+  - above 95%, it restarts all AIs and interrupts replies in progress.
+- **Also stop all Docker containers above 90%:** optional. It includes containers you started yourself.
+- **Hold new conversations when memory is high** (on by default, at 90%): above the limit, nothing new starts. What is already running goes on. Pick from 70% to 95% in **Memory limit**.
+
+When a message is held, choose **Wait and send** or **Pick another machine**. If you wait, it goes out by itself once memory frees up.
+
+If the disk is filling up, the computer may show a notice with **Clear caches**. It deletes package and build caches, such as Go, pnpm, pip and Docker. Work files, sign-ins, and Docker images and volumes stay. The next installs take longer.
+
+## Keep your Mac awake
+
+Mac only, under **Prevent Mac auto-sleep**:
+
+- **Off** (default)
+- **While local jobs are running**
+- **While signed in to Mexerica**
+
+With the last two, you can also turn on **Only while connected to power** and **Keep the screen on**. The app must stay open. Closing the lid or choosing Sleep still puts the Mac to sleep.
+
+## Terminal and ports
+
+These settings show only on the computer itself:
+
+- **Open terminal links in the conversation** (Mac and Linux, on by default): a page opened by a command shows as a tab in the conversation's browser. A change applies to the next terminals you open.
+- **Use the AI key from your terminal:** off until you say yes. See [how it works](/en/bots/runtimes#use-the-ai-key-from-your-terminal).
+- **Workspace folder:** opens the folder where Mexerica keeps the Bots' work.
+- **Local ports:** shows which programs are waiting for connections on this computer. The list refreshes every 10 seconds. For the processes that allow it, use **Pause** or **Stop process**.
+
+## Credentials for integrations
+
+Let a Bot use an outside service without handing it the key. It works only on Desktop, on a computer you own.
+
+<Steps>
+  <Step title="Add the credential">
+    In **Settings → This computer**, on the **Credentials for integrations** card, click **Add credential**.
+  </Step>
+  <Step title="Fill it in">
+    - **Name:** capital letters, digits and `_`, such as `BILLING_API`.
+    - **Key:** the service's key. It is never shown again.
+    - **Address:** a single `https://` address. Only it receives the key.
+    - **Path:** only paths that start with this one are allowed.
+    - **Allowed methods:** for example, GET to read and POST to send.
+    - **How the key is sent:** as the service's documentation says.
+  </Step>
+  <Step title="Ask the Bot">
+    Say the credential's name in the chat. The Bot asks for the call and Mexerica uses the key for it.
+  </Step>
+</Steps>
+
+- Use **Replace key** or **Remove** any time. It applies to the next call.
+- If the service's answer carries the key in a form Mexerica recognizes, the answer is refused. Forms it does not recognize are not covered.
+- Credentials belong to the account and server you are signed in to. If you switch, add them again.
+- The record keeps only the name, method, result and size of each call.
+- It does not work with programs that only read a key from a file or an environment variable.
+
+The [Vault](/en/areas/vault) is a different thing and does not feed this card.
+
+## Move a conversation with its files
+
+When you move a conversation **without a project** to another computer, its files can go along. Desktop shows how many files go and their size before you confirm.
+
+- **Move with files:** up to **500 files** and **200 MB**, with up to **25 MB** each.
+- **Move without files:** shown when something is over the limit, the other computer needs an app update, or the setting is off.
+
+The files finish moving in the background. If some do not arrive, a message says so and may offer **Try again**. The conversation does not move back on its own.
+
+To never bring files, turn off **Bring the conversation's files when moving** in **Settings → This computer**. It is on by default. A conversation in a project brings its project folder, as always.
+
+## See the screen
+
+In the **⋯** menu, choose **Open desktop** when it is there. Click **Take over** to use the computer yourself. A Mac may ask once to accept network connections.
+
+## See AI usage
+
+In **Settings → Computers & AI**, the **AI usage** part shows what the team's AIs read and wrote.
+
+- Group by model, member, AI, computer, Bot, job, trigger, source or outcome.
+- Compare with the previous period and filter as you like.
+- Cost is an estimate at list prices, not a charge. Models with no known price are left out.
+- The [unusual use notice](/en/bots/unusual-use) switch is there too.
+
+## Remove a computer
+
+In the **⋯** menu, choose **Remove computer**. Jobs on it stop, but the history stays. Opening Mexerica on that computer again puts it back in the list. If it was lost or stolen, also end its session in **Settings → Signed-in devices**.

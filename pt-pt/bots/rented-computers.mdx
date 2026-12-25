@@ -1,0 +1,84 @@
+---
+title: "Computadores alugados (Box)"
+sidebarTitle: "Computadores alugados"
+description: "Crie um computador Linux na cloud para os seus Bots, escolha quem o usa, ponha-no em pausa, retome-o e controle os gastos."
+---
+
+Uma **Box** é um computador Linux na cloud, com o seu próprio ecrã. Os Bots continuam a trabalhar nela com o seu portátil fechado. Vem com o Claude Code, o Codex, o OpenCode e outras IAs.
+
+<Note>
+  Só a vê quando o servidor a oferece. Pode ser um computador alugado à Mexerica ou um computador na conta **instabox** da sua equipa. Os planos da Mexerica ainda não estão à venda.
+</Note>
+
+## Criar uma Box
+
+Só um administrador da equipa pode criar uma.
+
+<Steps>
+  <Step title="Abra Adicionar computador">
+    Na Área de trabalho, vá a **Definições → Computadores e IA** e clique em **Adicionar computador**.
+  </Step>
+  <Step title="Escolha o tipo">
+    Escolha **Alugar um computador do Mexerica** ou **Computador na sua conta do instabox**. Veja só o que o seu servidor oferece. Na segunda opção, ligue primeiro a conta instabox da equipa, que lhe cobra diretamente.
+  </Step>
+  <Step title="Preencha">
+    Dê-lhe um **Nome**, escolha um **Tamanho** e, em **Quem pode usar**, escolha **Privado**, **Todos** ou **Pessoas específicas**.
+  </Step>
+  <Step title="Crie-a e inicie sessão numa IA">
+    Clique em **Criar computador**. Costuma demorar 10 a 30 segundos. Depois escolha uma IA e inicie sessão na sua conta dessa IA.
+  </Step>
+</Steps>
+
+Todas as pessoas com quem uma Box está partilhada podem abrir o ecrã dela, não só quem a gere.
+
+## Pausar e retomar
+
+- **Pausar:** no menu **⋯** da Box. Deixa de contar para o limite de vCPU do plano.
+- **Retomar:** no mesmo menu. Uma mensagem para um Bot que corra nela também acorda a Box.
+- **Enquanto acorda:** o cartão mostra **Retomando…** e, se demorar muito, **Está a demorar mais do que o normal…**. Passados 2 minutos, aparece **Tentar de novo**. As suas mensagens esperam por ordem. Tentar de novo não liga a Box duas vezes.
+
+Estes passos só aparecem na Área de trabalho.
+
+### Pausa automática
+
+Aplica-se aos computadores na conta instabox da equipa, que cobra à hora. Uma Box que ninguém usa durante 15 minutos entra em pausa sozinha.
+
+Para mudar isto, abra **⋯ → Definições…** e use **Pausar quando ninguém o usa**: 5, 15, 30 ou 60 minutos, ou **Nunca, manter ligado**. Só quem gere a Box o pode mudar.
+
+- **O que a mantém ligada:** um trabalho a correr, um terminal aberto, alguém a usar um site ou SSH nela, ou um programa em segundo plano.
+- **O que não a mantém ligada:** uma pergunta a que ninguém respondeu.
+- **Se a Box aloja um site com visitantes:** escolha **Nunca**. Um site não abre com a Box em pausa. Ligada o mês inteiro, são cerca de 730 horas cobradas pela instabox.
+- **Uma Box criada antes desta regra:** um aviso mostra a data em que a pausa passa a aplicar-se.
+
+## O que um Bot pode fazer com uma Box
+
+Peça no chat. O Bot pode ligar, parar, criar, redimensionar, guardar uma cópia dos discos (snapshot), voltar a uma cópia ou apagar.
+
+- **Pergunta-lhe sempre primeiro, mesmo com Acesso total:** apagar a Box, apagar uma cópia e voltar a uma cópia. Só o dono pode fazer isto, e não é possível anular.
+- **Redimensionar** desliga primeiro a Box. O que estava a correr para.
+- **Criar e redimensionar** seguem os limites da conta da equipa. Acima deles, o Bot pergunta. Na conta instabox da própria equipa, pergunta sempre.
+- Só funciona numa conversa que você começou e em que está. Em automações, o Bot nunca cria nem apaga Boxes.
+
+## Contas de computadores
+
+Uma equipa pode ligar as suas próprias contas em fornecedores de computadores e definir limites. A página está em **Conectores → Contas de computadores** na Área de trabalho, e só aparece quando o servidor oferece um fornecedor. Hoje, nenhum vem ligado por predefinição.
+
+Só um administrador liga, altera ou remove uma conta. Os limites são:
+
+- quantos ficam **Ligadas em simultâneo**;
+- **Computadores novos por dia**, contados em UTC, incluindo os já apagados;
+- **Desliga após (horas)**;
+- **Tamanhos permitidos** (vazio permite qualquer um);
+- **Dólares por dia (opcional)**, quando o fornecedor informa os gastos.
+
+Dentro dos limites, o Bot cria sem perguntar. Acima deles, ou sem conta, pede confirmação. Se não houver ninguém para responder, não cria. Uma conta que ainda tenha computadores não pode ser removida.
+
+## Plano e vCPU
+
+Em **Definições → Cobrança**, veja quantos vCPUs os seus computadores ligados usam. Os que estão em pausa não contam. Quando o limite é atingido, os ligados continuam, mas não pode ligar um que não caiba. Ponha um em pausa ou mude de plano. Só os administradores mudam o plano, em **Gerir cobrança**.
+
+## Eliminar
+
+No menu **⋯**, escolha **Eliminar computador**. Isto apaga os ficheiros e os inícios de sessão nas IAs, e não é possível anular. O histórico dos trabalhos fica na Mexerica. Se a app disser que não foi possível parar a máquina na instabox, verifique a sua conta instabox, porque pode ainda estar a ser cobrada.
+
+A Box também sai do seu [Cofre](/pt-pt/areas/vault).

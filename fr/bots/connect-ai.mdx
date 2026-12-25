@@ -1,0 +1,89 @@
+---
+title: "Connecter votre IA"
+sidebarTitle: "Connecter votre IA"
+description: "Choisissez l’IA utilisée par vos Bots dans Mexerica Desktop : l’IA de Mexerica, un abonnement que vous avez déjà, comme Claude ou ChatGPT, ou un compte d’IA payé à l’usage avec une clé d’API."
+---
+
+Chaque Bot a besoin d’une IA pour comprendre et répondre. Sur Desktop, tout se règle sur un seul écran : **Paramètres** > **IA et voix** > **IA des Bots**. Il comporte trois parties :
+
+- **Ce qu’utilisent vos Bots :** l’IA que vos Bots utilisent en ce moment sur cet ordinateur.
+- **Utiliser un compte d’IA payé à l’usage (API) :** facultatif, pour utiliser un fournisseur avec une clé d’API.
+- **Utiliser un abonnement d’IA que vous avez déjà :** facultatif, pour utiliser les programmes d’IA installés sur cet ordinateur, comme Claude Code ou Codex.
+
+<Note>
+  Sur un nouveau compte sans IA connectée, l’écran **Bots** vide de Desktop affiche un guide en trois étapes : **Connectez votre IA**, connecter cet ordinateur et **Créez votre premier Bot**. Si vous cliquez sur **Nouveau Bot** avant d’avoir connecté une IA, Desktop ouvre **Connectez votre IA** puis crée le Bot tout seul dès que l’IA est prête. OpenCode sans clé d’API ne compte pas comme une IA connectée.
+</Note>
+
+## Ce qu’utilisent vos Bots
+
+Quand le serveur propose l’IA de Mexerica, elle vient avec l’application et votre compte : rien à installer, aucune clé à coller. Si elle n’est pas encore activée, cliquez sur **Activer l’IA de Mexerica**. Si elle ne répond pas, utilisez **Réessayer**.
+
+## Utiliser un abonnement d’IA que vous avez déjà
+
+Si vous payez déjà un abonnement mensuel, comme ChatGPT ou Claude, le programme correspondant installé sur cet ordinateur permet à vos Bots de s’en servir, sans frais supplémentaires de la part de Mexerica. La liste **Abonnements** montre les programmes détectés : Claude Code, Codex, Grok Build, Antigravity, OpenCode, DeepSeek Harness, Hermes Agent, Pi, Cursor, CodeBuddy et MiniMax Code. Sous Windows, Cursor, CodeBuddy et MiniMax Code ne sont pas disponibles. Cliquez sur **Se connecter** à côté du programme et suivez la procédure qui s’ouvre. Pour un programme déjà connecté, utilisez **Gérer**.
+
+Sous la liste, l’option **Tenir ces programmes à jour tout seul** est activée par défaut. Si une mise à jour échoue, l’application affiche un avis avec **Réessayer**.
+
+Voir les moteurs disponibles dans [Moteurs et ordinateurs](/fr/bots/runtimes).
+
+## Utiliser un compte d’IA payé à l’usage
+
+Avec un compte payé à l’usage, vous réglez directement au service d’IA ce que vos Bots consomment, et il vous faut une clé d’accès fournie par ce service.
+
+<Steps>
+  <Step title="Ouvrez vos connexions">
+    Dans **Paramètres** > **IA et voix** > **IA des Bots**, dans la partie **Utiliser un compte d’IA payé à l’usage (API)**, cliquez sur **Ajouter un compte payé à l’usage**. La liste **Vos connexions** montre les IA déjà connectées. Cliquez sur **Ajouter une connexion**.
+  </Step>
+
+  <Step title="Choisissez le fournisseur">
+    Utilisez **Rechercher des fournisseurs d’IA** ou choisissez une carte sous **Forfaits de code** ou **Clés d’accès**, comme Maritaca AI, Fireworks, Kimi, GLM, OpenRouter, Anthropic, OpenAI ou Google Gemini. Pour une IA absente de la liste, choisissez **Autre IA compatible** sous **Votre propre adresse** et saisissez l’**Adresse** de l’API telle qu’elle figure dans la documentation de l’IA.
+  </Step>
+
+  <Step title="Collez et testez la clé">
+    Sur la page du fournisseur, collez la clé dans **Clé d’accès**. Si vous n’en avez pas encore, cliquez sur **Où obtenir la clé ?** pour ouvrir la page des clés du fournisseur. Utilisez ensuite **Récupérer les modèles** ou **Tester la clé**. Quand la clé fonctionne, vous voyez **Clé acceptée**.
+  </Step>
+
+  <Step title="Connectez">
+    Cliquez sur **Connecter**. La connexion apparaît dans **Vos connexions**. Pour revenir à la liste depuis n’importe quelle page, utilisez **Connectez votre IA** dans le fil de navigation en haut.
+  </Step>
+</Steps>
+
+Choisissez ensuite cette IA pour un Bot sous **Où il tourne**, dans les réglages du Bot.
+
+Vous pouvez avoir plusieurs connexions pour un même fournisseur, par exemple avec des clés différentes. Quand une connexion est épuisée, hors ligne ou en échec, la conversation passe à la suivante dans **Vos connexions**, selon un ordre valable pour toute l’équipe. Utilisez les flèches pour changer l’ordre, et **Retirer de l’ordre** ou **Ajouter à l’ordre** pour choisir les connexions qui en font partie.
+
+La clé est conservée uniquement sur cet ordinateur, dans le stockage protégé du système. Sous Linux, ces connexions demandent un système récent (glibc 2.36 ou plus).
+
+## Remplacer ou retirer une clé
+
+Cliquez sur une connexion dans **Vos connexions** pour ouvrir sa page, qui liste les **Bots qui l’utilisent**.
+
+- **Renommer :** change le nom de la connexion.
+- **Remplacer la clé :** collez une nouvelle clé. Les Bots qui utilisent la connexion passent à la nouvelle clé dès l’enregistrement.
+- **Modèles :** quand le serveur le permet, choisissez les modèles de la connexion que vos Bots voient, filtrez par **Type** ou activez **Afficher automatiquement les nouveaux modèles**. **Masquer :batch** et **Masquer :free et :tee** sont activés par défaut.
+- **Retirer :** supprime la connexion et sa clé de cet ordinateur. Si des Bots utilisent cette IA, l’application les liste, car il leur faudra une autre IA.
+
+## Ce que permet cette connexion
+
+Sur la page d’une connexion, **Ce que permet cette connexion** indique si elle est connectée, si un modèle est disponible et si les outils fonctionnent. **Tester les outils** est facultatif : il envoie une vraie requête, que le fournisseur peut facturer.
+
+Pour une connexion Google, **Usage professionnel avec Google** sert à déclarer que le projet a une facturation active. Sans cette déclaration, la connexion continue de fonctionner comme aujourd’hui.
+
+## Résumés automatiques des conversations
+
+Dans les longues conversations, les IA compatibles résument le début après une réponse, sans supprimer de messages. La conversation reste ainsi dans la limite d’espace du modèle.
+
+- La fonction est activée au départ, avec une limite de 300 000 tokens. Vous pouvez choisir entre 80 000 et 1 million, et **Rétablir par défaut** revient à la valeur d’origine.
+- Le réglage vaut pour toute l’équipe, et seul un administrateur le modifie.
+- Pour ouvrir ce réglage depuis la conversation, tapez `/auto-compact`.
+- Les modèles qui ont moins d’espace suivent leur propre limite.
+
+## Dire à Berga quelle IA choisir
+
+Dans **IA des Bots**, sous **Guide pour choisir une IA**, cliquez sur **Ouvrir le guide**. Écrivez avec vos propres mots quelle IA utiliser pour chaque type de travail. Par exemple : une IA moins chère pour les recherches rapides et la plus puissante pour les relectures importantes.
+
+Ce n’est qu’une préférence. Elle n’active jamais un Bot ou un modèle désactivé.
+
+## Quand un modèle est retiré
+
+L’application vous prévient dans la conversation quand le modèle choisi a été ou va être retiré. Choisissez **Utiliser** avec le modèle proposé, ou **Choisir un autre modèle**. S’il a seulement quitté les listes publiques, vous pouvez aussi choisir **Garder ce modèle**. Vos conversations restent telles quelles.

@@ -1,0 +1,78 @@
+---
+title: "Wykrywanie ukrytych poleceń"
+sidebarTitle: "Wykrywanie ukrytych poleceń"
+description: "Sprawdzanie przez AI jest wyłączone, dopóki go nie włączysz, i korzysta z Twoich własnych kluczy."
+---
+
+Strona, e-mail lub połączona usługa może ukrywać polecenie dla Twojego Bota. Mexerica już ich szuka, bezpłatnie i bez wysyłania tekstu nikomu; AI znajduje więcej.
+
+## Bezpłatne sprawdzanie
+
+Mexerica zawsze szuka znanych sztuczek w tym, co czytają Twoje Boty. To nic nie kosztuje, a tekst nie trafia do nikogo. Gdy coś zauważy, odpowiedź pokazuje to ostrzeżenie:
+
+> Coś, co przeczytał Bot, może zawierać ukryte polecenie.
+
+**Zobacz szczegóły** podaje powód:
+
+- Każe Botowi zignorować jego instrukcje lub coś przed Tobą ukryć
+- Próbuje nadać Botowi inną rolę
+- Prosi o hasła, klucze lub prywatne instrukcje Bota
+- Naśladuje wewnętrzne komunikaty aplikacji
+- Zawiera tekst, którego ludzie nie widzą
+- Włączona przez Ciebie AI odczytała to jako polecenie
+
+Bot już przeczytał ten tekst. Sprawdź go, zanim zatwierdzisz coś na jego podstawie. Brak ostrzeżenia nie oznacza, że tekst jest bezpieczny.
+
+- **Na co patrzy:** strony, wyszukiwania i usługi MCP czytane przez Claude Code, usługi MCP czytane przez Codex oraz własne wyszukiwanie w sieci Mexerica. Nie patrzy na własne wyszukiwanie Codex, polecenia w terminalu ani inne silniki.
+- **Co rozpoznaje:** zwroty po portugalsku, angielsku i hiszpańsku, także ukryte, na przykład w base64, z pozamienianymi literami lub zapisane wspak. Bardzo długie teksty nie są czytane w całości.
+- **To tylko ostrzeżenie:** nic nie jest blokowane ani usuwane.
+
+## Szukaj ukrytych poleceń z pomocą AI
+
+Sprawdzanie przez AI jest wyłączone, dopóki go nie włączysz, i korzysta z Twoich własnych kluczy.
+
+To, co czytają Twoje Boty, trafia do Google, a w razie wątpliwości do OpenAI. Najpierw usuwamy hasła i klucze, które rozpoznamy.
+
+### Jak włączyć
+
+<Steps>
+  <Step title="Wykrywanie ukrytych poleceń">
+    - **Desktop:** Ustawienia → Prywatność i bezpieczeństwo → Wykrywanie ukrytych poleceń
+    - **iPhone, iPad, Android:** Obszary → Ustawienia → Bezpieczeństwo → Wykrywanie ukrytych poleceń
+  </Step>
+  <Step title="Na tym ekranie zapisz swoje klucze">
+    - **Google (Gemini):** Sprawdza każdy tekst. Użyj konta z włączonymi płatnościami: w planie bezpłatnym Google może używać tekstu do ulepszania swoich produktów. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Opcjonalne):** Rozstrzyga wątpliwe przypadki. Bez niego Google decyduje sam. Plan ChatGPT nie obejmuje tego klucza. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    To te same klucze co w sekcji Głos: zmiana tutaj zmienia je także tam.
+  </Step>
+  <Step title="Włącz Szukaj ukrytych poleceń z pomocą AI">
+    Liczą się wybór i klucze właściciela Bota, nawet gdy rozmawia z nim ktoś inny.
+  </Step>
+</Steps>
+
+### Gdy znajdzie polecenie
+
+Widzisz ostrzeżenie, a Bot nie działa samodzielnie, dopóki znowu do niego nie napiszesz. Wiadomość z webhooka czeka na Ciebie.
+
+CLI pokazuje ostrzeżenie i powód pod działaniem, które odczytało tekst.
+
+### Co sprawdza
+
+Wyszukiwanie i strony w sieci, research w sieci, połączone usługi MCP, e-mail i inne konta czytane przez Bota oraz to, co dostarcza webhook. Klucz odrzucony lub bez środków pokazuje się na tym samym ekranie. Usunięcie klucza Google wyłącza sprawdzanie.
+
+### Szacowany koszt
+
+Od 0,20 US\$ do 0,60 US\$ miesięcznie za około 900 tekstów; Google i OpenAI obciążają Twoje konta.
+
+### Limity
+
+Do 2 000 tekstów dziennie. Potem, albo gdy AI nie odpowiada, bezpłatne sprawdzanie w Mexerica działa dalej samo.
+
+W naszym teście z 56 ukrytymi poleceniami i 50 zwykłymi tekstami, w całości wymyślonymi, bezpłatne sprawdzanie znalazło 14 poleceń, samo Google 54, a Google z OpenAI wszystkie 56. Żadne z nich nie oznaczyło zwykłego tekstu. Twoje wyniki mogą być inne.
+
+### Jak długo Bot nie działa samodzielnie
+
+Od wersji po 0.179.0 wstrzymanie obejmuje też to, co Bot robi sam, na przykład przez wyzwalacz lub zaplanowane zlecenie. Kończy się, gdy napiszesz do niego w aplikacji lub po **36 godzinach**. Jeśli tekst przeczytało zlecenie pomocnicze, Bot, który je utworzył, też zaczyna pytać.
+
+Pojedynczy webhook zużywa najwyżej jedną czwartą dziennej puli tekstów.

@@ -9,16 +9,16 @@ Mexerica stratifica la sicurezza in modo chiaro così mantieni il controllo dire
 ## Autenticazione, 2FA e Passkey
 
 - **Email OTP:** codice a 6 cifre valido per **10 minuti** (60 s di attesa per reinvio, max 5 tentativi, 10 al giorno per email, 30 all'ora per IP). Vale sia per la registrazione sia per l'accesso.
-- **Google, Apple e OIDC:** le nuove registrazioni con Google sono ammesse per `@gmail.com` / `@googlemail.com`; altri domini accedono prima con email OTP e possono collegare Google in **Impostazioni → Sicurezza**.
-- **Autenticazione a due fattori (2FA TOTP):** app di autenticazione standard a 6 cifre / 30 s + **10 codici di recupero monouso**.
-- **Passkey:** fino a **10 passkey** per account sulle build ufficiali Desktop e iOS. **Richiede prima la 2FA (TOTP) attiva** — le passkey fungono da secondo fattore aggiuntivo, non da accesso senza password autonomo.
-- **Sessioni e dispositivi collegati:** i token scadono dopo **14 giorni di inattività** o **30 giorni assoluti**. Revoca i singoli dispositivi o esci da tutti gli altri in **Dispositivi collegati**.
+- **Google, Apple e OIDC:** le nuove registrazioni con Google sono ammesse per `@gmail.com` / `@googlemail.com`; altri domini accedono prima con email OTP e possono collegare Google in **Impostazioni → Privacy e sicurezza → Sicurezza**.
+- **Autenticazione a due fattori (2FA TOTP):** app di autenticazione standard a 6 cifre / 30 s + **10 codici di recupero monouso**. Vedi [come attivarla](/it/account#attivare-la-verifica-in-due-passaggi).
+- **Passkey:** fino a **10 passkey** per account, solo nell'app **Desktop** ufficiale. Per ora non sono disponibili su iPhone e Android. **Richiede prima la 2FA (TOTP) attiva** — le passkey fungono da secondo fattore aggiuntivo, non da accesso senza password autonomo.
+- **Sessioni e dispositivi collegati:** i token scadono dopo **14 giorni di inattività** o **30 giorni assoluti**. Revoca i singoli dispositivi o esci da tutti gli altri in **Impostazioni → Privacy e sicurezza → Dispositivi su cui è stato effettuato l'accesso**.
 
 ## Ruoli, approvazioni e trigger sicuri
 
-- **Ruoli del team:** **Amministratore** (membri, connettori, webhook, MCP personalizzati, motori), **Editor** (Bot, attività, progetti, skills, memorie, trigger) e **Visualizzatore** (conversazioni e consultazioni in sola lettura).
+- **Ruoli del team:** **Amministratore** (membri, connettori, webhook, MCP personalizzati, motori), **Editore** (Bot, lavori, progetti, skills, memorie, trigger) e **Visualizzatore** (chatta con i Bot ed esegue query in sola lettura). Vedi [cosa può fare ogni ruolo](/it/areas/team#cosa-può-fare-ogni-ruolo).
 - **Accesso ai connettori per Bot:** ogni nuovo Bot parte **senza connessioni esterne**; concedi ogni connettore come **Niente**, **Personalizzato** o **Tutto**.
-- **Modalità approvazione (predefinita) vs Accesso completo:** per impostazione predefinita le azioni sensibili si fermano in attesa del tuo OK in **Posta in arrivo**. Le attività delegate da Berga non ereditano mai l'Accesso completo.
+- **Approvare automaticamente o chiedere prima:** scegli tu se i Bot agiscono da soli o aspettano il tuo OK. I comandi pericolosi, come cancellare un disco o eliminare un database, chiedono sempre. I lavori delegati da Berga non ereditano mai l'Accesso completo. Vedi [Approvazione delle azioni](/it/security/action-approval).
 - **Trigger creati dai Bot:** partono sempre **SPENTI (bozza)** — un Bot non può mai attivare un trigger da solo.
 
 ## Cifratura end-to-end: Vault, Incognito e Note sigillate
@@ -33,10 +33,35 @@ Mexerica stratifica la sicurezza in modo chiaro così mantieni il controllo dire
   - **Note private di progetto («Solo io»):** cifrate con **`A256GCM`** tramite le chiavi del Vault.
 </Accordion>
 
+## Accesso al computer
+
+Ogni computer ha tre interruttori di accesso permanente. Sul tuo computer partono attivi, su un computer del team disattivati:
+
+- **Guarda lo schermo:** il bot può guardare cosa c'è sullo schermo e leggere le finestre. Gli screenshot possono riportare in chat ciò che è sullo schermo.
+- **Apri e usa le app:** il bot può fare clic e scrivere nelle app di questo computer. Può agire a tuo nome in tutto ciò che è aperto.
+- **Usa il terminale:** il bot può eseguire comandi in un terminale di questo computer. Un comando può leggere, modificare o eliminare file.
+
+Ciò che è attivo il bot lo fa da solo, anche quando non ci sei. Ciò che è disattivato mostra una scheda di approvazione nella conversazione e senza la tua risposta non viene eseguito niente. Un sì vale solo per quella conversazione: una conversazione condivisa non eredita l'accesso di un'altra persona. Il Mac controlla di nuovo l'interruttore a ogni azione.
+
+Solo chi gestisce il computer (il proprietario e i gestori indicati) può cambiare questi interruttori:
+
+- **Desktop:** in **Computer**, apri il menu **⋯** del computer e scegli **Impostazioni...**. Gli interruttori sono in **Cosa può fare il bot su questo computer senza chiedere**.
+- **iOS e Android:** nel tuo profilo, apri **Accesso al computer**.
+
+Sul computer stesso, la finestra di Desktop mostra anche la scheda **Quanto sono liberi i tuoi robot qui**, solo a chi può gestire l'accesso. Non compare per un Box:
+
+- **Tieni i bot fuori dai browser:** i bot non leggono né scrivono nei browser di questo computer. I campi di password e carte restano comunque off limits. Disattivato per impostazione predefinita sul tuo computer.
+- **Chiedi prima di ogni app:** i tuoi bot chiedono in chat prima di usare ogni app. Ospiti, bot di altre persone e attività automatiche chiedono sempre. Disattivato per impostazione predefinita sul tuo computer.
+- **Riprendi dal tuo telefono:** dopo una pausa, puoi riprendere i bot di questo computer anche dal telefono. Attivo per impostazione predefinita sul tuo computer.
+
+Mentre tieni lo schermo dal telefono, il bot si mette in pausa. Fermare un turno gli toglie subito l'accesso al computer e disattivare un interruttore chiude ciò che è aperto.
+
 ## Privacy, telemetria ed eliminazione
 
-- **Privacy (`Impostazioni → Privacy`):** **«Invia rapporti sugli arresti anomali e dati sull'utilizzo»**, **DISATTIVATA per impostazione predefinita (opt-in)**, e **Modalità trasmissione**, che nasconde email, indirizzi IP, chiavi, token e importi sullo schermo mentre condividi lo schermo (vedi [Desktop](/it/apps/desktop)).
-- **Esportazione ed eliminazione:** gli amministratori possono esportare i dati del team in ZIP (escluse credenziali, sessioni attive e file); l'eliminazione di team e account segue una finestra di 30 giorni. Vedi l'[informativa sulla privacy](https://www.mexerica.app/privacy).
+- **Privacy (`Impostazioni → Privacy e sicurezza → Privacy`):** **«Invia rapporti sugli arresti anomali e dati sull'utilizzo»**, **DISATTIVATA per impostazione predefinita (opt-in)**, e **Modalità di trasmissione**, che nasconde email, indirizzi IP, chiavi, token e importi sullo schermo mentre condividi lo schermo (vedi [Desktop](/it/apps/desktop)).
+- **Esportazione:** gli amministratori possono esportare i dati del team in ZIP (escluse credenziali, sessioni attive e file). Vedi l'[informativa sulla privacy](https://www.mexerica.app/privacy).
+- **Consenso all'IA sul telefono:** su iPhone e Android puoi fermare il nuovo lavoro dell'IA da quell'app in **Impostazioni → Privacy → Revoca consenso condivisione IA**. Non annulla ciò che è già stato inviato, non ferma il lavoro programmato né quello su altri dispositivi e cancella le bozze non inviate. Desktop non ha questo pulsante.
+- **Immagini esterne:** Desktop, iPhone e Android non caricano da sole le immagini di altri siti nei messaggi. Compare una scheda e l'immagine si carica solo quando fai clic (su Desktop, **Click to load image from** seguito dal dominio).
 
 ### Dati personali nei report di errore e di assistenza
 
@@ -55,9 +80,13 @@ Questo è sempre attivo e non richiede impostazioni. Non dipende da **«Invia ra
 
 ### Eliminazione dell'account
 
-Puoi chiedere l'eliminazione nell'app, dal tuo profilo, confermando con la password o con un codice ricevuto via e-mail. Scolleghiamo subito i tuoi account personali GitHub e Linear ed eliminiamo la tua foto. Entro 30 giorni l'account viene disattivato e reso anonimo: rimuoviamo in modo definitivo indirizzo e-mail, nome, foto, numero di telefono e metodi di accesso (password, Apple, Google e accesso aziendale), ed eliminiamo automaticamente accessi e sessioni, cassaforte delle password, memorie e istruzioni personali, dispositivi registrati per le notifiche, collegamenti incompleti ad altri servizi, i dati che Mexerica conserva su di te e i registri tecnici delle esecuzioni dell'IA collegati a te.
+Puoi chiedere l'eliminazione nell'app: apri **Aree → Impostazioni → Elimina account**, conferma con la password o con un codice ricevuto via email, scrivi **DELETE** e tocca **Richiedi eliminazione permanente**. L'app mostra lo stato e la scadenza. Accedere di nuovo non annulla la richiesta.
 
-I messaggi che hai lasciato nei team che continuano restano al team e compaiono come "Persona rimossa", senza nome, e-mail o foto. Anche i team di cui sei l'unico proprietario vengono eliminati e i loro dati vengono cancellati 30 giorni dopo. Se possiedi un team con altri membri, trasferiscilo prima. Il resto delle tue conversazioni e alcuni registri delle integrazioni vengono cancellati in una fase successiva, già senza nome, e-mail o foto; contatta l'assistenza se vuoi che vengano rimossi prima.
+- **Subito:** scolleghiamo i tuoi account personali GitHub e Linear ed eliminiamo la tua foto.
+- **Entro 30 giorni:** l'account viene disattivato e reso anonimo. Rimuoviamo in modo definitivo email, nome, foto, numero di telefono e metodi di accesso (password, Apple, Google e accesso aziendale). Eliminiamo anche accessi e sessioni, cassaforte delle password, memorie e istruzioni personali, dispositivi registrati per le notifiche, collegamenti incompleti ad altri servizi, i dati che Mexerica conserva su di te e i registri delle esecuzioni dell'IA collegati a te.
+- **"Persona rimossa":** i messaggi che hai lasciato nei team che continuano restano al team e compaiono come **Persona rimossa**, senza nome, email o foto.
+- **Team:** i team di cui sei proprietario e in cui non c'è nessun altro vengono eliminati, e una parte dei loro dati viene cancellata dopo 30 giorni. Se sei proprietario di un team con altre persone, prima rimuovile in **Membri** oppure elimina il team in **Impostazioni → Generale**, da un computer. Poi fai la richiesta.
+- **Cosa resta:** il resto delle tue conversazioni e alcuni record di integrazione restano salvati, già senza nome, email o foto. La loro eliminazione automatica non è ancora pronta. Per chiederne l'eliminazione, contatta il supporto.
 
 ### Registri delle esecuzioni dell'IA
 

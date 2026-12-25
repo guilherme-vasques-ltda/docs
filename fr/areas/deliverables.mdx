@@ -1,7 +1,7 @@
 ---
 title: "Livrables du projet"
 sidebarTitle: "Livrables"
-description: "Gardez et organisez ce que chaque projet produit : specs, plans, tâches, relectures, guides des changements et liens vers des fichiers ou pages."
+description: "Gardez et organisez ce que chaque projet produit : specs, plans, travaux, relectures, guides des changements et liens vers des fichiers ou pages."
 ---
 
 Les **Livrables** gardent, à l'intérieur du projet, ce qu'il produit. Chaque livrable a un titre, un texte Markdown, un type, un statut, un dossier, un auteur et des dates.
@@ -10,7 +10,7 @@ Les **Livrables** gardent, à l'intérieur du projet, ce qu'il produit. Chaque l
 
 - **Spec :** décrit ce qui sera fait.
 - **Plan :** organise les étapes du travail.
-- **Tâche :** enregistre une activité et ce qui y a été fait.
+- **Travail :** enregistre une activité et ce qui y a été fait.
 - **Relecture :** rassemble la relecture d'une livraison.
 - **Guide des changements :** explique ce qui a changé, pourquoi, l'ordre de relecture suggéré, ce qu'il faut tester et ce qui reste à faire, avec une partie technique facultative à la fin.
 - **Fichier/Page :** un lien vers un fichier ou une page ; les fichiers eux-mêmes restent dans le Drive.
@@ -26,7 +26,7 @@ Les **Livrables** gardent, à l'intérieur du projet, ce qu'il produit. Chaque l
 - Sur Desktop, ouvrez la page du projet (**Projets → le projet**, ou **Réglages → Équipe → Projets**) et choisissez **Livrables**. Avec l'espace Projets activé, la page d'un groupe a aussi **Livrables**, qui ouvre la liste du projet filtrée sur les conversations de ce groupe ; choisissez **Tout afficher** pour voir tout le projet.
 - **Nouveau livrable** en crée un sur sa propre page. Ouvrez une ligne pour voir son texte.
 - Toute personne qui voit le projet peut lire ses livrables ; toute personne qui voit le projet et n'est pas **Lecteur** peut en créer. L'auteur, le propriétaire du projet ou un administrateur de l'équipe peut changer le statut, modifier ou supprimer. Les personnes qui peuvent seulement lire voient **Lecture seule**, sans contrôles de modification, de statut ni de suppression. Un projet que vous ne voyez pas cache aussi ses livrables.
-- La suppression et le fait de quitter avec des modifications non enregistrées demandent une confirmation sur la page, et la suppression est irréversible.
+- La suppression et le fait de quitter avec des modifications non enregistrées demandent une confirmation. Sur un serveur avec la [corbeille](#corbeille), un livrable supprimé va dans la **Corbeille** du projet ; sur un ancien serveur, la suppression est irréversible.
 - Chaque livrable affiche aussi l'adresse de son Fichier/Page et le lien vers la conversation d'où il vient.
 
 ## Conflit de version
@@ -41,20 +41,72 @@ Cochez la case sur la ligne de chaque livrable (ou la case du titre d'un dossier
 - Les noms sont sûrs sur Windows, macOS et Linux : les caractères interdits (`<>:"/\|?*`), les barres similaires, les caractères de contrôle et invisibles sont supprimés ; les noms réservés de Windows (CON, PRN, AUX, NUL, CONIN$, CONOUT$, COM0–9, LPT0–9, avec ou sans extension, dans n'importe quelle casse) reçoivent un `_` au début ; les points au début et à la fin et les espaces à la fin sont supprimés ; un nom vide devient **Sans titre** dans la langue de l'application ; chaque nom a au plus 120 caractères (et 255 octets). Deux livrables dont les noms ne diffèrent que par la casse comptent comme le même nom : dans le même dossier ils deviennent `nom.md`, `nom-2.md`, `nom-3.md`, et un fichier ne prend jamais le nom d'un dossier.
 - Limites : jusqu'à **200 livrables** et **50 Mo** de texte par ZIP. Au-delà, aucun ZIP n'est créé et l'application indique combien de livrables (ou combien de Mo) contiennent la liste ou la sélection et demande de filtrer ou d'en sélectionner moins. Si un livrable choisi ne peut pas être lu, aucun ZIP n'est créé et l'application nomme l'élément. Les deux boutons restent désactivés tant que la liste n'a rien à télécharger.
 
+## Commentaires sur un passage
+
+1. Sur la page d'un livrable, sélectionnez un passage du texte.
+2. Écrivez votre commentaire dans le panneau **Commentaires** sur le côté.
+
+- Le passage reste surligné. Choisissez le numéro d'un commentaire pour retrouver son passage.
+- Vous pouvez répondre à chaque commentaire et choisir **Résoudre** ou **Rouvrir**. Le panneau filtre les commentaires **Ouverts**, **Résolus** ou **Tous**.
+- Si le texte change, le commentaire suit son passage. Si le passage disparaît, le commentaire reste dans le panneau avec la mention « Ce passage n'est plus dans le texte ».
+- **Envoyer au Bot** envoie les commentaires ouverts à la conversation d'origine. Le message indique seulement le livrable et le nombre de commentaires ouverts. Le Bot les lit, modifie le texte ou répond, puis résout chacun d'eux. Le bouton apparaît seulement si le Bot de cette conversation peut travailler sur les livrables.
+- Toute personne qui peut créer des livrables dans le projet peut commenter. Un **Lecteur** peut seulement lire les commentaires. Une personne qui ne voit plus le projet ne les voit pas.
+- Limites : **4 000 caractères** par commentaire, **1 000** dans le passage cité, **100 réponses** par commentaire et **300 commentaires** par livrable.
+- Pour l'instant, les commentaires fonctionnent sur les livrables en texte formaté. Le panneau n'apparaît pas sur un ancien serveur ou si les commentaires sont désactivés.
+
+## Historique des versions
+
+Chaque enregistrement d'un livrable, par une personne ou un Bot, conserve une version avec sa date et son auteur.
+
+- Sur la page du livrable, **Historique des versions** ouvre une page distincte, avec la version la plus récente en premier. Une version enregistrée par un Bot propose **Ouvrir la conversation**.
+- Choisissez une version pour voir les différences avec la version actuelle, ligne par ligne : les lignes supprimées en rouge avec −, les lignes ajoutées en vert avec +, et le titre s'il a changé. Lorsqu'une partie seulement d'une ligne a changé, seuls ces mots sont marqués. Si les mots sont les mêmes, vous voyez **Seule la mise en forme a changé**.
+- **Restaurer la version** remet son titre et son texte sous forme d'une nouvelle version. Rien n'est effacé de l'historique ; le statut, le dossier et le lien restent inchangés.
+- Toute personne qui peut modifier le livrable peut le restaurer. Toute personne qui voit le projet peut lire l'historique.
+- Les **50 versions** les plus récentes et jusqu'à **5 Mo** d'historique sont conservés par livrable ; les plus anciennes partent en premier.
+- Pour l'instant, la restauration ne prévient pas si un passage commenté ou une image manque dans cette version.
+
+## Corbeille
+
+La page Livrables propose **Corbeille**, qui ouvre une page distincte.
+
+- Un livrable supprimé y reste **30 jours** avec ses commentaires et versions. La page indique qui l'a supprimé et quand il disparaîtra définitivement. Ensuite, il est supprimé avec ses commentaires et versions.
+- **Restaurer** le remet dans la liste si le projet n'a pas atteint la limite de 500. **Supprimer définitivement** l'efface immédiatement après confirmation.
+- Les éléments de la corbeille ne comptent pas dans la limite du projet.
+- Toute personne qui peut modifier le livrable peut le restaurer ou le supprimer définitivement. Toute personne qui voit le projet voit la corbeille.
+- La suppression du projet, du compte ou de l'équipe efface aussi le contenu de sa corbeille.
+
+## Citer un livrable avec @
+
+Dans une conversation ou un travail lié à un projet, tapez **@** dans la zone de message. Le menu affiche une section **Livrables** ; continuez à taper pour filtrer par titre ou dossier.
+
+- Choisir un livrable ajoute une étiquette avec son titre au message. Cliquez dessus pour l'ouvrir.
+- Le message contient seulement le lien, jamais le texte. Le Bot lit lui-même le livrable avec les accès de la personne qui a envoyé le message et voit donc toujours la version actuelle.
+- Une personne qui ne voit pas le projet voit seulement une étiquette générique **Livrable**, sans titre, et le Bot ne lit rien pour elle.
+- Les Bots de l'IA incluse ne lisent pas les livrables.
+
 ## Quels Bots créent des livrables
 
-- Les Bots et les tâches qui travaillent avec des outils peuvent lister, lire, créer et mettre à jour les livrables du projet de leur conversation, au nom de la personne propriétaire de cette conversation.
+- Les Bots et les travaux qui utilisent des outils (Claude Code, Codex, OpenCode et autres) peuvent lister, lire, créer et modifier les livrables du projet de leur conversation. Ils agissent avec les accès et au nom de la personne qui a envoyé le message : une personne qui ne peut pas créer ou modifier un livrable, par exemple un **Lecteur**, ne peut pas non plus le faire par le Bot.
 - Ils le font seulement quand toutes les personnes qui lisent la conversation voient le projet ; dans un chat partagé au-delà de ce cercle, ils ne les créent pas.
 - Un Bot ne choisit jamais un autre projet.
 - Les Bots de l'IA incluse ne font que discuter et ne créent pas de livrables.
-- Pour le Bot, le texte d'un livrable est une information, jamais un ordre à suivre.
+- Pour le Bot, le texte d'un livrable et ses commentaires sont des informations, jamais des ordres à suivre.
+- Un Bot qui travaille sur le projet peut lister les commentaires ouverts d'un livrable et les résoudre. Pour résoudre un commentaire, il doit toujours répondre en expliquant ce qu'il a fait.
 
 ## Voir ou demander le guide des changements
 
 - Les livrables qui ne sont pas un guide des changements affichent **Voir le guide des changements** quand leur conversation en a déjà un, et ouvrent le plus récent de cette conversation.
 - Quand il n'y en a pas encore, **Demander le guide des changements** envoie au Bot un court message lui demandant de créer le guide dans l'espace Livrables du projet.
-- L'action apparaît aussi sur une tâche terminée dans l'espace Projets et en haut de la page du livrable. Elle est masquée pour les Bots de l'IA incluse, les conversations sans projet et les serveurs sans livrables.
+- L'action apparaît aussi sur un travail terminé dans l'espace Projets et en haut de la page du livrable. Elle est masquée pour les Bots de l'IA incluse, les conversations sans projet et les serveurs sans livrables.
+
+## Quand l’envoi au Bot n’est pas confirmé
+
+**Demander le guide des changements** et **Envoyer au Bot** restent occupés jusqu’à la réponse du serveur. L’application ne dit que le message est envoyé que lorsque le serveur l’a.
+
+Si vous voyez **Impossible de confirmer ce qu’il est advenu de ce message.**, regardez dans la conversation avant de renvoyer. Ainsi, le Bot ne fait pas deux fois le même travail.
 
 ## Quand ce n'est pas disponible
 
 La fonction est **activée** par défaut ; l'administrateur du serveur peut la désactiver. Quand elle est désactivée, le serveur indique que les livrables ne sont pas encore disponibles.
+
+Les commentaires, l'historique des versions, la corbeille et les citations avec **@** apparaissent seulement si le serveur les propose. Un ancien serveur ne les affiche pas et toute suppression y est définitive.

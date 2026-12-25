@@ -1,40 +1,84 @@
 ---
-title: "Mémoires"
-sidebarTitle: "Mémoires"
+title: "Mémoires et instructions"
+sidebarTitle: "Mémoires et instructions"
 description: "Consultez, corrigez, mettez en pause et oubliez ce que les Bots peuvent retenir sur vous, votre équipe, vos Bots et vos canaux."
 ---
 
-Dans **Paramètres → Mémoires**, vous voyez ce que le Bot peut consulter et choisissez ce qu'il garde. La mémoire aide à retenir décisions et préférences entre les tâches, mais fait partie du contexte envoyé au modèle — pensez à vérifier son contenu.
+Dans **Paramètres → Mémoires et instructions**, sur Desktop, vous voyez ce que les Bots peuvent consulter et choisissez ce qu'ils gardent. Les **Mémoires** sont ce que les Bots retiennent. Les **Instructions** sont des règles qu'ils doivent suivre. La mémoire aide à retenir décisions et préférences entre les travaux, mais fait partie du contexte envoyé au modèle — pensez à vérifier son contenu.
 
 ## Portées
 
 | Onglet | Ce qu'il conserve |
 | :--- | :--- |
-| **Personnel** | Faits vous concernant dans l'équipe choisie. Une nouvelle équipe part avec un ensemble séparé. |
-| **Partagé d'équipe** | Faits partagés et **Playbooks** d'équipe. L'IA doit vérifier leur validité avant usage. |
+| **Personnel → Mémoires** | Faits vous concernant dans l'équipe choisie. Une nouvelle équipe part avec un ensemble séparé. |
+| **Personnel → Instructions personnelles** | Vos règles pour vos Bots et travaux dans cette équipe. Si vous utilisez **Synchroniser ma config**, le texte de votre `CLAUDE.md` apparaît aussi ici. |
+| **Personnel → Préférences** | Pause, sources bloquées, travaux temporaires, revues périodiques et état de la mémoire. |
+| **équipe → Mémoires** | Faits partagés et **Playbooks** d'équipe. L'IA doit vérifier qu'un élément est toujours à jour avant de s'en servir. |
+| **équipe → Instructions de l’équipe** | Des règles pour tout le monde. Les membres les lisent ; seuls les administrateurs et les éditeurs les modifient. |
 | **Carnets** | Notes de **Bot** (privées au propriétaire) et notes internes de **canal** (décisions, résumés, échéances, responsables et actions en attente). |
 | **Révisions** | Suggestions issues de la revue périodique des mémoires personnelles (désactivée par défaut). |
 | **Méthodes** | Playbooks et procédures pouvant devenir une Skill personnelle après confirmation. |
-| **Préférences** | Pause, sources bloquées, tâches temporaires et revue périodique. |
+| **Projets** | Mémoires des projets, synchronisées entre les appareils. Vous choisissez quel texte va sur le serveur et qui peut le lire. |
 
-## Rappel automatique dans les tâches privées
+Dans **Personnel → Mémoires** et **équipe → Mémoires**, passez de **Actif** à **Supprimées** pour retrouver et restaurer ce qui a été retiré.
+
+## Apprendre quelque chose à un Bot
+
+Dites dans la conversation ce qu’il doit retenir, par exemple : « Souviens-toi que je préfère les rapports courts ». Les Bots enregistrent aussi des faits utiles en travaillant avec vous. Vérifiez le résultat dans **Personnel → Mémoires**.
+
+## Rappel automatique dans les travaux privés
 
 Chaque mémoire personnelle possède un réglage de rappel automatique :
 
 - **Recherche uniquement** (défaut) : utilisée seulement quand le Bot la recherche.
 - **Quand c'est pertinent** : le Bot peut la remonter si la question correspond.
-- **Inclure dans mon profil** : joint les faits choisis aux tâches privées éligibles.
+- **Inclure dans mon profil** : joint les faits choisis aux travaux privés éligibles.
 
 Corriger ou supprimer un élément désactive son rappel automatique jusqu'à réactivation manuelle.
 
 ## Corriger, mettre en pause et oublier
 
 - Ouvrez un fait pour voir son origine, son historique et sa validité. Le **corriger** conserve l'historique et désactive le rappel automatique.
+- Marquez un fait comme **Utile** pour confirmer qu’il tient toujours.
 - Marquer un fait comme **incorrect** ou dépasser sa **validité** le retire de la recherche.
-- Dans **Préférences**, **Mettre en pause la mémoire personnelle** stoppe la mémoire dans cette équipe, et les **tâches temporaires** empêchent une tâche donnée de l'utiliser.
-- **Bloquer une source** exclut de la recherche tous les faits et Playbooks de cette origine (blocage individuel).
-- **Oublier** retire l'élément de façon réversible ; **Effacer définitivement** supprime le texte, les révisions et les références dérivées.
+- Dans **Préférences**, **Mettre en pause la mémoire personnelle** stoppe la mémoire dans cette équipe, et les **travaux temporaires** empêchent un travail donné de l'utiliser.
+- **Bloquer la source**, aussi dans **Préférences**, exclut de la recherche tous les faits et Playbooks de cette origine (blocage individuel). La limite est de **100 sources bloquées** et **100 travaux temporaires**.
+- **Retirer** enlève une mémoire de façon réversible. **Oublier définitivement** efface la mémoire et son historique et empêche le même contenu de revenir tout seul.
+- Dans un carnet, **Oublier** envoie l’entrée dans **Oubliées**. **Effacer définitivement** supprime le texte, les révisions et les références dérivées.
 - Les informations déjà partagées doivent être corrigées dans la portée partagée.
+
+Une correction peut compter jusqu’à **2 000 caractères**. La raison d’un retrait est facultative, jusqu’à **300**.
+
+## Vérifier les anciennes mémoires
+
+**Où ça marche :** Desktop, avec un serveur à jour.
+
+Aucune mémoire n’est supprimée seulement parce qu’elle est ancienne. Mais après un certain temps sans confirmation, elle affiche **À vérifier**, pour que vous et vos Bots la contrôliez avant de vous y fier :
+
+- **Faits :** 90 jours.
+- **Fichiers :** 30 jours.
+- **Épisodes :** 14 jours.
+- **Jamais de vérification demandée :** les préférences, les règles et les mémoires incluses dans votre profil.
+
+La barre de **Durée de validité** se vide à mesure que la date approche. Elle montre seulement le temps, pas si la mémoire est vraie.
+
+Pour en vérifier plusieurs à la fois :
+
+1. Dans **Personnel → Mémoires**, choisissez le filtre **Need a check** ou **Due in 15 days**.
+2. Cochez jusqu’à **50** mémoires.
+3. Choisissez **Toujours valable**, **Définir la validité** ou **Retirer**.
+
+Les mémoires d’équipe n’ont pas ces filtres.
+
+## Pourquoi une mémoire est apparue
+
+**Où ça marche :** Desktop. L’iPhone, Android et la CLI n’affichent pas encore la raison.
+
+Sous une réponse, ouvrez **Looked up N memories** pour voir ce que le Bot a cherché. Chacune peut indiquer la raison : **mêmes mots**, **même sens**, **mots et sens**, **épinglée à votre profil** ou **vous l’avez marquée comme utile**. Cliquez sur une mémoire pour ouvrir ses détails.
+
+## État de la mémoire
+
+Dans **Personnel → Préférences**, **État de la mémoire** indique si la **Recherche par sens** fonctionne. Avec elle, les Bots retrouvent une mémoire même quand vous employez d’autres mots. Si elle indique **En préparation**, **Indisponible pour le moment** ou **Désactivée sur ce serveur**, ils ne trouvent que les mémoires qui contiennent les mêmes mots. Rien n’est perdu. C’est la personne qui gère le serveur qui l’active.
 
 ## Carnets de canal
 
@@ -46,15 +90,18 @@ Les carnets de canal conservent décisions, résumés, échéances et suivis d'u
 
 ## Révisions et méthodes
 
-- La **revue périodique** démarre désactivée. Activée, elle repère doublons, faits expirés ou inutilisés, divergences et corrections répétées dans vos tâches privées. Vous seul appliquez les changements.
-- Dans **Méthodes**, un Playbook actif peut devenir une Skill personnelle après usage et validation manuelle dans trois tâches privées distinctes.
+- La **revue périodique** démarre désactivée. Activée, elle repère doublons, faits expirés ou inutilisés, divergences et corrections répétées dans vos travaux privés. Vous seul appliquez les changements.
+- Dans **Méthodes**, un Playbook actif peut devenir une Skill personnelle après usage et validation manuelle dans trois travaux privés distincts.
+- Dans un travail privé ou dans votre conversation privée avec votre propre Bot, celui-ci peut demander **Garder cette façon de travailler ?** au-dessus du champ de message de l’application de bureau. **Retenir** ajoute seulement un candidat dans **Méthodes**, qui exige toujours les trois confirmations et votre approbation ; **Non** l’écarte. Une proposition restée sans réponse expire au bout de 14 jours. Pour retirer une méthode gardée, utilisez **Retirer** dans **Méthodes**.
 - Une Skill personnelle de méthode stocke seulement une référence vers la version actuelle.
 
 ## Confidentialité
 
-- La mémoire personnelle ne s'applique qu'à vos tâches privées ouvertes dans l'app — jamais dans les canaux, tâches partagées, webhooks ou automatisations.
+- La mémoire personnelle ne s'applique qu'à vos travaux privés ouverts dans l'app — jamais dans les canaux, tâches partagées, webhooks ou automatisations.
 - Une automatisation personnelle active du propriétaire peut lire la mémoire d'équipe, sans lire la mémoire personnelle.
+- **Bot réservé :** ce qu’il enregistre reste chez lui. Aucun autre Bot ne trouve cette mémoire.
 - Une mémoire n'approuve jamais de dépenses, publications ni actions externes.
+- L’oubli s’applique aux nouvelles recherches ; les conversations, les documents, le texte déjà envoyé au modèle et les sauvegardes antérieures ont leur propre cycle de vie.
 
 <Note>
   Chaque onglet dépend de sa disponibilité sur le serveur. Sur un serveur plus ancien, seules les fonctions prises en charge s'affichent.

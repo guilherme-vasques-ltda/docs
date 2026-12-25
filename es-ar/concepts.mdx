@@ -1,7 +1,7 @@
 ---
 title: "Conceptos principales"
 sidebarTitle: "Conceptos principales"
-description: "Entendé los bloques básicos de Mexerica Power: Equipo, Bot, Turno, Tarea, Bandeja de entrada, Motor y Computadora."
+description: "Entendé los bloques básicos de Mexerica Power: Equipo, Bot, Turno, Trabajo, Bandeja de entrada, Motor y Computadora."
 ---
 
 Mexerica Power organiza los flujos con agentes de IA alrededor de unos pocos conceptos simples para que puedas coordinar Bots solo o en equipo.
@@ -13,9 +13,10 @@ Mexerica Power organiza los flujos con agentes de IA alrededor de unos pocos con
 | **Equipo** | Espacio compartido con miembros (administrador, editor o lector), Bots, computadoras, instrucciones del equipo y conectores. |
 | **Bot** | Un compañero de IA persistente con nombre, avatar, dueño e instrucciones fijas. Mantiene un chat directo con vos y puede sumarse a canales del equipo. |
 | **Turno** | Un ciclo de trabajo de un Bot: lee tu mensaje (o un disparador automático), razona, usa herramientas y responde. |
-| **Tarea** | Una conversación separada dedicada a un trabajo puntual. Creada a mano (**Nueva tarea**) o delegada por un Bot en segundo plano. |
-| **Bandeja de entrada** | La tercera pestaña lateral (después de **Bots** y **Tareas**). Muestra solo lo que espera tu respuesta o aprobación. |
-| **Computadora** | La máquina local o remota donde están los archivos y corren los comandos — tu notebook o un servidor propio. |
+| **Trabajo** | Una conversación separada dedicada a un trabajo puntual. Creada a mano (**Nuevo trabajo**) o delegada por un Bot en segundo plano. |
+| **Tarea** | Algo que hace una persona. Vive en **Mis tareas** o **Tareas compartidas**, aparte de los trabajos. |
+| **Bandeja de entrada** | La tercera pestaña lateral (después de **Bots** y **Trabajos**). Muestra solo lo que espera tu respuesta o aprobación. |
+| **Computadora** | La máquina local o remota donde están los archivos y corren los comandos — tu notebook o un servidor propio. Mirá [Computadoras](/es-ar/bots/computers). |
 | **Motor** | La herramienta de IA instalada en esa computadora (Claude Code, Codex, OpenCode, Grok Build, Antigravity o Hermes) que ejecuta los turnos. |
 
 ## Cómo fluye un pedido
@@ -24,7 +25,7 @@ Mexerica Power organiza los flujos con agentes de IA alrededor de unos pocos con
 flowchart TD
   A[Le escribís a un Bot] --> B[Turno: lee, planifica y usa herramientas]
   B -->|lo resuelve directo| R[Responde en el chat]
-  B -->|pedís delegar| T[Crea tarea hija en segundo plano]
+  B -->|pedís delegar| T[Crea trabajo auxiliar en segundo plano]
   B -->|necesita decisión o aprobación| Q[Envía ítem a la Bandeja]
   T -->|termina o se traba| REP[Reporta al Bot padre]
   REP --> B2[Nuevo turno del Bot te resume]
@@ -37,9 +38,9 @@ flowchart TD
 ## Alcance y límites de contexto
 
 - **Equipo vs. ámbito personal:** instrucciones, Skills y conectores pueden compartirse con el equipo o quedar privados en tu área personal.
-- **Herencia en tareas hijas:** cuando un Bot delega una tarea en segundo plano, la tarea hija hereda las conexiones activas y el modo de permisos del Bot padre.
+- **Herencia en trabajos auxiliares:** cuando un Bot delega un trabajo en segundo plano, el trabajo auxiliar hereda las conexiones activas y el modo de permisos del Bot padre.
 - **Computadora local vs. servidor remoto:** una notebook personal solo corre mientras está encendida; un servidor remoto mantiene los turnos corriendo aunque cierres la tapa.
 
 <Tip>
-  ¿Querés ver el flujo práctico del día a día? Leé [Chats, tareas y Bandeja de entrada](/es-ar/bots/sessions-and-tasks).
+  ¿Querés ver el flujo práctico del día a día? Leé [Chats, trabajos y Bandeja de entrada](/es-ar/bots/sessions-and-tasks).
 </Tip>
