@@ -35,7 +35,7 @@ En modes **Agir** et **Arrière-plan**, Skyberga agit immédiatement, sans deman
 
 Dans ces cas, une carte s'affiche avec une ligne **Pourquoi**, et vous choisissez **Approuver une fois** ou **Refuser**. Quand la carte a le focus, **Entrée** approuve et **Échap** refuse.
 
-Bouger la souris ou utiliser le clavier ne met pas en pause une session que vous avez ouverte. Pour mettre en pause, appuyez **deux fois sur Échap** : Skyberga affiche alors **Reprendre**. Il ne reprend jamais tout seul.
+Bouger la souris ou utiliser le clavier ne met pas en pause une session que vous avez ouverte. Pour mettre en pause, appuyez **deux fois sur Échap** : Skyberga affiche alors **Continuer**. Il ne reprend jamais tout seul.
 
 ## Skyberga Live
 
@@ -52,11 +52,21 @@ Le panneau affiche les lignes **Vous**, **Skyberga** et **En cours**. La ligne *
 
 Vous choisissez le fournisseur vocal de Live et ce qui est diffusé (voix seule, ou voix et écran) dans **Réglages → Skyberga**, avec une limite de dépense par session. **Bloquer le mode Live** désactive Live sans affecter la dictée dans les conversations.
 
-Mettre Skyberga en pause coupe aussi Live. **Reprendre** relance les deux, avec le micro et l'écran qui étaient activés. Pour laisser Live coupé, cliquez d'abord sur **Arrêter Live**. Live revient dans une nouvelle conversation : redites-lui ce que vous étiez en train de faire. Il reste coupé si vous l'aviez déjà arrêté, s'il s'était arrêté pour une autre raison, comme la limite de dépenses, ou s'il utilise GPT-Live 1.2 avec votre connexion OpenAI enregistrée, qui demande un nouveau clic à chaque fois.
+Mettre Skyberga en pause coupe aussi Live. **Continuer** relance les deux, avec le micro et l'écran qui étaient activés. Pour laisser Live coupé, cliquez d'abord sur **Arrêter Live**. Avec Gemini Live, il continue dans la même conversation. Si Google ne l'a plus, ou avec un autre fournisseur, une nouvelle conversation commence : redites-lui ce que vous étiez en train de faire. Il reste coupé si vous l'aviez déjà arrêté, s'il s'était arrêté pour une autre raison, comme la limite de dépenses, ou s'il utilise GPT-Live 1.2 avec votre connexion OpenAI enregistrée, qui demande un nouveau clic à chaque fois.
+
+## La barre de Skyberga
+
+Sur **Desktop** plus récent que 0.180.0, une barre en haut de l'écran montre ce que fait Skyberga, ce dont il a besoin de votre part, et **Pause** ou **Continuer**.
+
+- Après **5 secondes** sans utilisation, la barre rétrécit. **Pause** reste à un clic, et la barre s'ouvre toute seule quand Skyberga a besoin de vous ou que quelque chose échoue.
+- La flèche, ou **Control+Shift+Espace**, ouvre la conversation, où vous écrivez et choisissez le mode.
+- Faites glisser la barre pour la déplacer : elle retient sa place sur chaque écran. Un double-clic la ramène en haut.
+- Une icône de micro ou d'écran signifie que Live est en train de l'envoyer.
+- **Pause** arrête aussi ce qu'un Bot fait dans votre Chrome à votre demande dans cette conversation. La barre affiche **Mise en pause…** jusqu'à l'arrêt de ce travail, puis **En pause**. Si elle ne peut pas confirmer que Chrome s'est arrêté, elle vous demande d'y vérifier. **Continuer** et **Arrêter** fonctionnent toujours.
 
 ## Arrêter
 
-- **Arrêter** (**Stop**), dans le panneau, interrompt tout.
+- **Arrêter**, dans le panneau, interrompt tout.
 - **Échap deux fois**, depuis n'importe quelle application, met tout en pause immédiatement. Pour y mettre fin, utilisez **Arrêter**. Ce raccourci est fixe.
 - En mode Live, un seul **Échap** interrompt uniquement la parole.
 - La session se ferme toute seule après **30 minutes** sans utilisation. Tant que vous l'utilisez, elle reste ouverte.
@@ -79,7 +89,7 @@ Dans **Réglages → Skyberga** :
 
 - **Dessiner à l'écran** (activé) : flèches, cadres, cartes et traits par-dessus la fenêtre. Uniquement visuel : ne clique jamais, ne tape pas et n'ouvre pas de liens.
 - **Commandes instantanées** (activé) : effacer les dessins, mettre en pause, arrêter ou annuler sans appeler un modèle. En mode **Agir**, ouvre aussi un site ou une application, fait défiler, change d'onglet, zoome, revient en arrière ou avance. Les autres commandes vont au modèle d'IA que vous avez choisi. Vous pouvez dire le nom courant de l'application, comme « ouvre Chrome ». Si aucune application ne porte ce nom, certains sites connus, comme YouTube, s'ouvrent dans votre navigateur.
-- **Voix sur ce Mac** (activé) : maintenez le bouton du micro dans le panneau, parlez, puis relâchez. Le Mac transforme lui-même votre voix en texte, et le son n'en sort jamais. En anglais et en portugais, les commandes courtes, comme arrêter ou faire défiler, s'exécutent aussitôt ; le reste va dans la zone de texte, et c'est vous qui l'envoyez. La première fois, macOS demande l'autorisation **Reconnaissance vocale**. Si le Mac ne comprend pas encore votre langue tout seul, le panneau vous dit quoi faire.
+- **Voix sur ce Mac** (activé) : maintenez le bouton du micro dans le panneau, parlez, puis relâchez. Le Mac transforme lui-même votre voix en texte, et le son n'en sort jamais. En anglais et en portugais, les commandes courtes, comme arrêter ou faire défiler, s'exécutent aussitôt ; le reste est envoyé dans la conversation dès que vous relâchez. Si Skyberga a pu manquer une partie, le texte reste dans la zone pour que vous le vérifiiez et l'envoyiez. La première fois, macOS demande l'autorisation **Reconnaissance vocale**. Si le Mac ne comprend pas encore votre langue tout seul, le panneau vous dit quoi faire.
 - **Répondre quand je dis « Skyberga »** (désactivé) : quand vous l'activez, le micro reste ouvert tant que le panneau est ouvert. Dites « Skyberga », puis ce que vous voulez, par exemple ouvrir le calendrier ; vous avez jusqu'à **6 secondes** après le nom pour commencer, et le panneau vous prévient s'il n'entend aucune demande. Une commande s'exécute aussitôt, et le reste est envoyé dans la conversation sans attendre votre vérification. Une demande de plus de **15 secondes** n'est pas envoyée : le texte reste dans la zone de texte, avec un avis, pour que vous le vérifiiez et l'envoyiez. Ce qui est dit sans le nom est supprimé sur le Mac. **Toute voix près du Mac compte, même celle d'une vidéo.** Le micro se ferme quand Live démarre, que la session se termine, que l'écran se verrouille ou que le Mac se met en veille.
 
 ## Raccourcis
