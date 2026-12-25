@@ -1,0 +1,108 @@
+---
+title: "Contributing"
+sidebarTitle: "Contributing"
+description: "Set up a local Mexerica development environment, run the checks, and sign off your commits under the DCO."
+---
+
+Mexerica welcomes contributions in [guilherme-vasques-ltda/mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power). For anything beyond a small fix, open an issue first. For usage questions, self-hosting help or early design discussions, use [GitHub Discussions](https://github.com/guilherme-vasques-ltda/mexerica-power/discussions).
+
+<Warning>
+  Do not open a pull request for a security vulnerability. Report it through [private vulnerability reporting](https://github.com/guilherme-vasques-ltda/mexerica-power/security/advisories/new).
+</Warning>
+
+## Prerequisites
+
+- Bun for `apps/backend`.
+- Node.js 22 and pnpm 10 for `apps/desktop`.
+- `jq` for `bun run test` at the repository root.
+- Docker (Docker Desktop, or Docker Engine with Compose v2.24 or later) and `openssl` for the local stack.
+- Rust, installed with [rustup](https://rustup.rs), to build the local runtime's `openab` binary. The build installs the pinned toolchain itself.
+- Google OAuth credentials and `NUPHOS_JWT_SECRET` for the auth flows.
+
+## Run it locally
+
+From the repository root:
+
+```bash
+bun run dev
+```
+
+This starts the local stack (MongoDB, RustFS and a runtime), the backend, the runtime and the Electron Desktop app, each with isolated configuration. Do not start Desktop on its own or use the web-only Vite server as your dev loop.
+
+Every clone or worktree can run `bun run dev` at the same time. They share one stack, and each instance gets its own ports, Desktop profile, sign-in and logs, named after the checkout's directory or `NUPHOS_DEV_INSTANCE`.
+
+```bash
+bun run dev:instances           # list instances with their state, ports and disk usage
+bun run dev:instances rm <name> # stop an instance and delete its profile, sign-in and logs
+bun run dev:reset               # wipe the shared stack
+```
+
+To work on the API alone, run the backend by itself:
+
+```bash
+cd apps/backend
+bun install
+cp .env.example .env   # fill in the required local secrets
+bun run dev
+```
+
+## End-to-end tests
+
+```bash
+bun run e2e scripts/e2e/chains/1.ts
+```
+
+The e2e run starts its own MongoDB, backend, OpenAB and Desktop app on free ports. It walks through the most used flows: sign in, send a message and read the reply, queue a message and press Stop, and answer an agent's question from its card and from the Inbox. A scripted agent stands in for the model, so it needs no model account or network access.
+
+## Checks before you open a pull request
+
+Pull requests to `main` run the **Mexerica PR checks** workflow: DCO sign-off, a Prettier formatting ratchet on changed files, script tests and lint, and backend and Desktop typecheck and lint when those apps change. CodeQL also runs on every pull request.
+
+Those checks do not run the full unit test suites, so run the local checks for every workspace you touch:
+
+```sh
+bun run test                                                         # root tests
+bun run lint                                                         # root lint
+bun run check:cycles                                                 # import cycles
+bun run format:check                                                 # Prettier
+(cd apps/backend && bun run typecheck && bun run lint && bun test)   # backend
+(cd apps/desktop && pnpm typecheck && pnpm lint && pnpm test)        # desktop
+(cd apps/runtime && node --test test/*.test.mjs)                     # runtime
+(cd apps/whatsapp-bridge && bun run typecheck && bun test)           # WhatsApp bridge
+(cd apps/cli && cargo test --locked)                                 # CLI
+```
+
+If you change `apps/runtime/openab`, also run `cargo test --locked` in that directory.
+
+## Conventions
+
+- **Pull request titles** follow Semantic Commit Messages, for example `fix(agent): improve agent chat traces`.
+- **Contract changes** that affect both the backend and Desktop land in one pull request, so the API and the client stay compatible.
+- **Comments** are capped at three consecutive lines by a lint rule. Decision history belongs in the pull request.
+- **No nested ternaries.** Functions also have complexity ceilings. Both are lint warnings.
+- **Backend environment variables** are read only through the helpers in `apps/backend/src/config/env.ts`. Adding, removing or renaming one updates `apps/backend/.env.example` in the same pull request.
+- **UI copy** calls a Mexerica team a team, never a workspace.
+- **New dependency releases** are not used until they are seven days old. The package managers enforce this for Bun, pnpm and npm.
+
+## Verify before merge
+
+Every pull request fills in **How this was verified** in its description: the flow you exercised in the real app, the build and environment, the result you observed (with a screenshot or recording when the change is visible), and what you did not verify. A bug fix comes with a test that fails without the fix.
+
+## Sign off your commits (DCO)
+
+Mexerica uses the [Developer Certificate of Origin 1.1](https://github.com/guilherme-vasques-ltda/mexerica-power/blob/main/DCO). Sign off every commit:
+
+```sh
+git commit -s
+```
+
+This adds a `Signed-off-by: Your Name <you@example.com>` trailer from your Git `user.name` and `user.email`. The name and email must match the commit author exactly. Only sign off for yourself, and keep other people's `Signed-off-by` lines when you carry their commits forward.
+
+## Licenses
+
+Contributions are under Apache-2.0, except:
+
+- `apps/whatsapp-bridge` is GPL-3.0-only. Never import its code into the Apache-2.0 apps or packages.
+- `apps/runtime/openab` is vendored under MIT.
+
+The Mexerica name, logo, mascot, symbol and app icon are trademarks. If you ship a fork as your own product, rename it and replace them.
