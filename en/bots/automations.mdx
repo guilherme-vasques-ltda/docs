@@ -18,6 +18,7 @@ description: "Schedule recurring routines, trigger Bots via webhooks or connecte
 
 - **Bot-created triggers start OFF (draft):** a Bot may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
 - **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops.
+- **Server off at the scheduled time:** the automation runs once, as soon as the server is back, and then follows its schedule again. An 8:00 report may arrive at 15:00, for example. If it missed several times, or the next time comes before the late run starts, only the newest one runs. If the late run is already working, the next one runs after it.
 - **Rate control:** when many events arrive at once, Mexerica batches bursts of up to **20 deliveries** within the configured minimum interval and temporarily holds excess traffic.
 - **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Bot may use when it runs.
 - **Plain reminders:** a reminder without a Bot simply posts its text at the scheduled time without calling an AI model.
