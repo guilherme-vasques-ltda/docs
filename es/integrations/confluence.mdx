@@ -1,15 +1,14 @@
 ---
 title: "Confluence"
-description: "Deja que tu Bot lea la página de Confluence cuyo enlace le envíes."
+description: "Deja que tus Bots busquen, lean, creen y editen en tu Confluence."
 ---
 
-Muéstrale a tu Bot una página de **Confluence**: envía su enlace en la conversación y pide lo que necesitas. El Bot solo lee. No crea, edita ni comenta nada.
+Pide a tu Bot que encuentre, lea, cree o edite páginas en **Confluence**. Usa tu propia cuenta, y solo cuando tú lo pides.
 
 ## Antes de empezar
 
 - Necesitas una cuenta de Confluence Cloud, con una dirección como `https://<site>.atlassian.net`.
-- El conector solo aparece en la app actualizada, en servidores donde el administrador lo activó.
-- Usa un Bot solo para esto. Una vez que abre una página, se queda solo contigo.
+- La app y el servidor deben estar actualizados. En un servidor propio, el administrador puede desactivar el conector.
 
 ## Conectar
 
@@ -19,33 +18,37 @@ Muéstrale a tu Bot una página de **Confluence**: envía su enlace en la conver
 
 Para cambiar los sitios, desconecta y conecta de nuevo. Para cambiar los Bots después, usa **Bots que pueden usar esta cuenta** en la cuenta. Una cuenta conectada desde iPhone o Android empieza sin ningún Bot autorizado.
 
-## Leer una página
+## Qué puede hacer el Bot
 
-1. Abre la página en el navegador y copia el enlace completo de la barra de direcciones:
+- Buscar y leer páginas, entradas de blog, comentarios, adjuntos y versiones anteriores.
+- Crear y editar páginas, entradas de blog y comentarios.
+- Mover, copiar, archivar y restaurar contenido, y gestionar etiquetas, tareas y aprobaciones.
 
-   `https://<site>.atlassian.net/wiki/spaces/<space>/pages/<number>`
+Funciona en conversaciones, grupos y Trabajos, dentro de lo que tu cuenta puede hacer. En un grupo, los pedidos de otras personas no usan tu cuenta.
 
-2. Pégalo en tu conversación individual con el Bot y di lo que quieres.
+## Qué pregunta antes
 
-El Bot abre solo las páginas cuyo enlace enviaste ahí. No abre los enlaces de dentro de una página: envía cada uno.
+Crear y editar siguen la aprobación de la conversación. Con **Acceso total**, el Bot lo hace sin preguntar.
+
+Estas acciones siempre preguntan en una tarjeta en la conversación, incluso con **Acceso total**:
+
+- activar o desactivar un enlace público;
+- cambiar quién puede ver o editar un contenido;
+- lo que gasta tus créditos de Atlassian: infografías y Maui apps.
+
+Sin respuesta en 45 segundos, no se hace nada. Pídeselo de nuevo al Bot.
 
 ## Quién ve lo que se leyó
 
-- Desde la primera página que intenta abrir, el Bot no puede entrar en conversaciones con otras personas, y nadie puede ser invitado a las suyas.
-- Las copias de la conversación y los trabajos auxiliares que abra siguen la misma regla.
-- Otros Bots no leen esa conversación, salvo que sigan la misma regla.
-- Lo que copies a mano queda fuera de esta regla.
+Lo que el Bot lee puede aparecer en los grupos en los que está. Para mantener algo privado, usa un Bot aparte para Confluence y déjalo fuera de los grupos.
 
-## Lo que no funciona
+## Qué no hace
 
-- Enlaces cortos, entradas de blog, pizarras, bases de datos y dominios propios.
-- Búsqueda, listas de páginas, comentarios, adjuntos, Jira y Trello.
-- Conversaciones de grupo, trabajos y conversaciones vinculadas a Slack, Discord u otro servicio de mensajería.
-- Un Bot que también está en una conversación con otras personas u otros Bots.
+- No hay ninguna acción para eliminar una página.
+- No usa Jira ni Trello.
+- No cambia las cuentas de Confluence que ya conectaste con Mexerica Plugins. Siguen funcionando.
 
 ## Si algo sale mal
 
-- **El Bot dice que no recibió el enlace:** envía de nuevo el enlace completo, en un mensaje nuevo, en tu conversación individual con él.
 - **Atlassian no abrió la página:** comprueba que tu cuenta la ve en el navegador y que marcaste su sitio al conectar.
 - **Se rechazó el inicio de sesión:** el administrador de Atlassian de tu empresa puede bloquear apps externas. Pídele que permita Mexerica.
-- **La página es muy larga:** el Bot lee solo el principio y lo avisa.

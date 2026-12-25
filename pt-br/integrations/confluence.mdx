@@ -1,15 +1,14 @@
 ---
 title: "Confluence"
-description: "Deixe seu Bot ler a página do Confluence cujo link você mandar."
+description: "Deixe seus Bots buscarem, lerem, criarem e editarem no seu Confluence."
 ---
 
-Mostre ao seu Bot uma página do **Confluence**: mande o link dela na conversa e peça o que precisa. O Bot só lê. Ele não cria, edita nem comenta nada.
+Peça ao seu Bot para achar, ler, criar ou editar páginas no **Confluence**. Ele usa a sua própria conta, e só quando você pede.
 
 ## Antes de começar
 
 - Você precisa de uma conta no Confluence Cloud, com endereço parecido com `https://<site>.atlassian.net`.
-- O conector só aparece no app atualizado, em servidores em que o administrador o ligou.
-- Use um Bot só para isso. Depois de abrir uma página, ele fica só com você.
+- O app e o servidor precisam estar atualizados. Em um servidor próprio, o administrador pode desligar o conector.
 
 ## Conectar
 
@@ -19,33 +18,37 @@ Mostre ao seu Bot uma página do **Confluence**: mande o link dela na conversa e
 
 Para trocar os sites, desconecte e conecte de novo. Para mudar os Bots depois, use **Bots que podem usar esta conta** na conta. Uma conta conectada pelo iPhone ou Android começa sem nenhum Bot liberado.
 
-## Ler uma página
+## O que o Bot pode fazer
 
-1. Abra a página no navegador e copie o link completo da barra de endereço:
+- Buscar e ler páginas, posts de blog, comentários, anexos e versões anteriores.
+- Criar e editar páginas, posts de blog e comentários.
+- Mover, copiar, arquivar e restaurar conteúdo, e cuidar de etiquetas, tarefas e aprovações.
 
-   `https://<site>.atlassian.net/wiki/spaces/<space>/pages/<number>`
+Funciona em conversas, grupos e Trabalhos, dentro do que a sua conta pode fazer. Em um grupo, os pedidos de outras pessoas não usam a sua conta.
 
-2. Cole o link na sua conversa individual com o Bot e diga o que quer.
+## O que pergunta antes
 
-O Bot abre só as páginas cujo link você mandou ali. Links dentro da página não são abertos: mande cada um.
+Criar e editar seguem a aprovação da conversa. Com **Acesso total**, o Bot faz sem perguntar.
+
+Estas ações sempre perguntam em um cartão na conversa, mesmo com **Acesso total**:
+
+- ligar ou desligar um link público;
+- mudar quem pode ver ou editar um conteúdo;
+- o que gasta seus créditos da Atlassian: infográficos e Maui apps.
+
+Sem resposta em 45 segundos, nada é feito. Peça de novo ao Bot.
 
 ## Quem vê o que foi lido
 
-- A partir da primeira página que ele tenta abrir, o Bot não entra em conversas com outras pessoas, e ninguém pode ser convidado para as conversas dele.
-- Cópias da conversa e os trabalhos auxiliares que ele abrir seguem a mesma regra.
-- Outros Bots não leem essa conversa, a não ser que sigam a mesma regra.
-- O que você copia à mão fica fora dessa regra.
+O que o Bot leu pode aparecer nos grupos em que ele está. Para manter algo privado, use um Bot separado para o Confluence e deixe-o fora dos grupos.
 
-## O que não funciona
+## O que ele não faz
 
-- Links curtos, posts de blog, quadros, bancos de dados e domínios próprios.
-- Busca, lista de páginas, comentários, anexos, Jira e Trello.
-- Conversas em grupo, trabalhos e conversas ligadas ao Slack, ao Discord ou a outro serviço de mensagens.
-- Um Bot que também está em conversa com outras pessoas ou outros Bots.
+- Não há ação para apagar uma página.
+- Não usa o Jira nem o Trello.
+- Não muda as contas do Confluence que você já conectou pelos Mexerica Plugins. Elas continuam funcionando.
 
 ## Se algo der errado
 
-- **O Bot diz que não recebeu o link:** mande o link completo de novo, em uma mensagem nova, na conversa individual com ele.
 - **A Atlassian não abriu a página:** confira se a sua conta vê a página no navegador e se o site dela foi marcado ao conectar.
 - **O login foi recusado:** o administrador da Atlassian na sua empresa pode bloquear aplicativos de fora. Peça a ele que libere o Mexerica.
-- **A página é muito longa:** o Bot lê só o começo e avisa.
