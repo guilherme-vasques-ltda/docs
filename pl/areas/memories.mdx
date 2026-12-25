@@ -1,21 +1,30 @@
 ---
-title: "Wspomnienia"
-sidebarTitle: "Wspomnienia"
+title: "Pamięć i instrukcje"
+sidebarTitle: "Pamięć i instrukcje"
 description: "Podglądaj, poprawiaj, wstrzymuj i zapominaj to, co Boty mogą pamiętać o Tobie, zespole, Botach i kanałach."
 ---
 
-W **Ustawienia → Wspomnienia** widzisz, do czego AI może zaglądać, i decydujesz, co zachować. Pamięć pomaga Botom pamiętać decyzje i preferencje między zleceniami, ale trafia do kontekstu wysyłanego do modelu — sprawdzaj, co jest zapisane.
+W **Ustawienia → Pamięć i instrukcje**, w wersji na komputer, widzisz, do czego Boty mogą zaglądać, i decydujesz, co zachować. **Wspomnienia** to to, co Boty pamiętają. **Instrukcje** to reguły, których mają przestrzegać. Pamięć pomaga Botom pamiętać decyzje i preferencje między zleceniami, ale trafia do kontekstu wysyłanego do modelu — sprawdzaj, co jest zapisane.
 
 ## Zakresy
 
 | Karta | Co przechowuje |
 | :--- | :--- |
-| **Osobiste** | Fakty o Tobie w wybranym zespole. Nowy zespół zaczyna z osobnym zestawem. |
-| **Wspólne zespołu** | Wspólne fakty i **Playbooki** zespołu. AI musi sprawdzić aktualność wpisu przed użyciem. |
+| **Osobiste → Wspomnienia** | Fakty o Tobie w wybranym zespole. Nowy zespół zaczyna z osobnym zestawem. |
+| **Osobiste → Instrukcje osobiste** | Twoje reguły dla Twoich Botów i zleceń w tym zespole. Jeśli używasz **Zsynchronizuj moją konfigurację**, pojawia się tu też tekst Twojego `CLAUDE.md`. |
+| **Osobiste → Preferencje** | Pauza, zablokowane źródła, zlecenia tymczasowe, przeglądy okresowe i stan pamięci. |
+| **Zespół → Wspomnienia** | Wspólne fakty i **Playbooki** zespołu. AI musi sprawdzić, czy wpis jest nadal aktualny, zanim go użyje. |
+| **Zespół → Instrukcje zespołu** | Reguły dla wszystkich. Członkowie je czytają; zmieniają je tylko administratorzy i redaktorzy. |
 | **Notesy** | Notatki **Bota** (Bot i jego właściciel; prywatne dla właściciela) oraz wewnętrzne notatki **kanału** (decyzje, podsumowania, terminy, odpowiedzialności i otwarte sprawy). |
 | **Przeglądy** | Propozycje z okresowego przeglądu wspomnień osobistych (domyślnie wyłączonego). |
 | **Metody** | Playbooki i procedury, które po potwierdzeniu mogą stać się osobistą Skill. |
-| **Preferencje** | Pauza, zablokowane źródła, zlecenia tymczasowe i sam przegląd okresowy. |
+| **Projects** | Pamięci projektów, synchronizowane między urządzeniami. Wybierasz, który tekst trafia na serwer i kto może go czytać. |
+
+W **Osobiste → Wspomnienia** i **Zespół → Wspomnienia** przełącz z **Aktywne** na **Usunięto**, aby znaleźć i przywrócić to, co usunięto.
+
+## Naucz czegoś Bota
+
+Powiedz w rozmowie, co ma zapamiętać, na przykład: „Zapamiętaj, że wolę krótkie raporty”. Boty zapisują też przydatne fakty w trakcie pracy z Tobą. Sprawdź efekt w **Osobiste → Wspomnienia**.
 
 ## Automatyczne przywoływanie w zleceniach prywatnych
 
@@ -30,11 +39,46 @@ Poprawienie lub usunięcie wpisu wyłącza jego automatyczne użycie; aby używa
 ## Poprawianie, wstrzymywanie i zapominanie
 
 - Otwórz fakt, aby sprawdzić źródło, historię i ważność. Gdy go **poprawisz**, serwer zachowuje poprzednie wersje i wyłącza automatyczne przywoływanie tego faktu.
+- Oznacz fakt jako **Przydatne**, aby potwierdzić, że nadal jest aktualny.
 - Oznacz fakt jako **błędny**, aby wykluczyć go z wyszukiwania; wygasła **ważność** działa tak samo.
 - W **Preferencjach** opcja **Wstrzymaj pamięć osobistą** zatrzymuje pamięć w tym zespole, a **zlecenia tymczasowe** sprawiają, że konkretne zlecenie nie korzysta z pamięci.
-- **Zablokowanie źródła** usuwa z wyszukiwania fakty i Playbooki z tego pochodzenia. Blokada jest indywidualna.
-- **Zapomnij** usuwa wpis odwracalnie; w notesie trafia do **Zapomnianych**. **Usuń na zawsze** kasuje tekst, wersje i powiązane odniesienia.
+- **Zablokuj źródło**, także w **Preferencje**, usuwa z wyszukiwania fakty i Playbooki z każdej sprawy z tego źródła. Blokada jest indywidualna. Limit to **100 zablokowanych źródeł** i **100 zleceń tymczasowych**.
+- **Usuń** zdejmuje wspomnienie odwracalnie. **Zapomnij na stałe** kasuje wspomnienie i jego historię i nie pozwala, by ta sama treść wróciła sama.
+- W notesie **Zapomnij** przenosi wpis do **Zapomniane**. **Usuń trwale** kasuje tekst, wersje i powiązane odniesienia.
 - Informacje już udostępnione innym osobom trzeba poprawić lub wycofać w zakresie wspólnym.
+
+Poprawka może mieć do **2000 znaków**. Powód usunięcia jest opcjonalny, do **300**.
+
+## Sprawdzaj stare wspomnienia
+
+**Gdzie działa:** komputer, z aktualnym serwerem.
+
+Żadne wspomnienie nie jest usuwane tylko dlatego, że jest stare. Ale po pewnym czasie bez potwierdzenia pokazuje **Do sprawdzenia**, żebyście z Botami zweryfikowali je, zanim mu zaufacie:
+
+- **Fakty:** 90 dni.
+- **Pliki:** 30 dni.
+- **Epizody:** 14 dni.
+- **Nigdy nie wymagają sprawdzenia:** preferencje, reguły i wspomnienia dołączone do profilu.
+
+Pasek w **Ważność** opróżnia się w miarę zbliżania się daty. Pokazuje tylko czas, a nie to, czy wspomnienie jest prawdziwe.
+
+Aby sprawdzić kilka naraz:
+
+1. W **Osobiste → Wspomnienia** wybierz filtr wpisów do sprawdzenia lub z terminem w ciągu 15 dni.
+2. Zaznacz do **50** wspomnień.
+3. Wybierz **Nadal aktualne**, **Ustaw ważność** lub **Usuń**.
+
+Wspomnienia zespołu nie mają tych filtrów.
+
+## Dlaczego pojawiło się wspomnienie
+
+**Gdzie działa:** komputer. iPhone, Android i CLI nie pokazują jeszcze powodu.
+
+Pod odpowiedzią otwórz listę przejrzanych wspomnień, aby zobaczyć, czego szukał Bot. Każde może pokazać powód: **te same słowa**, **to samo znaczenie**, **słowa i znaczenie**, **przypięte do Twojego profilu** lub **oznaczone przez Ciebie jako przydatne**. Kliknij wspomnienie, aby otworzyć szczegóły.
+
+## Stan pamięci
+
+W **Osobiste → Preferencje** sekcja **Stan pamięci** pokazuje, czy działa **Wyszukiwanie według znaczenia**. Dzięki niemu Boty znajdują wspomnienie, nawet gdy używasz innych słów. Jeśli pokazuje **Przygotowywanie**, **Niedostępne w tej chwili** lub **Wyłączone na tym serwerze**, znajdują tylko wspomnienia z pasującymi słowami. Nic nie ginie. Włącza to osoba prowadząca serwer.
 
 ## Notesy kanałów
 
@@ -48,13 +92,14 @@ Notesy kanałów przechowują decyzje, podsumowania, terminy, odpowiedzialności
 
 - **Przegląd okresowy** startuje wyłączony. Gdy jest włączony, serwer szuka duplikatów, wygasłych lub nieużywanych faktów, rozbieżności i powtarzających się poprawek w zleceniach prywatnych i pokazuje dowody w **Przeglądach**. Tylko Ty zatwierdzasz poprawkę, usuwasz wpis lub proponujesz metodę.
 - W **Metodach** aktywny Playbook lub powtarzalna procedura może stać się osobistą Skill. Skopiuj kroki i użyj procedury w trzech różnych zleceniach prywatnych, sprawdzając wynik; serwer wymaga ręcznego potwierdzenia w każdym z nich przed zatwierdzeniem prywatnego wyszukiwania.
-- W prywatnym zleceniu lub na prywatnym czacie z własnym Botem Bot może zapytać **Zachować ten sposób pracy?** nad polem wiadomości w aplikacji na komputer. **Zapamiętaj** dodaje tylko kandydata w sekcji **Metody**, który nadal wymaga trzech potwierdzeń i Twojej akceptacji; **Nie** go odrzuca.
+- W prywatnym zleceniu lub na prywatnym czacie z własnym Botem Bot może zapytać **Zachować ten sposób pracy?** nad polem wiadomości w aplikacji na komputer. **Zapamiętaj** dodaje tylko kandydata w sekcji **Metody**, który nadal wymaga trzech potwierdzeń i Twojej akceptacji; **Nie** go odrzuca. Propozycja bez odpowiedzi wygasa po 14 dniach. Aby usunąć zachowaną metodę, użyj **Usuń** w **Metody**.
 - Osobista Skill metody przechowuje tylko odniesienie do aktualnej wersji; prywatny tekst nie trafia do paczki.
 
 ## Prywatność
 
 - Pamięć osobista dotyczy wyłącznie Twoich zleceń prywatnych otwartych w aplikacji. Kanały, zadania współdzielone, webhooki, automatyzacje i źródła zewnętrzne mają własne zasady i jej nie otrzymują.
 - Aktywna osobista automatyzacja właściciela może pytać pamięć zespołu, bez dostępu do pamięci osobistej i bez zapisywania nowych rzeczy.
+- **Bot zastrzeżony:** to, co zapisze, zostaje przy nim. Żaden inny Bot nie znajdzie tego wspomnienia.
 - Wspomnienie nigdy nie zatwierdza wydatków, publikacji ani akcji zewnętrznych.
 - Zapomnienie dotyczy nowych wyszukiwań; rozmowy, dokumenty, tekst już wysłany do modelu i wcześniejsze kopie zapasowe mają własny cykl życia.
 

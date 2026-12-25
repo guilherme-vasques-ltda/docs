@@ -7,22 +7,57 @@ description: "Dictá mensajes, tené charlas de voz en vivo con Berga o tus Bots
 Mexerica reúne **dictado**, **texto a voz (TTS)**, **voz en vivo** y **transcripción de audio y video recibidos** en **Configuración → Voz**.
 
 <Note>
-  En **Mexerica Cloud**, la voz está encendida. En un **servidor propio**, las funciones de voz (dictado, texto a voz, voz **Live**, **Gemini Live** y acciones habladas con Berga) quedan apagadas hasta que el administrador las active. En **Configuración → Voz** ves solo lo que tu servidor ofrece.
+  En **Mexerica Cloud**, la voz está encendida. En un **servidor propio**, las funciones de voz (dictado, texto a voz, voz **En vivo**, **Gemini Live** y acciones habladas con Berga) quedan apagadas hasta que el administrador las active. En **Configuración → Voz** ves solo lo que tu servidor ofrece.
 </Note>
+
+## Dónde está cada ajuste
+
+En Desktop, **Configuración → Voz** tiene cuatro pestañas:
+
+- **Lectura y dictado:** escuchá una respuesta escrita y hablá en vez de escribir.
+- **Voz en vivo:** charlá ida y vuelta con un Bot.
+- **Transcripción y traducción:** quién convierte las grabaciones en texto.
+- **Herramientas de audio:** qué Bots pueden crear o limpiar audio.
+
+Usá **Agregar conexión** para guardar una vez la clave de un servicio y usarla para todo lo que ese servicio ofrece. Si no ves las pestañas, tu app o tu servidor todavía usan la pantalla anterior, con secciones separadas.
+
+### Una voz para cada Bot
+
+Elegí una pestaña y después un Bot que hayas creado, o **Todos** para los Bots que se muestran ahí. **Deshacer** revierte el cambio. El dictado siempre es un ajuste tuyo, no del Bot.
+
+- En el panel del Bot, en **Voz**, **Abrir Voz** te lleva directo a estos ajustes.
+- **Usar mi voz habitual** quita la voz propia del Bot.
+- Quien escucha o llama usa y paga su propia clave.
+- En iPhone y Android, abrí **Áreas → Configuración → Voz y micrófono**. Necesita un servidor con voces por Bot.
 
 ## Dictado y Texto a Voz (con tu propia clave)
 
 Cuando está activo en el servidor, usá tus propias claves de API para hablar con los Bots y escuchar respuestas:
 
-- **Voz a texto (dictado):** en **Configuración → Voz → Dictado**, el bloque **Quién pasa tu voz a texto** lista **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** y **Muse (Meta)**, según lo que ofrezca el servidor. Cada proveedor muestra su estado (**Incluido**, **Pago al proveedor, con tu clave** o **Falta conectar**) y qué hace con el audio. Mexerica no guarda el audio en el servidor.
+- **Dictado estándar:** usá el micrófono del cuadro de mensaje, o **⇧⌘U** en Mac y **Ctrl+Shift+U** en Windows y Linux. Hasta **10 minutos** y **25 MiB** por grabación. Revisás el texto antes de enviarlo.
+- **Voz a texto con tu propia clave:** en **Configuración → Voz → Lectura y dictado**, el bloque **Quién convierte tu voz en texto** lista **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**, **OpenRouter** y **Vercel AI Gateway**, según lo que ofrezca el servidor. Cada proveedor muestra su estado (**Incluido**, **Pagado al proveedor, con tu clave** o **Falta conectar**) y una frase sobre qué hace con el audio. Mexerica no guarda el audio en el servidor.
   - **Deepgram:** usa la misma clave guardada para transcripción de audio y video; una clave sirve para todo.
   - **ElevenLabs:** usa la clave de ElevenLabs guardada en Voz. ElevenLabs puede conservar audio y texto según sus términos.
-  - **Muse (Meta):** usá una clave de Meta (**Obtener clave de Meta**). Antes del primer uso aceptás un aviso: tu audio va a Meta, que puede guardarlo sin límite de tiempo y, si viene de una suscripción de programación de Meta, puede usarlo para entrenamiento. Cada grabación dura hasta 10 minutos.
+  - **Google:** cada grabación puede pesar hasta **14 MiB**.
+  - **Muse (Meta):** usá una clave creada en el panel de Meta (**Obtener una clave de Meta**). La clave de una suscripción de Muse Code no sirve para dictar. Antes del primer uso leés y aceptás un aviso: tu audio va a Meta, que no entrena con él pero puede guardarlo sin un plazo general de borrado. **Retirar aceptación** frena los envíos futuros, pero no borra lo que ya se envió. Cada grabación puede durar hasta 10 minutos.
+  - **OpenRouter** y **Vercel AI Gateway:** el audio pasa por ellos hasta el creador del modelo, y paga la cuenta de ellos.
+- **Cambiar de conversación sin cortar el dictado (Desktop):** la grabación sigue y el texto va al borrador de la conversación donde empezó. Un aviso flotante muestra **Ir a la conversación**, **Detener y guardar borrador** y **Descartar grabación**. Solo corre una grabación por vez.
 - **Dictar en otras aplicaciones (Desktop, prendido por defecto):** apretá **⌥⇧⌘D** en Mac o **Ctrl+Alt+Shift+D** en Windows y Linux en cualquier app, hablá y apretá de nuevo. El texto va al portapapeles, listo para pegar. Cada dictado dura hasta **5 minutos** y usa la misma transcripción que el dictado, también con tu propia clave, así que un equipo sin suscripción también puede usarlo. Con la app en segundo plano, un aviso del sistema dice que el micrófono está escuchando.
-  - Cambiá las teclas o apagalo en **Configuración → Voz → Dictar en otras aplicaciones**: hacé clic en el atajo y apretá las teclas nuevas (el atajo siempre necesita una tecla modificadora, como Ctrl, ⌘, Alt o Shift).
+  - Cambiá las teclas o apagalo en **Configuración → Voz → Lectura y dictado → Dictar en otras aplicaciones**: hacé clic en el atajo y apretá las teclas nuevas (el atajo siempre necesita una tecla modificadora, como Ctrl, ⌘, Alt o Shift).
   - Si otra app ya usa esas teclas, el interruptor queda apagado y la pantalla lo avisa. El atajo se pausa mientras se graba una reunión en Notas. En Linux con Wayland, el sistema puede no dejar que la app use atajos.
-- **Texto a voz (TTS):** admite **ElevenLabs**, **Google** y **xAI (Grok)** (OpenAI TTS viene apagado por defecto).
-- **Herramientas ElevenLabs:** cuando está conectado, trabajos autorizados pueden generar audio directo.
+- **Lectura en voz alta:** hacé clic en el parlante debajo de una respuesta. Cada pedido lee hasta **4.000 caracteres**.
+  - **La voz de esta computadora (gratis):** la voz del propio sistema, sin mandarle el texto a nadie.
+  - Con tu propia clave: **ElevenLabs**, **Google**, **xAI (Grok)**, **Deepgram**, **OpenRouter** o **Vercel AI Gateway**, según el servidor. La lectura con **OpenAI**, cuando se ofrece, funciona solo hasta el 6 de enero de 2027.
+  - Probar una voz paga puede costar plata.
+
+### Respaldo para lectura y dictado
+
+Si el servidor lo ofrece, podés elegir un segundo servicio. Viene desactivado.
+
+1. En **Lectura y dictado**, conectá otro servicio y elegilo en **Respaldo (opcional)**.
+2. Hacé clic en **Activar el respaldo**, leé el aviso y hacé clic en **Permitir el respaldo**.
+
+El respaldo se usa solo cuando el servidor no encuentra la dirección del servicio principal, antes de que se envíe nada. Una clave que falta, un tope alcanzado o un rechazo del servicio no lo activan. Recibe el texto o el audio y puede cobrarte. No vale para llamadas ni para transcripción de archivos. Para sacarlo, usá **Quitar el respaldo**.
 
 ## Elegir el micrófono
 
@@ -50,12 +85,46 @@ Preguntá sobre algo que está en tu pantalla sin salir de la app en la que est�
 - **Qué se envía, y cuándo:** la grabación va a transcribirse apenas terminás de hablar, con el mismo servicio que tu dictado, también con tu propia clave. La imagen y la pregunta solo salen cuando hacés clic en **Enviar**. Esc o **Descartar** las descarta.
 - **Ventanas protegidas:** si hay abierta una ventana de banco, de pago o de un gestor de contraseñas, la app se niega a tomar la imagen. Minimizala y probá de nuevo. Las ventanas se reconocen por el nombre, así que revisá la imagen antes de enviar.
 - En Mac necesita el permiso de Grabación de pantalla. El atajo se pausa mientras se graba una reunión.
-- Cambiá las teclas o apagalo en **Configuración → Voz → Mostrar en pantalla**.
+- Cambiá las teclas o apagalo en **Configuración → Voz → Lectura y dictado → Mostrar en pantalla**.
 
 ## Voz Live y Berga por voz
 
-- **Live:** charla continua de voz con baja latencia (incluye **Gemini Live**, si está activo y tras aceptar sus términos).
+- **En vivo:** una charla de voz ida y vuelta, con tu propia clave de **OpenAI** o **Google** (**Gemini Live**, después de aceptar los términos). Suele costar más que escuchar una respuesta escrita.
+- **Cómo llamar:** en la conversación directa con el Bot o con Berga, hacé clic en el teléfono al lado del micrófono (**Llamar al Bot**). No funciona en grupos.
 - **Berga por voz:** preguntá cómo va el trabajo, pedile que haga algo o pasale un trabajo a uno de tus Bots. En el auto, en **Para vos**, aprobar requiere un toque en la pantalla (mirá [En el auto](/es-ar/apps/carplay)).
+
+### Durante la llamada
+
+- **Hablar cuenta como escribir:** el pedido va al mismo Bot, con las mismas herramientas y permisos. Con OpenAI, trabaja mientras seguís hablando. Si cortás, el trabajo sigue y el resultado queda en la conversación.
+- **Aprobar por voz:** cuando el Bot pediría aprobación en el chat, la voz lee todo lo que va a pasar y vos respondés. Las contraseñas, claves e inicios de sesión siempre quedan en la pantalla. Quien habla en tu llamada habla por vos, así que cortá antes de dejarle el dispositivo a alguien.
+- **Si se corta la conexión:** con OpenAI, el servidor se reconecta y la llamada sigue unos segundos después. Con Gemini, la llamada termina. Si tu propio dispositivo pierde la conexión, la llamada también termina.
+
+Límites: una llamada por persona, **30 minutos** por defecto, unos **10 minutos** en Gemini, y termina sola después de **60 segundos** de silencio. El servidor tiene que usar HTTPS.
+
+**¿Falló la llamada en el iPhone?** En **Áreas → Configuración → Voz y micrófono → Voz**, tocá **Compartir informe**. El resumen cubre solo el último intento y no tiene audio, mensajes ni datos de la cuenta. No se envía nada salvo que vos quieras.
+
+## Uso, costo y tope mensual
+
+En Desktop, en **Configuración → Voz**, la tarjeta **Uso y costo del mes** muestra cuánto usaste este mes **con tus propias claves**: minutos dictados, caracteres leídos en voz alta, minutos de llamadas en vivo, minutos transcriptos y usos de las herramientas de audio. Al lado hay un costo aproximado (≈), en dólares, a los precios públicos de los proveedores. Es una estimación: la que vale es la factura de tu proveedor. Cuando no hay precio por uso, muestra **Sin estimación**.
+
+- **Tope mensual (opcional):** en **Tope mensual**, elegí un monto o dejá **Sin tope**, que es el valor por defecto. Desde el 80% del tope, la pantalla te avisa. Al alcanzarlo, la lectura en voz alta, el dictado con tu clave, las pruebas de voz y las nuevas conversaciones **En vivo** se frenan hasta el mes que viene. Las herramientas de audio de los Bots y la transcripción de audio y video no se frenan: solo cuentan para la estimación.
+- **El tope ayuda, pero no es una garantía:** usa estimaciones, y el gasto real puede pasarlo un poco.
+- **Calculadora:** muestra cuánto costaría por mes cierta cantidad de uso a los mismos precios de lista. No cuesta nada.
+- **Por Bot:** en los ajustes de un Bot, solo quien lo creó ve **Uso de voz este mes**.
+- **Qué no se cuenta:** el uso incluido por el servidor (el plan del equipo). El administrador del servidor puede apagar esta pantalla, y los servidores viejos no muestran el costo.
+
+## Herramientas de audio para los Bots
+
+Con tu propia clave de **ElevenLabs**, un Bot puede crear y limpiar audio. Esto no cambia la voz del Bot. Viene desactivado.
+
+1. En **Configuración → Voz → Herramientas de audio**, conectá ElevenLabs.
+2. Activá solo lo que quieras:
+   - **Generar audio con voz:** hasta **2.500 caracteres**.
+   - **Efectos de sonido:** una descripción de hasta **450 caracteres**, un sonido de **0,5 a 30 segundos**.
+   - **Limpiar una grabación:** un archivo de hasta **25 MiB**. Solo lo puede pedir quien creó el Bot.
+3. En **Qué Bots pueden usarlo**, elegí los Bots.
+
+Después pedilo en la conversación, por ejemplo “narrá este párrafo”. Cada Bot puede usarlas hasta **20 veces por día**.
 
 ## Cambiar la voz y el ritmo durante la llamada
 
@@ -75,8 +144,23 @@ La transcripción convierte audios y videos recibidos por un Bot (como notas de 
 
 - **Mamute (proveedor estándar):** puede usar los minutos incluidos por el servidor o tu propia clave.
 - **Deepgram:** disponible con tu propia clave de Deepgram; guarda el audio solo mientras transcribe y Mexerica pide que no lo use para mejorar su servicio.
+- **Elegí uno:** en **Configuración → Voz → Transcripción y traducción**, usá **Quién transcribe**. Mexerica nunca pasa de uno a otro solo: con Deepgram elegido y sin clave, no se transcribe nada.
+- **Dónde permitir la transcripción:** activá o desactivá **WhatsApp**, **Archivos en los chats** y **Reuniones**. Los tres vienen activados. Con **Reuniones** desactivado, los Bots no entran a reuniones por vos.
+- **Traducir:** mandá la grabación en la conversación y pedí, por ejemplo, “transcribí esto y traducí el resumen al inglés”. La traducción usa Mamute y admite de 1 a 10 idiomas.
+- **Límites por defecto:** **60 minutos** y **100 MiB** por archivo. El servidor puede usar otros valores.
 - **Desde la CLI:** corré `mexerica transcription status` para ver qué ofrece el servidor y tus minutos del mes, y `mexerica transcription key set | test | remove` para gestionar tu clave (la CLI no transcribe archivos locales directo).
 
 <Note>
   **Privacidad de Mamute:** Mamute guarda el audio y el texto por **7 días** y los borra solos; no se pueden borrar antes.
 </Note>
+
+## Volver a intentar un dictado que falló
+
+**Dónde funciona:** Desktop.
+
+Si la grabación no se puede pasar a texto, el aviso puede mostrar **Volver a intentar**. Mexerica manda la misma grabación, sin que vuelvas a hablar.
+
+- El texto va a la conversación donde empezó el dictado. No se envía solo.
+- También funciona cuando dictás la respuesta a una pregunta de un Bot: revisá el texto en el campo y hacé clic en **Enviar**.
+- En las respuestas, la grabación queda solo en la memoria mientras el aviso está abierto. Cerrar el aviso o cambiar de equipo la descarta.
+- Cada intento puede volver a contar en tu proveedor de voz.

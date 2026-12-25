@@ -10,19 +10,54 @@ Mexerica bündelt **Diktat**, **Sprachausgabe (TTS)**, **Live-Stimme** und die *
   Auf **Mexerica Cloud** ist Sprache aktiviert. Auf einem **selbst gehosteten Server** bleiben Sprachfunktionen (Diktat, Sprachausgabe, **Live**-Stimme, **Gemini Live** und gesprochene Berga-Aktionen) ausgeschaltet, bis der Administrator sie einschaltet. Unter **Einstellungen → Sprache** siehst du nur die Optionen, die dein Server anbietet.
 </Note>
 
+## Wo welche Einstellung liegt
+
+Am Desktop hat **Einstellungen → Stimme** vier Reiter:
+
+- **Vorlesen und Diktieren:** eine geschriebene Antwort anhören und sprechen statt tippen.
+- **Live-Stimme:** sich mit einem Bot hin und her unterhalten.
+- **Transkription und Übersetzung:** wer Aufnahmen in Text umwandelt.
+- **Audio-Tools:** welche Bots Audio erzeugen oder bereinigen dürfen.
+
+Mit **Verbindung hinzufügen** speicherst du den Schlüssel eines Dienstes einmal und nutzt ihn für alles, was der Dienst bietet. Siehst du die Reiter nicht, nutzt deine App oder dein Server noch den älteren Bildschirm mit getrennten Abschnitten.
+
+### Eine Stimme je Bot
+
+Wähle einen Reiter und dann einen von dir erstellten Bot oder **Alle** für die dort angezeigten Bots. **Rückgängig machen** nimmt die Änderung zurück. Das Diktat ist immer deine eigene Einstellung, nicht die des Bots.
+
+- Im Bot-Panel führt dich unter **Stimme** die Schaltfläche **Offene Stimme** direkt zu diesen Einstellungen.
+- **Meine Standardstimme verwenden** entfernt die eigene Stimme des Bots.
+- Wer zuhört oder anruft, nutzt und bezahlt seinen eigenen Schlüssel.
+- Auf iPhone und Android öffne **Bereiche → Einstellungen → Stimme und Mikrofon**. Dafür braucht es einen Server mit Stimmen je Bot.
+
 ## Diktat und Sprachausgabe (eigener Schlüssel)
 
 Wenn es auf dem Server aktiviert ist, bringst du deine eigenen API-Schlüssel mit, um mit deinen Bots zu sprechen und Antworten anzuhören:
 
-- **Sprache zu Text (Diktat):** Unter **Einstellungen → Sprache → Diktat** listet der Block **Wer deine Sprache in Text umwandelt** je nach Server **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** und **Muse (Meta)** auf. Jeder Anbieter zeigt seinen Status (**Enthalten**, **Direkt beim Anbieter mit deinem Schlüssel bezahlt** oder **Verbindung nötig**) sowie einen Satz dazu, was mit dem Audio passiert. Mexerica speichert das Audio nicht auf dem Server.
+- **Normales Diktat:** Nutze das Mikrofon im Nachrichtenfeld oder **⇧⌘U** am Mac und **Ctrl+Shift+U** unter Windows und Linux. Bis zu **10 Minuten** und **25 MiB** je Aufnahme. Du prüfst den Text vor dem Senden.
+- **Sprache zu Text mit eigenem Schlüssel:** Unter **Einstellungen → Stimme → Vorlesen und Diktieren** listet der Block **Wer deine Sprache in Text umwandelt** je nach Server **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**, **OpenRouter** und **Vercel AI Gateway** auf. Jeder Anbieter zeigt seinen Status (**Enthalten**, **Direkt beim Anbieter mit deinem Schlüssel bezahlt** oder **Verbindung nötig**) sowie einen Satz dazu, was mit dem Audio passiert. Mexerica speichert das Audio nicht auf dem Server.
   - **Deepgram:** nutzt denselben Schlüssel wie für die Audio- und Videotranskription; ein Schlüssel reicht für beides.
   - **ElevenLabs:** nutzt den in Sprache gespeicherten ElevenLabs-Schlüssel. ElevenLabs darf Audio und Text nach eigenen Bedingungen aufbewahren.
-  - **Muse (Meta):** nutze einen Meta-Schlüssel (**Meta-Schlüssel holen**). Vor der ersten Nutzung liest und bestätigst du einen Hinweis: Dein Audio geht an Meta, das es unbefristet aufbewahren darf; stammt der Schlüssel aus einem Meta-Coding-Abo, kann Meta Daten zum Training verwenden. Jede Muse-Aufnahme darf bis zu 10 Minuten lang sein.
+  - **Google:** Jede Aufnahme darf bis zu **14 MiB** groß sein.
+  - **Muse (Meta):** Nutze einen im Meta-Dashboard erstellten Schlüssel (**Hole sich einen Metaschlüssel**). Der Schlüssel eines Muse-Code-Abos funktioniert nicht für das Diktat. Vor der ersten Nutzung liest und bestätigst du einen Hinweis: Dein Audio geht an Meta, das nicht damit trainiert, es aber ohne allgemeine Löschfrist aufbewahren darf. **Zustimmung widerrufen** stoppt künftiges Senden, löscht aber nicht, was schon gesendet wurde. Jede Aufnahme darf bis zu 10 Minuten lang sein.
+  - **OpenRouter** und **Vercel AI Gateway:** Das Audio geht über sie an den Hersteller des Modells, und ihr Konto bezahlt.
+- **Gespräch wechseln, ohne das Diktat zu stoppen (Desktop):** Die Aufnahme läuft weiter, und der Text geht in den Entwurf des Gesprächs, in dem sie begann. Ein schwebender Hinweis zeigt **Geh zum Gespräch**, **Stoppen und Entwurf speichern** und **Aufnahme verwerfen**. Es läuft immer nur eine Aufnahme.
 - **In anderen Apps diktieren (Desktop, von Anfang an eingeschaltet):** Drücke in einer beliebigen App **⌥⇧⌘D** auf dem Mac oder **Ctrl+Alt+Shift+D** (Strg+Alt+Umschalt+D) unter Windows und Linux, sprich und drücke noch einmal. Der Text landet in der Zwischenablage, bereit zum Einfügen. Jedes Diktat dauert bis zu **5 Minuten** und nutzt dieselbe Transkription wie das normale Diktat, auch mit deinem eigenen Schlüssel. So kann auch ein Team ohne Abo es nutzen. Läuft die App im Hintergrund, sagt ein Systemhinweis, dass das Mikrofon zuhört.
-  - Ändere die Tasten oder schalte es aus unter **Einstellungen → Stimme → In anderen Apps diktieren**: Klicke auf das Tastenkürzel und drücke die neuen Tasten (es braucht immer eine Zusatztaste wie Strg, ⌘, Alt oder Umschalt).
+  - Ändere die Tasten oder schalte es aus unter **Einstellungen → Stimme → Vorlesen und Diktieren → In anderen Apps diktieren**: Klicke auf das Tastenkürzel und drücke die neuen Tasten (es braucht immer eine Zusatztaste wie Strg, ⌘, Alt oder Umschalt).
   - Nutzt eine andere App diese Tasten schon, bleibt der Schalter aus, und der Bildschirm sagt es. Das Tastenkürzel pausiert, während in Notizen ein Meeting aufgenommen wird. Unter Linux mit Wayland lässt das System Tastenkürzel von Apps möglicherweise nicht zu.
-- **Text zu Sprache (TTS):** unterstützt **ElevenLabs**, **Google** und **xAI (Grok)** (OpenAI-TTS ist standardmäßig deaktiviert).
-- **ElevenLabs-Werkzeuge:** wenn verbunden, können freigegebene Aufträge direkt Audio erzeugen.
+- **Vorlesen:** Klicke auf den Lautsprecher unter einer Antwort. Jede Anfrage liest bis zu **4.000 Zeichen** vor.
+  - **Die Stimme dieses Computers (kostenlos):** die Stimme des Systems selbst, ohne den Text an jemanden zu senden.
+  - Mit eigenem Schlüssel: **ElevenLabs**, **Google**, **xAI (Grok)**, **Deepgram**, **OpenRouter** oder **Vercel AI Gateway**, je nach Server. Vorlesen über **OpenAI**, falls angeboten, geht nur bis zum 6. Januar 2027.
+  - Das Probehören einer kostenpflichtigen Stimme kann Geld kosten.
+
+### Reserve für Vorlesen und Diktat
+
+Bietet der Server das an, kannst du einen zweiten Dienst wählen. Anfangs ist er aus.
+
+1. Verbinde unter **Vorlesen und Diktieren** einen weiteren Dienst und wähle ihn bei **Ersatzdienst (optional)**.
+2. Klicke auf **Ersatzdienst aktivieren**, lies den Hinweis und klicke auf **Ersatzdienst erlauben**.
+
+Die Reserve wird nur genutzt, wenn der Server die Adresse des Hauptdienstes nicht findet, bevor etwas gesendet wird. Ein fehlender Schlüssel, ein erreichtes Limit oder eine Ablehnung des Dienstes löst sie nicht aus. Sie erhält den Text oder das Audio und kann dir Kosten berechnen. Für Anrufe und Dateitranskription gilt sie nicht. Zum Entfernen nutze **Ersatzdienst entfernen**.
 
 ## Das Mikrofon wählen
 
@@ -50,12 +85,46 @@ Stelle eine Frage zu etwas auf deinem Bildschirm, ohne die aktuelle App zu verla
 - **Was wann gesendet wird:** Die Aufnahme geht zur Transkription, sobald du fertig gesprochen hast, über denselben Dienst wie dein Diktat, auch mit deinem eigenen Schlüssel. Bild und Frage gehen erst raus, wenn du auf **Senden** klickst. Esc oder **Verwerfen** verwirft beides.
 - **Geschützte Fenster:** Ist ein Fenster einer Bank, einer Zahlung oder eines Passwortmanagers offen, macht die App kein Bild. Minimiere es und versuche es noch einmal. Fenster werden am Namen erkannt, prüfe das Bild also vor dem Senden.
 - Auf dem Mac ist die Berechtigung für die Bildschirmaufnahme nötig. Das Tastenkürzel pausiert, während ein Meeting aufgenommen wird.
-- Ändere die Tasten oder schalte es aus unter **Einstellungen → Stimme → Auf dem Bildschirm zeigen**.
+- Ändere die Tasten oder schalte es aus unter **Einstellungen → Stimme → Vorlesen und Diktieren → Auf dem Bildschirm zeigen**.
 
 ## Live-Stimme und Berga per Stimme
 
-- **Live:** durchgehendes Sprachgespräch mit niedriger Verzögerung (inkl. **Gemini Live**, sofern auf dem Server aktiviert und nach Zustimmung zu den Anbieterbedingungen).
+- **Live:** ein Sprachgespräch hin und her, mit deinem eigenen **OpenAI**- oder **Google**-Schlüssel (**Gemini Live**, nach Zustimmung zu den Bedingungen). Es kostet meist mehr als das Anhören einer geschriebenen Antwort.
+- **So rufst du an:** Klicke im Direktgespräch mit dem Bot oder mit Berga auf das Telefon neben dem Mikrofon (**Rufe Bot auf**). In Gruppen geht es nicht.
 - **Berga per Stimme:** frag, wie die Arbeit läuft, lass es etwas erledigen oder gib einem deiner Bots einen Auftrag. Im Auto braucht in **Für dich** das Genehmigen ein Tippen auf das Display (siehe [Im Auto](/de/apps/carplay)).
+
+### Während des Anrufs
+
+- **Sprechen zählt wie Schreiben:** Die Bitte geht an denselben Bot, mit denselben Werkzeugen und Berechtigungen. Bei OpenAI arbeitet er, während du weiterredest. Legst du auf, läuft die Arbeit weiter, und das Ergebnis steht im Gespräch.
+- **Per Stimme freigeben:** Würde der Bot im Chat um Freigabe bitten, liest die Stimme alles vor, was passieren wird, und du antwortest. Passwörter, Schlüssel und Anmeldungen bleiben immer auf dem Bildschirm. Wer in deinem Anruf spricht, spricht für dich, lege also auf, bevor du das Gerät jemandem überlässt.
+- **Bricht die Verbindung ab:** Bei OpenAI verbindet sich der Server neu, und der Anruf geht nach ein paar Sekunden weiter. Bei Gemini endet der Anruf. Verliert dein eigenes Gerät die Verbindung, endet er ebenfalls.
+
+Grenzen: ein Anruf pro Person, standardmäßig **30 Minuten**, bei Gemini etwa **10 Minuten**, und er endet von selbst nach **60 Sekunden** Stille. Der Server muss HTTPS nutzen.
+
+**Der Anruf ist auf dem iPhone fehlgeschlagen?** Tippe unter **Bereiche → Einstellungen → Stimme und Mikrofon → Stimme** auf **Anrufbericht teilen**. Die Zusammenfassung betrifft nur den letzten Versuch und enthält keine Aufnahmen, Nachrichten oder Kontodaten. Nichts wird gesendet, außer du entscheidest dich dafür.
+
+## Nutzung, Kosten und Monatslimit
+
+Am Desktop zeigt unter **Einstellungen → Stimme** die Karte **Nutzung und Kosten diesen Monat**, wie viel du diesen Monat **mit eigenen Schlüsseln** genutzt hast: diktierte Minuten, vorgelesene Zeichen, Minuten in Live-Anrufen, transkribierte Minuten und Nutzungen der Audio-Tools. Daneben stehen ungefähre Kosten (≈) in US-Dollar nach den öffentlichen Preisen der Anbieter. Das ist eine Schätzung: Es zählt die Rechnung deines Anbieters. Gibt es keinen Preis pro Nutzung, steht dort **Keine Schätzung**.
+
+- **Monatslimit (optional):** Wähle unter **Monatslimit** einen Betrag oder lass **Ohne Limit**, den Standard. Ab 80 % warnt dich der Bildschirm. Ist es erreicht, stoppen Vorlesen, Diktat mit deinem Schlüssel, Stimmvorschauen und neue **Live**-Gespräche bis zum nächsten Monat. Audio-Tools für Bots sowie Audio- und Videotranskription stoppen nicht: Sie zählen nur zur Schätzung.
+- **Das Limit hilft, ist aber keine Garantie:** Es beruht auf Schätzungen, und die echten Ausgaben können etwas darüber liegen.
+- **Rechner:** zeigt, was eine bestimmte Nutzungsmenge pro Monat nach denselben Listenpreisen kosten würde. Er kostet nichts.
+- **Je Bot:** In den Einstellungen eines Bots sieht nur die Person, die ihn erstellt hat, **Stimmnutzung diesen Monat**.
+- **Was nicht zählt:** die vom Server enthaltene Nutzung (der Tarif des Teams). Die Serveradministration kann diesen Bildschirm abschalten, und ältere Server zeigen die Kosten nicht.
+
+## Audio-Tools für Bots
+
+Mit einem eigenen **ElevenLabs**-Schlüssel kann ein Bot Audio erzeugen und bereinigen. Das ändert nicht die Stimme des Bots. Anfangs ist es aus.
+
+1. Verbinde unter **Einstellungen → Stimme → Audio-Tools** ElevenLabs.
+2. Schalte nur ein, was du willst:
+   - **Machst du Sprachaudio:** bis zu **2.500 Zeichen**.
+   - **Soundeffekte:** eine Beschreibung mit bis zu **450 Zeichen**, ein Klang von **0,5 bis 30 Sekunden**.
+   - **Eine Aufnahme bereinigen:** eine Datei bis **25 MiB**. Nur die Person, die den Bot erstellt hat, kann darum bitten.
+3. Wähle unter **Welche Bots es nutzen dürfen** die Bots.
+
+Bitte dann im Gespräch darum, zum Beispiel „lies diesen Absatz vor“. Jeder Bot kann sie bis zu **20-mal am Tag** nutzen.
 
 ## Stimme und Tempo während eines Anrufs ändern
 
@@ -75,8 +144,23 @@ Die Transkription wandelt von einem Bot empfangene Audio- und Videodateien (wie 
 
 - **Mamute (Standardanbieter):** kann die im Server enthaltenen Minuten oder deinen eigenen Zugangsschlüssel nutzen.
 - **Deepgram:** mit deinem eigenen Deepgram-Schlüssel verfügbar; hält das Audio nur während der Transkription, und Mexerica bittet den Dienst, es nicht zur Verbesserung zu nutzen.
+- **Einen wählen:** Nutze unter **Einstellungen → Stimme → Transkription und Übersetzung** **Wer transkribiert**. Mexerica wechselt nie von selbst vom einen zum anderen: Ist Deepgram gewählt und kein Schlüssel da, wird nichts transkribiert.
+- **Wo transkribiert werden darf:** Schalte **WhatsApp**, **Dateien in Chats** und **Besprechungen** ein oder aus. Alle drei sind anfangs an. Ist **Besprechungen** aus, nehmen Bots nicht für dich an Meetings teil.
+- **Übersetzen:** Sende die Aufnahme ins Gespräch und bitte zum Beispiel „transkribiere das und übersetze die Zusammenfassung ins Spanische“. Die Übersetzung nutzt Mamute und nimmt 1 bis 10 Sprachen.
+- **Standardgrenzen:** **60 Minuten** und **100 MiB** je Datei. Der Server kann andere Werte nutzen.
 - **Über die CLI:** führe `mexerica transcription status` aus, um Serverangebote und Monatsminuten zu sehen, und `mexerica transcription key set | test | remove`, um deinen Schlüssel zu verwalten (die CLI transkribiert keine lokalen Dateien direkt).
 
 <Note>
   **Mamute-Datenschutz:** Mamute speichert Audio und Text **7 Tage** lang und löscht sie danach automatisch; ein früheres Löschen ist nicht möglich.
 </Note>
+
+## Ein fehlgeschlagenes Diktat erneut versuchen
+
+**Wo es geht:** Desktop.
+
+Lässt sich die Aufnahme nicht in Text umwandeln, zeigt der Hinweis vielleicht **Versuche es erneut**. Mexerica sendet dieselbe Aufnahme noch einmal, ohne dass du erneut sprichst.
+
+- Der Text geht in das Gespräch, in dem das Diktat begonnen hat. Er wird nicht von selbst gesendet.
+- Es geht auch, wenn du die Antwort auf die Frage eines Bots diktierst: Prüfe den Text im Feld und klicke auf **Senden**.
+- Bei Antworten bleibt die Aufnahme nur im Arbeitsspeicher, solange der Hinweis offen ist. Schließt du ihn oder wechselst das Team, wird sie verworfen.
+- Jeder Versuch kann erneut bei deinem Sprachanbieter zählen.

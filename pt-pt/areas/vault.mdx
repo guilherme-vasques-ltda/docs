@@ -6,20 +6,22 @@ description: "Guarde segredos encriptados nos seus próprios dispositivos, parti
 
 O **Vault** guarda os seus segredos — tokens, chaves de API, palavras-passe — encriptados nos seus próprios dispositivos. O servidor armazena apenas dados encriptados e nunca consegue abrir um item. Os Bots usam um item pelo nome, e o valor fica mascarado como `[vault:NAME]` quando a IA o utiliza.
 
-O Vault fica em **Definições → Vault**.
+O Vault fica em **Definições → Privacidade e segurança → Cofre**. Também funciona no iPhone e no Android, e cada dispositivo entra no Vault em separado.
+
+Os nomes dos itens não são encriptados. Não escreva neles nada secreto.
 
 ## Adicionar um dispositivo
 
-1. Abra **Definições → Vault** no computador.
+1. Abra **Definições → Privacidade e segurança → Cofre** no computador.
 2. Clique em **Adicionar este computador**.
-3. O primeiro dispositivo no Vault fica logo validado. Os seguintes ficam à espera de aprovação: abra o Vault num dispositivo já aprovado, confirme que ambos mostram o mesmo código e aprove.
+3. O primeiro dispositivo no Vault fica validado assim que o adiciona. Os seguintes ficam à espera de aprovação: abra o Vault num dispositivo que já esteja no Vault, confirme que ambos mostram o mesmo código e aprove. Quando a app lhe pedir para confirmar um dispositivo, compare os códigos e clique em **Confirmar → They match**.
 4. Quando remove um dispositivo, os outros deixam de confiar nele quando abrem o Vault. Se foi perdido ou roubado, termine também as sessões dele em **Dispositivos com sessão iniciada**.
 
 ## Palavra-passe do Vault
 
-Em **Definições → Vault** pode criar uma **palavra-passe do Vault** para abrir o Vault num novo dispositivo sem depender de outro dispositivo.
+Em **Definições → Privacidade e segurança → Cofre** pode criar uma **palavra-passe do Vault** para abrir o Vault num novo dispositivo sem depender de outro dispositivo no Vault.
 
-- Escolha uma palavra-passe que só você conhece, ou use uma chave gerada (mais segura) e guarde-a num gestor de palavras-passe ou em papel. O servidor nunca vê a palavra-passe nem a chave.
+- Escolha uma palavra-passe de pelo menos 12 caracteres que só você conheça, ou clique em **Use a generated key instead (more secure)** e guarde-a num gestor de palavras-passe ou em papel. O servidor nunca vê a palavra-passe nem a chave.
 - Num novo dispositivo, introduza a palavra-passe do Vault para o abrir.
 - Pode alterar a palavra-passe. Se alguém pode ter visto a antiga, mude-a e remova qualquer dispositivo que não reconheça.
 
@@ -28,7 +30,11 @@ Em **Definições → Vault** pode criar uma **palavra-passe do Vault** para abr
 Em **Itens**, dê um nome e um valor ao segredo e escolha com quem o partilhar.
 
 - O valor é encriptado neste computador antes de sair dele.
+- Cada valor pode ter até 64 KiB.
 - Guardar um item com o mesmo nome substitui o valor.
+- Pelo menos um dispositivo pessoal seu tem de continuar a conseguir ler o item.
+- Quem puder usar um computador com o qual partilha também pode ler o item.
+- Retirar o acesso não apaga uma cópia que o dispositivo já tenha lido. Altere o segredo onde foi emitido e guarde o novo valor.
 - Na lista, use **Mostrar** e **Ocultar** para verificar um valor.
 - Num Mac, o Mac pede-lhe que confirme que é você (Touch ID, Apple Watch ou a palavra-passe do Mac) antes de mostrar ou copiar um valor, ou de partilhar um item com mais um dispositivo. Uma confirmação dura 5 minutos e termina quando o ecrã bloqueia ou fecha a app. Cancelar não mostra nada. Retirar acesso nunca pergunta. Nos outros computadores, o Vault funciona como antes.
 - **Apagar** remove o item de todos os dispositivos e não pode ser desfeito.
@@ -37,23 +43,39 @@ Em **Itens**, dê um nome e um valor ao segredo e escolha com quem o partilhar.
 ## Usar com Bots e motores
 
 - Os Bots precisam de acesso ao item no computador onde correm.
-- O motor Claude Code pode usar um token do Vault: lê o item do Vault cada vez que arranca. Use **Adicionar ao Vault…** para guardar o token e depois escolha-o no seletor.
+- O motor Claude Code pode iniciar sessão com um código de acesso do Vault: o motor lê o item cada vez que arranca. Primeiro, use **Adicionar ao Cofre…** para pôr o computador no Vault e partilhar o item com ele. Depois, ao iniciar sessão no motor, escolha **Use an access code from the Vault**.
 - A IA consulta o valor pelo nome; o resultado da ferramenta mostra `[vault:NAME]` em vez do segredo.
 
 ## Na CLI
 
 ```bash
 mexerica vault enroll                  # adiciona o computador ao Vault
-mexerica vault devices                 # lista os dispositivos
+mexerica vault devices                 # lista os dispositivos e os códigos
+mexerica vault approve DEVICE          # aprova um dispositivo em espera
+mexerica vault confirm DEVICE          # confia num dispositivo já aprovado
+mexerica vault remove-device DEVICE    # remove um dispositivo
+mexerica vault password --help         # mostra os comandos da palavra-passe do Vault
 mexerica vault list                    # lista os itens
-mexerica vault set                    # guarda um valor lido da entrada padrão
+mexerica vault set NAME                # guarda um valor lido da entrada padrão
 mexerica vault get NAME                # mostra um item
 mexerica vault rm NAME                 # apaga um item
+mexerica vault restart                 # recomeça com um Vault novo e vazio
 ```
 
 ## Se perder os seus dispositivos
 
 Se um dispositivo saiu do Vault, os itens antigos continuam guardados mas deixam de abrir nele: adicione o dispositivo novamente para voltar a usar o Vault aí.
+
+### Recomeçar o Vault
+
+Se não restar nenhum dispositivo nem palavra-passe, pode começar um Vault novo e vazio.
+
+1. Abra o Vault e clique em **Start the Vault again**.
+2. Leia o aviso. **Sign out every other session of this account** termina as suas outras sessões.
+3. Marque que compreendeu e clique em **Continuar**.
+4. Confirme quem é iniciando sessão na conta outra vez.
+
+Os itens anteriores continuam guardados, mas nenhum dispositivo os consegue voltar a abrir. Os computadores e as Boxes que liam o Vault perdem o acesso, e terá de partilhar outra vez o que precisar.
 
 <Warning>
   Sem nenhum dispositivo no Vault e sem a palavra-passe do Vault, os itens antigos não podem ser recuperados. Guarde a palavra-passe ou chave gerada num local seguro.

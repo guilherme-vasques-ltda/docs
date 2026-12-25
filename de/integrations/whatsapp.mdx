@@ -10,21 +10,56 @@ Mit Mexerica verbindest du eine **WhatsApp**-Nummer direkt mit einem bestimmten 
   Diese Verbindung nutzt WhatsApp Web über einen inoffiziellen Client — es ist **kein** offizielles WhatsApp-Produkt. WhatsApp kann die Nummer einschränken oder sperren. Verwende immer eine **eigene Nummer**, deren Verlust du verkraften kannst, und lies vor dem Koppeln den Risikohinweis.
 </Warning>
 
+<Info>
+  WhatsApp ist auf dem Server **ausgeschaltet**, wenn es geliefert wird. Erscheint es nicht unter **Plugins** oder in den Bot-Details, bitte die Person, die den Server betreibt, es einzuschalten. Nur der Besitzer des Bots sieht und ändert diesen Teil.
+</Info>
+
+## Bevor du beginnst
+
+- eine Nummer nur für den Bot, mit geöffnetem WhatsApp auf einem Telefon;
+- ein Computer mit geöffnetem Mexerica Desktop, auf dem der Bot läuft;
+- eine **Claude Code**-KI, die für den Bot gewählt ist.
+
+## Die Nummer verbinden
+
+<Steps>
+  <Step title="Installieren">
+    Öffne auf Desktop **Plugins**, suche **WhatsApp** und klicke auf **Installieren**.
+  </Step>
+  <Step title="WhatsApp des Bots öffnen">
+    Geh zu **Bot-Einstellungen → Verbindungen → WhatsApp**, mit ausgewähltem Bot. Lies den Risikohinweis und klicke auf **Ich verstehe, fährst du fort**.
+  </Step>
+  <Step title="Telefon koppeln">
+    Klicke auf **Link mit QR-Code**. Öffne auf dem Telefon WhatsApp, geh zu **Linked devices → Link a device** und scanne den Code. Du kannst auch mit einem Code koppeln: Gib die Nummer mit Ländervorwahl ein und nutze **Link with phone number** auf dem Telefon.
+  </Step>
+  <Step title="Markieren, wer den Bot weckt">
+    Schalte unter **Kontakte** bei den richtigen Personen **Weckt den Bot auf** ein. Nachrichten von nicht markierten Personen wecken den Bot nicht.
+  </Step>
+  <Step title="Festlegen, was er darf">
+    Sieh dir unter **Einstellungen** die Voreinstellungen unten an. Am Anfang liest der Bot nur.
+  </Step>
+</Steps>
+
+Im WhatsApp-Bereich siehst du auch die Unterhaltungen, mit Suche und Filtern, und die empfangenen Medien.
+
 Um WhatsApp selbst im Terminal zu nutzen, ohne einen Bot zu verbinden, siehe [wacli](/de/integrations/wacli).
 
 ## Wo die Verbindung läuft
 
 - **Auf dem Computer des Bots (Desktop-Standard):** installiert über die **Plugins**-Seite von Desktop. Die WhatsApp-Sitzung und der Posteingang bleiben **lokal und versiegelt** auf deinem Computer; der Server erhält nur minimale Weck-Hinweise mit anonymisierter Chat-ID. Kommt ein Foto, ein Audio oder eine Datei an, erhält er auch Art, Länge und Größe.
-- **Auf dem Server:** die Verbindung läuft neben dem Server, der die Sitzung ruhend verschlüsselt speichert.
+- **Auf dem Server:** nur bei selbst gehosteten Installationen, die diesen Modus gewählt haben. Der Server speichert die Sitzung verschlüsselt.
 
-## Koppeln und vorsichtige Standards
+Ist der Computer des Bots aus, ist WhatsApp pausiert. Nachrichten kommen weiter auf dem Telefon an, und der Bot liest sie wieder, sobald der Computer an ist.
 
-Kopple per **QR-Code** oder **Kopplungscode**. Jeder verbundene Bot startet mit konservativen Standards:
+## Vorsichtige Standards
+
+Jeder verbundene Bot startet mit konservativen Standards:
 
 - **Wann der Bot aufwacht:** **Nur auf Anfrage im Chat** (Standard), **Bei jeder neuen Nachricht** oder **In festem Abstand** (15 bis 1.440 Min., Standard 60 Min.).
 - **Was der Bot darf:** **Nur lesen** (Standard), **In Direktchats antworten** oder **In Direktchats und Gruppen antworten**.
 - **Senden:** **Vor dem Senden fragen** (Standard, wartet auf dein OK im Posteingang) oder **Selbstständig senden**.
-- **Aufbewahrung im Posteingang:** 7, **30 (Standard)** oder 90 Tage. Ältere vom Telefon importierte Nachrichten sieht der Bot nur, wenn du das Lesen des Verlaufs aktivierst.
+- **Aufbewahrung:** 7, 30 oder 90 Tage. Auf dem Computer des Bots beginnt sie als **Noch nicht ausgewählt**, und nichts wird wegen seines Alters gelöscht, bis du wählst. Auf dem Server ist der Standard 30 Tage.
+- **Ältere Nachrichten:** Was vom Telefon kam, liest der Bot nur, wenn du **Lässt du den Bot ältere Nachrichten lesen** einschaltest.
 - **Audio- und Videotranskription:** wenn aktiviert, werden empfangene Audios und Videos transkribiert und versiegelt neben der Nachricht gespeichert.
 
 ## Antwort-Tempolimits
@@ -44,6 +79,13 @@ Damit Gespräche natürlich bleiben und Drosselung vermieden wird, setzt Mexeric
 - **Transkribieren:** Ist die Transkription an, bleibt der Text von Audios und Videos auf dem Computer des Bots und ist sichtbar, solange dieser an ist. Ist der Computer nach Eingang des Audios länger als eine Stunde aus, schlägt die Transkription fehl.
 - **Senden:** Bitte den Bot in deinem Chat mit ihm, einem markierten Kontakt ein Foto, ein Video, ein Audio oder ein Dokument aus seinen **Dateien** zu schicken. Es gelten dieselben Berechtigungen, dieselbe Freigabe und dasselbe Tempo wie bei Text.
 - **Nur Text:** Der Bot antwortet nur mit Text, wenn ihn eine eingehende Nachricht weckt und wenn die Verbindung auf dem Server läuft.
+
+## Trennen
+
+1. Trenne die Nummer im WhatsApp-Bereich des Bots.
+2. Öffne auf dem Telefon **Linked devices** und entferne das Gerät.
+
+WhatsApp unter **Plugins** zu entfernen nimmt nur das Programm vom Computer. Die Nummer bleibt verbunden und funktioniert wieder, wenn du es neu installierst.
 
 ## WhatsApp auf dem Computer des Bots aktualisieren
 

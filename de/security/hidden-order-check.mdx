@@ -23,6 +23,10 @@ Mexerica sucht immer nach bekannten Tricks in dem, was deine Bots lesen. Das ist
 
 Der Bot hat diesen Text bereits gelesen. Prüfe ihn, bevor du etwas genehmigst, das darauf beruht. Keine Warnung bedeutet nicht, dass der Text sicher ist.
 
+- **Was geprüft wird:** Seiten, Suchen und MCP-Dienste, die Claude Code liest, MCP-Dienste, die Codex liest, und die eigene Websuche von Mexerica. Nicht geprüft werden die eigene Suche von Codex, Terminalbefehle und die anderen Motoren.
+- **Was erkannt wird:** Formulierungen auf Portugiesisch, Englisch und Spanisch, auch getarnt, etwa in base64, mit vertauschten Buchstaben oder rückwärts geschrieben. Sehr lange Texte werden nicht vollständig gelesen.
+- **Es ist nur eine Warnung:** Nichts wird blockiert oder entfernt.
+
 ## Mit KI nach versteckten Anweisungen suchen
 
 Die KI-Prüfung ist aus, bis du sie einschaltest, und nutzt deine eigenen Schlüssel.
@@ -51,7 +55,11 @@ Was deine Bots lesen, geht an Google und im Zweifel an OpenAI. Passwörter und S
 
 Du siehst eine Warnung, und der Bot handelt nicht eigenständig, bis du ihm wieder schreibst. Die Nachricht eines Webhooks wartet auf dich.
 
-Die CLI zeigt nur die Warnung, unter der Aktion, die den Text gelesen hat.
+Die CLI zeigt die Warnung und den Grund unter der Aktion, die den Text gelesen hat.
+
+### Was geprüft wird
+
+Websuche und Seiten, Websuche mit eigenem Schlüssel, verbundene MCP-Dienste, E-Mails und andere Konten, die der Bot liest, und was ein Webhook liefert. Ein abgelehnter Schlüssel oder einer ohne Guthaben erscheint auf demselben Bildschirm. Entfernst du den Google-Schlüssel, ist die Prüfung aus.
 
 ### Geschätzte Kosten
 
@@ -62,3 +70,9 @@ Die CLI zeigt nur die Warnung, unter der Aktion, die den Text gelesen hat.
 Bis zu 2.000 Texte pro Tag. Danach, oder wenn eine KI nicht antwortet, läuft die kostenlose Prüfung von Mexerica allein weiter.
 
 In unserem Test mit 56 versteckten Anweisungen und 50 gewöhnlichen Texten, alle erfunden, fand die kostenlose Prüfung 14 Anweisungen, Google allein 54 und Google mit OpenAI alle 56. Keine der drei schlug bei einem gewöhnlichen Text an. Deine Ergebnisse können abweichen.
+
+### Wie lange der Bot nicht mehr von selbst handelt
+
+Ab der Version nach 0.180.0 gilt die Pause auch für das, was der Bot von selbst tut, etwa durch einen Auslöser oder eine geplante Aufgabe. Sie endet, wenn du ihm in der App schreibst, oder nach **36 Stunden**. Hat ein Hilfsauftrag den Text gelesen, fragt auch der Bot nach, der ihn erstellt hat.
+
+Ein einzelner Webhook verbraucht höchstens ein Viertel der Texte des Tages.

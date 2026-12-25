@@ -1,0 +1,54 @@
+---
+title: "Connecter un serveur ou un VPS"
+sidebarTitle: "Connecter un serveur"
+description: "Gardez vos Bots au travail sur un serveur Linux, par SSH ou avec une commande."
+---
+
+Connectez un serveur Linux pour que vos Bots continuent à travailler quand votre ordinateur est éteint. Ce peut être un VPS de n’importe quelle entreprise ou un ordinateur à vous.
+
+## Avant de commencer
+
+- Le serveur doit tourner sous Linux x64 ou ARM64 et avoir accès à internet.
+- Utilisez Desktop. Sur un téléphone, vous pouvez suivre le travail, mais pas lancer la connexion.
+- Les Bots s’exécutent avec l’utilisateur du serveur qui a fait l’installation. Ils peuvent atteindre tout ce que cet utilisateur peut atteindre.
+
+## Connecter par SSH
+
+<Steps>
+  <Step title="Ouvrez Ajouter un ordinateur">
+    Allez dans **Paramètres → Ordinateurs et IA**, cliquez sur **Ajouter un ordinateur** et choisissez **Votre propre ordinateur**.
+  </Step>
+  <Step title="Indiquez le serveur">
+    Saisissez `utilisateur@adresse`, ou le nom présent dans la configuration SSH de cet ordinateur.
+  </Step>
+  <Step title="Cliquez sur Connecter">
+    Mexerica installe ce qui manque sur le serveur et l’ajoute à votre liste d’ordinateurs.
+  </Step>
+</Steps>
+
+L’application utilise le SSH et les clés déjà présents sur cet ordinateur. Ils ne sont jamais envoyés à Mexerica.
+
+Si c’est la première fois que vous joignez ce serveur, la connexion est refusée. Exécutez `ssh utilisateur@adresse` dans le terminal, vérifiez et acceptez la clé du serveur, puis réessayez.
+
+## Connecter avec une commande
+
+Utilisez cette méthode si vous êtes déjà sur le serveur.
+
+1. Dans **Votre propre ordinateur**, cliquez sur **Copier** à côté de la commande.
+2. Collez-la et exécutez-la sur le serveur.
+
+<Warning>
+  La commande fonctionne une seule fois et expire au bout d’une heure. Ne l’envoyez à personne : elle relie le serveur à votre compte.
+</Warning>
+
+## Après la connexion
+
+- Mexerica revient tout seul quand le serveur redémarre.
+- Le serveur appartient à votre compte uniquement. Pour que l’équipe l’utilise, ouvrez son menu **⋯** et choisissez **Gérer l’accès…**.
+- Le serveur a encore besoin d’une IA. Connectez-vous avec votre compte, comme indiqué dans [Moteurs et ordinateurs](/fr/bots/runtimes). Mexerica AI ne tourne pas encore sur un VPS.
+
+## Si quelque chose ne va pas
+
+- **Le serveur est empêché de joindre Mexerica :** le réseau de l’hébergeur a été refusé. Utilisez un autre hébergeur ou contactez l’assistance.
+- **Commande expirée :** copiez-en une nouvelle.
+- **Serveur Mexerica auto-hébergé :** quand il ne propose pas l’installateur, seuls les ordinateurs qui ont déjà la [CLI](/fr/apps/cli) peuvent rejoindre. Cochez la case indiquant que la CLI Mexerica est déjà installée sur cet ordinateur.

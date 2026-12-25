@@ -8,13 +8,67 @@ description: "Naucz Mexerica, jak pracuje Twój zespół za pomocą Skills, i zn
 
 ## Korzystanie ze Skills
 
-- Poproś Bota o utworzenie Skill, gdy powtarzasz te same wskazówki, albo prześlij katalog ze skill do magazynu zespołu.
 - Zespołowa Skill obowiązuje Boty z dostępem do niej razem z instrukcjami zespołu i projektu. Szczegółowe instrukcje zlecenia nadal obowiązują.
 - Każdy Bot otrzymuje skills, z których może korzystać w rozmowie, w której działa.
+- Skill **Osobiste** dotyczy tylko Twoich wiadomości, w Twoich Botach i zleceniach. Jeśli zespołowa Skill ma tę samą nazwę, używana jest zespołowa.
+
+## Dodaj Skill
+
+**Gdzie działa:** komputer. Serwer musi mieć skonfigurowany magazyn skills. W zespole skills mogą dodawać administratorzy i redaktorzy. W przestrzeni **Osobiste** dodajesz własne.
+
+W **Ustawienia → Skills** wybierz **Zespół** lub **Osobiste** i użyj jednego z tych sposobów:
+
+- **Zapytaj Bot:** kliknij **Stwórz dla mnie umiejętność** albo poproś w rozmowie.
+- **Z Twojego komputera:** kliknij **Importuj z tego komputera** i wybierz spośród skills w `~/.claude/skills` i `~/.agents/skills`. Aby wszystko było stale takie samo, użyj **Ustawienia → Zsynchronizuj moją konfigurację**.
+- **Z GitHub:** kliknij **Zainstaluj z GitHub** i wklej adres publicznego repozytorium lub folderu.
+- **Pakiety Skills:** oficjalne, już sprawdzone zestawy. Zobacz niżej.
+- **Odkryj:** publiczny katalog. Zobacz koniec tej strony.
+
+Aby przekazać osobistą Skill zespołowi, użyj **Przejdź do umiejętności zespołowych**.
+
+### Pakiety skills
+
+**Gdzie działa:** komputer, iPhone i Android. Na telefonach są na górze strony konektorów. Domyślnie włączone, ale administrator serwera może je wyłączyć.
+
+1. Otwórz **Pakiety Skills** i wybierz pakiet.
+2. Kliknij **Wybierz umiejętności** i zaznacz te, których chcesz.
+3. Sprawdź licencję i pliki wykonywalne, jeśli są, i kliknij **Zainstaluj**.
+
+Obecne pakiety to **Matt Pocock skills** (inżynieria i produktywność) oraz **Cinetic** (filmy animowane tworzone kodem). Cinetic wymaga Pythona 3.10 lub nowszego. Na własnym komputerze zainstaluj też najpierw FFmpeg.
+
+Naraz możesz zainstalować do **50 skills**. **Sprawdź aktualizacje** pobiera nowe wersje. Skill, którą edytujesz, nie jest już aktualizowana przez pakiet.
+
+### Pobieraj nowe wersje z GitHub
+
+**Gdzie działa:** komputer, tylko z publicznymi repozytoriami.
+
+1. Otwórz Skill i kliknij **Link do GitHub**.
+2. Wpisz repozytorium, gałąź i folder.
+3. W **Kiedy GitHub ma nową wersję** wybierz **Powiedz mi i poczekaj na moją recenzję** albo **Nie sprawdzaj**.
+
+Gdy jest nowa wersja, obejrzyj zmienione pliki i wybierz aktualizację albo **Pomiń tę wersję**. **Odłącz** kończy powiązanie i zachowuje Skill.
+
+### Kontrola bezpieczeństwa
+
+Każda przesłana lub zaimportowana Skill przechodzi automatyczną kontrolę. Jest odrzucana, jeśli ma hasła lub klucze, niebezpieczne ścieżki plików albo instrukcje wyciekania poświadczeń. Wymaga przeglądu, jeśli próbuje obejść uprawnienia albo pobrać i uruchomić kod. Jest niedostępna, jeśli ma pliki niebędące tekstem, na przykład PDF i GIF, albo brakuje `SKILL.md`.
+
+Limity to **1000 plików**, łącznie **25 MB** i **10 MB** na plik.
+
+## Wybierz, co widzi każdy Bot
+
+**Gdzie działa:** komputer, z aktualnym serwerem. Tylko dla właściciela Bota.
+
+1. Przejdź do **Ustawienia → Bots** i otwórz Bota.
+2. W **Połączenia i skille** wybierz dla każdej pozycji:
+   - **Zawsze** (domyślnie): gotowe cały czas.
+   - **Na żądanie:** Bot widzi jedną krótką linię i ładuje tylko w razie potrzeby, w tej rozmowie.
+   - **Wyłączone:** Bot tego nie widzi i nie może załadować.
+
+Wybór nigdy nie daje nowego dostępu, a zatwierdzenia zostają te same. Dla skills **Na żądanie** i **Wyłączone** tylko przestają je proponować. Nie blokują ich plików, więc nie używaj ich, by ukryć sekret przed Botem.
 
 ## Zatwierdzanie Skills zespołu
 
-W Desktop administrator zespołu wybiera, jak dodawane są nowe Skills i zmiany:
+W wersji na komputer przycisk **Zatwierdzenie**, w **Ustawienia → Skills → Zespół**, otwiera stronę, na której administrator zespołu wybiera, jak dodawane są nowe Skills i zmiany:
 
 - **Zezwalaj** (domyślnie): nowe Skills i zmiany działają od razu.
 - **Pytaj o zatwierdzenie:** nowa Skill zostaje zapisana, ale nie działa i nie jest widoczna dla Botów do zatwierdzenia; przycisk pokazuje liczbę oczekujących. Zmiana istniejącej Skill przez członka zespołu, z aplikacji, przez Bot lub aktualizację GitHub, staje się **nową wersją** ze statusem **Nowa wersja czeka**. Zatwierdzona wersja działa do zatwierdzenia nowej. Administrator widzi autora lub Bot i pliki pojedynczo oraz wybiera **Zatwierdź** albo **Odrzuć**. Odrzucenie nowej Skill usuwa ją, a odrzucenie nowej wersji usuwa tylko tę wersję. Jeśli Skill zmieni się podczas sprawdzania, trzeba sprawdzić ją ponownie.
@@ -33,10 +87,11 @@ Przy wymaganym zatwierdzeniu lub blokadzie tylko administrator może usunąć Sk
 **Odkrywaj** przeszukuje przez Twój serwer skills udostępnione w publicznym katalogu `skills.sh`.
 
 1. Na stronie Skills kliknij **Odkrywaj**.
-2. Wpisz szukane hasło. Wyniki pokazują nazwę, autora i opis skill.
-3. Otwórz skill, aby zobaczyć podgląd, i kliknij **Zainstaluj**, aby dodać ją do wybranego miejsca.
+2. Wpisz szukane hasło albo wybierz kategorię, na przykład **Popularne** lub **Dokumenty**. Wyniki pokazują nazwę, autora i opis skill.
+3. Otwórz skill, aby zobaczyć jej pliki.
+4. Zaznacz **Sprawdziłem, skąd bierze się ta umiejętność** i kliknij **Zainstaluj**. Podczas instalacji nic się nie uruchamia.
 
-Wyszukiwanie korzysta z publicznego katalogu; otwieranie podglądu i instalacja wymagają roli edytora lub administratora zespołu, ponieważ zapisują pliki w przestrzeni zespołu. Gdy serwer nie ma włączonej funkcji Odkrywaj, pozycja się nie pojawia.
+Wyszukiwanie korzysta z publicznego katalogu; dla zespołu otwieranie podglądu i instalacja wymagają roli edytora lub administratora. W przestrzeni **Osobiste** może to każdy członek. Gdy serwer nie ma włączonej funkcji Odkrywaj, pozycja się nie pojawia.
 
 <Note>
   Skills to instrukcje: kierują zachowaniem Bota, ale nie nadają żadnych dodatkowych narzędzi ani uprawnień ponad te, które Bot już ma.

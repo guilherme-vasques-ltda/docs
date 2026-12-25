@@ -1,0 +1,49 @@
+---
+title: "Einmalige Prüfungen"
+sidebarTitle: "Einmalige Prüfungen"
+description: "Lass den Server eine Webadresse einmal zu einem von dir gewählten Zeitpunkt ansehen, ohne einen Bot zu wecken und ohne KI."
+---
+
+Eine **one-time check** öffnet eine Webadresse einmal zur festgelegten Zeit und schreibt das Ergebnis in ein Gespräch. Damit findest du zum Beispiel heraus, ob eine Website um 18 Uhr wieder erreichbar ist oder ob eine Seite schon einen bestimmten Text zeigt.
+
+Sie weckt den Bot nicht und nutzt keine KI. Um mehrmals nachzusehen, nutze einen [Loop](/de/bots/loops). Für wiederkehrende Arbeit nutze eine [Automatisierung](/de/bots/automations).
+
+**Wo es funktioniert:** Du planst und brichst am Desktop ab (Mac, Windows und Linux), mit aktualisiertem Server. Das Ergebnis erscheint auch auf iPhone und Android im Gespräch. Die Funktion ist standardmäßig an, die Serveradministration kann sie aber abschalten.
+
+## Eine Prüfung planen
+
+1. Öffne den **Automatisierungskalender** und gehe zum Reiter **Einmalige Prüfungen**.
+2. Klicke auf **Neue Prüfung**.
+3. Fülle **Name** und **Adresse** aus. Die Adresse muss mit `https://` beginnen, öffentlich sein und darf kein Passwort enthalten.
+4. Wenn du möchtest, fülle **Gesuchter Text** aus.
+5. Wähle das **Gespräch**, das Datum und die Uhrzeit.
+6. Markiere das Kästchen, das dem Server erlaubt, die Adresse einmal nur zum Lesen zu öffnen.
+7. Klicke auf **Prüfung planen**.
+
+Änderst du etwas im Formular, wird die Erlaubnis wieder entfernt, und du musst sie erneut markieren.
+
+## Wenn ein Bot eine vorschlägt
+
+Ein Bot kann eine Prüfung nur vorschlagen. Sie erscheint als **Ich warte auf dich**, mit der vollständigen Adresse. Nichts läuft, bis du auf **Akzeptiere** klickst.
+
+## Das Ergebnis verstehen
+
+- **Wie erwartet:** Die Adresse hat richtig geantwortet, und falls du einen Text angegeben hast, war er da.
+- **Anders als erwartet:** Die Antwort war anders, oder der Text wurde nicht gefunden.
+- **Keine gültige Antwort:** Die Adresse ließ sich nicht lesen.
+- **Nicht erlaubt:** Zur festgelegten Zeit stand etwas der Prüfung entgegen. Zum Beispiel hast du das Team verlassen oder das Gespräch archiviert.
+- **Ergebnis unbekannt:** Die Prüfung wurde abgebrochen. Sie wird nicht wiederholt.
+- **Abgelaufen:** Der Server war nach der festgelegten Zeit mehr als einen Tag nicht erreichbar.
+
+Der Anfang der Antwort (bis zu 600 Zeichen, als reiner Text oder JSON) erscheint nur, wenn niemand sonst das Gespräch lesen kann.
+
+## Abbrechen
+
+Klicke im Reiter **Einmalige Prüfungen** vor der festgelegten Zeit auf **Prüfung abbrechen**. Das lässt sich nicht rückgängig machen.
+
+## Grenzen
+
+- **Nur lesen:** Der Server stellt eine einzige Anfrage, ohne Anmeldung, und folgt keinen Weiterleitungen. Er sendet, bezahlt, ändert und löscht nie etwas.
+- **Wann:** 30 Sekunden bis 90 Tage im Voraus.
+- **Wie viele offen:** bis zu **10 pro Gespräch** und **30 pro Person** in jedem Team.
+- **Aufzeichnungen:** werden 30 Tage nach der festgelegten Zeit aufbewahrt.

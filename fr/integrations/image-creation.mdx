@@ -1,12 +1,19 @@
 ---
 title: "Création d’images"
 sidebarTitle: "Création d’images"
-description: "Laissez vos Bots créer des images à partir d’un texte avec votre propre clé fal.ai."
+description: "Créez des images avec vos Bots via fal.ai ou dans le studio d’images de Desktop, toujours avec votre propre clé."
 ---
 
-Avec votre clé fal.ai, vos Bots créent une image à la fois à partir d’un texte. Rien n’est envoyé avant que vous confirmiez cette image sur une carte dans la conversation.
+Il y a deux façons de créer des images dans Mexerica, et les deux utilisent votre propre clé :
 
-## Comment l’activer
+- **Demander à un Bot,** avec une clé fal.ai. C’est la suite.
+- **Les créer vous-même** dans le [studio d’images](#studio-d’images-desktop), avec votre propre compte d’IA.
+
+## Demander à un Bot
+
+Avec votre clé fal.ai, vos Bots créent une image à partir d’un texte, une à la fois. Rien n’est envoyé avant que vous ayez confirmé cette image sur une carte dans la conversation.
+
+### Mise en place
 
 <Steps>
   <Step title="Enregistrez la clé">
@@ -16,23 +23,40 @@ Avec votre clé fal.ai, vos Bots créent une image à la fois à partir d’un t
     Dans **Quels Bots peuvent l’utiliser**, sélectionnez les Bots qui peuvent demander des images. Aucun Bot n’est autorisé au départ.
   </Step>
   <Step title="Demandez et confirmez">
-    Demandez une image au Bot. La carte affiche le texte exact, la taille et le coût maximal. Cliquez sur **Créer l’image** pour l’envoyer ou sur **Annuler** pour ne rien envoyer.
+    Demandez une image au Bot. La carte montre le texte exact, la taille et le coût maximal. Cliquez sur **Créer l’image** pour l’envoyer ou sur **Annuler** pour ne rien envoyer.
   </Step>
 </Steps>
 
 <Warning>
-  Traitez la clé comme un mot de passe. Elle est chiffrée sur le serveur, seuls ses 4 derniers caractères s’affichent et les Bots ne la reçoivent jamais.
+  Traitez la clé comme un mot de passe. Elle est enregistrée chiffrée sur le serveur, seuls ses 4 derniers caractères s’affichent à l’écran et les Bots ne la reçoivent jamais.
 </Warning>
 
-## Bon à savoir
+### Bon à savoir
 
 - **Seulement pour vous :** le Bot ne demande des images que dans les messages que vous lui envoyez vous-même, une par message.
 - **Coût :** fal.ai facture votre compte. Par défaut, chaque Bot crée jusqu’à 10 images par jour ; l’administrateur du serveur peut changer cette limite.
-- **Sans crédit :** fal.ai refuse la demande et la carte indique que rien n’a été facturé. Ajoutez du crédit sur fal.ai et redemandez l’image.
+- **Sans crédit :** fal.ai refuse la demande et la carte indique que rien n’a été facturé. Ajoutez du crédit sur fal.ai et redemandez.
 - **Annuler n’est pas un remboursement :** si vous annulez ou supprimez le Bot après l’envoi, fal.ai peut quand même vous facturer.
-- **Si la réponse se perd :** la carte le signale et Mexerica ne renvoie rien. Vérifiez votre utilisation sur fal.ai avant d’en demander une autre.
-- **Ce qui sort de Mexerica :** fal.ai reçoit le texte de l’image. L’image terminée est conservée dans les fichiers du Bot.
+- **Si la réponse se perd :** la carte le dit et Mexerica ne renvoie pas la demande. Vérifiez votre usage sur fal.ai avant d’en demander une autre.
+- **Ce qui sort de Mexerica :** fal.ai reçoit le texte de l’image. L’image finie est conservée dans les fichiers du Bot.
 
 <Note>
-  Pour l’instant, la configuration se fait sur Desktop. Si **Création d’images** n’apparaît pas, mettez l’application à jour ou contactez l’administrateur du serveur.
+  Pour l’instant, la configuration se fait sur Desktop. Si **Création d’images** n’apparaît pas, mettez l’application à jour ou demandez à l’administrateur de votre serveur.
 </Note>
+
+## Studio d’images (Desktop)
+
+Créez ou modifiez des images vous-même, dans une conversation qui vous appartient. Desktop uniquement, avec le stockage sécurisé de l’ordinateur disponible.
+
+**Ce qu’il vous faut :** un compte API OpenAI, Gemini ou Grok connecté sur cet ordinateur, ou une clé **Meta Image 2**, que vous connectez dans le studio lui-même. Un abonnement ChatGPT ne suffit pas.
+
+1. Dans la zone de saisie, cliquez sur **+ → Créer ou modifier des images** puis sur **Nouvelle image**.
+2. Choisissez la **Connexion** et le **Modèle**, quand il y en a plusieurs, et écrivez **Ce qu’il faut créer**. Pour modifier, ouvrez une image et cliquez sur **Modifier cette image**.
+3. Si le modèle le permet, choisissez le **Format**, la **Résolution** (1K, 2K ou 4K) et la **Qualité**. Avec OpenAI, vous pouvez ajouter jusqu’à 16 images de référence en PNG, JPEG ou WebP, de 20 Mo chacune et 32 Mo au total au maximum.
+4. Cliquez sur **Vérifier le coût** et regardez ce qui sera envoyé et qui paie.
+5. Cliquez sur **Accepter les frais et envoyer**. Seul ce bouton envoie, et une seule fois.
+
+- **Coût :** le fournisseur facture votre compte. **Jusqu’à** est un plafond estimé ; le montant final est en général plus bas. Une qualité supérieure, de plus grandes tailles ou davantage de références peuvent coûter plus cher.
+- **Annuler n’est pas un remboursement :** si vous arrêtez après l’envoi, vous pouvez quand même être facturé.
+- **Ce que reçoit le fournisseur :** votre texte et les images choisies, jamais l’historique de la conversation.
+- **Où elles restent :** uniquement sur cet ordinateur, jusqu’à 16 images par conversation. Elles ne se synchronisent pas, ne sont pas montrées à d’autres personnes et n’entrent pas dans l’historique du Bot. L’original est conservé quand vous modifiez.

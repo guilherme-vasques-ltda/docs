@@ -1,0 +1,97 @@
+---
+title: "Cuenta e inicio de sesión"
+sidebarTitle: "Cuenta e inicio de sesión"
+description: "Cambiá tu perfil, activá la verificación en dos pasos, agregá llaves de acceso, cerrá sesión en otros dispositivos y usá tu propio servidor."
+---
+
+Esta página muestra cómo cuidar tu cuenta. Para las reglas detrás de cada protección, mirá [Seguridad y permisos](/es-ar/security/overview).
+
+## Usar tu propio servidor
+
+Por defecto, las apps se conectan al servidor de Mexerica (`https://api.mexerica.app`). Para usar tu propio servidor, indicá su dirección en la pantalla de inicio de sesión antes de entrar:
+
+- **Desktop:** abrí el menú **⋯** arriba a la derecha de la pantalla de inicio de sesión y hacé clic en **¿Servidor propio? Indicá la dirección**.
+- **iPhone y Android:** usá **Ajustes del servidor** en la pantalla de inicio de sesión.
+
+El inicio de sesión con Google no funciona en tu propio servidor, porque pasa por una página web alojada que ese servidor no tiene. Usá el código por correo. Mirá cómo correr el servidor en [Alojarlo en tu servidor](/es-ar/hosting/self-host).
+
+## Varias cuentas en una computadora
+
+En Desktop, usá **Agregar cuenta** en el menú de la cuenta de la barra lateral para entrar con otra cuenta. Seguís con la sesión iniciada en las demás y podés volver cuando quieras.
+
+## Cambiar tu perfil
+
+En **Configuración → Perfil**, cambiá tu foto, **Nombre** y **Nombre de usuario**, y después hacé clic en **Guardar cambios**. El nombre admite hasta 100 caracteres. El nombre de usuario admite hasta 40 y acepta letras, números, guiones bajos y guiones.
+
+El correo con el que iniciás sesión no se puede cambiar ahí. **Cerrar sesión** cierra la sesión solo en esta computadora.
+
+## Activar la verificación en dos pasos
+
+Con ella activada, para iniciar sesión también se pide un código de una app de autenticación, como 1Password o Google Authenticator.
+
+<Steps>
+  <Step title="Abrí Seguridad">
+    En Desktop, andá a **Configuración → Privacidad y seguridad → Seguridad** y activá **Verificación en dos pasos**. Tenés que haber iniciado sesión en los últimos 10 minutos. Si no, usá **Cerrar sesión y volver a iniciarla**.
+  </Step>
+  <Step title="Escaneá el código QR">
+    Escaneá el código QR con la app de autenticación, o escribí en ella la clave que se muestra.
+  </Step>
+  <Step title="Ingresá el código">
+    Escribí el código de 6 dígitos y hacé clic en **Activar**.
+  </Step>
+  <Step title="Guardá los códigos de recuperación">
+    Son 10 códigos y cada uno sirve una sola vez. Solo se muestran ahora: hacé clic en **Copiar códigos**, guardalos en un lugar seguro y después hacé clic en **Ya los guardé**.
+  </Step>
+</Steps>
+
+- **¿Perdiste la app de autenticación?** Al iniciar sesión, elegí **Usar un código de recuperación**.
+- **¿Te estás quedando sin códigos?** Usá **Nuevos códigos de recuperación**. Los viejos dejan de funcionar.
+- **Demasiados códigos equivocados:** después de 10 en 15 minutos, tenés que esperar.
+- **Desactivarla:** apagala y confirmá con un código.
+
+## Agregar una llave de acceso
+
+Una llave de acceso reemplaza el código de la app de autenticación por Touch ID, Windows Hello o una llave de seguridad. Funciona solo en Desktop y no inicia la sesión por sí sola: es el segundo paso del inicio de sesión.
+
+1. Activá la verificación en dos pasos.
+2. En **Seguridad**, hacé clic en **Agregar una llave de acceso**.
+3. Terminá en el navegador que se abre.
+
+Podés tener hasta 10. Para sacar una, hacé clic en **Quitar** y confirmá con un código.
+
+## Ver y cerrar sesiones en dispositivos
+
+En **Configuración → Privacidad y seguridad → Dispositivos con sesión iniciada**, ves dónde está abierta tu cuenta.
+
+- **Cerrar sesión**, al lado de un dispositivo, cierra solo esa.
+- **Cerrar sesión en los demás dispositivos** deja la sesión abierta solo en esta computadora.
+
+Un dispositivo sin uso durante 14 días tiene que volver a iniciar sesión. Toda sesión dura como máximo 30 días.
+
+## Conectar o quitar un método de inicio de sesión
+
+En **Configuración** > **Privacidad y seguridad** > **Seguridad**, el bloque **Métodos de inicio de sesión** muestra el código por correo y cada método que ofrece el servidor, marcado como **Conectado** o **No conectado**.
+
+### Conectar un método de inicio de sesión
+
+<Steps>
+  <Step title="Hacé clic en Conectar">
+    En **Métodos de inicio de sesión**, hacé clic en **Conectar** al lado del método. La app abre tu navegador.
+  </Step>
+
+  <Step title="Iniciá sesión con el proveedor">
+    Entrá a la cuenta del proveedor, como Google o Apple, en la página que se abrió en el navegador.
+  </Step>
+
+  <Step title="Confirmá el código que llegó a tu correo">
+    Mexerica manda un código al correo de tu cuenta. Ingresalo en la página del navegador. El código vence a los cinco minutos. Cuando lo confirmás, el método aparece como **Conectado**.
+  </Step>
+</Steps>
+
+### Quitar un método de inicio de sesión
+
+Abrí el menú al lado de un método conectado (**Más para**, seguido de su nombre), elegí **Quitar** y confirmá. Podés volver a conectarlo cuando quieras.
+
+- Para quitar un método hace falta un inicio de sesión reciente. Si entraste hace más de 10 minutos, la app te pide cerrar sesión y volver a entrar.
+- El servidor no te deja quitar la última forma que tenés de entrar a la cuenta.
+- Para Apple y OIDC, **Quitar** aparece solo cuando el servidor permite quitar esos métodos.

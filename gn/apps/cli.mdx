@@ -1,83 +1,302 @@
 ---
 title: "Línea de comandos (CLI)"
 sidebarTitle: "Línea de comandos (CLI)"
-description: "Eike, eñemongeta, ejapo automatización ha emyanyhẽ Vault terminal gui mexerica CLI ndive, interactivamente térã comando rupive."
+description: "Eike, eñemongeta, ejapo automatización ha eñangareko Vault rehe terminal guive mexerica CLI reheve, interactivamente térã comando rupive."
 ---
 
-`mexerica` CLI ha'e cliente terminal-pegua Mexerica-pe g̃uarã. Oñemongeta upe API peteĩetéva Desktop ha aplicación móvil ndive ha ome'ẽ interfaz pantalla kompleto-pe (TUI), ohasahápe ñemongeta peteĩ cuadro de texto yvýpe opytáva ári.
+`mexerica` CLI ha'e Mexerica cliente terminal-pegua. Oñe'ẽ Desktop ha aplicación móvil API voi ndive ha oikuave'ẽ interfaz pantalla tuichakue (TUI), ñemongeta ojupíva composer iguýpe opytáva ári.
 
 ## Emohenda
 
-CLI listo ndoñepublicáiti gueteri. Eipuru hag̃ua, ejapo build código gui `apps/cli`-pe (macOS térã Linux):
+Instalador omba'apo macOS ha Linux-pe, ARM64 ha x64 procesador-pe. Ndaipóri CLI instalador Windows-pe g̃uarã.
+
+```sh
+curl -fsSLo install.sh https://download.mexerica.app/cli/install.sh
+sh install.sh
+MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
+```
+
+Instalador ohecha cada archivo firma ha checksum omohenda mboyve. Nomoambuéi ne `PATH` ni shell perfil, upévare ko página techapyrã oipuru `MEXERICA_CLI` variable. Comando réra ymaguare, `nuphos`, oñemohenda avei ha omba'apo gueteri ko'ágã.
+
+| Instalador variable | Mba'épa ojapo |
+| :--- | :--- |
+| `NUPHOS_VERSION` | Omohenda peteĩ versión específica, ojehaíva `X.Y.Z` ramo. |
+| `NUPHOS_INSTALL_DIR` | Omoambue carpeta instalación. |
+
+Versión oñemosarambíva ikatu itujave código fuente-gui. Ehecha nde mba'e `"$MEXERICA_CLI" --version` reheve, ha icomando `"$MEXERICA_CLI" --help` reheve.
+
+### Ejapo build código fuente-gui
+
+`apps/cli`-pe, macOS térã Linux-pe, Rust oñemohendáva reheve:
 
 ```sh
 cargo build --release --locked
 (umask 077; mkdir -p "$HOME/.local/share/mexerica/bin")
 install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica"
-MEXERICA_CLI="$HOME/.local/share/mexerica/bin/mexerica"
 ```
 
-<Note>
-  Instalador oñongatu binario `$HOME/.local/share/mexerica/bin`-pe omoambue'ỹre ne `PATH` térã perfil shell-gui, ha actualización automática oĩmbogue.
-</Note>
+### Ñembopyahu
+
+`"$MEXERICA_CLI" update` omohenda versión ipyahuvéva ko'ag̃agua ári, ohecha rire ifirma. Interfaz interactiva oheka versión pyahu ojepe'a jave. Rembogue hag̃ua upe jehecha, emoĩ `NUPHOS_NO_UPDATE_CHECK=1`.
 
 ## Eike (Iniciar sesión)
 
-- **Máquina navegador ndive:** `"$MEXERICA_CLI" login` oipe'a navegador; Desktop oĩrõ ojepe'áva, CLI oipuru jey iñinicio de sesión.
-- **SSH térã servidor pantalla'ỹre:** `"$MEXERICA_CLI" login --device` ohechauka peteĩ código eaprobá hag̃ua ambue dispositivo-pe, ndejéicha térã Bot dedicado peteĩ equipo-pe.
-- **Bot token:** `"$MEXERICA_CLI" bots NAME --token` ojapo token ha `"$MEXERICA_CLI" login --token -` omoñe'ẽ entrada estándar gui. Bot token propia ndive ikatu omoambue héra ha avatar añónte.
-- **Control de acceso:** `"$MEXERICA_CLI" token list` ohechauka inicio de sesión ko dispositivo-gui ha token Bots-gui; `token revoke ID` ombogue peteĩteĩ.
+- **Máquina navegador reheve:** `"$MEXERICA_CLI" login` oipe'a navegador. Desktop oikéramo, CLI oipuru jey ijeike.
+- **SSH térã servidor pantalla'ỹva:** `"$MEXERICA_CLI" login --device` ohechauka peteĩ código remoneĩ hag̃ua ambue tembipurúpe, nde voi ramo térã agente téra tee reheve peteĩ equipo-pe.
+- **Agente token:** `"$MEXERICA_CLI" login --token -` omoñe'ẽ token entrada estándar-gui, péicha ndopytái ne shell rembiasakuépe.
+- **Ehecha cuenta ojeporúva:** `"$MEXERICA_CLI" auth status` ohechauka máva oike ha moõpa oñeñongatu jeike. `auth list` ohysýi cuenta-kuéra ha `auth switch ACCOUNT` omoambue cuenta.
+- **Eñangareko jeike rehe:** `"$MEXERICA_CLI" token list` ohysýi CLI jeike ha agente token. `token revoke ID` orevoka peteĩteĩ.
+- **Esẽ:** `"$MEXERICA_CLI" logout` osẽ CLI-gui añónte. Desktop opyta ojeikéva.
+
+Jeike oñeñongatu sistema contraseña ñongatuhápe (Keychain, Credential Manager térã Secret Service).
+
+### Bot token
+
+`"$MEXERICA_CLI" bots NAME --token` ojapo peteĩ token omba'apóva Bot NAME ramo, péicha script ikatu omoñe'ẽ ha ohai icanal-kuérape. Token ojehechauka peteĩ jey añónte ha oiko Bot oñearchiva peve.
+
+### Peteĩ agente réra ha ta'anga
+
+Agente oñemoneĩva `login --device` reheve ikatu omoambue téra ha ta'anga imensaje ohechaukáva:
+
+```sh
+"$MEXERICA_CLI" agent-profile --name "On call" --avatar picture.png
+```
+
+Ta'anga ikatu peteĩ archivo térã PNG, JPEG térã WebP ta'anga dirección 2 MB peve.
 
 ## Interfaz interactiva
 
 ```sh
-"$MEXERICA_CLI"                    # oipe'a TUI peteĩ Bot pyahu rehe equipo estándar-pe
+"$MEXERICA_CLI"                    # oipe'a TUI ñemongeta pyahu-pe, equipo reipuru pahápe
 "$MEXERICA_CLI" resume [SESSION]   # osegi peteĩ ñemongeta térã oipe'a lista
 "$MEXERICA_CLI" team NAME          # omoambue equipo activo (térã /team TUI ryepýpe)
 ```
 
-TUI ryepýpe, `ctrl+\` (térã `ctrl+4` terminal oguereko'ỹva protocolo Kitty) ohechauka ne Bots **Fijado**, **Compartido** ha **Bots** guýpe, ha `p` ofija térã oipe'a favorito. Resẽrõ ambue hendápe ñembohovái ou aja, upe Turn osegi servidor-pe.
+TUI ryepýpe, `ctrl+\` (térã `ctrl+4` terminal Kitty teclado protocolo'ỹvape) ohysýi ne ñemongeta **Pinned**, **Shared** ha **Jobs** guýpe, ha `p` omboja térã onohẽ favorito. Resẽrõ ambue hendápe mbohovái oho aja, turno osegi servidor-pe.
 
 ## Comando script-pe g̃uarã
 
-Cada acción TUI oĩ avei comando interfaz'ỹre, ha `--json` osẽ dato máquina omoñe'ẽ hag̃uáicha:
+Haimete opa mba'e TUI ojapóva oĩ avei comando interfaz'ỹva ramo. `--json` opción ohai JSON.
+
+### Emondo mensaje
 
 ```sh
-"$MEXERICA_CLI" exec "list the EKS clusters"          # omondo, osẽ ñembohovái ha osẽ
-"$MEXERICA_CLI" exec --session ID "continue"          # osegi ñemongeta
-"$MEXERICA_CLI" exec --approve --agent Codex "..."    # opermiti acción ojeruréva aprobación
-"$MEXERICA_CLI" exec --project "Store" "run the tests" # tembiapo pyahu proyecto-pe
-"$MEXERICA_CLI" conversations [QUERY]                 # ñemongeta ramo guare térã jeheka
-"$MEXERICA_CLI" triggers [SESSION]                    # trigger tembiapo gui térã nemba'éva
-"$MEXERICA_CLI" triggers usage TRIGGER                # gasto trigger-gui 7 ára ohóvape
-"$MEXERICA_CLI" team [NAME] [--create]                # lista, estándar térã ejapo equipo
-"$MEXERICA_CLI" agents                                # lista motor equipo-gui
-"$MEXERICA_CLI" agents NAME --session ID              # ombohasa tembiapo motor NAME-pe
-"$MEXERICA_CLI" agents NAME --default                 # motor estándar tembiapo pyahúpe
-"$MEXERICA_CLI" agents NAME --login                   # eike jey motor-pe
-"$MEXERICA_CLI" bots                                  # lista ne Bots equipo-pe
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE]   # ejapo peteĩ Bot
-"$MEXERICA_CLI" model                                 # lista modelo motor-gui
-"$MEXERICA_CLI" model MODEL --effort E --session ID   # eiporavo modelo ha esfuerzo
-"$MEXERICA_CLI" stop --session ID                     # epyta ñembohovái oikóva
-"$MEXERICA_CLI" projects [NAME]                       # proyecto repositorio GitHub ndive
-"$MEXERICA_CLI" files list | usage | download | trash | restore  # archivo Bots ha papelera
-"$MEXERICA_CLI" voice keys | remove                         # llave BYOK voz-gui
-"$MEXERICA_CLI" transcription status | key set | test | remove  # estado transcripción, minuto ha llave
-"$MEXERICA_CLI" private --bot NAME | --room ID             # chat Incógnito cifrado (stdin/stdout)
-"$MEXERICA_CLI" auth status | list | switch            # emyanyhẽ cuenta CLI
-"$MEXERICA_CLI" vault enroll | devices | approve ID | list | get NAME | set NAME | rm NAME
-"$MEXERICA_CLI" logout                                # esẽ terminal-pe (Desktop opyta ojeikéva)
+"$MEXERICA_CLI" exec "list the EKS clusters"           # omondo, ohai mbohovái ha osẽ
+cat request.txt | "$MEXERICA_CLI" exec -               # omoñe'ẽ mensaje entrada estándar-gui
+"$MEXERICA_CLI" exec --session ID "continue"           # osegi peteĩ ñemongeta
+"$MEXERICA_CLI" exec --agent Codex "..."               # oiporavo trabajo pyahu motor
+"$MEXERICA_CLI" exec --approve "..."                   # omoneĩ acción ojeruréva aprobación
+"$MEXERICA_CLI" exec --project "Store" "run the tests" # trabajo pyahu peteĩ proyecto-pe
+"$MEXERICA_CLI" stop --session ID                      # ombopyta mbohovái oikóva
 ```
+
+`--project` ndaikatúi ojeporu `--session` ndive. Mbohovái oho salida estándar-pe, ha tembipuru rembiapo oho error estándar-pe. Código ñesẽ he'i mba'éichapa opa:
+
+| Código | He'iséva |
+| :--- | :--- |
+| `0` | Opa porã. |
+| `1` | Oĩ peteĩ error. |
+| `2` | Peteĩ acción oikotevẽ aprobación ha oñembotove. |
+
+### Ñemongeta, equipo, motor ha Bot
+
+```sh
+"$MEXERICA_CLI" conversations [QUERY]                  # ñemongeta ramoguare térã título jeheka
+"$MEXERICA_CLI" team [NAME]                            # ohysýi equipo térã omoambue ojepurúva
+"$MEXERICA_CLI" team NAME --create                     # ojapo peteĩ equipo
+"$MEXERICA_CLI" agents                                 # ohysýi equipo motor-kuéra
+"$MEXERICA_CLI" agents NAME --session ID               # ohasa peteĩ trabajo motor NAME-pe
+"$MEXERICA_CLI" agents NAME --default                  # motor predeterminado trabajo pyahúpe g̃uarã
+"$MEXERICA_CLI" agents NAME --login                    # oike jey peteĩ motor cuenta-pe
+"$MEXERICA_CLI" model --session ID                     # ohechauka trabajo modelo ha esfuerzo
+"$MEXERICA_CLI" model MODEL --effort E --session ID    # omoambue modelo ha esfuerzo
+"$MEXERICA_CLI" bots                                   # ohysýi ne Bot equipo-pe
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # ojapo peteĩ Bot
+"$MEXERICA_CLI" projects [NAME]                        # ohysýi proyecto térã ohechauka peteĩ
+"$MEXERICA_CLI" triggers [SESSION]                     # peteĩ trabajo trigger térã nde mba'e
+"$MEXERICA_CLI" triggers usage TRIGGER                 # trigger gasto 7 ára pahápe
+```
+
+- `model` `--session`'ỹre ohysýi motor modelo añónte.
+- `--avatar` oipyhy peteĩ Mexeriquinha id, `01-vermeer-girl`-icha.
+- Peteĩ Bot réra oguereko 120 tai peve.
+
+### Bot archivo
+
+Ko'ã comando omba'apo servidor oikuave'ẽ jave [Bot archivo](/gn/areas/drive).
+
+```sh
+"$MEXERICA_CLI" files list BOT [--folder FOLDER]       # archivo réra, tuichakue, ára ha id
+"$MEXERICA_CLI" files usage BOT                        # espacio ojeporúva carpeta rupi ha basura-pe
+"$MEXERICA_CLI" files upload BOT FILE [--folder FOLDER]
+"$MEXERICA_CLI" files download BOT FILE [--out PATH]
+"$MEXERICA_CLI" files trash BOT [FILE]                 # ohysýi basura térã omondo archivo upépe
+"$MEXERICA_CLI" files restore BOT FILE                 # onohẽ jey archivo basura-gui
+"$MEXERICA_CLI" storage                                # he'i ikatúpa reipuru ne ñeñongatuha tee
+```
+
+- Carpeta ha'e `recebidos` (ojeguerekóva, predeterminado), `gerados` (ojejapóva) ha isubcarpeta, `whatsapp`, `conversas` (ñemongeta), `backups` ha `exportacoes` (exportación).
+- `download` araka'eve ndohaíri archivo oĩmava ári.
+- [Ne ñeñongatuha tee](/gn/storage/overview) clave ojehai aplicación-pe añónte, araka'eve terminal-pe.
+
+### Ñe'ẽ ha transcripción
+
+```sh
+"$MEXERICA_CLI" voice keys                             # voz clave oñeñongatúva, ohechauka ipaha añónte
+"$MEXERICA_CLI" voice remove PROVIDER                  # ombogue clave: openai, google térã xai
+"$MEXERICA_CLI" transcription status                   # estado, minuto ojeporúva ha clave
+"$MEXERICA_CLI" transcription key set                  # oñongatu ne transcripción clave tee
+"$MEXERICA_CLI" transcription key test                 # oproba clave
+"$MEXERICA_CLI" transcription key remove               # ombogue clave
+```
+
+Llamada ha [ñe'ẽ](/gn/apps/voice) ñemboheko oĩ aplicación-pe.
+
+### Incognito
+
+```sh
+"$MEXERICA_CLI" private --bot NAME                     # oñepyrũ Incognito ñemongeta
+"$MEXERICA_CLI" private --room ID                      # osegi peteĩ ñemongeta
+```
+
+Peteĩ [Incognito](/gn/bots/incognito) ñemongeta oñecifra extremo a extremo ha oipyhy texto añónte, ojehaíva térã entrada estándar-gui oñemoñe'ẽva, 32 KiB peve mensaje rupi.
+
+- `--device` oiporavo Bot computadora ne Vault oguereko jave peteĩgui hetave ambue tembipuru.
+- `--wait` he'i mboy segundo oha'arõta mbohovái. Predeterminado 120.
+- Peteĩha jey, remoañete tembipuru código terminal-pe. `--yes` ndohasái upe ñemoañete.
+
+<Warning>
+  Remondóramo ñesẽ peteĩ archivo térã ambue programa-pe, texto oñeñongatu upépe cifrado'ỹre.
+</Warning>
+
+### Vault
+
+[Vault](/gn/areas/vault) ha'e aplicación-pegua voi. Raẽ, emoĩ ko tembipuru:
+
+```sh
+"$MEXERICA_CLI" vault enroll [--name NAME]             # omoĩ ko tembipuru Vault-pe
+"$MEXERICA_CLI" vault devices                          # tembipuru ha código; * omarka kóva
+"$MEXERICA_CLI" vault approve DEVICE                   # oheja tembipuru pyahu omoñe'ẽ Vault
+"$MEXERICA_CLI" vault confirm DEVICE                   # ojerovia tembipuru oĩmávare
+"$MEXERICA_CLI" vault remove-device DEVICE             # onohẽ peteĩ tembipuru
+```
+
+Upéi eipuru item-kuéra:
+
+```sh
+"$MEXERICA_CLI" vault list                             # item réra
+"$MEXERICA_CLI" vault get NAME                         # ohai valor
+printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # oñongatu valor entrada estándar-gui
+"$MEXERICA_CLI" vault rm NAME                          # ombogue item
+```
+
+- Peteĩ téra oguereko 128 peve tai, papapy, punto, guion ha guion bajo. Peteĩ valor 64 KiB peve.
+- `approve` ha `confirm` ohechauka tembipuru código rembojoja hag̃ua. `--yes` ohasa upe porandu: eipuru rehechamáramo añónte.
+- Renohẽvo tembipuru nomoambuéi ne secreto. Tembipuru okañýramo, emoambue avei contraseña ha clave ikatúva omoñe'ẽ.
+
+**Bóveda ñe’ẽñemi** reheve, tembipuru pyahu oike oha'arõ'ỹre aprobación:
+
+```sh
+"$MEXERICA_CLI" vault password status
+"$MEXERICA_CLI" vault password create [--generated]    # ojapo contraseña, nde mba'e térã ojejapóva
+"$MEXERICA_CLI" vault password unlock                  # oipe'a Vault ko tembipurúpe upéva reheve
+"$MEXERICA_CLI" vault password sync                    # ombopyahu copia contraseña oñangarekóva
+```
+
+`"$MEXERICA_CLI" vault restart` oñepyrũ Vault pyahu nandi reperde rire opaite tembipuru. Omba'apo servidor oikuave'ẽramo añónte, ha servidor-kuéra oguereko ogue predeterminado-pe.
 
 Reipuru hag̃ua WhatsApp nde voi terminal-pe, rembojoaju'ỹre Bot, ehecha [wacli](/gn/integrations/wacli).
 
-## Emoñepyrũ ko computadora motor
+## Emomichĩ AI mandu'a
 
-`"$MEXERICA_CLI" agent` omoambue computadora peteĩ dispositivo Mexerica-pe, Desktop-icha: Claude Code ha Codex oñemohendámava osẽ opa equipo eimehápe `agent` oiko aja.
+`mexerica compact --session ID` omombyky mba'e AI oñongatúva imandu'ápe peteĩ trabajo térã chat-pe g̃uarã. Ne mensaje opyta upépe. Interfaz interactiva-pe, emondo `/compact` ha'eño.
 
-- Servidor avave ndoikéihápe, eipuru `"$MEXERICA_CLI" agent --join -` peteĩ token peteĩ jeýnte oñeme'ẽva ambue dispositivo gui térã administrador gui.
-- Linux systemd ndive ojapo ha omoñepyrũ servicio `mexerica-agent.service`; macOS-pe LaunchAgent `computer.mexerica.agent`. Gestor de servicio'ỹre (contenedor) omba'apo frente-pe.
-- Epyta hag̃ua, eipuru `systemctl --user disable --now mexerica-agent.service` Linux-pe térã `launchctl bootout gui/$(id -u)/computer.mexerica.agent` macOS-pe.
-- Mac pantalla ndive, `agent` ikatu ohechauka avei pantalla Desktop ha iPhone-pe. Linux oipuru escritorio Xvnc compartido; Windows ocomparti pantalla Desktop rupive añónte.
-- Comando ohasa variable proveedor de modelo emohendámava (ne llave nube térã gateway), ohechauka'ỹre log-pe. Máquina compartido-pe eipuru llave separado permiso michĩva ndive.
+- Mexerica ndojuhúiramo mba'éichapa omombykýta upe AI, interfaz interactiva oporandu oñepyrũ mboyve sesión pyahu. Script-pe, eipuru `--new-session` remoneĩ hag̃ua.
+- Sesión pyahu ohupyty mensaje ramoguare añónte. AI operde detalle itujavéva, ha ndaikatúi oñembojevy.
+- Comando ndoikói Incognito ñemongetápe.
+
+## Proyecto regla terminal-pe
+
+`mexerica projects NAME` ohechauka avei **Rules in force**, proyecto ojapovaʼekuépe ha privado aja. Regla borrador ndojehechái. Ehecha [Proyecto Bot](/gn/areas/project-bot).
+
+## Emomba'apo ko computadora motor
+
+`"$MEXERICA_CLI" agent` ojapo computadora-gui peteĩ Mexerica tembipuru, Desktop-icha: Claude Code ha Codex oñemohendámava ojehechauka opaite equipo reimehápe `agent` omba'apo aja.
+
+- Servidor avave ndoikéihápe, eipuru `"$MEXERICA_CLI" agent --join -` peteĩ jey ojeporúva token reheve, ome'ẽva ambue tembipuru térã self-hosted servidor administrador.
+- Linux-pe systemd reheve, comando omohenda ha oñepyrũ puruhára servicio `mexerica-agent.service`; macOS-pe omohenda LaunchAgent `computer.mexerica.agent`. Servicio ñangarekoha'ỹre (contenedor) omba'apo tenondépe.
+- **Oikotevẽ:** Node.js 22 térã ipyahuvéva. Node.js ndaipóriramo, comando omboguejy peteĩ ijeheguípe g̃uarã añónte.
+- Rembopyta hag̃ua, eipuru `systemctl --user disable --now mexerica-agent.service` Linux-pe térã `launchctl bootout gui/$(id -u)/computer.mexerica.agent` macOS-pe.
+- Mac pantalla reheve, `agent` ikatu avei oservi computadora pantalla Desktop ha iPhone-pe. Emoneĩ **Grabación Pantalla rehegua** ha **Accesibilidad rehegua** macOS ñemboheko-pe. Linux oipuru Xvnc escritorio compartido Xfce reheve, térã X11 pantalla ojepe'ámava; Wayland ndomba'apói. Windows ocomparti pantalla Desktop app rupive añónte.
+- Comando ombohasa modelo proveedor variable remoĩmava'ekue (ne clave nube térã gateway-icha), ohechauka'ỹre log-pe. Máquina compartida-pe, eipuru clave peteĩva ha michĩ alcance-va.
+- Join token oiko peteĩ jey ha opa 15 minuto-pe, ambue tiempo ojehechaukáramo añónte. Oike rire, computadora oñongatu icredencial tee.
+
+### Ehecha servicio log
+
+```sh
+journalctl --user -u mexerica-agent.service -f         # Linux
+tail -f ~/Library/Logs/mexerica-agent.log              # macOS
+```
+
+Linux-pe, servicio omba'apo jey hag̃ua resẽ rire sesión-gui, emomba'apo `sudo loginctl enable-linger "$USER"`. Servicio entorno variable oĩ `~/.config/mexerica/agent.env`-pe.
+
+## Opción global
+
+Ko'ã opción omba'apo opaite comando ndive:
+
+| Opción | Mba'épa ojapo |
+| :--- | :--- |
+| `--team TEAM` | Oipuru equipo oñeme'ẽva (id térã téra). Upéva'ỹre, CLI oipuru equipo reipuru pahague. `MEXERICA_TEAM` variable ojapo upéva avei. |
+| `--account ACCOUNT` | Omba'apo peteĩ Mexerica Desktop cuenta ramo (icorreo, térã iclave `auth list`-gui) ko comando-pe añónte. Ndojeporúi `login`, `logout`, `auth` ha `agent`-pe. |
+| `--json` | Ohai JSON. |
+| `--help`, `--version` | Ohechauka pytyvõ térã versión. |
+
+### Entorno variable
+
+| Variable | Mba'épa ojapo |
+| :--- | :--- |
+| `MEXERICA_API_URL` | Servidor CLI ojoajuha. Ipu'akave jeike oñeñongatúva ha dirección Desktop sign-in pantalla-pe oñeñongatúva-gui. |
+| `MEXERICA_LOGIN_URL` | Navegador sign-in página. Ani emoĩ ndaha'éiramo ne servidor tee. |
+| `MEXERICA_CLI_TOKEN` | Bot token ojeporúva oñeñongatu'ỹre. |
+| `MEXERICA_JOIN_TOKEN` | Peteĩ jey ojeporúva token `agent`-pe g̃uarã, `--join` rangue. |
+| `MEXERICA_TEAM` | Equipo ojeporútava, `--team`-icha. |
+| `MEXERICA_AGENT_HOME` | Carpeta `agent` oñongatuha idato. |
+| `NUPHOS_CLI_CONFIG` | Ambue tape ñemboheko archivo-pe g̃uarã. Predeterminado `~/.config/mexerica/cli.yaml`. |
+| `NUPHOS_NO_UPDATE_CHECK` | `1` reheve, ndohekái versión pyahu oñepyrũvo. |
+
+`MEXERICA_` variable tabla-pegua oipyhy avei héra ymaguare, `NUPHOS_` prefijo reheve (techapyrã, `NUPHOS_API_URL`). Mokõivéva oĩramo, `MEXERICA_` téra ogana.
+
+## TUI atajo
+
+| Tecla | Acción |
+| :--- | :--- |
+| `enter` | Emondo. |
+| `alt+enter`, `shift+enter` térã `ctrl+j` | Línea pyahu. |
+| `esc` | Ombopyta mbohovái, térã ojevy ipahaguépe. |
+| `ctrl+c` | Ombopyta mbohovái. Mbohovái ndaipóriramo, omopotĩ texto. Caja nandi ramo, osẽ. |
+| `ctrl+d` | Osẽ, caja nandi ramo. |
+| `ctrl+u` | Omopotĩ texto. |
+| `ctrl+a` térã `home`, `ctrl+e` térã `end` | Oho texto ñepyrũ térã pahápe. |
+| `tab` | Omohu'ã comando oñepyrũva `/` reheve. |
+| `ctrl+\` térã `ctrl+4` | Oipe'a ñemongeta lista. |
+| `↑` / `↓`, mouse rueda | Omongu'e ñemongeta. |
+| `pgup` / `pgdn` | Omongu'e peteĩ página. |
+| `y` / `n` | Ombohovái comando oha'arõva aprobación. |
+
+Lista-pe, `↑` ha `↓` oiporavo, `enter` omoañete ha `esc` omboty.
+
+| Comando | Acción |
+| :--- | :--- |
+| `/model` | Modelo ha razonamiento esfuerzo. |
+| `/full-access` | Omyendy térã ombogue Full Access. |
+| `/team` | Omoambue equipo. |
+| `/agents` | Equipo motor: eiporavo peteĩ, térã ejopy `l` eike hag̃ua. |
+| `/new`, `/resume` | Oñepyrũ térã osegi peteĩ ñemongeta. |
+| `/archive` | Oarchiva ko ñemongeta ha oñepyrũ pyahu. |
+| `/logout`, `/quit` | Osẽ sesión-gui, osẽ. |
+
+Ikatu rehai comando ñepyrũ añónte.
+
+### Full Access ñemongeta pyahúpe
+
+Ñemongeta pyahu oñepyrũ ne ñeporavo pahague reheve. Araka'eve ndereiporavóiramo, oñepyrũ Full Access-pe servidor oguereko jave comando peligroso ñehesa'ỹijo, ha CLI he'i ndéve peteĩ jey. Upe ñehesa'ỹijo'ỹre, oñepyrũ ojerurévo aprobación. Full Access-pe jepe, comando peligroso oha'arõ gueteri ne "heẽ".

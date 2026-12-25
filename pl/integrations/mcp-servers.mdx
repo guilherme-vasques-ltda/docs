@@ -1,0 +1,84 @@
+---
+title: "Serwery MCP"
+sidebarTitle: "Serwery MCP"
+description: "Podłącz do swoich Botów wewnętrzne narzędzie lub usługę spoza katalogu za pomocą zdalnego serwera MCP."
+---
+
+**MCP** (Model Context Protocol) to standard, który pozwala AI korzystać z narzędzi innego systemu. Dodaj serwer MCP, gdy Twój zespół używa wewnętrznego narzędzia lub usługi, której nie ma na [liście konektorów](/pl/integrations/connector-catalog).
+
+<Info>
+  Serwer MCP należy do zespołu i tylko **administrator** może go dodać, zmienić lub usunąć. Zrób to w wersji na komputer. Serwer musi być zdalny i mieć publiczny adres HTTPS.
+</Info>
+
+## Dodaj serwer
+
+<Steps>
+  <Step title="Otwórz formularz">
+    W **Złącza** przejdź do sekcji na końcu listy dla brakujących usług i kliknij **Dodaj własny serwer MCP**.
+  </Step>
+  <Step title="Nadaj nazwę">
+    Zacznij od litery lub cyfry. Używaj tylko liter bez akcentów, cyfr, `-` i `_`, do 64 znaków. Przykład: `internal-stock`.
+  </Step>
+  <Step title="Wklej URL">
+    Użyj adresu HTTPS serwera MCP, nie jego strony logowania. URL nie może zawierać nazwy użytkownika, hasła, `?` ani `#`.
+  </Step>
+  <Step title="Dodaj poświadczenie">
+    W sekcji dodatkowych informacji (nagłówków) kliknij **Dodaj nagłówek**. Najczęściej jest to `Authorization` z wartością `Bearer` i Twoim kluczem. Wartości są przechowywane zaszyfrowane i nigdy więcej nie są pokazywane.
+  </Step>
+  <Step title="Przetestuj i zapisz">
+    Kliknij **Połączenie testowe**, aby zobaczyć narzędzia oferowane przez serwer. Potem kliknij **Zapisz**.
+  </Step>
+  <Step title="Pozwól Botom">
+    Wybierz, które Boty mogą z niego korzystać i co każdy może robić. Zobacz [Uprawnienia Botów](/pl/integrations/bot-permissions).
+  </Step>
+</Steps>
+
+## Limity
+
+- Do 20 serwerów na zespół i 10 nagłówków na każdym.
+- Tylko zdalne serwery **Streamable HTTP**. Polecenia uruchamianego na Twoim komputerze nie można tu dodać.
+- Zapisanie nie loguje przez OAuth. Jeśli usługa przyjmuje tylko OAuth, poszukaj jej w katalogu.
+- Adresy sieci wewnętrznej i przekierowania są odrzucane.
+- Po zmianie URL zapisane nagłówki są usuwane. Wpisz je ponownie.
+
+<Note>
+  Serwery MCP skonfigurowane w samym Claude Code lub Codex zostają na Twoim komputerze. Nie pokazują się w **Złącza**.
+</Note>
+
+## Gdy serwer o coś pyta (komputer)
+
+Gdy rozmawiasz z Botem, serwer MCP, którego używa, może się zatrzymać i poprosić o informację. Nad polem wiadomości pojawia się karta z nazwą serwera, informacją, że prośba pochodzi z serwera zewnętrznego, i pytaniem. Karta ma dwie odmiany:
+
+- **Krótki formularz:** do 20 pól (tekst, liczba, data, wybór lub kilka pól wyboru). Wymagane pola mają `*`. Zatwierdź odpowiedź albo kliknij **Odmów**, aby odmówić.
+- **Link zewnętrzny:** otwórz link HTTPS i kontynuuj albo kliknij **Odmów**. Link otwiera się w przeglądarce tylko po kliknięciu i musi być adresem `https://` w publicznym internecie.
+
+Warto wiedzieć:
+
+- Formularze nigdy nie proszą o hasła, klucze, kody ani numery kart. Serwer, który próbuje, jest odrzucany.
+- Jeśli czeka kilka próśb, karta pokazuje, ile ich jeszcze jest.
+- Odpowiedź Bota czeka na Ciebie, gdy karta jest otwarta. Prośba bez odpowiedzi przez 5 minut przepada, a zatrzymanie odpowiedzi ją anuluje.
+- Te karty pojawiają się tylko w rozmowach, w których sam piszesz, nigdy w automatyzacjach ani kanałach. Tylko Ty możesz na nie odpowiedzieć.
+
+## Ostrzeżenie o dziwnym opisie (komputer)
+
+Opis narzędzia pisze ten, kto zrobił serwer, i może próbować w ten sposób przekazać Botowi ukryte polecenia. Gdy Mexerica coś podejrzewa, prośba o zatwierdzenie pokazuje ostrzeżenie.
+
+1. Kliknij **Pokaż opis narzędzia** i przeczytaj.
+2. Wybierz **Zatwierdź raz** lub **Odmów**.
+
+Ostrzeżenie to tylko wskazówka: jego brak nie dowodzi, że narzędzie jest bezpieczne. Działa z Claude Code i Codex i rozpoznaje tekst po portugalsku, angielsku i hiszpańsku.
+
+## Prompty MCP w menu `/` (komputer)
+
+Prompty oferowane przez serwery MCP, z których Bot może korzystać, pojawiają się w menu `/` pola wiadomości, z etykietą **MCP** i nazwą serwera.
+
+1. Wpisz `/` w polu wiadomości i wybierz prompt z etykietą **MCP**.
+2. Wypełnij pola w oknie, które się otworzy. Wymagane mają `*`, a każde przyjmuje do 2000 znaków.
+3. Kliknij **Podgląd**, aby zobaczyć pełny tekst zwrócony przez serwer.
+4. Wstaw ten tekst do pola wiadomości. Nie zostaje wysłany, więc możesz go najpierw poprawić.
+
+Obrazy i inne elementy nietekstowe są pomijane. Bardzo długie prompty są ucinane po 20 000 znaków i okno o tym informuje.
+
+## W drugą stronę
+
+Aby inna aplikacja AI korzystała z Mexerica przez MCP, zobacz [API i MCP](/en/developers/api-and-mcp).

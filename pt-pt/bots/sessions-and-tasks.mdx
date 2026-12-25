@@ -9,9 +9,9 @@ No dia a dia, trabalha em três separadores principais na barra lateral: **Bots*
 ## Conversas privadas, grupos e conversão
 
 - **Chat privado com Bot:** conversa direta e contínua entre si e um Bot.
-- **[Assuntos com o mesmo Bot](/pt-pt/bots/topics):** Abra conversas separadas com o mesmo Bot, uma por assunto, no Desktop.
-- **Canais e grupos de Bots:** reúna colegas e vários Bots — todos veem cada mensagem e decidem se respondem, com **Responder** direto, menções, **Modelos de Bot** e **Bots externos** (apenas grupos privados e texto direcionado).
-- **Converter entre Bot e Trabalho:** no menu da conversa pode alternar entre Bot e Trabalho, seguir/deixar de seguir, mudar nome, alterar avatar, copiar ligação ou **Arquivar** (visível em **Arquivados**).
+- **Canais e grupos de Bots:** reúna colegas e vários Bots — todos veem cada mensagem e decidem se respondem, com **Responder** direto, menções e **Bots externos** (apenas grupos privados e texto direcionado). Veja [Grupos e pessoas numa conversa](/pt-pt/bots/groups).
+- **[Tópicos com o mesmo Bot](/pt-pt/bots/topics):** abra conversas separadas com o mesmo Bot, uma por assunto, na Área de trabalho.
+- **Converter entre Bot e Trabalho:** no menu da conversa pode alternar entre Bot e Trabalho, seguir/deixar de seguir, mudar o nome, alterar o avatar, copiar a ligação ou **Arquivar**. Veja [Organizar conversas](/pt-pt/bots/organize).
 - **Depois de um Bot usar plugins de código:** se o Bot tem acesso a plugins de código, como o Capy ou o Devin, ou já leu dados através deles, a tarefa em que se transforma continua a ser só sua. O mesmo acontece ao chat que só você podia ler, depois de o Bot sair dele. A aplicação não permite partilhar e explica o motivo. Para trabalhar com outras pessoas, comece uma conversa nova. Os chats já partilhados com outras pessoas não mudam.
 - **Incognito:** abra um [chat privado encriptado ponta a ponta](/pt-pt/bots/incognito) fora do histórico e sem ferramentas.
 - **[Resumir conversa](/pt-pt/bots/summarize):** Receba um resumo curto da conversa aberta, com ligações para as mensagens de onde veio.
@@ -19,10 +19,12 @@ No dia a dia, trabalha em três separadores principais na barra lateral: **Bots*
 ## Trabalhos, Fork, Planos e Partilha
 
 - **Trabalhos avulsos e delegados:** crie um através de **Novo trabalho** ou deixe o Berga / outro Bot abrir um trabalho auxiliar em segundo plano que reporta quando termina.
-- **Fork (`/fork`):** use o menu da conversa ou `/fork` para bifurcar um Bot/trabalho (ou **bifurcar numa worktree isolada**) sem alterar a conversa original.
-- **Plano de trabalho:** quando um Bot propõe um plano passo a passo, pode **Aprovar**, **Aprovar passo**, **Pedir alterações**, **Pausar**, **Retomar** ou **Cancelar plano**. Quem pode ler o trabalho vê o plano; aprovar não aciona um Bot sozinho.
-- **Adicionar pessoas:** partilhe um trabalho como **Dono**, **Pode ver** (só leitura) ou **Pode responder**. Responder num trabalho ligado ao seu computador requer permissão de acesso ao computador primeiro.
+- **Fork (`/fork`):** escolha **Fazer fork do trabalho** (ou **Fazer fork do bot**) no menu da conversa, ou escreva `/fork`, para tentar outro caminho sem alterar o original. Para trabalhar no código em separado, use uma [cópia isolada](/pt-pt/areas/isolated-copies).
+- **Plano de trabalho:** um plano passo a passo com um **Resultado esperado** e até 20 passos. Pode **Aprovar**, **Aprovar passo**, **Pedir alterações**, **Pausar**, **Retomar** ou **Cancelar plano**, e cada passo pode levar provas. Quem pode ler o trabalho vê o plano; aprovar não aciona um Bot sozinho.
+- **[Adicionar pessoas](/pt-pt/bots/groups):** partilhe um trabalho como **Dono**, **Pode ver** (só leitura) ou **Pode responder**. Responder num trabalho ligado ao seu computador requer primeiro permissão de acesso ao computador.
 - **Tarefas partilhadas (1:1):** área dedicada na barra lateral para atribuir tarefas diretas entre dois colegas (**Para mim**, **Atribuídas por mim**, **Fechadas**), visíveis apenas para quem atribui e quem recebe.
+
+**Um trabalho e uma tarefa são coisas diferentes:** um **Trabalho** é o que um Bot faz. Uma **tarefa** é o que uma pessoa faz, e vive em **As minhas tarefas** ou em **Tarefas partilhadas**.
 
 ## Eliminar de vez um Bot arquivado (Desktop)
 
@@ -40,8 +42,10 @@ Quando já não precisa de um Bot arquivado, pode eliminá-lo de vez e libertar 
 
 ## Utilização de contexto e limpeza automática
 
-- Quando o motor está parado, a barra de contexto mostra **`{percent}% context used`**.
+- Quando a IA o informa, uma conversa parada mostra **`{percent}% of the conversation space used`**.
 - **Limpeza automática:** quando o histórico passa de **96 KB**, saídas antigas de ferramentas são reduzidas automaticamente (mantendo os **2 passos mais recentes** intactos) para manter sessões longas rápidas.
+- **Ajustar o resumo:** escreva `/auto-compact` na Área de trabalho para abrir os **Resumos automáticos da conversa**.
+
 - **`/compact`:** envie-o sozinho em qualquer chat com IA para encurtar o que a IA guarda na memória. Nunca é enviado como mensagem, e as suas mensagens continuam no chat. O Mexerica só diz que funcionou quando a IA confirma. Quando o Mexerica não encontra forma de compactar uma IA, pergunta primeiro se deve começar uma sessão nova só com as mensagens recentes: a IA perde os detalhes mais antigos, e isso não pode ser anulado. Se cancelar, nada muda. No chat direto, aplica-se à memória do próprio Bot, que os outros chats dele partilham; num grupo, só aos seus Bots. Funciona no Desktop, no iPhone, no Android, na extensão do Chrome e na CLI (`mexerica compact --session ID`).
 
 ## Enviar um ficheiro .zip
@@ -135,6 +139,47 @@ O detalhe mostra a parte usada, quanto falta, **Total utilizado** e, só quando 
 
 Por enquanto, só no Desktop: iOS, Android e CLI não mostram o anel.
 
+## A lista de passos do Bot (Área de trabalho)
+
+Quando um Bot escreve uma lista de passos antes de trabalhar, uma faixa por cima da caixa de mensagem mostra onde vai, como **Passo 2 de 5**. Clique em **Ver checklist** para abrir a lista completa.
+
+- **No resumo ao lado da conversa,** a parte **Progresso** separa o que está feito, o que está em curso e o que falta. Clique num passo para ir ao sítio da conversa onde aconteceu.
+- **Quem diz que está feito:** **O app verificou** significa que o Mexerica viu o comando terminar sem erros ou o ficheiro ser guardado. **O Bot diz** significa que há apenas a palavra do Bot. Nenhum dos dois garante que o trabalho está certo.
+- **Pausado** significa que faltam passos. O Bot não continua sozinho: envie uma mensagem.
+
+O iPhone, o Android e a CLI ainda não mostram a faixa.
+
+## Quanto detalhe técnico mostrar (Área de trabalho)
+
+Escolha no menu do olho no topo da conversa, ou em **Definições → Aparência → Atividade técnica**:
+
+- **Mostrar tudo:** o predefinido.
+- **Ocultar passos bem-sucedidos:** mantém os passos em curso, as falhas, as aprovações e as perguntas.
+- **Ocultar passos técnicos:** só um indicador durante o trabalho e a resposta final depois.
+- **Modo Zen:** apenas os seus pedidos, as respostas finais e os cartões em que tem de agir.
+
+As aprovações, perguntas e erros aparecem sempre. **Mostrar passos ocultos** abre o que foi escondido. A escolha é para este dispositivo.
+
+## Quando uma resposta para a meio
+
+Uma IA só consegue escrever um certo volume de cada vez. Quando uma resposta chega a esse limite, uma linha por baixo diz que foi cortada. O que já foi escrito mantém-se.
+
+- Na Área de trabalho, no iPhone e no Android, clique em **Continuar** na última resposta. O Bot segue de onde parou, sem refazer o que fez. Isto conta como uma mensagem sua.
+- Na CLI, escreva "continue".
+- O OpenCode não avisa quando corta uma resposta. Se uma terminar a meio, peça ao Bot que continue.
+
+Num Trabalho, se o Bot terminar sem escrever nada, o Mexerica pede-lhe a resposta uma vez, sozinho. Se não vier nada, o Trabalho mostra que não há resposta, e o trabalho já feito mantém-se.
+
+Se a ligação cair e a Área de trabalho não conseguir saber o que aconteceu, clique em **Atualizar conversa**. Procura a resposta guardada sem enviar a sua mensagem outra vez.
+
+## Comentar uma linha que o Bot mudou (Área de trabalho)
+
+Num Trabalho, abra **O que o Bot mudou**, clique numa linha alterada (ou Shift+clique para várias) e escreva um comentário. As linhas e a sua nota passam a ser um bloco na caixa de mensagem, e o Bot lê-as quando enviar.
+
+## Bots na mesma pasta
+
+Se dois dos seus Trabalhos trabalharem na mesma pasta do mesmo computador ao mesmo tempo, o Mexerica pode avisar um Bot de que outro editou um ficheiro que ele leu ou alterou. O aviso vai para o Bot e não impede a edição. Para os manter totalmente separados, use [cópias isoladas](/pt-pt/areas/isolated-copies).
+
 ## Sugestões durante a espera
 
 Apenas no computador: quando a resposta demora mais de 10 segundos, uma linha curta por baixo da linha de espera mostra algo que a aplicação faz, como um atalho de teclado ou como citar parte de uma mensagem. Aparece uma sugestão por resposta. Desaparece quando a resposta termina, quando há um erro ou quando o Bot precisa de si.
@@ -176,6 +221,8 @@ A pesquisa (**⌘K** / **Ctrl+K**) também encontra palavras dentro das mensagen
 - **A indexar mensagens antigas…:** logo a seguir a uma atualização do servidor, as mensagens antigas ainda estão a ser incluídas. A pesquisa já funciona, mas podem faltar alguns resultados antigos até terminar.
 - **Servidor mais antigo:** o filtro **Mensagens** não mostra nada, e o resto da pesquisa funciona como antes.
 
+O iPhone e o Android também têm pesquisa, e na Área de trabalho ela encontra ainda documentos, memórias e notas. Veja [Pesquisar na Mexerica](/pt-pt/bots/search).
+
 ## O que vai para a Caixa de entrada
 
 A **Caixa de entrada** guarda apenas itens à espera de si (**Precisa da sua resposta**, **À sua espera**, **Precisa de atenção** e **Menções**):
@@ -184,4 +231,12 @@ A **Caixa de entrada** guarda apenas itens à espera de si (**Precisa da sua res
 - **Não percebi (Desktop, iPhone e Android):** o Bot explica a mesma pergunta em palavras simples, com o que acontece em cada opção e um exemplo. A explicação aparece no cartão, em **Por outras palavras**. Pedir isto nunca conta como resposta: a pergunta continua aberta, com as mesmas opções. Pode fazê-lo até 3 vezes por pergunta e não aparece em cartões de segredos. Quando o Bot pede permissão para uma ação, esse cartão também tem o botão: a IA do Mexerica ou o seu Claude ligado explica a ação em palavras simples, até 3 vezes por cartão. Pedir isto nunca aprova nem recusa a ação.
 - **Guardar segredo no Vault:** quando um Bot pede uma credencial, o cartão encripta e guarda diretamente no [Vault](/pt-pt/areas/vault) no seu dispositivo — o valor **nunca aparece no chat nem para a IA**.
 - **Menções e pedidos de acesso ao computador.**
-- **Adiar:** adie qualquer item por **1 hora**, **Amanhã, 9:00** ou **Próxima segunda, 9:00**. Responder acorda logo o Bot em espera.
+- **Adiar:** adie uma pergunta por **1 hora**, **Amanhã, 9:00**, **Próxima segunda, 9:00** ou, na Área de trabalho, uma data e hora à sua escolha. Responder acorda logo o Bot em espera.
+
+## Novidades na lista e nas perguntas (Desktop)
+
+Num **Desktop** mais recente do que o 0.180.0:
+
+- **Todos / Não lidas:** por baixo de **Ativo / Adiado / Concluído**, veja só as conversas ativas com algo novo. A conversa aberta fica na lista até sair dela.
+- **Espreitar um Bot fixado:** passe o rato por cima para ver a última mensagem e o estado, sem o abrir nem o marcar como lido. **Esc** fecha.
+- **Uma resposta que não pôde ser enviada:** a pergunta volta com o motivo e com o que tinha escolhido ou escrito. Clique em **Enviar** outra vez. Volta vazia se o Bot mudou a pergunta, se recarregou a app, e nas aprovações e segredos.

@@ -1,0 +1,89 @@
+---
+title: "Calendly"
+sidebarTitle: "Calendly"
+description: "Połącz Calendly kluczem osobistym, zobacz swoje spotkania w Mexerica i wybierz, co może każdy Bot."
+---
+
+Mexerica łączy się bezpośrednio z **Twoim** Calendly. Widzisz spotkania, dostajesz powiadomienie, gdy ktoś rezerwuje, odwołuje lub przekłada, i wybierasz, Bot po Bocie, kto może korzystać z konta i do czego.
+
+<Info>
+  Calendly jest w **Złącza → Kalendarze → Calendly**. Domyślnie włączone; administrator serwera może je wyłączyć.
+</Info>
+
+## Jak zdobyć klucz Calendly
+
+Połączenie używa **klucza osobistego**: kodu, który tworzy dla Ciebie Calendly (nazywa go *personal access token*). Tworzysz go raz i wklejasz w Mexerica.
+
+<Steps>
+  <Step title="Otwórz stronę kluczy Calendly">
+    W Mexerica kliknij **Otwórz Calendly** na stronie Calendly. Albo zaloguj się do Calendly i przejdź do **Integrations › API and webhooks**.
+  </Step>
+  <Step title="Utwórz nowy klucz">
+    W **Personal access tokens** wygeneruj nowy klucz i nadaj mu nazwę, którą rozpoznasz, na przykład „Mexerica”.
+  </Step>
+  <Step title="Zaznacz uprawnienia">
+    Zaznacz uprawnienia wymienione na stronie Mexerica:
+
+    | Co robi Mexerica | Nazwa w Calendly |
+    | --- | --- |
+    | Widzi Twoje konto | `users:read` |
+    | Widzi typy wydarzeń i wolne terminy | `event_types:read` |
+    | Widzi Twoje spotkania | `scheduled_events:read` |
+    | Rezerwuje i odwołuje spotkania | `scheduled_events:write` |
+    | Tworzy linki jednorazowe | `scheduling_links:write` |
+    | Informuje, gdy ktoś rezerwuje lub odwołuje | `webhooks:write` |
+
+    Jeśli któregoś brakuje, Mexerica i tak się połączy. Karta konta mówi, czego Mexerica bez niego nie zrobi, i pokazuje **Otwórz Calendly**: utwórz nowy klucz ze wszystkim zaznaczonym i kliknij **Wklej nowy klucz**.
+  </Step>
+  <Step title="Skopiuj klucz">
+    Calendly pokazuje klucz **tylko raz**. Skopiuj go od razu.
+  </Step>
+  <Step title="Wklej w Mexerica">
+    Wróć do Mexerica, wklej klucz i kliknij **Połącz**. Mexerica sprawdza klucz w Calendly, zanim konto się pojawi.
+  </Step>
+</Steps>
+
+<Warning>
+  Traktuj klucz jak hasło: nie wysyłaj go w wiadomości i nie wklejaj nigdzie indziej. Mexerica przechowuje go zaszyfrowanego na serwerze i nigdy więcej nie pokazuje; ekran pokazuje tylko 4 ostatnie znaki. Boty nigdy go nie dostają.
+</Warning>
+
+## Konta i Boty
+
+- Możesz podłączyć do **10 kont Calendly**, każde z wybraną nazwą („Calendly”, „Calendly 2”).
+- Każde konto zaczyna **bez dozwolonych Botów**. Każdy Bot ma **Może używać** albo **Nie może używać**. Gdy pozwalasz Botowi, wybierasz:
+  - **Odczyt**: tylko sprawdza (widzi spotkania, gości i wolne terminy).
+  - **Niestandardowe**: zaznaczasz działania. **Utwórz** rezerwuje spotkania i tworzy linki jednorazowe; **Edytuj** przesuwa spotkania i oznacza nieobecnych; **Usuń** odwołuje spotkania.
+  - **Wszystko**: pozwala na każde działanie, także nowe.
+
+  **Niestandardowe** i **Wszystko** zawsze proszą o potwierdzenie.
+- Dozwolony Bot korzysta z Calendly, gdy prosisz o to w swoim czacie z nim lub w Zleceniu pod nim, tylko w zaznaczonym zakresie. Nie używa go w grupach, kanałach ani automatyzacjach Bota.
+- Jeśli klucz należy do administratora organizacji w Calendly, Mexerica i tak używa tylko **Twojego** kalendarza.
+
+## Co Bot robi w Twoim Calendly
+
+- **Rezerwacja** (z Utwórz): Bot rezerwuje spotkanie w wolnym terminie jednego z Twoich typów wydarzeń, dla wskazanego gościa. Calendly wysyła gościowi zaproszenie, a Bot mówi, co zarezerwował, z kim i kiedy.
+- **Przełożenie** (z Edytuj): gdy nowy termin jest już wybrany, Bot go rezerwuje, a potem odwołuje stary. Gość dostaje e-mail o odwołaniu i nowe zaproszenie. Aby gość sam wybrał termin, poproś Bota o wysłanie mu linku do przełożenia.
+- **Oznaczenie nieobecności** (z Edytuj): Bot oznacza (lub odznacza) gościa, który się nie pojawił.
+- **Odwołanie** (z Usuń): Bot odwołuje spotkanie dla wszystkich gości, z podanym powodem. Calendly wysyła im e-mail i nie da się tego cofnąć.
+- **Udostępnianie**: Bot wysyła Twój link rezerwacji, link jednorazowy lub link do przełożenia w czacie albo tam, gdzie poprosisz.
+
+<Note>
+  W darmowym planie Calendly Bot może zarezerwować do **5 spotkań dziennie** na konto. Powyżej limitu nic nie jest rezerwowane, a Bot proponuje link jednorazowy.
+</Note>
+
+## Powiadomienia o rezerwacjach
+
+Gdy ktoś rezerwuje, odwołuje lub przekłada w Twoim Calendly, telefon i komputer dostają powiadomienie z imieniem gościa, spotkaniem i godziną. Przełożenie daje jedno powiadomienie ze starym i nowym terminem.
+
+- Każde konto ma trzy przełączniki, na początku włączone: **Nowe rezerwacje**, **Odwołania** i **Przełożone spotkania**.
+- O odwołaniach, które robisz sam, nie ma powiadomień.
+- Powiadomienia wymagają uprawnienia „informuje, gdy ktoś rezerwuje lub odwołuje” i serwera, do którego Calendly może dotrzeć. Jeśli coś przeszkadza, karta konta mówi dlaczego.
+
+## Wymiana lub usunięcie klucza
+
+- Jeśli Calendly przestaje przyjmować klucz, karta pokazuje **Wklej nowy klucz**. Utwórz nowy w Calendly i wklej w tym samym miejscu: konto pozostaje to samo.
+- **Rozłącz** od razu usuwa klucz z Mexerica. Klucz nadal istnieje w Calendly, dopóki go tam nie usuniesz, w **Integrations › API and webhooks**.
+
+## Inne sposoby korzystania z Calendly
+
+Calendly jest też w **Mexerica Wtyczki**. Tylko połączenie z tej strony pokazuje Twoje spotkania w Mexerica i pozwala wybrać, co może każdy Bot.

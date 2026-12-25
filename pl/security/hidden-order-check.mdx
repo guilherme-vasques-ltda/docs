@@ -23,6 +23,10 @@ Mexerica zawsze szuka znanych sztuczek w tym, co czytają Twoje Boty. To nic nie
 
 Bot już przeczytał ten tekst. Sprawdź go, zanim zatwierdzisz coś na jego podstawie. Brak ostrzeżenia nie oznacza, że tekst jest bezpieczny.
 
+- **Na co patrzy:** strony, wyszukiwania i usługi MCP czytane przez Claude Code, usługi MCP czytane przez Codex oraz własne wyszukiwanie w sieci Mexerica. Nie patrzy na własne wyszukiwanie Codex, polecenia w terminalu ani inne silniki.
+- **Co rozpoznaje:** zwroty po portugalsku, angielsku i hiszpańsku, także ukryte, na przykład w base64, z pozamienianymi literami lub zapisane wspak. Bardzo długie teksty nie są czytane w całości.
+- **To tylko ostrzeżenie:** nic nie jest blokowane ani usuwane.
+
 ## Szukaj ukrytych poleceń z pomocą AI
 
 Sprawdzanie przez AI jest wyłączone, dopóki go nie włączysz, i korzysta z Twoich własnych kluczy.
@@ -51,7 +55,11 @@ To, co czytają Twoje Boty, trafia do Google, a w razie wątpliwości do OpenAI.
 
 Widzisz ostrzeżenie, a Bot nie działa samodzielnie, dopóki znowu do niego nie napiszesz. Wiadomość z webhooka czeka na Ciebie.
 
-CLI pokazuje tylko ostrzeżenie, pod działaniem, które odczytało tekst.
+CLI pokazuje ostrzeżenie i powód pod działaniem, które odczytało tekst.
+
+### Co sprawdza
+
+Wyszukiwanie i strony w sieci, research w sieci, połączone usługi MCP, e-mail i inne konta czytane przez Bota oraz to, co dostarcza webhook. Klucz odrzucony lub bez środków pokazuje się na tym samym ekranie. Usunięcie klucza Google wyłącza sprawdzanie.
 
 ### Szacowany koszt
 
@@ -62,3 +70,9 @@ Od 0,20 US\$ do 0,60 US\$ miesięcznie za około 900 tekstów; Google i OpenAI o
 Do 2 000 tekstów dziennie. Potem, albo gdy AI nie odpowiada, bezpłatne sprawdzanie w Mexerica działa dalej samo.
 
 W naszym teście z 56 ukrytymi poleceniami i 50 zwykłymi tekstami, w całości wymyślonymi, bezpłatne sprawdzanie znalazło 14 poleceń, samo Google 54, a Google z OpenAI wszystkie 56. Żadne z nich nie oznaczyło zwykłego tekstu. Twoje wyniki mogą być inne.
+
+### Jak długo Bot nie działa samodzielnie
+
+Od wersji po 0.180.0 wstrzymanie obejmuje też to, co Bot robi sam, na przykład przez wyzwalacz lub zaplanowane zlecenie. Kończy się, gdy napiszesz do niego w aplikacji lub po **36 godzinach**. Jeśli tekst przeczytało zlecenie pomocnicze, Bot, który je utworzył, też zaczyna pytać.
+
+Pojedynczy webhook zużywa najwyżej jedną czwartą dziennej puli tekstów.

@@ -1,21 +1,30 @@
 ---
-title: "Memorias"
-sidebarTitle: "Memorias"
+title: "Memorias e instrucciones"
+sidebarTitle: "Memorias e instrucciones"
 description: "Mirá, corregí, pausá y olvidá lo que los Bots pueden recordar sobre vos, tu equipo, tus Bots y tus canales."
 ---
 
-En **Configuración → Memorias** ves qué puede consultar el Bot y elegís qué guardar. La memoria ayuda a los Bots a recordar decisiones y preferencias entre trabajos, pero entra en el contexto enviado al modelo — revisá qué se guarda.
+En **Configuración → Memorias e instrucciones**, en Desktop, ves qué pueden consultar los Bots y elegís qué guardar. Las **Memorias** son lo que los Bots recuerdan. Las **Instrucciones** son reglas que tienen que seguir. La memoria ayuda a los Bots a recordar decisiones y preferencias entre trabajos, pero entra en el contexto enviado al modelo — revisá qué se guarda.
 
 ## Alcances
 
 | Pestaña | Qué guarda |
 | :--- | :--- |
-| **Personal** | Datos sobre vos dentro del equipo elegido. Un equipo nuevo arranca con un conjunto separado. |
-| **Compartida del equipo** | Datos compartidos y **Playbooks** del equipo. La IA debe chequear que sigan vigentes antes de usarlos. |
+| **Personal → Memorias** | Datos sobre vos dentro del equipo elegido. Un equipo nuevo arranca con un conjunto separado. |
+| **Personal → Instrucciones personales** | Tus reglas para tus Bots y trabajos en este equipo. Si usás **Sincronizar mi configuración**, el texto de tu `CLAUDE.md` también aparece acá. |
+| **Personal → Preferencias** | Pausa, fuentes bloqueadas, trabajos temporales, revisiones periódicas y estado de la memoria. |
+| **Equipo → Memorias** | Datos compartidos y **Playbooks** del equipo. La IA debe chequear que sigan vigentes antes de usarlos. |
+| **Equipo → Instrucciones del equipo** | Reglas para todos. Los miembros las leen; solo los administradores y editores las cambian. |
 | **Cuadernos** | Notas del **Bot** (el Bot y su dueño; privadas para el dueño) y notas internas de **canal** (decisiones, resúmenes, plazos, responsables y pendientes). |
 | **Revisiones** | Sugerencias de la revisión periódica de memorias personales (apagada por defecto). |
 | **Métodos** | Playbooks y procedimientos que pueden volverse una Skill personal tras confirmarlos. |
-| **Preferencias** | Pausa, fuentes bloqueadas, trabajos temporales y la revisión periódica. |
+| **Proyectos** | Memorias de proyecto, sincronizadas entre dispositivos. Vos elegís qué texto va al servidor y quién puede leerlo. |
+
+En **Personal → Memorias** y **Equipo → Memorias**, pasá de **Activo** a **Eliminadas** para encontrar y restaurar lo que se quitó.
+
+## Enseñarle algo a un Bot
+
+Decí en la conversación qué tiene que recordar, por ejemplo: "Recordá que prefiero informes cortos". Los Bots también guardan datos útiles mientras trabajan con vos. Mirá el resultado en **Personal → Memorias**.
 
 ## Recuerdo automático en trabajos privados
 
@@ -30,31 +39,67 @@ Corregir o borrar un registro desactiva su uso automático; para volver a usarlo
 ## Corregir, pausar y olvidar
 
 - Abrí un dato para ver su origen, historial y validez. Cuando lo **corregís**, el servidor guarda versiones previas y apaga su recuerdo automático.
+- Marcá un dato como **Útil** para confirmar que sigue valiendo.
 - Marcá un dato como **incorrecto** para sacarlo de la búsqueda; una **validez** vencida hace lo mismo.
 - En **Preferencias**, **Pausar memoria personal** frena la memoria en ese equipo, y los **trabajos temporales** impiden que un trabajo puntual use memoria.
-- **Bloquear una fuente** saca de la búsqueda datos y Playbooks de ese origen. El bloqueo es individual.
-- **Olvidar** quita un ítem de forma reversible; en un cuaderno pasa a **Olvidadas**. **Borrar definitivamente** elimina el texto, sus revisiones y referencias derivadas.
+- **Bloquear origen**, también en **Preferencias**, saca de la búsqueda datos y Playbooks de ese origen. El bloqueo es individual. El límite es de **100 orígenes bloqueados** y **100 trabajos temporales**.
+- **Quitar** saca una memoria de forma reversible. **Olvidar definitivamente** borra la memoria y su historial, y evita que el mismo contenido vuelva solo.
+- En un cuaderno, **Olvidar** manda la entrada a **Olvidadas**. **Borrar definitivamente** elimina el texto, sus revisiones y referencias derivadas.
 - La información ya compartida con otras personas se corrige o retira en el alcance compartido.
+
+Una corrección puede tener hasta **2.000 caracteres**. El motivo para quitar algo es opcional, hasta **300**.
+
+## Revisar memorias viejas
+
+**Dónde funciona:** Desktop, con el servidor actualizado.
+
+Ninguna memoria se borra solo por ser vieja. Pero después de un tiempo sin confirmación muestra **Revisar**, para que vos y tus Bots la verifiquen antes de confiar en ella:
+
+- **Datos:** 90 días.
+- **Archivos:** 30 días.
+- **Episodios:** 14 días.
+- **Nunca piden revisión:** preferencias, reglas y memorias incluidas en tu perfil.
+
+La barra de **Validez** se va vaciando a medida que se acerca la fecha. Muestra solo el tiempo, no si la memoria es verdadera.
+
+Para revisar varias juntas:
+
+1. En **Personal → Memorias**, elegí el filtro **Por revisar** o **Vencen en 15 días**.
+2. Marcá hasta **50** memorias.
+3. Elegí **Sigue vigente**, **Definir validez** o **Quitar**.
+
+Las memorias del equipo no tienen estos filtros.
+
+## Por qué apareció una memoria
+
+**Dónde funciona:** Desktop. iPhone, Android y la CLI todavía no muestran el motivo.
+
+Debajo de una respuesta, abrí **Consultó N memorias** para ver qué buscó el Bot. Cada una puede mostrar el motivo: **mismas palabras**, **mismo sentido**, **palabras y sentido**, **fijada en tu perfil** o **la marcaste como útil**. Hacé clic en una memoria para abrir sus detalles.
+
+## Estado de la memoria
+
+En **Personal → Preferencias**, **Estado de la memoria** muestra si la **Búsqueda por significado** está funcionando. Con ella, los Bots encuentran una memoria aunque uses otras palabras. Si dice **Preparándose**, **No disponible ahora** o **Desactivada en este servidor**, solo encuentran memorias con las mismas palabras. No se pierde nada. La activa quien administra el servidor.
 
 ## Cuadernos de canal
 
 Los cuadernos de canal guardan decisiones, resúmenes, plazos, responsables y pendientes de un canal interno. Una persona con permiso de escritura carga entradas, y el servidor rechaza textos que parezcan credenciales.
 
 - El Bot consulta solo el cuaderno del canal interno donde arrancó ese turno, y quien entra después no ve el historial anterior.
-- Si cambia la audiencia del canal, su autor o dueño con permiso de escritura puede usar **Compartir con miembros actuales**, verificando cuántos lectores hay (incluyendo Bots).
+- Si cambia la audiencia del canal, su autor o dueño con permiso de escritura puede usar **Compartir con los miembros actuales**, verificando cuántos lectores hay (incluyendo Bots).
 - En canales con invitados externos, Bots públicos o Bots cuyo dueño no participa, el cuaderno completo queda deshabilitado.
 
 ## Revisiones y métodos
 
 - La **revisión periódica** arranca apagada. Cuando la activás, el servidor busca duplicados, datos vencidos o sin uso, diferencias y correcciones repetidas en trabajos privados y te muestra la evidencia en **Revisiones**. Solo vos aplicás cambios, borrás ítems o proponés métodos.
 - En **Métodos**, un Playbook activo o proceso repetido puede volverse una Skill personal. Copiá los pasos y usalos en tres trabajos privados distintos revisando el resultado; el servidor pide confirmación manual en cada una antes de aprobar su uso privado.
-- En un trabajo privado o en el chat privado con tu propio Bot, el Bot puede preguntarte **¿Guardar esta forma de trabajar?** arriba del cuadro de mensaje en la app de escritorio. **Recordar** solo agrega un candidato en **Métodos**, que todavía necesita las tres confirmaciones y tu aprobación; **No** lo descarta.
+- En un trabajo privado o en el chat privado con tu propio Bot, el Bot puede preguntarte **¿Guardar esta forma de trabajar?** arriba del cuadro de mensaje en la app de escritorio. **Recordar** solo agrega un candidato en **Métodos**, que todavía necesita las tres confirmaciones y tu aprobación; **No** lo descarta. Una propuesta sin respuesta vence en 14 días. Para sacar un método que guardaste, usá **Quitar** en **Métodos**.
 - Una Skill personal de método guarda solo una referencia a la versión actual; el texto privado no entra en el paquete.
 
 ## Privacidad
 
 - La memoria personal aplica únicamente a tus trabajos privados abiertos en la app. Canales, tareas compartidas, webhooks, automatizaciones y orígenes externos tienen sus propias reglas y no la reciben.
 - Una automatización personal activa del dueño puede consultar memoria del equipo, sin acceso a la memoria personal ni escribir aprendizajes.
+- **Bot reservado:** lo que guarda queda con él. Ningún otro Bot encuentra esa memoria.
 - Una memoria nunca aprueba gastos, publicaciones ni acciones externas.
 - Olvidar aplica a nuevas búsquedas; charlas, documentos, texto ya enviado al modelo y backups anteriores siguen su propio ciclo.
 

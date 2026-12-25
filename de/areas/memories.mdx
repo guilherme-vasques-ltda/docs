@@ -1,21 +1,30 @@
 ---
-title: "Erinnerungen"
-sidebarTitle: "Erinnerungen"
+title: "Erinnerungen und Anweisungen"
+sidebarTitle: "Erinnerungen und Anweisungen"
 description: "Sieh nach, korrigiere, pausiere und vergiss, was sich Bots über dich, dein Team, deine Bots und deine Kanäle merken dürfen."
 ---
 
-Unter **Einstellungen → Erinnerungen** siehst du, worauf die KI zugreifen kann, und entscheidest, was behalten wird. Erinnerungen helfen Bots, sich über Aufträge hinweg an Entscheidungen und Vorlieben zu erinnern, werden aber Teil des Kontexts für das Modell — prüfe daher regelmäßig, was gespeichert ist.
+Unter **Einstellungen → Erinnerungen und Anweisungen** siehst du am Desktop, worauf Bots zugreifen können, und entscheidest, was behalten wird. **Erinnerungen** sind das, was Bots sich merken. **Anweisungen** sind Regeln, die sie befolgen sollen. Erinnerungen helfen Bots, sich über Aufträge hinweg an Entscheidungen und Vorlieben zu erinnern, werden aber Teil des Kontexts für das Modell — prüfe daher regelmäßig, was gespeichert ist.
 
 ## Bereiche
 
 | Tab | Was gespeichert wird |
 | :--- | :--- |
-| **Persönlich** | Fakten über dich innerhalb des gewählten Teams. Ein neues Team startet mit einem eigenen Satz. |
-| **Im Team geteilt** | Gemeinsame Fakten und **Playbooks** für das Team. Die KI muss vor der Nutzung prüfen, ob ein Eintrag noch aktuell ist. |
+| **Persönlich → Erinnerungen** | Fakten über dich innerhalb des gewählten Teams. Ein neues Team startet mit einem eigenen Satz. |
+| **Persönlich → Persönliche Anweisungen** | Deine Regeln für deine Bots und Aufträge in diesem Team. Nutzt du **Synchronisiere mein Setup**, erscheint hier auch der Text deiner `CLAUDE.md`. |
+| **Persönlich → Präferenzen** | Pause, blockierte Quellen, temporäre Aufträge, regelmäßige Prüfungen und der Zustand der Erinnerungen. |
+| **Team → Erinnerungen** | Gemeinsame Fakten und **Playbooks** für das Team. Die KI muss vor der Nutzung prüfen, ob ein Eintrag noch aktuell ist. |
+| **Team → Teamanweisungen** | Regeln für alle. Mitglieder lesen sie; nur Administratoren und Herausgeber ändern sie. |
 | **Notizbücher** | **Bot**-Notizen (Bot und Eigentümer; privat für den Eigentümer) und interne **Kanal**-Notizen (Entscheidungen, Zusammenfassungen, Fristen, Zuständigkeiten und offene Punkte). |
 | **Prüfungen** | Vorschläge aus der regelmäßigen Prüfung persönlicher Erinnerungen (standardmäßig aus). |
 | **Methoden** | Playbooks und Abläufe, die nach Bestätigung zu einer persönlichen Skill werden können. |
-| **Einstellungen** | Pause, blockierte Quellen, temporäre Aufträge und die regelmäßige Prüfung selbst. |
+| **Projekte** | Projekt-Erinnerungen, über Geräte hinweg synchronisiert. Du wählst, welcher Text an den Server geht und wer ihn lesen darf. |
+
+Unter **Persönlich → Erinnerungen** und **Team → Erinnerungen** wechselst du von **Aktiv** zu **Entfernt**, um Entferntes zu finden und wiederherzustellen.
+
+## Einem Bot etwas beibringen
+
+Sag im Gespräch, was er sich merken soll, zum Beispiel: „Merk dir, dass ich kurze Berichte mag“. Bots speichern auch nützliche Fakten, während sie mit dir arbeiten. Sieh dir das Ergebnis unter **Persönlich → Erinnerungen** an.
 
 ## Automatischer Abruf in privaten Aufträgen
 
@@ -30,11 +39,46 @@ Das Korrigieren oder Entfernen eines Eintrags schaltet die automatische Nutzung 
 ## Korrigieren, pausieren und vergessen
 
 - Öffne einen Fakt, um Herkunft, Verlauf und Gültigkeit zu prüfen. Wenn du ihn **korrigierst**, behält der Server frühere Versionen und schaltet den automatischen Abruf für diesen Fakt aus.
+- Markiere einen Fakt als **Nützlich**, um zu bestätigen, dass er noch gilt.
 - Markiere einen Fakt als **falsch**, um ihn aus der Suche zu entfernen; eine abgelaufene **Gültigkeit** wirkt genauso.
-- Unter **Einstellungen** stoppt **Persönliche Erinnerung pausieren** die Erinnerung in diesem Team, und **temporäre Aufträge** halten einen einzelnen Auftrag davon ab, Erinnerungen zu nutzen.
-- **Eine Quelle blockieren** entfernt Fakten und Playbooks dieser Herkunft aus der Suche. Die Blockierung gilt individuell.
-- **Vergessen** entfernt einen Eintrag umkehrbar; im Notizbuch landet er unter **Vergessen**. **Endgültig löschen** entfernt Text, Revisionen und abgeleitete Verweise.
+- Unter **Präferenzen** stoppt **Persönliche Erinnerung pausieren** die Erinnerung in diesem Team, und **temporäre Aufträge** halten einen einzelnen Auftrag davon ab, Erinnerungen zu nutzen.
+- **Quelle blockieren**, ebenfalls unter **Präferenzen**, entfernt Fakten und Playbooks dieser Herkunft aus der Suche. Die Blockierung gilt individuell. Die Grenze liegt bei **100 blocked sources** und **100 temporary jobs**.
+- **Entfernen** nimmt eine Erinnerung umkehrbar heraus. **Für immer vergessen** löscht die Erinnerung samt Verlauf und verhindert, dass derselbe Inhalt von selbst zurückkommt.
+- Im Notizbuch schickt **Vergessen** den Eintrag nach **Vergessen**. **Dauerhaft löschen** entfernt Text, Revisionen und abgeleitete Verweise.
 - Bereits mit anderen geteilte Informationen müssen im geteilten Bereich korrigiert oder zurückgezogen werden.
+
+Eine Korrektur darf bis zu **2,000 characters** haben. Der Grund für das Entfernen ist optional, bis zu **300**.
+
+## Alte Erinnerungen prüfen
+
+**Wo es funktioniert:** Desktop, mit aktualisiertem Server.
+
+Keine Erinnerung wird nur wegen ihres Alters gelöscht. Nach einiger Zeit ohne Bestätigung zeigt sie aber **Prüfen**, damit du und deine Bots sie kontrollieren, bevor ihr euch darauf verlasst:
+
+- **Fakten:** 90 Tage.
+- **Dateien:** 30 Tage.
+- **Episoden:** 14 Tage.
+- **Nie zur Prüfung:** Vorlieben, Regeln und Erinnerungen in deinem Profil.
+
+Der Balken bei **Gültigkeit** leert sich, je näher das Datum rückt. Er zeigt nur die Zeit, nicht, ob die Erinnerung stimmt.
+
+So prüfst du mehrere auf einmal:
+
+1. Wähle unter **Persönlich → Erinnerungen** den Filter **Need a check** oder **Due in 15 days**.
+2. Markiere bis zu **50** Erinnerungen.
+3. Wähle **Gilt noch**, **Gültigkeit festlegen** oder **Entfernen**.
+
+Team-Erinnerungen haben diese Filter nicht.
+
+## Warum eine Erinnerung auftauchte
+
+**Wo es funktioniert:** Desktop. iPhone, Android und die CLI zeigen den Grund noch nicht.
+
+Öffne unter einer Antwort **Looked up N memories**, um zu sehen, wonach der Bot gesucht hat. Jede kann den Grund zeigen: **gleiche Wörter**, **gleiche Bedeutung**, **Wörter und Bedeutung**, **in deinem Profil angeheftet** oder **von dir als nützlich markiert**. Klicke auf eine Erinnerung, um ihre Details zu öffnen.
+
+## Zustand der Erinnerungen
+
+Unter **Persönlich → Präferenzen** zeigt **Zustand der Erinnerungen**, ob die **Suche nach Bedeutung** funktioniert. Damit finden Bots eine Erinnerung auch bei anderen Wörtern. Steht dort **Wird vorbereitet**, **Im Moment nicht verfügbar** oder **Auf diesem Server ausgeschaltet**, finden sie nur Erinnerungen mit passenden Wörtern. Nichts geht verloren. Einschalten kann das die Person, die den Server betreibt.
 
 ## Kanal-Notizbücher
 
@@ -48,13 +92,14 @@ Kanal-Notizbücher speichern Entscheidungen, Zusammenfassungen, Fristen, Zustän
 
 - Die **regelmäßige Prüfung** startet ausgeschaltet. Wenn sie aktiv ist, sucht der Server nach Duplikaten, abgelaufenen oder ungenutzten Fakten, Abweichungen und wiederholten Korrekturen in privaten Aufträgen und zeigt die Hinweise unter **Prüfungen**. Nur du wendest eine Korrektur an, entfernst einen Eintrag oder schlägst eine Methode vor.
 - Unter **Methoden** kann ein aktives Playbook oder ein wiederkehrender Ablauf zu einer persönlichen Skill werden. Kopiere die Schritte und nutze den Ablauf in drei verschiedenen privaten Aufträgen mit geprüftem Ergebnis; der Server verlangt jeweils eine manuelle Bestätigung, bevor der private Abruf freigegeben wird.
-- In einem privaten Auftrag oder im privaten Chat mit deinem eigenen Bot kann der Bot in der Desktop-App über dem Nachrichtenfeld fragen: **Diese Arbeitsweise behalten?** **Merken** legt nur einen Kandidaten unter **Methoden** an, der weiterhin drei Bestätigungen und deine Freigabe braucht; **Nein** verwirft ihn.
+- In einem privaten Auftrag oder im privaten Chat mit deinem eigenen Bot kann der Bot in der Desktop-App über dem Nachrichtenfeld fragen: **Diese Arbeitsweise behalten?** **Merken** legt nur einen Kandidaten unter **Methoden** an, der weiterhin drei Bestätigungen und deine Freigabe braucht; **Nein** verwirft ihn. Ein unbeantwortetes Angebot verfällt nach 14 Tagen. Um eine behaltene Methode zu entfernen, nutze **Entfernen** unter **Methoden**.
 - Eine persönliche Methoden-Skill speichert nur einen Verweis auf die aktuelle Version; privater Text gelangt nicht in das Paket.
 
 ## Datenschutz
 
 - Persönliche Erinnerungen gelten nur für deine privaten Aufträge in der App. Kanäle, geteilte Aufgaben, Webhooks, Automatisierungen und externe Quellen haben eigene Regeln und erhalten nichts davon.
 - Eine aktive persönliche Automatisierung des Eigentümers darf Team-Erinnerungen abfragen, ohne Zugriff auf persönliche Erinnerungen und ohne neue Einträge zu schreiben.
+- **Reservierter Bot:** Was er speichert, bleibt bei ihm. Kein anderer Bot findet diese Erinnerung.
 - Eine Erinnerung genehmigt niemals Ausgaben, Veröffentlichungen oder externe Aktionen.
 - Vergessen gilt für neue Abfragen; Chats, Dokumente, bereits an das Modell gesendete Texte und frühere Backups folgen ihrem eigenen Lebenszyklus.
 

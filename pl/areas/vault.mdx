@@ -6,20 +6,22 @@ description: "Przechowuj sekrety zaszyfrowane na własnych urządzeniach, udost�
 
 **Vault** przechowuje Twoje sekrety — tokeny, klucze API, hasła — zaszyfrowane na Twoich własnych urządzeniach. Serwer trzyma wyłącznie zaszyfrowane dane i nigdy nie może otworzyć wpisu. Boty korzystają z wpisu po nazwie, a wartość jest maskowana jako `[vault:NAME]`, gdy AI jej używa.
 
-Vault znajdziesz w **Ustawienia → Vault**.
+Vault znajdziesz w **Ustawienia → Prywatność i bezpieczeństwo → Skarbiec**. Działa też na iPhonie i Androidzie, a każde urządzenie dołącza do Vaultu osobno.
+
+Nazwy wpisów nie są szyfrowane. Nie wpisuj w nich nic tajnego.
 
 ## Dodawanie urządzenia
 
-1. Otwórz **Ustawienia → Vault** na komputerze.
+1. Otwórz **Ustawienia → Prywatność i bezpieczeństwo → Skarbiec** na komputerze.
 2. Kliknij **Dodaj ten komputer**.
-3. Pierwsze urządzenie w Vaulcie jest od razu zaufane. Kolejne czekają na zatwierdzenie: otwórz Vault na już zaufanym urządzeniu, sprawdź, czy oba pokazują ten sam kod, i zatwierdź.
+3. Pierwsze urządzenie w Vaulcie jest od razu zaufane. Kolejne czekają na zatwierdzenie: otwórz Vault na już zaufanym urządzeniu, sprawdź, czy oba pokazują ten sam kod, i zatwierdź. Gdy aplikacja prosi o potwierdzenie urządzenia, porównaj kody i kliknij **Potwierdź → Pasują**.
 4. Gdy usuniesz urządzenie, pozostałe przestaną mu ufać przy kolejnym otwarciu Vaultu. Jeśli zostało zgubione lub skradzione, zakończ też jego sesje w **Zalogowane urządzenia**.
 
 ## Hasło Vault
 
-W **Ustawienia → Vault** możesz utworzyć **hasło Vault**, aby otwierać Vault na nowym urządzeniu bez polegania na innym już dodanym urządzeniu.
+W **Ustawienia → Prywatność i bezpieczeństwo → Skarbiec** możesz utworzyć **hasło Vault**, aby otwierać Vault na nowym urządzeniu bez polegania na innym już dodanym urządzeniu.
 
-- Wybierz hasło znane tylko Tobie albo użyj wygenerowanego klucza (bezpieczniejsze) i zapisz go w menedżerze haseł lub na papierze. Serwer nigdy nie widzi hasła ani klucza.
+- Wybierz hasło o długości co najmniej 12 znaków, znane tylko Tobie, albo kliknij **Zamiast tego użyj wygenerowanego klucza (bezpieczniejsze)** i zapisz go w menedżerze haseł lub na papierze. Serwer nigdy nie widzi hasła ani klucza.
 - Na nowym urządzeniu wpisz hasło Vault, aby go otworzyć.
 - Możesz zmienić hasło. Jeśli ktoś mógł zobaczyć stare, zmień je i usuń wszystkie nieznane urządzenia.
 
@@ -28,7 +30,11 @@ W **Ustawienia → Vault** możesz utworzyć **hasło Vault**, aby otwierać Vau
 W sekcji **Wpisy** nadaj sekretowi nazwę i wartość oraz wybierz, komu go udostępnić.
 
 - Wartość jest szyfrowana na tym komputerze przed wysłaniem.
+- Każda wartość może mieć do 64 KiB.
 - Zapisanie wpisu pod tą samą nazwą zastępuje jego wartość.
+- Co najmniej jedno Twoje osobiste urządzenie musi nadal móc odczytać wpis.
+- Każdy, kto może korzystać z komputera, któremu udostępniasz wpis, też może go odczytać.
+- Odebranie dostępu nie usuwa kopii, którą urządzenie już odczytało. Zmień sekret tam, gdzie został wydany, i zapisz nową wartość.
 - Na liście użyj **Pokaż** i **Ukryj**, aby sprawdzić wartość.
 - Na Macu system prosi o potwierdzenie, że to Ty (Touch ID, Apple Watch lub hasło Maca), zanim pokaże lub skopiuje wartość albo udostępni wpis kolejnemu urządzeniu. Jedno potwierdzenie działa 5 minut i kończy się, gdy ekran się zablokuje lub zamkniesz aplikację. Anulowanie niczego nie pokazuje. Odebranie dostępu nigdy nie pyta. Na innych komputerach Vault działa jak dotąd.
 - **Usuń** kasuje wpis ze wszystkich urządzeń i nie można tego cofnąć.
@@ -37,23 +43,39 @@ W sekcji **Wpisy** nadaj sekretowi nazwę i wartość oraz wybierz, komu go udos
 ## Używanie z Botami i silnikami
 
 - Boty muszą mieć dostęp do wpisu na komputerze, na którym działają.
-- Silnik Claude Code można zalogować tokenem z Vaultu: silnik odczytuje wpis przy każdym starcie. Użyj **Dodaj do Vault…**, aby zapisać token, i wybierz go na liście.
+- Silnik Claude Code można zalogować kodem dostępu z Vaultu: silnik odczytuje wpis przy każdym starcie. Najpierw użyj **Dodaj do skarbca…**, aby dodać komputer do Vaultu i udostępnić mu wpis. Potem, logując silnik, wybierz użycie kodu dostępu z Vaultu.
 - AI odwołuje się do wartości po nazwie; wynik narzędzia pokazuje `[vault:NAME]` zamiast sekretu.
 
 ## Z CLI
 
 ```bash
 mexerica vault enroll                  # dodaje komputer do Vaultu
-mexerica vault devices                 # lista urządzeń
+mexerica vault devices                 # lista urządzeń i ich kodów
+mexerica vault approve DEVICE          # zatwierdza czekające urządzenie
+mexerica vault confirm DEVICE          # ufa urządzeniu już zatwierdzonemu
+mexerica vault remove-device DEVICE    # usuwa urządzenie
+mexerica vault password --help         # pokazuje polecenia hasła Vault
 mexerica vault list                    # lista wpisów
-mexerica vault set                     # zapisuje wartość ze standardowego wejścia
+mexerica vault set NAME                # zapisuje wartość ze standardowego wejścia
 mexerica vault get NAME                # pokazuje wpis
 mexerica vault rm NAME                 # usuwa wpis
+mexerica vault restart                 # zaczyna od nowa z pustym Vaultem
 ```
 
 ## Jeśli zgubisz urządzenia
 
 Jeśli urządzenie opuściło Vault, wcześniejsze wpisy zostają zapisane, ale nie otwierają się już na nim: dodaj je ponownie, aby dalej tam korzystać z Vaultu.
+
+### Zacznij Vault od nowa
+
+Jeśli nie zostało żadne urządzenie ani hasło, możesz utworzyć nowy, pusty Vault.
+
+1. Otwórz Vault i kliknij **Uruchom ponownie skarbiec**.
+2. Przeczytaj informację. **Wyloguj się co drugą sesję tego konta** kończy Twoje pozostałe sesje.
+3. Zaznacz, że rozumiesz, i kliknij **Kontynuuj**.
+4. Potwierdź tożsamość, logując się ponownie na konto.
+
+Wcześniejsze wpisy pozostają zapisane, ale żadne urządzenie nie może ich już otworzyć. Komputery i Boxy czytające Vault tracą dostęp, a to, czego potrzebujesz, udostępniasz ponownie.
 
 <Warning>
   Bez żadnego urządzenia w Vaulcie i bez hasła Vault starych wpisów nie da się odzyskać. Trzymaj hasło lub wygenerowany klucz w bezpiecznym miejscu.

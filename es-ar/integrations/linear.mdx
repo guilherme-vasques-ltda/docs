@@ -1,0 +1,85 @@
+---
+title: "Linear"
+sidebarTitle: "Linear"
+description: "Conectá Linear, elegí qué puede hacer cada Bot y dejá que tus Bots lean, creen, editen y comenten issues por vos."
+---
+
+Mexerica se conecta directo a Linear. Tus Bots leen, crean, editan y comentan issues por vos, y elegís, Bot por Bot, qué puede hacer cada uno. Ningún Bot borra ni archiva issues.
+
+<Info>
+  Linear está en **Conectores → Linear**. Viene activado; el administrador del servidor puede desactivarlo.
+</Info>
+
+## Cómo conectar
+
+La página muestra las formas de conectar que ofrece tu servidor:
+
+- **Iniciar sesión con Linear**: entrás con tu cuenta de Linear en el navegador. Es la forma más simple, cuando tu servidor la tiene activada.
+- **Espacio de trabajo del equipo**: el administrador conecta el Linear de la empresa para todo el equipo. Quienes no son administradores ven un aviso para pedírselo al administrador del equipo.
+- **Clave personal**: funciona en cualquier servidor, incluso uno propio.
+
+### Cómo conseguir una clave personal
+
+<Steps>
+  <Step title="Abrí la página de claves de Linear">
+    En la página de Linear en Mexerica, hacé clic en **Abrir Linear**. En Linear, la página está en **Settings › Security & access**.
+  </Step>
+  <Step title="Creá una clave">
+    Hacé clic en **New API key**, ponele un nombre que reconozcas (por ejemplo, "Mexerica") y copiá la clave. Empieza con `lin_api_`.
+  </Step>
+  <Step title="Pegala en Mexerica">
+    Pegá la clave en el campo y hacé clic en **Conectar**. Mexerica verifica la clave con Linear antes de mostrar la cuenta.
+  </Step>
+</Steps>
+
+<Warning>
+  Tratá la clave como una contraseña. Mexerica la guarda cifrada en el servidor y no la vuelve a mostrar; la pantalla solo muestra sus últimos 4 caracteres. Los Bots nunca reciben la clave. Cuando desconectás, la clave sigue existiendo en Linear hasta que la borres ahí.
+</Warning>
+
+## Cuentas y Bots
+
+- Podés conectar hasta **10 cuentas**, cada una con el nombre que elijas ("Linear", "Linear 2").
+- Cada cuenta lista tus Bots en una tabla con cuatro acciones:
+  - **Lectura**: buscar issues y ver detalles, comentarios, proyectos y ciclos.
+  - **Crear**: crear issues, etiquetas y novedades de proyecto.
+  - **Editar**: cambiar título, descripción, asignado, estado, etiquetas, ciclo y proyecto, vincular un PR y relacionar issues.
+  - **Comentario**: comentar y responder comentarios.
+- **Todo empieza activado:** cuando conectás, tus Bots ya pueden leer, crear, editar y comentar. Desactivá lo que no quieras, Bot por Bot, con el interruptor **Puede usar** / **No puede usar** o marcando solo las acciones que quieras.
+- **Permitir a los Bots nuevos usar esta cuenta**: decide si un Bot creado después empieza con acceso a esa cuenta.
+- Solo aparecen tus propios Bots. El Bot de otra persona nunca usa tu cuenta.
+
+## Dónde usa Linear un Bot
+
+- **Cuenta personal** (tu inicio de sesión o tu clave): solo cuando **vos** hablás directo con el Bot. En grupos, canales y automatizaciones no se usa.
+- **Espacio de trabajo del equipo**: en una conversación con más personas, solo cuando todas pueden usar esa conexión.
+- Fuera de un chat directo, un Bot puede crear issues y comentar, siempre con una firma que dice que fue el Bot. Cambiar estado, etiquetas, ciclo, relaciones o adjuntos solo ocurre en un chat directo.
+
+## Qué hace un Bot en Linear
+
+- Busca issues por texto, equipo, proyecto, ciclo, asignado, estado, etiqueta o prioridad, y lista tus issues.
+- Lee una issue con su descripción, comentarios, subissues, relaciones y adjuntos.
+- Crea issues ya vinculadas a la conversación, comenta y cambia estado, etiquetas, ciclo y proyecto.
+- Vincula un PR de GitHub o GitLab a la issue, y vincula la issue y la conversación en los dos sentidos.
+
+## Iniciar un trabajo desde una issue (Desktop)
+
+Abrí una issue de Linear en Mexerica y pasale el trabajo a un Bot:
+
+1. Al lado del título, hacé clic en **Iniciar trabajo**.
+2. Escribí en **¿Qué tiene que hacer el Bot?** El Bot también recibe la issue y lee el resto en Linear.
+3. Elegí la **Cuenta de Linear**, el **Proyecto** y el **Bot**.
+4. Decidí si **Mover la issue cuando empiece el trabajo**. Viene activado: la issue pasa al primer estado en curso y se te asigna si nadie la tiene.
+5. Hacé clic en **Iniciar trabajo**.
+
+- Solo vos ves el trabajo y sus mensajes. No se comenta ni se copia nada en Linear.
+- Tenés que ser Editor o Administrador y tener tu propia cuenta de Linear. La cuenta del equipo no sirve para esto.
+- Si la issue ya tiene un trabajo tuyo, ves **Abrir trabajo**.
+- Si el cambio en Linear no se confirma, revisá la issue ahí antes de volver a intentar.
+
+<Note>
+  Para que tu Linear siga ágil, cada conversación hace como máximo 30 acciones en Linear por respuesta, y cada cuenta 300 por hora. Si Linear pide esperar, el Bot te avisa e intenta más tarde.
+</Note>
+
+<Note>
+  Próximamente: las issues de Linear al lado del proyecto y la creación de una issue desde un mensaje.
+</Note>

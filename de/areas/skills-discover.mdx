@@ -8,13 +8,67 @@ description: "Bringe Mexerica mit Skills bei, wie dein Team arbeitet, und finde 
 
 ## Skills verwenden
 
-- Bitte deinen Bot, eine Skill anzulegen, wenn du dieselben Hinweise wiederholst; oder lade einen Skill-Ordner in den Team-Speicher hoch.
 - Eine Team-Skill gilt für Bots, die Zugriff darauf haben, zusätzlich zu Team- und Projektanweisungen. Konkrete Anweisungen des Auftrags gelten weiterhin.
 - Jeder Bot erhält die Skills, die im jeweiligen Chat verwendet werden dürfen.
+- Eine **persönliche** Skill gilt nur für deine eigenen Nachrichten, in deinen Bots und Aufträgen. Gibt es eine Team-Skill mit demselben Namen, wird die des Teams genutzt.
+
+## Eine Skill hinzufügen
+
+**Wo es funktioniert:** Desktop. Auf dem Server muss der Skill-Speicher eingerichtet sein. Im Team können Administratoren und Herausgeber Skills hinzufügen. In deinem **persönlichen** Bereich fügst du deine eigenen hinzu.
+
+Wähle unter **Einstellungen → Skills** **Team** oder **Persönlich** und nutze einen dieser Wege:
+
+- **Frag einen Bot:** Klicke auf **Erstelle eine Fähigkeit für mich** oder bitte im Gespräch darum.
+- **Von deinem Computer:** Klicke auf **Von diesem Computer importieren** und wähle aus den Skills in `~/.claude/skills` und `~/.agents/skills`. Um alles dauerhaft gleich zu halten, nutze **Einstellungen → Synchronisiere mein Setup**.
+- **Von GitHub:** Klicke auf **Von GitHub installieren** und füge die Adresse eines öffentlichen Repositorys oder Ordners ein.
+- **Skill-Pakete:** offizielle, bereits geprüfte Sets. Siehe unten.
+- **Entdecken:** der öffentliche Katalog. Siehe das Ende dieser Seite.
+
+Um eine persönliche Skill ans Team zu geben, nutze **Geh zu Teamfähigkeit über**.
+
+### Skill-Pakete
+
+**Wo es funktioniert:** Desktop, iPhone und Android. Auf dem Telefon stehen sie oben auf der Connector-Seite. Standardmäßig an, die Serveradministration kann sie aber abschalten.
+
+1. Öffne **Skill-Pakete** und wähle ein Paket.
+2. Klicke auf **Wähle Skills** und markiere die gewünschten.
+3. Prüfe Lizenz und ausführbare Dateien, falls vorhanden, und klicke auf **Installieren**.
+
+Die heutigen Pakete sind **Matt Pocock skills** (Engineering und Produktivität) und **Cinetic** (mit Code erstellte animierte Videos). Cinetic braucht Python 3.10 oder neuer. Auf deinem eigenen Computer installiere außerdem zuerst FFmpeg.
+
+Du kannst bis zu **50 Skills** auf einmal installieren. **Suche nach Updates** holt neue Versionen. Eine Skill, die du bearbeitet hast, wird von ihrem Paket nicht mehr aktualisiert.
+
+### Neue Versionen von GitHub holen
+
+**Wo es funktioniert:** Desktop, nur mit öffentlichen Repositorys.
+
+1. Öffne die Skill und klicke auf **Link zu GitHub**.
+2. Gib Repository, Branch und Ordner ein.
+3. Wähle unter **Wenn GitHub eine neue Version hat** **Sag es mir und warte auf meine Bewertung** oder **Nicht überprüfen**.
+
+Gibt es eine neue Version, sieh dir die geänderten Dateien an und entscheide, ob du aktualisierst oder **Überspringe diese Version** wählst. **Verknüpfung aufheben** beendet die Verknüpfung und behält die Skill.
+
+### Sicherheitsprüfung
+
+Jede Skill, die du hochlädst oder importierst, durchläuft eine automatische Prüfung. Sie wird abgelehnt, wenn sie Passwörter oder Schlüssel, gefährliche Dateipfade oder Anweisungen zum Preisgeben von Zugangsdaten enthält. Sie braucht eine Prüfung, wenn sie Berechtigungen umgehen oder Code herunterladen und ausführen will. Sie ist nicht verfügbar, wenn sie Dateien enthält, die kein Text sind, etwa PDF und GIF, oder wenn `SKILL.md` fehlt.
+
+Die Grenzen sind **1.000 Dateien**, **25 MB** insgesamt und **10 MB** je Datei.
+
+## Wählen, was jeder Bot sieht
+
+**Wo es funktioniert:** Desktop, mit aktualisiertem Server. Nur für die Person, der der Bot gehört.
+
+1. Gehe zu **Einstellungen → Bots** und öffne den Bot.
+2. Wähle unter **Verbindungen und Skills** für jeden Eintrag:
+   - **Immer** (Standard): jederzeit bereit.
+   - **Auf Anfrage:** Der Bot sieht eine kurze Zeile und lädt ihn nur bei Bedarf in diesem Gespräch.
+   - **Aus:** Der Bot sieht ihn nicht und kann ihn nicht laden.
+
+Die Wahl gibt nie neuen Zugriff, und Freigaben bleiben gleich. Bei Skills sorgen **Auf Anfrage** und **Aus** nur dafür, dass die Skill nicht mehr angeboten wird. Die Dateien werden nicht gesperrt, nutze sie also nicht, um ein Geheimnis vor dem Bot zu verbergen.
 
 ## Freigabe für Team-Skills
 
-In Desktop legt ein Teamadministrator fest, wie neue Team-Skills und Änderungen übernommen werden:
+Am Desktop öffnet die Schaltfläche **Zustimmung** unter **Einstellungen → Skills → Team** die Seite, auf der ein Teamadministrator festlegt, wie neue Team-Skills und Änderungen übernommen werden:
 
 - **Erlauben** (Standard): Neue Skills und Änderungen funktionieren sofort.
 - **Freigabe anfordern**: Eine neue Skill wird gespeichert, wartet aber auf Freigabe; eine Zahl steht auf der Schaltfläche. Sie läuft nicht und Bots sehen sie erst, wenn ein Administrator sie freigibt. Ändert ein Mitglied eine vorhandene Skill über die App, einen Bot oder ein GitHub-Update, entsteht eine wartende **neue Version** mit dem Hinweis **Neue Version wartet**. Die freigegebene Version läuft weiter, bis ein Administrator die neue freigibt. Der Administrator sieht, wer sie hinzugefügt oder geändert hat oder ob ein Bot es war, prüft die Dateien einzeln und wählt **Freigeben** oder **Ablehnen**. Das Ablehnen einer neuen Skill entfernt sie; bei einer neuen Version wird nur diese verworfen. Ändert sich die Skill während der Prüfung, muss sie erneut geprüft werden.
@@ -33,10 +87,11 @@ Bei **Freigabe anfordern** und **Blockieren** darf nur ein Administrator eine Te
 **Entdecken** durchsucht über deinen Server Skills, die im öffentlichen `skills.sh`-Katalog geteilt wurden.
 
 1. Klicke auf der Skills-Seite auf **Entdecken**.
-2. Gib einen Suchbegriff ein. Die Ergebnisse zeigen Name, Autor und Beschreibung der Skill.
-3. Öffne eine Skill für die Vorschau und klicke auf **Installieren**, um sie im gewählten Bereich anzulegen.
+2. Gib einen Suchbegriff ein oder wähle eine Kategorie wie **Beliebt** oder **Dokumente**. Die Ergebnisse zeigen Name, Autor und Beschreibung der Skill.
+3. Öffne eine Skill, um ihre Dateien anzusehen.
+4. Markiere **Ich habe nachgeschaut, woher diese Fähigkeit kommt** und klicke auf **Installieren**. Beim Installieren wird nichts ausgeführt.
 
-Die Suche nutzt den öffentlichen Katalog; Vorschau und Installation erfordern die Rolle Editor oder Administrator, da Dateien in den Team-Bereich geschrieben werden. Wenn dein Server Entdecken nicht aktiviert hat, erscheint der Eintrag nicht.
+Die Suche nutzt den öffentlichen Katalog; für das Team erfordern Vorschau und Installation die Rolle Herausgeber oder Administrator. In deinem **persönlichen** Bereich kann das jedes Mitglied. Wenn dein Server Entdecken nicht aktiviert hat, erscheint der Eintrag nicht.
 
 <Note>
   Skills sind Anweisungen: Sie lenken das Verhalten des Bots, vergeben aber keine zusätzlichen Werkzeuge oder Berechtigungen.

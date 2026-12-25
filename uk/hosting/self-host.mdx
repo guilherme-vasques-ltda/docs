@@ -24,13 +24,19 @@ Mexerica Power має відкритий код (Apache-2.0) і може бут�
 | `arquivos-r2.md` та `arquivos-r2.sh` | Необов’язкове перенесення файлів і Skills між локальним сховищем і Cloudflare R2. |
 | `backup/README.md` | Зашифроване резервне копіювання в S3-сумісний бакет і перевірка відновлення. |
 | `README.md` | Огляд рецепта й список перевірок перед відкриттям сервера. |
+| `conferir-arquivos.sh` | Перед запуском бекенду перевіряє, чи збігаються адреса й ключ кожного сховища. |
+| `stun.compose.yml` і `stun.md` | Необов’язковий STUN-сервер для живого екрана через WebRTC. |
+| `whatsapp.compose.yml` | Необов’язковий міст для WhatsApp для кожного Bot. |
+| `whatsapp-turns.compose.yml` | Відповіді Bots на повідомлення WhatsApp. |
 
-Змінні середовища Mexerica мають префікс `MEXERICA_` і перелічені з описами у `deploy/mexerica/env.exemplo`.
+Змінні середовища перелічено в `deploy/mexerica/env.exemplo`. На сторінці [Environment variables](/en/hosting/environment-variables) пояснено, що вмикає кожна з них, її типове значення та що їй потрібно.
 
 ## Обов’язкові змінні та застереження
 
 - **Явна публічна URL:** `docker-compose.override.yml` вимагає `MEXERICA_PUBLIC_BACKEND_URL` у `.env` із публічною адресою вашого бекенду (наприклад, `https://api.example.com`).
-- **Ключ шифрування рушія:** під час переходу з розробки на продакшн дотримуйтеся `producao.md`, щоб зберегти ключ шифрування рушія; без того самого ключа збережені облікові дані стануть нечитабельними.
+- **Пароль Redis:** виробничий рецепт також вимагає `REDIS_PASSWORD`. Без нього стек не запускається.
+- **Схвалені джерела:** рецепт запускається лише з файлом `arquivos-origens-aprovadas` у папці `deploy/compose`. У ньому по одному джерелу `https://` на рядок, і сервер надсилає файли лише джерелам із цього списку. Власне сховище стека туди додавати не потрібно.
+- **Ключ, що захищає збережені облікові дані:** під час переходу з розробки на продакшн дотримуйтеся `producao.md`, щоб зберегти той самий внутрішній ключ шифрування; без нього вже збережені облікові дані (наприклад, комп’ютерів і рушіїв) стануть нечитабельними.
 - **Тримайте секрети поза Git:** зберігайте `.env`, ключ шифрування та облікові дані тунелю лише у вашому менеджері секретів і на самому хості.
 - **Необов’язкові функції:** Диск і спільне сховище, Vault, підключення та інші функції залежать від змінних і додаткових файлів compose, описаних у `deploy/mexerica/` та `env.exemplo`. Вмикайте по одній функції за раз після перевірки.
 
@@ -55,3 +61,199 @@ Mexerica Power має відкритий код (Apache-2.0) і може бут�
 | Bot пропонує в чаті зміни власних налаштувань, а вирішуєте ви | `MEXERICA_CHAT_SETTINGS` |
 | Власна назва для кожного підключення | `MEXERICA_CONNECTION_NAMES` |
 | Програми пристрою, кожна закрита для всіх Ботів, доки ви не дозволите | `MEXERICA_DEVICE_APPS` |
+
+Про запуск у кластері Kubernetes або на Railway дивіться [Kubernetes with Helm](/en/hosting/kubernetes) і [Railway](/en/hosting/railway).
+
+## Інші застереження щодо виробничого рецепта
+
+- **IP клієнта:** задайте `CLIENT_IP_SOURCE=cloudflare` у `.env` перед повторним створенням бекенду. Тоді обмеження частоти використовуватимуть адресу відвідувача, яку повідомляє Cloudflare, а не адресу тунелю. У цьому режимі бекенд має бути доступний лише через тунель; ніколи не публікуйте його порт напряму.
+- **Сервери, встановлені до перейменування:** проєкт Compose змінився з `nuphos-local` на `mexerica-local`. Томи зберігають старі фізичні назви (`nuphos-local_*`), тож дані не переносяться. На сервері, який уже працював, додайте `COMPOSE_PROJECT_NAME=nuphos-local` у `.env`, щоб `docker compose` знайшов запущені контейнери й мережі. Без цього повторно створений бекенд потрапить у нову мережу без доступу до бази даних, Redis і тунелю.
+- **Назви бакетів:** якщо задано `ARQUIVOS_S3_ENDPOINT`, передавання файлів і Skills ідуть у Cloudflare R2, у типові бакети `nuphos-file-transfers` і `nuphos-skills`. Переходьте на `mexerica-file-transfers` і `mexerica-skills` (у `ARQUIVOS_TRANSFERENCIAS_BUCKET` та `ARQUIVOS_SKILLS_BUCKET`) лише після копіювання об’єктів, як описано в `arquivos-r2.md`. Кожне передавання зберігає назву свого бакета в базі даних, тому перейменування без копіювання втрачає файли. Журнал аудиту залишається на RustFS, у бакеті `nuphos-journal`.
+- **Пароль акаунта, якому належить рушій:** рушій входить з акаунтом того, хто створив token приєднання. Якщо ця людина змінить пароль, сеанс рушія завершиться. Створіть інший token, замініть значення в `.env` і створіть сервіс `runtime` заново. Він приєднається як новий комп’ютер: перенесіть на нього своїх Bots, перш ніж видаляти старий.
+- **Тимчасові передавання:** бакет передавань лише тимчасово тримає кожен файл. Коли комп’ютер Bot підтверджує, що завантажив файл, бекенд видаляє об’єкт. Додайте в бакет правило життєвого циклу, яке видаляє об’єкти, старші за 1 день, як страховку для файлів, отримання яких так і не підтверджено.
+
+## Увімкніть необов’язкові функції
+
+Змінюйте в `.env` по одній функції за раз, застосовуйте з тим самим набором файлів Compose, що вже використовуєте, і перевіряйте результат.
+
+### Файли, Диск і документи Vault
+
+Бекенд не працює від root. Перш ніж увімкнути файли Bots або типізовані записи Vault, один раз передайте папки його користувачу:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
+```
+
+Потім задайте `MEXERICA_BOT_STORAGE=true` для файлів і `MEXERICA_VAULT_ENTRIES=true` для Vault. Щоб зберігати документи Диска на диску сервера, задайте також `MEXERICA_DRIVE_SERVER_DISK=true`. Інші параметри дивіться в [Files and Drive](/en/hosting/environment-variables#files-and-drive).
+
+### Вхід через Google
+
+1. У Google Cloud створіть клієнт OAuth типу **Web application**.
+2. Зареєструйте адресу зворотного виклику `https://api.example.com/auth/social/google/callback` зі своїм доменом.
+3. Заповніть `GOOGLE_OAUTH_CLIENT_ID` і `GOOGLE_OAUTH_CLIENT_SECRET` та застосуйте.
+
+### Репозиторії GitHub
+
+Для [Проєктів](/uk/areas/projects) із репозиторіями потрібен власний GitHub App. Заповніть змінні `GITHUB_APP_*` і згенеруйте `GITHUB_TOKEN_ENCRYPTION_KEY` командою `openssl rand -hex 32`. Зворотний виклик для особистих акаунтів — `/personal-credentials/github/callback` на публічній адресі бекенду.
+
+### Живий екран через WebRTC
+
+Без STUN-сервера віддалений екран однаково працює звичайним шляхом. Щоб користуватися WebRTC:
+
+1. Створіть DNS-ім’я для STUN без проксі Cloudflare.
+2. Відкрийте порт 3478/UDP у брандмауері.
+3. Задайте `WEBRTC_STUN_URLS=stun:stun.example.com:3478` у `.env`.
+4. Додайте `-f ../mexerica/stun.compose.yml` до команди Compose.
+
+Відео не проходить через STUN-сервер. Подробиці — у `deploy/mexerica/stun.md`.
+
+## Gmail, Outlook, Todoist і автоматизації за місцем
+
+Ці функції ввімкнені за замовчуванням, але деякі з’являються лише після заповнення ключів. Виробничий рецепт уже передає бекенду всі наведені нижче змінні.
+
+| Змінна | Стандартно | Що робить |
+| :--- | :--- | :--- |
+| `MEXERICA_MAIL_GMAIL_DIRECT` | Увімкнено | Gmail у [Пошті](/uk/integrations/email), напряму до Google. З’являється лише з двома ключами нижче. |
+| `GOOGLE_GMAIL_OAUTH_CLIENT_ID`<br />`GOOGLE_GMAIL_OAUTH_CLIENT_SECRET` | — | Клієнт Google OAuth. Callback: `/mexerica-mail/oauth/gmail/callback`. |
+| `MEXERICA_MAIL_OUTLOOK_DIRECT` | Увімкнено | Outlook.com і Microsoft 365 у Пошті, напряму до Microsoft. З’являється лише з двома ключами нижче. |
+| `MICROSOFT_MAIL_OAUTH_CLIENT_ID`<br />`MICROSOFT_MAIL_OAUTH_CLIENT_SECRET` | — | Реєстрація застосунку Microsoft. Callback: `/mexerica-mail/oauth/outlook/callback`. |
+| `MEXERICA_TODOIST` | Увімкнено | [Todoist](/uk/integrations/todoist) кожної людини. Потрібні `MEXERICA_GOOGLE_CALENDAR_ENCRYPTION_KEY` і публічна адреса `https://`. Створювати застосунок у Todoist не треба. |
+| `MEXERICA_PLACE_AUTOMATIONS` | Увімкнено | Автоматизації, що починаються, коли iPhone людини приходить у місце чи йде з нього. |
+| `MEXERICA_MCP_MINTLIFY_SEARCH` | Увімкнено | Пошук у публічній документації [Mintlify](/uk/integrations/mintlify), без акаунта. |
+
+- **Gmail:** використовуйте проєкт Google Cloud лише для цього. Google припиняє дозволи за проєктом, тому відключення Gmail припинило б і все, що ділить із ним проєкт. Якщо це проєкт календаря, Gmail не пропонується.
+- **Outlook:** реєстрація має приймати особисті акаунти й акаунти організацій, з делегованими дозволами `User.Read`, `Mail.Read`, `Mail.ReadWrite` і `Mail.Send`. Не додавайте дозволів застосунку. Багато організацій просять, щоб його схвалив адміністратор.
+- **Вимкнення:** `false` вимикає функцію та зберігає те, що люди вже підключили в Пошті.
+
+Конектор Monid пропонується, лише якщо ви додасте його в `MEXERICA_OFFICIAL_MCP_PROVIDERS`.
+
+## Базовий стек Docker Compose
+
+Одна команда `docker compose up` у `deploy/compose/` піднімає повну мінімальну Mexerica:
+
+| Сервіс | Образ | Призначення |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | Replica set з одного вузла (`rs0`), потрібний для транзакцій. |
+| `rustfs` | `rustfs/rustfs:1.0.0` | S3-сумісне сховище; створює свої бакети під час запуску. |
+| `backend` | збирається з `apps/backend/Dockerfile` | Бекенд Mexerica, одна репліка. |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Рушій Claude Code, який приєднується до вашої команди як комп’ютер. |
+
+Проєкт Compose називається `mexerica-local`, а його томи зберігають фізичні назви `nuphos-local_*`, тож наявна інсталяція зберігає дані. Усі дані лежать у локальних томах. Redis немає: бекенд працює в режимі однієї репліки в пам’яті. Mongo перебуває лише у внутрішній мережі `data`, а `runtime`, який виконує код агентів, у цій мережі немає.
+
+### Що знадобиться
+
+- Docker Desktop або Docker Engine з Compose v2.24 чи новішим.
+- `openssl`.
+- Вільні порти `127.0.0.1:3000` (бекенд) і `127.0.0.1:9000` (RustFS) на хості. Якщо вони зайняті, змініть `BACKEND_PORT` і `RUSTFS_PORT` у `.env`.
+
+### Запуск
+
+```sh
+cd deploy/compose
+./init-env.sh                 # writes .env with freshly generated secrets
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # wait until rustfs and backend are healthy
+```
+
+Без `init-env.sh` скопіюйте `.env.example` у `.env` і заповніть кожне значення командою `openssl`, вказаною в його рядку. Щоб змінити версію рушія, відредагуйте `RUNTIME_TAG` у `.env` і виконайте `docker compose up -d runtime`.
+
+| Змінна `.env` | Призначення |
+| :--- | :--- |
+| `MEXERICA_JWT_SECRET` | Секрет підпису сеансів. Із нього бекенд також виводить ключ, що шифрує паролі рушіїв і token’и Claude, тому не змінюйте його. |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Кореневі облікові дані RustFS, які використовує й бекенд. |
+| `RUNTIME_TAG` | Тег образу рушія (варіант Claude Code). |
+| `BACKEND_PORT` | Порт хоста для бекенду (прив’язаний до `127.0.0.1`). |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | Порт RustFS і адреса, за якою до нього звертаються Desktop і рушій. |
+| `MEXERICA_JOIN_TOKEN` | Token, з яким рушій приєднується до вашої команди. |
+| `CLIENT_IP_SOURCE` | Звідки бекенд читає IP клієнта для обмежень за IP. Типове `socket` використовує пряме з’єднання. За довіреними проксі використовуйте `cloudflare` або `forwarded:<N>` (N-та адреса справа в `X-Forwarded-For`) і не відкривайте бекенд напряму. |
+| `MEXERICA_SKILLS_BUCKET` / `MEXERICA_JOURNAL_BUCKET` | Необов’язкові назви бакетів Skills і журналу. Типові — `nuphos-skills` і `nuphos-journal`, лише їх створює RustFS стека. Змінюйте їх тільки після того, як бакети з новими назвами вже існують. |
+
+Повний список — в [Environment variables](/en/hosting/environment-variables). `MEXERICA_*` — поточні назви змінних. Старі назви `NUPHOS_*` також приймаються, а коли задано обидві, перевагу має нова. Так само `nuphos-admin` і далі працює як псевдонім `mexerica-admin`.
+
+### Перший вхід
+
+У локального стека немає поштового сервісу. Бекенд працює з `NUPHOS_DEV_EMAIL_OTP_LOG=true` і записує коди входу в журнал замість надсилання поштою (не діє, коли `NODE_ENV=production`):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+Також можна створити користувача й команду з контейнера бекенду; це так само працює на виробничому стеку без поштового сервісу:
+
+```sh
+docker compose exec backend mexerica-admin bootstrap --email me@example.com --team Local
+```
+
+Команда виводить id команди, код входу, чинний 10 хвилин, і рядок `ATLAS_ADMIN_TEAM_ID=<id>`. Додайте цей рядок у `.env` і виконайте `docker compose up -d backend`, щоб увімкнути `/admin` для команди. Для інших людей `mexerica-admin sign-in-code --email <email>` виводить код.
+
+### Спрямуйте Desktop на стек
+
+На екрані входу Mexerica Desktop клацніть **Розміщується самостійно? Установіть кінцеву точку API**, введіть `http://localhost:3000` і збережіть. Desktop приймає звичайний http на localhost і пам’ятає адресу, доки ви не повернетеся до типового сервера.
+
+### Підключіть рушій
+
+Сервіс `runtime` приєднується до вашої команди як комп’ютер і з’являється в **Налаштування → Комп'ютери**, як будь-який сервер. Він не відкриває жодного порту.
+
+1. Створіть token приєднання для своєї команди:
+
+      ```sh
+   docker compose exec backend mexerica-admin join-token --team <team-id> --label compose-runtime --cli-provisioned
+   ```
+
+2. Вставте token `nbj_…` у `.env` як `MEXERICA_JOIN_TOKEN=` і запустіть рушій командою `docker compose up -d runtime`. Зберігайте token у `.env`: без нього рушій відкидає збережені облікові дані й запускається неприєднаним.
+3. Один раз увійдіть із рушія в Claude:
+
+      ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   Вхід зберігається на томі `runtime-home` і переживає перезапуски.
+
+Параметр `--cli-provisioned` означає, що на машині вже є CLI, як в образі рушія. Без нього команда створює token, лише якщо задано `MEXERICA_CLI_INSTALL_URL`.
+
+Щоб приєднати інший сервер, задайте на бекенді `MEXERICA_CLI_INSTALL_URL=https://download.mexerica.app/cli/install.sh` і виконайте `mexerica-admin join-token --team <team-id>`. Команда, яку вона виведе, встановлює CLI та приєднує машину. Виконайте її на іншому сервері. Token працює один раз і має термін дії.
+
+### Команди адміністрування
+
+Виконуйте їх, додаючи попереду `docker compose exec backend mexerica-admin`:
+
+| Команда | Що робить |
+| :--- | :--- |
+| `bootstrap --email <email> --team <name>` | Створює людину й команду та виводить код входу. |
+| `sign-in-code --email <email>` | Виводить код входу для людини. |
+| `join-token --team <id> --label <name>` | Створює token і команду для приєднання комп’ютера. |
+| `telemetry`, `telemetry on`, `telemetry off` | Показує, вмикає чи вимикає звіт про стан. |
+
+### Перевірка
+
+Коли стек у справному стані, виконайте `python3 smoke.py` (потрібен Python 3). Тест створює користувача й команду, входить за кодом, приєднує рушій, а також завантажує файл через RustFS і скачує його назад, не викликаючи платних моделей. Для швидкої перевірки `curl -s localhost:3000/health/ready` має відповісти.
+
+### Передавання файлів
+
+Завантаження й скачування використовують підписані URL, які Desktop, мобільні застосунки та рушій отримують напряму. Бекенд звертається до RustFS за внутрішнім іменем `http://rustfs:9000` і підписує URL лише тоді, коли `RUSTFS_PUBLIC_URL` вказує адресу, якою користуються клієнти. Без неї передавання файлів повертає 503 (`file_transfer_unconfigured`).
+
+Якщо Desktop працює на тій самій машині, задайте `RUSTFS_PUBLIC_URL=http://rustfs:9000` у `.env`, додайте запис у hosts і виконайте `docker compose up -d backend`:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+Якщо Desktop працює на іншій машині, задайте в `RUSTFS_PUBLIC_URL` адресу, яка їй доступна (наприклад, `http://mexerica-host.lan:9000`), відкрийте RustFS за межі `127.0.0.1` і виконайте `docker compose up -d backend`.
+
+### Телеметрія стану (необов’язково)
+
+Інсталяція може кожні 5 хвилин надсилати звіт про стан у налаштований вами збирач. Типового збирача немає: нічого не надсилається, доки не задано і `MEXERICA_TELEMETRY_KEY`, і `MEXERICA_TELEMETRY_URL`. Базовий стек передає бекенду лише ключ. Додайте `MEXERICA_TELEMETRY_URL` у блок `environment` сервісу `backend` у власному файлі Compose. Звіт містить лише числа (версію, стан Mongo, кількість запитів і затримки) і ніколи — id користувачів чи команд, пошту, вміст розмов або prompts. Виконайте `docker compose exec backend mexerica-admin telemetry`, щоб побачити останній звіт, а `telemetry off` або `telemetry on` — щоб зупинити чи відновити його.
+
+### Скидання
+
+```sh
+docker compose down -v        # remove the containers and every volume
+rm .env                       # start over with new secrets too
+```
+
+### Обмеження базового стека
+
+- Немає Redis: планування cron, черги фонових потоків і запечатування журналу аудиту вимкнено.
+- Немає ключів Bedrock: власні виклики моделей бекенду (назви розмов, стартові підказки) недоступні. На чат із рушієм це не впливає.
+- Це стек для розробки: `NODE_ENV=development`, секрети в локальному `.env`, а всі порти прив’язані лише до `127.0.0.1`. Не відкривайте його публічно; для продакшну скористайтеся описаним вище рецептом `deploy/mexerica/`.

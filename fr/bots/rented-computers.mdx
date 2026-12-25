@@ -1,0 +1,84 @@
+---
+title: "Ordinateurs loués (Box)"
+sidebarTitle: "Ordinateurs loués"
+description: "Créez un ordinateur Linux dans le cloud pour vos Bots, choisissez qui l’utilise, mettez-le en pause, reprenez-le et maîtrisez les dépenses."
+---
+
+Une **Box** est un ordinateur Linux dans le cloud, avec son propre écran. Les Bots continuent d’y travailler pendant que votre portable est fermé. Elle est livrée avec Claude Code, Codex, OpenCode et d’autres IA.
+
+<Note>
+  Vous ne la voyez que si le serveur la propose. Il peut s’agir d’un ordinateur loué auprès de Mexerica ou d’un ordinateur sur le compte **instabox** de votre équipe. Les forfaits de Mexerica ne sont pas encore en vente.
+</Note>
+
+## Créer une Box
+
+Seul un administrateur d’équipe peut en créer une.
+
+<Steps>
+  <Step title="Ouvrez l’ajout d’ordinateur">
+    Sur Desktop, allez dans **Paramètres → Ordinateurs et IA** et cliquez sur **Ajouter un ordinateur**.
+  </Step>
+  <Step title="Choisissez le type">
+    Choisissez **Rent a computer from Mexerica** ou **Ordinateur sur votre compte instabox**. Vous ne voyez que ce que votre serveur propose. Pour le second, connectez d’abord le compte instabox de l’équipe, qui vous facture directement.
+  </Step>
+  <Step title="Remplissez les champs">
+    Donnez-lui un **nom**, choisissez une **Taille** et, sous **Qui peut l’utiliser**, choisissez **Privé**, **Tout le monde** ou **Personnes spécifiques**.
+  </Step>
+  <Step title="Créez-la et connectez une IA">
+    Cliquez sur **Créer un ordinateur**. Cela prend généralement de 10 à 30 secondes. Choisissez ensuite une IA et connectez-vous à votre compte.
+  </Step>
+</Steps>
+
+Toutes les personnes avec qui une Box est partagée peuvent ouvrir son écran, pas seulement celles qui la gèrent.
+
+## Mettre en pause et reprendre
+
+- **Suspendre :** dans le menu **⋯** de la Box. Elle cesse alors de compter dans la limite de vCPU du forfait.
+- **Reprendre :** dans le même menu. Un message à un Bot qui tourne là réveille aussi la Box.
+- **Pendant le réveil :** la carte affiche **Reprise…** puis, si c’est long, **Cela prend plus de temps que d’habitude…**. Au bout de 2 minutes, **Réessayer** apparaît. Vos messages attendent dans l’ordre. Réessayer ne démarre pas la Box deux fois.
+
+Ces étapes ne s’affichent que sur Desktop.
+
+### Pause automatique
+
+Elle concerne les ordinateurs du compte instabox de l’équipe, facturé à l’heure. Une Box que personne n’utilise pendant 15 minutes se met en pause toute seule.
+
+Pour changer ce délai, ouvrez **⋯ → Paramètres…** et utilisez **Mettre en pause quand personne ne l’utilise** : 5, 15, 30 ou 60 minutes, ou **Jamais, le garder allumé**. Seules les personnes qui gèrent la Box peuvent le modifier.
+
+- **Ce qui la garde allumée :** un travail en cours, un terminal ouvert, quelqu’un qui utilise un site ou SSH dessus, ou un programme en arrière-plan.
+- **Ce qui ne la garde pas allumée :** une question restée sans réponse.
+- **Si la Box héberge un site avec des visiteurs :** choisissez **jamais**. Un site ne s’ouvre pas tant que la Box est en pause. Allumée tout le mois, cela représente environ 730 heures facturées par instabox.
+- **Box créée avant cette règle :** un avis indique la date à partir de laquelle la pause commence.
+
+## Ce qu’un Bot peut faire avec une Box
+
+Demandez dans la conversation. Le Bot peut la démarrer, l’arrêter, la créer, la redimensionner, enregistrer une copie des disques (snapshot), revenir à une copie ou la supprimer.
+
+- **Vous demande toujours d’abord, même en Accès complet :** supprimer la Box, supprimer une copie et revenir à une copie. Seul le propriétaire peut le faire, et ces actions sont irréversibles.
+- **Le redimensionnement** éteint d’abord la Box. Ce qui tournait s’arrête.
+- **La création et le redimensionnement** respectent les limites du compte de l’équipe. Au-delà, le Bot demande. Sur le compte instabox de l’équipe, il demande toujours.
+- Cela ne fonctionne que dans une conversation que vous avez lancée et à laquelle vous participez. Dans les automatisations, le Bot ne crée ni ne supprime jamais de Box.
+
+## Comptes d’ordinateurs
+
+Une équipe peut connecter ses propres comptes chez des fournisseurs d’ordinateurs et fixer des limites. La page se trouve sous **Connecteurs → Comptes d’ordinateurs** sur Desktop et n’apparaît que si le serveur propose un fournisseur. Aucun n’est activé par défaut aujourd’hui.
+
+Seul un administrateur connecte, modifie ou retire un compte. Les limites sont :
+
+- le nombre **Allumées en même temps** ;
+- les **Nouveaux ordinateurs par jour**, comptés en UTC, y compris ceux déjà supprimés ;
+- **S’éteint après (heures)** ;
+- les **Tailles autorisées** (vide : toutes) ;
+- les **Dollars par jour (facultatif)**, quand le fournisseur indique les dépenses.
+
+Dans les limites, le Bot crée sans demander. Au-delà, ou sans compte, il demande confirmation. Si personne n’est là pour répondre, il ne crée rien. Un compte qui possède encore des ordinateurs ne peut pas être retiré.
+
+## Forfait et vCPU
+
+Dans **Paramètres → Facturation**, voyez combien de vCPU utilisent vos ordinateurs en marche. Les ordinateurs en pause ne comptent pas. Quand la limite est atteinte, ceux qui tournent continuent, mais vous ne pouvez pas en démarrer un qui la dépasserait. Mettez-en un en pause ou changez de forfait. Seuls les administrateurs changent de forfait, dans **Gérer la facturation**.
+
+## Supprimer
+
+Dans le menu **⋯**, choisissez **Supprimer l’ordinateur**. Ses fichiers et ses connexions aux IA sont supprimés, sans retour possible. L’historique des travaux reste dans Mexerica. Si l’application indique que la machine sur instabox n’a pas pu être arrêtée, vérifiez votre compte instabox, car elle est peut-être encore facturée.
+
+La Box quitte aussi votre [Vault](/fr/areas/vault).

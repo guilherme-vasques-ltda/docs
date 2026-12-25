@@ -1,0 +1,85 @@
+---
+title: "Linear"
+sidebarTitle: "Linear"
+description: "Verbinde Linear, lege fest, was jeder Bot tun darf, und lass deine Bots Issues für dich lesen, erstellen, bearbeiten und kommentieren."
+---
+
+Mexerica verbindet sich direkt mit Linear. Deine Bots lesen, erstellen, bearbeiten und kommentieren Issues für dich, und du legst Bot für Bot fest, was jeder darf. Kein Bot löscht oder archiviert Issues.
+
+<Info>
+  Linear findest du unter **Konnektoren → Linear**. Die Funktion ist standardmäßig an; die Serveradministration kann sie abschalten.
+</Info>
+
+## So verbindest du
+
+Die Seite zeigt die Verbindungswege, die dein Server anbietet:
+
+- **Mit Linear anmelden:** Du meldest dich im Browser mit deinem Linear-Konto an. Das ist der einfachste Weg, wenn dein Server ihn aktiviert hat.
+- **Team-Arbeitsbereich:** Der Administrator verbindet das Linear der Firma für das ganze Team. Mitglieder ohne Adminrechte sehen „Frag die Teamadministration.“
+- **Persönlicher Schlüssel:** funktioniert auf jedem Server, auch auf einem selbst gehosteten.
+
+### So bekommst du einen persönlichen Schlüssel
+
+<Steps>
+  <Step title="Die Schlüsselseite von Linear öffnen">
+    Klicke auf der Linear-Seite in Mexerica auf **Linear öffnen**. In Linear findest du die Seite unter **Settings › Security & access**.
+  </Step>
+  <Step title="Schlüssel erstellen">
+    Klicke auf **Neuer API-Schlüssel**, gib ihm einen Namen, den du wiedererkennst (zum Beispiel „Mexerica“), und kopiere den Schlüssel. Er beginnt mit `lin_api_`.
+  </Step>
+  <Step title="In Mexerica einfügen">
+    Füge den Schlüssel in das Feld ein und klicke auf **Verbinden**. Mexerica prüft den Schlüssel bei Linear, bevor das Konto erscheint.
+  </Step>
+</Steps>
+
+<Warning>
+  Behandle den Schlüssel wie ein Passwort. Mexerica speichert ihn verschlüsselt auf dem Server und zeigt ihn nie wieder an; der Bildschirm zeigt nur die letzten 4 Zeichen. Bots erhalten den Schlüssel nie. Wenn du trennst, existiert er in Linear weiter, bis du ihn dort löschst.
+</Warning>
+
+## Konten und Bots
+
+- Du kannst bis zu **10 Konten** verbinden, jedes mit einem Namen deiner Wahl („Linear“, „Linear 2“).
+- Jedes Konto listet deine Bots in einer Tabelle mit vier Aktionen:
+  - **Lesen:** Issues suchen und Details, Kommentare, Projekte und Zyklen ansehen.
+  - **Erstellen:** Issues, Labels und Projektupdates anlegen.
+  - **Bearbeiten:** Titel, Beschreibung, Zuständige, Status, Labels, Zyklus und Projekt ändern, einen PR verknüpfen und Issues in Beziehung setzen.
+  - **Kommentieren:** kommentieren und auf Kommentare antworten.
+- **Alles ist anfangs an:** Sobald du verbindest, können deine Bots schon lesen, erstellen, bearbeiten und kommentieren. Schalte Bot für Bot ab, was du nicht willst, mit dem Schalter **Darf nutzen** / **Darf nicht nutzen** oder indem du nur die gewünschten Aktionen markierst.
+- **Neue Bots dürfen dieses Konto nutzen:** legt fest, ob ein später erstellter Bot mit Zugriff auf dieses Konto startet.
+- Nur deine eigenen Bots sind aufgeführt. Der Bot einer anderen Person nutzt dein Konto nie.
+
+## Wo ein Bot Linear nutzt
+
+- **Persönliches Konto** (deine Anmeldung oder dein Schlüssel): nur wenn **Du** direkt mit dem Bot sprichst. In Gruppen, Kanälen und Automatisierungen wird es nicht genutzt.
+- **Team-Arbeitsbereich:** in einem Gespräch mit mehreren Personen nur, wenn alle darin diese Verbindung nutzen dürfen.
+- Außerhalb eines Direktchats darf ein Bot Issues anlegen und kommentieren, immer mit dem Vermerk, dass es der Bot war. Status, Labels, Zyklus, Beziehungen oder Anhänge ändert er nur in einem Direktchat.
+
+## Was ein Bot in Linear tut
+
+- Sucht Issues nach Text, Team, Projekt, Zyklus, zuständiger Person, Status, Label oder Priorität und listet deine Issues auf.
+- Liest ein Issue mit Beschreibung, Kommentaren, Unter-Issues, Beziehungen und Anhängen.
+- Legt Issues an, die schon mit dem Gespräch verknüpft sind, kommentiert und ändert Status, Labels, Zyklus und Projekt.
+- Verknüpft einen GitHub- oder GitLab-PR mit dem Issue und verbindet Issue und Gespräch in beide Richtungen.
+
+## Einen Auftrag aus einem Issue starten (Desktop)
+
+Öffne ein Linear-Issue in Mexerica und gib die Arbeit an einen Bot:
+
+1. Klicke neben dem Titel auf **Auftrag starten**.
+2. Schreibe bei **Was soll der Bot tun?**. Der Bot bekommt auch das Issue und liest den Rest in Linear.
+3. Wähle das **Linear-Konto**, das **Projekt** und den **Bot**.
+4. Entscheide über **Issue beim Start des Auftrags verschieben**. Standardmäßig an: Das Issue geht in den ersten Status „in Arbeit“ und wird dir zugewiesen, wenn es niemandem gehört.
+5. Klicke auf **Auftrag starten**.
+
+- Nur du siehst den Auftrag und seine Nachrichten. Nichts wird nach Linear kommentiert oder kopiert.
+- Du musst Herausgeber oder Administrator sein und ein eigenes Linear-Konto haben. Das Teamkonto funktioniert dafür nicht.
+- Hat das Issue schon einen Auftrag von dir, siehst du **Auftrag öffnen**.
+- Wird die Änderung in Linear nicht bestätigt, prüfe das Issue dort, bevor du es erneut versuchst.
+
+<Note>
+  Damit dein Linear schlank bleibt, führt jedes Gespräch höchstens 30 Linear-Aktionen pro Antwort aus und jedes Konto höchstens 300 pro Stunde. Bittet Linear zu warten, sagt dir der Bot das und versucht es später erneut.
+</Note>
+
+<Note>
+  Kommt bald: Linear-Issues neben dem Projekt und das Anlegen eines Issues aus einer Nachricht.
+</Note>

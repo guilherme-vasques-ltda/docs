@@ -4,28 +4,52 @@ sidebarTitle: "Konektory i Mexerica Plugins"
 description: "Łącz usługi przez katalog Mexerica Plugins lub rejestruj własne serwery MCP z kontrolą dostępu Bot po Bocie."
 ---
 
-Aby Boty mogły korzystać z firmowych narzędzi bez rozsyłania kluczy API po komputerach wszystkich osób, Mexerica zbiera integracje w **Konektorach**, oferując dwie drogi: **Mexerica Plugins** i własne serwery **MCP**. Otwórz **Konektory** z paska bocznego lub ustawień zespołu.
+Aby Boty mogły korzystać z firmowych narzędzi bez rozsyłania kluczy API po komputerach wszystkich osób, Mexerica zbiera integracje w **Konektorach**, oferując dwie drogi: **Mexerica Plugins** i własne serwery **MCP**. Otwórz **Złącza** z paska bocznego.
+
+- Chcesz wiedzieć, co można połączyć? Zobacz [listę konektorów](/pl/integrations/connector-catalog).
+- Chcesz wybrać, co robi każdy Bot? Zobacz [uprawnienia Botów](/pl/integrations/bot-permissions).
+- Chcesz powiadamiać inny system lub dostawać od niego powiadomienia? Zobacz [Webhooks](/pl/integrations/webhooks).
+
+## Znajdź konektor
+
+Strona ma trzy karty: **Wszystkie**, **Połączono** i **Udostępnione**. Szukaj po nazwie, filtruj przez **Kategorie** lub zmień kolejność w **Sortuj**. **Zarządzaj połączeniami** na górze zbiera wszystko, co już połączone.
 
 ## Mexerica Plugins
 
-Katalog **Mexerica Plugins** zbiera zarządzane konektory dla narzędzi programistycznych, produktowych i operacyjnych — takich jak **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, dostawcy chmurowi, bazy danych i konta **Google** (Gmail i Kalendarz).
+Katalog **Mexerica Plugins** zbiera usługi, które łączysz własnym kontem, takie jak HubSpot, Airtable, Zoom, ClickUp i Stripe. Pojawia się, gdy serwer go oferuje.
 
 ### Połącz usługę
 
 <Steps>
   <Step title="Otwórz Konektory">
-    Wybierz zakres: zespół (połączenie jest dostępne dla wskazanych Botów) albo obszar osobisty (korzystasz tylko Ty).
+Wyszukaj usługę i otwórz jej stronę.
   </Step>
   <Step title="Wybierz usługę i autoryzuj">
-    Zaloguj się kontem usługi lub wpisz wymagany klucz API. Usługa pokaże przyznawane uprawnienia; przeczytaj je przed potwierdzeniem.
+Zaloguj się kontem usługi. Jeśli używa klucza, wpisz go na bezpiecznej stronie, która się otworzy, nigdy na czacie. Przed potwierdzeniem przeczytaj uprawnienia. Na dokończenie masz 10 minut.
   </Step>
   <Step title="Nazwij połączenie">
-    Użyj krótkiej nazwy identyfikującej konto lub firmę, np. „Sklep Bling” albo „GitHub Firmowy”. Możesz mieć wiele połączeń do tej samej usługi, każde z własną nazwą i uprawnieniami.
+    Użyj krótkiej nazwy identyfikującej konto lub firmę, np. „Sprzedaż HubSpot” albo „GitHub Firmowy”. Możesz mieć wiele połączeń do tej samej usługi, każde z własną nazwą i uprawnieniami.
   </Step>
   <Step title="Zezwól Botom">
     Wybierz, które Boty mogą używać tego połączenia. Na Desktopie Mexerica pyta o to przed logowaniem: zobacz [Które Boty mogą używać każdego konta](/pl/integrations/account-bots). Nowy Bot zaczyna bez dostępu, chyba że dopuszczono wszystkie Boty.
   </Step>
 </Steps>
+
+Limity: do 50 połączeń na osobę i 50 dla zespołu oraz do 60 akcji na minutę.
+
+### Udostępnianie zespołowi
+
+Każde nowe połączenie jest tylko Twoje. Aby zespół też mógł go używać:
+
+- **Jeśli jesteś administratorem:** użyj **Połącz się z zespołem** lub **Podziel się z zespołem** i wybierz członków w **Kto może używać**.
+- **Jeśli nie jesteś administratorem:** kliknij **Podziel się z zespołem**. Prośba pojawia się u administratora w **Prośby o udostępnienie**, do zatwierdzenia lub odrzucenia.
+
+Po udostępnieniu połączeniem zarządzają tylko administratorzy. **Ustaw jako prywatny** cofa udostępnienie.
+
+<Warning>
+  Każdy, kto używa udostępnionego połączenia, działa z kontem, które zostało podłączone. Udostępniaj konto firmowe, nie prywatne.
+</Warning>
+
 
 ### Oficjalne konektory
 
@@ -33,6 +57,10 @@ Niektóre usługi łączysz własnym kontem, a Boty mogą je tylko odczytywać: 
 
 - **Włączone od początku:** pojawiają się w sekcji **Konektory** bez konfiguracji, gdy serwer jest na nie gotowy. Na Desktop Mexerica przed logowaniem pyta, które Boty mogą używać nowego konta. Konto połączone z telefonu zaczyna bez dopuszczonych Botów.
 - **Jeszcze nie włączone:** pojawia się przy usłudze, której serwer nie włączył, za tymi, które działają. Otwórz ją i wybierz **Kopiuj prośbę**, aby otrzymać gotową wiadomość do osoby prowadzącej serwer. Działa w aplikacji Desktop, na iPhonie i Androidzie.
+- **Wiele kont:** w aplikacji na komputer połączysz do 10 kont na usługę. iPhone i Android zarządzają tylko pierwszym.
+- **Ponowne logowanie:** gdy dostęp wygaśnie, konto zachowuje nazwę, ale trzeba znów zezwolić Botom.
+- **Szeroki dostęp:** Helium 10 i Himetrica proszą o uprawnienie szersze niż odczyt. Aplikacja najpierw Cię ostrzega, a Boty nadal tylko czytają.
+- **Dinzo:** po rozłączeniu usuń też Mexerica w Dinzo, w **Settings → AI & API connections → Connected AIs**.
 - **Własny serwer:** potrzebuje publicznego adresu HTTPS i klucza szyfrowania. Osoba, która go prowadzi, może wyłączyć te konektory albo udostępnić tylko niektóre.
 
 <Note>
@@ -43,18 +71,31 @@ Niektóre usługi łączysz własnym kontem, a Boty mogą je tylko odczytywać: 
 
 Na Desktop, obok czatu z Botem, otwórz **Połączenia**, aby zobaczyć ikonę i nazwę każdej udostępnionej usługi. **Zobacz połączenia Bota** prowadzi do edytora Bota, gdzie wyszukasz usługę i zmienisz, co wolno z nią robić.
 
+### Znajdź wszystko w Katalogu (komputer)
+
+**Katalog** u dołu paska bocznego zbiera cztery karty:
+
+- **Konektory:** Twoje konta i usługi.
+- **Wtyczki:** rozszerzenia i usługi programistyczne.
+- **Aplikacje na urządzeniu:** które Boty mogą używać aplikacji na Twoich komputerach.
+- **Marketplace:** gotowe Boty i Skills do dodania. Dodanie nigdy nie łączy konta.
+
+W **Konektorach** kliknij kartę, aby otworzyć stronę usługi. Otwarcie nie rozpoczyna logowania. Przycisk **Filtruj według pochodzenia** rozdziela **Mexerica Natywny** i **Mexerica Plugins**. Usługa obecna w obu pokazuje się tylko raz, a **Powrót do listy** wraca tam, gdzie było się wcześniej.
+
+Strona usługi mówi też, czy Twoje Boty mają już **Skill**, który uczy je korzystać z tej usługi. Otwarcie ani połączenie niczego nie instaluje.
+
 ### Połącz z czatu
 
 W swojej rozmowie z Botem poproś go o połączenie usługi, na przykład „połącz mój Notion”. W czacie pojawi się karta, na Desktopie, iPhonie, iPadzie i Androidzie.
 
 - **Na karcie:** wybierz konto, które już masz połączone, albo zaloguj się na nowe, nadaj mu nazwę, wybierz, które Boty mogą go używać i co mogą robić, a potem wybierz **Gotowe**. Bot wróci do Twojej prośby. Jeśli usługa wymaga klucza, wpisz go na bezpiecznej stronie otwartej przez kartę, nigdy na czacie.
-- **Usługi nie ma w katalogu:** karta proponuje **Twój własny serwer MCP**. Administrator zespołu może wybrać serwer, który zespół już ma, albo dodać nowy.
+- **Usługi nie ma w katalogu:** karta proponuje **własny konektor (MCP)**. Administrator zespołu może wybrać serwer, który zespół już ma, albo dodać nowy.
 - **Bez karty:** w CLI, na Slacku i w innych kanałach Bot zadaje zwykłe pytanie. Aby połączyć usługę, otwórz rozmowę w aplikacji Mexerica.
 
 ### Co kontrolujesz
 
-- **Dostęp per Bot:** tylko dopuszczone Boty widzą narzędzia tego połączenia. Zgodę możesz zmienić w każdej chwili.
-- **Zespół vs osobiste:** połączenia zespołowe należą do zespołu; osobiste zostają w Twoim obszarze i nie są widoczne dla innych.
+- **Dostęp per Bot:** tylko dopuszczone Boty widzą narzędzia tego połączenia. Zobacz [uprawnienia Botów](/pl/integrations/bot-permissions).
+- **Zespół vs osobiste:** konektory zespołowe łączy administrator. Twoje osobiste połączenia nie są pokazywane innym.
 - **Uprawnienia usługi:** Bot może robić tylko to, na co zezwala konto w danej usłudze. Stosuj zasadę najmniejszych uprawnień: wybieraj konta i zakresy dopasowane do zadania.
 - **Odwołanie lub usunięcie:** usunięcie połączenia kasuje dane logowania w Mexerica i odcina dostęp Botom. Aby unieważnić dostęp także w samej usłudze, cofnij go w jej ustawieniach.
 
@@ -68,38 +109,7 @@ Aby Bot przeszukiwał publiczną dokumentację Mintlify, zobacz [Wyszukiwanie Mi
 
 ## Serwery MCP
 
-Gdy zespół używa wewnętrznego narzędzia lub usługi spoza katalogu, zarejestruj dowolny serwer **MCP (Model Context Protocol)** w **Konektorach**:
-
-1. Wpisz zdalny adres lub lokalne polecenie serwera oraz wymagane nagłówki lub dane logowania.
-2. Wybierz zakres: zespół lub osobisty.
-3. Wskaż dokładnie, które Boty mogą wywoływać narzędzia udostępniane przez ten serwer.
-
-Serwer może wymagać własnych poświadczeń; są one przechowywane w Mexerica i nigdy nie pojawiają się w czacie ani w instrukcjach Bota.
-
-### Gdy serwer MCP o coś cię prosi (Desktop)
-
-Podczas rozmowy z Botem serwer MCP, z którego on korzysta, może się zatrzymać i poprosić cię o informację. Nad polem wiadomości pojawia się karta z nazwą serwera, informacją, że prośba pochodzi z zewnętrznego serwera, oraz pytaniem. Karta może być jednego z dwóch rodzajów:
-
-- **Krótki formularz:** do 20 pól (tekst, liczba, data, wybór z listy albo kilka pól wyboru). Pola wymagane mają `*`. Kliknij **Wyślij**, aby odpowiedzieć, albo **Odrzuć**.
-- **Link zewnętrzny:** kliknij **Otwórz link HTTPS i kontynuuj** albo **Odrzuć**. Link otworzy się w przeglądarce dopiero po kliknięciu i musi to być adres `https://` w publicznym internecie.
-
-Warto wiedzieć:
-
-- Formularze nigdy nie proszą o hasła, klucze, kody ani numery kart. Serwer, który tego próbuje, zostaje odrzucony.
-- Jeśli czeka kilka próśb, karta pokazuje, ile jeszcze zostało.
-- Odpowiedź Bota czeka na ciebie, dopóki karta jest otwarta. Prośba bez odpowiedzi przez 5 minut przepada, a zatrzymanie odpowiedzi ją anuluje.
-- Te karty pojawiają się tylko w rozmowach, w których piszesz osobiście, nigdy w automatyzacjach ani na kanałach. Tylko ty możesz na nie odpowiedzieć.
-
-### Prompty MCP w menu `/` (Desktop)
-
-Prompty udostępniane przez serwery MCP, z których może korzystać Bot, pojawiają się w menu `/` pola wiadomości, z etykietą **MCP** i nazwą serwera.
-
-1. Wpisz `/` w polu wiadomości i wybierz prompt z etykietą **MCP**.
-2. Wypełnij pola w oknie, które się otworzy. Pola wymagane mają `*`, a każde przyjmuje do 2000 znaków.
-3. Kliknij **Podgląd**, aby zobaczyć pełny tekst zwrócony przez serwer.
-4. Kliknij **Wstaw do wiadomości**, aby wstawić ten tekst do pola wiadomości. Nie zostanie wysłany, więc możesz go najpierw poprawić.
-
-Obrazy i inne części, które nie są tekstem, są pomijane. Bardzo długie prompty są ucinane na 20 000 znaków, a okno o tym informuje.
+Gdy zespół używa wewnętrznego narzędzia lub usługi spoza katalogu, administrator może dodać zdalny serwer MCP. Kroki, limity, prośby, które serwer wysyła do Ciebie, i prompty w menu `/` opisano w [Serwerach MCP](/pl/integrations/mcp-servers).
 
 <Note>
   Katalog i dostępne konektory zależą od serwera. W instalacji na własnym serwerze administrator decyduje, które połączenia i dostawcy są włączeni.
