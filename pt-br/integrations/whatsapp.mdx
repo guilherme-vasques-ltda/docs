@@ -10,21 +10,56 @@ O Mexerica permite ligar um número de **WhatsApp** a um Bot específico atravé
   Esta conexão usa o WhatsApp Web por meio de um cliente não oficial — **não** é um produto oficial do WhatsApp. O WhatsApp pode limitar ou bloquear o número. Use sempre um **número dedicado** que você possa arriscar e aceite o aviso de risco antes de parear.
 </Warning>
 
+<Info>
+  O WhatsApp vem **desligado** no servidor. Se ele não aparece em **Plugins** nem nos detalhes do Bot, peça a quem cuida do servidor para ligar. Só quem é dono do Bot vê e muda esta parte.
+</Info>
+
+## Antes de começar
+
+- um número só para o Bot, com o WhatsApp aberto num celular;
+- um computador com o Mexerica Desktop aberto, onde o Bot roda;
+- uma IA **Claude Code** escolhida para o Bot.
+
+## Conectar o número
+
+<Steps>
+  <Step title="Instale">
+    No Desktop, abra **Plugins**, encontre **WhatsApp** e clique em **Instalar**.
+  </Step>
+  <Step title="Abra o WhatsApp do Bot">
+    Vá em **Ajustes dos Bots → Conexões → WhatsApp**, com o Bot escolhido. Leia o aviso de risco e clique em **Entendi, continuar**.
+  </Step>
+  <Step title="Conecte o celular">
+    Clique em **Conectar com QR code**. No celular, abra o WhatsApp, vá em **Dispositivos conectados → Conectar um dispositivo** e leia o código. Se preferir, conecte com um código: digite o número com o código do país e use **Conectar com número de telefone** no celular.
+  </Step>
+  <Step title="Marque quem acorda o Bot">
+    Em **Contatos**, ligue **Acorda o bot** nas pessoas certas. Mensagens de quem não está marcado não acordam o Bot.
+  </Step>
+  <Step title="Escolha o que ele pode fazer">
+    Em **Configurações**, veja os padrões abaixo. O Bot começa só lendo.
+  </Step>
+</Steps>
+
+Na área do WhatsApp você também vê as **Conversas**, com busca e filtros, e as **Mídias** recebidas.
+
 Para usar o WhatsApp você mesmo no terminal, sem conectar um Bot, veja [wacli](/pt-br/integrations/wacli).
 
 ## Onde a conexão roda
 
 - **No computador do Bot (padrão no Desktop):** instalada pela página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e protegidas** no seu computador; o servidor recebe apenas avisos mínimos com identificador anonimizado do chat. Quando chega uma foto, um áudio ou um arquivo, ele também recebe o tipo, a duração e o tamanho.
-- **No servidor:** a conexão roda junto ao servidor, que guarda a sessão criptografada em repouso.
+- **No servidor:** só em instalações próprias que escolheram esse modo. O servidor guarda a sessão criptografada.
 
-## Pareamento e padrões seguros
+Se o computador do Bot estiver desligado, o WhatsApp fica pausado. As mensagens continuam chegando no celular, e o Bot volta a ler quando o computador ligar.
 
-O pareamento pode ser feito por **QR code** ou **código de pareamento**. Todo Bot conectado começa com configurações conservadoras:
+## Padrões seguros
+
+Todo Bot conectado começa com configurações conservadoras:
 
 - **Quando o Bot acorda:** **Só quando chamado no chat** (padrão), **A cada nova mensagem** ou **Em um intervalo fixo** (de 15 a 1.440 min, padrão 60 min).
 - **O que o Bot pode fazer:** **Só ler** (padrão), **Responder em conversas individuais** ou **Responder em conversas individuais e grupos**.
 - **Envio:** **Perguntar antes de enviar** (padrão, aguardando seu OK na Caixa de entrada) ou **Enviar sozinho**.
-- **Retenção da caixa:** 7, **30 (padrão)** ou 90 dias. Mensagens importadas do celular só ficam visíveis ao Bot se você ligar a opção de leitura de histórico.
+- **Retenção:** 7, 30 ou 90 dias. No computador do Bot, começa como **Ainda não escolhido**, e nada é apagado pela idade até você escolher. No servidor, o padrão é 30 dias.
+- **Mensagens antigas:** o Bot só lê o que veio do celular se você ligar **Deixar o bot ler mensagens antigas**.
 - **Transcrição de áudio e vídeo:** quando ativada, áudios e vídeos recebidos são transcritos e salvos selados na própria mensagem.
 
 ## Limites de ritmo de envio
@@ -44,6 +79,13 @@ Para evitar bloqueios e respostas apressadas, o Mexerica aplica travas configur�
 - **Transcrever:** com a transcrição ligada, o texto de áudios e vídeos fica no computador do Bot e aparece enquanto ele está ligado. Se o computador ficar desligado por mais de uma hora depois que o áudio chegou, a transcrição falha.
 - **Enviar:** na sua conversa com o Bot, peça que ele mande a um contato marcado uma foto, um vídeo, um áudio ou um documento dos **Arquivos** dele. Valem as mesmas permissões, a mesma aprovação e o mesmo ritmo do texto.
 - **Só texto:** o Bot responde só com texto quando é acordado por uma mensagem recebida e quando a conexão roda no servidor.
+
+## Desconectar
+
+1. Na área do WhatsApp do Bot, desconecte o número.
+2. No celular, abra **Dispositivos conectados** e remova o dispositivo.
+
+Remover o WhatsApp em **Plugins** tira só o programa do computador. O número continua ligado e volta a funcionar se você instalar de novo.
 
 ## Atualizar o WhatsApp no computador do Bot
 

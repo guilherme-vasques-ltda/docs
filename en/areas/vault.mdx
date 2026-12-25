@@ -6,20 +6,22 @@ description: "Keep secrets encrypted on your own devices, share items with your 
 
 The **Vault** keeps your secrets — tokens, API keys, passwords — encrypted on your own devices. The server stores only encrypted data and can never open an item. Bots use an item by name, and the value is masked as `[vault:NAME]` when the agent uses it.
 
-The Vault lives in **Settings → Vault**.
+The Vault lives in **Settings → Privacy and security → Vault**. It also works on iPhone and Android, and each device joins the Vault separately.
+
+Item names are not encrypted. Do not write anything secret in them.
 
 ## Add a device
 
-1. Open **Settings → Vault** on the computer.
+1. Open **Settings → Privacy and security → Vault** on the computer.
 2. Click **Add this computer**.
-3. The first device in the Vault is trusted as soon as you add it. Later devices wait for approval: open the Vault on a device already in the Vault, check that both show the same code and approve.
+3. The first device in the Vault is trusted as soon as you add it. Later devices wait for approval: open the Vault on a device already in the Vault, check that both show the same code and approve. When the app asks you to confirm a device, compare the codes and click **Confirm → They match**.
 4. When you remove a device, the others stop trusting it when they open the Vault. If it was lost or stolen, also end its sessions in **Signed-in devices**.
 
 ## Vault password
 
-In **Settings → Vault** you can create a **Vault password** to open the Vault on a new device without relying on another device in the Vault.
+In **Settings → Privacy and security → Vault** you can create a **Vault password** to open the Vault on a new device without relying on another device in the Vault.
 
-- Choose a password only you know, or use a generated key (more secure) and save it in a password manager or on paper. The server never sees the password or the key.
+- Choose a password of at least 12 characters that only you know, or click **Use a generated key instead (more secure)** and save it in a password manager or on paper. The server never sees the password or the key.
 - On a new device, type the Vault password to open the Vault.
 - You can change the password. If someone may have seen the old password, change it and remove any device you do not recognize.
 
@@ -28,7 +30,11 @@ In **Settings → Vault** you can create a **Vault password** to open the Vault 
 In **Items**, give the secret a name and a value and choose who to share it with.
 
 - The value is encrypted on this computer before it leaves it.
+- Each value can be up to 64 KiB.
 - Saving an item with the same name replaces its value.
+- At least one personal device of yours must still be able to read the item.
+- Anyone who can use a computer you share with can also read the item.
+- Removing access does not erase a copy the device already read. Change the secret where it was issued and save the new value.
 - In the list, use **Show** and **Hide** to check a value.
 - On a Mac, the Mac asks you to confirm it's you (Touch ID, Apple Watch or your Mac password) before it shows or copies a value, or shares an item with one more device. One confirmation lasts 5 minutes and ends when the screen locks or you quit the app. Cancelling shows nothing. Removing access never asks. On other computers, the Vault works as before.
 - **Delete** removes the item from every device and cannot be undone.
@@ -37,23 +43,39 @@ In **Items**, give the secret a name and a value and choose who to share it with
 ## Using it with Bots and engines
 
 - Bots need access to the item on the computer where they run.
-- The Claude Code engine can be signed in with a Vault token: the engine reads the item from the Vault each time it starts. Use **Add to Vault…** to save the token and then pick it in the selector.
+- The Claude Code engine can be signed in with an access code from the Vault: the engine reads the item each time it starts. First, use **Add to Vault…** to put the computer in the Vault and share the item with it. Then, when signing in the engine, choose **Use an access code from the Vault**.
 - The agent checks the value by name; tool output shows `[vault:NAME]` instead of the secret.
 
 ## From the CLI
 
 ```bash
 mexerica vault enroll                  # adds the computer to the Vault
-mexerica vault devices                 # lists the devices
+mexerica vault devices                 # lists the devices and their codes
+mexerica vault approve DEVICE          # approves a device that is waiting
+mexerica vault confirm DEVICE          # trusts a device that is already approved
+mexerica vault remove-device DEVICE    # removes a device
+mexerica vault password --help         # shows the Vault password commands
 mexerica vault list                    # lists the items
-mexerica vault set                    # stores a value read from standard input
+mexerica vault set NAME                # stores a value read from standard input
 mexerica vault get NAME                # shows an item
 mexerica vault rm NAME                 # deletes an item
+mexerica vault restart                 # starts again with a new, empty Vault
 ```
 
 ## If you lose your devices
 
 If a device left the Vault, earlier items stay stored but no longer open on it: add the device again to use the Vault there.
+
+### Start the Vault again
+
+If no device and no password is left, you can start a new, empty Vault.
+
+1. Open the Vault and click **Start the Vault again**.
+2. Read the notice. **Sign out every other session of this account** ends your other sessions.
+3. Check that you understand and click **Continue**.
+4. Confirm who you are by signing in to the account again.
+
+Earlier items stay stored, but no device can open them any more. Computers and Boxes that read the Vault lose access, and you share again what you need.
 
 <Warning>
   Without any device in the Vault and without the Vault password, old items cannot be recovered. Keep the password or generated key somewhere safe.

@@ -8,15 +8,70 @@ As **Skills** são instruções reutilizáveis que ensinam os Bots a trabalhar d
 
 ## Usar Skills
 
-- Peça ao seu Bot para criar uma Skill quando repetir a mesma orientação; ou envie o diretório de uma skill para o armazenamento da equipe.
 - Uma Skill da equipe vale para os Bots que têm acesso a ela ao lado das instruções da equipe e do projeto. Instruções específicas do trabalho continuam valendo.
 - Cada Bot recebe as skills que podem ser usadas na conversa em que ele roda.
 
+- Uma Skill **Pessoal** vale só nas suas mensagens, nos seus Bots e trabalhos. Se uma Skill da equipe tem o mesmo nome, vale a da equipe.
+
+## Adicionar uma Skill
+
+**Onde funciona:** Desktop. O servidor precisa ter o armazenamento de skills configurado. Na equipe, administradores e editores podem adicionar. No espaço **Pessoal**, você adiciona as suas.
+
+Em **Configurações → Skills**, escolha **Equipe** ou **Pessoal** e use um destes caminhos:
+
+- **Pedir a um Bot:** clique em **Criar uma skill para mim** ou peça na conversa.
+- **Do seu computador:** clique em **Importar deste computador** e escolha entre as skills de `~/.claude/skills` e `~/.agents/skills`. Para manter tudo igual sempre, use **Configurações → Sincronizar minha configuração**.
+- **Do GitHub:** clique em **Instalar do GitHub** e cole o endereço de um repositório público ou de uma pasta.
+- **Pacotes de skills:** conjuntos oficiais já revisados. Veja abaixo.
+- **Descobrir:** o catálogo público. Veja no fim da página.
+
+Para passar uma Skill pessoal para a equipe, use **Mover para as skills da equipe**.
+
+### Pacotes de skills
+
+**Onde funciona:** Desktop, iPhone e Android. No celular, fica no topo da página de conectores. Vem ligado, mas o administrador do servidor pode desligar.
+
+1. Abra **Pacotes de skills** e escolha um pacote.
+2. Clique em **Escolher skills** e marque as que quer.
+3. Confira a licença e os arquivos executáveis, se houver, e clique em **Instalar**.
+
+Os pacotes de hoje são **Matt Pocock skills** (engenharia e produtividade) e **Cinetic** (vídeos animados feitos com código). O Cinetic precisa de Python 3.10 ou mais novo. No seu próprio computador, instale também o FFmpeg antes.
+
+São até **50 skills** por vez. **Buscar atualizações** traz as versões novas. Uma skill que você editou não é mais atualizada pelo pacote.
+
+### Receber versões novas do GitHub
+
+**Onde funciona:** Desktop, só com repositórios públicos.
+
+1. Abra a Skill e clique em **Vincular ao GitHub**.
+2. Informe o repositório, a branch e a pasta.
+3. Em **Quando o GitHub tiver versão nova**, escolha **Avisar e esperar minha revisão** ou **Não verificar**.
+
+Quando houver versão nova, veja os arquivos que mudaram e escolha atualizar ou **Pular esta versão**. **Desvincular** encerra o vínculo e mantém a Skill.
+
+### Conferência de segurança
+
+Toda Skill enviada ou importada passa por uma conferência automática. Ela é recusada se tiver senhas ou chaves, caminhos de arquivo perigosos ou instruções para vazar credenciais. Pede revisão se tentar contornar permissões ou baixar e executar código. Fica indisponível se tiver arquivos que não são texto, como PDF e GIF, ou se faltar o `SKILL.md`.
+
+Os limites são **1.000 arquivos**, **25 MB** no total e **10 MB** por arquivo.
+
+## Escolher o que cada Bot vê
+
+**Onde funciona:** Desktop, com o servidor atualizado. Só para o dono do Bot.
+
+1. Vá em **Configurações → Bots** e abra o Bot.
+2. Em **Conexões e skills**, escolha para cada item:
+   - **Sempre** (padrão): pronto o tempo todo.
+   - **Sob pedido:** o Bot vê uma linha curta e carrega só quando precisa, naquela conversa.
+   - **Desativado:** o Bot não vê e não consegue carregar.
+
+A escolha nunca dá acesso novo, e as aprovações continuam iguais. Para skills, **Sob pedido** e **Desativado** só deixam de oferecer a skill. Eles não bloqueiam os arquivos dela, então não servem para esconder um segredo do Bot.
+
 ## Aprovação de Skills da equipe
 
-No Desktop, um administrador da equipe escolhe como entram novas Skills da equipe e alterações:
+No Desktop, o botão **Aprovação**, em **Configurações → Skills → Equipe**, abre a página em que um administrador da equipe escolhe como entram novas Skills da equipe e alterações:
 
-- **Permitir** (padrão): novas Skills e alterações funcionam imediatamente.
+- **Liberar** (padrão): novas Skills e alterações funcionam imediatamente.
 - **Pedir aprovação**: uma nova Skill é salva, mas fica aguardando, com uma contagem no botão. Ela não funciona e os Bots não a veem até um administrador aprová-la. Uma alteração de membro em uma Skill existente (pelo app, Bot ou atualização do GitHub) vira uma **nova versão** que aguarda da mesma forma, marcada como **Nova versão esperando**; a versão aprovada continua funcionando até a aprovação da nova. O administrador vê quem adicionou ou alterou a Skill (ou que foi um Bot), examina os arquivos um por vez e escolhe **Aprovar** ou **Recusar**. Recusar uma Skill nova a remove; recusar uma nova versão descarta só essa versão. Se a Skill mudar durante a revisão, precisa ser revisada novamente.
 - **Bloquear**: ninguém pode adicionar uma nova Skill da equipe (pelo app, Bot, GitHub, Descobrir, pacotes ou movendo uma Skill pessoal para a equipe), e só um administrador pode alterar as existentes.
 
@@ -33,10 +88,11 @@ Com **Pedir aprovação** e **Bloquear**, só um administrador pode apagar uma S
 **Descobrir** procura skills compartilhadas no catálogo público `skills.sh` através do seu servidor.
 
 1. Na página de Skills, clique em **Descobrir**.
-2. Digite um termo de busca. Os resultados mostram o nome, o autor e a descrição da skill.
-3. Abra uma skill para ver a prévia e clique em **Instalar** para levá-la ao seu espaço escolhido na confirmação.
+2. Digite um termo de busca ou escolha uma categoria, como **Populares** ou **Documentos**. Os resultados mostram o nome, o autor e a descrição da skill.
+3. Abra uma skill para ver a prévia dos arquivos.
+4. Marque **Conferi de onde esta skill vem** e clique em **Instalar**. Nada é executado na instalação.
 
-Buscar usa o catálogo público; abrir a prévia e instalar pedem permissão de editor ou administrador da equipe, porque gravam arquivos no espaço da equipe. Quando o servidor não tem o Descobrir ligado, a entrada não aparece.
+Buscar usa o catálogo público; para a equipe, abrir a prévia e instalar pedem permissão de editor ou administrador. No seu espaço **Pessoal**, qualquer membro pode. Quando o servidor não tem o Descobrir ligado, a entrada não aparece.
 
 <Note>
   Skills são instruções: elas orientam o comportamento do Bot, mas não concedem ferramentas nem permissões além das que o Bot já tem.

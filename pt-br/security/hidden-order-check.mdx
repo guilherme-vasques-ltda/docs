@@ -23,6 +23,10 @@ O Mexerica sempre procura truques conhecidos no que seus Bots leem. É de graça
 
 O Bot já leu este texto. Confira antes de aprovar algo baseado nele. Não aparecer aviso não quer dizer que o texto é seguro.
 
+- **O que ela olha:** páginas, buscas e serviços MCP lidos pelo Claude Code, serviços MCP lidos pelo Codex e a busca na web do próprio Mexerica. Ela não olha a busca do próprio Codex, comandos de terminal nem os outros motores.
+- **O que ela reconhece:** frases em português, inglês e espanhol, também disfarçadas, como em código base64, com letras trocadas ou de trás para frente. Textos muito longos não são lidos inteiros.
+- **É só um aviso:** nada é bloqueado nem removido.
+
 ## Procurar ordens escondidas com IA
 
 A conferência por IA vem desligada até você ligar, e usa as suas próprias chaves.
@@ -51,7 +55,11 @@ O que seus Bots leem vai para o Google e, na dúvida, para a OpenAI. Antes, tira
 
 Você vê um aviso, e o Bot não age sozinho até você escrever para ele de novo. A mensagem de um link de aviso espera por você.
 
-A CLI mostra só o aviso, embaixo da ação que leu o texto.
+A CLI mostra o aviso e o motivo embaixo da ação que leu o texto.
+
+### O que ela confere
+
+Busca e páginas da web, pesquisa na web, serviços MCP conectados, e-mail e outras contas que o Bot lê, e o que chega por um webhook. A chave recusada ou sem crédito aparece na mesma tela. Remover a chave do Google desliga a conferência.
 
 ### Custo estimado
 
@@ -62,3 +70,9 @@ De US\$ 0,20 a US\$ 0,60 por mês para cerca de 900 textos, cobrados pelo Google
 Até 2.000 textos por dia. Depois disso, ou quando uma IA não responde, a conferência grátis do Mexerica continua sozinha.
 
 No nosso teste, com 56 ordens plantadas e 50 textos comuns, todos inventados, a conferência grátis achou 14 ordens, o Google sozinho achou 54, e o Google com a OpenAI achou as 56. Nenhum dos três deu alarme em texto comum. O seu resultado pode ser diferente.
+
+### Até quando o Bot fica sem agir sozinho
+
+A pausa também vale para o que o Bot faz por conta própria, como um gatilho ou um trabalho agendado. Ela acaba quando você escreve para ele no app ou depois de **36 horas**. Se quem leu foi um trabalho auxiliar, o Bot que o criou também passa a perguntar.
+
+Um mesmo webhook usa no máximo um quarto dos textos do dia.

@@ -1,0 +1,103 @@
+---
+title: "API do backend e servidor MCP"
+sidebarTitle: "API e MCP"
+description: "Acesse o backend do Mexerica pela API HTTP descrita em OpenAPI e pelo servidor MCP em /mcp."
+---
+
+O backend do Mexerica serve uma API HTTP e WebSocket e um servidor MCP no mesmo endereço. O servidor hospedado é `https://api.mexerica.app`. Um backend auto-hospedado serve as mesmas rotas no próprio endereço.
+
+## API HTTP
+
+O backend publica a especificação OpenAPI em `GET /openapi.json`. A especificação é gerada a partir das definições de rota em `apps/backend`.
+
+Para gerar de novo depois de mudar uma rota, rode estes comandos em `apps/backend`:
+
+```bash
+bun run generate:api   # gera de novo a especificação OpenAPI
+bun run check:api      # confere se a especificação commitada está atualizada
+```
+
+## Servidor MCP
+
+Conecte um cliente MCP em `POST /mcp`. O servidor aceita três tipos de credencial:
+
+- **Uma sessão autenticada ou um token OAuth do MCP.** Requisições sem autenticação recebem um desafio OAuth do MCP.
+- **Um token pessoal da CLI.** Ele age como você.
+- **Um token de agente da CLI.** Ele age como um agente, fica preso a uma equipe e tem os limites da próxima seção.
+
+O token de um único Bot (`mexerica bots NAME --token`) não funciona no `/mcp`, que responde `403`. Ele só lê e publica nos canais desse Bot, em `GET` e `POST /agent/conversations/{id}/channel-messages`, e deixa de funcionar quando o Bot é arquivado.
+
+### Decisões que ficam com a pessoa
+
+Aprovar chamadas de ferramenta, ligar o Acesso total e escolher as credenciais de uma sessão são decisões da pessoa. Um token da CLI que não seja pessoal e a execução de agente de um Trabalho não podem tomá-las. A sua sessão, um token OAuth do MCP e um token pessoal da CLI não mudam.
+
+Pelo MCP, quem chama como agente tem estes limites:
+
+- `nuphos_ask` recusa `request_id` e `full_access: true`. Uma sessão nova que ele inicia recebe `full_access: false`.
+- `nuphos_update_session` recusa `full_access`.
+- `nuphos_update_credentials` é recusado.
+- `nuphos_check` lista os pedidos pendentes sem o `request_id`.
+
+Na API REST, os mesmos chamadores não podem aprovar uma chamada de ferramenta, responder a um cartão de pergunta, definir o bypass do modo automático, mudar as credenciais de uma conversa nem aplicar uma importação de Bots. Eles também não podem gerenciar a conta, os tokens dela, os computadores, os agentes da equipe, os membros da equipe nem a cobrança.
+
+As ferramentas nunca dão acesso que quem chama ainda não tem.
+
+### Ferramentas
+
+| Ferramenta | O que faz |
+| --- | --- |
+| `nuphos_list_teams` | Lista as equipes que você pode acessar |
+| `nuphos_list_runtimes` | Lista os agentes em que você pode iniciar uma sessão numa equipe: os agentes da equipe e os seus próprios computadores |
+| `nuphos_list_sessions` | Lista os Trabalhos com que você pode trabalhar numa equipe, dos mais novos para os mais antigos, com busca e um filtro para os que esperam por uma pessoa |
+| `nuphos_ask` | Envia um prompt para um agente e devolve a resposta. Com `wait: false`, retorna assim que o turno é aceito |
+| `nuphos_check` | Mostra a situação de uma sessão: `running`, `waiting_for_input`, `completed` ou `failed`, com a resposta ou os pedidos abertos |
+| `nuphos_events` | Lê o que um turno em andamento transmite (texto, raciocínio e eventos de ferramenta) a partir de um cursor |
+| `nuphos_stop` | Para o turno em andamento da sessão, como o botão Parar do app |
+| `nuphos_list_queue` | Lista as mensagens esperando para rodar numa sessão |
+| `nuphos_remove_queued` | Retira uma mensagem sua que ainda está na fila |
+| `nuphos_update_session` | Muda o modelo, o esforço de raciocínio ou o Acesso total de uma sessão sua, a partir do próximo turno |
+| `nuphos_archive_session` | Arquiva uma sessão sua, ou a restaura com `archived: false` |
+| `nuphos_list_credentials` | Lista as credenciais disponíveis para uma sessão e a seleção atual |
+| `nuphos_update_credentials` | Muda as instalações do GitHub, as credenciais pessoais e a identidade de equipe que uma sessão usa |
+| `nuphos_files` | Lista os arquivos que um Trabalho publicou por transferência de arquivos, com URLs de download de curta duração |
+| `nuphos_find_pr_sessions` | Encontra os Trabalhos vinculados a um pull request do GitHub |
+| `nuphos_webhooks` | Lista, cria, atualiza, apaga ou testa os [webhooks](/pt-br/integrations/webhooks) de uma equipe, troca o segredo e mostra o histórico de envios. Só para administradores da equipe |
+| `nuphos_list_meetings` | Lista as suas reuniões com transcrição. Traz 20 por vez, e `limit` aceita de 1 a 50 |
+| `nuphos_get_meeting` | Mostra os dados de uma reunião sua |
+| `nuphos_get_meeting_transcript` | Lê a transcrição de uma reunião por partes, com 100 trechos por vez e no máximo 200 |
+| `nuphos_capabilities` | Descreve os tipos de tarefa e os limites suportados |
+
+As três ferramentas de reuniões só leem e só aceitam a sua sessão, um token OAuth do MCP ou um token pessoal da CLI. Um token de agente e a execução de um Trabalho são recusados.
+
+### Acompanhe um Trabalho sem consultar repetidamente
+
+Depois que `nuphos_ask` com `wait: false` devolver um `session_id`, abra `GET /mcp?session_id=<id>` com o mesmo cabeçalho `Authorization: Bearer ...`. O servidor responde com `text/event-stream`. Cada evento `message` traz uma notificação JSON-RPC `notifications/nuphos/session` com o status da sessão, a contagem de mensagens, a resposta salva, erros, perguntas pendentes e o `task_report` mais recente.
+
+- Guarde o `id` de cada evento e envie como `Last-Event-ID` ao reconectar. A entrega é pelo menos uma vez, então elimine duplicatas pelo ID.
+- O servidor troca a conexão depois de cerca de 55 segundos para conferir a autenticação de novo. Reconecte depois do EOF.
+- Cada usuário pode manter até três assinaturas ao mesmo tempo. Uma conexão a mais recebe HTTP `429` com `Retry-After: 5`.
+- Uma sessão inexistente ou privada devolve `404`. Um cursor inválido devolve `400`.
+
+### Baixe os arquivos de um Trabalho
+
+Chame `nuphos_files` com um `session_id` que você pode ler. Ele devolve os grupos de download prontos e não expirados do Trabalho, com nomes, tamanhos, tipos de conteúdo e URLs `downloadUrl` pré-assinadas. Busque cada URL diretamente para baixar o arquivo. A resposta padrão traz os 50 grupos mais novos. Defina `limit` entre 1 e 100 para mudar isso.
+
+### Encontre Trabalhos de um pull request
+
+Chame `nuphos_find_pr_sessions` com `team_id`, `repository` (`owner/repo`) e `number`. O resultado lista as sessões que você pode ler vinculadas a esse pull request e um `next_cursor` para a próxima página. O tamanho padrão da página é 30, e `limit` aceita de 1 a 100.
+
+### Escolha as credenciais do GitHub de uma sessão
+
+Chame `nuphos_list_credentials(team_id, session_id)` para ver as opções e depois `nuphos_update_credentials` com os mesmos IDs:
+
+```json
+{
+  "team_id": "<team-id>",
+  "session_id": "<session-id>",
+  "github_installation_ids": ["<installation-id>"],
+  "personal_credential_ids": ["github"],
+  "team_identity": []
+}
+```
+
+Um campo omitido mantém o valor salvo. Um `[]` explícito o limpa. A seleção efetiva volta em `enabled_for_session` e vale a partir da próxima execução.

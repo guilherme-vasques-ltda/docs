@@ -1,7 +1,7 @@
 ---
 title: "Canais, GitHub e Mensageria"
 sidebarTitle: "Canais e GitHub"
-description: "Conecte GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Reuniões, o Grok Bot e menções no X aos seus Bots."
+description: "Conecte GitHub, Slack, Discord, Lark, WhatsApp, reuniões, Bots de fora e menções no X aos seus Bots."
 ---
 
 Além dos conectores via [Mexerica Plugins](/pt-br/integrations/mexerica-plugins) e servidores MCP, o Mexerica conecta seus Bots ao fluxo de código da equipe e aos canais onde as conversas acontecem.
@@ -14,26 +14,71 @@ Com o **GitHub App do Mexerica** instalado pela administração da equipe, os Bo
 - abrir e atualizar pull requests, responder revisões e acompanhar checks;
 - revisar as diferenças e mesclar pull requests no Desktop, usando a conta do GitHub já conectada no seu computador pela linha de comando (`gh auth login`).
 
+### Mais de uma conta do GitHub
+
+Com duas ou mais contas pessoais conectadas, diga ao Mexerica qual usar em cada lugar:
+
+1. Abra **Conectores → GitHub** e vá até **Qual conta usar**.
+2. Deixe ligada a chave **Escolher a conta por dono ou repositório**.
+3. Em **Conta padrão**, escolha uma conta ou **Perguntar sempre**.
+4. Em **Exceções**, clique em **Adicionar exceção**. Escolha **Dono** ou **Repositório**, digite o nome e escolha a **Conta a usar**.
+5. Clique em **Salvar regras**.
+
+O Bot olha primeiro o repositório, depois o dono e, por fim, a conta padrão.
+
 ## Canais internos e mensageria externa
 
 - **Canais internos da equipe:** salas dentro do Mexerica com colegas e vários Bots, com histórico compartilhado, anexos, menções na Caixa de entrada e controle por papel (**Administrador**, **Editor**, **Leitor**).
-- **Slack, Discord, Telegram e Lark (Feishu):** conecte em **Conectores** (categoria Comunicação) para trazer conversas da equipe ou responder em canais externos conforme as permissões liberadas Bot por Bot.
+- **Slack, Discord e Lark (Feishu):** converse com os Bots nos canais que a equipe já usa. Veja como conectar logo abaixo.
 - **WhatsApp por Bot:** conecte um número dedicado a um Bot com aprovação antes de enviar e limites de ritmo — veja o guia completo em [WhatsApp](/pt-br/integrations/whatsapp).
 - **Reuniões (Recall.ai):** envie um bot para transcrever e resumir reuniões de vídeo — veja [Reuniões](/pt-br/integrations/meetings).
 
+## Slack
+
+Um administrador conecta o Slack uma vez para a equipe. Se o Slack não aparece em **Conectores**, o servidor não está configurado para ele.
+
+1. Em **Conectores → Slack**, clique em **Instalar app do Slack** e aprove no navegador.
+2. O bot manda uma mensagem direta a quem instalou, para escolher os canais. Você também pode usar **Vincular por ID**, com o ID do espaço de trabalho e o ID do canal.
+3. Escolha o Bot que atende cada canal.
+
+- Cada canal tem **um Bot**. Ele lê todas as mensagens do canal e responde quando faz sentido.
+- Escreva `/mexerica pickup` para continuar no Slack uma conversa recente do Mexerica.
+
+<Warning>
+  Todas as pessoas do canal veem as respostas do Bot. Escolha um Bot que só tenha acesso ao que elas podem ver.
+</Warning>
+
+## Discord
+
+Se o Discord não aparece em **Conectores**, o servidor não está configurado para ele.
+
+1. Um administrador abre **Conectores → Discord**, instala o bot e escolhe o servidor do Discord.
+2. Cada pessoa vincula a própria conta em **Vincular conta do Discord**. Assim, os pedidos usam as permissões dela.
+3. No canal, escreva `/mexerica enable`.
+4. Mencione o bot para começar uma conversa.
+
+Para parar de usar num canal, escreva `/mexerica disable`.
+
+## Lark (Feishu)
+
+No Lark, a equipe usa um aplicativo próprio. Um administrador abre **Conectores → Lark (Feishu)** e segue o assistente:
+
+1. Escolha Lark ou Feishu e crie um aplicativo personalizado no site deles.
+2. Cole o **App ID** (começa com `cli_`) e o **App Secret**.
+3. Copie as permissões mostradas para o aplicativo.
+4. Preencha a **Encrypt Key**, que é obrigatória, e cadastre o endereço de eventos.
+5. Publique uma versão do aplicativo.
+6. Adicione o bot a um grupo e mencione-o com `@`.
+
+Cada pessoa vincula a própria conta mandando ao bot, em mensagem direta, um código de vinculação.
+
+<Note>
+  O **Telegram** não funciona como canal para conversar com os Bots. Ele aparece só como um serviço em [Mexerica Plugins](/pt-br/integrations/mexerica-plugins), quando o servidor oferece.
+</Note>
+
 ## Grok Bot
 
-Conecte o seu **Grok Bot** original a uma conversa do Mexerica. Ele continua rodando no Grok, com as ferramentas e a conta dele; o Mexerica só leva a conversa até ele. Disponível no Desktop.
-
-1. Em **+** (nova conversa), escolha **Conectar Bot externo**. A conversa abre direto na página **Conexão com o Grok**, com o passo a passo.
-2. Clique em **Abrir o Grok** e vá em **Connect apps → Add a custom connector**.
-3. Escolha **Remote HTTPS** e cole o endereço (botão **Copiar endereço**).
-4. Em **Headers**, escreva `Authorization` no nome e cole o valor mostrado na página. Ele aparece só logo depois de conectar: cole só no Grok, nunca numa conversa. Para pegar outro, desconecte e conecte de novo.
-5. Salve. Mande sua mensagem no Mexerica e depois diga ao Grok: **"veja minhas mensagens no Mexerica"** (botão **Copiar frase**).
-
-A resposta volta para a mesma conversa, com o nome da conexão. Cada mensagem espera o Grok por até 30 minutos, e a conexão vale por 24 horas; depois, conecte de novo.
-
-No topo da conversa e na página, o estado aparece em palavras: **Falta conectar no Grok**, **Conectado — esperando o Grok buscar sua mensagem**, **Último contato do Grok** ou **A conexão expirou — conecte de novo**. Ao desconectar, remova o conector no Grok também.
+O Grok Bot continua rodando no Grok, e o Mexerica leva a conversa até ele. O passo a passo, os avisos automáticos e os limites estão em [Bots de fora](/pt-br/bots/external-bots#grok-bot).
 
 ## Dots (ChatGPT)
 
@@ -62,13 +107,7 @@ No topo da conversa e na página, o estado aparece em palavras: **Falta conectar
 
 ## Muse
 
-Conecte o seu Bot **Muse** a uma conversa do Mexerica. Ele continua rodando no Muse; o Mexerica só leva a conversa até ele. Disponível no Desktop, quando o seu servidor oferece. O Muse não tem como ser avisado, então ele passa aqui sozinho a cada 15 minutos: as respostas demoram um pouco.
-
-1. Em **+** (nova conversa), escolha **Conectar o Muse**. A conversa abre na página **Conexão com o Muse**.
-2. No Muse, adicione um conector personalizado com o nome mostrado na página e o endereço privado (botão **Copiar endereço**). Não precisa de cabeçalho.
-3. Clique em **Copiar mensagem para o Muse** e cole na sua conversa com o Muse, para ele passar aqui a cada 15 minutos e responder na conversa.
-
-O endereço privado segue as mesmas regras do Dots: cole só no Muse e use **Gerar novo endereço** se ele vazar. Em servidores mais antigos, a página pede um cabeçalho `Authorization` no lugar, como no Grok. Ao desconectar, remova o conector no Muse também.
+O Muse continua rodando no app dele e passa aqui de tempos em tempos para responder. Veja como conectar em [Bots de fora](/pt-br/bots/external-bots#muse).
 
 ## Menções no X pela extensão
 

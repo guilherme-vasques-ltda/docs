@@ -1,0 +1,67 @@
+---
+title: "Aprovação das ações"
+sidebarTitle: "Aprovação das ações"
+description: "Escolha se os Bots agem sozinhos ou perguntam antes, e veja o que sempre pede o seu sim."
+---
+
+Um Bot pode agir de dois jeitos:
+
+- **Aprovar automaticamente:** ele age sem perguntar. Comandos perigosos continuam pedindo confirmação.
+- **Perguntar antes:** ele pergunta antes de ações que mudam algo.
+
+## Escolher como as conversas novas começam
+
+- **Desktop:** **Configurações → Privacidade e segurança → Aprovação das ações**. Vale para as conversas novas deste computador.
+- **iPhone e Android:** **Ajustes → Conversas → Aprovação das ações**.
+- **CLI:** use `/full-access` na conversa. A última escolha fica guardada.
+
+Se você nunca escolheu, as conversas novas começam em **Aprovar automaticamente** quando o seu servidor confere comandos perigosos. O app avisa uma vez, antes da primeira mensagem. Num servidor que não faz essa conferência, elas começam em **Perguntar antes**. A sua escolha sempre vale mais que esse padrão.
+
+## Mudar em uma conversa só
+
+No campo de mensagem, troque entre **Modo automático** e **Acesso total**:
+
+- **Modo automático:** ações que mudam algo esperam o seu OK.
+- **Acesso total:** o Bot age sem perguntar, menos nos casos da lista abaixo.
+
+Os pedidos aparecem na conversa e na [Caixa de entrada](/pt-br/bots/inbox).
+
+## O que sempre pede o seu sim
+
+Mesmo com **Acesso total**, o Bot para e pergunta antes de:
+
+- apagar o disco, a sua pasta pessoal ou uma pasta do sistema;
+- formatar ou apagar uma unidade;
+- forçar um envio ou apagar o ramo `main` ou `master` de um repositório;
+- excluir um repositório, um banco de dados, um projeto na nuvem, um cluster ou uma [Box](/pt-br/bots/rented-computers).
+
+Esses pedidos não têm a opção de permitir para sempre. Numa resposta automática, sem ninguém na conversa, o comando não roda.
+
+Quando o Mexerica não consegue ter certeza do que um comando faz, ele pergunta.
+
+## Trabalhos que um Bot passou para outro
+
+Num trabalho delegado, o Bot também pede o seu sim antes de:
+
+- enviar código para `main` ou `master`, ou mesclar um pull request;
+- criar uma tag ou uma versão;
+- publicar um pacote ou colocar algo no ar;
+- abrir um item do [Cofre](/pt-br/areas/vault).
+
+Trabalhos passados pelo Berga e conversas abertas por um serviço externo nunca herdam o **Acesso total**.
+
+## Limites
+
+<Warning>
+  Esta conferência ajuda a evitar acidentes. Ela não substitui uma cópia de segurança.
+</Warning>
+
+- Alguns programas de IA, como o Codex, têm um terminal próprio. O que eles rodam ali não passa por esta conferência.
+- O Mexerica lê o comando, mas não o conteúdo de um arquivo de script que o comando chama.
+- Um comando longo demais para ser conferido não roda.
+
+## Veja também
+
+- [Aprovações automáticas](/pt-br/bots/berga#aprovações-automáticas): regras que o Berga aprende com as suas respostas.
+- [Acesso ao computador](/pt-br/security/overview#acesso-ao-computador): ver a tela, usar apps e usar o terminal.
+- [Conferência de ordens escondidas](/pt-br/security/hidden-order-check). Depois de um aviso, o **Acesso total** fica em pausa até você escrever de novo no app, ou por 36 horas.

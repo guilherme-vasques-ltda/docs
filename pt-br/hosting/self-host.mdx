@@ -23,13 +23,19 @@ O repositório traz duas camadas complementares:
 | `producao.md` | Passo a passo para migrar de desenvolvimento para produção, com plano de reversão. |
 | `arquivos-r2.md` e `arquivos-r2.sh` | Migração opcional de arquivos e skills entre o armazenamento local e o Cloudflare R2. |
 | `backup/README.md` | Rotina de backup cifrado para um bucket compatível com S3 e teste de restauração. |
+| `conferir-arquivos.sh` | Confere, antes de o backend subir, se o destino e a chave de cada armazenamento combinam. |
+| `stun.compose.yml` e `stun.md` | Servidor STUN opcional, para a tela ao vivo por WebRTC. |
+| `whatsapp.compose.yml` | Ponte opcional do WhatsApp por Bot. |
+| `whatsapp-turns.compose.yml` | Respostas dos Bots às mensagens do WhatsApp. |
 | `README.md` | Visão geral da receita e o que conferir antes de expor o servidor. |
 
-As variáveis de ambiente do Mexerica usam o prefixo `MEXERICA_` e estão listadas, com descrição, em `deploy/mexerica/env.exemplo`.
+As variáveis de ambiente estão em `deploy/mexerica/env.exemplo`. A página [Variáveis de ambiente](/pt-br/hosting/environment-variables) explica o que cada uma liga, o valor padrão e o que ela precisa.
 
 ## Variáveis e cuidados essenciais
 
 - **Endereço público explícito:** o `docker-compose.override.yml` exige `MEXERICA_PUBLIC_BACKEND_URL` no `.env`, com o endereço público do seu backend (por exemplo, `https://api.example.com`).
+- **Senha do Redis:** a receita de produção também exige `REDIS_PASSWORD`. Sem ela, a pilha não sobe.
+- **Origens aprovadas:** a receita só sobe com o arquivo `arquivos-origens-aprovadas` na pasta `deploy/compose`. Ele traz uma origem `https://` por linha, e o servidor só envia arquivos para as origens dessa lista. O armazenamento da própria pilha não precisa entrar nela.
 - **Chave que protege as credenciais gravadas:** ao migrar de desenvolvimento para produção, siga `producao.md` para manter a mesma chave de criptografia interna; sem ela, as credenciais já gravadas (como as dos computadores e motores) ficam ilegíveis.
 - **Segredos fora do Git:** guarde o `.env`, a chave de criptografia e a credencial do túnel num cofre de senhas e apenas no servidor.
 - **Recursos opcionais:** Drive e armazenamento compartilhado, Cofre, conectores e outras funções dependem das variáveis e das composições adicionais descritas em `deploy/mexerica/` e `env.exemplo`. Ligue uma função por vez, depois de conferir o que está habilitado.
@@ -55,3 +61,198 @@ Depois da atualização, estas funções ficam ligadas para todos. Para desligar
 | O Bot propõe mudanças nos próprios ajustes pela conversa, e você decide | `MEXERICA_CHAT_SETTINGS` |
 | Nome próprio para cada conexão | `MEXERICA_CONNECTION_NAMES` |
 | Apps do dispositivo, cada um fechado para todos os Bots até você permitir | `MEXERICA_DEVICE_APPS` |
+
+Para rodar em um cluster Kubernetes ou no Railway, veja [Kubernetes com Helm](/pt-br/hosting/kubernetes) e [Railway](/pt-br/hosting/railway).
+
+## Mais cuidados na receita de produção
+
+- **IP do visitante:** defina `CLIENT_IP_SOURCE=cloudflare` no `.env` antes de recriar o backend. Assim os limites de tentativas usam o endereço do visitante informado pela Cloudflare, e não o do túnel. Nesse modo, mantenha o backend acessível apenas pelo túnel e nunca publique a porta dele diretamente.
+- **Servidor instalado antes da troca de nome:** o projeto do Compose passou de `nuphos-local` para `mexerica-local`. Os volumes continuam com os nomes físicos antigos (`nuphos-local_*`), então nenhum dado muda de lugar. Em um servidor que já rodava, adicione `COMPOSE_PROJECT_NAME=nuphos-local` ao `.env` para o `docker compose` encontrar os contêineres e as redes em execução. Sem essa linha, um backend recriado sobe em uma rede nova, sem acesso ao banco, ao Redis e ao túnel.
+- **Nomes dos buckets:** com `ARQUIVOS_S3_ENDPOINT` preenchido, transferências e skills vão para o Cloudflare R2 nos buckets padrão `nuphos-file-transfers` e `nuphos-skills`. Use os nomes `mexerica-file-transfers` e `mexerica-skills` (em `ARQUIVOS_TRANSFERENCIAS_BUCKET` e `ARQUIVOS_SKILLS_BUCKET`) somente depois de copiar os objetos, como descreve `arquivos-r2.md`. Cada transferência guarda no banco o nome do bucket, então trocar o nome sem copiar faz os arquivos sumirem. O diário de auditoria continua no RustFS, no bucket `nuphos-journal`.
+- **Senha da conta dona do motor:** o motor entra com a conta de quem gerou o token de entrada. Se essa pessoa trocar a senha, a sessão do motor acaba. Gere outro token, troque o valor no `.env` e recrie o serviço `runtime`. Ele entra como um computador novo: mova os Bots para ele antes de remover o antigo.
+- **Transferências temporárias:** o bucket de transferências guarda cada arquivo só de passagem. Quando o computador do bot confirma que baixou o arquivo, o backend apaga o objeto. Crie no bucket uma regra de ciclo de vida que apague objetos com mais de 1 dia, como rede de segurança para o que nunca foi confirmado.
+
+## Ligar funções opcionais
+
+Mude uma função por vez no `.env`, aplique com o mesmo conjunto de arquivos do Compose que você já usa e confira o resultado.
+
+### Arquivos, Drive e documentos do Cofre
+
+O backend não roda como root. Antes de ligar os arquivos dos Bots ou os itens com tipo do Cofre, passe as pastas ao usuário dele uma vez:
+
+```sh
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
+docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
+```
+
+Depois, defina `MEXERICA_BOT_STORAGE=true` para os arquivos e `MEXERICA_VAULT_ENTRIES=true` para o Cofre. Para guardar os documentos do Drive no disco do servidor, defina também `MEXERICA_DRIVE_SERVER_DISK=true`. Veja as outras opções em [Arquivos e Drive](/pt-br/hosting/environment-variables#arquivos-e-drive).
+
+### Entrar com o Google
+
+1. No Google Cloud, crie um cliente OAuth do tipo **Web application**.
+2. Cadastre o endereço de retorno `https://api.example.com/auth/social/google/callback`, com o seu domínio.
+3. Preencha `GOOGLE_OAUTH_CLIENT_ID` e `GOOGLE_OAUTH_CLIENT_SECRET` e aplique.
+
+### Repositórios do GitHub
+
+[Projetos](/pt-br/areas/projects) com repositórios precisam de um GitHub App seu. Preencha as variáveis `GITHUB_APP_*` e gere `GITHUB_TOKEN_ENCRYPTION_KEY` com `openssl rand -hex 32`. O retorno da conta pessoal é `/personal-credentials/github/callback`, no endereço público do backend.
+
+### Tela ao vivo por WebRTC
+
+Sem um servidor STUN, a tela remota continua funcionando pelo caminho comum. Para usar WebRTC:
+
+1. Crie um endereço DNS para o STUN, sem o proxy da Cloudflare.
+2. Libere a porta 3478/UDP no firewall.
+3. Defina `WEBRTC_STUN_URLS=stun:stun.example.com:3478` no `.env`.
+4. Acrescente `-f ../mexerica/stun.compose.yml` ao comando do Compose.
+
+O vídeo não passa pelo servidor STUN. Os detalhes estão em `deploy/mexerica/stun.md`.
+
+## Gmail, Outlook, Todoist e automações por lugar
+
+Estas funções vêm ligadas, mas algumas só aparecem depois que você preenche as chaves. A receita de produção já repassa todas as variáveis abaixo ao backend.
+
+| Variável | Padrão | O que faz |
+| :--- | :--- | :--- |
+| `MEXERICA_MAIL_GMAIL_DIRECT` | Ligado | Gmail no [E-mail](/pt-br/integrations/email), direto com o Google. Aparece só com as duas chaves abaixo. |
+| `GOOGLE_GMAIL_OAUTH_CLIENT_ID`<br />`GOOGLE_GMAIL_OAUTH_CLIENT_SECRET` | — | Cliente OAuth do Google. Retorno: `/mexerica-mail/oauth/gmail/callback`. |
+| `MEXERICA_MAIL_OUTLOOK_DIRECT` | Ligado | Outlook.com e Microsoft 365 no E-mail, direto com a Microsoft. Aparece só com as duas chaves abaixo. |
+| `MICROSOFT_MAIL_OAUTH_CLIENT_ID`<br />`MICROSOFT_MAIL_OAUTH_CLIENT_SECRET` | — | Registro de aplicativo na Microsoft. Retorno: `/mexerica-mail/oauth/outlook/callback`. |
+| `MEXERICA_TODOIST` | Ligado | [Todoist](/pt-br/integrations/todoist) de cada pessoa. Precisa de `MEXERICA_GOOGLE_CALENDAR_ENCRYPTION_KEY` e de um endereço público `https://`. Você não precisa criar um app no Todoist. |
+| `MEXERICA_PLACE_AUTOMATIONS` | Ligado | Automações que começam quando o iPhone da pessoa chega a um lugar ou sai dele. |
+| `MEXERICA_MCP_MINTLIFY_SEARCH` | Ligado | Busca na documentação pública do [Mintlify](/pt-br/integrations/mintlify), sem conta. |
+
+- **Gmail:** use um projeto do Google Cloud só para isso. O Google encerra as permissões por projeto, então desconectar o Gmail também derrubaria o que divide o projeto com ele. Se for o mesmo projeto da agenda, o Gmail não é oferecido.
+- **Outlook:** o registro precisa aceitar contas pessoais e de organizações, com as permissões delegadas `User.Read`, `Mail.Read`, `Mail.ReadWrite` e `Mail.Send`. Não adicione permissões de aplicativo. Muitas organizações pedem a aprovação de um administrador.
+- **Desligar:** `false` desliga a função e mantém o que as pessoas já conectaram no E-mail.
+
+O conector Monid só é oferecido se você o incluir em `MEXERICA_OFFICIAL_MCP_PROVIDERS`.
+## Pilha base com Docker Compose
+
+Um único `docker compose up` em `deploy/compose/` sobe um Mexerica completo e mínimo:
+
+| Serviço | Imagem | Finalidade |
+| :--- | :--- | :--- |
+| `mongo` | `mongo:8.0.32` | Replica set de nó único (`rs0`), exigido pelas transações. |
+| `rustfs` | `rustfs/rustfs:1.0.0` | Armazenamento compatível com S3; cria os buckets na inicialização. |
+| `backend` | construída a partir de `apps/backend/Dockerfile` | Backend do Mexerica, uma réplica. |
+| `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Motor Claude Code, que entra na sua equipe como computador. |
+
+O projeto do Compose se chama `mexerica-local`, e os volumes mantêm os nomes físicos `nuphos-local_*`, então uma instalação existente continua com os mesmos dados. Todos os dados ficam em volumes locais. Não há Redis: o backend roda em modo de réplica única em memória. O Mongo fica apenas na rede interna `data`, e o `runtime`, que executa código do agente, não está nessa rede.
+
+### Pré-requisitos
+
+- Docker Desktop, ou Docker Engine com Compose v2.24 ou mais recente.
+- `openssl`.
+- As portas `127.0.0.1:3000` (backend) e `127.0.0.1:9000` (RustFS) livres no host. Se não estiverem, altere `BACKEND_PORT` e `RUSTFS_PORT` no `.env`.
+
+### Iniciar
+
+```sh
+cd deploy/compose
+./init-env.sh                 # grava o .env com segredos recém-gerados
+docker compose up -d --build --wait --wait-timeout 600
+docker compose ps             # aguarde rustfs e backend ficarem healthy
+```
+
+Sem o `init-env.sh`, copie `.env.example` para `.env` e preencha cada valor com o comando `openssl` indicado na linha. Para trocar a versão do motor, edite `RUNTIME_TAG` no `.env` e rode `docker compose up -d runtime`.
+
+| Variável do `.env` | Uso |
+| :--- | :--- |
+| `MEXERICA_JWT_SECRET` | Segredo de assinatura das sessões. O backend também deriva dele a chave que cifra as senhas dos motores e tokens do Claude, então mantenha-o estável. |
+| `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Credenciais root do RustFS, reutilizadas pelo backend. |
+| `RUNTIME_TAG` | Tag da imagem do motor (variante Claude Code). |
+| `BACKEND_PORT` | Porta do backend no host (ligada a `127.0.0.1`). |
+| `RUSTFS_PORT` / `RUSTFS_PUBLIC_URL` | Porta do RustFS e a origem que o Desktop e o motor usam para alcançá-lo. |
+| `MEXERICA_JOIN_TOKEN` | Token de entrada do motor na equipe. |
+| `CLIENT_IP_SOURCE` | De onde o backend lê o IP do cliente, usado nos limites por IP. O padrão `socket` usa a conexão direta. Atrás de proxies confiáveis, use `cloudflare` ou `forwarded:<N>` (o N-ésimo endereço da direita em `X-Forwarded-For`) e não exponha o backend diretamente. |
+| `MEXERICA_SKILLS_BUCKET` / `MEXERICA_JOURNAL_BUCKET` | Nomes opcionais dos buckets de skills e do diário. O padrão é `nuphos-skills` e `nuphos-journal`, os únicos que o RustFS da pilha cria. Troque apenas depois que os buckets com o nome novo existirem. |
+
+A lista completa está em [Variáveis de ambiente](/pt-br/hosting/environment-variables). As variáveis `MEXERICA_*` são os nomes atuais. Os nomes antigos `NUPHOS_*` continuam aceitos, e o novo vale quando os dois estão definidos. Da mesma forma, o comando `nuphos-admin` continua funcionando como apelido de `mexerica-admin`.
+
+### Primeiro acesso
+
+Não há serviço de e-mail na pilha local. O backend roda com `NUPHOS_DEV_EMAIL_OTP_LOG=true` e grava os códigos de login no log em vez de enviá-los (sem efeito quando `NODE_ENV=production`):
+
+```sh
+docker compose logs backend | grep auth.email_otp.dev_code
+```
+
+Você também pode criar o usuário e a equipe direto no contêiner do backend, o que funciona igual em uma pilha de produção sem e-mail:
+
+```sh
+docker compose exec backend mexerica-admin bootstrap --email me@example.com --team Local
+```
+
+O comando imprime o id da equipe, um código de login válido por 10 minutos e uma linha `ATLAS_ADMIN_TEAM_ID=<id>`. Adicione essa linha ao `.env` e rode `docker compose up -d backend` para ativar o `/admin` dessa equipe. Para outras pessoas, `mexerica-admin sign-in-code --email <email>` imprime um código.
+
+### Apontar o Desktop para a pilha
+
+Na tela de login do Mexerica Desktop, clique em **Autohospedado? Defina o endpoint da API**, informe `http://localhost:3000` e salve. O Desktop aceita http simples em localhost e lembra o endereço até você voltar ao servidor padrão.
+
+### Conectar o motor
+
+O serviço `runtime` entra na equipe como computador e aparece em **Configurações → Computadores** como qualquer servidor. Ele não publica porta.
+
+1. Gere um token de entrada para a equipe:
+
+   ```sh
+   docker compose exec backend mexerica-admin join-token --team <team-id> --label compose-runtime --cli-provisioned
+   ```
+
+2. Coloque o token `nbj_…` no `.env` como `MEXERICA_JOIN_TOKEN=` e inicie o motor com `docker compose up -d runtime`. Mantenha o token no `.env`: sem ele, o motor descarta a credencial salva e inicia fora da equipe.
+3. Faça login no Claude uma vez:
+
+   ```sh
+   docker compose exec runtime claude auth login
+   ```
+
+   O login fica no volume `runtime-home` e sobrevive a reinícios.
+
+A opção `--cli-provisioned` diz que a máquina já tem a CLI, como é o caso da imagem do motor. Sem ela, o comando só gera um token se `MEXERICA_CLI_INSTALL_URL` estiver definida.
+
+Para conectar outro servidor, defina `MEXERICA_CLI_INSTALL_URL=https://download.mexerica.app/cli/install.sh` no backend e rode `mexerica-admin join-token --team <team-id>`. O comando que ele imprime instala a CLI e conecta a máquina. Rode-o no outro servidor. O token vale para um uso e tem prazo.
+
+### Comandos de administração
+
+Rode com `docker compose exec backend mexerica-admin` na frente:
+
+| Comando | O que faz |
+| :--- | :--- |
+| `bootstrap --email <email> --team <nome>` | Cria a pessoa e a equipe e imprime um código de login. |
+| `sign-in-code --email <email>` | Imprime um código de login para uma pessoa. |
+| `join-token --team <id> --label <nome>` | Gera o token e o comando para conectar um computador. |
+| `telemetry`, `telemetry on`, `telemetry off` | Mostra, liga ou desliga o relatório de saúde. |
+
+### Verificar
+
+Com Python 3 instalado, rode `python3 smoke.py` depois que a pilha estiver saudável. O teste cria um usuário e uma equipe, faz login por código, conecta o motor e envia e baixa um arquivo pelo RustFS, sem chamar modelos pagos. Para uma checagem rápida, `curl -s localhost:3000/health/ready` deve responder.
+
+### Transferência de arquivos
+
+Uploads e downloads usam URLs pré-assinadas que o Desktop, os apps e o motor buscam diretamente. O backend alcança o RustFS pelo nome interno `http://rustfs:9000` e só assina URLs quando `RUSTFS_PUBLIC_URL` informa a origem que os clientes usam. Sem ela, as transferências de arquivo respondem 503 (`file_transfer_unconfigured`).
+
+Quando o Desktop roda na mesma máquina, defina `RUSTFS_PUBLIC_URL=http://rustfs:9000` no `.env`, adicione uma entrada de hosts e rode `docker compose up -d backend`:
+
+```sh
+echo '127.0.0.1 rustfs' | sudo tee -a /etc/hosts
+```
+
+Quando o Desktop roda em outra máquina, defina `RUSTFS_PUBLIC_URL` com uma origem que ele alcance (por exemplo `http://mexerica-host.lan:9000`), publique o RustFS além de `127.0.0.1` e rode `docker compose up -d backend`.
+
+### Telemetria de saúde (opcional)
+
+A instância pode enviar um relatório de saúde a cada 5 minutos para um coletor que você configurar. Não há coletor padrão: nada é enviado sem `MEXERICA_TELEMETRY_KEY` e `MEXERICA_TELEMETRY_URL` definidos. A pilha base repassa ao backend só a chave. Acrescente `MEXERICA_TELEMETRY_URL` ao bloco `environment` do serviço `backend` em um arquivo do Compose seu. O relatório contém apenas números (versão, estado do Mongo, contagens e latências de requisições) e nunca ids de usuário ou equipe, e-mails, conteúdo de conversas ou prompts. Use `docker compose exec backend mexerica-admin telemetry` para ver o último envio, e `telemetry off` ou `telemetry on` para desligar ou religar.
+
+### Reiniciar do zero
+
+```sh
+docker compose down -v        # remove contêineres e todos os volumes
+rm .env                       # recomeça também com novos segredos
+```
+
+### Limitações da pilha base
+
+- Sem Redis: agendamentos por cron, filas de threads em segundo plano e selagem do diário de auditoria ficam desativados.
+- Sem chaves Bedrock: as chamadas de modelo do próprio backend (títulos de conversa, sugestões iniciais) ficam indisponíveis. O chat no motor não é afetado.
+- É uma pilha de desenvolvimento: `NODE_ENV=development`, segredos em `.env` local e portas ligadas apenas a `127.0.0.1`. Não a exponha publicamente; para produção, use a receita de `deploy/mexerica/` descrita acima.
