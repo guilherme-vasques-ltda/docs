@@ -1,0 +1,38 @@
+---
+title: "Mintlify search"
+description: "Let a Bot search Mintlify's public documentation, read only and with no Mintlify account."
+---
+
+**Mintlify** is a service for publishing documentation. This search covers only Mintlify's own public documentation. A Bot can search only after a team administrator adds the address and allows reading.
+
+## Turn it on
+
+1. On Desktop, open **Connectors**. A team administrator chooses **Add your own MCP server** and pastes this address, without any header: `https://www.mintlify.com/docs/mcp`
+2. In **Bot details**, the administrator selects the server for that Bot.
+3. In the Bot's permissions, the administrator chooses **Read** for the server.
+
+<Warning>
+  The search text goes to Mintlify. Do not ask the Bot to search for private information there.
+</Warning>
+
+## What it does not do
+
+- It does not read your own Mintlify project, private pages or other companies' documentation.
+- It does not edit, publish or send comments.
+
+## If your team had already added Mintlify
+
+The server stays, but it now allows only the search.
+
+- **Accepted address, no header:** an administrator has to allow reading again for each Bot. An earlier permission does not count.
+- **With a header, or another Mintlify address:** Bots cannot use it. The server's page says what an administrator has to correct.
+- Servers for other companies' documentation do not change.
+
+## Turn it off
+
+Remove the permission in **Bot details**, or remove the server. If you add it again, it needs a new permission. If you change its address to another service, the Bots that had it selected also need a new permission.
+
+## What you need
+
+- An updated server. The search comes turned on, but whoever runs the server can turn it off.
+- **Desktop** newer than 0.180.0 to see the Mintlify card and the steps. Once allowed, the Bot can search from any app.
