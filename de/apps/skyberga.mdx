@@ -6,7 +6,16 @@ description: "Der Mac-Bildschirmassistent: Er sieht, hört zu, zeigt wohin du kl
 
 **Skyberga** ist der Bildschirmassistent von Mexerica für macOS. Er erscheint als schwebendes Panel (**HUD**) über jeder App, sieht den Bildschirm, hört dir zu, zeigt auf die richtige Stelle und handelt für dich auf diesem Mac. Du behältst immer die Kontrolle.
 
-Skyberga funktioniert nur unter macOS und ist in jedem Konto eingeschaltet. Eingeschaltet heißt, dass die Schaltfläche und die Einstellungen sichtbar sind: Keine Sitzung und kein Mikrofon startet, ohne dass du es willst. Zum Ausschalten gehe zu **Einstellungen → Computer → Skyberga**. Hattest du ihn schon ausgeschaltet, bleibt er aus. Unter Windows und Linux sagt dieser Bildschirm nur, dass er dort noch nicht verfügbar ist.
+Skyberga funktioniert nur unter macOS und ist in jedem Konto eingeschaltet. Eingeschaltet heißt, dass sein Gesicht in der Seitenleiste und die Einstellungen sichtbar sind: Keine Sitzung und kein Mikrofon startet, ohne dass du es willst. Zum Ausschalten gehe zu **Einstellungen → Computer → Skyberga**. Hattest du ihn schon ausgeschaltet, bleibt er aus. Unter Windows und Linux sagt dieser Bildschirm nur, dass er dort noch nicht verfügbar ist.
+
+## Skyberga öffnen
+
+In einem **Desktop** neuer als 0.180.0 ist das Gesicht von Skyberga in der Seitenleiste der einzige Zugang.
+
+- **Ein Klick** schaltet Skyberga ein, falls er aus ist, und öffnet seine Leiste im angezeigten Chat. Ist die Leiste schon offen, setzt der Klick den Cursor hinein.
+- **Kein Chat offen:** Skyberga schaltet sich ein und bittet dich, einen deiner Chats zu öffnen und noch einmal zu klicken.
+- **Das Gesicht zeigt den Zustand:** grau, aus; farbig, bereit; mit einem Punkt, bei der Arbeit; mit besorgtem Blick und einem Punkt, er braucht dich.
+- **Der Klick schaltet ihn nie aus.** Das geht nur in den Einstellungen.
 
 ## Einschalten
 
@@ -35,7 +44,7 @@ In **Handeln** und **Hintergrund** legt Skyberga sofort los, ohne bei jedem Schr
 
 In diesen Fällen erscheint eine Karte mit einer **Warum**-Zeile, und du wählst **Einmal erlauben** oder **Ablehnen**. Wenn die Karte den Fokus hat, bestätigt **Enter** und lehnt **Esc** ab.
 
-Eine Sitzung, die du geöffnet hast, pausiert nicht, wenn du die Maus bewegst oder die Tastatur nutzt. Zum Pausieren drückst du **zweimal Esc**: Skyberga zeigt dann **Fortsetzen** (**Resume**). Er macht niemals von allein weiter.
+Eine Sitzung, die du geöffnet hast, pausiert nicht, wenn du die Maus bewegst oder die Tastatur nutzt. Zum Pausieren drückst du **zweimal Esc**: Skyberga zeigt dann **Fortsetzen**. Er macht niemals von allein weiter.
 
 ## Skyberga Live
 
@@ -52,11 +61,32 @@ Das Panel zeigt die Zeilen **Du**, **Skyberga** und **Jetzt**. Die Zeile **Jetzt
 
 Den Sprachanbieter für Live und was übertragen wird (nur Stimme oder Stimme und Bildschirm) wählst du unter **Einstellungen → Skyberga**, inklusive Ausgabenlimit pro Sitzung. **Live-Modus sperren** schaltet Live aus, ohne das Diktieren im Chat zu beeinflussen.
 
-Wenn du Skyberga pausierst, geht auch Live aus. **Fortsetzen** bringt beide zurück, mit dem Mikrofon und dem Bildschirm, die an waren. Soll Live aus bleiben, klicke vorher auf **Live beenden**. Live kommt als neues Gespräch zurück, sag also noch einmal, woran du gerade warst. Es bleibt aus, wenn du es schon beendet hattest, wenn es aus einem anderen Grund gestoppt hatte, etwa wegen des Ausgabenlimits, oder wenn es GPT-Live 1.2 über deine gespeicherte OpenAI-Verbindung nutzt, die jedes Mal einen neuen Klick verlangt.
+Wenn du Skyberga pausierst, geht auch Live aus. **Fortsetzen** bringt beide zurück, mit dem Mikrofon und dem Bildschirm, die an waren. Soll Live aus bleiben, klicke vorher auf **Live beenden**. Mit Gemini Live geht es im selben Gespräch weiter. Hat Google es nicht mehr oder nutzt du einen anderen Anbieter, beginnt ein neues Gespräch, sag also noch einmal, woran du gerade warst. Es bleibt aus, wenn du es schon beendet hattest, wenn es aus einem anderen Grund gestoppt hatte, etwa wegen des Ausgabenlimits, oder wenn es GPT-Live 1.2 über deine gespeicherte OpenAI-Verbindung nutzt, die jedes Mal einen neuen Klick verlangt.
+
+## Die Skyberga-Leiste
+
+Auf dem **Desktop** neuer als 0.180.0 zeigt eine Leiste oben am Bildschirm, was Skyberga gerade tut, was es von dir braucht, und **Pause** oder **Fortsetzen**.
+
+- Nach **5 Sekunden** ohne Nutzung wird die Leiste klein. **Pause** bleibt einen Klick entfernt, und die Leiste öffnet sich von selbst, wenn Skyberga dich braucht oder etwas fehlschlägt.
+- Der Pfeil oder **Control+Shift+Leertaste** öffnet das Gespräch, in dem du schreibst und den Modus wählst.
+- Ziehe die Leiste, um sie zu verschieben: Sie merkt sich ihren Platz auf jedem Bildschirm. Ein Doppelklick bringt sie zurück nach oben.
+- Ein Mikrofon- oder Bildschirmsymbol bedeutet, dass Live das gerade sendet.
+- **Pause** hält auch an, was ein Bot auf deinen Wunsch aus diesem Gespräch in deinem Chrome tut. Die Leiste zeigt **Wird pausiert…**, bis diese Arbeit anhält, dann **Pausiert**. Kann sie nicht bestätigen, dass Chrome angehalten hat, bittet sie dich, dort nachzusehen. **Fortsetzen** und **Stopp** funktionieren weiterhin.
+
+## Mehrere Dinge auf einmal verlangen
+
+In **Handeln** oder **Hintergrund** kann ein Auftrag durch mehrere Apps und Websites gehen, etwa „schick Ana diese Referenz und speichere sie in meiner offenen Notiz“. Der Bot führt die Schritte, die er schon kennt, der Reihe nach aus. Muss er unterwegs etwas Neues lesen, braucht er vielleicht eine weitere Nachricht von dir.
+
+- **Die richtige Person:** Bevor eine Nachricht geschrieben und gesendet wird, muss das Fenster den Namen der gewünschten Person oder Gruppe zeigen. Zeigt es einen anderen oder keinen Namen, wird nichts gesendet.
+- **3 Sekunden zum Abbrechen:** Vor dem Senden oder endgültigen Löschen zählt die Leiste herunter und zeigt **Abbrechen**. Mehrere Sendungen hintereinander teilen sich einen Countdown. Nach einer Pause prüft Skyberga das Ziel und zählt neu.
+- **Das richtige Fenster:** Öffnest du eine andere App oder ein anderes Gespräch, wird dort nichts gesendet oder gelöscht.
+- **Gesendet oder gespeichert:** Skyberga sagt das nur, wenn die App es zeigt. Ist das Ergebnis unklar, sieh in der App nach, bevor du es erneut verlangst. Gesendet heißt nicht, dass die Person es erhalten oder gelesen hat.
+- **Anders überlegt?** Stoppe den Bot oder schreib ihm, dann werden die restlichen Schritte verworfen.
+- **Was nötig ist:** **Öffnen und verwendest du Apps** eingeschaltet und ein aktueller Server. In Live kannst du es in **Handeln** per Stimme verlangen, außer mit Gemini Live Duplex und GPT-Live 1.2.
 
 ## Stoppen
 
-- **Stopp** (**Stop**) im Panel beendet alles.
+- **Stopp** im Panel beendet alles.
 - **Zweimal Esc** aus jeder App heraus pausiert alles sofort. Zum Beenden nutzt du **Stopp**. Dieses Kürzel ist fest.
 - In Live unterbricht ein einzelnes **Esc** nur die Sprachausgabe.
 - Die Sitzung schließt sich nach **30 Minuten** ohne Nutzung von selbst. Solange du sie nutzt, bleibt sie offen.
@@ -79,8 +109,20 @@ Unter **Einstellungen → Skyberga**:
 
 - **Auf dem Bildschirm zeichnen** (an): Pfeile, Rahmen, Karten und Linien über dem Fenster. Rein visuell: klickt nie, tippt nie und öffnet keine Links.
 - **Sofortbefehle** (an): Zeichnungen löschen, pausieren, stoppen oder abbrechen, ohne ein Modell aufzurufen. In **Handeln** öffnet es auch Websites oder Apps, scrollt, wechselt Tabs, zoomt und geht zurück oder vor. Andere Befehle gehen an dein gewähltes KI-Modell. Du kannst den alltäglichen Namen sagen, etwa „öffne Chrome“. Wenn keine App so heißt, öffnen sich einige bekannte Websites, etwa YouTube, in deinem Browser.
-- **Stimme auf diesem Mac** (an): Halte die Mikrofontaste im Panel, sprich und lass los. Der Mac selbst macht aus deiner Sprache Text, und der Ton verlässt ihn nie. Auf Englisch und Portugiesisch werden kurze Befehle wie Stoppen oder Scrollen sofort ausgeführt; alles andere landet im Textfeld, und du sendest es. Beim ersten Mal fragt macOS nach der Berechtigung **Spracherkennung**. Versteht der Mac deine Sprache noch nicht selbst, sagt dir das Panel, was zu tun ist.
+- **Stimme auf diesem Mac** (an): Halte die Mikrofontaste im Panel, sprich und lass los. Der Mac selbst macht aus deiner Sprache Text, und der Ton verlässt ihn nie. Auf Englisch und Portugiesisch werden kurze Befehle wie Stoppen oder Scrollen sofort ausgeführt; alles andere wird an das Gespräch gesendet, sobald du loslässt. Hat Skyberga vielleicht einen Teil verpasst, bleibt der Text im Feld, damit du ihn prüfst und sendest. Beim ersten Mal fragt macOS nach der Berechtigung **Spracherkennung**. Versteht der Mac deine Sprache noch nicht selbst, sagt dir das Panel, was zu tun ist.
 - **Antworten, wenn ich „Skyberga“ sage** (aus): Schaltest du es ein, bleibt das Mikrofon offen, solange das Panel offen ist. Sag „Skyberga“ und dann, was du möchtest, zum Beispiel den Kalender öffnen; nach dem Namen hast du bis zu **6 Sekunden**, um anzufangen, und das Panel sagt dir, wenn es keine Anfrage gehört hat. Ein Befehl wird sofort ausgeführt, alles andere geht in das Gespräch, ohne auf deine Prüfung zu warten. Eine Anfrage von mehr als **15 Sekunden** wird nicht gesendet: Der Text bleibt mit einem Hinweis im Textfeld, damit du ihn prüfst und sendest. Was ohne den Namen gesagt wird, wird auf dem Mac verworfen. **Jede Stimme in der Nähe des Mac zählt, auch eine aus einem Video.** Das Mikrofon schließt sich, wenn Live startet, die Sitzung endet, der Bildschirm gesperrt wird oder der Mac in den Ruhezustand geht.
+
+### Sag es oder schreib es
+
+Dafür brauchst du ein **Desktop** nach Version 0.180.0. Die Sätze funktionieren auf Englisch und Portugiesisch: mit der Mikrofontaste, nach „Skyberga“ oder im Panel geschrieben.
+
+- **Pausieren, fortsetzen, beenden:** „stop“ oder „pause“ pausiert sofort, ohne dass Arbeit verloren geht. „Continue“ macht weiter. „End session“ beendet die Sitzung. Das geht auch, wenn **Sofortbefehle** aus ist.
+- **Etwas auf dem Bildschirm finden:** „where is Save?“, „show me Settings“ oder „circle Save“ markiert diese Wörter im vorderen Fenster etwa 6 Sekunden lang mit einem Rahmen oder Kreis und einem Pfeil. Es klickt nie, und der Mac liest das Fenster selbst. Gefunden werden geschriebene Wörter, keine Symbole ohne Namen. Findet es nichts oder mehr als vier Stellen, geht die Anfrage in das Gespräch. Es funktioniert in **Zeig mir** und **Handeln**, wenn **Sofortbefehle** und **Auf dem Bildschirm zeichnen** an sind.
+- **Lautstärke:** In **Handeln** ändern „turn up the volume“, „turn it down“, „mute“ und „unmute“ den Ton des Mac. Manche Monitore und Lautsprecher haben keine Lautstärke, die der Mac ändern kann.
+- **Noch einmal:** „again“ wiederholt den Befehl zum Scrollen, für Tab, Zoom, Zurück oder Lautstärke, den du gerade gegeben hast. Ist er fehlgeschlagen oder nicht wiederholbar, sagt das Panel es, und nichts geht an den Bot.
+- **Alltägliche Sätze:** „scroll down a bit“, „go back“ oder „can you open Notes?“ funktionieren auch.
+- **Anders überlegt?** Zieh den Zeiger von der Mikrofontaste, bevor du loslässt: Das Gesagte wird verworfen.
+- **Nach „Skyberga“:** Ein kurzer, vollständiger Befehl wie „scroll down“ wartet weniger lange, bis er ausgeführt wird. Das Öffnen einer App oder Website wartet etwas länger, weil der Name noch weitergehen kann.
 
 ## Tastenkürzel
 
