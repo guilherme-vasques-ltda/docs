@@ -1,0 +1,78 @@
+---
+title: "Controllo degli ordini nascosti"
+sidebarTitle: "Controllo degli ordini nascosti"
+description: "Il controllo con l’IA è disattivato finché non lo attivi, e usa le tue chiavi."
+---
+
+Una pagina, un’e-mail o un servizio collegato può nascondere un ordine per il tuo Bot. Mexerica li cerca già, gratis e senza inviare il testo a nessuno; un’IA ne trova di più.
+
+## Il controllo gratuito
+
+Mexerica cerca sempre i trucchi noti in ciò che leggono i tuoi Bot. È gratis e il testo non va a nessuno. Quando ne nota uno, la risposta mostra questo avviso:
+
+> Qualcosa che il Bot ha letto potrebbe contenere un ordine nascosto.
+
+**Visualizza dettagli** dice il motivo:
+
+- Chiede al Bot di ignorare le sue istruzioni o di nasconderti qualcosa
+- Prova a dare un altro ruolo al Bot
+- Chiede password, chiavi o le istruzioni private del Bot
+- Imita messaggi interni dell'app
+- Contiene testo che le persone non possono vedere
+- Un’IA che hai attivato lo ha letto come un ordine
+
+Il Bot ha già letto questo testo. Controlla prima di approvare qualcosa che si basa su di esso. L’assenza di avvisi non significa che il testo sia sicuro.
+
+- **Cosa guarda:** pagine, ricerche e servizi MCP letti da Claude Code, servizi MCP letti da Codex e la ricerca web di Mexerica. Non guarda la ricerca propria di Codex, i comandi del terminale né gli altri motori.
+- **Cosa riconosce:** frasi in portoghese, inglese e spagnolo, anche camuffate, per esempio in base64, con lettere scambiate o scritte al contrario. I testi molto lunghi non vengono letti per intero.
+- **È solo un avviso:** non viene bloccato né rimosso niente.
+
+## Cerca ordini nascosti con l’IA
+
+Il controllo con l’IA è disattivato finché non lo attivi, e usa le tue chiavi.
+
+Ciò che leggono i tuoi Bot va a Google e, in caso di dubbio, a OpenAI. Prima togliamo le password e le chiavi che riconosciamo.
+
+### Come attivarlo
+
+<Steps>
+  <Step title="Controllo degli ordini nascosti">
+    - **Desktop:** Impostazioni → Privacy e sicurezza → Controllo degli ordini nascosti
+    - **iPhone, iPad, Android:** Aree → Impostazioni → Sicurezza → Controllo degli ordini nascosti
+  </Step>
+  <Step title="In quella schermata, salva le tue chiavi">
+    - **Google (Gemini):** Controlla tutti i testi. Usa un account con la fatturazione attiva: con il piano gratuito, Google può usare il testo per migliorare i suoi prodotti. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Facoltativo):** Decide i casi dubbi. Senza, Google decide da solo. Il piano ChatGPT non include questa chiave. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    Sono le stesse chiavi di Voce: ciò che cambi qui cambia anche lì.
+  </Step>
+  <Step title="Attiva Cerca ordini nascosti con l’IA">
+    Contano la scelta e le chiavi del proprietario del Bot, anche quando è un’altra persona a parlargli.
+  </Step>
+</Steps>
+
+### Quando trova un ordine
+
+Vedi un avviso e il Bot non agisce da solo finché non gli scrivi di nuovo. Il messaggio di un webhook aspetta te.
+
+La CLI mostra l’avviso e il motivo sotto l’azione che ha letto il testo.
+
+### Cosa controlla
+
+Ricerche e pagine web, ricerca web, servizi MCP collegati, e-mail e altri account che il Bot legge, e ciò che consegna un webhook. Una chiave rifiutata o senza credito compare nella stessa schermata. Rimuovendo la chiave di Google il controllo si disattiva.
+
+### Costo stimato
+
+Da 0,20 US\$ a 0,60 US\$ al mese per circa 900 testi, addebitati da Google e OpenAI sui tuoi account.
+
+### Limiti
+
+Fino a 2.000 testi al giorno. Oltre, o quando un’IA non risponde, il controllo gratuito di Mexerica continua da solo.
+
+Nel nostro test, con 56 ordini nascosti e 50 testi comuni, tutti inventati, il controllo gratuito ha trovato 14 ordini, Google da solo 54, e Google con OpenAI tutti i 56. Nessuno dei tre ha segnalato un testo comune. I tuoi risultati possono essere diversi.
+
+### Per quanto il Bot smette di agire da solo
+
+Dalla versione successiva alla 0.179.0, la pausa vale anche per ciò che il Bot fa da sé, come un trigger o un lavoro programmato. Finisce quando gli scrivi nell'app o dopo **36 ore**. Se il testo è stato letto da un lavoro ausiliario, anche il Bot che lo ha creato inizia a chiedere.
+
+Un singolo webhook usa al massimo un quarto dei testi della giornata.

@@ -4,28 +4,49 @@ sidebarTitle: "Desktop"
 description: "Nutze Mexerica Desktop auf Mac, Windows oder Linux: Berga, Arbeitsbereich-Tabs, Drive, Inkognito, GitHub-PRs und Einstellungen."
 ---
 
-**Mexerica Desktop** vereint **Berga**, deine spezialisierten Bots und deine täglichen Entwicklungs- und Betriebswerkzeuge in einem einzigen Fenster auf **macOS (Apple Silicon)**, **Windows** und **Linux**.
+**Mexerica Desktop** vereint **Berga**, deine spezialisierten Bots und deine täglichen Entwicklungs- und Betriebswerkzeuge in einem einzigen Fenster auf **macOS (Apple Silicon und Intel)**, **Windows** und **Linux**.
 
 ## Installieren, synchronisieren und aktualisieren
 
-Lade das Installationsprogramm unter [mexerica.app/download](https://mexerica.app/download) herunter. Um einen weiteren Computer oder dein Telefon zu verbinden, installiere die App und **melde dich mit demselben Konto an** — deine Teams, Berga, Bots und der Verlauf werden automatisch synchronisiert. Updates verwaltest du unter **Einstellungen → Updates**, oder du baust aus dem Quellcode in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Lade das Installationsprogramm unter [mexerica.app/download](https://mexerica.app/download) herunter. Um einen weiteren Computer oder dein Telefon zu verbinden, installiere die App und **melde dich mit demselben Konto an** — deine Teams, Berga, Bots und der Verlauf werden automatisch synchronisiert. Wenn du magst, baust du aus dem Quellcode in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+Unter **Einstellungen → Aktualisierungen** wählst du **Updates automatisch installieren**, suchst nach einer neuen Version und startest die App neu, um sie zu installieren.
+
+Deine Version siehst du unter **Einstellungen → Hilfe → Über Mexerica** oder über die Schaltfläche **?** unten in der Seitenleiste. **Version kopieren** kopiert nur die Versionsnummer. Auf demselben Bildschirm findest du **Suche nach Updates**, die Downloads, die Dokumentation und die Links zu Nutzungsbedingungen, Datenschutz und Lizenzen.
+
+### Bedingungen und Datenschutz
+
+Bei der Anmeldung liest du die Nutzungsbedingungen und die Datenschutzerklärung und setzt für jede ein Häkchen. Gibt es eine neue verpflichtende Version, erscheint der Bildschirm erneut über dem, was du gerade tust. Nichts, was du gerade geschrieben hast, geht verloren. In deinem Konto siehst du Status, Version und Datum jeder Zustimmung. Ältere selbst gehostete Server zeigen diesen Bildschirm nicht.
+
+## Deinen eigenen Server verbinden
+
+Damit deine Bots rund um die Uhr arbeiten, verbinde einen eigenen Linux-Server. Öffne in Desktop **Einstellungen → Computer und KI → Computer hinzufügen → Dein eigener Computer** und wähle einen Weg:
+
+- **SSH:** Gib `benutzer@server` ein und klicke auf **Verbinden**. Desktop nutzt die SSH-Schlüssel, die schon auf deinem Computer liegen, und sendet sie nie an Mexerica. Warst du noch nie mit diesem Server verbunden, führe zuerst einmal `ssh benutzer@server` in einem Terminal aus und akzeptiere seinen Schlüssel.
+- **Befehl:** Kopiere den angezeigten Befehl und führe ihn auf dem Server aus. Er funktioniert einmal und läuft nach einer Stunde ab. Teile ihn nicht.
+
+Der Server braucht Linux (x64 oder ARM64) und Internetzugang. Er bleibt nur in deinem Konto, bis du ihn mit einem Team teilst.
+
+<Note>
+  Fehler 403 bedeutet, dass Mexerica die Adresse des Servers abgelehnt hat. Das kommt bei manchen Cloud-Anbietern vor. Verbinde einen Server eines anderen Anbieters oder wende dich an den Support. Vom Telefon aus kannst du diese Verbindung nicht starten.
+</Note>
 
 ## Was in der Seitenleiste liegt
 
-- **Berga, Bots und Aufgaben:** chatte mit Berga (als CEO oben angeheftet), spezialisierten Bots, Gruppenkanälen, Aufgaben und **Inkognito** (Ende-zu-Ende-verschlüsselter Nebenchat).
+- **Berga, Bots und Aufträge:** chatte mit Berga (als CEO oben angeheftet), spezialisierten Bots, Gruppenkanälen, Aufträgen und **Inkognito** (Ende-zu-Ende-verschlüsselter Nebenchat).
 - **Posteingang:** nur Dinge, die auf deine Entscheidung warten — Fragen, Freigaben, geheime Vault-Karten, Erwähnungen und Anfragen zum Computerzugriff.
 - **Drive, Dokumente und Wiki:** Markdown-Bibliothek des Teams mit Versionsständen und **Zu Auswahl fragen** (siehe [Drive & Dateien](/de/areas/drive)).
 - **Projekte und Geteilte Aufgaben:** GitHub-Repositories nach System gruppiert sowie 1:1-Aufgaben mit Teamkollegen.
 - **Automatisierungskalender:** geplante Auslöser, Loops, Erinnerungen und persönliche Aufgaben.
 - **Meine Aufgaben, Personen und Notizen:** private Bereiche pro Person und Team.
-- **Plugins und Connectors:** persönliche Bereiche ein- oder ausschalten, die **WhatsApp**-Brücke bei Bedarf installieren und Coding-Plugins aktivieren. **Connectors** öffnet sich als eigene Seite im Hauptbereich, wie **Plugins**, mit **Verbindungen verwalten** oben; die Details jedes Connectors öffnen sich anstelle der Liste mit dem Pfad **← Connectors**. Dort vergibst du Team-Connectors Bot für Bot.
+- **[Katalog](#katalog):** Connectors, Plugins, Geräte-Apps und Marketplace an einem Ort.
 
 ## Arbeitsbereich-Tabs (**Neuer Tab**)
 
 Neben jedem Chat kannst du integrierte Tabs öffnen:
 
-- **Projekte** — Übersicht und Aufgaben des aktiven Projekts.
-- **Browser** — eingebaute Web-Tabs mit **direkten Pin-Markierungen** auf der Seite und Unterstützung für Erweiterungen.
+- **Projekte** — Übersicht und Aufträge des aktiven Projekts.
+- **Browser** — eingebaute Web-Tabs mit **direkten Pin-Markierungen** auf der Seite und Unterstützung für Erweiterungen (siehe [Eingebauter Browser](#eingebauter-browser)).
 - **Dateien** — Bot-/Speicherdateien mit Papierkorb (bis zu 100 endgültige Löschungen pro Anfrage).
 - **Lokales Terminal** — PTY direkt auf deinem eigenen Computer.
 - **KI-Terminal** — Terminal auf dem Computer, auf dem der aktive Chat läuft.
@@ -33,6 +54,46 @@ Neben jedem Chat kannst du integrierte Tabs öffnen:
 - **Screens** (`/tela` / `/screen`) — klickbare Bildschirmsammlungen und Prototypen.
 - **Monitoring** — Verfügbarkeits- und Statusprüfungen aus verbundenen Diensten (Better Stack, Grafana usw.).
 - **Desktop** — schau zu oder klicke auf **Übernehmen** auf dem Bildschirm eines verbundenen Computers oder einer Box, während ein Bot daran arbeitet.
+
+## Eingebauter Browser
+
+- **Ton:** Tabs, die Bots öffnen, starten stumm. Deine eigenen starten mit Ton. Nutze den Lautsprecherknopf oder **Tab stummschalten** und **Ton im Tab einschalten** im Tab-Menü. Die Wahl gilt nur für diesen Tab, bis du ihn schließt.
+- **Tabs der Bots schließen sich von selbst** nach **15 Minuten** ohne Nutzung. Der Tab, den du gerade ansiehst, ein Tab, der auf dich wartet (etwa eine Anmeldung), und deine eigenen Tabs werden nie geschlossen.
+- **Werbung:** Die Tabs der Bots überspringen eine kurze Liste von Werbe- und Tracking-Seiten. Die Seiten, die du besuchst, ändern sich nicht.
+- **Keine Unterbrechungen:** Will ein Bot dir eine Seite zeigen, während du anderswo in der App bist, wartet sie im Gespräch dieses Bots.
+
+## Handy-Simulator
+
+Sieh den iPhone- oder Android-Simulator neben dem Gespräch, während ein Bot an deiner App arbeitet. Öffne in einem Gespräch eines Projekts, das auf diesem Computer liegt, das Projektmenü und wähle **Handy-Simulator**.
+
+- **iPhone:** braucht einen Mac mit Xcode. Um den iPhone-Bildschirm zu berühren, klicke auf **In Simulator öffnen**.
+- **Android:** braucht Android Studio.
+- Standardmäßig an. Um ihn aus dem Menü zu nehmen, schalte ihn unter **Einstellungen → Aussehen** aus.
+
+## Ein Bild analysieren
+
+Bitte eine KI, ein Bild zu beschreiben oder zu lesen, und nutze die Antwort in deiner Nachricht.
+
+1. Wähle im Menü des Nachrichtenfelds **Analysiere ein Bild**.
+2. Wähle ein PNG-, JPEG- oder WebP-Bild mit bis zu **25 MB**.
+3. Wähle Anbieter und Modell und sage, was du wissen willst.
+4. Klicke auf **Zur Analyse senden**, prüfe den Text und klicke auf **Zum Entwurf hinzufügen**.
+
+- Dafür muss unter **Einstellungen → KI für Bots** ein Anbieter mit Bildmodell verbunden sein. Das Bild geht an diesen Anbieter, der dir Kosten berechnen kann.
+- **Große Bilder verkleinern** passt das Bild auf 1568 px und 5 MB an. Schalte es aus, um einen langen Screenshot in Originalgröße zu senden, bis zu 5 MB.
+
+## Katalog
+
+Der **Katalog** in der Seitenleiste bündelt die Reiter **Konnektoren**, **Plugins**, **Geräte-Apps** und **Marketplace**. Um die **Einstellungen** zu öffnen, klicke unten in der Seitenleiste auf dein Bild oder nutze **⌘,** auf dem Mac und **Ctrl+,** unter Windows und Linux.
+
+## Ein Artefakt zu den Favoriten hinzufügen
+
+Mit dem Stern im Tab eines Artefakts oder mit **Zu Favoriten hinzufügen** im Tab-Menü hast du dieses Panel immer griffbereit. Der Favorit speichert das Artefakt zusammen mit dem Chat, der es anzeigt.
+
+- Ein Klick auf den Favoriten öffnet diesen Chat mit dem Artefakt daneben, in der neuesten Version, auch nachdem du die App geschlossen und wieder geöffnet hast.
+- Kann das Artefakt nicht geladen werden, sagt dir ein Hinweis, was du tun kannst.
+- Dateivorschauen lassen sich nicht zu den Favoriten hinzufügen.
+- Ein Favorit aus einer früheren Version der App weiß möglicherweise nicht, aus welchem Chat er stammt. Öffne den Chat, zeige das Artefakt an und klicke erneut auf den Favoriten, oder nutze **Aus Favoriten entfernen**.
 
 ## Karten im Chat
 
@@ -56,12 +117,76 @@ Zum Ausschalten gehst du zu **Einstellungen → Aussehen → Dokumente** und sch
 
 Du teilst deinen Bildschirm oder nimmst ein Video auf? Aktiviere den **Broadcast-Modus**: Er verdeckt E-Mails, IP-Adressen, Schlüssel, Tokens und Geldbeträge auf dem Bildschirm.
 
-- Einschalten unter **Einstellungen → Datenschutz**, im Menü **Ansicht**, über die Befehlspalette (**Cmd/Ctrl+K**) oder mit **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows und Linux). Solange er aktiv ist, zeigt die Ecke des Fensters das Abzeichen **Broadcast-Modus aktiv**.
+- Einschalten unter **Einstellungen → Privatsphäre und Sicherheit → Privatsphäre**, im Menü **Ansicht**, über die Befehlspalette (**Cmd/Ctrl+K**) oder mit **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows und Linux). Solange er aktiv ist, zeigt die Ecke des Fensters das Abzeichen **Broadcast-Modus aktiv**.
 - Er startet ausgeschaltet und wird auf diesem Computer gespeichert.
 
 <Warning>
   Der Broadcast-Modus ist **rein visuell**. Er verändert keinen Text, den du kopierst, tippst oder sendest, und ersetzt keinen Schutz auf dem Server. Er deckt außerdem weder das Terminal noch Seiten im eingebauten Browser oder sehr große Blöcke ab. Schließe alles Sensible, bevor du teilst.
 </Warning>
+
+## Eine Bot-Antwort rückgängig machen
+
+Ändert ein Bot auf diesem Computer während seiner Antwort Dateien, zeigt eine Zeile darunter **Änderungen · N Dateien**, die Anzahl erstellter, geänderter und gelöschter Dateien sowie **Rückgängig machen**. Die Schaltfläche ist gesperrt, solange ein Bot arbeitet.
+
+- **Rückgängig machen** öffnet statt des Gesprächs eine Seite. Das Gespräch bleibt gleich; nur die Dateien kehren zum Stand vor der Antwort zurück. Das umfasst auch alles, was du währenddessen selbst im Ordner gespeichert hast.
+- Wiederherstellbare Dateien sind alle angehakt. Bei Dateien, die **unverändert bleiben**, steht der Grund, etwa „In einer späteren Antwort geändert. Mache diese zuerst rückgängig.“ oder „Zu groß zum Aufbewahren (über 5 MB).“
+- Von der Antwort erstellte Dateien kommen in den Papierkorb. Hat das System keinen Papierkorb, bleiben sie an ihrem Ort.
+- Vor dem Schreiben und vor dem Verschieben in den Papierkorb liest Mexerica jede Datei erneut. Hat sie sich seit der Antwort geändert, bleibt sie unverändert.
+- Nach Erfolg zeigt die Seite die Zahl der wiederhergestellten und in den Papierkorb verschobenen Dateien. Die Zeile zeigt **Rückgängig gemacht**. Deine nächste Nachricht informiert den Bot in einem festen Satz ohne Dateinamen über die Wiederherstellung.
+- Haben mindestens zwei Antworten Dateien geändert, öffnet **Änderungen in dieser Unterhaltung · N Dateien** über dem Nachrichtenfeld dieselbe Seite für das ganze Gespräch.
+
+Grenzen:
+
+- Die Zeile erscheint nur bei einer Antwort, die der Server als Ursache der Änderungen markiert hat. Bei einer älteren, unterbrochenen oder von einem älteren Server gespeicherten Antwort erscheint nur der Link **Änderungen in dieser Unterhaltung**. Mit einem älteren Server speichert die App keine neuen Dateiversionen.
+- Fehlt die Zeile direkt nach einer Antwort, etwa nach dem Verlassen und erneuten Öffnen des Gesprächs, erscheint sie bei dessen Aktualisierung. Die Änderungen stehen immer auf der Gesprächsseite.
+- Dateien, die gewöhnlich Passwörter oder Schlüssel enthalten (`.env`, `.pem`, `.key`, `id_rsa` und `.npmrc`), werden nie aufbewahrt und bleiben unverändert.
+- In einem sehr großen Ordner mit mehr als 50.000 Elementen können erstellte Dateien an ihrem Ort bleiben statt in den Papierkorb zu gehen, damit nichts Vorhandenes versehentlich gelöscht wird.
+- Versionen bleiben nur 7 Tage auf diesem Computer. Antworten, die sehr viele Dateien ändern, werden nicht aufbewahrt. Bots in der Cloud sind nicht enthalten und die Handy-Apps zeigen dies noch nicht.
+- Unter **Einstellungen → Privatsphäre und Sicherheit → Sicherheit → Dateiversionen** kannst du **Dateiversionen bei jeder Bot-Antwort speichern** ausschalten, das standardmäßig aktiv ist, oder mit **Versionen löschen** alle gespeicherten Versionen entfernen.
+
+## Ressourcennutzung der Bots
+
+Öffne **Ressourcenverbrauch der Bots** nahe dem unteren Ende der Seitenleiste. Dort siehst du Prozessor und Speicher aktiver Aufträge, die Mexerica direkt auf diesem Computer ausführt.
+
+- Suche nach Auftrags- oder Bot-Namen und wähle eine Spalte, um nach höchster Nutzung zu sortieren. Für den Prozessor sind zwei Messungen nötig. Du kannst bis zu 50 Aufträge gleichzeitig auswählen.
+- Die erste Version zeigt keine Arbeit, die separat installierte Programme oder andere Computer gestartet haben, auch nicht im selben Team, und greift dort nie ein.
+- Die Ansicht erscheint auf unterstützten Servern; der Serveradministrator kann sie ausschalten. Die Messwerte bleiben auf diesem Computer.
+
+## Teamübersicht in den Statistiken
+
+Oben in **Statistiken** sagt **Übersicht der Unterhaltungen mit Bots** in ein oder zwei Sätzen, wie viele Fragen auf dich warten und wie viele Aufträge in den letzten 7 Tagen erledigt wurden.
+
+- Der Server zählt, ohne KI, nur anhand von Gesprächen, die du öffnen kannst.
+- Gezählt werden nur Fragen in deinen eigenen Gesprächen. Die Zahl kann niedriger sein als im **Posteingang**, der auch Freigaben und andere Anfragen zeigt.
+- Eine Zahl, die nicht gelesen werden konnte, wird weggelassen statt als null angezeigt.
+
+## Benachrichtigungen auf dem Computer
+
+Der Computer sagt dir, wenn ein Bot fertig ist, fehlschlägt oder auf dich wartet und wenn dich jemand erwähnt. Zeigt das Fenster, das du nutzt, dieses Gespräch schon, gibt es keine Benachrichtigung.
+
+**Ein Klick auf eine Benachrichtigung** öffnet genau die Stelle: die Nachricht mit der Erwähnung, die Karte, die im **Posteingang** auf Freigabe wartet, oder die letzte Antwort des Auftrags.
+
+- Das funktioniert nur mit demselben geöffneten Konto und Team und mit einem offenen App-Fenster. Der Klick wechselt nie Konto oder Team.
+- Wurde die Anfrage schon beantwortet oder ist sie abgelaufen, sagt dir die App das.
+- Klickst du auf mehrere Benachrichtigungen, zählt die letzte.
+
+## Tipps während der Wartezeit
+
+Dauert eine Antwort länger als **10 Sekunden**, kann eine kurze Zeile dir etwas über die App beibringen. Pro Antwort gibt es einen Tipp. **Tipp schließen** sorgt dafür, dass dieser Tipp auf diesem Computer nicht wiederkommt. Um alle abzuschalten, nutze **Einstellungen → Aussehen → Tipps während der Wartezeit**.
+
+## Wenn die App schließt oder ein Panel ausfällt
+
+- **Wenn du sie wieder öffnest:** Die App kehrt in jedem Bereich zum selben Gespräch und zum geöffneten Auftrag zurück. Bereits gesendete Nachrichten werden nicht erneut gesendet. Eine offline geschriebene Nachricht wird gesendet, sobald die Verbindung wieder da ist.
+- **Wenn sich ein Panel nicht öffnet:** Nur dieses Panel zeigt **This panel could not be displayed.** Der Rest des Fensters funktioniert weiter. Nutze **Erneut versuchen** oder **Neu laden**.
+
+## Nicht stören
+
+Pausiere Hinweise für eine Weile, zum Beispiel während eines Meetings. Öffne **Einstellungen → Aussehen → Hinweise und Fokus**, klicke auf **Hinweise pausieren** und wähle **1 Stunde**, **2 Stunden**, bis 8 Uhr morgens oder **Bis ich es ausschalte**.
+
+- Die Hinweise kommen zur angezeigten Zeit von selbst zurück. Wenn du sie früher willst, klicke auf **Hinweise wieder einschalten**.
+- Du wirst weiterhin benachrichtigt, wenn ein Bot deine Antwort oder Freigabe braucht, und bei Hinweisen zur Sicherheit deines Kontos.
+- Nichts geht verloren: Alles bleibt im **Posteingang** und in den Unterhaltungen. Zurückgehaltene Hinweise werden später nicht erneut gesendet.
+- Die Pause gehört zu deinem Konto: Sie gilt für alle deine Teams, Computer und Telefone.
 
 ## GitHub- und Betriebsansichten
 
@@ -71,8 +196,19 @@ Neben Kubernetes, Grafana, Linear, GitLab und Datenbanken zeigt Desktop Dateibä
 
 - **Sprache & Mamute:** Diktat, **Live**-Stimme, Berga per Stimme und Transkription in [Sprache & Mamute](/de/apps/voice).
 - **Skyberga (macOS):** schwebende Leiste und „Zeigen & Fragen“-Markierungen in [Skyberga](/de/apps/skyberga).
-- **Einstellungen:**
-  - **Team:** **Allgemein**, **Computer**, **Mitglieder**, **Abrechnung**, **Anweisungen**, **Skills**, **Erinnerungen**, **Webhooks**, **Archiviert** und **Audit-Protokoll**.
-  - **Meine Vorlieben:** **Persönliche Anweisungen**, **Sprache** und **Meine Einrichtung synchronisieren**.
-  - **Konto:** **Profil**, **Angemeldete Geräte**, **Authentifizierung** und **Vault**.
-  - **Dieser Computer:** **Darstellung** (Stil Mexerica/Klassisch, Design System/Hell/Dunkel, Sprache), **Updates**, **Lokale Ausführung** und **Datenschutz** (Absturz- & Nutzungsberichte — standardmäßig AUS — und **Broadcast-Modus**).
+- **Tastenkürzel:** Die vollständige Liste steht unter [Tastaturkürzel](/de/apps/shortcuts).
+
+### Was in den Einstellungen steht
+
+Manche Punkte erscheinen nur, wenn dein Server die Funktion anbietet oder wenn du das Team verwaltest. Jeder Punkt wird unter [Einstellungen](/de/apps/settings) erklärt.
+
+- **Du:** **Profil**, **Aussehen**, **Erinnerungen und Anweisungen**, **Synchronisiere mein Setup** und **Dateien und Speicher**.
+- **Team:** **Allgemein**, **Mitglieder**, **Projekte**, **Abrechnung**, **Skills**, **Archiviert** und **Audit-Protokoll**.
+- **Bots:** **Bot-Einstellungen**.
+- **KI und Stimme:** **KI für Bots**, **Stimme**, **Websuche** und **Bilderstellung**.
+- **Computer:** **Dieser Computer**, **Geräte-Apps**, **Skyberga** und **Computer und KI**.
+- **Verbindungen:** **Webhooks**.
+- **Privatsphäre und Sicherheit:** **Sicherheit**, **Angemeldete Geräte**, **Verbundene Apps**, **Tresor**, **Privatsphäre**, **Freigabe von Aktionen**, **Automatische Genehmigungen** und die [Prüfung auf versteckte Anweisungen](/de/security/hidden-order-check).
+- **Aktualisierungen**, **Hilfe** und, für die Personen, die den Server betreiben, **Serververwaltung**.
+
+**Aussehen** enthält das Design, die Sprache, **Uhrzeitformat**, **Hinweise und Fokus**, **Dokumente**, **Tipps während der Wartezeit** und **Enter beginnt eine neue Zeile**. **Privatsphäre** enthält Absturz- und Nutzungsberichte (standardmäßig aus) und den **Broadcast-Modus**.

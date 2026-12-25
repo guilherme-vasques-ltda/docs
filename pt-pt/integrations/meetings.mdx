@@ -4,17 +4,59 @@ sidebarTitle: "Reuniões"
 description: "Envie um Bot de reuniões para videochamadas para captar transcrições precisas, participar quando chamado e entregar resumos estruturados."
 ---
 
-O Mexerica integra-se com o **Recall.ai** (gerido pelo servidor ou com a sua própria chave configurada por um administrador da equipa em **Definições → Faturação → Créditos de ferramentas**) para que um Bot possa entrar em videochamadas, captar a transcrição e entregar resumos e ações estruturadas na sua conversa.
+Um Bot pode entrar numa reunião por vídeo, transcrever o que se diz e entregar um resumo com os próximos passos na conversa. Funciona com o **Google Meet**, o **Zoom** e o **Microsoft Teams**, através do serviço **Recall.ai**.
 
-## Como funciona
+## Preparar a equipa
 
-- **Transcrição em direto:** usa **Deepgram (`nova-3`)** para transcrições precisas. Ao usar a sua própria chave Recall.ai, o Deepgram exige uma chave registada no painel Recall.ai.
-- **Traga a sua chave (BYOK):** só **administradores da equipa** podem configurar uma chave Recall.ai no cartão **Créditos de ferramentas** em **Faturação**.
-- **Participação na chamada:** durante a reunião, o Bot pode escrever no **chat da reunião** e, quando o **modo de voz** está ativo, dar **respostas faladas** curtas quando chamado diretamente (passando para o chat da chamada se o áudio falhar).
-- **Entrega controlada:** transcrições e resumos são publicados apenas no Bot ou conversa de destino autorizada pelo dono.
+Um **administrador da equipa** faz isto uma vez, na Área de trabalho:
+
+1. Crie uma conta Recall.ai e uma chave de API.
+2. No Mexerica, abra **Definições → Geral → Bots de reunião (Recall.ai BYOK)**.
+3. Escolha a **região** da sua conta Recall.ai. Uma chave só funciona na sua própria região.
+4. Em **Fornecedor de transcrição**, escolha **Deepgram** (várias línguas) ou a transcrição da própria **Recall.ai**. Para usar o Deepgram, registe primeiro a chave dele no painel da Recall.ai.
+5. Cole a chave, guarde e clique em **Testar ligação**.
+
+Com a sua própria chave, a Recall.ai cobra-lhe diretamente e os créditos de ferramentas da equipa não são usados. Alguns servidores já oferecem uma conta pronta a certas equipas; nesse caso, o uso pode gastar créditos de ferramentas.
+
+## Enviar um Bot a uma reunião
+
+<Steps>
+  <Step title="Peça na conversa">
+    Numa conversa direta com o Bot, cole a ligação e diga o que quer. Por exemplo: "Entra nesta reunião e envia-me as decisões e quem ficou com cada tarefa."
+  </Step>
+  <Step title="Aprove a entrada">
+    O Bot só entra depois de aprovar o cartão. A entrada abre um Trabalho.
+  </Step>
+  <Step title="Deixe o Bot entrar">
+    Se a reunião tiver sala de espera, o anfitrião tem de admitir o Bot. Ele desiste passados 5 minutos.
+  </Step>
+  <Step title="Receba o resumo">
+    Quando a reunião termina, o resumo e a transcrição aparecem apenas na conversa de destino.
+  </Step>
+</Steps>
+
+<Warning>
+  Avise as pessoas de que a reunião vai ser transcrita. A lei pode exigir o consentimento delas.
+</Warning>
+
+## Durante a reunião
+
+- **Chat da chamada:** o Bot pode escrever no chat da reunião.
+- **Modo de voz:** desligado por predefinição. Se o pedir, o Bot responde em voz alta, brevemente, quando alguém o chama. Se o áudio falhar, use o chat.
+- **Língua:** a transcrição reconhece várias línguas. Para chinês tradicional, diga-o no pedido.
+
+## Ler as suas reuniões a partir de outra app de IA
+
+Uma app de IA ligada ao Mexerica com a **sua própria chave** pode listar os seus bots de reunião, ver quem falou e ler a transcrição por partes, só para leitura. Vê apenas as reuniões que iniciou nessa equipa. As chaves de um Bot ou de um trabalho não podem ler reuniões. As transcrições são guardadas durante **90 dias**.
+
+Para gravar uma reunião sem bot na chamada, use **Gravar reunião** em [Notas](/pt-pt/areas/personal).
 
 ## Limites padrão e segurança
 
-- **Duração máxima da reunião:** **2 horas** (7.200 segundos).
-- **Concorrência:** até **1 Bot de reunião em simultâneo por equipa** por padrão.
+- **Duração:** até **2 horas** por reunião.
+- **Em simultâneo:** **1 Bot de reunião** por equipa.
+- **Por dia:** até **20 Bots de reunião** por equipa em cada 24 horas.
+- **Reunião vazia:** o Bot sai passados 5 minutos sozinho.
+- **Cobrança:** a Recall.ai conta a partir do momento em que o bot entra, incluindo a sala de espera.
+- **O seu próprio servidor:** quem o gere pode mudar estes limites.
 - **Perfil restrito na chamada:** dentro de uma chamada, o Bot fica limitado a ações da chamada (chat da reunião, resposta falada quando ativa e sair da chamada) — ferramentas privadas e ações externas ficam bloqueadas ou aguardam a sua aprovação na **Caixa de entrada**.

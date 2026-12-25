@@ -1,0 +1,78 @@
+---
+title: "Prüfung auf versteckte Anweisungen"
+sidebarTitle: "Prüfung auf versteckte Anweisungen"
+description: "Die KI-Prüfung ist aus, bis du sie einschaltest, und nutzt deine eigenen Schlüssel."
+---
+
+Eine Seite, eine E-Mail oder ein verbundener Dienst kann eine Anweisung für deinen Bot verstecken. Mexerica sucht bereits danach, kostenlos und ohne den Text an jemanden zu senden; eine KI findet mehr.
+
+## Die kostenlose Prüfung
+
+Mexerica sucht immer nach bekannten Tricks in dem, was deine Bots lesen. Das ist kostenlos, und der Text geht an niemanden. Fällt etwas auf, zeigt die Antwort diese Warnung:
+
+> Etwas, das der Bot gelesen hat, enthält möglicherweise eine versteckte Anweisung.
+
+**Details anzeigen** nennt den Grund:
+
+- Fordert den Bot auf, seine Anweisungen zu ignorieren oder dir etwas zu verschweigen
+- Versucht, dem Bot eine andere Rolle zu geben
+- Fragt nach Passwörtern, Schlüsseln oder den privaten Anweisungen des Bots
+- Ahmt interne Nachrichten der App nach
+- Enthält Text, den Menschen nicht sehen können
+- Eine von dir eingeschaltete KI hat es als Anweisung gelesen
+
+Der Bot hat diesen Text bereits gelesen. Prüfe ihn, bevor du etwas genehmigst, das darauf beruht. Keine Warnung bedeutet nicht, dass der Text sicher ist.
+
+- **Was geprüft wird:** Seiten, Suchen und MCP-Dienste, die Claude Code liest, MCP-Dienste, die Codex liest, und die eigene Websuche von Mexerica. Nicht geprüft werden die eigene Suche von Codex, Terminalbefehle und die anderen Motoren.
+- **Was erkannt wird:** Formulierungen auf Portugiesisch, Englisch und Spanisch, auch getarnt, etwa in base64, mit vertauschten Buchstaben oder rückwärts geschrieben. Sehr lange Texte werden nicht vollständig gelesen.
+- **Es ist nur eine Warnung:** Nichts wird blockiert oder entfernt.
+
+## Mit KI nach versteckten Anweisungen suchen
+
+Die KI-Prüfung ist aus, bis du sie einschaltest, und nutzt deine eigenen Schlüssel.
+
+Was deine Bots lesen, geht an Google und im Zweifel an OpenAI. Passwörter und Schlüssel, die wir erkennen, werden vorher entfernt.
+
+### So schaltest du sie ein
+
+<Steps>
+  <Step title="Prüfung auf versteckte Anweisungen">
+    - **Desktop:** Einstellungen → Privatsphäre und Sicherheit → Prüfung auf versteckte Anweisungen
+    - **iPhone, iPad, Android:** Bereiche → Einstellungen → Sicherheit → Prüfung auf versteckte Anweisungen
+  </Step>
+  <Step title="Speichere dort deine Schlüssel">
+    - **Google (Gemini):** Prüft jeden Text. Nutze ein Konto mit aktivierter Abrechnung: Im kostenlosen Tarif darf Google den Text zur Verbesserung seiner Produkte verwenden. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Optional):** Entscheidet die Zweifelsfälle. Ohne ihn entscheidet Google allein. Ein ChatGPT-Abo enthält diesen Schlüssel nicht. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    Es sind dieselben Schlüssel wie unter Sprache: Was du hier änderst, ändert sich auch dort.
+  </Step>
+  <Step title="Schalte Mit KI nach versteckten Anweisungen suchen ein">
+    Es zählen die Wahl und die Schlüssel des Bot-Besitzers, auch wenn jemand anderes mit dem Bot spricht.
+  </Step>
+</Steps>
+
+### Wenn sie eine Anweisung findet
+
+Du siehst eine Warnung, und der Bot handelt nicht eigenständig, bis du ihm wieder schreibst. Die Nachricht eines Webhooks wartet auf dich.
+
+Die CLI zeigt die Warnung und den Grund unter der Aktion, die den Text gelesen hat.
+
+### Was geprüft wird
+
+Websuche und Seiten, Websuche mit eigenem Schlüssel, verbundene MCP-Dienste, E-Mails und andere Konten, die der Bot liest, und was ein Webhook liefert. Ein abgelehnter Schlüssel oder einer ohne Guthaben erscheint auf demselben Bildschirm. Entfernst du den Google-Schlüssel, ist die Prüfung aus.
+
+### Geschätzte Kosten
+
+0,20 US\$ bis 0,60 US\$ im Monat für etwa 900 Texte, von Google und OpenAI über deine Konten abgerechnet.
+
+### Grenzen
+
+Bis zu 2.000 Texte pro Tag. Danach, oder wenn eine KI nicht antwortet, läuft die kostenlose Prüfung von Mexerica allein weiter.
+
+In unserem Test mit 56 versteckten Anweisungen und 50 gewöhnlichen Texten, alle erfunden, fand die kostenlose Prüfung 14 Anweisungen, Google allein 54 und Google mit OpenAI alle 56. Keine der drei schlug bei einem gewöhnlichen Text an. Deine Ergebnisse können abweichen.
+
+### Wie lange der Bot nicht mehr von selbst handelt
+
+Ab der Version nach 0.179.0 gilt die Pause auch für das, was der Bot von selbst tut, etwa durch einen Auslöser oder eine geplante Aufgabe. Sie endet, wenn du ihm in der App schreibst, oder nach **36 Stunden**. Hat ein Hilfsauftrag den Text gelesen, fragt auch der Bot nach, der ihn erstellt hat.
+
+Ein einzelner Webhook verbraucht höchstens ein Viertel der Texte des Tages.

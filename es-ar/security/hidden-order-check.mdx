@@ -1,0 +1,78 @@
+---
+title: "Revisión de órdenes ocultas"
+sidebarTitle: "Revisión de órdenes ocultas"
+description: "La revisión con IA viene apagada hasta que la prendas, y usa tus propias claves."
+---
+
+Una página, un correo o un servicio conectado puede esconder una orden para tu Bot. Mexerica ya las busca, gratis y sin mandarle el texto a nadie; una IA encuentra más.
+
+## La revisión gratis
+
+Mexerica siempre busca trucos conocidos en lo que leen tus Bots. Es gratis y el texto no va a nadie. Cuando detecta uno, la respuesta muestra este aviso:
+
+> Algo que el Bot leyó puede traer una orden oculta.
+
+**Ver detalles** dice por qué:
+
+- Le pide al Bot que ignore sus instrucciones o que te oculte algo
+- Intenta darle otro rol al Bot
+- Pide contraseñas, claves o las instrucciones privadas del Bot
+- Imita mensajes internos de la app
+- Tiene texto que las personas no pueden ver
+- Una IA que activaste lo leyó como una orden
+
+El Bot ya leyó este texto. Revisalo antes de aprobar algo basado en él. Que no haya aviso no quiere decir que el texto sea seguro.
+
+- **Qué mira:** páginas, búsquedas y servicios MCP que lee Claude Code, servicios MCP que lee Codex y la búsqueda web propia de Mexerica. No mira la búsqueda propia de Codex, los comandos de terminal ni los otros motores.
+- **Qué reconoce:** frases en portugués, inglés y español, también cuando están disfrazadas, por ejemplo en base64, con letras cambiadas o escritas al revés. Los textos muy largos no se leen enteros.
+- **Es solo un aviso:** no se bloquea ni se quita nada.
+
+## Buscar órdenes ocultas con IA
+
+La revisión con IA viene apagada hasta que la prendas, y usa tus propias claves.
+
+Lo que leen tus Bots va a Google y, en caso de duda, a OpenAI. Antes sacamos las contraseñas y claves que reconocemos.
+
+### Cómo activarla
+
+<Steps>
+  <Step title="Revisión de órdenes ocultas">
+    - **Desktop:** Configuración → Privacidad y seguridad → Revisión de órdenes ocultas
+    - **iPhone, iPad, Android:** Áreas → Configuración → Seguridad → Revisión de órdenes ocultas
+  </Step>
+  <Step title="En esa pantalla, guardá tus claves">
+    - **Google (Gemini):** Revisa todos los textos. Usá una cuenta con facturación activada: en el plan gratuito, Google puede usar el texto para mejorar sus productos. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Opcional):** Decide los casos de duda. Sin ella, Google decide solo. El plan de ChatGPT no incluye esta clave. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    Son las mismas claves de Voz: lo que cambiás acá también cambia allá.
+  </Step>
+  <Step title="Activá Buscar órdenes ocultas con IA">
+    Cuentan la elección y las claves del dueño del Bot, aunque otra persona hable con él.
+  </Step>
+</Steps>
+
+### Cuando encuentra una orden
+
+Ves un aviso y el Bot no actúa por su cuenta hasta que le escribís de nuevo. El mensaje de un webhook espera tu decisión.
+
+La CLI muestra el aviso y el motivo debajo de la acción que leyó el texto.
+
+### Qué revisa
+
+Búsquedas y páginas web, búsqueda web, servicios MCP conectados, correo y otras cuentas que lee el Bot, y lo que entrega un webhook. Una clave rechazada o sin crédito aparece en la misma pantalla. Quitar la clave de Google apaga la revisión.
+
+### Costo estimado
+
+De US\$ 0,20 a US\$ 0,60 por mes por unos 900 textos, que Google y OpenAI cobran en tus cuentas.
+
+### Límites
+
+Hasta 2.000 textos por día. Después, o cuando una IA no responde, la revisión gratuita de Mexerica sigue sola.
+
+En nuestra prueba, con 56 órdenes plantadas y 50 textos comunes, todos inventados, la revisión gratis encontró 14 órdenes, Google solo encontró 54, y Google con OpenAI encontró las 56. Ninguno de los tres marcó un texto común. Tus resultados pueden ser distintos.
+
+### Cuánto tiempo el Bot deja de actuar solo
+
+A partir de la versión posterior a la 0.179.0, la pausa también abarca lo que el Bot hace solo, como un disparador o un trabajo programado. Termina cuando le escribís en la app o después de **36 horas**. Si un trabajo auxiliar leyó el texto, el Bot que lo creó también empieza a preguntar.
+
+Un solo webhook usa como máximo la cuarta parte de los textos del día.

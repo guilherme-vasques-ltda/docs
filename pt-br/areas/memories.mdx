@@ -1,40 +1,84 @@
 ---
-title: "Memórias"
-sidebarTitle: "Memórias"
+title: "Memórias e instruções"
+sidebarTitle: "Memórias e instruções"
 description: "Veja, corrija, pause e esqueça o que os Bots podem lembrar sobre você, sua equipe, seus Bots e seus canais."
 ---
 
-Em **Configurações → Memórias**, você vê o que o agente pode consultar e escolhe o que guardar. A memória ajuda os Bots a lembrarem decisões e preferências entre tarefas, mas integra o contexto enviado ao modelo — vale revisar o que fica guardado.
+Em **Configurações → Memórias e instruções**, no Desktop, você vê o que os Bots podem consultar e escolhe o que guardar. **Memórias** são o que os Bots lembram. **Instruções** são regras que eles devem seguir. A memória ajuda os Bots a lembrarem decisões e preferências entre trabalhos, mas integra o contexto enviado ao modelo — vale revisar o que fica guardado.
 
 ## Escopos
 
 | Aba | O que guarda |
 | :--- | :--- |
-| **Pessoal** | Fatos sobre você dentro da equipe selecionada. Uma nova equipe começa com um conjunto separado. |
-| **Equipe** | Fatos compartilhados e **Playbooks** da equipe. O agente deve verificar a vigência antes usar um registro. |
+| **Pessoal → Memórias** | Fatos sobre você dentro da equipe selecionada. Uma nova equipe começa com um conjunto separado. |
+| **Pessoal → Instruções pessoais** | Suas regras para os seus Bots e trabalhos nesta equipe. Se você usa **Sincronizar minha configuração**, o texto do seu `CLAUDE.md` também aparece aqui. |
+| **Pessoal → Preferências** | Pausa, origens bloqueadas, trabalhos temporários, revisões periódicas e a saúde da memória. |
+| **Equipe → Memórias** | Fatos compartilhados e **Playbooks** da equipe. O agente deve verificar a vigência antes de usar um registro. |
+| **Equipe → Instruções da equipe** | Regras para todos. Membros leem; só administradores e editores mudam. |
 | **Cadernos** | Notas dos **Bots** (do bot e do dono, privadas ao dono) e dos **canais** internos (decisões, resumos, prazos, responsáveis e pendências). |
 | **Revisões** | Sugestões da revisão periódica das memórias pessoais (começa desligada). |
 | **Métodos** | Playbooks e procedimentos que podem virar uma Skill pessoal depois de confirmados. |
-| **Preferências** | Pausa, bloqueio de fontes, tarefas temporárias e a própria revisão periódica. |
+| **Projetos** | Memórias de projeto, sincronizadas entre aparelhos. Você escolhe o texto que vai para o servidor e quem pode ler. |
 
-## Busca automática nas tarefas privadas
+Em **Pessoal → Memórias** e **Equipe → Memórias**, troque **Ativo** por **Excluídas** para achar e restaurar o que foi removido.
 
-Cada registro da memória pessoal tem um controle de **busca automática em tarefas privadas**:
+## Ensinar algo a um Bot
+
+Diga na conversa o que ele deve lembrar, por exemplo: "Lembre que eu prefiro relatórios curtos". Os Bots também guardam fatos úteis enquanto trabalham com você. Confira o resultado em **Pessoal → Memórias**.
+
+## Busca automática nos trabalhos privados
+
+Cada registro da memória pessoal tem um controle de **busca automática em trabalhos privados**:
 
 - **Somente na busca** é o padrão: o registro só é usado quando o agente o consulta.
 - **Quando for relevante** permite que o agente o traga sozinho quando a pergunta combinar com o conteúdo.
-- **Incluir no meu perfil** mantém fatos selecionados junto das tarefas privadas elegíveis.
+- **Incluir no meu perfil** mantém fatos selecionados junto dos trabalhos privados elegíveis.
 
 Ao corrigir ou remover um registro, o uso automático é desfeito; para voltar a usá-lo, você precisa escolher de novo.
 
 ## Corrigir, pausar e esquecer
 
 - Abra um fato para conferir sua origem, histórico e validade. Ao **corrigir**, o servidor guarda as versões anteriores e desliga a seleção automática daquele fato.
+- Marque um fato como **Útil** para confirmar que ele ainda vale.
 - Marque um fato como **incorreto** para tirá-lo da recuperação; uma **validade** vencida tem o mesmo efeito.
-- Em **Preferências**, **Pausar memória pessoal** interrompe a memória naquela equipe, e **tarefas temporárias** impedem que uma tarefa específica use memória.
-- **Bloquear uma fonte** exclui da busca os fatos e Playbooks com qualquer caso daquela origem. O bloqueio é individual.
-- **Esquecer** retira um item de forma reversível; em um caderno, ele vai para **Esquecidos**. **Apagar para sempre** remove o texto, as revisões e as referências derivadas.
+- Em **Preferências**, **Pausar memória pessoal** interrompe a memória naquela equipe, e **trabalhos temporários** impedem que um trabalho específico use memória.
+- **Bloquear origem**, também em **Preferências**, exclui da busca os fatos e Playbooks com qualquer caso daquela origem. O bloqueio é individual. O limite é de **100 origens bloqueadas** e **100 trabalhos temporários**.
+- **Remover** retira uma memória de forma reversível. **Esquecer para sempre** apaga a memória e o histórico e impede que o mesmo conteúdo volte sozinho.
+- Em um caderno, **Esquecer** manda o registro para **Esquecidos**. **Apagar para sempre** remove o texto, as revisões e as referências derivadas.
 - Uma informação já compartilhada com outras pessoas precisa ser corrigida ou retirada no escopo compartilhado.
+
+Uma correção pode ter até **2.000 caracteres**. O motivo de uma remoção é opcional e pode ter até **300**.
+
+## Conferir memórias antigas
+
+**Onde funciona:** Desktop, com o servidor atualizado.
+
+Nenhuma memória é apagada só por ser antiga. Mas, depois de um tempo sem confirmação, ela mostra **Conferir**, para você e os Bots verificarem antes de confiar nela:
+
+- **Fatos:** 90 dias.
+- **Arquivos:** 30 dias.
+- **Episódios:** 14 dias.
+- **Nunca pedem conferência:** preferências, regras e memórias incluídas no seu perfil.
+
+A barra em **Validade** esvazia conforme a data se aproxima. Ela mostra só o tempo, não se a memória é verdadeira.
+
+Para conferir várias de uma vez:
+
+1. Em **Pessoal → Memórias**, escolha o filtro **Precisam conferir** ou **Vencem em 15 dias**.
+2. Marque até **50** memórias.
+3. Escolha **Ainda vale**, **Definir validade** ou **Remover**.
+
+As memórias da equipe não têm esses filtros.
+
+## Por que uma memória apareceu
+
+**Onde funciona:** Desktop. O iPhone, o Android e a CLI ainda não mostram o motivo.
+
+Abaixo de uma resposta, abra **Consultou N memórias** para ver o que o Bot procurou. Cada uma pode mostrar o motivo: **palavras iguais**, **mesmo sentido**, **as duas**, **fixada no seu perfil** ou **você marcou como útil**. Clique numa memória para abrir os detalhes.
+
+## Saúde da memória
+
+Em **Pessoal → Preferências**, **Saúde da memória** mostra se a **Busca por sentido** está funcionando. Com ela, os Bots acham uma memória mesmo que você use outras palavras. Se aparecer **Preparando**, **Indisponível agora** ou **Desligada neste servidor**, eles só acham memórias com as mesmas palavras. Nada se perde. Quem cuida do servidor é quem liga a busca.
 
 ## Cadernos de canais
 
@@ -46,14 +90,16 @@ Cadernos de canais guardam decisões, resumos, prazos, responsáveis e pendênci
 
 ## Revisões e métodos
 
-- A **revisão periódica** começa desligada. Quando ligada, o servidor procura duplicatas, fatos vencidos ou em desuso, divergências e correções repetidas nas tarefas privadas e mostra as evidências em **Revisões**. Só você aplica uma correção, retira um item ou propõe um método.
-- Em **Métodos**, um Playbook ativo ou procedimento recorrente pode virar uma Skill pessoal. Copie as etapas e use o procedimento em três tarefas privadas distintas, conferindo o resultado; o servidor exige a confirmação manual em cada uma antes de aprovar a busca privada.
+- A **revisão periódica** começa desligada. Quando ligada, o servidor procura duplicatas, fatos vencidos ou em desuso, divergências e correções repetidas nos trabalhos privados e mostra as evidências em **Revisões**. Só você aplica uma correção, retira um item ou propõe um método.
+- Em **Métodos**, um Playbook ativo ou procedimento recorrente pode virar uma Skill pessoal. Copie as etapas e use o procedimento em três trabalhos privados distintos, conferindo o resultado; o servidor exige a confirmação manual em cada uma antes de aprovar a busca privada.
+- Em um trabalho privado ou na conversa privada com seu próprio Bot, ele pode perguntar **Guardar este jeito de trabalhar?** acima do campo de mensagem no app para computador. **Lembrar** só cria um candidato em **Métodos**, que ainda precisa das três confirmações e da sua aprovação; **Não** descarta. Uma oferta sem resposta vence em 14 dias. Para tirar um método guardado, use **Remover** em **Métodos**.
 - Uma Skill pessoal de método guarda só a referência à versão vigente; o texto privado não entra no pacote.
 
 ## Privacidade
 
-- A memória pessoal só vale para tarefas privadas suas abertas pelo app. Canais, tarefas compartilhadas, webhooks, automações e origens externas têm regras próprias e ficam sem ela.
+- A memória pessoal só vale para trabalhos privados seus abertos pelo app. Canais, tarefas compartilhadas, webhooks, automações e origens externas têm regras próprias e ficam sem ela.
 - Uma automação individual ativa do dono pode consultar a memória da equipe, sem acesso à memória pessoal e sem gravar aprendizados.
+- **Bot reservado:** o que ele guarda fica só com ele. Nenhum outro Bot encontra essa memória.
 - Uma lembrança nunca aprova despesas, publicações ou ações externas.
 - O esquecimento vale para novas consultas; conversas, documentos, textos já enviados ao modelo e backups anteriores têm o próprio ciclo.
 

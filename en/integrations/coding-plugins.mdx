@@ -1,0 +1,81 @@
+---
+title: "Development services"
+sidebarTitle: "Development services"
+description: "Ask a Bot to hand code jobs to Capy, Devin, Cursor, T3 Code, Paradev or Cloudroom, with your confirmation."
+---
+
+Do you already use a service that codes in the cloud? Connect it in **Plugins**, and one of your Bots can send jobs there. The Bot writes a plan, you review it, and the progress shows in the conversation.
+
+<Info>
+  The **Plugins** page is on Desktop. If the services show as unavailable, whoever runs the server needs to set up the encryption key or allow your team.
+</Info>
+
+This is different from [chatting with Capy or Devin](/en/bots/external-bots) in a conversation of their own. Here, you talk to your own Bot.
+
+## Connect a service
+
+<Steps>
+  <Step title="Open the form">
+    In the sidebar, open **Plugins** and click **Add service**.
+  </Step>
+  <Step title="Choose the service">
+    Choose Capy, Devin, Cursor, T3 Code, Paradev or Cloudroom.
+  </Step>
+  <Step title="Find the project">
+    Make up a **Project alias**, such as "Store", and fill in the service details. See the list below. Use the same alias for services that work on the same project.
+  </Step>
+  <Step title="Review each Bot's access">
+    Every Bot starts with **No access**. Choose the level for each one.
+  </Step>
+  <Step title="Connect">
+    Click **Verify and connect**. For T3 Code, click **Authorize T3 Code** and continue in the browser. Connecting does not start any work.
+  </Step>
+</Steps>
+
+### What each service asks for
+
+- **Capy:** API token and project ID or code. The Captain ID is optional.
+- **Devin:** API token, organization ID (`org-…`) and repository (`owner/repo`). The ACU limit is optional.
+- **Cursor:** API token and GitHub repository URL. The source branch is optional.
+- **T3 Code:** project ID and T3 address (`https://….t3coderelay.com/mcp`). You sign in through the browser.
+- **Paradev:** API token, project or environment ID, host ID or `cloud`, and execution provider.
+- **Cloudroom:** public `https://` address, API token and workspace. The execution provider is optional. A Cloudroom that only opens on your computer or in a VPN does not work here.
+
+## Bot access
+
+- **No access:** the Bot does not use the connection.
+- **Status only:** the Bot sees the state of the jobs sent.
+- **Send after my confirmation:** the Bot prepares the plan, and you confirm each send.
+- **Send with limits:** the Bot sends without asking, within the limits you set for steps, sends per day and credits. Shows only for Capy and Devin, when the server offers it. It covers only plans you ask for in the chat.
+- **View project progress in the service:** on Capy, the Bot also reads the other conversations of that project. It works only while nobody else is in the Bot's chats.
+
+To change this later, click **Manage** on the service.
+
+## Send a job
+
+1. In your private chat with the Bot, ask using the alias. For example: "Send Capy, in the Store project, a job to write tests for duplicate orders."
+2. The **Development plan** card appears, with the destination and the exact text. Nothing was sent yet.
+3. Change anything you like. **Split into steps** shares the work between services. If a step depends on another, choose **After step**.
+4. Turn on **Allow the Bot to read this step's result** if you want a summary from it.
+5. Click **Confirm and send**.
+
+<Warning>
+  Work in the service can use credits there. The service also cannot see changes that exist only on your computer: push the code to the repository first.
+</Warning>
+
+## Follow the work
+
+- **New instruction** continues a job. You review another card before it is sent.
+- **Interrupt** stops the current work. On Devin, **Terminate permanently** cannot be undone.
+- **Open in service** shows the full job.
+- If a send ended up uncertain, Mexerica does not try again. Check in the service and click **I checked**.
+
+For Paradev, new instructions and interruptions are done in the service itself.
+
+## Limits and safety
+
+- Up to 6 steps per plan, with up to 8,000 characters each.
+- A draft expires in 24 hours. Receipts are kept for 7 days.
+- It works only in your private chat with the Bot, never in groups, channels, automations or the CLI.
+- The key is stored encrypted on the server, and the Bot never receives it.
+- **Disconnect** deletes the key from Mexerica and cancels what was not sent. A job already accepted may continue in the service.

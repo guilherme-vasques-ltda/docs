@@ -1,0 +1,54 @@
+---
+title: "Collegare un server o VPS"
+sidebarTitle: "Collegare un server"
+description: "Tieni i tuoi Bot al lavoro su un server Linux, via SSH o con un comando."
+---
+
+Collega un server Linux perché i tuoi Bot continuino a lavorare mentre il tuo computer è spento. Può essere una VPS di qualsiasi azienda o un tuo computer.
+
+## Prima di iniziare
+
+- Il server deve avere Linux x64 o ARM64 e accesso a internet.
+- Usa Desktop. Sul telefono puoi seguire il lavoro, ma non avviare il collegamento.
+- I Bot girano con l'utente del server che ha fatto l'installazione. Possono raggiungere tutto ciò che quell'utente può raggiungere.
+
+## Collegare via SSH
+
+<Steps>
+  <Step title="Apri Aggiungi computer">
+    Vai in **Impostazioni → Computer e IA**, fai clic su **Aggiungi computer** e scegli **Il tuo computer**.
+  </Step>
+  <Step title="Inserisci il server">
+    Scrivi `user@address`, oppure il nome nella configurazione SSH di questo computer.
+  </Step>
+  <Step title="Fai clic su Connettiti">
+    Mexerica installa sul server ciò che manca e lo aggiunge all'elenco dei tuoi computer.
+  </Step>
+</Steps>
+
+L'app usa l'SSH e le chiavi già presenti su questo computer. Non vengono mai inviate a Mexerica.
+
+Se è la prima volta che raggiungi quel server, la connessione viene rifiutata. Esegui `ssh user@address` nel terminale, controlla e accetta la chiave del server, poi riprova.
+
+## Collegare con un comando
+
+Usalo se sei già dentro il server.
+
+1. In **Il tuo computer**, fai clic su **Copia** accanto al comando.
+2. Incollalo ed eseguilo sul server.
+
+<Warning>
+  Il comando funziona una sola volta e scade dopo 1 ora. Non inviarlo a nessuno: collega il server al tuo account.
+</Warning>
+
+## Dopo il collegamento
+
+- Mexerica torna da solo quando il server si riavvia.
+- Il server appartiene solo al tuo account. Per farlo usare al team, apri il suo menu **⋯** e scegli **Gestisci l'accesso...**.
+- Il server ha comunque bisogno di un'IA. Accedi con il tuo account, come mostrato in [Motori e computer](/it/bots/runtimes). L'IA di Mexerica non funziona ancora su una VPS.
+
+## Se qualcosa va storto
+
+- **Il server non riesce a raggiungere Mexerica:** la rete dell'azienda di hosting è stata rifiutata. Usa un'altra azienda o contatta l'assistenza.
+- **Comando scaduto:** copiane uno nuovo.
+- **Server Mexerica self-hosted:** quando non offre il programma di installazione, possono entrare solo i computer che hanno già la [CLI](/it/apps/cli). Seleziona la casella che dice che la CLI di Mexerica è già installata su questo computer.

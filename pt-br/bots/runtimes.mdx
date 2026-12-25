@@ -7,7 +7,9 @@ description: "Escolha onde o Bot executa (seu computador, um servidor próprio o
 No Mexerica, **computador** e **motor** são coisas diferentes:
 
 - **Computador** é a máquina onde os arquivos existem e os comandos rodam: seu Mac, Windows ou Linux, um servidor seu ou uma **Box** na nuvem.
-- **Motor** é a IA de código instalada nessa máquina (Claude Code, Codex e outras) que executa os turnos do Bot. No app, ele aparece como **Motor deste bot** e em **Motores**.
+- **Motor** é a IA de código instalada nessa máquina (Claude Code, Codex e outras) que executa os turnos do Bot. No app, ele aparece como **Motor deste bot**, **Motores** ou simplesmente **IA**.
+
+Para conectar, compartilhar e cuidar de cada máquina, veja [Computadores dos seus Bots](/pt-br/bots/computers) e [Computadores alugados](/pt-br/bots/rented-computers). Para o Bot usar o Calendário ou as Notas, veja [Apps dos dispositivos](/pt-br/apps/device-apps).
 
 ## Motores suportados
 
@@ -17,10 +19,10 @@ O Mexerica usa adaptadores que rodam com a conta ou a credencial que você já t
 | :--- | :--- |
 | **Claude Code** | Roda por um adaptador ACP usando a sua própria conta Claude. |
 | **Codex** | Roda por um adaptador ACP usando a sua própria conta ChatGPT/OpenAI. |
-| **OpenCode** | Suportado localmente ou dentro das imagens oficiais. |
-| **Grok Build** | Suportado localmente ou dentro das imagens oficiais. |
-| **Antigravity** | Suportado localmente ou dentro das imagens oficiais. |
-| **Hermes** | Disponível nas imagens oficiais do projeto. |
+| **OpenCode**, **Grok Build**, **Antigravity**, **DeepSeek Harness** e **Hermes Agent** | Rodam no seu computador ou dentro das imagens oficiais. |
+| **Pi** | Roda no seu computador. |
+| **Cursor**, **CodeBuddy** e **MiniMax Code** | Rodam no Mac e no Linux. Não estão disponíveis no Windows. |
+| **ACP personalizado** | Para quem desenvolve: conecta outro programa compatível com ACP, no Mac e no Linux. |
 
 Dentro da conversa, você escolhe o **modelo** e o **esforço** oferecidos pelo motor ativo. No **Conecte sua IA**, você conecta os provedores com chave própria; um mesmo provedor pode ter mais de um perfil numerado, e um Bot parado pode ser trocado de perfil sem perder o histórico da conversa.
 
@@ -40,11 +42,35 @@ Abaixo da lista em **Conecte sua IA**, o bloco **Modelo padrão para Bots novos*
 - Só um administrador da equipe muda; os outros membros veem o valor escolhido.
 - O padrão vale quando o Bot novo é criado nessa conexão. Depois, você troca o modelo na conversa como sempre.
 
+## Troca automática entre conexões
+
+Reordenar as conexões em **IA dos Bots** define a ordem da equipe para tentar outra conexão quando uma falha.
+
+No Desktop, um administrador também pode configurar **Modelos de IA equivalentes**: escolha um modelo por conexão (de dois a doze modelos) e salve. Quando uma conversa usa um modelo desse grupo, a troca automática só vai para outro modelo do grupo, na ordem habitual da equipe. Se nenhum estiver disponível, a conversa permanece onde está.
+
+- Escolhas manuais e conversas que usam um modelo fora do grupo não mudam.
+- A configuração começa ligada. Sem grupo ou com a troca desligada, vale a ordem habitual.
+- Só participam conexões que já aceitam troca automática.
+- Servidores antigos não mostram essa configuração. Uma contagem regressiva e o retorno automático ao primeiro modelo ainda não estão disponíveis.
+
 ## Chave colada no provedor errado
 
 Se você colar uma chave que claramente pertence a outra empresa (por exemplo, uma chave da Anthropic no campo da OpenAI), o Desktop diz de qual empresa ela parece ser e mantém **Conectar** (ou **Entrar**) desligado até você colar a chave certa ou escolher o provedor dessa empresa. A chave nunca é enviada, e o aviso nunca mostra nenhuma parte dela.
 
 Gateways como OpenRouter, **Endereço próprio** e chaves num formato que o Desktop não reconhece nunca são bloqueados. Isso vale em **Conecte sua IA** e no login com chave de API do Claude Code e do Codex.
+
+## Usar a chave de IA do seu terminal
+
+**Onde funciona:** só no Desktop (Mac, Windows e Linux), no próprio computador e com um servidor atualizado.
+
+O terminal deste computador pode já ter uma chave de IA para o **Claude Code**, o **Codex** ou o **Pi**. Se nada estiver conectado para esse programa no Mexerica, o Desktop pergunta uma vez se os seus Bots podem usar essa chave. Escolha **Usar minha chave** ou **Não usar**.
+
+- **Quando ela é usada:** só nas suas próprias mensagens e nas automações que você criou. O gasto vai para a sua conta nessa IA.
+- **Quando não é usada:** nas mensagens de colegas, mesmo num grupo com o seu Bot ou num computador que você compartilha.
+- **Onde ela fica:** só neste computador. Se você trocar a chave no terminal, a nova vale na próxima vez que o programa iniciar.
+- **O que vem primeiro:** o que você conectou no Mexerica sempre tem prioridade.
+- **Para mudar de ideia:** nas configurações deste computador, ligue ou desligue **Usar a chave de IA do seu terminal**.
+- **O que fica de fora:** acessos feitos pelo Amazon Bedrock, Google Vertex AI ou Microsoft Foundry.
 
 ## Imagens oficiais para servidor
 
@@ -63,14 +89,27 @@ Só interessa a quem monta o próprio servidor. Para usar o app, você não prec
 ## Computador local, servidor próprio e Box
 
 - **Computador local:** ideal para trabalhar nos repositórios que já estão na sua máquina. Quando o computador dorme ou desliga, o turno pausa até ele voltar.
-- **Servidor próprio:** mantém o motor disponível o tempo todo para tarefas longas, automações agendadas e acompanhamento pelo celular.
-- **Box:** é um computador Linux na nuvem, com desktop próprio, que roda os Bots e tarefas 24 horas por dia enquanto o seu notebook está fechado. Cada Box tem o seu desktop, compartilhado com quem tem acesso a ele; uma Box pausada não consome recursos da equipe.
+- **Computador que fica sempre ligado:** mantém o motor disponível o tempo todo para trabalhos longos, automações agendadas e acompanhamento pelo celular. Veja [Conectar um servidor ou VPS](/pt-br/bots/connect-server).
+- **Box:** é um computador Linux na nuvem, com desktop próprio, que roda os Bots e trabalhos 24 horas por dia enquanto o seu notebook está fechado. Cada Box tem o seu desktop, compartilhado com quem tem acesso a ele; uma Box pausada não consome recursos da equipe.
+- **Conversas paradas dormem:** depois de 30 minutos sem atividade, o programa de IA da conversa para e libera a memória do computador ou do servidor. A sua próxima mensagem acorda a conversa com o mesmo histórico; essa primeira resposta pode demorar alguns segundos a mais. Uma conversa que está respondendo, esperando uma aprovação ou trabalhando em segundo plano continua acordada, e os horários do Bot seguem funcionando. Vale para conversas de todos os apps, menos com a IA embutida no Desktop ou a que roda no próprio iPhone. Quem cuida do servidor pode desligar.
+
+## O que os Bots fazem nos seus apps (Mac e Windows)
+
+Com **Abrir e usar apps** ligado, os seus Bots abrem apps, clicam, digitam, usam atalhos, preenchem planilhas e salvam arquivos no seu computador. É preciso ter o app Desktop atualizado; um mais antigo só lê a tela.
+
+- **Ligar ou desligar:** a escolha fica nos ajustes deste computador, no Mexerica. Em uma instalação nova no seu próprio computador, ela começa ligada.
+- **Uma janela por vez:** cada ação cita uma janela. Se o app não consegue confirmar essa janela, nada é enviado.
+- **No navegador:** os Bots trocam de aba e rolam a página. Para mexer na página em si, eles usam a extensão do Mexerica para o Chrome ou o navegador da própria conversa.
+- **O que fica para você:** campos de senha, de cofre e de pagamento, os botões de compra e pagamento que o app reconhece, e os ajustes do sistema.
+- **Janela coberta em parte:** se o Bot só vê um pedaço da janela, o Mexerica confere a janela inteira antes de um clique ou de arrastar. Se ainda assim não der para conferir o destino, a ação para.
+- **Terminais e editores de código:** os Bots não digitam neles. Comandos passam só por **Usar o terminal**.
+- **Perguntar antes de cada app:** em uma instalação nova começa desligado, e os seus próprios Bots, em uma conversa em que você está, usam os apps sem um cartão para cada um. Bots de outras pessoas e automações sempre perguntam.
 
 ## Trocar de computador ou motor
 
 Você pode mover uma conversa de um computador ou motor para outro. O histórico da conversa vai junto; arquivos que estão no diretório de trabalho da máquina antiga podem ficar para trás.
 
-Quando um motor está sem cota, offline ou falha em um turno, as conversas dele podem ir para o motor alternativo escolhido nas configurações e, depois, para o reserva desse motor. O histórico sempre se move; os arquivos do diretório de trabalho ficam onde estavam.
+Quando um motor está sem cota, offline ou falha em um turno, as conversas dele podem ir para o motor escolhido em **Alternativa**, nos detalhes da IA em **Configurações → Computadores e IA**, e depois para a alternativa desse motor. O histórico sempre se move; os arquivos do diretório de trabalho ficam onde estavam.
 
 <Tip>
   Se a equipe não tiver nenhum computador conectado ao criar um Bot, o aplicativo avisa que é preciso conectar um motor online antes de começar.

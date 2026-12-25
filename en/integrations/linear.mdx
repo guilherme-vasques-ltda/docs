@@ -14,7 +14,7 @@ Mexerica connects directly to Linear. Your Bots read, create, edit and comment o
 
 The page shows the ways to connect that your server offers:
 
-- **Sign in**: you sign in with your Linear account in the browser. It is the simplest way, when your server has it turned on.
+- **Sign in with Linear**: you sign in with your Linear account in the browser. It is the simplest way, when your server has it turned on.
 - **Team workspace**: the administrator connects the company's Linear for the whole team. Members who are not administrators see "Ask the team administrator."
 - **Personal key**: works on any server, including a self-hosted one.
 
@@ -25,7 +25,7 @@ The page shows the ways to connect that your server offers:
     On the Linear page in Mexerica, click **Open Linear**. In Linear the page is under **Settings › Security & access**.
   </Step>
   <Step title="Create a key">
-    Click **New API key**, give it a name you will recognize (for example "Mexerica") and copy the key.
+    Click **New API key**, give it a name you will recognize (for example "Mexerica") and copy the key. It starts with `lin_api_`.
   </Step>
   <Step title="Paste it in Mexerica">
     Paste the key in the field and click **Connect**. Mexerica checks the key with Linear before showing the account.
@@ -38,7 +38,7 @@ The page shows the ways to connect that your server offers:
 
 ## Accounts and Bots
 
-- You can connect up to **10 accounts** by key, each with a name you choose ("Linear", "Linear 2").
+- You can connect up to **10 accounts**, each with a name you choose ("Linear", "Linear 2").
 - Each account lists your Bots in a table with four actions:
   - **Read**: search issues and see details, comments, projects and cycles.
   - **Create**: create issues, labels and project updates.
@@ -60,6 +60,21 @@ The page shows the ways to connect that your server offers:
 - Reads an issue with its description, comments, sub-issues, relations and attachments.
 - Creates issues already linked to the conversation, comments, and changes status, labels, cycle and project.
 - Links a GitHub or GitLab PR to the issue and links the issue and the conversation both ways.
+
+## Start a Job from an issue (Desktop)
+
+Open a Linear issue in Mexerica and hand the work to a Bot:
+
+1. Next to the title, click **Start job**.
+2. Write **What should the Bot do?** The Bot also gets the issue and reads the rest in Linear.
+3. Choose the **Linear account**, the **Project** and the **Bot**.
+4. Decide whether to **Move the issue when the Job starts**. It is on by default: the issue goes to the first in-progress state and is assigned to you if nobody has it.
+5. Click **Start job**.
+
+- Only you see the Job and its messages. Nothing is commented on or copied to Linear.
+- You need to be an Editor or Administrator and have your own Linear account. The team account does not work for this.
+- If the issue already has a Job of yours, you see **Open job**.
+- If the change in Linear is not confirmed, check the issue there before trying again.
 
 <Note>
   To keep your Linear light, each conversation does at most 30 Linear actions per reply, and each account 300 per hour. If Linear asks to wait, the Bot tells you and tries again later.

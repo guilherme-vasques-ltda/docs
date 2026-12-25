@@ -1,7 +1,7 @@
 ---
 title: "Canales, GitHub y Mensajería"
 sidebarTitle: "Canales y GitHub"
-description: "Conectá GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Reuniones, Grok Bot y menciones en X a tus Bots."
+description: "Conectá GitHub, Slack, Discord, Lark, WhatsApp, reuniones, Bots externos y menciones en X a tus Bots."
 ---
 
 Además de [Mexerica Plugins](/es-ar/integrations/mexerica-plugins) y servidores MCP propios, Mexerica conecta tus Bots con flujos de código y los canales de mensajes que tu equipo ya usa.
@@ -14,26 +14,100 @@ Con la **Mexerica GitHub App** instalada por un administrador del equipo, los Bo
 - abrir y actualizar pull requests, responder comentarios y seguir checks;
 - ver diffs y mergear PRs en Desktop usando tu sesión local `gh auth login`.
 
+### Más de una cuenta de GitHub
+
+Con dos o más cuentas personales conectadas, decile a Mexerica cuál usar en cada lugar:
+
+1. Abrí **Conectores → GitHub** y andá a **Qué cuenta usar**.
+2. Dejá activado **Elegí la cuenta por dueño o repositorio**.
+3. En **Cuenta predeterminada**, elegí una cuenta o **Preguntar cada vez**.
+4. En **Excepciones**, hacé clic en **Agregar excepción**. Elegí **Propietario** o **Repositorio**, escribí el nombre y elegí la **Cuenta a usar**.
+5. Hacé clic en **Guardar reglas**.
+
+El Bot mira primero el repositorio, después el dueño y por último la cuenta predeterminada.
+
 ## Canales internos y mensajería externa
 
 - **Canales internos del equipo:** salas dentro de Mexerica con colegas y varios Bots, historial compartido, adjuntos, menciones en la Bandeja y acceso por rol (**Administrador**, **Editor**, **Lector**).
-- **Slack, Discord, Telegram y Lark (Feishu):** conectá en **Conectores** (Comunicación) y habilitá Bot por Bot.
+- **Slack, Discord y Lark (Feishu):** hablá con los Bots en los canales que tu equipo ya usa. Mirá abajo cómo conectarlos.
 - **WhatsApp por Bot:** vinculá un número dedicado a un Bot con aprobación antes de enviar y límites de ritmo — mirá [WhatsApp](/es-ar/integrations/whatsapp).
 - **Reuniones (Recall.ai):** mandá un Bot a transcribir y resumir videollamadas — mirá [Reuniones](/es-ar/integrations/meetings).
 
+## Slack
+
+Un administrador conecta Slack una vez para el equipo. Si Slack no aparece en **Conectores**, el servidor no está configurado para eso.
+
+1. En **Conectores → Slack**, hacé clic en **Instalar app de Slack** y aprobala en el navegador.
+2. El bot le manda un mensaje directo a quien lo instaló, para elegir los canales. También podés usar **Vincular por ID**, con el ID del espacio de trabajo y el del canal.
+3. Elegí el Bot que atiende cada canal.
+
+- Cada canal tiene **un Bot**. Lee todos los mensajes del canal y responde cuando tiene sentido.
+- Escribí `/mexerica pickup` para continuar en Slack una conversación reciente de Mexerica.
+
+<Warning>
+  Todos los del canal ven las respuestas del Bot. Elegí un Bot que solo tenga acceso a lo que esas personas pueden ver.
+</Warning>
+
+## Discord
+
+Si Discord no aparece en **Conectores**, el servidor no está configurado para eso.
+
+1. Un administrador abre **Conectores → Discord**, instala el bot y elige el servidor de Discord.
+2. Cada persona vincula su propia cuenta en **Vincular cuenta de Discord**, así los pedidos usan los permisos de esa persona.
+3. En el canal, escribí `/mexerica enable`.
+4. Mencioná al bot para empezar una conversación.
+
+Para dejar de usarlo en un canal, escribí `/mexerica disable`.
+
+## Lark (Feishu)
+
+En Lark, el equipo usa su propia app. Un administrador abre **Conectores → Lark (Feishu)** y sigue el asistente:
+
+1. Elegí Lark o Feishu y creá una app personalizada en su sitio.
+2. Pegá el **App ID** (empieza con `cli_`) y el **App Secret**.
+3. Copiá en la app los permisos que se muestran.
+4. Completá la **Encrypt Key**, que es obligatoria, y registrá la dirección de eventos.
+5. Publicá una versión de la app.
+6. Agregá el bot a un grupo y mencionalo con `@`.
+
+Cada persona vincula su propia cuenta mandándole al bot un código de vinculación en un mensaje directo.
+
+<Note>
+  **Telegram** no funciona como canal para hablar con los Bots. Solo aparece como servicio en [Mexerica Plugins](/es-ar/integrations/mexerica-plugins), cuando el servidor lo ofrece.
+</Note>
+
 ## Grok Bot
 
-Conectá tu **Grok Bot** original a una conversación de Mexerica. Sigue corriendo en Grok, con sus propias herramientas y cuenta; Mexerica solo lleva el chat hasta allá. Disponible en Desktop.
+Grok Bot sigue corriendo en Grok, y Mexerica lleva la conversación hasta él. Los pasos, los avisos automáticos y los límites están en [Bots externos](/es-ar/bots/external-bots#grok-bot).
 
-1. En **+** (nuevo chat), elegí **Conectar Bot externo**. La conversación abre en la página **Conexión con Grok**, con los pasos.
-2. Hacé clic en **Abrir Grok** y andá a **Connect apps → Add a custom connector**.
-3. Elegí **Remote HTTPS** y pegá la dirección (botón **Copiar dirección**).
-4. En **Headers**, escribí `Authorization` como nombre y pegá el valor mostrado. Se muestra solo al conectar: pegalo únicamente en Grok, nunca en un chat. Para otro nuevo, desconectá y volvé a conectar.
-5. Guardá. Mandá tu mensaje en Mexerica y después decile a Grok: **"check my messages on Mexerica"** (botón **Copiar frase**).
+## Dots (ChatGPT)
 
-La respuesta vuelve al mismo chat con el nombre de la conexión. Cada mensaje espera hasta 30 minutos a Grok y la conexión dura 24 horas; luego conectá de nuevo.
+Conectá tu Bot **Dots** de ChatGPT a una conversación de Mexerica. Dots sigue corriendo en ChatGPT, con sus propias herramientas y cuenta; Mexerica solo lleva la conversación hasta él. Disponible en Desktop, cuando tu servidor lo ofrece.
 
-Arriba del chat y en la página se ve el estado: **Todavía no conectado en Grok**, **Conectado — esperando que Grok busque tu mensaje**, **Último contacto de Grok** o **Conexión vencida — conectá de nuevo**. Al desconectar, quitá el conector también en Grok.
+Dots pasa en horarios fijos: por defecto cada hora, de 9:00 a 17:00 (hora de Brasilia), todos los días. Un mensaje enviado fuera de esos horarios se responde en la siguiente pasada.
+
+1. En **+** (nuevo chat), elegí **Conectar Dots (ChatGPT)**. La conversación abre en la página **Conexión con Dots**, con los pasos.
+2. En una computadora, abrí **Plugins** en la app de ChatGPT o en chatgpt.com/plugins, elegí **+** y después **Add custom MCP server**. La app de ChatGPT del celular no puede agregar plugins.
+3. En **Name**, pegá el nombre de la página (botón **Copiar nombre**).
+4. En **Server URL**, pegá la dirección privada (botón **Copiar dirección**).
+5. En **Authentication**, elegí **No authentication**: la propia dirección es la protección. Aceptá el aviso de seguridad y elegí **Create as a plugin** (y **Install plugin**, si aparece).
+6. Hacé clic en **Copiar mensaje para Dots** y pegalo en tu chat con Dots. Dots pasa una vez en el momento y después en los horarios fijos.
+
+Si Dots no encuentra el plugin, abrí el perfil de Dots en ChatGPT, andá a **Customize › Plugins** y activá el plugin.
+
+<Warning>
+La dirección privada funciona como una contraseña: quien la tenga puede leer y responder los mensajes de esa conversación en lugar de Dots. Pegala solo en ChatGPT, nunca en un mensaje, un mail o una captura de pantalla. Se muestra solo justo después de conectar.
+</Warning>
+
+**Horarios de paso:** en la página de Dots, **Horarios de paso** te deja elegir la primera y la última hora y la zona horaria. Hacé clic en **Guardar horarios**, después copiá el mensaje otra vez y pegalo en tu chat con Dots, porque Dots guarda su propia agenda.
+
+**Nueva dirección:** si perdiste la dirección o creés que alguien la vio, hacé clic en **Generar nueva dirección**. La dirección vieja deja de funcionar al instante, y Dots solo vuelve a responder cuando la reemplaces en ChatGPT.
+
+Arriba de la conversación y en la página, el estado se ve en palabras: **Falta conectar en ChatGPT**, **Esperando que Dots pase**, **Dots pasó por última vez hace 5 min** o **Dots no pasó a las 14:00**. En ese último caso, abrí tu chat con Dots en ChatGPT y pedile que pase por Mexerica ahora; si sigue sin pasar, pegá el mensaje otra vez. Al desconectar, quitá también el plugin en ChatGPT.
+
+## Muse
+
+Muse sigue corriendo en su propia app y pasa cada tanto a responder. Mirá cómo conectarlo en [Bots externos](/es-ar/bots/external-bots#muse).
 
 ## Menciones en X vía extensión de Chrome
 

@@ -1,0 +1,105 @@
+---
+title: "Workflows"
+sidebarTitle: "Workflows"
+description: "Set up a short sequence of steps in a project: a Bot works, a person approves, and the result is posted in the conversation."
+---
+
+A **workflow** is a short sequence of steps inside a project. A Bot does the work, and a person approves when needed. Use one when the same process repeats, such as fixing a problem, asking for approval and announcing that it is done.
+
+**Where it works:** Desktop (Mac, Windows and Linux), with an updated server. It is on by default, but the server administrator can turn it off. iPhone and Android do not have the workflows page.
+
+## Create a workflow
+
+First, open at least one conversation with a Bot of yours in that project. The workflow uses that conversation.
+
+1. Open the project and click **Workflows**. The button only appears when the server offers the feature.
+2. Click **New workflow**.
+3. Choose a **Template**. Its steps appear right below.
+4. Check the **Workflow name**.
+5. In **Bot conversation**, choose the Bot that will do the work.
+6. In **Maximum runs at once (1 to 10)**, choose the limit. The default is 2.
+7. Click **Create workflow**.
+
+Every workflow starts from a template. You cannot build your own steps or edit the steps in the app yet.
+
+## The templates
+
+- **Triage, fix and approve a PR:** the Bot reads the issue or pull request, makes the fix, waits for a person to approve and posts the result in the conversation.
+- **Triage an incident:** the Bot reads the incident, waits for approval and posts an update in the conversation.
+- **Review and publish:** the Bot reviews the changes, waits for approval and posts that they are ready to publish. The workflow does not publish anything by itself.
+- **Stopped automation:** the Bot finds out why an automation of yours stopped. See [Repair a stopped automation](#repair-a-stopped-automation).
+
+## Start and follow a run
+
+1. On the workflow's card, check that it is **On**.
+2. Click **Start run**.
+3. Follow the steps right there. **Last output** shows what the Bot last reported.
+
+You can also ask the Bot to start the workflow. It can only do that from the workflow's own conversation, and only if the workflow is on.
+
+- **Pause** and **Resume:** resuming starts the current step again. The Bot is called again, and what it says about the earlier call does not count.
+- **Cancel:** the next steps do not start. A Bot that is already working may still finish its step. To stop the Bot, use **Stop** in its conversation.
+- **Remove the workflow:** open the card's menu and choose **Remove**. This cannot be undone. If it has open runs, finish or cancel them first.
+
+After you cancel, the step the run was on shows what happened: **Did not start**, **May still finish**, **Finished after the cancel** or **No answer**.
+
+## Approve a step
+
+When a run reaches an approval, it shows **Waiting for your approval** and waits. It costs nothing while it waits.
+
+- **Approve:** the next step starts.
+- **Ask for changes:** refuses the step and ends the run as **Failed**. The Bot does not start over by itself. Tell it what to change in the conversation and start another run.
+
+The approval also appears in your **Inbox**, under **Needs a look**, with **Approve** and **Open workflow**. **Dismiss** only removes the notice from this device.
+
+## When a step fails
+
+When a Bot cannot finish a step, the run shows **A step failed** and waits for a person. What is already done is kept. It shows the reason and what the Bot said, and you choose how to go on:
+
+- **Try again:** the same Bot starts the step over. You can write guidance of up to **500 characters**, such as doing only the first part. The field appears only if you can write to that Bot. If the step sends or publishes something, check first whether it already went out.
+- **Hand to another Bot:** another of your Bots does only this step.
+- **I checked it, go on:** the step counts as done and the next one starts.
+- **Skip this step:** the next step is told that this one has no result.
+- **Cancel run:** ends the run.
+
+A Bot never makes this choice. The run waits until someone answers.
+
+### Hand to another Bot
+
+- **Which Bot:** only a conversation of yours with a Bot, in the same project. The next steps go back to the Bot of the workflow.
+- **What it gets:** the instructions of the step, which you see before confirming, what the run started with, the last result and your guidance. It does not read the other conversation.
+- **Who reads it:** everyone who sees the project reads what the Bot reports. Only you see which conversation has the step.
+- **If someone else wrote the workflow:** your Bot cannot use your Chrome in this step.
+- **If you lose access to the project:** your Bot is not called, the step fails, and someone else chooses how to go on.
+
+## Repair a stopped automation
+
+An automation turns itself off after failing 5 times in a row. The **Stopped automation** template helps you turn back on an automation of yours in that project.
+
+1. Create the workflow with the **Stopped automation** template, in a conversation only you can read.
+2. Click **Start run** and choose the automation.
+3. The Bot reads its settings and latest runs and reports the likely cause. It changes nothing.
+4. The run waits for you and shows how the automation is now and how it will be.
+5. Choose **Turn on** or **Leave off**.
+
+- **On does not mean fixed:** the run waits up to **30 days** for the automation's next run. Only a run that goes to the end shows **Fixed**.
+- **If it fails again:** choose **Turn off again** or **Leave on**. Turning it off does not take back what it already sent or changed.
+- **If it does not run in that time:** the result is **Not proved**, and the automation stays on.
+- **Who can do it:** only the person who created the workflow, and only for their own automations. Other people in the project see the progress, without the automation's name or details.
+- **If the conversation is shared while the run waits:** the run is paused and says so.
+- The server administrator can turn repairs off. The template then does not appear.
+
+## Who can do what
+
+- **See workflows and runs:** anyone who sees the project.
+- **Create, turn on, turn off or remove:** anyone who can edit the project.
+- **Start, pause, resume, approve, cancel or choose after a failure:** anyone who sees the project, except people with view-only access.
+
+A workflow calls the Bot of the person who created it. If that person loses access to the project, or takes the Bot conversation out of it, an open run stops at its next Bot step and someone else can hand it to a Bot of their own. A new run does not start: create another workflow. Deleting the project cancels its open runs.
+
+## Limits
+
+- Up to **10 runs at once** per team.
+- Up to **20 open runs** per workflow, counting the ones that wait for you.
+- Ended runs stay in the list for **7 days**.
+- **After reading a plugin:** if you asked the Bot, in the same conversation, to read data through Mexerica Plugins and have not written to it since, its next steps can only read, and the run does not show its summary. This protects your data, because other people in the project read the run. Write to the Bot to go back to normal.

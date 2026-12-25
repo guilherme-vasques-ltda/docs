@@ -1,0 +1,105 @@
+---
+title: "Fluxos de trabalho"
+sidebarTitle: "Fluxos de trabalho"
+description: "Monte uma sequência curta de etapas num projeto: um Bot trabalha, uma pessoa aprova e o resultado sai publicado na conversa."
+---
+
+Um **fluxo de trabalho** é uma sequência curta de etapas dentro de um projeto. Um Bot faz o trabalho, e uma pessoa aprova quando precisa. Use quando o mesmo processo se repete, como corrigir um problema, pedir aprovação e avisar que ficou pronto.
+
+**Onde funciona:** Desktop (Mac, Windows e Linux), com o servidor atualizado. Vem ligado, mas o administrador do servidor pode desligar. No iPhone e no Android não há a página de fluxos.
+
+## Criar um fluxo
+
+Antes, abra pelo menos uma conversa com um Bot seu nesse projeto. O fluxo usa essa conversa.
+
+1. Abra o projeto e clique em **Fluxos de trabalho**. O botão só aparece quando o servidor oferece o recurso.
+2. Clique em **Novo fluxo de trabalho**.
+3. Escolha um **Modelo**. As etapas aparecem logo abaixo.
+4. Confira o **Nome do fluxo de trabalho**.
+5. Em **Conversa com Bot**, escolha o Bot que vai trabalhar.
+6. Em **Máximo de execuções ao mesmo tempo (1 a 10)**, escolha o limite. O padrão é 2.
+7. Clique em **Criar fluxo de trabalho**.
+
+Todo fluxo começa de um modelo. Ainda não dá para montar etapas livres nem editar as etapas no app.
+
+## Os modelos
+
+- **Triar, corrigir e aprovar um PR:** o Bot lê o problema ou o pull request, faz a correção, espera uma pessoa aprovar e publica o resultado na conversa.
+- **Triar um incidente:** o Bot lê o incidente, espera a aprovação e publica uma atualização na conversa.
+- **Revisar e publicar:** o Bot revisa as mudanças, espera a aprovação e avisa na conversa que estão prontas para publicar. O fluxo não publica nada sozinho.
+- **Automação parada:** o Bot descobre por que uma automação sua parou. Veja [Consertar uma automação parada](#consertar-uma-automação-parada).
+
+## Iniciar e acompanhar
+
+1. No cartão do fluxo, confira se ele está **Ativado**.
+2. Clique em **Iniciar execução**.
+3. Acompanhe as etapas ali mesmo. **Última saída** mostra o que o Bot informou por último.
+
+Você também pode pedir ao Bot para iniciar o fluxo. Ele só consegue na conversa do próprio fluxo, e só se o fluxo estiver ativado.
+
+- **Pausar** e **Retomar:** retomar recomeça a etapa atual. O Bot é chamado de novo, e o que ele disser sobre a chamada anterior não conta.
+- **Cancelar:** as próximas etapas não começam. Um Bot que já está trabalhando ainda pode terminar a etapa dele. Para parar o Bot, use **Parar** na conversa dele.
+- **Remover o fluxo:** abra o menu do cartão e escolha **Remover**. Não dá para desfazer. Se houver execuções abertas, finalize ou cancele antes.
+
+Depois de cancelar, a etapa em que a execução estava mostra o que aconteceu: **Não iniciou**, **Ainda pode terminar**, **Terminou depois do cancelamento** ou **Sem resposta**.
+
+## Aprovar uma etapa
+
+Quando a execução chega a uma aprovação, ela mostra **Aguardando sua aprovação** e espera. Enquanto espera, não gasta nada.
+
+- **Aprovar:** a próxima etapa começa.
+- **Pedir alterações:** recusa a etapa e encerra a execução como **Falhou**. O Bot não recomeça sozinho. Diga a ele o que mudar na conversa e inicie outra execução.
+
+A aprovação também aparece na **Caixa de entrada**, em **Precisa de atenção**, com **Aprovar** e **Abrir fluxo de trabalho**. **Dispensar** só tira o aviso deste aparelho.
+
+## Quando uma etapa falha
+
+Quando um Bot não consegue terminar uma etapa, a execução mostra **Uma etapa falhou** e espera por uma pessoa. O que já ficou pronto é guardado. Ela mostra o motivo e o que o Bot disse, e você escolhe como continuar:
+
+- **Tentar de novo:** o mesmo Bot recomeça a etapa. Você pode escrever uma orientação de até **500 caracteres**, como fazer só a primeira parte. O campo só aparece se você pode escrever para esse Bot. Se a etapa envia ou publica algo, confira antes se já saiu.
+- **Passar para outro Bot:** outro Bot seu faz só esta etapa.
+- **Eu conferi, pode seguir:** a etapa conta como feita e a próxima começa.
+- **Pular esta etapa:** a próxima etapa é avisada de que esta não tem resultado.
+- **Cancelar execução:** encerra a execução.
+
+Um Bot nunca faz essa escolha. A execução espera até alguém responder.
+
+### Passar para outro Bot
+
+- **Qual Bot:** só uma conversa sua com um Bot, no mesmo projeto. As próximas etapas voltam para o Bot do fluxo.
+- **O que ele recebe:** as instruções da etapa, que você vê antes de confirmar, o que foi informado no início, o último resultado e a sua orientação. Ele não lê a outra conversa.
+- **Quem lê:** todos que veem o projeto leem o que o Bot responder. Só você vê em qual conversa a etapa está.
+- **Se outra pessoa escreveu o fluxo:** seu Bot não pode usar o seu Chrome nesta etapa.
+- **Se você perder o acesso ao projeto:** seu Bot não é chamado, a etapa falha e outra pessoa escolhe como continuar.
+
+## Consertar uma automação parada
+
+Uma automação se desliga depois de falhar 5 vezes seguidas. O modelo **Automação parada** ajuda a religar uma automação sua desse projeto.
+
+1. Crie o fluxo com o modelo **Automação parada**, numa conversa que só você possa ler.
+2. Clique em **Iniciar execução** e escolha a automação.
+3. O Bot lê a configuração e as últimas execuções e diz a causa provável. Ele não muda nada.
+4. A execução espera você e mostra como a automação está e como vai ficar.
+5. Escolha **Ligar** ou **Deixar desligada**.
+
+- **Ligada não quer dizer consertada:** a execução espera até **30 dias** pela próxima vez que a automação rodar. Só uma execução que chega ao fim mostra **Consertada**.
+- **Se falhar de novo:** escolha **Desligar de novo** ou **Deixar ligada**. Desligar não desfaz o que ela já enviou ou mudou.
+- **Se ela não rodar nesse prazo:** o resultado é **Sem prova**, e a automação continua ligada.
+- **Quem pode:** só quem criou o fluxo, e só nas próprias automações. As outras pessoas do projeto veem o andamento, sem o nome nem os detalhes da automação.
+- **Se a conversa for compartilhada durante a espera:** a execução é pausada e avisa.
+- O administrador do servidor pode desligar os consertos. Nesse caso, o modelo não aparece.
+
+## Quem pode fazer o quê
+
+- **Ver fluxos e execuções:** quem vê o projeto.
+- **Criar, ativar, desativar ou remover:** quem pode editar o projeto.
+- **Iniciar, pausar, retomar, aprovar, cancelar ou escolher depois de uma falha:** quem vê o projeto, menos quem só pode visualizar.
+
+O fluxo chama o Bot de quem o criou. Se essa pessoa perde o acesso ao projeto, ou tira a conversa do Bot dele, uma execução aberta para na próxima etapa de Bot e outra pessoa pode passá-la para um Bot dela. Uma execução nova não começa: crie outro fluxo. Excluir o projeto cancela as execuções abertas.
+
+## Limites
+
+- Até **10 execuções ao mesmo tempo** por equipe.
+- Até **20 execuções abertas** por fluxo, contando as que esperam por você.
+- As execuções encerradas ficam na lista por **7 dias**.
+- **Depois de ler um plugin:** se você pediu ao Bot, na mesma conversa, para ler dados pelos Plugins Mexerica e ainda não escreveu para ele de novo, as próximas etapas dele só podem ler, e a execução não mostra o resumo. Isso protege os seus dados, porque outras pessoas do projeto leem a execução. Escreva para o Bot para voltar ao normal.

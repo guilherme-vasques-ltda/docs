@@ -1,0 +1,84 @@
+---
+title: "Servidores MCP"
+sidebarTitle: "Servidores MCP"
+description: "Ligue uma ferramenta interna ou um serviço fora do catálogo aos seus Bots com um servidor MCP remoto."
+---
+
+O **MCP** (Model Context Protocol) é uma norma que deixa uma IA usar ferramentas de outro sistema. Adicione um servidor MCP quando a sua equipa usa uma ferramenta interna ou um serviço que não está na [lista de conectores](/pt-pt/integrations/connector-catalog).
+
+<Info>
+  Um servidor MCP pertence à equipa, e só um **Administrador** o adiciona, altera ou remove. Faz-se na Área de trabalho. O servidor tem de ser remoto e ter um endereço HTTPS público.
+</Info>
+
+## Adicionar um servidor
+
+<Steps>
+  <Step title="Abra o formulário">
+    Em **Conectores**, vá a **Can't find it?** no fim da lista e clique em **Adicione um servidor MCP próprio**.
+  </Step>
+  <Step title="Dê-lhe um nome">
+    Começa com uma letra ou um número. Use apenas letras sem acentos, números, `-` e `_`, até 64 caracteres. Exemplo: `internal-stock`.
+  </Step>
+  <Step title="Cole o URL">
+    Use o endereço HTTPS do servidor MCP, não a página de início de sessão. O URL não pode conter nome de utilizador, palavra-passe, `?` nem `#`.
+  </Step>
+  <Step title="Adicione a credencial">
+    Em **Extra information (headers)**, clique em **Adicionar cabeçalho**. O mais comum é `Authorization` com o valor `Bearer` e a sua chave. Os valores ficam cifrados e nunca mais são mostrados.
+  </Step>
+  <Step title="Teste e guarde">
+    Clique em **Testar ligação** para ver as ferramentas que o servidor oferece. Depois clique em **Guardar**.
+  </Step>
+  <Step title="Autorize os Bots">
+    Escolha que Bots o podem usar e o que cada um pode fazer. Veja [Permissões dos Bots](/pt-pt/integrations/bot-permissions).
+  </Step>
+</Steps>
+
+## Limites
+
+- Até 20 servidores por equipa e 10 cabeçalhos em cada um.
+- Só servidores remotos **Streamable HTTP**. Um comando que corre no seu computador não pode ser adicionado aqui.
+- Guardar não inicia sessão com OAuth. Se o serviço só aceitar OAuth, procure-o no catálogo.
+- Endereços de redes internas e redirecionamentos são recusados.
+- Quando muda o URL, os cabeçalhos guardados são apagados. Introduz-los outra vez.
+
+<Note>
+  Os servidores MCP que configurar no próprio Claude Code ou Codex ficam no seu computador. Não aparecem em **Conectores**.
+</Note>
+
+## Quando um servidor lhe pergunta alguma coisa (Área de trabalho)
+
+Enquanto conversas com um Bot, um servidor MCP que ele use pode fazer uma pausa e pedir-lhe informação. Aparece um cartão por cima da caixa de mensagem com o nome do servidor, uma nota de que o pedido vem de um servidor externo e a pergunta. Há dois tipos de cartão:
+
+- **Formulário curto:** até 20 campos (texto, número, data, uma escolha ou algumas caixas de verificação). Os campos obrigatórios têm um `*`. Clique em **Submit** para responder ou em **Recusar**.
+- **Ligação externa:** clique em **Open HTTPS link & continue** ou **Recusar**. A ligação só abre no navegador quando clica, e tem de ser um endereço `https://` na internet pública.
+
+Convém saber:
+
+- Os formulários nunca pedem palavras-passe, chaves, códigos nem números de cartão. Um servidor que tente é recusado.
+- Se houver vários pedidos à espera, o cartão mostra quantos mais há.
+- A resposta do Bot espera por si enquanto o cartão está aberto. Um pedido sem resposta durante 5 minutos é descartado, e parar a resposta cancela-o.
+- Estes cartões só aparecem em conversas em que é você a escrever, nunca em automações nem canais. Só você lhes pode responder.
+
+## Aviso de descrição estranha (Área de trabalho)
+
+A descrição de uma ferramenta é escrita por quem fez o servidor, e pode tentar dar ordens escondidas ao Bot. Quando a Mexerica desconfia, o pedido de aprovação mostra um aviso.
+
+1. Clique em **Ver a descrição da ferramenta** e leia-a.
+2. Escolha **Aprovar uma vez** ou **Negar**.
+
+O aviso é apenas um indício: não haver aviso não prova que a ferramenta é segura. Funciona com o Claude Code e o Codex e reconhece texto em português, inglês e espanhol.
+
+## Prompts MCP no menu `/` (Área de trabalho)
+
+Os prompts oferecidos pelos servidores MCP que um Bot pode usar aparecem no menu `/` da caixa de mensagem, com a etiqueta **MCP** e o nome do servidor.
+
+1. Escreva `/` na caixa de mensagem e escolha um prompt com a etiqueta **MCP**.
+2. Preencha os campos na janela que se abre. Os obrigatórios têm um `*`, e cada um aceita até 2000 caracteres.
+3. Clique em **Pré-visualização** para ver o texto completo que o servidor devolve.
+4. Clique em **Insert into message** para pores esse texto na caixa de mensagem. Não é enviado, por isso pode editá-lo primeiro.
+
+As imagens e outras partes que não são texto ficam de fora. Os prompts muito longos são cortados aos 20 000 caracteres, e a janela avisa-o.
+
+## No sentido contrário
+
+Para deixar outra app de IA usar a Mexerica através de MCP, veja [API e MCP](/en/developers/api-and-mcp).

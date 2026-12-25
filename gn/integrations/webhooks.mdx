@@ -1,0 +1,205 @@
+---
+title: "Webhooks"
+sidebarTitle: "Webhooks"
+description: "Emombe'u ne sistema-pe peteĩ Bot ombohovái, ndoikói térã oikotevẽ jave nde rehe, ha emombáy peteĩ Bot ambue servicio ohenói jave."
+---
+
+Peteĩ webhook ha'e aviso automático mokõi sistema apytépe, oñemondóva HTTPS ñehenói ramo. Mexerica-pe oiko mokõi gotyo:
+
+- **Osẽva (outbound):** Mexerica omombe'u ne sistema-pe oiko jave peteĩ mba'e peteĩ ñemongetápe. Peteĩ equipo administrador omohenda.
+- **Oikéva (trigger):** ambue servicio ohenói peteĩ Mexerica dirección ha omombáy peteĩ Bot. Ejerure Bot-pe ojapo.
+
+## Webhook osẽva
+
+Eipuru resegi hag̃ua peteĩ proceso Mexerica okápe rehecha'ỹre jey jey opápa Bot. Ejemplo: eñongatu mbohovái ne sistema tee-pe, térã emomarandu oĩva turno-pe peteĩ trabajo ndoikói jave.
+
+<Info>
+  **Equipo administrador** añónte ojapo ha omoambue webhook. Pantalla oĩ Desktop aplicación-pe.
+</Info>
+
+### Ejapo peteĩ webhook
+
+<Steps>
+  <Step title="Eipe'a pantalla">
+    Tereho **Ñemboheko → Conexión → Umi gancho web rehegua** ha ejopy **Add webhook**.
+  </Step>
+  <Step title="Emyanyhẽ téra ha URL">
+    URL oñepyrũva'erã `https://`-gui ha oĩva'erã internet pública-pe. Red interna dirección oñemboyke.
+  </Step>
+  <Step title="Eiporavo alcance">
+    **Session-bound (default)** térã **Team-wide**. Ehecha iñambueha iguýpe.
+  </Step>
+  <Step title="Emarká evento">
+    Eiporavo peteĩ jepe. **Reply finished** marcado oĩma.
+  </Step>
+  <Step title="Embojoapy header reikotevẽramo">
+    **Extra information (headers)** guýpe, ejopy **Oñemoĩve iñakãrapu’ãva**. Eipuru, ejemplo, remondo hag̃ua `Authorization` ne sistema-pe. Valor oñeñongatu oñemboty porãva ha ndojehechavéima.
+  </Step>
+  <Step title="Eñongatu secreto">
+    Ekopia **Webhook signing secret**. Oñepyrũ `whsec_`-gui ha ojehechauka peteĩ jey añónte.
+  </Step>
+  <Step title="Eproba">
+    Tarjeta-pe, ejopy **Send test**. Ne dirección ohupyty peteĩ evento `webhook.test`.
+  </Step>
+</Steps>
+
+### Alcance
+
+- **Session-bound (default):** ojapyhy ñemongeta pyahu añónte oñepyrũva Mexerica API rupive `nuphos_ask` ha ko webhook `webhook_id` ndive. Upe ñemongeta trabajo oipe'áva avei oike. Ehecha [API ha MCP](/en/developers/api-and-mcp).
+- **Team-wide:** ojapyhy opa ñemongeta ocompartíva equipo ndive. Ñemongeta privado ha ñemongeta Bot ndive ndoikéi.
+
+### Evento-kuéra
+
+- **Reply finished** (`session.turn.completed`): ñemongeta ombohovái pama.
+- **Reply failed** (`session.turn.failed`): mbohovái opa jejavy reheve.
+- **Input needed** (`session.input_required`): ñemongeta oha'arõ mbohovái, aprobación térã jeike.
+- **Job reported** (`task.reported`): peteĩ ñemongeta omombe'u resultado térã bloqueo.
+
+### Mba'épa ohupyty ne dirección
+
+Cada aviso ha'e `POST` JSON cuerpo reheve:
+
+```json
+{
+  "id": "…",
+  "type": "session.turn.completed",
+  "created_at": "…",
+  "team_id": "…",
+  "data": {
+    "next": {
+      "check": { "tool": "nuphos_check", "session_id": "…" },
+      "reply": { "tool": "nuphos_ask", "session_id": "…" }
+    }
+  }
+}
+```
+
+`data` ogueroguerahá avei evento detalle. `next` ohechauka mba'éichapa remoñe'ẽta ñemongeta ha rembohováita API rupive. Aprobación pedido og̃uahẽ acción detalle completo'ỹre.
+
+Header oñemondóva:
+
+- `X-Mexerica-Signature-256`: firma.
+- `X-Mexerica-Event`: evento tipo.
+- `X-Mexerica-Delivery` ha `webhook-id`: oikuaauka envío.
+- `webhook-timestamp`: araka'épa oñemondo.
+
+### Ehecha firma
+
+Firma ohechauka aviso ouha Mexerica-gui ha noñemoambuéi. Formato ha'e:
+
+```text
+X-Mexerica-Signature-256: t=<seconds>,v1=<signature>
+```
+
+1. Emoñe'ẽ cuerpo **crudo**, JSON parsea mboyve.
+2. Embojoaju `t`, peteĩ punto ha cuerpo crudo.
+3. Ecalcula HMAC-SHA256 hexadecimal-pe, secreto completo ndive (`whsec_` reheve).
+4. Ombojoja cada `v1` ndive. Mokõi og̃uahẽ secreto oñemoambue aja.
+5. Emboyke aviso 5 aravo'i ári ymaguare.
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+export function isFromMexerica(rawBody, header, secret) {
+  const parts = header.split(',').map((part) => part.trim().split('='))
+  const t = parts.find(([key]) => key === 't')?.[1]
+  if (!t || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false
+
+  const expected = createHmac('sha256', secret).update(`${t}.${rawBody}`).digest()
+
+  return parts
+    .filter(([key]) => key === 'v1')
+    .some(([, hex]) => {
+      const received = Buffer.from(hex, 'hex')
+      return received.length === expected.length && timingSafeEqual(received, expected)
+    })
+}
+```
+
+<Note>
+  Tarjeta ohechaukáramo **HMAC signing unavailable**, servidor ndoguerekói clave encriptación oñangareko hag̃ua secreto, ha aviso osẽ firma'ỹre. Ejerure servidor omomba'apóvape omohenda.
+</Note>
+
+### Envío ha intento jey
+
+- Embohovái peteĩ código 2xx reheve **10 segundo** ryepýpe. Ne proceso mbeguéramo, embohovái raẽ ha emba'apo upéi.
+- Red jejavy, 408, 429 térã 5xx jave, Mexerica oñeha'ã jey **24 aravo** peve. Intento peteĩha ou 10 segundo rire, ha nera'arõ okakuaa 1 aravo peve. `Retry-After` oñemomba'e, 1 aravo peve.
+- Ambue 4xx jejavy omohu'ã upe envío. Código **410** ombogue webhook.
+- Upe aviso voi ikatu og̃uahẽ peteĩ jey ári. Eipuru `id` rehejarei hag̃ua umi ojejapo jeýva.
+- Tarjeta ohechauka envío paha añónte. 7 ára historial, ha envío ndoikóiva'ekue ñemondo jey, oĩ `nuphos_webhooks` herramienta-pe [API ha MCP](/en/developers/api-and-mcp)-gui.
+
+### Eñangareko ha emo'ã
+
+- **Rotate secret:** ojapo secreto pyahu. Ymaguare omba'apo gueteri 24 aravo, péicha ikatu remoambue rembopyta'ỹre.
+- **URL ñemoambue:** ombogue header oñongatúva ha ojapo ambue secreto.
+- **Re-authorize:** aviso oipuru administrador omoneĩva'ekue webhook jeike. Upe tapicha administrador-vévo, envío opyta ambue administrador ojopy peve **Re-authorize**.
+- **Embogue térã ombogue:** eipuru interruptor tarjeta-pe repausa hag̃ua, térã **Delete** renohẽ hag̃ua.
+
+Límite: 20 webhook equipo-pe ha 10 header peteĩteĩme.
+
+## Webhook oikéva
+
+Eipuru peteĩ Bot oreacciona hag̃ua mba'e okapegua rehe: pull request ojepe'áva, pago, monitoreo alerta térã proceso paha.
+
+### Ejapo peteĩ
+
+1. Eipe'a ñemongeta ne Bot ndive ha ejerure. Ejemplo: "Ejapo peteĩ webhook GitHub-pe g̃uarã. Peteĩ pull request ojepe'a jave, ehecha ha emombe'u chéve riesgo."
+2. Bot ome'ẽ ndéve dirección (`https://…/webhooks/…`), secreto ha header eipurútava. Secreto oñeme'ẽ upe jave añónte. Eñongatu tenda seguro-pe.
+3. Ambue servicio-pe, emoinge dirección ha secreto.
+4. Ejerure Bot-pe oproba, térã eipuru **Run now**. Automatización mbogue ramo, ehecha jey ha emyendy. Ehecha [Automatización](/gn/bots/automations).
+
+Ñemongeta jára añónte ikatu omoambue, oproba térã ombogue webhook ha omoambue isecreto. Formulario **New automation** ojapo automatización programada añónte.
+
+<Warning>
+  Eñangareko dirección `?secret=` reheve rehe contraseña-icha. Secreto osẽramo, ejerure Bot-pe omoambue. Ymaguare ndoikovéima upe jave voi.
+</Warning>
+
+### Mba'éichapa ambue servicio ohechauka ijeheguiete
+
+**Automatic** modo oikuaa formato iguýpe oĩva. Ikatu ejerure Bot-pe omoneĩ peteĩ añónte; rejapo rire, ndaikatúi ojevy automático-pe.
+
+- **Secreto simple:** `X-Webhook-Secret` header. Servicio ndosostenéiramo header, eipuru `?secret=` dirección-pe.
+- **Bearer:** `Authorization: Bearer` secreto ndive.
+- **GitHub:** `X-Hub-Signature-256`.
+- **GitLab:** `X-Gitlab-Token`.
+- **Stripe:** `Stripe-Signature`.
+- **Linear:** `Linear-Signature`.
+- **Sentry:** `Sentry-Hook-Signature`.
+- **Standard Webhooks:** `webhook-id`, `webhook-timestamp` ha `webhook-signature`.
+- **Generic HMAC:** `X-Signature-256`, `X-Webhook-Signature` térã `X-Signature`.
+- **AWS SNS:** emoĩ secreto dirección-pe. AWS firma avei ojehecha, suscripción oñemoañete ijehegui, ha CloudWatch alarma og̃uahẽ oñemohenda porãva.
+
+Stripe, Linear, Sentry, Standard Webhooks ha HMAC genérico ikatu oipuru secreto servicio voi ojapóva.
+
+### Efiltra mba'épa omombáy Bot
+
+Ejerure Bot-pe efiltra. Ejemplo: "`action` ha'e jave `opened` térã `ready_for_review` añónte". Filtro ndohasáiva nomombáyi Bot ni ndoipurúi AI.
+
+- 10 regla peve, ha opavave ojejapo va'erã.
+- Cada regla ohecha peteĩ JSON campo ha omoneĩ térã omboyke 50 valor exacto peve.
+
+Ikatu avei ejerure **intervalo mínimo**. Og̃uahẽva ipype ojejoko, 20 envío peve, ha Bot ohupyty oñondive.
+
+### Mba'épa ombohovái Mexerica
+
+- **200:** ohupytýma. `skipped` reheve, peteĩ filtro ombotapykue (`filtered`) térã ojejapo jeýva (`duplicate`). Webhook mbogue avei ombohovái 200, `trigger_disabled` reheve.
+- **202 `held` reheve:** oñeñongatu intervalo mínimo opa peve.
+- **202 `needs_review` reheve:** texto ojehecha dudoso ha oha'arõ rehecha [Bandeja de entrada](/gn/bots/inbox)-pe.
+- **401:** secreto térã firma vai, térã ára ohasámava.
+- **404:** dirección ndojekuaáiva.
+- **429:** ñehenói heta eterei. Eñeha'ã jey tiempo `Retry-After`-pe oĩva rire.
+
+Automatización ñemongetápe ohechauka webhook paha resultado, **Fired**, **Filtered** térã **Invalid secret**-icha.
+
+### Límite
+
+- 1 MB peve ñehenói-pe.
+- Firma ára reheve oiko 5 aravo'i.
+- Envío firmado ojejapo jeýva ojeheja 48 aravo. Kóva ndoikói secreto simple, Bearer térã GitLab-pe.
+
+## Ndoikóiramo
+
+- **Mba'eve ndog̃uahẽi che sistema-pe:** ehecha envío paha tarjeta-pe, upéi ehecha webhook hendýpa ha ialcance ojapyhýpa upe ñemongeta. Ñemongeta privado araka'eve ndoikéi **Team-wide**-pe.
+- **Firma araka'eve nombojoajúi:** eipuru cuerpo crudo ha secreto ipyahuvéva. URL ñemoambue ojapo pyahu.
+- **Servicio ohupyty 401:** ehecha secreto, header ha servidor omondóva reloj.
+- **Servicio ohupyty 200 ha katu Bot nopáyi:** ehecha mbohovái he'ípa `filtered`, `duplicate` térã `trigger_disabled`.

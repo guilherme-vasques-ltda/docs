@@ -9,16 +9,16 @@ Mexerica layers security clearly so you keep direct control over credentials, co
 ## Authentication, 2FA and Passkeys
 
 - **Email OTP:** 6-digit code valid for **10 minutes** (60 s resend cooldown, max 5 attempts, 10/day per email, 30/hour per IP). Works for both sign-up and sign-in.
-- **Google, Apple and OIDC:** new Google sign-ups are permitted for `@gmail.com` / `@googlemail.com`; other domains sign in with email OTP first and can link Google under **Settings → Security**.
-- **Two-factor authentication (2FA TOTP):** standard 6-digit 30 s authenticator app + **10 single-use recovery codes**.
-- **Passkeys:** up to **10 passkeys** per account in official Desktop and iOS builds. **Requires 2FA (TOTP) enabled first** — passkeys act as an additional second factor, not standalone passwordless login.
-- **Sessions & signed-in devices:** tokens expire after **14 days idle** or **30 days absolute**. Revoke individual devices or sign out all other devices under **Signed-in devices**.
+- **Google, Apple and OIDC:** new Google sign-ups are permitted for `@gmail.com` / `@googlemail.com`; other domains sign in with email OTP first and can link Google under **Settings → Privacy and security → Security**.
+- **Two-factor authentication (2FA TOTP):** standard 6-digit 30 s authenticator app + **10 single-use recovery codes**. See [how to turn it on](/en/account#turn-on-two-step-verification).
+- **Passkeys:** up to **10 passkeys** per account, only in the official **Desktop** app. They are not available on iPhone or Android yet. **Requires 2FA (TOTP) enabled first** — passkeys act as an additional second factor, not standalone passwordless login.
+- **Sessions & signed-in devices:** tokens expire after **14 days idle** or **30 days absolute**. Revoke individual devices or sign out all other devices under **Settings → Privacy and security → Signed-in devices**.
 
 ## Roles, approvals and safe triggers
 
-- **Team roles:** **Administrator** (members, connectors, webhooks, custom MCPs, engines), **Editor** (Bots, tasks, projects, skills, memories, triggers), and **Viewer** (conversations and read-only queries).
+- **Team roles:** **Administrator** (members, connectors, webhooks, custom MCPs, engines), **Editor** (Bots, jobs, projects, skills, memories, triggers), and **Viewer** (chats with Bots and runs read-only queries). See [what each role can do](/en/areas/team#what-each-role-can-do).
 - **Per-Bot connector access:** every new Bot starts with **no external connections**; grant each connector as **Nothing**, **Custom**, or **Everything**.
-- **Approval mode (default) vs Full access:** by default, sensitive actions pause for your OK in **Inbox**. Tasks delegated by Berga never inherit Full access.
+- **Approve automatically or ask first:** you choose whether Bots act on their own or wait for your OK. Dangerous commands, such as wiping a disk or deleting a database, always ask. Jobs delegated by Berga never inherit Full Access. See [Action approval](/en/security/action-approval).
 - **Bot-created triggers:** always start **OFF (draft)** — a Bot can never enable a trigger by itself.
 
 ## End-to-end encryption: Vault, Incognito and Sealed notes
@@ -33,10 +33,35 @@ Mexerica layers security clearly so you keep direct control over credentials, co
   - **Project Private Notes (“Only me”):** encrypted with **`A256GCM`** via Vault keys.
 </Accordion>
 
+## Computer access
+
+Each computer has three standing access switches. They are on by default on your own computer and off on a team computer:
+
+- **See the screen:** the bot can look at what is on the screen and read windows. Screenshots can carry what is on screen back to the chat.
+- **Open and use apps:** the bot can click and type in apps on this computer. It can act in your name in whatever is open.
+- **Use the terminal:** the bot can run commands in a terminal on this computer. A command can read, change, or delete files.
+
+What is on, the bot does by itself, even while you are away. Anything off shows an approval card in the conversation, and nothing runs without your answer. A yes applies only to that conversation: a shared conversation does not inherit someone else's access. The Mac checks the switch again on every action.
+
+Only the people who manage the computer (the owner and named managers) can change these switches:
+
+- **Desktop:** in **Computers**, open the computer's **⋯** menu and choose **Settings…**. The switches are under **What the bot may do on this computer without asking**.
+- **iOS and Android:** in your profile, open **Computer access**.
+
+On the computer itself, the Desktop window also shows the **How free your bots are here** card, only to people who can manage access. It does not appear for a Box:
+
+- **Keep bots out of browsers:** bots do not read or type in web browsers on this computer. Password and card fields stay off limits either way. Off by default on your own computer.
+- **Ask before each app:** your own bots ask in the chat before they use each app. Guests, other people's bots, and automatic tasks always ask. Off by default on your own computer.
+- **Resume from your phone:** after a pause, you can resume the bots on this computer from your phone too. On by default on your own computer.
+
+While you hold the screen from your phone, the bot pauses. Stopping a turn cuts its access to the computer at once, and turning a switch off closes what is open.
+
 ## Privacy, telemetry and deletion
 
-- **Privacy (`Settings → Privacy`):** **“Send crash reports and usage data”**, **OFF by default (opt-in)**, and **Broadcast mode**, which hides emails, IP addresses, keys, tokens, and money amounts on screen while you share your screen (see [Desktop](/en/apps/desktop)).
+- **Privacy (`Settings → Privacy and security → Privacy`):** **“Send crash reports and usage data”**, **OFF by default (opt-in)**, and **Broadcast mode**, which hides emails, IP addresses, keys, tokens, and money amounts on screen while you share your screen (see [Desktop](/en/apps/desktop)).
 - **Export:** admins can export team data as a ZIP (excluding credentials, live sessions, and files). See the [privacy policy](https://www.mexerica.app/privacy).
+- **AI consent on phones:** on iPhone and Android, you can stop new AI work from that app in **Settings → Privacy → Withdraw AI sharing consent**. It does not undo what was already sent, does not stop scheduled work or work on other devices, and clears unsent drafts. Desktop has no such button.
+- **External images:** Desktop, iPhone, and Android do not load images from other sites in messages automatically. A card shows instead, and the image loads only when you click it (on Desktop, **Click to load image from** followed by the domain).
 
 ### Personal data in error and support reports
 
@@ -55,9 +80,13 @@ This is always on and needs no setting. It does not depend on **“Send crash re
 
 ### Account deletion
 
-You can request deletion in the app, from your profile, confirming with your password or an e-mail code. We immediately disconnect your personal GitHub and Linear accounts and delete your photo. Within 30 days the account is disabled and anonymized: we permanently remove your e-mail address, name, photo, phone number and sign-in methods (password, Apple, Google and company sign-in), and we automatically delete your sign-ins and sessions, password vault, personal memories and instructions, devices registered for notifications, unfinished connections to other services, the data Mexerica keeps about you, and the AI run records linked to you.
+You can request deletion in the app: open **Areas → Settings → Delete account**, confirm with your password or a code sent by email, type **DELETE** and tap **Request permanent deletion**. The app shows the status and the deadline. Signing in again does not cancel the request.
 
-Messages you left in teams that continue stay with the team and show as "Removed person", with no name, e-mail or photo. Teams where you are the only owner are deleted too, and their data is erased 30 days later. If you own a team with other members, transfer it first. The rest of your conversations and some integration records are erased in a later step, already without your name, e-mail or photo; contact support if you want them removed sooner.
+- **Right away:** we disconnect your personal GitHub and Linear accounts and delete your photo.
+- **Within 30 days:** the account is disabled and anonymized. We permanently remove your email, name, photo, phone number and sign-in methods (password, Apple, Google and company sign-in). We also delete your access and sessions, password vault, personal memories and instructions, devices registered for notifications, unfinished connections to other services, the data Mexerica keeps about you, and the AI run records linked to you.
+- **"Removed person":** messages you left in teams that continue stay with the team and show as **Removed person**, with no name, email or photo.
+- **Teams:** teams you own where nobody else is a member are deleted too, and part of their data is erased 30 days later. If you own a team with other people in it, first remove them in **Members**, or delete the team in **Settings → General** on a computer. Then make the request.
+- **What stays:** the rest of your conversations and some integration records stay stored, already without your name, email or photo. Deleting them automatically is not ready yet. Contact support to ask for them to be deleted.
 
 ### AI run records
 

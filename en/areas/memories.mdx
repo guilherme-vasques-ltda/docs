@@ -1,40 +1,84 @@
 ---
-title: "Memories"
-sidebarTitle: "Memories"
+title: "Memories and instructions"
+sidebarTitle: "Memories and instructions"
 description: "See, correct, pause and forget what Bots may remember about you, your team, your Bots and your channels."
 ---
 
-In **Settings → Memories** you see what the agent can look up and choose what to keep. Memory helps Bots remember decisions and preferences across tasks, but it becomes part of the context sent to the model — review what is kept.
+In **Settings → Memories and instructions**, on Desktop, you see what Bots can look up and choose what to keep. **Memories** are what Bots remember. **Instructions** are rules they should follow. Memory helps Bots remember decisions and preferences across jobs, but it becomes part of the context sent to the model — review what is kept.
 
 ## Scopes
 
 | Tab | What it keeps |
 | :--- | :--- |
-| **Personal** | Facts about you within the selected team. A new team starts with a separate set. |
-| **Team shared** | Shared facts and **Playbooks** for the team. The agent must check currency before using a record. |
+| **Personal → Memories** | Facts about you within the selected team. A new team starts with a separate set. |
+| **Personal → Personal instructions** | Your rules for your Bots and jobs in this team. If you use **Sync my setup**, the text of your `CLAUDE.md` also appears here. |
+| **Personal → Preferences** | Pause, blocked sources, temporary jobs, periodic reviews and memory health. |
+| **Team → Memories** | Shared facts and **Playbooks** for the team. The agent must check that a record is still current before using it. |
+| **Team → Team instructions** | Rules for everyone. Members read them; only administrators and editors change them. |
 | **Notebooks** | **Bot** notes (the bot and its owner; private to the owner) and internal **channel** notes (decisions, summaries, deadlines, responsibilities and pending items). |
 | **Reviews** | Suggestions from the periodic review of personal memories (off by default). |
 | **Methods** | Playbooks and procedures that can become a personal Skill after confirmation. |
-| **Preferences** | Pause, blocked sources, temporary tasks and the periodic review itself. |
+| **Projects** | Project memories, synced across devices. You choose which text goes to the server and who can read it. |
 
-## Automatic recall in private tasks
+In **Personal → Memories** and **Team → Memories**, switch from **Active** to **Removed** to find and restore what was removed.
 
-Each personal memory record has an automatic recall control for private tasks:
+## Teach a Bot something
+
+Say in the conversation what it should remember, for example: "Remember that I prefer short reports". Bots also save useful facts as they work with you. Check the result in **Personal → Memories**.
+
+## Automatic recall in private jobs
+
+Each personal memory record has an automatic recall control for private jobs:
 
 - **Search only** is the default: the record is used only when the agent looks it up.
 - **When relevant** lets the agent bring it unprompted when the question matches the content.
-- **Include in my profile** keeps selected facts alongside eligible private tasks.
+- **Include in my profile** keeps selected facts alongside eligible private jobs.
 
 Correcting or removing a record turns off its automatic use; to use it again, you must opt in again.
 
 ## Correct, pause and forget
 
 - Open a fact to check its origin, history and validity. When you **correct** it, the server keeps previous versions and turns off automatic recall for that fact.
+- Mark a fact as **Useful** to confirm that it still holds.
 - Mark a fact as **incorrect** to remove it from retrieval; an expired **validity** has the same effect.
-- In **Preferences**, **Pause personal memory** stops memory in that team, and **temporary tasks** keep a specific task from using memory.
-- **Blocking a source** removes facts and Playbooks from any case of that origin from search. The block is individual.
-- **Forget** removes an item reversibly; in a notebook it goes to **Forgotten**. **Erase permanently** removes the text, its revisions and derived references.
+- In **Preferences**, **Pause personal memory** stops memory in that team, and **temporary jobs** keep a specific job from using memory.
+- **Block source**, also in **Preferences**, removes facts and Playbooks from any case of that origin from search. The block is individual. The limit is **100 blocked sources** and **100 temporary jobs**.
+- **Remove** takes a memory out reversibly. **Forget permanently** erases the memory and its history and stops the same content from coming back by itself.
+- In a notebook, **Forget** sends the entry to **Forgotten**. **Erase permanently** removes the text, its revisions and derived references.
 - Information already shared with other people must be corrected or withdrawn in the shared scope.
+
+A correction can have up to **2,000 characters**. The reason for a removal is optional, up to **300**.
+
+## Check old memories
+
+**Where it works:** Desktop, with an updated server.
+
+No memory is deleted just for being old. But after some time without confirmation it shows **Needs a check**, so you and your Bots verify it before trusting it:
+
+- **Facts:** 90 days.
+- **Files:** 30 days.
+- **Episodes:** 14 days.
+- **Never ask for a check:** preferences, rules and memories included in your profile.
+
+The bar in **Validity** empties as the date gets closer. It shows only time, not whether the memory is true.
+
+To check several at once:
+
+1. In **Personal → Memories**, choose the filter **Need a check** or **Due in 15 days**.
+2. Tick up to **50** memories.
+3. Choose **Still holds**, **Set validity** or **Remove**.
+
+Team memories do not have these filters.
+
+## Why a memory appeared
+
+**Where it works:** Desktop. iPhone, Android and the CLI do not show the reason yet.
+
+Under a reply, open **Looked up N memories** to see what the Bot searched. Each one can show the reason: **same words**, **same meaning**, **words and meaning**, **pinned to your profile** or **you marked it as useful**. Click a memory to open its details.
+
+## Memory health
+
+In **Personal → Preferences**, **Memory health** shows whether **Search by meaning** is working. With it, Bots find a memory even when you use different words. If it says **Getting ready**, **Unavailable right now** or **Off on this server**, they only find memories with matching words. Nothing is lost. Whoever runs the server turns it on.
 
 ## Channel notebooks
 
@@ -46,14 +90,16 @@ Channel notebooks keep decisions, summaries, deadlines, responsibilities and pen
 
 ## Reviews and methods
 
-- **Periodic review** starts off. When enabled, the server looks for duplicates, expired or unused facts, divergences and repeated corrections in private tasks and shows the evidence in **Reviews**. Only you apply a correction, remove an item or propose a method.
-- In **Methods**, an active Playbook or recurring procedure can become a personal Skill. Copy the steps and use the procedure in three distinct private tasks, checking the outcome; the server requires manual confirmation in each one before approving private retrieval.
+- **Periodic review** starts off. When enabled, the server looks for duplicates, expired or unused facts, divergences and repeated corrections in private jobs and shows the evidence in **Reviews**. Only you apply a correction, remove an item or propose a method.
+- In **Methods**, an active Playbook or recurring procedure can become a personal Skill. Copy the steps and use the procedure in three distinct private jobs, checking the outcome; the server requires manual confirmation in each one before approving private retrieval.
+- In a private job or in your private chat with your own Bot, the Bot may ask **Keep this way of working?** above the message box in the desktop app. **Remember** only adds a candidate to **Methods**, which still needs the three confirmations and your approval; **No** discards it. An offer without an answer expires in 14 days. To take out a method you kept, use **Remove** in **Methods**.
 - A personal method Skill stores only a reference to the current version; private text does not enter the package.
 
 ## Privacy
 
-- Personal memory applies only to your private tasks opened in the app. Channels, shared tasks, webhooks, automations and external origins have their own rules and get none of it.
+- Personal memory applies only to your private jobs opened in the app. Channels, shared tasks, webhooks, automations and external origins have their own rules and get none of it.
 - An active personal automation of the owner may query team memory, without access to personal memory and without writing learnings.
+- **Reserved Bot:** what it saves stays with it. No other Bot finds that memory.
 - A memory never approves expenses, publishing or external actions.
 - Forgetting applies to new lookups; conversations, documents, text already sent to the model and earlier backups have their own lifecycle.
 

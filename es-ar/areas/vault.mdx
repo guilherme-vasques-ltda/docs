@@ -1,59 +1,82 @@
 ---
-title: "Vault"
-sidebarTitle: "Vault"
-description: "Guardá secretos cifrados en tus propios dispositivos, compartí ítems con tus Bots y recuperá o quitá un dispositivo del Vault."
+title: "Bóveda"
+sidebarTitle: "Bóveda"
+description: "Guardá secretos cifrados en tus propios dispositivos, compartí ítems con tus Bots y recuperá o quitá un dispositivo de la Bóveda."
 ---
 
-El **Vault** guarda tus secretos — tokens, claves de API, contraseñas — cifrados en tus propios dispositivos. El servidor guarda únicamente datos cifrados y nunca puede abrir un ítem. Los Bots usan un ítem por nombre y el valor aparece enmascarado como `[vault:NAME]` cuando la IA lo usa.
+La **Bóveda** (Vault) guarda tus secretos — tokens, claves de API, contraseñas — cifrados en tus propios dispositivos. El servidor guarda únicamente datos cifrados y nunca puede abrir un ítem. Los Bots usan un ítem por nombre y el valor aparece enmascarado como `[vault:NAME]` cuando la IA lo usa.
 
-El Vault está en **Configuración → Vault**.
+La Bóveda está en **Configuración → Privacidad y seguridad → Bóveda**. También funciona en iPhone y Android, y cada dispositivo entra en la Bóveda por separado.
+
+Los nombres de los ítems no se cifran. No escribas nada secreto en ellos.
 
 ## Agregar un dispositivo
 
-1. Abrí **Configuración → Vault** en la computadora.
-2. Hacé clic en **Agregar esta computadora**.
-3. El primer dispositivo del Vault queda aprobado ni bien lo agregás. Los siguientes esperan aprobación: abrí el Vault en un dispositivo ya aprobado, fijate que ambos muestren el mismo código y aprobá.
-4. Cuando quitás un dispositivo, los demás dejan de confiar en él cuando abren el Vault. Si lo perdiste o te lo robaron, cerrá también sus sesiones en **Dispositivos con sesión iniciada**.
+1. Abrí **Configuración → Privacidad y seguridad → Bóveda** en la computadora.
+2. Hacé clic en **Agregar este equipo**.
+3. El primer dispositivo de la Bóveda queda aprobado ni bien lo agregás. Los siguientes esperan aprobación: abrí la Bóveda en un dispositivo ya aprobado, fijate que ambos muestren el mismo código y aprobá. Cuando la app te pida confirmar un dispositivo, compará los códigos y hacé clic en **Confirmar → Coinciden**.
+4. Cuando quitás un dispositivo, los demás dejan de confiar en él cuando abren la Bóveda. Si lo perdiste o te lo robaron, cerrá también sus sesiones en **Dispositivos con sesión iniciada**.
 
-## Contraseña del Vault
+## Contraseña de la Bóveda
 
-En **Configuración → Vault** podés crear una **contraseña del Vault** para abrirlo en un dispositivo nuevo sin depender de otro dispositivo.
+En **Configuración → Privacidad y seguridad → Bóveda** podés crear una **contraseña de la bóveda** para abrirla en un dispositivo nuevo sin depender de otro dispositivo.
 
-- Elegí una contraseña que solo sepas vos o usá una clave generada (más segura) y guardala en un gestor de contraseñas o en papel. El servidor nunca ve la contraseña ni la clave.
-- En un dispositivo nuevo, escribí la contraseña del Vault para abrirlo.
+- Elegí una contraseña de al menos 12 caracteres que solo sepas vos, o hacé clic en **Usar una clave generada (más segura)** y guardala en un gestor de contraseñas o en papel. El servidor nunca ve la contraseña ni la clave.
+- En un dispositivo nuevo, escribí la contraseña de la Bóveda para abrirla.
 - Podés cambiarla. Si alguien pudo haber visto la anterior, cambiala y quitá cualquier dispositivo que no reconozcas.
 
 ## Ítems
 
-En **Ítems**, ponele nombre y valor al secreto y elegí con quién compartirlo.
+En **Elementos**, ponele nombre y valor al secreto y elegí con quién compartirlo.
 
 - El valor se cifra en esta computadora antes de salir.
+- Cada valor puede tener hasta 64 KiB.
 - Guardar un ítem con el mismo nombre reemplaza su valor.
+- Al menos un dispositivo personal tuyo tiene que poder seguir leyendo el ítem.
+- Cualquiera que pueda usar una computadora con la que compartís también puede leer el ítem.
+- Quitar el acceso no borra una copia que el dispositivo ya leyó. Cambiá el secreto donde se emitió y guardá el valor nuevo.
 - En la lista, usá **Mostrar** y **Ocultar** para revisar un valor.
+- En una Mac, la Mac te pide que confirmes que sos vos (Touch ID, Apple Watch o la contraseña de la Mac) antes de mostrar o copiar un valor, o de compartir un ítem con un dispositivo más. Una confirmación dura 5 minutos y se termina cuando se bloquea la pantalla o cerrás la app. Si cancelás, no se muestra nada. Quitar acceso nunca pregunta. En otras computadoras, la Bóveda sigue igual que antes.
 - **Eliminar** borra el ítem de todos los dispositivos y no se puede deshacer.
-- Un secreto pegado directo en el chat lo ve la IA. Para que los Bots usen un secreto sin verlo, guardalo en el Vault y pediles que lo usen por nombre.
+- Un secreto pegado directo en el chat lo ve la IA. Para que los Bots usen un secreto sin verlo, guardalo en la Bóveda y pediles que lo usen por nombre.
 
-## Usarlo con Bots y motores
+## Usarla con Bots y motores
 
 - Los Bots necesitan acceso al ítem en la computadora donde corren.
-- El motor Claude Code puede iniciar sesión con un token del Vault: el motor lee el ítem cada vez que arranca. Usá **Agregar al Vault…** para guardar el token y después elegilo en el selector.
+- El motor Claude Code puede iniciar sesión con un código de acceso de la Bóveda: el motor lee el ítem cada vez que arranca. Primero, usá **Agregar al Vault…** para sumar la computadora a la Bóveda y compartirle el ítem. Después, al iniciar sesión en el motor, elegí **Use an access code from the Vault**.
 - La IA consulta el valor por nombre; la salida de la herramienta muestra `[vault:NAME]` en vez del secreto.
 
 ## Desde la CLI
 
 ```bash
-mexerica vault enroll                  # suma la computadora al Vault
-mexerica vault devices                 # lista los dispositivos
-mexerica vault list                    # lista los ítems
-mexerica vault set                    # guarda un valor leído desde stdin
-mexerica vault get NAME                # muestra un ítem
-mexerica vault rm NAME                 # borra un ítem
+mexerica vault enroll                  # adds the computer to the Vault
+mexerica vault devices                 # lists the devices and their codes
+mexerica vault approve DEVICE          # approves a device that is waiting
+mexerica vault confirm DEVICE          # trusts a device that is already approved
+mexerica vault remove-device DEVICE    # removes a device
+mexerica vault password --help         # shows the Vault password commands
+mexerica vault list                    # lists the items
+mexerica vault set NAME                # stores a value read from standard input
+mexerica vault get NAME                # shows an item
+mexerica vault rm NAME                 # deletes an item
+mexerica vault restart                 # starts again with a new, empty Vault
 ```
 
 ## Si perdés tus dispositivos
 
-Si un dispositivo salió del Vault, los ítems viejos siguen guardados pero ya no abren ahí: agregalo de nuevo para volver a usar el Vault.
+Si un dispositivo salió de la Bóveda, los ítems viejos siguen guardados pero ya no abren ahí: agregalo de nuevo para volver a usar la Bóveda.
+
+### Reiniciar la Bóveda
+
+Si no te queda ningún dispositivo ni contraseña, podés empezar una Bóveda nueva y vacía.
+
+1. Abrí la Bóveda y hacé clic en **Reiniciar la Bóveda**.
+2. Leé el aviso. **Cerrar sesión en los demás dispositivos** termina tus otras sesiones.
+3. Marcá que entendés y hacé clic en **Continuar**.
+4. Confirmá quién sos iniciando sesión en la cuenta otra vez.
+
+Los ítems viejos siguen guardados, pero ningún dispositivo puede abrirlos más. Las computadoras y Boxes que leen la Bóveda pierden el acceso, y volvés a compartir lo que necesites.
 
 <Warning>
-  Sin ningún dispositivo en el Vault y sin la contraseña del Vault, los ítems viejos no se pueden recuperar. Guardá la contraseña o la clave generada en un lugar seguro.
+  Sin ningún dispositivo en la Bóveda y sin la contraseña de la Bóveda, los ítems viejos no se pueden recuperar. Guardá la contraseña o la clave generada en un lugar seguro.
 </Warning>

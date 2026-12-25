@@ -1,29 +1,178 @@
 ---
 title: "Projetos"
 sidebarTitle: "Projetos"
-description: "Agrupe repositórios GitHub, instruções da equipa, memória partilhada do projeto, notas privadas encriptadas no Vault e conectores por projeto."
+description: "Junte repositórios GitHub, instruções, memória, fluxos de trabalho e as pastas de cada computador num só Projeto."
 ---
 
-Um **Projeto** agrupa os repositórios GitHub de um sistema (cada um no seu branch), instruções da equipa, notas e decisões partilhadas, notas privadas encriptadas com o Vault e conectores específicos do projeto.
+Um **Projeto** agrupa os repositórios GitHub de um sistema, cada um no seu ramo, com as instruções e a memória da equipa. Os trabalhos e Bots do projeto já sabem que repositórios usar e que instruções seguir.
 
-## Criar, editar e limites
+<Note>
+  Para vincular repositórios, a GitHub App do Mexerica tem de estar instalada na conta ou organização que os detém.
+</Note>
 
-- **Desktop:** vá a **Tarefas → Adicionar projeto → Projeto GitHub** (ou **Projetos** na barra lateral).
-- **Telemóvel:** vá a **Tarefas → Projetos**.
+## Criar um projeto
+
+1. Na Área de trabalho, abra **Trabalhos → Adicionar projeto → Projeto do GitHub**. Também pode usar **Novo projeto** na área **Projetos** ou em **Definições → Equipa → Projetos**. No telemóvel, abra **Trabalhos → Projetos**.
+2. Dê um nome ao projeto.
+3. Em **Vincular um repositório do GitHub**, escreva parte do nome e escolha o repositório. Confirme o ramo.
+4. Escreva as **Instruções do projeto**, se quiser.
+5. Em **Quem vê**, escolha quem tem acesso.
+6. Clique em **Criar projeto**.
 
 | Campo | Limite e comportamento |
 | :--- | :--- |
-| **Nome e pasta** | Até **80 caracteres**. Mapeia para `~/Mexerica/<nome>` em cada computador (a pasta fica fixa na criação e não muda se renomear). |
-| **Repositórios GitHub** | Até **20 repositórios** por projeto, cada um com o seu branch validado. |
-| **Instruções do projeto** | Até **8.000 caracteres**, somadas às instruções da equipa e ao `AGENTS.md` de cada repositório. |
-| **Visibilidade** | **Toda a equipa**, **Só eu** ou **Pessoas que eu escolher**. |
+| **Nome do projeto** | Até **80 caracteres**. O nome define a pasta predefinida, `~/Mexerica/<nome>`. Não muda se mudar o nome do projeto mais tarde. |
+| **Categoria** (Área de trabalho) | Escolha uma da lista ou **Personalizado** para escrever um nome de até 40 caracteres. Sem categoria, o projeto aparece como **Geral**. A categoria não muda quem vê o projeto. |
+| **Repositórios do GitHub** | Até **20 repositórios**, cada um no seu ramo. Se não for possível ler o GitHub, ou uma das contas, na Área de trabalho, o formulário mostra **Não foi possível carregar do GitHub** com **Tentar de novo** e continua a listar o que carregou. |
+| **Instruções do projeto** | Até **8000 caracteres**. Aplicam-se juntamente com as instruções da equipa e o `AGENTS.md` de cada repositório. |
+| **Quem vê** | **Toda a equipa**, **Só eu** ou **Pessoas que eu escolher**. |
 
-## Memória do projeto, Notas privadas (Vault) e Conectores
+Os Bots com quem outras pessoas falam só podem entrar em projetos que toda a equipa vê.
 
-- **Memória partilhada do projeto:** guarda até **24 notas** (máx. 800 caracteres cada) e **24 decisões** (máx. 500 caracteres cada) com pesquisa híbrida. Credenciais em texto simples são rejeitadas automaticamente.
-- **Notas privadas (“Só eu”):** encriptadas ponta a ponta com **AES-256-GCM (`A256GCM`)** via [Vault](/pt-pt/areas/vault) — o servidor nunca as lê nem indexa. Requer um computador registado no Vault.
-- **Conectores do projeto:** integrações suportadas (como **Sentry** e **PostHog**) podem ser limitadas a um projeto (`organization`, `region`, `projectId`).
-- **Área de Projetos:** agrupamento visual pessoal visível só para si — até **50 grupos** (nomes de 80 caracteres) e **2.000 itens organizados**; itens sem grupo aparecem em **Sem grupo**.
+### Começar do zero
+
+**Onde funciona:** Área de trabalho, com **Git pela aplicação** ligado.
+
+Se o código ainda não existe, marque **Começar do zero** ao criar o projeto e dê um nome ao repositório. A app cria a pasta neste computador com um `README.md`, um `.gitignore` que ignora ficheiros `.env` e o primeiro commit.
+
+Se a equipa tiver o GitHub ligado, **Criar repositório no GitHub** já vem marcado, e o repositório é privado. Para o tornar público, tem de marcar **Compreendo**. Se o GitHub falhar, a pasta e o projeto ficam prontos na mesma, e pode publicar mais tarde.
+
+## Encontrar e gerir
+
+**Definições → Equipa → Projetos** lista todos os projetos que pode ver, os alterados mais recentemente primeiro. Pode procurar por nome ou repositório e filtrar por categoria. Clique num projeto para abrir a página dele. **Somente leitura** marca os projetos que não pode alterar.
+
+O administrador do servidor pode esconder esta lista.
+
+## Escolher o que os Bots usam
+
+Cada repositório tem um interruptor que liga ou desliga o uso com Bots. Desligado, continua vinculado, mas os trabalhos e Bots do projeto deixam de receber acesso a ele pelo Mexerica.
+
+- A alteração aplica-se na próxima vez que o Bot pedir acesso. Um acesso já dado dura até uma hora.
+- Isto não bloqueia ficheiros a que um Bot já chegue num computador, nem a sua própria conta GitHub ligada ao Bot.
+- Tirar um repositório do projeto não apaga os clones que já estão nos computadores.
+
+## Pastas em cada computador
+
+**Onde funciona:** Área de trabalho, na secção **Pastas** da página do projeto.
+
+Um trabalho clona o repositório na primeira vez que precisa dele. Também o pode preparar antes:
+
+- **Clonar agora** transfere o repositório para este computador. **Parar** interrompe, e **Tentar de novo** repete depois de uma falha.
+- **Clonar pela ligação** aceita uma ligação do GitHub, como `github.com/owner/repo`. Se o repositório não estava no projeto, é adicionado.
+- **Escolher pasta…** usa outra pasta neste computador. **Usar a pasta predefinida** volta a `~/Mexerica/<nome>`.
+- **Publicar no GitHub** aparece numa pasta Git que ainda não está no GitHub. O repositório começa privado. A app recusa pastas com ficheiros que pareçam segredos.
+
+Se vir **The folder moved. Choose it again.**, os trabalhos novos do projeto não começam nesse computador até escolher a pasta outra vez.
+
+**Os seus outros computadores** mostra apenas o estado de cada um. Para mudar a pasta de um computador, use a Área de trabalho nele. Desligar **Git pela aplicação** esconde os botões de clonar, começar do zero e publicar.
+
+## Pasta no Drive
+
+**Pasta no Drive** guarda um atalho para uma pasta do [Drive](/pt-pt/areas/drive) da equipa. Quem pode editar o projeto escolhe-a, muda-a ou retira-a.
+
+O atalho não muda quem pode abrir a pasta e não dá acesso aos Bots. Se alguém mudar o nome da pasta, escolha-a outra vez. Não é possível usar pastas pessoais, de grupo ou de Bots.
+
+## Memória e notas
+
+- **Memória de projeto:** até **24 notas** de 800 caracteres cada e **24 decisões** de 500 caracteres cada. O servidor recusa palavras-passe e chaves em texto simples. Num trabalho, só são usadas notas de pessoas que podem editar o projeto ou participar nesse trabalho.
+- **Notas “Só eu”:** encriptadas nos seus dispositivos com a chave do seu [Vault](/pt-pt/areas/vault). O servidor não as consegue ler. Este computador tem de estar no seu Vault.
+- **Ler notas “Só eu” noutro computador:** a app mostra um código. Compare-o com o código da chave das notas num dispositivo que já as leia e escolha **Mesmo código**. Se nenhum dispositivo seu ler estas notas, não confirme.
+
+Se perder todos os dispositivos do seu Vault, as notas “Só eu” não podem ser recuperadas.
+
+## Área Projetos
+
+A área **Projetos** mostra os trabalhos do projeto em lista ou em cartões, por grupo ou por estado. A coluna do que espera por si vem primeiro.
+
+- **Novo grupo** cria um grupo só seu. Arraste um trabalho para mudar o grupo dele. Só você vê os seus grupos.
+- O que não está num grupo fica em **Soltos**. Apagar um grupo devolve os trabalhos para lá.
+- Limites: até **50 grupos**, com nomes de até 80 caracteres, e **2000 itens colocados**.
+
+O administrador do servidor pode desligar esta área.
+
+## Fluxos de trabalho
+
+Um fluxo de trabalho é uma sequência de etapas que um Bot executa no projeto, com a sua aprovação quando é preciso.
+
+Na Área de trabalho, um projeto privado pode abrir no chat de um Bot próprio: veja [Bot do projeto](/pt-pt/areas/project-bot).
+
+**Onde funciona:** Área de trabalho, com a funcionalidade ligada no servidor.
+
+1. Na página do projeto, abra **Fluxos de trabalho** e clique em **Novo fluxo de trabalho**.
+2. Escolha um modelo: **Triar um incidente**, **Triar, corrigir e aprovar um PR** ou **Reparar uma automação**.
+3. Dê-lhe um nome e escolha uma das suas conversas com Bots neste projeto.
+4. Clique em **Criar fluxo de trabalho** e depois em **Iniciar execução**.
+
+Quando uma etapa espera por uma pessoa, use **Aprovar** ou **Pedir alterações**. Pode pausar, retomar ou cancelar uma execução quando quiser.
+
+- **Quem pode criar:** quem pode editar o projeto.
+- **Quem pode iniciar e aprovar:** quem vê o projeto, exceto quem tem o papel de **Leitor**. Ao reparar uma automação, só o dono dela decide.
+- **Limites:** 2 execuções em simultâneo por fluxo, 10 por equipa e 20 execuções em aberto por fluxo. Ao criá-lo, pode escolher de 1 a 10 em simultâneo.
+- **Histórico:** as execuções terminadas ficam na lista durante 7 dias.
+
+Para perceber cada etapa e o que fazer quando uma falha, veja [Fluxos de trabalho](/pt-pt/bots/workflows).
+
+## Vigiar a revisão
+
+Quando uma conversa está ligada a um pull request do GitHub, a vigia acompanha as verificações e a revisão até tudo passar. Vem ligada.
+
+- Se uma verificação falhar, alguém pedir alterações ou houver um conflito, o Bot tenta corrigir sozinho, até **3 vezes**.
+- Depois da terceira falha, a vigia fica em pausa e avisa o dono da conversa no telemóvel.
+- Quando tudo passa, o dono é avisado de que o pull request está pronto a aprovar.
+
+Na Área de trabalho, passe o rato por cima da etiqueta do pull request no topo da conversa. Só o dono da conversa vê o interruptor **Vigiar revisão até ficar verde**, que desliga a vigia ou volta a ligá-la. Voltar a ligar repõe as tentativas.
+
+## Ligações prontas de pedido
+
+Na área **Projetos**, **Copiar ligação do pedido** copia uma ligação com o pedido e o projeto de um trabalho. Quem a abrir recebe um rascunho para ler. Nada é enviado sozinho, e nenhuma permissão muda.
+
+Se já houver um rascunho, escolha **Juntar ao rascunho**, **Substituir rascunho** ou **Cancelar**. Para desligar isto, use **Definições → Aparência → Ligações prontas de pedido**.
+
+## Simulador de telemóvel
+
+**Onde funciona:** Área de trabalho, numa conversa de projeto que corra neste computador.
+
+Veja a sua app de iPhone ou Android ao lado do chat enquanto o Bot edita o código. O iPhone precisa de um Mac com Xcode. O Android precisa do Android Studio, em Mac, Windows ou Linux.
+
+1. No menu da conversa, escolha **Simulador de telemóvel**.
+2. Escolha um dispositivo e clique em **Ativar**.
+
+- **No Android:** clique no ecrã para tocar e use **Voltar**, **Casa**, **Rodar** e o campo de texto. O campo aceita letras, números, espaços e `. , @ _ -`.
+- **No iPhone:** para tocar e escrever, use **Abrir no Simulator**.
+
+O ecrã fica em pausa enquanto o painel está escondido ou a app está fora de foco há 30 segundos. Para esconder a opção, desative **Simulador de telemóvel** em **Definições → Aparência**.
+
+## Projetos com pastas locais
+
+Também pode agrupar trabalhos por pastas no seu computador, sem GitHub. Esta parte só existe na Área de trabalho.
+
+- **Escolher pasta:** em **Trabalhos → Adicionar projeto**, clique em **Escolher pasta**. Os trabalhos novos do projeto usam essa pasta quando correm neste computador.
+- **Memória de projeto:** no mesmo sítio, junte até **8 pastas**, uma nota privada de até 800 caracteres e documentos do Drive e da Wiki. **Use project memory in private jobs** envia ao modelo apenas os excertos relevantes. Os ficheiros locais ficam fora do Drive.
+- **Projetos sincronizados:** guarde no servidor só as notas e decisões que escolher, para usar noutros dispositivos ou com outras pessoas. Crie um em **Definições → Memórias e instruções → Projetos** e depois ligue-o na memória de projeto local em cada dispositivo.
+
+### Comandos do projeto
+
+O ícone de terminal junto à pasta de um projeto, na barra lateral, abre os **Comandos do projeto**. Guarde aí os comandos que corre muitas vezes, como o servidor de desenvolvimento.
+
+1. Autorize a pasta, se a app pedir.
+2. Clique em **Novo comando do projeto** e preencha o nome, o **Executável**, os argumentos e a pasta.
+3. Use **Iniciar**, **Parar** e **Ver saída**.
+
+- **Iniciar automaticamente** e **Manter em execução** são opcionais. Os arranques automáticos precisam da sua aprovação.
+- Depois de 3 reinícios automáticos em 60 segundos, o comando para. Use **Reiniciar manualmente**.
+- Cada projeto guarda até 100 comandos. **Revogar autorização do projeto** retira a permissão.
+
+## Conectores do projeto
+
+Quando o servidor o oferece, conectores como o **Sentry** e o **PostHog** podem aplicar-se a um só projeto, com a sua própria organização, região e projeto. Esta opção vem desligada no servidor.
+
+## Editar um projeto no telemóvel
+
+- **Cancelar** com algo por guardar pergunta primeiro. **Descartar** deita fora o que escreveu, e **Continuar a editar** volta ao formulário.
+- No iPhone e no iPad, se outra pessoa mudou o projeto com o formulário aberto, guardar mantém as duas alterações.
+- Se ambos mudaram o mesmo campo, nada é guardado e a app pergunta: **Guardar a minha versão**, **Carregar versão mais recente**, que deita fora o que escreveu, ou **Continuar a editar**.
+
+Na Área de trabalho, **Guardar** mantém a página do projeto aberta enquanto uma nota ainda não estiver guardada. **Fechar** sai sem a guardar.
 
 ## Na CLI
 
@@ -33,7 +182,12 @@ mexerica projects "Store API"            # mostra pasta, repositórios, branches
 mexerica exec --project "Store API" "Run API tests"
 ```
 
-## Privacidade
+## Privacidade e eliminação
 
-- Nunca coloque segredos em instruções nem na memória partilhada do projeto — use o [Vault](/pt-pt/areas/vault) ou **Notas privadas (“Só eu”)**.
-- Apagar um projeto mantém intactos as tarefas, os Bots e os clones locais existentes.
+- Não coloque segredos nas instruções nem na memória do projeto. Use o [Vault](/pt-pt/areas/vault).
+- Apagar um projeto não apaga os trabalhos, os Bots nem os clones locais. As execuções de fluxos de trabalho em aberto são canceladas, e os [entregáveis](/pt-pt/areas/deliverables) do projeto são apagados.
+
+## Ver também
+
+- [Cópias isoladas](/pt-pt/areas/isolated-copies), para trabalhar sem mexer na pasta principal.
+- [Entregáveis](/pt-pt/areas/deliverables), para guardar o que o projeto produz.

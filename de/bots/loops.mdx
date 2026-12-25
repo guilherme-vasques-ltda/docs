@@ -6,28 +6,38 @@ description: "Lass einen Bot automatisch bei einer offenen Sache nachsehen, verf
 
 Ein **Loop** ist eine Nachprüfung, die ein Bot für sich selbst plant, wenn er auf etwas Offenes wartet — etwa einen Pull Request in der Prüfung, ein Deployment oder eine externe Antwort.
 
-Der Bot erstellt den Loop im Gespräch mit einem Grund (bis 200 Zeichen), Prüfanweisungen (bis 1.000 Zeichen) und einer Frist (**1 Stunde bis 30 Tage**).
+Der Bot erstellt den Loop im Gespräch mit einem Grund (bis 200 Zeichen), Prüfanweisungen (bis 1.000 Zeichen) und einer Frist (**1 Stunde bis 30 Tage**, Standard **7 Tage**).
+
+## Um einen Loop bitten
+
+Bitte im Gespräch mit dem Bot darum, in jeder App. Zum Beispiel: „Behalte diesen Pull Request im Auge und sag mir, wenn er freigegeben ist“. Sag auch, wie lange er es versuchen soll, falls das wichtig ist. Die erste Prüfung findet in 15 Minuten statt, wenn du keine andere Zeit nennst.
 
 ## So funktioniert es und Grenzen
 
 - **Steigender Abstand:** bleibt es ungelöst, vergrößern sich die Abstände: **15 Minuten → 1 Stunde → 4 Stunden → 1 Tag**, bis es erledigt ist, abläuft oder keine Prüfungen mehr übrig sind (Mindestabstand 10 Minuten).
 - **Prüfungen je Loop:** **1 bis 20 Prüfungen** (Standard: **8**).
 - **Aktive Obergrenzen:** bis zu **10 aktive Loops je Bot** und **30 aktive Loops je Person**.
-- **Vielleicht vergessen:** aktive Loops mit **3 oder mehr Prüfungen** ohne Lösung werden als **Vielleicht vergessen** markiert.
+- **Möglicherweise vergessen:** aktive Loops mit **3 oder mehr Prüfungen** ohne Lösung werden als **Möglicherweise vergessen** markiert.
 - **Sicherheit:** ein Loop-Durchlauf **genehmigt niemals neue Aktionen** — alle Werkzeugrechte gelten weiter. Bei der letzten ungelösten Prüfung schließt der Bot ihn als **Aufgegeben** (Ergebnis bis 300 Zeichen).
 - **Aufbewahrung:** beendete Loops bleiben **30 Tage** sichtbar, bevor sie automatisch aufgeräumt werden.
 
 ## Das Loops-Panel
 
-Das Panel zeigt aktive und beendete Loops sowie den token-Verbrauch **Diese Woche** und die **Größten Verbraucher diese Woche**. Du kannst jeden Loop **Pausieren**, **Fortsetzen** oder **Entfernen** (Entfernen kann nicht rückgängig gemacht werden).
+**Wo es geht:** Desktop (Mac, Windows und Linux). Öffne den **Automatisierungskalender** und wechsle zum Reiter **Schleifen**. Kommende Prüfungen erscheinen auch im Kalender selbst.
+
+Das Panel zeigt aktive und beendete Loops sowie **Habe diese Woche verbracht**, in Tokens, und **Ich gebe diese Woche am meisten aus**. Du kannst jeden Loop **Pausieren**, **Fortsetzen** oder **Entfernen** (Entfernen kann nicht rückgängig gemacht werden).
 
 | Status | Bedeutung |
 | :--- | :--- |
 | **Aktiv** | Geplant für die nächste Prüfzeit. |
 | **Pausiert** | Angehalten, bis du ihn fortsetzt. |
-| **Gelöst** | Die erwartete Bedingung ist eingetreten und der Bot hat den Loop geschlossen. |
+| **Erledigt** | Die erwartete Bedingung ist eingetreten und der Bot hat den Loop geschlossen. |
 | **Aufgegeben** | Alle Prüfungen verbraucht oder Frist ungelöst erreicht. |
 | **Entfernt** | Von dir oder dem Bot abgebrochen. |
+
+Schlägt Berga vor, einen Loop zu pausieren, fortzusetzen oder abzubrechen, zeigt Berga eine Karte und wartet auf deine Bestätigung. Hat sich der Loop nach dem Vorschlag geändert, wird der Vorschlag abgelehnt.
+
+Um eine Webadresse nur einmal anzusehen, ohne den Bot zu wecken, nutze eine [einmalige Prüfung](/de/bots/one-time-checks).
 
 <Note>
   Loops hängen von den Funktionen des Servers ab. Auf älteren Servern sind Panel und Werkzeuge ausgeblendet.

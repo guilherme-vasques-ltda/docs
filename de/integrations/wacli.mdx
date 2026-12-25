@@ -1,0 +1,42 @@
+---
+title: "wacli: WhatsApp im Terminal"
+sidebarTitle: "wacli"
+description: "WhatsApp im Terminal, zur eigenen Nutzung."
+---
+
+**[wacli](https://github.com/openclaw/wacli)** ist ein Open-Source-Programm, um WhatsApp im Terminal zu nutzen. Mexerica installiert Version 0.30.2 auf dem Computer deiner Wahl, und du bedienst es selbst. Es ist vom [WhatsApp deines Bots](/de/integrations/whatsapp) getrennt und kein offizielles WhatsApp-Produkt.
+
+<Warning>
+  Mexerica verbindet es mit keinem Bot. Sobald Sie aber Ihr Telefon verknüpft haben, kann ein Bot, der auf diesem Computer läuft, Ihre Nachrichten lesen und in Ihrem Namen senden. wacli speichert deine Nachrichten unverschlüsselt. Um sie von Bots fernzuhalten, nutze es auf einem Computer, auf dem kein Bot läuft.
+</Warning>
+
+## Auf Desktop installieren
+
+1. Öffne **Plugins** und wähle **wacli**.
+2. Klicke auf **Installieren**. Mexerica prüft den Download, bevor es ihn behält.
+3. Kopiere den im Panel gezeigten Befehl und führe ihn in einem Terminal aus (Windows: PowerShell). Scanne den QR-Code mit WhatsApp auf deinem Telefon.
+
+## Auf einem Server oder Computer ohne die App
+
+Unter Linux und macOS macht die CLI dasselbe, ohne Anmeldung:
+
+```sh
+mexerica wacli install
+mexerica wacli status
+mexerica wacli uninstall
+```
+
+`install` aktualisiert auch. `status` zeigt die Version und den Befehl, der dein Telefon verknüpft.
+
+## Was du brauchst
+
+- **Desktop:** eine neuere Version als 0.179.0, auf Mac, Windows (x64) oder Linux.
+- **CLI:** eine Version mit dem Befehl `wacli`. Zum Prüfen führe `mexerica wacli --help` aus.
+- **Server deines Teams:** kein Update nötig. iPhone und Android installieren wacli nicht.
+
+## Grenzen
+
+- Mexerica verknüpft dein Telefon nicht, führt wacli nicht aus und liest dessen Nachrichten nicht für dich.
+- Wenn der Download oder die Prüfung fehlschlägt, bleibt, was schon installiert war.
+- Liegt am Platz von wacli schon eine andere Datei, lässt Mexerica sie unverändert und zeigt, wo sie liegt.
+- Das Deinstallieren entfernt nur das Programm. Sitzung und Nachrichten bleiben auf dem Computer. Um den Zugriff zu beenden, trenne es auch auf deinem Telefon, in den verknüpften Geräten von WhatsApp.

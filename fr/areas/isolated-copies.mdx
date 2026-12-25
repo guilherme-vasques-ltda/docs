@@ -29,10 +29,34 @@ Si le dossier du projet contient au moins deux dépôts Git, **Dossiers à inclu
 Une petite étiquette indique le nom de chaque dossier et résume ses modifications. Cliquez sur n’importe laquelle pour ouvrir **Gérer la copie isolée**. Vous y voyez la branche et l’état de chaque dossier, ainsi que ses commandes :
 
 - **Ouvrir le dossier** ouvre ce dossier. **Mettre à jour depuis le projet principal** récupère les dernières modifications. **Ajouter au projet principal** ajoute les modifications du dossier au projet principal.
-- **Envoyer pour révision** s’affiche si le dossier contient des modifications et si le **Bouton enregistrer et envoyer** est activé. L’application enregistre vos modifications sur votre ordinateur, envoie la branche sur GitHub et ouvre ou réutilise une pull request. Si une révision est déjà ouverte, le bouton indique **Envoyer les modifications**. Vous pouvez choisir **Annuler** entre deux étapes. Ce qui a déjà été enregistré reste sur votre ordinateur.
+- **Ouvrir le terminal** ouvre la copie dans le terminal, quand elle ne contient qu’un dépôt. **Actualiser** vérifie de nouveau l’état.
+- **Envoyer pour révision** s’affiche si le dossier contient des modifications et si le **Bouton enregistrer et envoyer** est activé. L’application enregistre vos modifications sur votre ordinateur, envoie la branche sur GitHub et ouvre ou réutilise une pull request. Si une révision est déjà ouverte, le bouton indique **Envoyer les modifications**. Vous pouvez choisir **Annuler** entre deux étapes. Ce qui a déjà été enregistré reste sur votre ordinateur. L’application refuse d’enregistrer les fichiers qui ressemblent à des secrets, comme les fichiers `.env` et les clés, et les liste pour que vous les ajoutiez à `.gitignore`.
 - Si une mise à jour est en pause, choisissez **Continuer la mise à jour** ou **Annuler la mise à jour**. En cas de conflit, vous pouvez aussi choisir **Demander au Bot de corriger** si cette option est activée.
 
 **Terminer la copie isolée** et **Abandonner la copie isolée** s’appliquent à toute la copie, pas à un dossier en particulier. En principe, **Terminer la copie isolée** reste désactivé tant que vous n’avez pas ajouté les modifications de tous les dossiers au projet principal.
+
+- **Abandonner la copie isolée** jette la copie et ses fichiers.
+- **Détacher de la conversation** garde la copie, mais elle n’est plus liée à cette conversation.
+- **Supprimer la branche terminée** retire la branche restée après avoir terminé.
+
+Quand vous ne pouvez pas utiliser un bouton, une phrase en dessous explique pourquoi.
+
+## Voir ce que le Bot a modifié
+
+Dans une copie avec un seul dépôt, ouvrez **Gérer la copie isolée** et choisissez **Ce que le Bot a modifié**. Le panneau montre les fichiers modifiés depuis la branche d’où la copie est partie.
+
+- Choisissez **Empilé** ou **Côte à côte**. Vous pouvez aussi **Masquer les changements d'espaces uniquement** et utiliser les **Couleurs adaptées au daltonisme**.
+- Cliquez sur une ligne pour écrire un commentaire. Maintenez Shift et cliquez sur une autre ligne du même côté pour marquer une plage. **Ajouter un commentaire** place les lignes et votre remarque dans la zone de saisie, et le Bot les reçoit quand vous envoyez.
+- Les fichiers très gros, binaires ou générés apparaissent sans leur contenu, avec la raison.
+- **Dernier tour** n’est pas encore disponible.
+
+Pour commenter, ouvrez le panneau depuis une conversation. Vous pouvez désactiver ce panneau dans **Paramètres → Apparence**.
+
+## Voir toutes les copies sur cet ordinateur
+
+Dans **Paramètres → Cet ordinateur**, la liste **Copies isolées** montre le projet, la branche, le dossier et les modifications de chaque copie. **En cours d’utilisation** signifie qu’un Bot y travaille.
+
+Utilisez **Ouvrir la conversation** ou **Ouvrir le dossier** pour aller à la copie. La liste ne supprime et ne termine rien, et les copies terminées n’y figurent pas. La taille n’est mesurée que sous Linux ; Mac et Windows affichent **Taille indisponible**.
 
 ## Résoudre les conflits
 
@@ -40,7 +64,9 @@ Si les mêmes fichiers ont changé dans la copie et dans le projet principal, la
 
 ## Modifier vos paramètres
 
-Allez dans **Paramètres** → **Apparence** → **Copies isolées**. Les deux options sont activées par défaut :
+Pour masquer **Envoyer pour révision**, désactivez le **Bouton enregistrer et envoyer** dans **Gérer la copie isolée**.
+
+Pour les autres options, allez dans **Paramètres** → **Apparence** → **Copies isolées**. Les deux options sont activées par défaut :
 
 - **Affiche le bouton pour demander au Bot de corriger les conflits dans les copies isolées.**
 - **Permet à une nouvelle copie isolée d’inclure plusieurs dépôts quand le dossier du projet en contient plusieurs.**

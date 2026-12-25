@@ -7,7 +7,9 @@ description: "Wähle, wo ein Bot läuft (dein Computer, ein selbst gehosteter Se
 In Mexerica sind **Computer** und **Motor** zwei verschiedene Dinge:
 
 - **Computer** ist das Gerät, auf dem Dateien liegen und Befehle laufen: dein Mac, Windows- oder Linux-Rechner, ein eigener Server oder eine Cloud-**Box**.
-- **Motor** ist das dort installierte KI-Werkzeug (Claude Code, Codex und andere), das die Durchläufe des Bots ausführt. In der App heißt es **Motor für diesen Bot** und steht unter **Motoren**.
+- **Motor** ist das dort installierte KI-Werkzeug (Claude Code, Codex und andere), das die Durchläufe des Bots ausführt. In der App heißt es **Motor für diesen Bot**, **Motoren** oder einfach **KI**.
+
+Wie du jeden Rechner verbindest, teilst und pflegst, steht unter [Computer für deine Bots](/de/bots/computers) und [Gemietete Computer](/de/bots/rented-computers). Damit ein Bot deinen Kalender oder deine Notizen nutzen kann, siehe [Geräte-Apps](/de/apps/device-apps).
 
 ## Unterstützte Motoren
 
@@ -17,12 +19,20 @@ Mexerica nutzt Adapter, die mit dem Konto oder den Zugangsdaten laufen, die du b
 | :--- | :--- |
 | **Claude Code** | Läuft über einen ACP-Adapter mit deinem eigenen Claude-Konto. |
 | **Codex** | Läuft über einen ACP-Adapter mit deinem eigenen ChatGPT/OpenAI-Konto. |
-| **OpenCode** | Lokal oder in den offiziellen Images unterstützt. |
-| **Grok Build** | Lokal oder in den offiziellen Images unterstützt. |
-| **Antigravity** | Lokal oder in den offiziellen Images unterstützt. |
-| **Hermes** | In den offiziellen Projekt-Images verfügbar. |
+| **OpenCode**, **Grok Build**, **Antigravity**, **DeepSeek Harness** und **Hermes Agent** | Laufen auf deinem Computer oder in den offiziellen Images. |
+| **Pi** | Läuft auf deinem Computer. |
+| **Cursor**, **CodeBuddy** und **MiniMax Code** | Laufen auf Mac und Linux. Nicht unter Windows verfügbar. |
+| **Benutzerdefiniertes ACP** | Für Entwickler: verbindet ein anderes ACP-kompatibles Programm, auf Mac und Linux. |
 
 Im Chat wählst du **Modell** und **Aufwand**, die der aktive Motor anbietet. Unter **Deine KI verbinden** verknüpfst du Anbieter mit eigenem Schlüssel; derselbe Anbieter kann mehrere nummerierte Profile haben, und ein pausierender Bot kann das Profil wechseln, ohne seinen Chatverlauf zu verlieren.
+
+### Vercel Token Pass
+
+Wenn du den **Vercel Token Pass** abonniert hast, verbinde die Karte **Vercel AI Gateway** mit einem einzigen Schlüssel. In der Modellauswahl von Desktop stehen die im Pass enthaltenen Modelle zuerst, in der Gruppe **Vercel Token Pass**; der vollständige Katalog bleibt direkt darunter. Um die Gruppe zu finden, suche nach „token pass“.
+
+- Die Gruppe filtert nur, was angezeigt wird, nicht, was abgerechnet wird. Mit einem normalen Schlüssel verbraucht ein Modell außerhalb des Passes deine bezahlten Vercel-Guthaben.
+- Um nie zusätzliches Guthaben auszugeben, erstelle den Schlüssel bei Vercel mit **Restrict to Token Pass only**. **Testschlüssel** akzeptiert diesen Schlüssel, der nur mit den Modellen des Passes funktioniert.
+- Siehe die [Vercel-Dokumentation](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
 
 ### Standardmodell für neue Bots
 
@@ -32,11 +42,35 @@ Unterhalb der Liste in **Deine KI verbinden** legt der Block **Standardmodell f�
 - Nur ein Team-Admin kann dies ändern; andere Mitglieder sehen den gewählten Wert.
 - Der Standard gilt beim Erstellen des neuen Bots auf dieser Verbindung. Danach änderst du das Modell wie gewohnt im Chat.
 
+## Automatischer Wechsel zwischen Verbindungen
+
+Die Reihenfolge der Verbindungen unter **KI für Bots** bestimmt, welche Verbindung das Team nach einem Fehler als Nächstes versucht.
+
+In Desktop kann ein Administrator auch **Gleichwertige KI-Modelle** einrichten: Wähle ein Modell pro Verbindung, insgesamt zwei bis zwölf Modelle, und speichere. Nutzt ein Gespräch ein Modell aus dieser Gruppe, wechselt es automatisch nur zu einem anderen Modell der Gruppe, in der üblichen Reihenfolge des Teams. Ist keines verfügbar, bleibt das Gespräch beim bisherigen Modell.
+
+- Manuelle Auswahlen und Gespräche mit einem Modell außerhalb der Gruppe ändern sich nicht.
+- Die Einstellung ist zunächst eingeschaltet. Ohne Gruppe oder bei ausgeschaltetem Schalter gilt die übliche Reihenfolge.
+- Nur Verbindungen, die den automatischen Wechsel bereits unterstützen, nehmen teil.
+- Ältere Server zeigen diese Einstellung nicht. Ein Countdown und eine automatische Rückkehr zum ersten Modell sind noch nicht verfügbar.
+
 ## Schlüssel im falschen Anbieter eingefügt
 
 Wenn du einen Schlüssel einfügst, der eindeutig zu einem anderen Unternehmen gehört (zum Beispiel ein Anthropic-Schlüssel im OpenAI-Feld), sagt Desktop, von welchem Unternehmen er zu sein scheint, und lässt **Verbinden** (oder **Anmelden**) aus, bis du den richtigen Schlüssel einfügst oder den Anbieter dieses Unternehmens wählst. Der Schlüssel wird nie gesendet, und die Warnung zeigt nie einen Teil davon.
 
 Gateways wie OpenRouter, **Deine eigene Adresse** und Schlüssel in einem Format, das Desktop nicht erkennt, werden nie blockiert. Das gilt in **Verbinde deine KI** und bei der Anmeldung mit API-Schlüssel für Claude Code und Codex.
+
+## Den KI-Schlüssel aus deinem Terminal verwenden
+
+**Wo es geht:** nur auf Desktop (Mac, Windows und Linux), am Computer selbst und mit einem aktuellen Server.
+
+Vielleicht hat das Terminal auf diesem Computer schon einen KI-Schlüssel für **Claude Code**, **Codex** oder **Pi**. Ist für dieses Programm in Mexerica nichts verbunden, fragt Desktop einmal, ob deine Bots den Schlüssel verwenden dürfen. Wähle **Meinen Schlüssel verwenden** oder **Nicht verwenden**.
+
+- **Wann er verwendet wird:** nur für deine eigenen Nachrichten und für Automatisierungen, die du erstellt hast. Die Kosten gehen auf dein Konto bei dieser KI.
+- **Wann nicht:** bei Nachrichten von Teammitgliedern, auch nicht in einer Gruppe mit deinem Bot oder auf einem Computer, den du teilst.
+- **Wo er bleibt:** nur auf diesem Computer. Änderst du den Schlüssel im Terminal, gilt der neue beim nächsten Start des Programms.
+- **Was zuerst kommt:** Was du in Mexerica verbunden hast, hat immer Vorrang.
+- **Wenn du es dir anders überlegst:** Schalte in den Einstellungen dieses Computers **KI-Schlüssel aus Ihrem Terminal verwenden** ein oder aus.
+- **Nicht dabei:** Zugänge über Amazon Bedrock, Google Vertex AI oder Microsoft Foundry.
 
 ## Offizielle Server-Images
 
@@ -51,14 +85,27 @@ Veröffentlichte Varianten umfassen `claude-code`, `codex`, `grok`, `antigravity
 ## Lokaler Computer, selbst gehosteter Server und Box
 
 - **Lokaler Computer:** ideal für Repositories, die schon auf deinem Rechner liegen. Schläft oder schaltet sich der Computer aus, pausiert der Durchlauf, bis er zurück ist.
-- **Selbst gehosteter Server:** hält den Motor rund um die Uhr für lange Aufgaben, geplante Automatisierungen und mobile Kontrolle verfügbar.
-- **Box:** ein Cloud-Linux-Computer mit eigenem Desktop, der Bots und Aufgaben 24 Stunden am Tag ausführt, während dein Laptop zugeklappt ist. Jede Box teilt ihren Desktop mit allen Berechtigten; eine pausierte Box verbraucht keine Team-Ressourcen.
+- **Ein Computer, der immer an ist:** hält den Motor rund um die Uhr für lange Aufträge, geplante Automatisierungen und mobile Kontrolle verfügbar. Siehe [Server oder VPS verbinden](/de/bots/connect-server).
+- **Box:** ein Cloud-Linux-Computer mit eigenem Desktop, der Bots und Aufträge 24 Stunden am Tag ausführt, während dein Laptop zugeklappt ist. Jede Box teilt ihren Desktop mit allen Berechtigten; eine pausierte Box verbraucht keine Team-Ressourcen.
+- **Ruhende Gespräche schlafen ein:** Nach 30 Minuten ohne Aktivität stoppt das KI-Programm des Gesprächs und gibt den Speicher des Computers oder Servers frei. Deine nächste Nachricht weckt es mit demselben Verlauf; diese erste Antwort kann ein paar Sekunden länger dauern. Ein Gespräch, das gerade antwortet, auf eine Freigabe wartet oder im Hintergrund arbeitet, bleibt wach, und die Zeitpläne des Bots laufen weiter. Das gilt für Chats aus allen Apps, außer mit der in Desktop eingebauten KI oder der KI, die direkt auf dem iPhone läuft. Wer den Server betreibt, kann es ausschalten.
+
+## Was Bots in deinen Apps tun (Mac und Windows)
+
+Ist **Öffnen und verwendest du Apps** eingeschaltet, öffnen deine Bots Apps, klicken, tippen, nutzen Tastenkürzel, füllen Tabellen aus und speichern Dateien auf deinem Computer. Dafür brauchst du eine aktuelle Desktop-App; eine ältere liest nur den Bildschirm.
+
+- **Ein- oder ausschalten:** die Auswahl findest du in Mexerica in den Einstellungen dieses Computers. Bei einer Neuinstallation auf deinem eigenen Computer ist sie anfangs eingeschaltet.
+- **Ein Fenster nach dem anderen:** jede Aktion nennt ein Fenster. Kann die App dieses Fenster nicht bestätigen, wird nichts gesendet.
+- **Im Browser:** Bots wechseln Tabs und scrollen. Für die Arbeit auf der Seite selbst nutzen sie die Mexerica-Erweiterung für Chrome oder den Browser des Gesprächs.
+- **Was dir überlassen bleibt:** Felder für Passwörter, Tresor und Zahlungen, die Kauf- und Zahlungsschaltflächen, die die App erkennt, sowie die Systemeinstellungen.
+- **Teilweise verdecktes Fenster:** Sieht der Bot nur einen Teil des Fensters, prüft Mexerica vor einem Klick oder Ziehen das ganze Fenster. Kann es das Ziel dann immer noch nicht prüfen, stoppt die Aktion.
+- **Terminals und Code-Editoren:** dort tippen Bots nichts. Befehle laufen nur über **Benutze das Terminal**.
+- **Frag vor jeder App:** bei einer Neuinstallation anfangs aus. Deine eigenen Bots nutzen Apps dann in einem Chat, in dem du bist, ohne Karte für jede App. Bots anderer Personen und Automatisierungen fragen immer.
 
 ## Zwischen Computern oder Motoren wechseln
 
 Du kannst einen Chat von einem Computer oder Motor auf einen anderen verschieben. Der Chatverlauf zieht mit um; Dateien im Arbeitsordner der alten Maschine bleiben gegebenenfalls dort.
 
-Wenn ein Motor kein Kontingent mehr hat, offline ist oder ein Durchlauf fehlschlägt, können seine Chats auf den in den Einstellungen gewählten Alternativmotor und danach auf dessen Reserve wechseln. Der Verlauf zieht immer mit; Dateien im Arbeitsordner bleiben dort, wo sie waren.
+Wenn ein Motor kein Kontingent mehr hat, offline ist oder ein Durchlauf fehlschlägt, können seine Chats auf den Motor wechseln, der unter **Rückfall** in den Details der KI unter **Einstellungen → Computer und KI** gewählt ist, und danach auf dessen eigenen Ersatz. Der Verlauf zieht immer mit; Dateien im Arbeitsordner bleiben dort, wo sie waren.
 
 <Tip>
   Hat das Team beim Erstellen eines Bots keinen verbundenen Computer, weist dich die App darauf hin, zuerst einen Online-Motor zu verbinden.

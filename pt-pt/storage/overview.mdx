@@ -61,7 +61,7 @@ Todos os serviços pedem as mesmas quatro coisas. O guia de cada serviço mostra
 
 <Steps>
   <Step title="Abra a página">
-    - **Desktop:** **Definições → Ficheiros e armazenamento → Ligar o meu armazenamento**.
+    - **Área de trabalho:** **Definições → Você → Ficheiros e armazenamento → Ligar o meu armazenamento**.
     - **iPhone e Android:** em **Ficheiros** de um Bot, no cartão "Para onde vão os novos ficheiros", toque em **Ligar o meu armazenamento**.
   </Step>
   <Step title="Escolha o serviço">
@@ -81,8 +81,34 @@ Se o teste falhar, a mensagem indica o que corrigir: bucket não encontrado, cha
 - **Desligar** volta a enviar novos ficheiros para o armazenamento do Mexerica. Os ficheiros que já estão no seu bucket continuam lá e continuam a abrir na aplicação. Nada é apagado do bucket.
 - Se o serviço recusar as chaves mais tarde (por exemplo, se apagou a chave no painel), a aplicação avisa que o bucket precisa de ser ligado novamente.
 
+- Pode ter uma ligação por equipa.
+
+## Trazer os ficheiros que já tem
+
+Ligar um bucket só muda para onde vão os ficheiros novos. Para trazer os antigos:
+
+1. Na Área de trabalho, abra **Definições → Você → Ficheiros e armazenamento**.
+2. Em **Ficheiros que já tem**, clique em **Mover os meus ficheiros para aqui**.
+3. Acompanhe a cópia. **Parar** interrompe-a, e o que já foi movido fica no sítio novo.
+4. No fim, confirme os ficheiros e escolha **Apagar cópias antigas**. Nada é apagado antes de confirmar.
+
+## Espaço e limites
+
+Estas são as predefinições. O administrador do servidor pode alterá-las.
+
+- **Tamanho de cada ficheiro:** até 100 MiB.
+- **Lixo:** os ficheiros ficam 30 dias e contam para o espaço usado.
+- **Espaço gratuito no armazenamento do Mexerica:** 1 GiB por pessoa, quando o servidor usa um bucket próprio.
+
+O ecrã não mede o espaço usado no seu bucket. Veja isso no painel do serviço.
+
 ## Dicas de segurança
 
 - Crie uma chave **só para este bucket**, com leitura e escrita. Não use a chave principal da conta.
+- Escreva as chaves apenas na página de ligação da app. Nunca as envie num chat, nem a um Bot.
 - Mantenha o bucket **privado**. O Mexerica não precisa de acesso público.
 - Se uma chave vazar, apague-a no painel do serviço, crie outra e use **Alterar** na aplicação.
+
+## Para quem gere o servidor
+
+No seu próprio servidor, esta opção vem desligada. Para a ligar, veja [Files and Drive](/en/hosting/environment-variables#files-and-drive) nas variáveis de ambiente.

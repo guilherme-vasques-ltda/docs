@@ -1,0 +1,97 @@
+---
+title: "Konto i logowanie"
+sidebarTitle: "Konto i logowanie"
+description: "Zmień profil, włącz weryfikację dwuetapową, dodaj klucze, wyloguj inne urządzenia i użyj własnego serwera."
+---
+
+Ta strona pokazuje, jak dbać o swoje konto. Zasady stojące za poszczególnymi zabezpieczeniami znajdziesz w [Bezpieczeństwie i uprawnieniach](/pl/security/overview).
+
+## Użyj własnego serwera
+
+Domyślnie aplikacje łączą się z serwerem Mexerica (`https://api.mexerica.app`). Aby korzystać z własnego serwera, ustaw jego adres na ekranie logowania, zanim się zalogujesz:
+
+- **Pulpit:** otwórz menu **⋯** w prawym górnym rogu ekranu logowania i kliknij **Samodzielnie? Ustaw punkt końcowy API**.
+- **iPhone i Android:** użyj **Ustawienia serwera** na ekranie logowania.
+
+Logowanie przez Google nie działa na własnym serwerze, bo przechodzi przez hostowaną stronę, której taki serwer nie ma. Zamiast tego użyj kodu z e-maila. Jak uruchomić serwer, opisuje [Własny hosting](/pl/hosting/self-host).
+
+## Kilka kont na jednym komputerze
+
+W wersji na komputer użyj **Dodaj konto** w menu konta na pasku bocznym, aby zalogować się na drugie konto. Na pozostałych zostajesz zalogowany i możesz wrócić w każdej chwili.
+
+## Zmień swój profil
+
+W **Ustawienia → Profil** zmień zdjęcie, **Nazwa** i **Nazwa użytkownika**, a potem kliknij **Zapisz zmiany**. Nazwa może mieć do 100 znaków. Nazwa użytkownika może mieć do 40 znaków i przyjmuje litery, cyfry, podkreślenia i łączniki.
+
+E-maila do logowania nie można tam zmienić. **Wyloguj się** wylogowuje konto tylko na tym komputerze.
+
+## Włącz weryfikację dwuetapową
+
+Po włączeniu logowanie wymaga też kodu z aplikacji uwierzytelniającej, takiej jak 1Password albo Google Authenticator.
+
+<Steps>
+  <Step title="Otwórz Bezpieczeństwo">
+    W wersji na komputer przejdź do **Ustawienia → Prywatność i bezpieczeństwo → Bezpieczeństwo** i włącz **Weryfikacja dwuetapowa**. Trzeba było zalogować się w ciągu ostatnich 10 minut. Jeśli nie, użyj **Wyloguj się i zaloguj ponownie**.
+  </Step>
+  <Step title="Zeskanuj kod QR">
+    Zeskanuj kod QR aplikacją uwierzytelniającą albo wpisz w niej pokazany klucz.
+  </Step>
+  <Step title="Wpisz kod">
+    Wpisz 6-cyfrowy kod i kliknij **Włącz**.
+  </Step>
+  <Step title="Zachowaj kody odzyskiwania">
+    Jest 10 kodów i każdy działa raz. Są pokazywane tylko teraz: kliknij **Skopiuj kody**, schowaj je w bezpiecznym miejscu, a potem kliknij **Uratowałem ich**.
+  </Step>
+</Steps>
+
+- **Nie masz już aplikacji uwierzytelniającej?** Podczas logowania wybierz **Użyj kodu odzyskiwania**.
+- **Kończą się kody?** Użyj **Nowe kody odzyskiwania**. Stare przestaną działać.
+- **Za dużo błędnych kodów:** po 10 w ciągu 15 minut trzeba poczekać.
+- **Wyłączanie:** wyłącz przełącznik i potwierdź kodem.
+
+## Dodaj klucz
+
+Klucz (passkey) zastępuje kod z aplikacji: użyjesz Touch ID, Windows Hello albo klucza sprzętowego. Działa tylko w wersji na komputer i sam Cię nie loguje: to drugi krok logowania.
+
+1. Włącz weryfikację dwuetapową.
+2. W **Bezpieczeństwo** kliknij **Dodaj klucz**.
+3. Dokończ w przeglądarce, która się otworzy.
+
+Możesz mieć do 10 kluczy. Aby usunąć jeden, kliknij **Usuń** i potwierdź kodem.
+
+## Sprawdź i zakończ sesje na urządzeniach
+
+W **Ustawienia → Prywatność i bezpieczeństwo → Zalogowane urządzenia** zobaczysz, gdzie Twoje konto jest otwarte.
+
+- **Wyloguj się** obok urządzenia kończy tylko tę sesję.
+- **Wyloguj się ze wszystkich pozostałych urządzeń** zostawia zalogowany tylko ten komputer.
+
+Urządzenie nieużywane przez 14 dni musi zalogować się ponownie. Każde logowanie trwa najwyżej 30 dni.
+
+## Połącz lub usuń metodę logowania
+
+W **Ustawienia** > **Prywatność i bezpieczeństwo** > **Bezpieczeństwo** blok **Metody logowania** pokazuje kod e-mail i każdą metodę logowania oferowaną przez serwer, z oznaczeniem **Połączono** lub **Nie podłączony**.
+
+### Połącz metodę logowania
+
+<Steps>
+  <Step title="Kliknij Połącz">
+    W **Metody logowania** kliknij **Połącz** obok metody logowania. Aplikacja otworzy przeglądarkę.
+  </Step>
+
+  <Step title="Zaloguj się u dostawcy">
+    Na stronie otwartej w przeglądarce zaloguj się na konto dostawcy, na przykład Google albo Apple.
+  </Step>
+
+  <Step title="Potwierdź kodem wysłanym e-mailem">
+    Mexerica wysyła kod na e-mail Twojego konta. Wpisz go na stronie w przeglądarce. Kod wygasa po pięciu minutach. Po potwierdzeniu metoda logowania ma status **Połączono**.
+  </Step>
+</Steps>
+
+### Usuń metodę logowania
+
+Otwórz menu obok połączonej metody logowania (przycisk „więcej” z jej nazwą), wybierz **Usuń** i potwierdź. Możesz ją połączyć ponownie, kiedy chcesz.
+
+- Usunięcie metody logowania wymaga świeżego logowania. Jeśli od zalogowania minęło ponad 10 minut, aplikacja poprosi o wylogowanie i ponowne zalogowanie.
+- Serwer nie pozwoli usunąć ostatniego sposobu logowania na konto.
+- Dla Apple i OIDC przycisk **Usuń** pojawia się tylko wtedy, gdy serwer pozwala usuwać te metody.

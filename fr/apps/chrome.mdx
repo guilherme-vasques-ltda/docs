@@ -31,13 +31,18 @@ Pour vous déconnecter, ouvrez les **Réglages** de l'extension et cliquez sur *
 ## Ce qu'elle fait
 
 - **Discuter à côté du site.** Choisissez l'espace de travail, parlez à Berga ou à un Bot et regardez la réponse arriver. Vous pouvez joindre des fichiers et des images, et enregistrer un message vocal converti en texte.
+  - **Fichiers :** jusqu’à 10 par message. Choisissez-les, collez-les ou glissez-les dans le panneau, et citez chacun avec son étiquette, comme `@img1`.
+  - **Voix :** jusqu’à 5 minutes par enregistrement, avec pause et reprise.
+  - **Préférences :** choisissez le moteur d’IA et le modèle de la conversation.
+  - **Fichiers de l’assistant :** téléchargez les fichiers créés par Mexerica.
 - **Utiliser cette page.** Envoie l'adresse, le titre, le texte sélectionné et le contenu de l'onglet à la conversation. Elle ne lit jamais ce que vous saisissez dans les champs de formulaire.
-- **Annoter.** Cliquez jusqu'à 10 endroits sur la page, écrivez ce que vous voulez changer à chacun et envoyez l'image annotée dans la conversation. Appuyez sur Échap pour quitter.
-- **Agir dans le navigateur.** Mexerica peut regarder la page, cliquer, taper et naviguer pour vous. Il travaille dans des onglets séparés (un groupe d'onglets coloré ou sa propre fenêtre) sans voler votre attention.
+- **Annoter.** Cliquez jusqu'à 10 endroits sur la page, écrivez ce que vous voulez changer à chacun (1 000 caractères maximum) et envoyez l'image annotée dans la conversation. Appuyez sur Échap pour quitter.
+- **Agir dans le navigateur.** Mexerica peut regarder la page, cliquer, taper et naviguer pour vous. Il travaille dans des onglets séparés sans voler votre attention. Dans **Réglages → Onglets en arrière-plan**, choisissez **Groupe d’onglets** ou **Fenêtre dédiée**.
 - **Mentions sur X.** Répondez à une publication sur x.com en mentionnant **@mexericabot**, par exemple « @mexericabot enregistre ça ». Quand vous cliquez sur **Répondre**, l'extension envoie la publication et le fil au-dessus dans le panneau, et le Bot fait ce que vous avez demandé. Si vous n'écrivez pas de demande, il résume et analyse la publication.
   - Votre réponse est publiée sur X comme d'habitude, comme n'importe quelle réponse. L'extension lit uniquement ce qui est à l'écran ; elle ne publie jamais à votre place.
+  - **Répondre directement sur X :** pour que **@mexericabot** réponde à votre mention sur X, ouvrez **Réglages → Mentions sur X (Twitter) → Votre compte X** et cliquez sur **Lier mon compte X**. Il ne répond qu’au compte que vous liez. Certains serveurs ne proposent pas cette option.
   - Cela fonctionne uniquement dans le Chrome où l'extension est installée et connectée.
-  - Pour désactiver ou changer le nom d'utilisateur, ouvrez **Réglages > Mentions sur X**.
+  - Pour désactiver, changer les noms d’utilisateur surveillés ou choisir le Bot qui reçoit les mentions, ouvrez **Réglages → Mentions sur X (Twitter)**.
 
 ### Vous gardez le contrôle
 
@@ -51,6 +56,39 @@ Dans **Réglages**, sous **Contrôle du navigateur**, choisissez son comportemen
 
 Les boutons **Approuver**, **Refuser**, **Arrêter** et **Continuer** apparaissent directement sur la page. Dès que vous fermez le panneau, Mexerica cesse immédiatement de contrôler le navigateur.
 
+### Utiliser tout votre Chrome
+
+Par défaut, Mexerica n’utilise que l’onglet du panneau et les onglets qu’il ouvre. Quand le panneau demande **Laisser Mexerica utiliser votre Chrome ?**, vous choisissez :
+
+- **Utiliser mon Chrome :** il peut travailler dans tous les onglets et comptes auxquels vous êtes connecté, comme l’e-mail et les réseaux sociaux, sans demander à chaque étape. Ce qu’il fait part en votre nom. Les onglets de navigation privée restent hors de portée.
+- **Pas maintenant :** rien ne change.
+
+Les mots de passe, le Vault, les codes de sécurité et les paiements demandent toujours votre accord. Pour retirer l’autorisation, ouvrez **Réglages → Utilisation de votre Chrome → Désactiver**. Le travail s’arrête aussitôt. Vous déconnecter la retire aussi.
+
+### Qui peut demander à un Bot d'utiliser votre Chrome
+
+Vous seul, le propriétaire du Bot. Quand la demande vient de vous, votre Bot peut travailler dans votre Chrome. Quand elle vient de quelqu'un d'autre, il fait le reste normalement, sans utiliser votre Chrome.
+
+- **Discussions de groupe.** Si un collègue, ou le Bot d'un collègue, participe à la même demande, le Bot n'utilise pas votre Chrome. Quand il a terminé, vous pouvez refaire la demande dans un nouveau message.
+- **Workflows.** Si un collègue lance une exécution, ou s'il approuve, relance ou reprend une étape, les étapes suivantes de cette exécution n'utilisent pas votre Chrome.
+- **Automatisations.** Elles peuvent utiliser votre Chrome à l'heure prévue ou quand vous les lancez vous-même. Elles ne l'utilisent pas quand un webhook ou un événement d'un compte connecté les déclenche.
+
+## Autres réglages
+
+Les **Réglages** de l’extension proposent aussi :
+
+- **Apparence** (**système**, **Clair** ou **Sombre**) et **Langue**.
+- **Notifier lorsqu’une approbation est nécessaire :** une notification système quand le panneau est en arrière-plan.
+- **Entrée commence une nouvelle ligne :** utile pour les longs messages.
+- **Diagnostic technique :** **Copier le diagnostic** aide quand vous parlez à l’assistance.
+- **À propos de Mexerica :** la version, **Copier la version** et les liens d’aide. Chrome met l’extension à jour tout seul.
+
+### Plusieurs étapes à la fois
+
+Avec une extension à jour, Mexerica peut envoyer ensemble les étapes déjà claires, comme remplir et envoyer un formulaire (jusqu’à 20). Il s’arrête à la première qui échoue, n’a aucun effet, est refusée par vous ou ouvre une autre page. **Arrêter** met fin avant l’étape suivante.
+
+**Paiements :** la carte d’approbation montre le total. Si un montant change sur la page, une nouvelle carte apparaît. Quand l’extension ne peut pas confirmer le total, vous terminez le paiement sur la page elle-même.
+
 ## Autorisations demandées
 
 | Autorisation | Pourquoi |
@@ -62,6 +100,7 @@ Les boutons **Approuver**, **Refuser**, **Arrêter** et **Continuer** apparaisse
 | Débogueur | Voir l'écran, cliquer et taper pour de vrai, et lire les erreurs de la page. Chrome affiche le bandeau « Mexerica for Chrome started debugging this browser » pendant ce temps. |
 | Identité | Se connecter avec Google ou Apple. |
 | Notifications (facultatif) | Vous prévenir quand une action attend votre accord. Demandé uniquement si vous activez l'option dans les Réglages. |
+| Téléchargements (facultatif) | Savoir dans quel dossier un fichier téléchargé a été enregistré. Si vous refusez, le téléchargement fonctionne quand même. |
 | Microphone (facultatif) | Enregistrer votre voix. Chrome le demande au premier enregistrement. |
 
 ## Supprimer

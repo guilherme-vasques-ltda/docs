@@ -1,0 +1,54 @@
+---
+title: "Connect a server or VPS"
+sidebarTitle: "Connect a server"
+description: "Keep your Bots working on a Linux server, over SSH or with one command."
+---
+
+Connect a Linux server so your Bots keep working while your computer is off. It can be a VPS from any company or a computer of your own.
+
+## Before you start
+
+- The server needs Linux x64 or ARM64 and internet access.
+- Use Desktop. On a phone you can follow the work, but not start the connection.
+- Bots run as the server user that did the install. They can reach whatever that user can reach.
+
+## Connect over SSH
+
+<Steps>
+  <Step title="Open Add computer">
+    Go to **Settings → Computers & AI**, click **Add computer** and choose **Your own computer**.
+  </Step>
+  <Step title="Enter the server">
+    Type `user@address`, or the name in this computer's SSH configuration.
+  </Step>
+  <Step title="Click Connect">
+    Mexerica installs what is missing on the server and adds it to your list of computers.
+  </Step>
+</Steps>
+
+The app uses the SSH and the keys already on this computer. They are never sent to Mexerica.
+
+If this is the first time you reach that server, the connection is refused. Run `ssh user@address` in the terminal, check and accept the server's key, and try again.
+
+## Connect with a command
+
+Use this if you are already inside the server.
+
+1. In **Your own computer**, click **Copy** next to the command.
+2. Paste and run it on the server.
+
+<Warning>
+  The command works once and expires in 1 hour. Do not send it to anyone: it links the server to your account.
+</Warning>
+
+## After connecting
+
+- Mexerica comes back by itself when the server restarts.
+- The server belongs to your account only. To let the team use it, open its **⋯** menu and choose **Manage access…**.
+- The server still needs an AI. Sign in with your account, as shown in [Engines & computers](/en/bots/runtimes). Mexerica AI does not run on a VPS yet.
+
+## If something goes wrong
+
+- **The server is blocked from reaching Mexerica:** the hosting company's network was refused. Use another company or contact support.
+- **Expired command:** copy a new one.
+- **Self-hosted Mexerica server:** when it does not offer the installer, only computers that already have the [CLI](/en/apps/cli) can join. Check the box saying the Mexerica CLI is already installed on this computer.

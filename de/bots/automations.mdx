@@ -4,12 +4,12 @@ sidebarTitle: "Automatisierungen & Auslöser"
 description: "Plane wiederkehrende Routinen, starte Bots über Webhooks oder Ereignisse verbundener Konten und behalte alles im Automatisierungskalender im Blick."
 ---
 
-**Automatisierungen** (**Auslöser**) lassen einen Bot geplante Routinen ausführen oder auf externe Ereignisse reagieren, ohne dass du jedes Mal einen prompt eintippen musst. Verwalte sie in der Automatisierungsansicht und prüfe kommende Läufe im **Automatisierungskalender**.
+**Automatisierungen** (**Auslöser**) lassen einen Bot geplante Routinen ausführen oder auf externe Ereignisse reagieren, ohne dass du jedes Mal einen prompt eintippen musst. Verfolge sie alle im **Automatisierungskalender** und bearbeite jede in ihrem Gespräch.
 
 ## Arten von Auslösern
 
 - **Zeitplan:** startet einen Bot an den Tagen und Uhrzeiten, die du in deiner Zeitzone wählst (z. B. jeden Morgen offene Punkte prüfen oder überfällige Aufgaben zusammenfassen).
-- **Webhook:** weckt den Bot, wenn ein externer Dienst die eindeutige Adresse des Auslösers mit dem bei der Einrichtung erzeugten Geheimnis aufruft (unterstützt auch signierte AWS-SNS-Benachrichtigungen).
+- **[Webhook](/de/integrations/webhooks):** weckt den Bot, wenn ein externer Dienst die eindeutige Adresse des Auslösers mit dem bei der Einrichtung erzeugten Geheimnis aufruft (unterstützt auch signierte AWS-SNS-Benachrichtigungen).
 - **Ereignisse verbundener Konten:** unterstützt **5 Ereignisse** aus deinen verbundenen Konten:
   - **Gmail:** neue E-Mail eingegangen.
   - **Google Kalender:** Termin erstellt, aktualisiert, abgesagt oder beginnt bald.
@@ -18,19 +18,222 @@ description: "Plane wiederkehrende Routinen, starte Bots über Webhooks oder Ere
 
 - **Von Bots erstellte Auslöser starten AUS (Entwurf):** ein Bot darf einen Auslöser entwerfen, ihn aber **niemals selbst einschalten** — ein Mensch muss ihn immer prüfen und aktivieren.
 - **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen.
+- **Server zur geplanten Zeit ausgeschaltet:** die Automatisierung läuft einmal, sobald der Server wieder da ist, und folgt danach wieder ihrem Zeitplan. Ein Bericht für 8:00 Uhr kann also zum Beispiel erst um 15:00 Uhr kommen. Hat sie mehrere Termine verpasst oder kommt der nächste, bevor der verspätete Lauf beginnt, läuft nur der neueste. Ist der verspätete Lauf schon im Gange, startet der nächste danach.
 - **Ratenbegrenzung:** treffen viele Ereignisse gleichzeitig ein, bündelt Mexerica Spitzen von bis zu **20 Zustellungen** innerhalb des konfigurierten Mindestabstands und hält Überschuss vorübergehend zurück.
 - **Filter, Ablauf und Deduplizierung:** in der Einrichtung kannst du Ereignisse nach Absender oder Inhalt filtern, doppelte Zustellungen überspringen, ein Ablaufdatum setzen und festlegen, welche Zugangsdaten der Bot nutzen darf.
+- **Verdächtige Webhook-Nachricht:** Sieht der Text wie ein untergeschobener Befehl aus, der den Bot täuschen soll, etwa „ignore all previous instructions“, wird er zurückgehalten, bevor der Bot aufwacht. Auf Desktop bietet eine Karte im Gespräch und im **Posteingang** **Trotzdem ausführen**, **Als gelesen markieren**, **Bearbeiten** und **Antwort** an. Handys zeigen nur den Hinweis. Pro Automatisierung werden bis zu **20 Nachrichten pro Stunde** zurückgehalten. Erkannt werden gängige Formulierungen, eine Garantie ist das nicht. Es ist standardmäßig an, aber der Serveradministrator kann es ausschalten. Wenn eine KI sie lesen soll, siehe [Prüfung auf versteckte Befehle](/de/security/hidden-order-check).
 - **Einfache Erinnerungen:** eine Erinnerung ohne Bot schreibt ihren Text einfach zur geplanten Zeit, ohne ein KI-Modell aufzurufen.
+
+## Ein Auftrag pro Element
+
+Aktiviere in Mexerica Desktop **Ein Auftrag pro Element**, wenn eine Automatisierung eine Liste durchgeht, etwa Kunden, Bestellungen oder Pull Requests. Der Bot wird gebeten, für jedes Element einen eigenen Auftrag zu öffnen, und der nächste Lauf überspringt bereits bearbeitete. Die Option ist anfangs aus, weil jeder Auftrag die von dir verbundene KI nutzt.
+
+- **Geänderte Elemente:** Ein geändertes Element wird erneut bearbeitet, sofern die Quelle seine Version nennt, etwa den Zeitpunkt der letzten Aktualisierung.
+- **Grenze:** bis zu **20 Aufträge pro Lauf**. Der Rest wartet auf den nächsten.
+- **Fehler:** Hat ein Auftrag nie begonnen, versucht ein späterer Lauf das Element erneut, bis zu **3 Aufträge** für dieselbe Version. Hat er möglicherweise begonnen, wartet das Element auf dich: Prüfe den Auftrag und wähle **Erneut bearbeiten**, wenn du einen weiteren möchtest.
+- **Ansehen und wiederholen:** Der Editor der Automatisierung zeigt, was der letzte Lauf getan hat, und die Liste der Elemente. Mit **Erneut bearbeiten** öffnet der nächste Lauf, der das Element findet, einen neuen Auftrag; **Rückgängig machen** nimmt das zurück.
+- **Was gespeichert wird:** Kennung, Version, Auftrag und Daten des Elements, nie sein Inhalt. Nur du siehst die Liste.
+
+<Note>
+  Der Bot wählt die Kennung jedes Elements. Ändert sie sich zwischen Läufen, kann ein Element doppelt bearbeitet werden. Die Option gibt es nicht für Automatisierungen, die nur in einem Kanal posten.
+</Note>
+
+## Nächste 7 Tage
+
+**Wo es geht:** Desktop.
+
+Wechsle im **Automatisierungskalender** von **Woche** zu **Nächste 7 Tage**, um zu sehen, was deine Bots und Berga von jetzt bis zum Ende des sechsten Tages nach heute ausführen. Die Bots wählst du an der Seite.
+
+- Eine Routine, die mehrmals am Tag läuft, belegt eine Zeile, mit der Zahl der noch ausstehenden Läufe und der nächsten Uhrzeit.
+- Pausierte Routinen und vergangene Läufe erscheinen nicht.
+- Ein Loop zeigt nur seine nächste Prüfung.
+
+## Automatisierungen auf dem iPhone
+
+Öffne **Bereiche → Automatisierungen**, um alle zu sehen, gruppiert **Nach Ort**, **Nach Uhrzeit** und **Durch Hinweis eines anderen Dienstes**. Mit dem Schalter schaltest du eine ein oder pausierst sie. Tippe auf eine Automatisierung, um ihre Anweisungen und letzten Läufe zu sehen, oder für **Jetzt ausführen**, Bearbeiten oder **Automatisierung löschen**.
+
+1. Tippe auf **+**.
+2. Wähle **Zu einer Uhrzeit**, **Wenn ich ankomme** oder **Wenn ich gehe**.
+3. Wähle einen deiner Bots und schreib, was er tun soll.
+
+Ein Zeitplan, den das Formular nicht darstellen kann, etwa ein Tag im Monat, bleibt, wie er ist. Ändere ihn auf Desktop oder bitte den Bot.
+
+## Automatisierungen nach Ort
+
+**Wo es geht:** Du erstellst sie auf dem iPhone. Desktop und Android zeigen sie an, pausieren sie, setzen sie fort und führen sie aus. Sie sind standardmäßig verfügbar, aber die Serveradministration kann sie abschalten.
+
+Eine Automatisierung kann starten, wenn du an einem Ort ankommst oder ihn verlässt, auch bei geschlossener App. Wähle einen gespeicherten Ort oder speichere beim Erstellen einen neuen.
+
+- **Per Stimme, auch in CarPlay:** Sag in einem auf dem iPhone geöffneten Anruf zum Beispiel: „Wenn ich im Büro ankomme, sag mir meine Nachrichten“. Die Stimme liest vor, was sie verstanden hat, und erstellt sie erst nach einem klaren Ja. Der Ort muss vorher gespeichert sein.
+- **Berechtigung:** iOS braucht den Standortzugriff **Immer**, mit eingeschaltetem genauem Standort. Ohne das wird die Automatisierung gespeichert und wartet. **Jetzt ausführen** funktioniert trotzdem.
+- **Datenschutz:** Die Adresse bleibt nur auf dem iPhone. Mexerica erfährt nur, welche Automatisierung gestartet ist und ob du angekommen oder gegangen bist. Die Adresssuche ist die von Apple. Beim Abmelden werden deine Orte gelöscht.
+- **Ohne Internet:** Die Ankunft wartet bis zu 1 Stunde darauf, gesendet zu werden. Danach wird sie verworfen.
+- **Keine Wiederholungen:** Dieselbe Grenze innerhalb von 10 Minuten erneut zu überqueren, zählt als derselbe Besuch.
+- **Auf dem iPhone pausiert und von einem anderen Gerät eingeschaltet?** Öffne die App auf dem iPhone einmal, damit sie wieder nach Ort starten kann.
+- **Grenzen:** bis zu **20 Orte**, jeweils etwa 200 Meter Umkreis.
+- **Bot-Berechtigungen:** Ankommen oder Gehen genehmigt nichts. Die Automatisierung nutzt nur, was du schon erlaubt hast.
+- Ein Bot kann keine Automatisierung nach Ort erstellen und deine Orte nicht sehen. Der Team-Export lässt diese Automatisierungen aus.
 
 ## Automatisierungskalender
 
-Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** (Monats-, Wochen- und Tagesansicht) und bündelt:
+Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** in den Ansichten **Monat**, **Woche** und **Tag**. Er bündelt:
 
 - vergangene und kommende Automatisierungsläufe;
 - nächste **Loop**-Prüfungen;
 - Erinnerungen;
-- Einträge aus **Meine Aufgaben**, wenn aktiviert.
+- Aufgaben mit Datum und reservierter Zeit aus **Meine Aufgaben**, wenn der Bereich eingeschaltet ist;
+- Termine aus deinem verbundenen **Google Kalender** und aus **Kalender per Link**;
+- geplante Beiträge aus deinen verbundenen Otto-Konten, nur zum Lesen.
+
+Unter **Filter** an der Seite wählst du, was erscheint. Oben stehen die Reiter **Schleifen** und **Einmalige Prüfungen**, wenn der Server sie anbietet. Siehe [Loops](/de/bots/loops) und [Einmalige Prüfungen](/de/bots/one-time-checks).
+
+**Beim Google Kalender entscheidest du:** Ein Bot rührt deinen Kalender nur an, wenn du ihn in einem direkten Gespräch darum bittest. Personen einladen und Termine mit Gästen löschen kannst nur du selbst, in der App. Manche Server verlangen eine eigene Google-Freigabe, damit Bots den Kalender lesen. In diesem Modus können sie keine Termine erstellen, ändern oder löschen.
+
+**Auf Android:** Öffne **Bereiche → Automatisierungen-Agenda**, in den Ansichten **Monat** und **Tag**. Tippe auf eine Automatisierung, um zu sehen, wann sie sich wiederholt, sie einzuschalten oder zu pausieren und ihr Gespräch zu öffnen. Handys zeigen nur Automatisierungen.
 
 <Note>
-  Für Routinen, die auch bei geschlossenem Laptop laufen sollen, führe den Bot auf einem Linux-VPS oder einer Box aus. Für einmalige Nachprüfungen, die der Bot selbst plant, siehe [Loops](/de/bots/loops).
+  Für Routinen, die auch bei geschlossenem Laptop laufen sollen, führe den Bot auf einem Computer aus, der eingeschaltet bleibt, oder auf einer Box. Siehe [Computer](/de/bots/computers). Für einmalige Nachprüfungen, die der Bot selbst plant, siehe [Loops](/de/bots/loops).
 </Note>
+
+## Eine Automatisierung im Kalender erstellen
+
+**Wo es geht:** Desktop (Mac, Windows und Linux). Auf iPhone und Android bitte einen Bot im Chat, die Automatisierung zu erstellen.
+
+1. Öffne den **Automatisierungskalender** in der Ansicht **Woche** oder **Tag** und klicke auf eine freie Uhrzeit.
+2. Wähle **Jede Woche** (an diesem Tag), **Wochentags** oder **Jeden Tag**.
+3. Trage den Namen, die Aufgabe für den Bot und das Gespräch ein. Die nächsten Ausführungen siehst du vor dem Speichern.
+4. Klicke auf **Automatisierung erstellen**. Vorher wird nichts erstellt.
+
+- **Neue Automatisierung** oben öffnet dasselbe Formular, schon auf jeden Tag um 9 Uhr eingestellt.
+- Mit einem verbundenen Google-Konto bietet das Menü der Uhrzeit auch **Neue Veranstaltung**.
+- In der Ansicht **Monat** öffnet ein Klick auf einen Tag diesen Tag.
+- Das Formular zeigt nur deine eigenen Gespräche und ist nur für Zeitpläne. Für einen Webhook oder ein Kontoereignis frage einen Bot im Chat.
+- Jedes Team hat eine Grenze für aktive Automatisierungen. Ist sie erreicht, pausiere oder lösche eine.
+
+## Eine Automatisierung bearbeiten
+
+**Wo es geht:** Desktop. Bearbeiten kann sie nur, wer die Automatisierung besitzt.
+
+1. Öffne die Automatisierung in der Seitenleiste des Gesprächs, unter **Bearbeite Bot → Automatisierungen** oder in den Kalenderdetails.
+2. Klicke auf **Bearbeiten**.
+3. Ändere den Namen, die Anweisungen, das **Ablaufdatum** oder, bei geplanten Automatisierungen, den Zeitplan und die Zeitzone.
+4. Klicke auf **Änderungen speichern**.
+
+Das Speichern schaltet die Automatisierung weder ein noch aus, und frühere Läufe bleiben erhalten.
+
+**Zeitlimit pro Ausführung** ist optional, von **30 Sekunden bis 30 Minuten**. Die Uhr läuft ab dem Moment, in dem der Bot die Ausführung annimmt, nicht während sie in der Warteschlange steht. Ist die Zeit um, stoppt der Bot und die Ausführung zählt als Fehler. Was er schon getan hat, wird nicht rückgängig gemacht.
+
+## Eine Automatisierung für Webhooks oder Kontoereignisse erstellen
+
+**Wo es geht:** Bitte darum im Gespräch mit dem Bot, in jeder App.
+
+1. Sag dem Bot, was ihn wecken soll und was er tun soll. Zum Beispiel: „Erstelle eine Webhook-Automatisierung, die jede neue Bestellung zusammenfasst“.
+2. Speichere das Geheimnis. Es wird **nur einmal** angezeigt. Wenn du es verlierst, bitte um ein neues.
+3. Trage im anderen Dienst die Adresse der Automatisierung ein und sende das Geheimnis im Header `X-Webhook-Secret`.
+4. Prüfe den Entwurf und schalte die Automatisierung ein. Der Bot kann sie nicht für dich einschalten.
+
+Für ein Gmail- oder Google-Kalender-Ereignis verbinde zuerst dein persönliches Google-Konto in [Mexerica Plugins](/de/integrations/mexerica-plugins).
+
+## Prüfung vor dem Aufwecken
+
+**Wo es geht:** Du richtest es auf Desktop ein, für geplante Automatisierungen. Es ist standardmäßig verfügbar, aber der Serveradministrator kann es ausschalten.
+
+Die Automatisierung schaut zuerst selbst in deine Daten und weckt den Bot nur, wenn sich etwas geändert hat. Ohne Änderung startet nichts, und es werden keine Tokens verbraucht.
+
+1. Öffne unter **Bearbeiten** den Punkt **Prüfung vor dem Aufwecken** und wähle **Lesen meiner Daten**.
+2. Füge bis zu **4 Schritte** hinzu: **Neue Nachrichten in einer Unterhaltung**, **Notizen geändert** oder **Aufgabe geändert**.
+3. Wähle bei **Bot wecken, wenn** entweder **Ein Schritt trifft zu** oder **Alle Schritte treffen zu**.
+4. Setze den Haken für die Erlaubnis und speichere.
+5. Mit **Prüfung testen** siehst du, was jetzt passieren würde. Ein Test weckt den Bot nie und verbraucht keine Tokens.
+
+- **Erste Prüfung:** Sie merkt sich nur den aktuellen Stand. Sie weckt den Bot nicht.
+- **Wo es gilt:** nur in einem Gespräch, das sonst niemand lesen kann, auch kein externer Kanal.
+- **Wenn der Bot beschäftigt ist:** Dieser Termin wird übersprungen, und die nächste Änderung weckt den Bot.
+- **Wenn das Lesen fehlschlägt:** Der Bot wacht nicht auf. Nach **3 Fehlern in Folge** wird die Automatisierung pausiert und du bekommst einen Hinweis.
+- **Zum Beenden:** Entferne den Haken bei der Erlaubnis und speichere. In diesem Zustand wacht der Bot ebenfalls nicht auf. Damit er wieder jedes Mal aufwacht, wähle **Keine**.
+- **Wer es ändern kann:** nur du. Ein Bot kann es nie.
+
+## Jetzt ausführen
+
+**Wo es geht:** Desktop, iPhone und Android, mit einem aktuellen Server.
+
+**Jetzt ausführen** startet eine Automatisierung einmal, sofort. Nutze es zum Testen oder um eine verpasste Ausführung nachzuholen. Auf Desktop findest du die Schaltfläche in der Seitenleiste des Gesprächs, in den Kalenderdetails und unter **Bearbeiten**. Auf iPhone und Android öffne die Automatisierungen des Gesprächs und tippe auf eine.
+
+- **Es ist eine echte Ausführung:** Die Automatisierung kann Nachrichten senden und kostet so viel wie jede andere. Die App fragt vorher nach.
+- **Der Zeitplan ändert sich nicht:** Eine pausierte Automatisierung läuft dieses eine Mal und bleibt pausiert.
+- **Webhooks und Kontoereignisse:** Sie nutzen ein Testereignis, daher findet der Bot vielleicht nichts zu tun.
+- **Wenn der Bot beschäftigt ist:** Die Ausführung wartet, bis er fertig ist.
+- **Wer es nutzen kann:** nur wer die Automatisierung besitzt. Ein Bot nutzt diese Schaltfläche nie.
+
+## Nur bei Neuigkeiten benachrichtigen
+
+**Wo es funktioniert:** Du schaltest es in Desktop ein, mit einem aktuellen Server. iPhone und Android folgen deiner Wahl.
+
+Öffne **Bearbeiten** bei einer Automation und schalte **Nur bei Neuigkeiten benachrichtigen** ein. Am Anfang ist es aus, und jede Automation hat ihre eigene Einstellung.
+
+- **Ohne Neuigkeiten:** Du bekommst keine Benachrichtigung, und die Unterhaltung wird nicht als ungelesen markiert. Die Automation läuft trotzdem und kostet gleich viel.
+- **Du wirst immer benachrichtigt**, wenn es einen Fehler gibt oder eine Frage oder Freigabe auf dich wartet.
+- **Im Zweifel wirst du benachrichtigt:** Ein Lauf bleibt nur still, wenn der Bot festhält, dass es nichts Neues gab.
+- **Zum späteren Nachsehen:** **Bearbeiten** zeigt diese Läufe als **Ausgeführt, nichts Neues**, mit dem Grund des Bots.
+
+## Was diese Automatisierung allein tun darf
+
+**Wo es geht:** Desktop, für Automatisierungen mit Zeitplan und Bots, die Claude Code nutzen, mit einem aktuellen Server.
+
+Läuft eine Automatisierung, während niemand da ist, wird ein Schritt übersprungen, der deine Erlaubnis braucht. Unter **Bearbeiten** kannst du genau das erlauben, was diese Automatisierung braucht.
+
+- **Was du erlauben kannst:** **Dateien in einem Ordner lesen**, **Dateien in einem Ordner speichern** und **Eine Website öffnen**, einzeln, bis zu 20. Ein Ordner schließt seine Unterordner ein; versteckte Dateien bleiben außen vor.
+- **Dateinamen:** Schreibe sie in die Anweisungen, denn der Bot listet den Ordner nicht auf.
+- **Was dich immer braucht:** Befehle, Senden, Veröffentlichen, Löschen, Ausgaben, Passwörter und die eigenen Anweisungsdateien des Bots.
+- **Nur in dieser Automatisierung:** Es gilt nicht im Chat und nicht in anderen Automatisierungen. Erlauben und Entfernen wirken sofort, auch mitten in einer Ausführung.
+- **Wenn sich etwas ändert:** Ändern sich Anweisungen, Gespräch oder Computer, ruht die Erlaubnis, bis du **Erneut erlauben** wählst. Nur Name oder Uhrzeit zu ändern hat keinen Einfluss.
+- **Wer erlauben kann:** nur wer die Automatisierung besitzt. Ein Bot kann es nie.
+
+## Proben
+
+**Wo es geht:** Desktop, für dieselben Automatisierungen.
+
+**Proben**, unter **Bearbeiten** neben **Jetzt ausführen**, startet die Automatisierung einmal, während du da bist und antwortest. Bei ungespeicherten Änderungen heißt die Schaltfläche **Speichern und proben**.
+
+- **Es ist eine echte Ausführung, keine Simulation:** Der Bot speichert Dateien und öffnet Websites.
+- **So antwortest du:** Jeder Schritt, der dich braucht, zeigt eine Karte im Gespräch und wartet bis zu 2 Minuten. Ohne Antwort wird er übersprungen.
+- **Immer in dieser Automatisierung:** fügt nur den Ordner auf der Karte samt Unterordnern oder die Website hinzu. Bei Schritten, die immer fragen müssen, erscheint die Schaltfläche nicht.
+- **Wenn sich die Automatisierung während der Probe ändert:** Diese Schaltfläche wird abgelehnt. Erlaube den Schritt einmal oder probe erneut.
+
+## Was ausgelassen wurde
+
+Am Ende derselben Liste siehst du bis zu 5 aktuelle Ausführungen, die einen Schritt übersprungen haben. Sie bleiben 30 Tage dort.
+
+- **Ordner oder Website:** Klicke für die nächsten Ausführungen auf **Erlauben**, oder du siehst **Jetzt erlaubt**.
+- **Eine Aktion, die dich immer braucht:** Sie lässt sich hier nicht erlauben. Die Details stehen im Gespräch.
+- **Was du abgelehnt hast**, erscheint nicht.
+- **Du kannst nicht nur diesen Schritt wiederholen:** **Jetzt ausführen** wiederholt die ganze Arbeit. Prüfe vorher, ob dadurch etwas doppelt gesendet oder gespeichert würde.
+
+## Vor einer Aktion anhalten und fragen
+
+**Wo es geht:** Die Punkte schreibst du auf Desktop, mit einem aktuellen Server. Antworten kannst du auf Desktop, iPhone und Android.
+
+Unter **Bearbeiten** legst du in der Automatisierung mit **Anhalten und mich fragen vor…** fest, wo der Bot anhalten und auf dich warten soll, zum Beispiel „Dem Senden der E-Mail“. Schreib einen Punkt pro Zeile: bis zu 10 Punkte mit jeweils bis zu 200 Zeichen.
+
+1. Erreicht eine Ausführung einen Punkt, wird der Bot gebeten, eine Karte mit genau dem zu zeigen, was er tun will.
+2. Die Karte erscheint im Gespräch, in deinem **Posteingang** und auf deinem Handy.
+3. Stimme zu, lehne ab oder schreib eine Änderung. Von dort geht die Arbeit weiter.
+
+- **Es ist eine Bitte, keine Sperre:** Der Bot kann einen Punkt übersehen. Um eine Aktion wirklich zu verhindern, schränke die Berechtigungen des Bots ein.
+- **Niemand antwortet für dich:** Weder Berga noch ein anderer Bot kann für dich zustimmen. Der Text einer E-Mail oder eines Webhooks kann keinen Punkt hinzufügen oder entfernen.
+- **Die anderen Punkte gelten weiter:** Nach deiner Antwort wird der Bot an sie erinnert.
+- **Wenn sich die Frage beim Lesen ändert:** Eine Antwort auf die alte Fassung wird nicht angenommen. Lies die neue Frage und antworte noch einmal.
+- **Wer die Liste ändert:** nur du. Ein Bot kann einem Entwurf, den er erstellt hat, einen Punkt hinzufügen, aber nie einen ändern oder entfernen.
+- **Ab wann es gilt:** Änderungen zählen ab der nächsten Ausführung. Automatisierungen, die nur in einem Kanal posten, haben dieses Feld nicht.
+
+## Automatisierungen auf einer pausierten Box
+
+Läuft das Gespräch auf einer gemieteten Box, die pausiert ist, weckt der Server die Box etwa 2 Minuten vor der geplanten Zeit. Automatisierungen mit einer Prüfung wecken die Box nicht vorab, weil die Ausführung vielleicht ausfällt. Dein eigener Computer wird nie geweckt: Die Ausführung wartet, bis er wieder da ist.
+
+Nach der Ausführung pausiert eine kostenlose Box nach 30 Minuten ohne Nutzung. Eine Box mit Tarif bleibt an, bis jemand sie pausiert.
+
+## Siehe auch
+
+- [Arbeitsabläufe](/de/bots/workflows): Schritte mit Freigabe durch eine Person, und wie du eine angehaltene Automatisierung reparierst.
+- [Loops](/de/bots/loops): Der Bot schaut von selbst wieder nach etwas.
+- [Einmalige Prüfungen](/de/bots/one-time-checks): eine Webadresse einmal ansehen, ohne KI.

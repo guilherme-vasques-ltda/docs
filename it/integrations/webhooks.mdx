@@ -1,0 +1,205 @@
+---
+title: "Webhooks"
+sidebarTitle: "Webhooks"
+description: "Avvisa i tuoi sistemi quando un Bot risponde, fallisce o ha bisogno di te, e sveglia un Bot quando un altro servizio chiama."
+---
+
+Un webhook è un avviso automatico tra due sistemi, inviato come chiamata HTTPS. In Mexerica funzionano in entrambe le direzioni:
+
+- **In uscita:** Mexerica avvisa il tuo sistema quando succede qualcosa in una conversazione. Lo configura un amministratore del team.
+- **Inbound (triggers):** un altro servizio chiama un indirizzo di Mexerica e sveglia un Bot. Chiedi al Bot di crearlo.
+
+## Webhook in uscita
+
+Usali per continuare un processo fuori da Mexerica senza controllare di continuo se il Bot ha finito. Per esempio: salvare la risposta nel tuo sistema, o avvisare il reperibile quando un lavoro fallisce.
+
+<Info>
+  Solo gli **amministratori del team** creano e modificano webhook. La schermata è nell'app Desktop.
+</Info>
+
+### Creare un webhook
+
+<Steps>
+  <Step title="Apri la schermata">
+    Vai in **Impostazioni → Connessioni → Webhooks** e fai clic su **Aggiungi webhook**.
+  </Step>
+  <Step title="Compila nome e URL">
+    L'URL deve iniziare con `https://` ed essere su internet pubblica. Gli indirizzi di rete interna vengono rifiutati.
+  </Step>
+  <Step title="Scegli l'ambito">
+    **Per conversazione (predefinito)** o **Tutto il team**. Vedi la differenza sotto.
+  </Step>
+  <Step title="Seleziona gli eventi">
+    Scegline almeno uno. **Risposta terminata** è già selezionato.
+  </Step>
+  <Step title="Aggiungi intestazioni se servono">
+    Sotto **Extra information (headers)**, fai clic su **Aggiungi intestazione**. Usale, per esempio, per mandare `Authorization` al tuo sistema. I valori sono salvati cifrati e non vengono più mostrati.
+  </Step>
+  <Step title="Salva e conserva il segreto">
+    Copia il **Segreto di firma del webhook**. Inizia con `whsec_` e viene mostrato una sola volta.
+  </Step>
+  <Step title="Provalo">
+    Sulla scheda, fai clic su **Invia prova**. Il tuo indirizzo riceve un evento `webhook.test`.
+  </Step>
+</Steps>
+
+### Ambito
+
+- **Per conversazione (predefinito):** vale solo per le nuove conversazioni avviate tramite l'API di Mexerica con `nuphos_ask` e il `webhook_id` di questo webhook. Sono compresi anche i lavori aperti da quella conversazione. Vedi [API e MCP](/en/developers/api-and-mcp).
+- **Tutto il team:** vale per tutte le conversazioni condivise con il team. Restano fuori le conversazioni private e quelle con i Bot.
+
+### Eventi
+
+- **Risposta terminata** (`session.turn.completed`): la conversazione ha finito di rispondere.
+- **Risposta fallita** (`session.turn.failed`): la risposta è finita con un errore.
+- **Ingresso necessario** (`session.input_required`): la conversazione aspetta una risposta, un'approvazione o un accesso.
+- **Job reported** (`task.reported`): una conversazione ha comunicato un risultato o un blocco.
+
+### Cosa riceve il tuo indirizzo
+
+Ogni avviso è un `POST` con un corpo JSON:
+
+```json
+{
+  "id": "…",
+  "type": "session.turn.completed",
+  "created_at": "…",
+  "team_id": "…",
+  "data": {
+    "next": {
+      "check": { "tool": "nuphos_check", "session_id": "…" },
+      "reply": { "tool": "nuphos_ask", "session_id": "…" }
+    }
+  }
+}
+```
+
+`data` contiene anche i dettagli dell'evento. `next` indica come leggere la conversazione e come rispondere tramite l'API. Le richieste di approvazione arrivano senza i dettagli completi dell'azione.
+
+Intestazioni inviate:
+
+- `X-Mexerica-Signature-256`: la firma.
+- `X-Mexerica-Event`: il tipo di evento.
+- `X-Mexerica-Delivery` e `webhook-id`: identificano la consegna.
+- `webhook-timestamp`: quando è stato inviato.
+
+### Verificare la firma
+
+La firma prova che l'avviso viene da Mexerica e non è stato modificato. Il formato è:
+
+```text
+X-Mexerica-Signature-256: t=<seconds>,v1=<signature>
+```
+
+1. Leggi il corpo **grezzo**, prima di interpretare il JSON.
+2. Unisci `t`, un punto e il corpo grezzo.
+3. Calcola l'HMAC-SHA256 in esadecimale, con il segreto intero (compreso `whsec_`).
+4. Confrontalo con ogni `v1`. Ne arrivano due mentre si sta cambiando segreto.
+5. Rifiuta gli avvisi più vecchi di 5 minuti.
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+export function isFromMexerica(rawBody, header, secret) {
+  const parts = header.split(',').map((part) => part.trim().split('='))
+  const t = parts.find(([key]) => key === 't')?.[1]
+  if (!t || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false
+
+  const expected = createHmac('sha256', secret).update(`${t}.${rawBody}`).digest()
+
+  return parts
+    .filter(([key]) => key === 'v1')
+    .some(([, hex]) => {
+      const received = Buffer.from(hex, 'hex')
+      return received.length === expected.length && timingSafeEqual(received, expected)
+    })
+}
+```
+
+<Note>
+  Se la scheda mostra **Firma HMAC non disponibile**, il server non ha una chiave di cifratura per proteggere i segreti e gli avvisi partono senza firma. Chiedi a chi gestisce il server di configurarla.
+</Note>
+
+### Consegne e nuovi tentativi
+
+- Rispondi con un codice 2xx entro **10 secondi**. Se il tuo processo è lento, rispondi subito e lavora dopo.
+- In caso di errori di rete, 408, 429 o 5xx, Mexerica riprova per un massimo di **24 ore**. Il primo tentativo arriva dopo circa 10 secondi e l'attesa cresce fino a 1 ora. `Retry-After` viene rispettato, fino a 1 ora.
+- Gli altri errori 4xx chiudono quella consegna. Il codice **410** disattiva il webhook.
+- Lo stesso avviso può arrivare più di una volta. Usa l'`id` per ignorare i doppioni.
+- La scheda mostra solo l'ultima consegna. La cronologia di 7 giorni, e il nuovo invio di una consegna fallita, sono nello strumento `nuphos_webhooks` di [API e MCP](/en/developers/api-and-mcp).
+
+### Manutenzione e protezione
+
+- **Rinnova segreto:** crea un nuovo segreto. Quello vecchio vale ancora per 24 ore, così puoi cambiare senza fermarti.
+- **Cambiare l'URL:** elimina le intestazioni salvate e crea un altro segreto.
+- **Autorizza di nuovo:** gli avvisi usano l'accesso dell'amministratore che ha autorizzato il webhook. Se quella persona non è più amministratore, le consegne si fermano finché un altro amministratore non fa clic su **Autorizza di nuovo**.
+- **Disattivare o eliminare:** usa l'interruttore sulla scheda per mettere in pausa, o **Elimina** per rimuoverlo.
+
+Limiti: 20 webhook per team e 10 intestazioni ciascuno.
+
+## Webhook in entrata
+
+Usali per far reagire un Bot a qualcosa di esterno: una pull request aperta, un pagamento, un allarme di monitoraggio o la fine di un processo.
+
+### Crearne uno
+
+1. Apri la conversazione con il tuo Bot e chiedi. Per esempio: "Crea un webhook per GitHub. Quando si apre una pull request, rivedila e dimmi i rischi."
+2. Il Bot ti dà l'indirizzo (`https://…/webhooks/…`), il segreto e l'intestazione da usare. Il segreto viene dato solo in quel momento. Conservalo in un posto sicuro.
+3. Nell'altro servizio, inserisci indirizzo e segreto.
+4. Chiedi al Bot di provarlo, o usa **Esegui ora**. Se l'automazione è disattivata, controllala e attivala. Vedi [Automazioni](/it/bots/automations).
+
+Solo il proprietario della conversazione può modificare, provare o eliminare il webhook e rinnovarne il segreto. Il modulo **Nuova automazione** crea solo automazioni programmate.
+
+<Warning>
+  Tratta un indirizzo con `?secret=` come una password. Se il segreto trapela, chiedi al Bot di rinnovarlo. Quello vecchio smette subito di funzionare.
+</Warning>
+
+### Come si identifica l'altro servizio
+
+La modalità **Automatico** riconosce i formati qui sotto. Puoi chiedere al Bot di accettarne uno solo; una volta fatto, non si può tornare ad automatico.
+
+- **Plain secret:** intestazione `X-Webhook-Secret`. Se il servizio non supporta le intestazioni, usa `?secret=` nell'indirizzo.
+- **Bearer:** `Authorization: Bearer` con il segreto.
+- **GitHub:** `X-Hub-Signature-256`.
+- **GitLab:** `X-Gitlab-Token`.
+- **Stripe:** `Stripe-Signature`.
+- **Linear:** `Linear-Signature`.
+- **Sentry:** `Sentry-Hook-Signature`.
+- **Standard Webhooks:** `webhook-id`, `webhook-timestamp` e `webhook-signature`.
+- **Generic HMAC:** `X-Signature-256`, `X-Webhook-Signature` o `X-Signature`.
+- **AWS SNS:** metti il segreto nell'indirizzo. Viene controllata anche la firma AWS, l'iscrizione si conferma da sola e gli allarmi CloudWatch arrivano riordinati.
+
+Stripe, Linear, Sentry, Standard Webhooks e HMAC generico possono usare il segreto creato dal servizio stesso.
+
+### Filtrare ciò che sveglia il Bot
+
+Chiedi al Bot di filtrare. Per esempio: "solo quando `action` è `opened` o `ready_for_review`". Ciò che non passa il filtro non sveglia il Bot e non usa IA.
+
+- Fino a 10 regole, e devono valere tutte.
+- Ogni regola guarda un campo del JSON e accetta o rifiuta fino a 50 valori esatti.
+
+Puoi anche chiedere un **intervallo minimo**. Ciò che arriva entro quell'intervallo viene trattenuto, fino a 20 consegne, e il Bot le riceve insieme.
+
+### Cosa risponde Mexerica
+
+- **200:** ricevuto. Con `skipped`, è stato ignorato da un filtro (`filtered`) o perché doppione (`duplicate`). Anche un webhook disattivato risponde 200, con `trigger_disabled`.
+- **202 con `held`:** trattenuto fino alla fine dell'intervallo minimo.
+- **202 con `needs_review`:** il testo sembrava sospetto e aspetta la tua revisione nella [Posta in arrivo](/it/bots/inbox).
+- **401:** segreto o firma sbagliati, o data scaduta.
+- **404:** indirizzo sconosciuto.
+- **429:** troppe chiamate. Riprova dopo il tempo indicato in `Retry-After`.
+
+L'automazione nella conversazione mostra il risultato dell'ultimo webhook, come **Attivato**, **Filtrato** o **Segreto non valido**.
+
+### Limiti
+
+- Fino a 1 MB per chiamata.
+- Le firme con data valgono 5 minuti.
+- Le consegne firmate ripetute vengono ignorate per 48 ore. Non vale per il segreto semplice, Bearer o GitLab.
+
+## Se non funziona
+
+- **Al mio sistema non arriva niente:** guarda l'ultima consegna sulla scheda, poi controlla che il webhook sia attivo e che l'ambito copra quella conversazione. Le conversazioni private non fanno mai parte di **Tutto il team**.
+- **La firma non corrisponde mai:** usa il corpo grezzo e il segreto più recente. Cambiando l'URL se ne crea uno nuovo.
+- **Il servizio riceve 401:** controlla il segreto, l'intestazione e l'orologio del server che invia.
+- **Il servizio riceve 200 ma il Bot non si sveglia:** guarda se la risposta dice `filtered`, `duplicate` o `trigger_disabled`.

@@ -1,0 +1,118 @@
+---
+title: "Equipo y miembros"
+sidebarTitle: "Equipo y miembros"
+description: "Invitá personas, elegí el rol de cada una, exportá los datos y ocupate de la facturación del equipo."
+---
+
+Un **equipo** reúne personas, Bots, proyectos y computadoras. Podés estar en varios. Estos pasos se hacen en Desktop.
+
+## Invitar a alguien
+
+<Steps>
+  <Step title="Abrí Miembros">
+    Andá a **Configuración → Miembros** y hacé clic en **Invitar**.
+  </Step>
+  <Step title="Completá la invitación">
+    Escribí el **Correo electrónico** y elegí un rol en **Se une como**. Viene en **Editor** y se puede cambiar después.
+  </Step>
+  <Step title="Enviala">
+    Hacé clic en **Invitar**. La persona entra a Mexerica con ese mismo correo y encuentra el equipo ahí.
+  </Step>
+</Steps>
+
+Si el correo no llegó, abrí el menú en la fila de la persona:
+
+- **Reenviar correo** lo manda de nuevo.
+- **Copiar enlace de invitación** te permite mandar el enlace por tu cuenta. Funciona solo para el correo invitado.
+- **Cancelar invitación** retira la invitación.
+
+Solo los administradores invitan, cambian roles y quitan personas.
+
+## Qué puede hacer cada rol
+
+| | Lector | Editor | Administrador |
+| :--- | :---: | :---: | :---: |
+| Ver miembros, Boards, dashboards y cuentas conectadas | Sí | Sí | Sí |
+| Chatear con Bots y trabajar en trabajos | Sí | Sí | Sí |
+| Ejecutar consultas de solo lectura en bases de datos | Sí | Sí | Sí |
+| Usar las credenciales de nube, Kubernetes y Git del equipo | No | Sí | Sí |
+| Crear y editar Boards, diseños y dashboards | No | Sí | Sí |
+| Redactar, aprobar y ejecutar cambios en bases de datos | No | Sí | Sí |
+| Escribir las Skills, instrucciones y memorias del equipo | No | Sí | Sí |
+| Crear disparadores, por horario o por evento | No | Sí | Sí |
+| Cambiar el nombre del equipo y su foto | No | Sí | Sí |
+| Conectar o quitar integraciones | No | No | Sí |
+| Invitar personas, cambiar roles y quitar miembros | No | No | Sí |
+| Administrar webhooks, servidores MCP, IA y dominios de correo | No | No | Sí |
+
+## Cambiar un rol o quitar a alguien
+
+En **Configuración → Miembros**, abrí el menú en la fila de la persona:
+
+- **Make Viewer**, **Make Editor** o **Make Administrator** cambia el rol.
+- **Quitar del equipo** saca a la persona. Pierde las conversaciones del equipo. Las computadoras que compartió dejan de estar compartidas, y las alquiladas a través de Mexerica pasan al dueño del equipo.
+
+## Dejar que los colegas entren con el correo de la empresa
+
+Un administrador puede permitir que cualquiera con el correo de la empresa encuentre el equipo y entre, sin invitación.
+
+1. Abrí **Configuración → General**.
+2. En **Dominios de correo permitidos**, activá el descubrimiento por dominio.
+
+El dominio sale de tu propio correo. No se pueden usar proveedores públicos, como gmail.com.
+
+## Ajustes generales
+
+En **Configuración → General**:
+
+- **Nombre** e ícono: los cambian administradores y editores. El nombre admite hasta 80 caracteres.
+- **Código del equipo:** copialo si soporte te lo pide.
+- **Vistas previas de enlaces en el chat**, **Mapas en el chat** y **Visuales en las respuestas:** vienen activados para todo el equipo.
+- **Cliente OAuth de Google** (opcional): usá tu propio proyecto de Google Cloud para conectar Gmail, Google Drive y Google Calendar, con un **ID de cliente** y un **Secreto de cliente**.
+
+## Exportar e importar los datos
+
+En **Configuración → General → Migración de datos**, un administrador descarga un ZIP con **Exportar ZIP**. Trae la configuración, el conocimiento, el texto de las conversaciones y los elementos de trabajo. Las contraseñas, las claves, las sesiones abiertas y los archivos quedan afuera.
+
+<Warning>
+  El ZIP tiene las conversaciones privadas del equipo y puede tener secretos que alguien pegó en el texto. Guardalo en un lugar seguro.
+</Warning>
+
+**Importar ZIP a un equipo nuevo** siempre crea otro equipo, con vos como único miembro. Después:
+
+- invitá a las personas de nuevo;
+- volvé a conectar las cuentas y computadoras;
+- activá las automatizaciones, que llegan desactivadas.
+
+Importá solo un ZIP en el que confíes.
+
+## Ver el registro de auditoría
+
+**Configuración → Registro de auditoría** muestra la actividad que registró el servidor. No es un historial completo de lo que hacen las personas y los Bots.
+
+- Elegí entre **Trabajos** y **Todos los eventos**.
+- Mirá la actividad del **Equipo** o solo las **Mías**.
+- **Solo mutaciones** muestra solo lo que cambió algo.
+- El **Período** empieza en 7 días.
+- **Exportar todo** descarga un ZIP.
+
+## Facturación
+
+**Configuración → Facturación** cubre solo las [computadoras alquiladas](/es-ar/bots/rented-computers). El uso de IA se lo pagás directo a cada proveedor.
+
+- El plan define cuántas **vCPU** pueden estar andando a la vez. Las computadoras pausadas no cuentan.
+- Al llegar al límite, lo que ya está andando sigue. Para arrancar una más, pausá una computadora o cambiá de plan.
+- **Administrar facturación** abre el portal de Stripe en tu navegador, para cambiar de plan, actualizar la tarjeta o cancelar.
+
+En un servidor sin planes, la pantalla dice que no hay límite o que todavía no se pueden comprar planes.
+
+## Salir de un equipo o eliminarlo
+
+Las dos opciones están al final de **Configuración → General**.
+
+- **Salir del equipo:** perdés el acceso hasta que alguien te invite de nuevo. Tus computadoras dejan de estar compartidas y las alquiladas pasan al dueño del equipo.
+- **Eliminar equipo:** todos pierden el acceso y las computadoras alquiladas se borran con sus archivos. El historial de WhatsApp y los inicios de sesión de Mexerica Plugins empiezan a borrarse enseguida. Después de 30 días, se borra parte de los datos, como los Boards y las memorias del equipo. Las conversaciones quedan guardadas.
+
+<Warning>
+  Eliminar un equipo no se puede deshacer.
+</Warning>

@@ -1,0 +1,78 @@
+---
+title: "Hidden order check"
+sidebarTitle: "Hidden order check"
+description: "The AI check is off until you turn it on, and it uses your own keys."
+---
+
+A page, an e-mail or a connected service can hide an order for your Bot. Mexerica already looks for them, free and without sending the text to anyone; an AI finds more.
+
+## The free check
+
+Mexerica always looks for known tricks in what your Bots read. It is free, and the text goes to no one. When it notices one, the reply shows this warning:
+
+> Something the Bot read may carry a hidden order.
+
+**View details** says why:
+
+- Asks the Bot to ignore its instructions or to hide something from you
+- Tries to give the Bot another role
+- Asks for passwords, keys or the Bot's private instructions
+- Imitates internal messages of the app
+- Has text that people cannot see
+- An AI you turned on read it as an order
+
+The Bot has already read this text. Check before you approve anything based on it. No warning does not mean the text is safe.
+
+- **What it looks at:** pages, searches and MCP services read by Claude Code, MCP services read by Codex and Mexerica's own web search. It does not look at Codex's own search, terminal commands or the other engines.
+- **What it recognizes:** phrases in Portuguese, English and Spanish, also when disguised, such as in base64, with swapped letters or written backwards. Very long texts are not read in full.
+- **It is only a warning:** nothing is blocked or removed.
+
+## Look for hidden orders with AI
+
+The AI check is off until you turn it on, and it uses your own keys.
+
+What your Bots read goes to Google and, when in doubt, to OpenAI. Passwords and keys we recognize are removed first.
+
+### How to turn it on
+
+<Steps>
+  <Step title="Hidden order check">
+    - **Desktop:** Settings → Privacy and security → Hidden order check
+    - **iPhone, iPad, Android:** Areas → Settings → Security → Hidden order check
+  </Step>
+  <Step title="On that screen, save your keys">
+    - **Google (Gemini):** Checks every text. Use an account with billing on: on the free plan, Google may use the text to improve its products. [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+    - **OpenAI (Optional):** Decides the cases in doubt. Without it, Google decides alone. A ChatGPT plan does not include this key. [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+
+    These are the same keys as in Voice: what you change here changes there too.
+  </Step>
+  <Step title="Turn on Look for hidden orders with AI">
+    The choice and the keys of the Bot's owner count, even when someone else is talking to it.
+  </Step>
+</Steps>
+
+### When it finds an order
+
+You see a warning, and the Bot does not act on its own until you write to it again. A message from a webhook waits for you.
+
+The CLI shows the warning and the reason under the action that read the text.
+
+### What it checks
+
+Web search and pages, web research, connected MCP services, e-mail and other accounts the Bot reads, and what a webhook delivers. A key that is refused or out of credit shows on the same screen. Removing the Google key turns the check off.
+
+### Estimated cost
+
+\$0.20 to \$0.60 a month for about 900 texts, charged by Google and OpenAI to your accounts.
+
+### Limits
+
+Up to 2,000 texts a day. Past that, or when an AI does not answer, the free check in Mexerica continues alone.
+
+In our test with 56 planted orders and 50 ordinary texts, all made up, the free check found 14 orders, Google alone found 54, and Google with OpenAI found all 56. None of them flagged an ordinary text. Your results may differ.
+
+### How long the Bot stops acting on its own
+
+The pause also covers what the Bot does by itself, such as a trigger or a scheduled job. It ends when you write to it in the app or after **36 hours**. If a helper job read the text, the Bot that created it starts asking too.
+
+A single webhook uses at most a quarter of the day's texts.

@@ -1,0 +1,84 @@
+---
+title: "MCP servers"
+sidebarTitle: "MCP servers"
+description: "Connect an internal tool or a service outside the catalog to your Bots with a remote MCP server."
+---
+
+**MCP** (Model Context Protocol) is a standard that lets an AI use tools from another system. Add an MCP server when your team uses an internal tool or a service that is not in the [connector list](/en/integrations/connector-catalog).
+
+<Info>
+  An MCP server belongs to the team, and only an **administrator** adds, changes or removes it. Do this on Desktop. The server must be remote and have a public HTTPS address.
+</Info>
+
+## Add a server
+
+<Steps>
+  <Step title="Open the form">
+    In **Connectors**, go to **Can't find it?** at the end of the list and click **Add your own MCP server**.
+  </Step>
+  <Step title="Give it a name">
+    Start with a letter or number. Use only letters without accents, numbers, `-` and `_`, up to 64 characters. Example: `internal-stock`.
+  </Step>
+  <Step title="Paste the URL">
+    Use the HTTPS address of the MCP server, not its login page. The URL cannot contain a user name, a password, `?` or `#`.
+  </Step>
+  <Step title="Add the credential">
+    Under **Extra information (headers)**, click **Add header**. The most common is `Authorization` with the value `Bearer` and your key. Values are stored encrypted and never shown again.
+  </Step>
+  <Step title="Test and save">
+    Click **Test connection** to see the tools the server offers. Then click **Save**.
+  </Step>
+  <Step title="Allow Bots">
+    Choose which Bots can use it and what each one may do. See [Bot permissions](/en/integrations/bot-permissions).
+  </Step>
+</Steps>
+
+## Limits
+
+- Up to 20 servers per team and 10 headers on each.
+- Only remote **Streamable HTTP** servers. A command that runs on your computer cannot be added here.
+- Saving does not sign you in with OAuth. If the service only accepts OAuth, look for it in the catalog.
+- Internal network addresses and redirects are refused.
+- When you change the URL, the saved headers are deleted. Enter them again.
+
+<Note>
+  MCP servers you set up in Claude Code or Codex itself stay on your computer. They do not show in **Connectors**.
+</Note>
+
+## When a server asks you something (Desktop)
+
+While you chat with a Bot, an MCP server it uses can pause and ask you for information. A card appears above the message box with the server's name, a note that the request comes from an external server, and the question. The card comes in two kinds:
+
+- **Short form:** up to 20 fields (text, number, date, a choice or a few check boxes). Required fields have a `*`. Click **Submit** to answer or **Decline** to refuse.
+- **External link:** click **Open HTTPS link & continue** or **Decline**. The link opens in your browser only when you click it, and it must be an `https://` address on the public internet.
+
+Good to know:
+
+- Forms never ask for passwords, keys, codes or card numbers. A server that tries is refused.
+- If several requests are waiting, the card shows how many more there are.
+- The Bot's reply waits for you while the card is open. A request left unanswered for 5 minutes is dropped, and stopping the reply cancels it.
+- These cards only appear in conversations you are typing in yourself, never in automations or channels. Only you can answer them.
+
+## Odd description warning (Desktop)
+
+A tool's description is written by whoever made the server, and it can try to give the Bot hidden orders. When Mexerica is suspicious, the approval request shows a warning.
+
+1. Click **View the tool description** and read it.
+2. Choose **Approve once** or **Deny**.
+
+The warning is only a hint: not seeing one does not prove a tool is safe. It works with Claude Code and Codex and recognizes text in Portuguese, English and Spanish.
+
+## MCP prompts in the `/` menu (Desktop)
+
+Prompts offered by the MCP servers a Bot can use appear in the `/` menu of the message box, with an **MCP** tag and the server's name.
+
+1. Type `/` in the message box and pick a prompt with the **MCP** tag.
+2. Fill in the fields in the window that opens. Required ones have a `*`, and each takes up to 2,000 characters.
+3. Click **Preview** to see the full text the server returns.
+4. Click **Insert into message** to put that text in the message box. It is not sent, so you can edit it first.
+
+Images and other non-text parts are left out. Very long prompts are cut at 20,000 characters, and the window tells you so.
+
+## The other way around
+
+To let another AI app use Mexerica through MCP, see [API and MCP](/en/developers/api-and-mcp).

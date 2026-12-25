@@ -9,16 +9,16 @@ O Mexerica organiza a segurança em camadas claras para que você mantenha contr
 ## Autenticação, 2FA e Passkeys
 
 - **Código por e-mail (OTP):** código de 6 dígitos válido por **10 minutos** (reenvio após 60 s, máx. 5 tentativas, 10/dia por e-mail e 30/hora por IP). Serve tanto para criar conta quanto para entrar.
-- **Google, Apple e OIDC:** criação de conta nova via Google é aceita para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro por código de e-mail e podem vincular Google em **Configurações → Segurança**.
-- **Verificação em duas etapas (2FA TOTP):** aplicativo autenticador de 6 dígitos (30 s) + **10 códigos de recuperação** de uso único.
-- **Passkeys:** até **10 passkeys** por conta nos builds oficiais do Desktop e iOS. **Exigem 2FA (TOTP) ativo primeiro** — funcionam como segundo fator adicional, não como forma de entrar sozinha, sem senha.
-- **Sessões e dispositivos conectados:** tokens expiram após **14 dias ociosos** ou **30 dias no máximo**. Você pode revogar qualquer aparelho ou encerrar todas as outras sessões em **Dispositivos conectados**.
+- **Google, Apple e OIDC:** criação de conta nova via Google é aceita para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro por código de e-mail e podem vincular Google em **Configurações → Privacidade e segurança → Segurança**.
+- **Verificação em duas etapas (2FA TOTP):** aplicativo autenticador de 6 dígitos (30 s) + **10 códigos de recuperação** de uso único. Veja [como ligar](/pt-br/account#ligar-a-verificação-em-duas-etapas).
+- **Passkeys:** até **10 passkeys** por conta, só no app oficial do **Desktop**. No iPhone e no Android ainda não estão disponíveis. **Exigem 2FA (TOTP) ativo primeiro** — funcionam como segundo fator adicional, não como forma de entrar sozinha, sem senha.
+- **Sessões e dispositivos conectados:** tokens expiram após **14 dias ociosos** ou **30 dias no máximo**. Você pode revogar qualquer aparelho ou encerrar todas as outras sessões em **Configurações → Privacidade e segurança → Dispositivos conectados**.
 
 ## Papéis, aprovações e gatilhos seguros
 
-- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Bots, tarefas, projetos, skills, memórias e gatilhos) e **Leitor** (acompanha conversas e consultas somente leitura).
+- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Bots, trabalhos, projetos, skills, memórias e gatilhos) e **Leitor** (conversa com Bots e faz consultas somente leitura). Veja [o que cada função pode fazer](/pt-br/areas/team#o-que-cada-função-pode-fazer).
 - **Permissões por Bot:** todo Bot novo nasce **sem conexões externas**; você libera cada conector em **Nada**, **Personalizado** ou **Tudo**.
-- **Modo com aprovação (padrão) vs Acesso total:** por padrão, ações sensíveis param e aguardam seu OK na **Caixa de entrada**. Tarefas delegadas pelo Berga nunca herdam Acesso total.
+- **Aprovar automaticamente ou perguntar antes:** você escolhe se os Bots agem sozinhos ou esperam o seu OK. Comandos perigosos, como apagar um disco ou excluir um banco de dados, sempre perguntam. Trabalhos delegados pelo Berga nunca herdam Acesso total. Veja [Aprovação das ações](/pt-br/security/action-approval).
 - **Gatilhos criados por Bots:** nascem sempre **desligados (rascunho)** — um Bot nunca ativa uma automação sozinho.
 
 ## Criptografia ponta a ponta: Cofre, Incógnito e Notas seladas
@@ -33,10 +33,35 @@ O Mexerica organiza a segurança em camadas claras para que você mantenha contr
   - **Notas privadas de Projeto (“Só eu”):** conteúdo cifrado com **`A256GCM`** usando as chaves do Cofre.
 </Accordion>
 
+## Acesso ao computador
+
+Cada computador tem três interruptores de acesso permanente. Eles vêm ligados por padrão no seu próprio computador e desligados num computador de equipe:
+
+- **Ver a tela:** o bot pode olhar o que está na tela e ler janelas. Capturas de tela podem levar o que está na tela de volta para o chat.
+- **Abrir e usar apps:** o bot pode clicar e digitar nos apps deste computador. Ele pode agir em seu nome no que estiver aberto.
+- **Usar o terminal:** o bot pode rodar comandos em um terminal neste computador. Um comando pode ler, alterar ou apagar arquivos.
+
+O que estiver ligado, o bot faz sozinho, inclusive enquanto você está fora. O que estiver desligado aparece como um cartão de aprovação na conversa, e nada roda sem a sua resposta. Um "sim" vale só para aquela conversa: uma conversa compartilhada não herda o acesso de outra pessoa. O Mac confere o interruptor de novo a cada ação.
+
+Só quem gerencia o computador (o dono e os gestores nomeados) pode mudar esses interruptores:
+
+- **Desktop:** em **Computadores**, abra o menu **⋯** do computador e escolha **Configurações…**. Os interruptores ficam em **O que o bot pode fazer neste computador sem pedir a você**.
+- **iOS e Android:** no perfil, abra **Acesso ao computador**.
+
+No próprio computador, a janela do Desktop mostra também o cartão **Quanta liberdade seus Bots têm aqui**, só para quem pode gerenciar o acesso. Ele não aparece para um Box:
+
+- **Manter os Bots fora dos navegadores:** os Bots não leem nem digitam nos navegadores deste computador. Campos de senha e de cartão ficam fora de alcance de qualquer jeito. Desligado por padrão no seu próprio computador.
+- **Perguntar antes de cada app:** os seus Bots perguntam no chat antes de usar cada app. Convidados, Bots de outras pessoas e tarefas automáticas sempre perguntam. Desligado por padrão no seu próprio computador.
+- **Retomar pelo celular:** depois de uma pausa, você pode retomar os Bots deste computador também pelo celular. Ligado por padrão no seu próprio computador.
+
+Enquanto você segura a tela pelo celular, o bot pausa. Parar uma resposta corta na hora o acesso dele ao computador, e desligar um interruptor fecha o que estiver aberto.
+
 ## Privacidade, telemetria e exclusão
 
-- **Privacidade (`Configurações → Privacidade`):** **“Enviar relatórios de falhas e dados de uso”**, **desligada por padrão (opt-in)**, e o **Modo apresentação**, que esconde na tela e-mails, endereços IP, chaves, tokens e valores em dinheiro enquanto você compartilha a tela (veja [Desktop](/pt-br/apps/desktop)).
+- **Privacidade (`Configurações → Privacidade e segurança → Privacidade`):** **“Enviar relatórios de falhas e dados de uso”**, **desligada por padrão (opt-in)**, e o **Modo apresentação**, que esconde na tela e-mails, endereços IP, chaves, tokens e valores em dinheiro enquanto você compartilha a tela (veja [Desktop](/pt-br/apps/desktop)).
 - **Exportação:** administradores podem exportar dados da equipe em ZIP (sem credenciais, sessões ativas nem arquivos). Veja a [política de privacidade](https://mexerica.app/privacidade/).
+- **Consentimento de IA no celular:** no iPhone e no Android, você pode parar novos trabalhos de IA por aquele app em **Ajustes → Privacidade → Retirar consentimento de compartilhamento com IA**. Isso não desfaz o que já foi enviado, não para trabalhos agendados nem os de outros aparelhos e apaga os rascunhos não enviados. O Desktop não tem esse botão.
+- **Imagens externas:** o Desktop, o iPhone e o Android não carregam sozinhos as imagens de outros sites nas mensagens. No lugar, aparece um cartão, e a imagem só carrega quando você clica (no Desktop, **Clique para carregar imagem de** seguido do domínio).
 
 ### Dados pessoais nos relatos de erro e de suporte
 
@@ -55,13 +80,13 @@ Isso fica sempre ligado e não precisa de nenhum ajuste. Não depende de **“En
 
 ### Exclusão de conta
 
-Você pode pedir a exclusão no app: toque na sua foto de perfil, escolha **Excluir conta**, confirme com a senha ou com um código enviado por e-mail, digite **DELETE** e toque em **Solicitar exclusão permanente**. O app mostra o status e o prazo. Entrar de novo na conta não cancela o pedido.
+Você pode pedir a exclusão no app: abra **Áreas → Ajustes → Excluir conta**, confirme com a senha ou com um código enviado por e-mail, digite **DELETE** e toque em **Solicitar exclusão permanente**. O app mostra o status e o prazo. Entrar de novo na conta não cancela o pedido.
 
 - **Na hora:** desconectamos suas contas pessoais do GitHub e do Linear e apagamos sua foto.
 - **Em até 30 dias:** a conta é desativada e anonimizada. Apagamos de vez seu e-mail, nome, foto, telefone e formas de entrar (senha, Apple, Google e login da empresa). Também apagamos seus acessos e sessões, o cofre de senhas, suas memórias e instruções pessoais, os aparelhos cadastrados para notificações, conexões com outros serviços que ficaram pela metade, os dados que o Mexerica guarda sobre você e os registros técnicos de execução da IA ligados a você.
 - **"Pessoa removida":** as mensagens que você deixou em equipes que continuam ficam com a equipe e passam a aparecer como **Pessoa removida**, sem nome, e-mail ou foto.
-- **Equipes:** equipes em que você é o único dono também são excluídas, e os dados delas são apagados 30 dias depois. Se você é dono de uma equipe com outros membros, transfira a equipe antes de pedir.
-- **Depois:** o restante das suas conversas e alguns registros de integrações são apagados numa etapa posterior, já sem seu nome, e-mail ou foto. Se quiser a remoção antes, escreva para o suporte.
+- **Equipes:** equipes suas em que não há mais ninguém também são excluídas, e uma parte dos dados delas é apagada 30 dias depois. Se você é dono de uma equipe com outras pessoas, primeiro remova essas pessoas em **Membros** ou exclua a equipe em **Configurações → Geral**, no computador. Depois faça o pedido.
+- **O que fica:** o restante das suas conversas e alguns registros de integrações continuam guardados, já sem seu nome, e-mail ou foto. O apagamento automático deles ainda não está pronto. Para pedir que sejam apagados, escreva para o suporte.
 
 <Note>
   Duas coisas ficam fora do nosso alcance: avisos e e-mails que já chegaram ao celular ou à caixa de e-mail de outras pessoas, e o seu nome quando alguém o escreveu dentro do texto de uma mensagem (por exemplo, numa menção digitada à mão ou numa fala transcrita de reunião). Sem acesso ao app, peça a exclusão pela [página de exclusão de conta](https://mexerica.app/pt/delete-account/).

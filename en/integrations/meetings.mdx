@@ -4,23 +4,59 @@ sidebarTitle: "Meetings"
 description: "Send a meeting bot to video calls to capture accurate transcripts, participate when called, and deliver structured follow-ups."
 ---
 
-Mexerica integrates with **Recall.ai** (server-managed or with your own key configured by a team administrator under **Settings → Billing → Tool credits**) so a Bot can join video calls, capture the transcript, and deliver structured summaries and action items back to your conversation.
+A Bot can join a video meeting, transcribe what is said and deliver a summary with next steps in the conversation. It works with **Google Meet**, **Zoom** and **Microsoft Teams**, through the **Recall.ai** service.
 
-## How it works
+## Set up the team
 
-- **Live transcription:** uses **Deepgram (`nova-3`)** for accurate meeting transcripts. When using your own Recall.ai key, Deepgram requires a key registered in your Recall.ai dashboard.
-- **Bring your own key (BYOK):** only **team administrators** can configure a Recall.ai key in the **Tool credits** card under **Billing**.
-- **Participating in the call:** during the meeting, the Bot can post messages in the **meeting chat** and, when **voice mode** is enabled, give concise **spoken replies** when directly called (falling back to the call chat if audio fails).
-- **Scoped delivery:** transcripts and summaries are posted only to the destination Bot or conversation authorized by the owner.
+A **team administrator** does this once, on Desktop:
+
+1. Create a Recall.ai account and an API key.
+2. In Mexerica, open **Settings → General → Meeting bots (Recall.ai BYOK)**.
+3. Choose the **region** of your Recall.ai account. A key only works in its own region.
+4. Under **Transcription provider**, choose **Deepgram** (several languages) or **Recall.ai**'s own transcription. To use Deepgram, first register its key in the Recall.ai dashboard.
+5. Paste the key, save and click **Test connection**.
+
+With your own key, Recall.ai bills you directly and the team's tool credits are not used. Some servers already offer a ready account to certain teams; in that case, use may spend tool credits.
+
+## Send a Bot to a meeting
+
+<Steps>
+  <Step title="Ask in the conversation">
+    In a direct chat with the Bot, paste the link and say what you want. For example: "Join this meeting and send me the decisions and who took each task."
+  </Step>
+  <Step title="Approve the join">
+    The Bot joins only after you approve the card. Joining opens a Job.
+  </Step>
+  <Step title="Let the Bot in">
+    If the meeting has a waiting room, the host needs to admit the Bot. It gives up after 5 minutes.
+  </Step>
+  <Step title="Get the summary">
+    When the meeting ends, the summary and the transcript appear only in the destination conversation.
+  </Step>
+</Steps>
+
+<Warning>
+  Tell people that the meeting will be transcribed. The law may require their consent.
+</Warning>
+
+## During the meeting
+
+- **Call chat:** the Bot can write in the meeting's chat.
+- **Voice mode:** off by default. If you ask for it, the Bot answers out loud, briefly, when someone calls it. If the audio fails, it uses the chat.
+- **Language:** transcription recognizes several languages. For Traditional Chinese, say so in your request.
 
 ## Read your meetings from another AI app
 
-An AI app connected to Mexerica with **your own key** can list your meeting bots, see who spoke and read the transcript in parts, read only. It sees only the meetings you started in that team. Keys of a Bot or of a task cannot read meetings. Transcripts are kept for **90 days**.
+An AI app connected to Mexerica with **your own key** can list your meeting bots, see who spoke and read the transcript in parts, read only. It sees only the meetings you started in that team. Keys of a Bot or of a job cannot read meetings. Transcripts are kept for **90 days**.
 
 To record a meeting with no bot in the call, use **Record meeting** in [Notes](/en/areas/personal).
 
 ## Default limits and safety
 
-- **Maximum meeting duration:** **2 hours** (7,200 seconds).
-- **Concurrency:** up to **1 concurrent meeting bot per team** by default.
+- **Length:** up to **2 hours** per meeting.
+- **At the same time:** **1 meeting bot** per team.
+- **Per day:** up to **20 meeting bots** per team every 24 hours.
+- **Empty meeting:** the Bot leaves after 5 minutes alone.
+- **Billing:** Recall.ai counts from the moment the bot joins, waiting room included.
+- **Your own server:** whoever runs it can change these limits.
 - **Restricted call profile:** inside a call, the Bot is limited to call-scoped actions (meeting chat, spoken reply when enabled, and leaving the call) — private tools and external actions remain gated or wait for your approval in **Inbox**.

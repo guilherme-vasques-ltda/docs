@@ -1,0 +1,102 @@
+---
+title: "Bots externes"
+sidebarTitle: "Bots externes"
+description: "Discutez avec Grok Bot, Muse, Dots, vos Capitaines Capy et Devin depuis un chat privé dans Mexerica, pendant qu’ils continuent de tourner dans leur propre service."
+---
+
+Un **Bot externe** continue de tourner dans son propre service, sur votre compte là-bas. Mexerica ne fait que transporter la conversation : vous écrivez dans un chat privé de Mexerica, et la réponse revient dans le même chat. Texte uniquement.
+
+Partez de **Bots → +**. Chaque option n’apparaît que si votre serveur Mexerica la propose.
+
+<Note>
+Les chats externes (Grok, Muse, Dots, Capy et Devin) sont comptés ensemble : jusqu’à 12 par personne. Chacun se renouvelle tout seul tant qu’il est utilisé et prend fin après 30 jours sans utilisation.
+</Note>
+
+**Où ça marche :** la connexion se fait depuis Desktop.
+
+## Grok Bot
+
+Grok Bot demande un forfait Grok payant (un essai gratuit convient aussi).
+
+<Steps>
+  <Step title="Ouvrez la connexion">
+    Cliquez sur **Bots → + → Connecter un Bot externe**. Un chat privé nommé « Grok » (puis « Grok 2 »…) s’ouvre sur la page **Connexion avec Grok**.
+  </Step>
+  <Step title="Ajoutez le connecteur dans Grok">
+    Ouvrez Grok (**Ouvrir Grok ici** ou **Ouvrir dans le navigateur**), allez dans **Connect apps → Add a custom connector**, nommez-le « Mexerica », choisissez **Remote HTTPS** et collez l’adresse (**Copier l’adresse**). Sous **Headers**, tapez `Authorization` et collez la valeur (**Copier la valeur**). La valeur n’est affichée qu’aussitôt après la connexion.
+  </Step>
+  <Step title="Laissez Mexerica réveiller Grok (activé par défaut)">
+    Cliquez sur **Copier le message pour Grok** et collez-le dans votre conversation avec Grok. Il indique à Grok ce qu’il a le droit de faire (lire vos messages Mexerica et y répondre ; tout le reste demande votre accord) et lui demande de créer une routine appelée « Mexerica » avec un déclencheur webhook. Collez l’adresse webhook et la clé de la routine, prises dans sa section **Webhook**, puis cliquez sur **Enregistrer la routine**.
+  </Step>
+</Steps>
+
+Dès lors, quand vous écrivez, Mexerica prévient la routine. L’avis ne contient pas le message : Grok va le chercher par le connecteur et répond dans le chat. La clé est stockée chiffrée, ne revient jamais à l’application et est supprimée quand vous déconnectez. Seules les adresses du site de Grok sont acceptées.
+
+- **Prévenir Grok quand j’écris** désactive l’avis. **Tester maintenant** envoie un avis. **Changer de routine** permet de coller une nouvelle adresse et une nouvelle clé.
+- Si Grok ne vient pas, Mexerica le prévient de nouveau quelques fois pendant la demi-heure de validité du message (20 avis maximum par heure et par connexion). **Grok a refusé ou ne répond pas ?** liste les points à vérifier.
+- Sans la routine, Grok ne répond que lorsque vous le lui demandez là-bas : « regarde mes messages sur Mexerica ».
+- Chaque message attend Grok jusqu’à 30 minutes, et jusqu’à 40 messages peuvent attendre en même temps.
+
+## Muse
+
+Muse ne peut pas être prévenu : il passe donc de lui-même toutes les 15 minutes. Les réponses prennent un peu de temps.
+
+<Steps>
+  <Step title="Ouvrez la connexion">
+    Cliquez sur **Bots → + → Connecter Muse**. Un chat privé nommé « Muse » (puis « Muse 2 »…) s’ouvre sur la page **Connection with Muse**.
+  </Step>
+  <Step title="Ajoutez le connecteur dans Muse">
+    Dans Muse, ajoutez un connecteur nommé « Mexerica » avec l’adresse (**Copier l’adresse**). Sous **Headers**, ajoutez `Authorization` avec la valeur (**Copier la valeur**, affichée uniquement juste après la connexion).
+  </Step>
+  <Step title="Demandez à Muse de passer">
+    Cliquez sur **Copier le message pour Muse** et collez-le dans votre conversation avec Muse. Il demande à Muse de passer toutes les 15 minutes, de récupérer vos messages et de répondre dans le chat.
+  </Step>
+</Steps>
+
+L’état indique à quelle fréquence Muse passe et quand il est venu pour la dernière fois, par exemple « Muse est passé il y a 5 min ».
+
+Sur les serveurs récents, Muse utilise seulement une **adresse privée**, sans en-tête. Elle fonctionne comme un mot de passe : ne la collez que dans Muse. Si elle fuite, cliquez sur **Créer une nouvelle adresse** ; l’ancienne cesse aussitôt de fonctionner.
+
+## Dots (ChatGPT)
+
+Dots tourne dans ChatGPT et passe à heures fixes : par défaut, toutes les heures de 9 h à 17 h (heure de Brasília), tous les jours. Un message envoyé en dehors de ces heures reçoit sa réponse au passage suivant.
+
+Pour vous connecter, cliquez sur **Bots → + → Connecter Dots (ChatGPT)** et suivez les étapes de la page **Connection with Dots**. Faites-le sur un ordinateur : l’application ChatGPT pour téléphone ne permet pas d’ajouter des plugins. La procédure complète se trouve dans [Canaux](/fr/integrations/channels).
+
+- **Changer les horaires :** sur la page de connexion, réglez **Heures de passage** et cliquez sur **Enregistrer les heures**. Puis recopiez le message et collez-le de nouveau pour Dots.
+- **S’il ne passe pas :** l’état indique par exemple « Dots n’est pas passé à 14 h ». Dans ChatGPT, demandez-lui de passer sur Mexerica maintenant.
+- **Adresse privée :** elle fonctionne comme un mot de passe. Ne la collez que dans ChatGPT et utilisez **Créer une nouvelle adresse** si quelqu’un l’a vue.
+
+## Capitaines Capy et Devin
+
+Discutez avec vos Capitaines Capy ou avec Devin. Mexerica envoie ce que vous écrivez par leur API officielle avec votre clé et rapporte les réponses.
+
+<Steps>
+  <Step title="Collez votre clé">
+    Cliquez sur **Bots → + → Parler à un Capitaine Capy** (ou **Parler à Devin**). La première fois, collez votre clé. Dans Capy, elle se trouve sous **Settings › API**. Dans Devin, sous **Settings › API keys**, avec votre organisation (elle commence par `org-`). **Tester et enregistrer** vérifie la clé avant de l’enregistrer.
+  </Step>
+  <Step title="Choisissez votre interlocuteur">
+    Capy liste vos Capitaines (sans les archivés). **Démarrer la conversation** ouvre un chat privé au nom du Capitaine. Si un chat avec lui existe déjà, **Ouvrir la discussion** vous y amène. Chaque chat avec Devin est une nouvelle session Devin.
+  </Step>
+</Steps>
+
+- Tous les chats avec des Capitaines sont regroupés sous une seule ligne **Capy** dans la liste.
+- Seul ce qui vient après votre premier message dans ce chat est repris : l’historique antérieur du Capitaine reste dans Capy, quelle que soit sa longueur. Les longues réponses sont coupées à 8 000 caractères.
+- La clé est stockée chiffrée sur le serveur de Mexerica, ne revient jamais à l’application ni aux Bots et est supprimée quand vous déconnectez.
+
+### Les Capitaines Capy dans la barre latérale
+
+Sur les serveurs compatibles, la barre latérale contient un groupe **Capitaines Capy**. Cliquez sur **Gérer**, connectez votre clé et choisissez jusqu’à 10 Capitaines.
+
+- **Vous ouvrez la conversation Capy d’origine :** lisez les messages antérieurs et envoyez jusqu’à 4 000 caractères. Toutes les personnes qui y ont accès dans Capy lisent aussi ce que vous envoyez.
+- **En file d’attente** signifie que Capy a accepté le message. Ce n’est pas encore une réponse.
+- **Jobs :** dépliez un Capitaine pour voir ses travaux en cours et leurs sous-agents.
+- Ce choix dure jusqu’à la fermeture de l’application ou un changement de connexion. L’utilisation peut consommer des crédits de votre compte Capy.
+
+## État et déconnexion
+
+L’état en haut de chaque chat indique où en est la connexion. Cliquez dessus pour rouvrir la page de connexion.
+
+- **Déconnecter**, sur la page d’un chat, arrête ce chat. Pour Grok et Muse, retirez aussi le connecteur (et la routine de Grok) dans leur service. Pour Dots, retirez le plugin dans ChatGPT.
+- **Ce que prouve l’état :** « Avis accepté » dit seulement que Grok a reçu l’avis. « A récupéré votre message » dit que le Bot a pris le texte. Seul « Réponse enregistrée » confirme que la réponse est arrivée.
+- **Disconnect Capy** (ou Devin), dans la fenêtre **+**, supprime votre clé et arrête tous ces chats. Les conversations restent dans Capy ou Devin. Supprimez-y aussi la clé si vous ne l’utilisez plus.

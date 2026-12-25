@@ -7,7 +7,9 @@ description: "Choose where a Bot runs (your computer, a self-hosted server or a 
 In Mexerica, **computer** and **engine** are different things:
 
 - **Computer** is the machine where files live and commands run: your Mac, Windows or Linux machine, a server you manage or a cloud **Box**.
-- **Engine** is the AI coding tool installed on that machine (Claude Code, Codex and others) that executes the Bot's turns. In the app it shows as **Engine for this bot** and under **Engines**.
+- **Engine** is the AI coding tool installed on that machine (Claude Code, Codex and others) that executes the Bot's turns. In the app it shows as **Engine for this bot**, **Engines** or simply **AI**.
+
+To connect, share and look after each machine, see [Computers for your Bots](/en/bots/computers) and [Rented computers](/en/bots/rented-computers). To let a Bot use your Calendar or Notes, see [Device apps](/en/apps/device-apps).
 
 ## Supported engines
 
@@ -17,10 +19,10 @@ Mexerica uses adapters that run with the account or credentials you already have
 | :--- | :--- |
 | **Claude Code** | Runs through an ACP adapter using your own Claude account. |
 | **Codex** | Runs through an ACP adapter using your own ChatGPT/OpenAI account. |
-| **OpenCode** | Supported locally or inside the official images. |
-| **Grok Build** | Supported locally or inside the official images. |
-| **Antigravity** | Supported locally or inside the official images. |
-| **Hermes** | Available in the project's official images. |
+| **OpenCode**, **Grok Build**, **Antigravity**, **DeepSeek Harness** and **Hermes Agent** | Run on your computer or inside the official images. |
+| **Pi** | Runs on your computer. |
+| **Cursor**, **CodeBuddy** and **MiniMax Code** | Run on Mac and Linux. Not available on Windows. |
+| **Custom ACP** | For developers: connects another ACP-compatible program, on Mac and Linux. |
 
 Inside a conversation you choose the **model** and **effort** offered by the active engine. In **Connect your AI** you connect providers with your own key; the same provider can have several numbered profiles, and an idle Bot can switch profiles without losing its conversation history.
 
@@ -40,11 +42,35 @@ Below the list in **Connect your AI**, the **Default model for new Bots** block 
 - Only a team administrator can change it; other members see the chosen value.
 - The default applies when the new Bot is created on that connection. After that, you change the model in the conversation as usual.
 
+## Automatic switching between connections
+
+Reordering connections in **AI for Bots** sets the team's order for trying another connection when one fails.
+
+In Desktop, an administrator can also set up **Equivalent AI models**: pick one model per connection (two to twelve models) and save. When a conversation is using a model from that group, an automatic switch only goes to another model from the group, in the team's usual order. If none is available, the conversation stays where it is.
+
+- Manual choices and conversations using a model outside the group do not change.
+- The setting starts on. With no group, or with the switch off, the usual order applies.
+- Only connections that already support automatic switching take part.
+- Older servers do not show this setting. A countdown and an automatic return to the first model are not available yet.
+
 ## Key pasted into the wrong provider
 
 If you paste a key that clearly belongs to another company (for example, an Anthropic key in the OpenAI field), Desktop says which company it looks like and keeps **Connect** (or **Sign in**) off until you paste the right key or pick that company's provider. The key is never sent, and the warning never shows any part of it.
 
 Gateways such as OpenRouter, **Your own address** and keys in a format Desktop does not recognize are never blocked. This works in **Connect your AI** and in the API key sign-in for Claude Code and Codex.
+
+## Use the AI key from your terminal
+
+**Where it works:** Desktop only (Mac, Windows and Linux), on the computer itself and with an updated server.
+
+The terminal on this computer may already have an AI key for **Claude Code**, **Codex** or **Pi**. If nothing is connected for that program in Mexerica, Desktop asks once whether your Bots may use that key. Choose **Use my key** or **Don't use**.
+
+- **When it is used:** only for your own messages and for automations you created. The cost goes to your account with that AI.
+- **When it is not used:** for teammates' messages, even in a group with your Bot or on a computer you share.
+- **Where it stays:** only on this computer. If you change the key in the terminal, the new one applies the next time the program starts.
+- **What comes first:** whatever you connected in Mexerica always has priority.
+- **To change your mind:** in this computer's settings, turn **Use the AI key from your terminal** on or off.
+- **Not included:** sign-ins through Amazon Bedrock, Google Vertex AI or Microsoft Foundry.
 
 ## Official server images
 
@@ -59,14 +85,27 @@ Published variants include `claude-code`, `codex`, `grok`, `antigravity`, `openc
 ## Local computer, self-hosted server and Box
 
 - **Local computer:** great for working in repositories already on your machine. When the computer sleeps or shuts down, the turn pauses until it returns.
-- **Self-hosted server:** keeps the engine available around the clock for long tasks, scheduled automations and mobile follow-ups.
-- **Box:** a cloud Linux computer with its own desktop that runs Bots and tasks 24 hours a day while your laptop is closed. Each Box has its desktop shared with everyone who has access to it; a paused Box does not consume the team's resources.
+- **A computer that is always on:** keeps the engine available around the clock for long jobs, scheduled automations and mobile follow-ups. See [Connect a server or VPS](/en/bots/connect-server).
+- **Box:** a cloud Linux computer with its own desktop that runs Bots and jobs 24 hours a day while your laptop is closed. Each Box has its desktop shared with everyone who has access to it; a paused Box does not consume the team's resources.
+- **Idle conversations sleep:** after 30 minutes without activity, a conversation's AI program stops and frees memory on the computer or server. Your next message wakes it with the same history; that first reply can take a few seconds longer. A conversation that is answering, waiting for an approval or working in the background stays awake, and the Bot's schedules still run. It works for chats from every app, except with the AI built into Desktop or running on the iPhone itself. Whoever runs the server can turn it off.
+
+## What Bots do in your apps (Mac and Windows)
+
+With **Open and use apps** on, your Bots open apps, click, type, use shortcuts, fill in spreadsheets and save files on your computer. You need an up-to-date Desktop app; an older one only reads the screen.
+
+- **Turning it on or off:** the choice is in this computer's settings, in Mexerica. In a new install on your own computer it starts on.
+- **One window at a time:** every action names one window. If the app cannot confirm that window, nothing is sent.
+- **In the browser:** Bots change tabs and scroll. To work on the page itself, they use the Mexerica Chrome extension or the conversation's own browser.
+- **What is left for you:** password, vault and payment fields, the purchase and payment buttons the app recognizes, and system settings.
+- **Partly hidden window:** if the Bot can see only part of the window, Mexerica checks the whole window before a click or drag. If it still cannot check the destination, the action stops.
+- **Terminals and code editors:** Bots do not type in them. Commands go only through **Use the terminal**.
+- **Ask before each app:** in a new install it starts off, so your own Bots, in a chat you are in, use apps without a card for each one. Other people's Bots and automations always ask.
 
 ## Moving between computers or engines
 
 You can move a conversation from one computer or engine to another. The conversation history moves with it; files in the old machine's working directory may stay behind.
 
-When an engine is out of quota, offline or fails a turn, its conversations can move to the alternative engine chosen in the settings and then to that engine's backup. History always moves; files in the working directory stay where they were.
+When an engine is out of quota, offline or fails a turn, its conversations can move to the engine chosen in **Fallback**, in the AI's details under **Settings → Computers & AI**, and then to that engine's own fallback. History always moves; files in the working directory stay where they were.
 
 <Tip>
   If the team has no connected computer when you create a Bot, the app tells you to connect an online engine before starting.
