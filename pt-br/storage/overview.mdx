@@ -52,7 +52,7 @@ Todo serviço pede as mesmas quatro coisas. O guia de cada serviço mostra onde 
 
 | Campo no app | O que é |
 | --- | --- |
-| **Nome do bucket** | O nome que você deu ao bucket. Só letras minúsculas, números, pontos e hífens. |
+| **Nome do espaço (bucket)** | O nome que você deu ao bucket. Só letras minúsculas, números, pontos e hífens. |
 | **Endereço** (ou **Região**, no Amazon S3) | O endereço S3 do serviço, começando com `https://`. No Amazon S3, só a região, como `sa-east-1`. |
 | **Chave de acesso** | O identificador da chave, que pode aparecer como Access Key ID ou keyID. |
 | **Chave secreta** | O segredo da chave, que pode aparecer como Secret Access Key, applicationKey ou senha. Quase sempre aparece **uma vez só**: copie na hora. |
@@ -61,7 +61,7 @@ Todo serviço pede as mesmas quatro coisas. O guia de cada serviço mostra onde 
 
 <Steps>
   <Step title="Abra a página">
-    - **Desktop:** **Configurações → Arquivos e armazenamento → Conectar meu armazenamento**.
+    - **Desktop:** **Configurações → Você → Arquivos e armazenamento → Conectar meu armazenamento**.
     - **iPhone e Android:** nos **Arquivos** de um Bot, no cartão "Onde ficam os arquivos novos", toque em **Conectar meu armazenamento**.
   </Step>
   <Step title="Escolha o serviço">
@@ -81,8 +81,34 @@ Se o teste falhar, a mensagem diz o que corrigir: bucket não encontrado, chaves
 - **Desconectar** faz os arquivos novos voltarem para o armazenamento do Mexerica. Os que já estão no seu bucket continuam lá e abrindo no app. Nada é apagado no seu bucket.
 - Se o serviço recusar as chaves mais tarde (por exemplo, porque você apagou a chave no painel), o app avisa que o bucket precisa ser conectado de novo.
 
+- Você pode ter uma conexão por equipe.
+
+## Levar os arquivos que você já tem
+
+Conectar um bucket muda só o destino dos arquivos novos. Para levar os antigos:
+
+1. No Desktop, abra **Configurações → Você → Arquivos e armazenamento**.
+2. Em **Arquivos que você já tem**, clique em **Mover meus arquivos para cá**.
+3. Acompanhe a cópia. **Parar** interrompe, e o que já foi movido continua no lugar novo.
+4. No fim, confira os arquivos e escolha **Apagar cópias antigas**. Nada é apagado antes dessa confirmação.
+
+## Espaço e limites
+
+Estes são os valores padrão. O administrador do servidor pode mudar.
+
+- **Tamanho de cada arquivo:** até 100 MiB.
+- **Lixeira:** os arquivos ficam 30 dias e contam no espaço usado.
+- **Espaço grátis no armazenamento do Mexerica:** 1 GiB por pessoa, quando o servidor usa um bucket próprio dele.
+
+A tela não mede o espaço usado no seu bucket. Veja isso no painel do serviço.
+
 ## Dicas de segurança
 
 - Crie uma chave **só para esse bucket**, com leitura e escrita. Não use a chave principal da sua conta.
+- Digite as chaves só na página de conexão do app. Nunca mande as chaves no chat, nem para um Bot.
 - Deixe o bucket **privado**. O Mexerica não precisa de acesso público.
 - Se uma chave vazar, apague-a no painel do serviço, crie outra e use **Alterar** no app.
+
+## Para quem cuida do servidor
+
+A opção vem desligada em um servidor próprio. Para ligar, veja [Arquivos e Drive](/pt-br/hosting/environment-variables#arquivos-e-drive) nas variáveis de ambiente.

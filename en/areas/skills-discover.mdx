@@ -8,13 +8,68 @@ description: "Teach Mexerica how your team works with Skills and find skills in 
 
 ## Using Skills
 
-- Ask your Bot to create a Skill when you repeat the same guidance; or upload a skill directory to the team's storage.
 - A team Skill applies to Bots that have access to it, alongside team and project instructions. Instructions specific to the job still apply.
 - Each Bot receives the skills that can be used in the conversation where it runs.
 
+- A **Personal** Skill applies only to your own messages, in your Bots and jobs. If a team Skill has the same name, the team one is used.
+
+## Add a Skill
+
+**Where it works:** Desktop. The server needs skills storage set up. In the team, administrators and editors can add skills. In your **Personal** space, you add your own.
+
+In **Settings → Skills**, choose **Team** or **Personal** and use one of these ways:
+
+- **Ask a Bot:** click **Create a skill for me** or ask in the conversation.
+- **From your computer:** click **Import from this computer** and pick from the skills in `~/.claude/skills` and `~/.agents/skills`. To keep everything the same all the time, use **Settings → Sync my setup**.
+- **From GitHub:** click **Install from GitHub** and paste the address of a public repository or a folder.
+- **Skill packs:** official sets that were already reviewed. See below.
+- **Discover:** the public catalog. See the end of this page.
+
+To pass a personal Skill to the team, use **Move to team skills**.
+
+### Skill packs
+
+**Where it works:** Desktop, iPhone and Android. On phones, it is at the top of the connectors page. It is on by default, but the server administrator can turn it off.
+
+1. Open **Skill packs** and choose a pack.
+2. Click **Choose skills** and tick the ones you want.
+3. Check the license and the executable files, if any, and click **Install**.
+
+Today's packs are **Matt Pocock skills** (engineering and productivity) and **Cinetic** (animated videos made with code). Cinetic needs Python 3.10 or newer. On your own computer, also install FFmpeg first.
+
+You can install up to **50 skills** at a time. **Check for updates** brings new versions. A skill you edited is no longer updated by its pack.
+
+### Get new versions from GitHub
+
+**Where it works:** Desktop, with public repositories only.
+
+1. Open the Skill and click **Link to GitHub**.
+2. Enter the repository, the branch and the folder.
+3. In **When GitHub has a new version**, choose **Tell me and wait for my review** or **Do not check**.
+
+When there is a new version, look at the files that changed and choose to update or **Skip this version**. **Unlink** ends the link and keeps the Skill.
+
+### Safety check
+
+Every Skill you upload or import goes through an automatic check. It is refused if it has passwords or keys, dangerous file paths or instructions to leak credentials. It needs review if it tries to get around permissions or to download and run code. It is unavailable if it has files that are not text, such as PDF and GIF, or if `SKILL.md` is missing.
+
+The limits are **1,000 files**, **25 MB** in total and **10 MB** per file.
+
+## Choose what each Bot sees
+
+**Where it works:** Desktop, with an updated server. Only for the owner of the Bot.
+
+1. Go to **Settings → Bots** and open the Bot.
+2. In **Connections and skills**, choose for each item:
+   - **Always** (default): ready all the time.
+   - **On request:** the Bot sees one short line and loads it only when needed, in that conversation.
+   - **Off:** the Bot does not see it and cannot load it.
+
+The choice never gives new access, and approvals stay the same. For skills, **On request** and **Off** only stop offering the skill. They do not block its files, so do not use them to hide a secret from the Bot.
+
 ## Approval for team skills
 
-In Desktop, a team administrator chooses how new team skills and changes come in:
+On Desktop, the **Approval** button, in **Settings → Skills → Team**, opens the page where a team administrator chooses how new team skills and changes come in:
 
 - **Allow** (default): new skills and changes work right away.
 - **Ask for approval:** a new skill is saved but waits, with a count on the button. It does not run, and Bots do not see it, until an administrator approves it. A member's change to an existing skill (from the app, a Bot or a GitHub update) becomes a **new version** that waits the same way, marked **New version waiting**; the approved version keeps running until an administrator approves the new one. The administrator sees who added or changed it (or that a Bot did) and its files, one at a time, and picks **Approve** or **Decline**. Declining a new skill removes it; declining a new version discards only that version. If the skill changes during the review, it must be reviewed again.
@@ -33,10 +88,11 @@ Under **Ask for approval** and **Block**, only an administrator can delete a tea
 **Discover** searches skills shared in the public `skills.sh` catalog through your server.
 
 1. On the Skills page, click **Discover**.
-2. Type a search term. Results show the skill's name, author and description.
-3. Open a skill to see the preview and click **Install** to bring it into your chosen space in the confirmation.
+2. Type a search term or choose a category, such as **Popular** or **Documents**. Results show the skill's name, author and description.
+3. Open a skill to preview its files.
+4. Tick **I checked where this skill comes from** and click **Install**. Nothing runs during the install.
 
-Search uses the public catalog; opening the preview and installing require a team editor or administrator role, because they write files into the team space. When the server does not have Discover enabled, the entry does not appear.
+Search uses the public catalog; for the team, opening the preview and installing require an editor or administrator role. In your **Personal** space, any member can. When the server does not have Discover enabled, the entry does not appear.
 
 <Note>
   Skills are instructions: they guide the Bot's behavior but grant no tools or permissions beyond what the Bot already has.

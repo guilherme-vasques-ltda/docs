@@ -4,14 +4,46 @@ sidebarTitle: "Reuniões"
 description: "Envie um Bot para participar de reuniões por vídeo, transcrever falas com precisão, interagir quando chamado e resumir decisões."
 ---
 
-O Mexerica integra-se ao **Recall.ai** (em modo gerenciado pelo servidor ou com chave própria cadastrada por um administrador em **Configurações → Cobrança → Créditos de ferramentas**) para que um Bot participe de reuniões online, registre a transcrição e entregue resumos e próximos passos na conversa.
+Um Bot pode entrar numa reunião por vídeo, transcrever as falas e entregar um resumo com os próximos passos na conversa. Funciona com **Google Meet**, **Zoom** e **Microsoft Teams**, por meio do serviço **Recall.ai**.
 
-## Como funciona
+## Preparar a equipe
 
-- **Transcrição ao vivo:** utiliza **Deepgram (`nova-3`)** para gerar transcrições precisas da reunião. Quando usada com chave própria, o Deepgram exige uma chave registrada no painel da Recall.ai.
-- **Chave própria (BYOK):** somente **administradores da equipe** podem cadastrar a chave da Recall.ai no cartão **Créditos de ferramentas** em **Cobrança**.
-- **Participação na chamada:** durante a reunião, o Bot pode enviar mensagens no **chat da chamada** e, quando o **modo voz** está ligado, responder brevemente **em voz alta** quando chamado diretamente (caindo para o chat da chamada se o áudio falhar).
-- **Privacidade e destino:** o resumo e a transcrição são entregues apenas na conversa ou no Bot de destino autorizado pelo dono.
+Um **administrador da equipe** faz isto uma vez, no Desktop:
+
+1. Crie uma conta na Recall.ai e uma chave de API.
+2. No Mexerica, abra **Configurações → Geral → Bots de reunião (Recall.ai BYOK)**.
+3. Escolha a **região** da sua conta na Recall.ai. A chave só funciona na região dela.
+4. Em **Provedor de transcrição**, escolha **Deepgram** (vários idiomas) ou a transcrição da própria **Recall.ai**. Para usar a Deepgram, cadastre antes a chave dela no painel da Recall.ai.
+5. Cole a chave, salve e clique em **Testar conexão**.
+
+Com a chave própria, a cobrança vem direto da Recall.ai e não usa os créditos de ferramentas da equipe. Alguns servidores já oferecem uma conta pronta para certas equipes; nesse caso, o uso pode gastar créditos de ferramentas.
+
+## Mandar um Bot para a reunião
+
+<Steps>
+  <Step title="Peça na conversa">
+    Na conversa direta com o Bot, cole o link e diga o que quer. Por exemplo: "Entre nesta reunião e me mande as decisões e quem ficou com cada tarefa."
+  </Step>
+  <Step title="Aprove a entrada">
+    O Bot só entra depois que você aprova o cartão. A entrada abre um Trabalho.
+  </Step>
+  <Step title="Deixe o Bot entrar">
+    Se a reunião tem sala de espera, quem organiza precisa admitir o Bot. Ele desiste depois de 5 minutos.
+  </Step>
+  <Step title="Receba o resumo">
+    Quando a reunião acaba, o resumo e a transcrição aparecem só na conversa de destino.
+  </Step>
+</Steps>
+
+<Warning>
+  Avise as pessoas de que a reunião será transcrita. A lei pode exigir o consentimento delas.
+</Warning>
+
+## Durante a reunião
+
+- **Chat da chamada:** o Bot pode escrever no chat da reunião.
+- **Modo voz:** vem desligado. Se você pedir, o Bot responde em voz alta, em falas curtas, quando alguém o chama. Se o áudio falhar, ele usa o chat.
+- **Idioma:** a transcrição reconhece vários idiomas. Para chinês tradicional, diga isso no pedido.
 
 ## Ler suas reuniões em outro app de IA
 
@@ -21,6 +53,10 @@ Para gravar uma reunião sem bot na chamada, use **Gravar reunião** em [Notas](
 
 ## Limites padrão e segurança
 
-- **Duração máxima por reunião:** **2 horas** (7.200 segundos).
-- **Concorrência:** até **1 bot de reunião simultâneo por equipe** por padrão.
+- **Duração:** até **2 horas** por reunião.
+- **Ao mesmo tempo:** **1 bot de reunião** por equipe.
+- **Por dia:** até **20 bots de reunião** por equipe a cada 24 horas.
+- **Reunião vazia:** o Bot sai depois de 5 minutos sozinho.
+- **Cobrança:** a Recall.ai conta desde a entrada, inclusive o tempo na sala de espera.
+- **Servidor próprio:** quem cuida do servidor pode mudar esses limites.
 - **Perfil restrito na chamada:** o Bot tem permissão apenas para as ações da própria chamada (chat da reunião, fala quando autorizada e sair da chamada) — ferramentas privadas e ações externas continuam bloqueadas ou exigem sua aprovação na **Caixa de entrada**.

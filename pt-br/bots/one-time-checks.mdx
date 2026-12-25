@@ -1,0 +1,49 @@
+---
+title: "Verificações únicas"
+sidebarTitle: "Verificações únicas"
+description: "Peça para o servidor olhar um endereço da web uma vez, na hora que você escolher, sem acordar um Bot e sem usar IA."
+---
+
+Uma **verificação única** abre um endereço da web uma vez, no horário marcado, e escreve o resultado numa conversa. Use para saber, por exemplo, se um site voltou às 18h ou se uma página já mostra um certo texto.
+
+Ela não acorda o Bot e não usa IA. Para olhar várias vezes, use um [Loop](/pt-br/bots/loops). Para um trabalho que se repete, use uma [automação](/pt-br/bots/automations).
+
+**Onde funciona:** você agenda e cancela no Desktop (Mac, Windows e Linux), com o servidor atualizado. O resultado aparece na conversa também no iPhone e no Android. Vem ligada, mas o administrador do servidor pode desligar.
+
+## Agendar
+
+1. Abra o **Calendário de automações** e vá à aba **Verificações únicas**.
+2. Clique em **Nova verificação**.
+3. Preencha o **Nome** e o **Endereço**. Ele precisa começar com `https://`, ser público e não ter senha.
+4. Se quiser, preencha **Texto a encontrar**.
+5. Escolha a **Conversa**, a data e a hora.
+6. Marque a caixa que autoriza o servidor a abrir o endereço uma única vez, só para ler.
+7. Clique em **Agendar verificação**.
+
+Se você mudar algo no formulário, a autorização é desmarcada e você precisa marcar de novo.
+
+## Quando um Bot sugere
+
+Um Bot só pode sugerir uma verificação. Ela aparece como **Aguardando você**, com o endereço completo. Nada roda até você clicar em **Aceitar**.
+
+## Entender o resultado
+
+- **Como esperado:** o endereço respondeu como devia e, se você pediu um texto, ele estava lá.
+- **Diferente do esperado:** a resposta foi outra, ou o texto não foi encontrado.
+- **Sem resposta válida:** não deu para ler o endereço.
+- **Não permitida:** na hora marcada, algo impedia a verificação. Por exemplo, você saiu da equipe ou arquivou a conversa.
+- **Resultado desconhecido:** a verificação foi interrompida. Ela não é repetida.
+- **Vencido:** o servidor ficou desligado por mais de um dia depois do horário.
+
+O começo da resposta (até 600 caracteres, em texto ou JSON) só aparece quando ninguém mais pode ler a conversa.
+
+## Cancelar
+
+Na aba **Verificações únicas**, clique em **Cancelar verificação** antes do horário. Não dá para desfazer.
+
+## Limites
+
+- **Só leitura:** o servidor faz um único pedido, sem login e sem seguir redirecionamentos. Nunca envia, paga, muda ou apaga nada.
+- **Quando:** de 30 segundos a 90 dias à frente.
+- **Quantas abertas:** até **10 por conversa** e **30 por pessoa** em cada equipe.
+- **Registros:** ficam guardados por 30 dias depois do horário marcado.

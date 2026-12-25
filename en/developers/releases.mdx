@@ -1,14 +1,25 @@
 ---
 title: "Versions and releases"
 sidebarTitle: "Versions and releases"
-description: "How Mexerica versions its components and publishes the agent runtime images on GHCR."
+description: "How Mexerica versions its components and where it publishes the apps, the CLI and the runtime images."
 ---
 
-Desktop, Backend, CLI, iOS and the agent runtime each have their own version. Releases publish software for download or self-hosting. They do not deploy the hosted service.
+Each app, the backend and the agent runtime have their own version. Releases publish software for download or self-hosting. They do not deploy the hosted service.
 
 <Note>
-  Today Mexerica publishes only the agent runtime images, to `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. There are no published installers or app-store apps yet. Build the Desktop, CLI and mobile apps from source, and self-host the server with the guides in this documentation.
+  To install an app, use the [Desktop](/en/apps/desktop) and [CLI](/en/apps/cli) pages. This page is for people who maintain the code or their own server.
 </Note>
+
+## Where each part is published
+
+| Component | Where it is |
+| --- | --- |
+| Desktop | [mexerica.app/download](https://mexerica.app/download), for macOS (Apple Silicon), Windows and Linux. Intel Macs: [GitHub releases](https://github.com/guilherme-vasques-ltda/mexerica-power/releases) |
+| Chrome extension | [Chrome Web Store](https://chromewebstore.google.com/detail/pnljfiofbejipilpehifomcblmafddlf) |
+| iPhone and iPad | TestFlight beta, with limited spots. The invitation is at [mexerica.app/download](https://mexerica.app/download) |
+| Android | Internal testing, with no public distribution |
+| CLI | `https://download.mexerica.app/cli/install.sh`, for macOS and Linux |
+| Agent runtime | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime` |
 
 ## Where each version lives
 
@@ -18,6 +29,8 @@ Desktop, Backend, CLI, iOS and the agent runtime each have their own version. Re
 | Backend | `apps/backend/package.json` | `backend-vX.Y.Z` |
 | CLI | `apps/cli/Cargo.toml` | `cli-vX.Y.Z` |
 | iOS | `apps/ios/package.json` | `ios-vX.Y.Z` |
+| Android | `apps/android/package.json` | `android-vX.Y.Z` |
+| Chrome extension | `apps/extension/package.json` | — |
 | Agent runtime | `apps/runtime/package.json` | `runtime-vX.Y.Z` |
 
 Automated releases only produce Patch or Minor versions. A Major version needs an explicit maintainer decision and an `X.0.0` baseline.
@@ -28,15 +41,15 @@ The runtime images are multi-arch (`linux/amd64` and `linux/arm64`) and come in 
 
 Each published variant gets three tags:
 
-- `<version>-<variant>`, for example `0.1.89-claude-code`
+- `<version>-<variant>`, for example `0.1.98-claude-code`
 - `latest-<variant>`
 - `commit-<sha>-<variant>`
 
 Inspect an image with Docker:
 
 ```sh
-docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
-docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.98-claude-code
+docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.98-claude-code
 ```
 
 When the package is public, `docker pull` works without signing in. For a private registry, or to raise the rate limit, run `docker login ghcr.io` with a read-only (`read:packages`) token.
@@ -47,7 +60,17 @@ Each runtime version also gets a `runtime-vX.Y.Z` GitHub release that lists its 
 
 ## Release process for the other components
 
-The GitHub Actions release workflows for Desktop, Backend, CLI and iOS are inherited templates. They need repository environments and targets configured before they can run on `guilherme-vasques-ltda/mexerica-power`. When configured, a release works like this:
+Mexerica uses its own GitHub Actions workflows. Repository maintainers start them by hand, from `main`:
+
+| Workflow | What it does |
+| --- | --- |
+| `mexerica-envio-desktop`, `mexerica-envio-ios` and `mexerica-envio-android` | Ship each app. The default is a rehearsal, and a real release waits for a reviewer's approval. |
+| `mexerica-servidor-imagem` | Publishes the backend image to GHCR, with the commit as its tag. It updates no server. |
+| `mexerica-release-rascunho` | Prepares the draft release on GitHub. |
+
+### Inherited workflows
+
+The `release-*.yml` workflows come from the original project and do not run on `guilherme-vasques-ltda/mexerica-power`. They are a template for a fork, once you set up its environments and targets. With them, a release works like this:
 
 <Steps>
   <Step title="Merge a version-only pull request">

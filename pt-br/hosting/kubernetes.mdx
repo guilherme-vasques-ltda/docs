@@ -68,7 +68,7 @@ O pod do motor executa `nuphos agent --join` e aparece em **Configurações → 
 
 ```sh
 kubectl -n nuphos exec deploy/nuphos-backend -- \
-  mexerica-admin join-token --team <team-id> --label k8s-runtime
+  mexerica-admin join-token --team <team-id> --label k8s-runtime --cli-provisioned
 helm upgrade nuphos deploy/helm/nuphos -n nuphos --reuse-values \
   --set secrets.runtimeJoinToken=<nbj_...>
 ```
@@ -87,12 +87,12 @@ O Desktop e os apps móveis só mostram o botão do Google quando o servidor o o
 
 ## Segredos
 
-Na primeira instalação, o chart gera o segredo JWT, a senha do Mongo, a chave secreta do armazenamento e a chave de criptografia de tokens do motor. Ele mantém esses valores em upgrades e deixa o Secret no cluster ao desinstalar.
+Na primeira instalação, o chart gera o segredo JWT, a senha do Mongo e a chave secreta do armazenamento. Ele mantém esses valores em upgrades e deixa o Secret no cluster ao desinstalar.
 
-Ferramentas que renderizam sem acesso ao cluster (`helm template`, Argo CD, Flux com `--dry-run`) geram segredos novos a cada renderização. Nesses casos, defina `secrets.existingSecret` com um Secret que você gerencia, contendo as chaves `NUPHOS_JWT_SECRET`, `MONGO_PASSWORD`, `STORAGE_SECRET_KEY`, `RUNTIME_TOKEN_ENCRYPTION_KEY` e, opcionalmente, `RUNTIME_JOIN_TOKEN`, `RESEND_API_KEY` e `GOOGLE_OAUTH_CLIENT_SECRET`.
+Ferramentas que renderizam sem acesso ao cluster (`helm template`, Argo CD, Flux com `--dry-run`) geram segredos novos a cada renderização. Nesses casos, defina `secrets.existingSecret` com um Secret que você gerencia, contendo as chaves `NUPHOS_JWT_SECRET`, `MONGO_PASSWORD`, `STORAGE_SECRET_KEY` e, opcionalmente, `RUNTIME_JOIN_TOKEN`, `RESEND_API_KEY`, `GOOGLE_OAUTH_CLIENT_SECRET` e `OIDC_CLIENT_SECRET`.
 
 - Use uma senha do Mongo apenas alfanumérica: ela entra na URI de conexão como está.
-- `RUNTIME_TOKEN_ENCRYPTION_KEY` é o base64 de 32 bytes aleatórios (`openssl rand -base64 32`). Ela sela as credenciais do motor guardadas pelo backend, então trocá-la desconecta todos os motores.
+- Mantenha o `NUPHOS_JWT_SECRET` estável. Ele assina as sessões, e o backend também deriva dele a chave que protege credenciais gravadas.
 - `extraObjects` renderiza qualquer manifesto junto com o release, como um `ExternalSecret` que preenche o Secret a partir de um cofre. O backend lê apenas variáveis de ambiente e nunca chama um cofre de segredos diretamente.
 
 ## Imagem do motor
@@ -104,6 +104,23 @@ runtime:
   imagePullSecrets:
     - name: ghcr-runtime
 ```
+
+## IP do visitante
+
+Os limites de tentativas usam o IP do visitante. O chart define `backend.clientIpSource` como `forwarded:1`, certo para um Ingress controller comum.
+
+| Na frente do backend | Valor |
+| :--- | :--- |
+| Um Ingress controller | `forwarded:1` |
+| Um balanceador e depois o Ingress | `forwarded:2` |
+| Cloudflare | `cloudflare` |
+| Nada | `socket` |
+
+Um valor errado junta todos os visitantes no mesmo limite ou aceita um endereço inventado por quem chama. Deixe o backend acessível só pelo Ingress.
+
+## Outras variáveis
+
+Use `backend.extraEnv` para qualquer variável da página [Variáveis de ambiente](/pt-br/hosting/environment-variables). As funções que precisam de Redis não funcionam com este chart.
 
 ## Isolamento
 

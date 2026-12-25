@@ -13,7 +13,7 @@ Contribuições são bem-vindas em [guilherme-vasques-ltda/mexerica-power](https
 ## Pré-requisitos
 
 - Bun para `apps/backend`.
-- Node.js 22 e pnpm 10 para `apps/desktop`.
+- Node.js 24 e pnpm 10 para `apps/desktop`.
 - `jq` para `bun run test` na raiz do repositório.
 - Docker (Docker Desktop, ou Docker Engine com Compose v2.24 ou mais novo) e `openssl` para a stack local.
 - Rust, instalado com [rustup](https://rustup.rs), para compilar o binário `openab` do runtime local. A compilação instala sozinha o toolchain fixado.
@@ -56,15 +56,16 @@ O e2e sobe o próprio MongoDB, backend, OpenAB e app Desktop em portas livres. E
 
 ## Verificações antes de abrir um pull request
 
-Pull requests para `main` rodam o workflow **Mexerica PR checks**: assinatura DCO, uma catraca de formatação Prettier nos arquivos alterados, testes e lint dos scripts, e typecheck e lint do backend e do Desktop quando esses apps mudam. O CodeQL também roda em todo pull request.
+Pull requests para `main` rodam o workflow **Mexerica PR checks**: assinatura DCO, uma catraca de formatação Prettier nos arquivos alterados, testes e lint dos scripts, e typecheck, lint e testes unitários do backend e do Desktop quando esses apps mudam. O CodeQL também roda em todo pull request.
 
-Essas verificações não rodam as suítes completas de testes unitários, então rode as verificações locais de cada workspace que você mexer:
+Os testes que usam um MongoDB de verdade (`*.mongo.test.ts`) não rodam nesse workflow. Rode as verificações locais de cada parte que você mexer:
 
 ```sh
 bun run test                                                         # testes da raiz
 bun run lint                                                         # lint da raiz
 bun run check:cycles                                                 # ciclos de import
 bun run format:check                                                 # Prettier
+node scripts/i18n-check.mjs                                          # textos que faltam em algum idioma
 (cd apps/backend && bun run typecheck && bun run lint && bun test)   # backend
 (cd apps/desktop && pnpm typecheck && pnpm lint && pnpm test)        # desktop
 (cd apps/runtime && node --test test/*.test.mjs)                     # runtime
@@ -81,7 +82,10 @@ Se você mudar `apps/runtime/openab`, rode também `cargo test --locked` nesse d
 - **Comentários** têm no máximo três linhas seguidas, por uma regra de lint. O histórico de decisões fica no pull request.
 - **Sem ternários aninhados.** As funções também têm limites de complexidade. As duas regras são avisos de lint.
 - **Variáveis de ambiente do backend** são lidas só pelos helpers de `apps/backend/src/config/env.ts`. Adicionar, remover ou renomear uma atualiza `apps/backend/.env.example` no mesmo pull request.
-- **Textos da interface** chamam um time do Mexerica de time, nunca de workspace.
+- **Textos da interface** em português chamam o grupo de pessoas de equipe, nunca de workspace. As palavras e o glossário ficam em `DESIGN.md`.
+- **Idiomas:** todo texto que uma pessoa vê entra nos 21 idiomas dos apps, no mesmo pull request.
+- **Guias:** uma mudança em função, limite, nome de botão ou variável atualiza no mesmo pull request o guia em `apps/backend/src/lib/agent/builtin-skills/skills/mexerica/references/`. Os Bots e o Berga respondem com base nele.
+- **Visual:** leia `DESIGN.md` antes de mudar uma tela. Uma mudança em cor, medida ou componente atualiza esse arquivo.
 - **Versões novas de dependências** só são usadas depois de sete dias publicadas. Os gerenciadores de pacotes garantem isso para Bun, pnpm e npm.
 
 ## Verifique antes do merge

@@ -1,12 +1,14 @@
 ---
-title: "Berga and the Control Tower"
-sidebarTitle: "Berga and Control Tower"
-description: "Chat with Berga (your team's CEO), approve specialists inline, monitor work in the Control Tower, and configure Stalled Jobs and Director mode."
+title: "Berga"
+sidebarTitle: "Berga"
+description: "Chat with Berga (your team's CEO), create specialists in the chat, hand over work and choose what it may do without asking."
 ---
 
-**Berga** is the CEO and coordinator of your Bot team. It stays pinned at the top of **Bots** in Mexerica Desktop in a private conversation per person and per team.
+**Berga** is the CEO and coordinator of your Bot team. It stays pinned at the top of **Bots** on Desktop, iPhone and Android, in a private conversation per person and per team.
 
 By default on the server, Berga can both **handle direct jobs with tools** and **delegate multi-step work to specialists** (your Bots) while bringing the consolidated result back to you. It also reads Mexerica's built-in product manual and `docs.mexerica.app` so it can answer product questions accurately. On servers configured in coordinator-only mode, Berga delegates exclusively to specialists without direct computer or file access.
+
+Berga answers questions and does quick things right away. Long work, such as research across several sources, goes to a specialist. Berga tells you who has it, so the conversation stays free. Berga never runs with **Full access**.
 
 Switching teams switches Berga's history, specialists, rules, and permissions. A regular Bot named Berga remains independent.
 
@@ -36,9 +38,25 @@ A step only shows as **Completed** when the Bot closes it with a summary, the ev
 - If the Bot cannot finish, it pauses the step as **Blocked**, **Incomplete** or **Needs handoff**, always with the next steps. The next step does not start.
 - If the Bot just stops answering, the step is not completed: Mexerica retries once and, if it stops again, the step fails.
 - If the Bot says it finished but shows no evidence, the step waits in **Ready for review**.
-- In the Tower, open **See details** on the step to read the evidence and next steps.
+- In the Tower, open **View details** on the step to read the evidence and next steps.
 - In the chat, Berga gives only a short notice, blocks first, and never interrupts the message you are writing.
 - A reply that arrives after the step has ended (for example, to an old question) does not reopen the step by itself: it is held and the Tower tells you to review it.
+
+## Repeat until the checks pass
+
+Ask Berga to have a Bot repeat a step until every check of a **pull request that already exists on GitHub** passes. The Bot needs a GitHub connection. It is on by default, but the server administrator can turn it off.
+
+Give the three limits in your request. All are required:
+
+- **Attempts:** 2 to 10.
+- **Time:** 10 to 120 minutes.
+- **Estimated cost:** 0.10 to 100 US dollars.
+
+The server reads the checks on GitHub itself. The Bot saying it finished does not count. The repetition stops when the checks pass, when a limit is reached, when the cost cannot be measured or GitHub cannot be read, or when the Bot needs you. An attempt under way can go slightly over the cost. **Stop request** ends it for good. On Desktop, the Tower shows each attempt in **View attempts**.
+
+## An answer you already gave
+
+When a Bot repeats a preference question you already answered in this team, the question's card in the Desktop **Inbox** may show **Berga suggests**, with your earlier answer. Click **Use this answer** or **Don’t suggest again**. Nothing is answered without your click.
 
 ## Act without asking when it can be undone
 
@@ -55,13 +73,17 @@ The chat shows what changed, with **Undo**. The same line stays in the Tower's *
 - Berga and the Bots also ask when you did not start the request yourself, or when they read something from outside in that turn, such as a page or an attachment.
 - On iPhone and Android, the choices are in **Areas → Settings → Conversations**, and **Changes you can undo** there lists the last 30 days.
 - In the CLI, they keep asking.
+- A conversation set to **Ask first** also keeps asking.
 
 ## Automatic approvals
 
-After **5 consecutive manual approvals** of the same private handoff within 30 days, Berga suggests a rule in the Tower. Until you accept, it keeps asking.
+After **5 consecutive manual approvals** of the same private handoff within 30 days, Berga suggests a rule. Until you accept, it keeps asking.
+
+On Desktop, see and revoke the rules in **Settings → Privacy and security → Automatic approvals**. The page shows, Bot by Bot, what is **Learning** (how many approvals in a row count so far), **Suggested**, **Active**, **Paused**, **Expired** or **Revoked**.
 
 - Rules last **10 uses or 30 days** (whichever comes first) and can be revoked anytime.
 - Changing the title, instructions, connection permissions, or specialist setup makes Berga ask again.
+- Declining an identical request revokes the rule, and the count starts again.
 - Handoff rules never grant Full access or authorize payments, publishing, or external messaging on their own.
 
 ## Guide for choosing an AI
@@ -74,30 +96,16 @@ When Berga hands a job to a Bot, it can read a guide in plain words that says wh
   - **Your guide:** only for you, and it starts empty. When it is empty, the team guide applies; when you write one, it applies instead of the team guide. **Use the team's** removes your guide, and the team guide applies again.
 - Write the text and click **Save guide**. The counter beside it shows how many characters you have used.
 - The guide is only a preference: Berga never turns on a Bot or an AI that is off, never grants access, and keeps refusing an AI that is off. When unsure, it can keep the Bot's own AI.
+- **For one request only:** type `@` and the model name in your message to Berga. The choice applies only to the jobs of that request and comes before the guides.
 - The feature is on by default, and a self-hosted server can turn it off. Your guide is deleted when your account is deleted, and both are deleted when the team is deleted.
 
-## Stalled jobs (Autopilot)
+## Tower, stalled jobs, Director and notices
 
-Under **Stalled jobs**, Berga watches your private jobs idle for more than 3 minutes (excluding active runs, queued turns, open questions, shared tasks, and Full-access jobs):
-
-- **Check now** creates Tower proposals (**Suggested reply** or **Needs your decision**) without sending anything on its own.
-- **Schedule:** automatic checks every **15, 30 (default), 60, or 120 minutes** (1–24 checks/day, default **8**), respecting quiet hours and Focus mode.
-- **Limited automatic replies:** after explicit consent, allows **1–3 sends/day** (default **3**) with a per-job cooldown chosen from **15, 30, 60 (default), 120, or 360 min**, stopping after **3 consecutive nudges** without a human reply. Sends only a fixed safe server message (up to 280 chars), never AI-written text. It needs an updated server and starts off for each person: turn it on in the Desktop app, in **Control tower → Stalled jobs**, once automatic checks are on.
-- **Operational rules:** suggested from your private messages over the last 30 days with citations and an **Open job** link; max **12 active rules** per person and team.
-
-## Director mode, Notices and Focus
-
-**Director mode** defaults to **Just tell me** (never acts on its own) and wakes every **60 minutes** (configurable from 5 minutes to 1 day, or off), even with the app closed.
-
-- **Code-first filter:** checks visible Tower jobs idle ≥ 3 min with activity in the last 7 days; if nothing changed, no model call is made.
-- **Director limits:** up to **48 model wakes/day** (default **12**), up to **10 notices/day** (default **3**), up to **30 lessons** (job, project, or general), dedicated model choice with up to **3 fallbacks**, and an automatic brake at **80% on the free plan** or **90% on paid plans** of daily AI usage.
-- **Tower actions:** **Look at all jobs again** bypasses Director memory once; **Restart conversation** clears that memory.
-- **Notices, quiet hours and Focus:** notice sources start off until enabled; default quiet hours are **22:00–08:00** (`America/Sao_Paulo`), with a non-AI daily digest (progressive cadence 1, 1, 2, 4, 7 days). **Focus mode** holds ordinary notices and lets urgent alerts through (such as a meeting starting in ≤ 4 minutes).
-- **Daily summary pace:** before the summary starts arriving less often, it tells you in how many days the next one comes. To get it every day, choose **Keep daily**. To undo it, turn off the switch with the same name in **Notice settings** on Desktop, or in **Control tower** on iPhone and Android. Open decisions and urgent notices appear the same day at any pace.
-- **Learning from answers (Desktop, iPhone, Android):** on notices about email, meetings, and unblocked pull requests, choose **Sooner**, **Later**, or **Not needed**. Meetings have no **Later**. Two equal answers in a row become a rule, without using AI. See and undo each rule in **Notice settings → What Berga learned**. Notices waiting for the summary are under **Kept for the daily summary**. Open decisions, changed meetings, blocked pull requests, and source problems are never silenced. On iPhone and Android, notices and rules are in **Control tower**, under **For you**.
+- [Control tower and stalled jobs](/en/bots/control-tower): follow requests, set limits for specialists, see the history and let Berga take care of what stopped.
+- [Director mode, notices and Focus](/en/bots/director-and-notices): get a summary of what needs you, adjust your notices and hold them when you want to concentrate.
 
 ## General limits
 
-- Up to **5 concurrent requests** per person and team, up to **6 steps** per request.
+- Up to **5 concurrent requests** per person and team, plus 5 paused ones, up to **6 steps** per request.
 - **2-hour** deadline per request (renewed whenever an open question is answered).
 - Delegated jobs never inherit the specialist's **Full access**.

@@ -1,14 +1,25 @@
 ---
 title: "Versões e lançamentos"
 sidebarTitle: "Versões e lançamentos"
-description: "Como o Mexerica versiona seus componentes e publica as imagens de runtime de agente no GHCR."
+description: "Como o Mexerica versiona seus componentes e onde publica os aplicativos, a CLI e as imagens de runtime."
 ---
 
-Desktop, Backend, CLI, iOS e o runtime de agente têm versões independentes. Os lançamentos publicam software para download ou auto-hospedagem. Eles não fazem deploy do serviço hospedado.
+Cada aplicativo, o backend e o runtime de agente têm versões independentes. Os lançamentos publicam software para download ou auto-hospedagem. Eles não fazem deploy do serviço hospedado.
 
 <Note>
-  Hoje o Mexerica publica só as imagens de runtime de agente, em `ghcr.io/guilherme-vasques-ltda/mexerica-runtime`. Ainda não há instaladores nem apps publicados nas lojas. Compile o Desktop, a CLI e os apps de celular a partir do código-fonte, e auto-hospede o servidor com os guias desta documentação.
+  Para instalar um aplicativo, use as páginas [Desktop](/pt-br/apps/desktop) e [CLI](/pt-br/apps/cli). Esta página é para quem mantém o código ou um servidor próprio.
 </Note>
+
+## Onde cada parte é publicada
+
+| Componente | Onde fica |
+| --- | --- |
+| Desktop | [mexerica.app/download](https://mexerica.app/download), para macOS (Apple Silicon), Windows e Linux. Mac com Intel: [releases do GitHub](https://github.com/guilherme-vasques-ltda/mexerica-power/releases) |
+| Extensão do Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/pnljfiofbejipilpehifomcblmafddlf) |
+| iPhone e iPad | Beta no TestFlight, com vagas limitadas. O convite fica em [mexerica.app/download](https://mexerica.app/download) |
+| Android | Teste interno, sem distribuição pública |
+| CLI | `https://download.mexerica.app/cli/install.sh`, para macOS e Linux |
+| Runtime de agente | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime` |
 
 ## Onde fica cada versão
 
@@ -18,6 +29,8 @@ Desktop, Backend, CLI, iOS e o runtime de agente têm versões independentes. Os
 | Backend | `apps/backend/package.json` | `backend-vX.Y.Z` |
 | CLI | `apps/cli/Cargo.toml` | `cli-vX.Y.Z` |
 | iOS | `apps/ios/package.json` | `ios-vX.Y.Z` |
+| Android | `apps/android/package.json` | `android-vX.Y.Z` |
+| Extensão do Chrome | `apps/extension/package.json` | — |
 | Runtime de agente | `apps/runtime/package.json` | `runtime-vX.Y.Z` |
 
 Lançamentos automáticos só geram versões Patch ou Minor. Uma versão Major precisa de uma decisão explícita de um mantenedor e de uma base `X.0.0`.
@@ -28,15 +41,15 @@ As imagens de runtime são multi-arquitetura (`linux/amd64` e `linux/arm64`) e v
 
 Cada variante publicada recebe três tags:
 
-- `<versão>-<variante>`, por exemplo `0.1.89-claude-code`
+- `<versão>-<variante>`, por exemplo `0.1.98-claude-code`
 - `latest-<variante>`
 - `commit-<sha>-<variante>`
 
 Confira uma imagem com o Docker:
 
 ```sh
-docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
-docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.89-claude-code
+docker pull ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.98-claude-code
+docker buildx imagetools inspect ghcr.io/guilherme-vasques-ltda/mexerica-runtime:0.1.98-claude-code
 ```
 
 Com o pacote público, o `docker pull` funciona sem login. Num registro privado, ou para aumentar o limite de taxa, rode `docker login ghcr.io` com um token só de leitura (`read:packages`).
@@ -47,7 +60,17 @@ Cada versão do runtime também ganha uma release `runtime-vX.Y.Z` no GitHub, qu
 
 ## Processo de lançamento dos outros componentes
 
-Os workflows de lançamento do GitHub Actions para Desktop, Backend, CLI e iOS são modelos herdados. Eles precisam de ambientes e destinos configurados no repositório antes de rodar em `guilherme-vasques-ltda/mexerica-power`. Depois de configurados, um lançamento funciona assim:
+O Mexerica usa workflows próprios no GitHub Actions. Quem mantém o repositório os dispara à mão, a partir da `main`:
+
+| Workflow | O que faz |
+| --- | --- |
+| `mexerica-envio-desktop`, `mexerica-envio-ios` e `mexerica-envio-android` | Enviam cada aplicativo. O padrão é um ensaio, e o envio de verdade espera a aprovação de um revisor. |
+| `mexerica-servidor-imagem` | Publica no GHCR a imagem do backend, com o commit como tag. Não atualiza nenhum servidor. |
+| `mexerica-release-rascunho` | Prepara o rascunho da release no GitHub. |
+
+### Workflows herdados
+
+Os workflows `release-*.yml` vêm do projeto original e não rodam em `guilherme-vasques-ltda/mexerica-power`. Eles servem de modelo para um fork, depois que você configurar os ambientes e destinos. Neles, um lançamento funciona assim:
 
 <Steps>
   <Step title="Faça merge de um pull request só de versão">
