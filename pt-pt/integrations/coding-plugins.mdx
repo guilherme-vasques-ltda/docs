@@ -1,0 +1,81 @@
+---
+title: "Serviços de desenvolvimento"
+sidebarTitle: "Serviços de desenvolvimento"
+description: "Peça a um Bot que entregue trabalhos de código ao Capy, Devin, Cursor, T3 Code, Paradev ou Cloudroom, com a sua confirmação."
+---
+
+Já usa um serviço que programa na cloud? Ligue-o em **Plugins**, e um dos seus Bots pode enviar-lhe trabalhos. O Bot escreve um plano, você revê-o, e o progresso aparece na conversa.
+
+<Info>
+  A página **Plugins** está na Área de trabalho. Se os serviços aparecerem como indisponíveis, quem gere o servidor tem de configurar a chave de cifra ou autorizar a sua equipa.
+</Info>
+
+Isto é diferente de [conversar com o Capy ou o Devin](/pt-pt/bots/external-bots) numa conversa própria. Aqui, fala com o seu próprio Bot.
+
+## Ligar um serviço
+
+<Steps>
+  <Step title="Abra o formulário">
+    Na barra lateral, abra **Plugins** e clique em **Adicionar serviço**.
+  </Step>
+  <Step title="Escolha o serviço">
+    Escolha Capy, Devin, Cursor, T3 Code, Paradev ou Cloudroom.
+  </Step>
+  <Step title="Encontre o projeto">
+    Invente um **Apelido do projeto**, como "Loja", e preencha os dados do serviço. Veja a lista abaixo. Use o mesmo apelido nos serviços que trabalham no mesmo projeto.
+  </Step>
+  <Step title="Reveja o acesso de cada Bot">
+    Todos os Bots começam **Sem acesso**. Escolha o nível de cada um.
+  </Step>
+  <Step title="Ligue">
+    Clique em **Verificar e ligar**. No T3 Code, clique em **Autorizar T3 Code** e continue no navegador. Ligar não inicia nenhum trabalho.
+  </Step>
+</Steps>
+
+### O que cada serviço pede
+
+- **Capy:** token de API e ID ou código do projeto. O ID do Capitão é opcional.
+- **Devin:** token de API, ID da organização (`org-…`) e repositório (`owner/repo`). O limite de ACU é opcional.
+- **Cursor:** token de API e URL do repositório no GitHub. O ramo de origem é opcional.
+- **T3 Code:** ID do projeto e endereço do T3 (`https://….t3coderelay.com/mcp`). Inicie sessão pelo navegador.
+- **Paradev:** token de API, ID do projeto ou do ambiente, ID do host ou `cloud` e fornecedor de execução.
+- **Cloudroom:** endereço `https://` público, token de API e espaço de trabalho. O fornecedor de execução é opcional. Um Cloudroom que só abra no seu computador ou numa VPN não funciona aqui.
+
+## Acesso dos Bots
+
+- **Sem acesso:** o Bot não usa a ligação.
+- **Somente andamento:** o Bot vê o estado dos trabalhos enviados.
+- **Enviar após minha confirmação:** o Bot prepara o plano e você confirma cada envio.
+- **Enviar com limites:** o Bot envia sem perguntar, dentro dos limites que definir de etapas, envios por dia e créditos. Só aparece no Capy e no Devin, quando o servidor o oferece. Abrange apenas os planos que pedir no chat.
+- **Ver andamento do projeto no serviço:** no Capy, o Bot lê também as outras conversas desse projeto. Só funciona enquanto mais ninguém estiver nas conversas do Bot.
+
+Para mudar isto mais tarde, clique em **Gerir** no serviço.
+
+## Enviar um trabalho
+
+1. Na sua conversa privada com o Bot, peça usando o apelido. Por exemplo: "Envia ao Capy, no projeto Loja, um trabalho para escrever testes para encomendas duplicadas."
+2. Aparece o cartão **Plano de desenvolvimento**, com o destino e o texto exato. Ainda nada foi enviado.
+3. Mude o que quiser. **Dividir em etapas** reparte o trabalho entre serviços. Se uma etapa depender de outra, escolha **After step**.
+4. Ative **Allow the Bot to read this step's result** se quiser que ele faça um resumo.
+5. Clique em **Confirm and send**.
+
+<Warning>
+  O trabalho no serviço pode gastar créditos lá. Além disso, o serviço não vê alterações que só existam no seu computador: envie primeiro o código para o repositório.
+</Warning>
+
+## Acompanhar o trabalho
+
+- **Nova instrução** continua um trabalho. Reveja outro cartão antes de ser enviado.
+- **Interromper** para o trabalho em curso. No Devin, **Encerrar definitivamente** não pode ser anulado.
+- **Abrir no serviço** mostra o trabalho completo.
+- Se um envio ficar incerto, a Mexerica não volta a tentar. Confirme no serviço e clique em **Já verifiquei**.
+
+No Paradev, as instruções novas e as interrupções fazem-se no próprio serviço.
+
+## Limites e segurança
+
+- Até 6 etapas por plano, com até 8000 caracteres cada.
+- Um rascunho expira em 24 horas. Os comprovativos ficam guardados 7 dias.
+- Só funciona na sua conversa privada com o Bot, nunca em grupos, canais, automações nem na CLI.
+- A chave fica cifrada no servidor, e o Bot nunca a recebe.
+- **Desligar** apaga a chave da Mexerica e cancela o que ainda não foi enviado. Um trabalho já aceite pode continuar no serviço.

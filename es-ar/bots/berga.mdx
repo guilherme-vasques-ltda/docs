@@ -1,12 +1,14 @@
 ---
-title: "Berga y la Torre de Control"
-sidebarTitle: "Berga y Torre de Control"
-description: "Charlá con Berga (el CEO de tu equipo), aprobá especialistas en el chat, seguí el trabajo en la Torre y configurá Trabajos frenados y el modo Director."
+title: "Berga"
+sidebarTitle: "Berga"
+description: "Charlá con Berga (el CEO de tu equipo), creá especialistas en el chat, repartí el trabajo y elegí qué puede hacer sin preguntar."
 ---
 
-**Berga** es el CEO y coordinador de tu equipo de Bots. Queda fijado arriba en **Bots** en Mexerica Desktop en un chat privado por persona y por equipo.
+**Berga** es el CEO y coordinador de tu equipo de Bots. Queda fijado arriba en **Bots** en Desktop, iPhone y Android, en una conversación privada por persona y por equipo.
 
 Por defecto en el servidor, Berga puede tanto **resolver trabajos directos con herramientas** como **delegar trabajo en varios pasos a especialistas** (tus Bots) y traerte el resultado consolidado. También lee el manual interno de Mexerica y `docs.mexerica.app` para responder preguntas del producto con precisión. En servidores configurados solo como coordinador, Berga delega únicamente a especialistas sin acceso directo a la computadora ni archivos.
+
+Berga responde preguntas y hace las cosas rápidas al momento. El trabajo largo, como investigar en varias fuentes, va a un especialista. Berga te dice quién lo tiene, así la conversación queda libre. Berga nunca corre con **Acceso total**.
 
 Al cambiar de equipo, cambian el historial, los especialistas, las reglas y los permisos de Berga. Un Bot común llamado Berga sigue siendo independiente.
 
@@ -29,6 +31,41 @@ Al cambiar de equipo, cambian el historial, los especialistas, las reglas y los 
 
 Si un trabajo se sale del alcance de un Bot, puede proponer un **traspaso** a otro Bot. Revisá el destinatario y el texto antes de confirmar. Para sumar al Bot de un colega, usá un chat grupal.
 
+## Preguntar qué Bots tenés
+
+Preguntale a Berga, por ejemplo: "¿Qué Bots tengo?". Responde al momento con tus Bots y los Bots públicos de tus colegas, qué hace cada uno y si puede trabajar ahora. Un Bot reservado no aparece en esa respuesta.
+
+En tu chat privado, mirar la Torre, tu lista de Bots o las IA disponibles no pide aprobación con Claude ni Codex. Otras IA pueden pedirla. Repartir trabajo mantiene sus propias reglas.
+
+Si algo que Berga leyó parecía traer una orden, todo lo que quiera guardar en esa respuesta espera tu aprobación.
+
+## Cómo termina cada paso
+
+Un paso solo aparece como **Completado** cuando el Bot lo cierra con un resumen, la evidencia de lo que revisó y lo que queda pendiente. Es lo que dice el Bot, no una verificación automática.
+
+- Si el Bot no puede terminar, pausa el paso como **Bloqueada**, **Incompleto** o **Needs handoff**, siempre con los próximos pasos. El paso siguiente no arranca.
+- Si el Bot simplemente deja de responder, el paso no se da por completado: Mexerica reintenta una vez y, si vuelve a parar, el paso falla.
+- Si el Bot dice que terminó pero no muestra evidencia, el paso espera en **Listas para revisión**.
+- En la Torre, abrí **Ver detalles** en el paso para leer la evidencia y los próximos pasos.
+- En el chat, Berga da solo un aviso corto, los bloqueos primero, y nunca interrumpe el mensaje que estás escribiendo.
+- Una respuesta que llega después de que el paso terminó (por ejemplo, a una pregunta vieja) no reabre el paso sola: queda retenida y la Torre te avisa que la revises.
+
+## Repetir hasta que pasen las comprobaciones
+
+Pedile a Berga que un Bot repita un paso hasta que pasen todas las comprobaciones de un **pull request que ya existe en GitHub**. El Bot necesita una conexión con GitHub. Viene activado, pero el administrador del servidor puede desactivarlo.
+
+Poné los tres límites en tu pedido. Los tres son obligatorios:
+
+- **Intentos:** de 2 a 10.
+- **Tiempo:** de 10 a 120 minutos.
+- **Costo estimado:** de 0,10 a 100 dólares estadounidenses.
+
+El servidor lee las comprobaciones en GitHub por su cuenta. Que el Bot diga que terminó no cuenta. La repetición se detiene cuando las comprobaciones pasan, cuando se llega a un límite, cuando no se puede medir el costo o leer GitHub, o cuando el Bot te necesita. Un intento en curso puede pasarse un poco del costo. **Detener solicitud** la termina definitivamente. En Desktop, la Torre muestra cada intento en **Ver intentos**.
+
+## Una respuesta que ya diste
+
+Cuando un Bot repite una pregunta de preferencia que ya respondiste en este equipo, la tarjeta de la pregunta en la **Bandeja de entrada** de Desktop puede mostrar **Berga suggests**, con tu respuesta anterior. Hacé clic en **Usar esta respuesta** o **No volver a sugerir**. No se responde nada sin tu clic.
+
 ## Hacerlo sin preguntar cuando se puede deshacer
 
 Viene activado en la app de escritorio, en iPhone y en Android. Cuando lo pedís en tu chat privado, Berga y los Bots en **Aprobar automáticamente** hacen esto en el momento, sin tarjeta de aprobación:
@@ -44,13 +81,17 @@ El chat muestra qué cambió, con **Deshacer**. La misma línea queda en el **Hi
 - Berga y los Bots también preguntan cuando el pedido no lo empezaste vos, o cuando leyeron algo de afuera en esa respuesta, como una página o un adjunto.
 - En iPhone y Android, las opciones están en **Áreas → Configuración → Conversaciones**, y **Cambios que podés deshacer** muestra ahí los últimos 30 días.
 - En la CLI, siguen preguntando.
+- Una conversación en **Preguntar antes** también sigue preguntando.
 
 ## Aprobaciones automáticas
 
-Después de **5 aprobaciones manuales seguidas** del mismo traspaso privado en 30 días, Berga te sugiere una regla en la Torre. Hasta que la aceptes, te va a seguir preguntando.
+Después de **5 aprobaciones manuales seguidas** del mismo traspaso privado en 30 días, Berga sugiere una regla. Hasta que la aceptes, te sigue preguntando.
+
+En Desktop, mirá y revocá las reglas en **Configuración → Privacidad y seguridad → Aprobaciones automáticas**. La página muestra, Bot por Bot, qué está **Aprendiendo** (cuántas aprobaciones seguidas cuentan hasta ahora), **Sugerida**, **Activo**, **En pausa**, **Caducada** o **Revocada**.
 
 - Las reglas duran **10 usos o 30 días** (lo que ocurra primero) y podés revocarlas cuando quieras.
 - Si cambiás el título, las instrucciones, los permisos de conexión o la configuración del especialista, Berga vuelve a preguntar.
+- Rechazar un pedido idéntico revoca la regla, y la cuenta empieza de nuevo.
 - Las reglas de traspaso nunca otorgan Acceso total ni autorizan pagos, publicaciones o mensajes externos por sí solas.
 
 ## Guía para elegir una IA
@@ -63,30 +104,16 @@ Cuando Berga pasa un trabajo a un Bot, puede mirar una guía escrita en palabras
   - **Tu guía:** es solo para vos y empieza vacía. Cuando está vacía, se aplica la guía del equipo; cuando escribís una, se aplica en lugar de la del equipo. **Usar la del equipo** borra tu guía y la del equipo vuelve a aplicarse.
 - Escribí el texto y hacé clic en **Guardar guía**. El contador de al lado muestra cuántos caracteres usaste.
 - La guía es solo una preferencia: Berga nunca activa un Bot ni una IA que está apagada, nunca da acceso y sigue rechazando una IA apagada. Si no está seguro, puede mantener la IA del propio Bot.
+- **Para un solo pedido:** escribí `@` y el nombre del modelo en tu mensaje a Berga. La elección vale solo para los trabajos de ese pedido y tiene prioridad sobre las guías.
 - La función viene activada por defecto, y un servidor propio puede desactivarla. Tu guía se borra cuando se borra tu cuenta, y las dos se borran cuando se borra el equipo.
 
-## Trabajos frenados (Piloto automático)
+## Torre, trabajos detenidos, Director y avisos
 
-En **Trabajos frenados**, Berga observa tus trabajos privados sin actividad por más de 3 minutos (excluye ejecuciones activas, turnos en cola, preguntas abiertas, tareas compartidas y trabajos con Acceso total):
-
-- **Revisar ahora** crea propuestas en la Torre (**Respuesta sugerida** o **Necesita tu decisión**) sin enviar nada por su cuenta.
-- **Programación:** revisiones automáticas cada **15, 30 (predeterminado), 60 o 120 minutos** (1–24 revisiones/día, predeterminado **8**), respetando el horario de silencio y el modo Enfoque.
-- **Respuestas automáticas limitadas:** tras consentimiento explícito, permite **1–3 envíos/día** (predeterminado **3**) con espera por trabajo a elegir entre **15, 30, 60 (predeterminado), 120 o 360 min**, frenando tras **3 avisos seguidos** sin respuesta humana. Envía solo un mensaje fijo seguro del servidor (hasta 280 caracteres), nunca texto escrito por IA. Necesita un servidor actualizado y empieza desactivado para cada persona: activalo en Desktop, en **Torre de control → Trabajos detenidos**, después de activar las verificaciones automáticas.
-- **Reglas operativas:** sugeridas a partir de tus mensajes privados de los últimos 30 días con citas y enlace **Abrir trabajo**; máx. **12 reglas activas** por persona y equipo.
-
-## Modo Director, Avisos y Enfoque
-
-El **modo Director** arranca en **Solo avisame** (nunca actúa solo) y se despierta cada **60 minutos** (configurable de 5 minutos a 1 día, o apagado), incluso con la app cerrada.
-
-- **Filtro por código primero:** revisa trabajos visibles en la Torre sin actividad ≥ 3 min y con movimiento en los últimos 7 días; si nada cambió, no llama al modelo.
-- **Límites del Director:** hasta **48 despertares del modelo/día** (predeterminado **12**), hasta **10 avisos/día** (predeterminado **3**), hasta **30 lecciones** (trabajo, proyecto o general), elección de modelo dedicado con hasta **3 respaldos**, y freno automático al **80% en el plan gratis** o **90% en planes pagos** del uso diario de IA.
-- **Acciones de la Torre:** **Mirar todos los trabajos de nuevo** saltea la memoria del Director una vez; **Reiniciar conversación** borra esa memoria.
-- **Avisos, horario de silencio y Enfoque:** las fuentes de avisos arrancan apagadas hasta que las actives; el horario de silencio predeterminado es **22:00–08:00** (`America/Sao_Paulo`), con un resumen diario sin IA (cadencia progresiva 1, 1, 2, 4, 7 días). El **modo Enfoque** retiene avisos comunes y deja pasar alertas urgentes (como una reunión que empieza en ≤ 4 minutos).
-- **Ritmo del resumen diario:** antes de empezar a llegar menos veces, el resumen dice en cuántos días viene el próximo. Para recibirlo todos los días, elegí **Mantener diario**. Para deshacerlo, apagá el interruptor del mismo nombre en **Ajustes de avisos**, en Desktop, o en **Torre de control**, en iPhone y Android. Las decisiones pendientes y los avisos urgentes aparecen el mismo día con cualquier ritmo.
-- **Aprender de las respuestas (Desktop, iPhone, Android):** en los avisos de correo, reuniones y pull requests desbloqueados, elegí **Antes**, **Más tarde** o **No hacía falta**. Las reuniones no tienen **Más tarde**. Dos respuestas iguales seguidas se convierten en una regla, sin usar IA. Mirá y deshacé cada regla en **Ajustes de avisos → Lo que Berga aprendió**. Los avisos que esperan el resumen están en **Guardados para el resumen diario**. Las decisiones pendientes, las reuniones modificadas, los pull requests bloqueados y los problemas de las fuentes nunca se silencian. En iPhone y Android, los avisos y las reglas están en **Torre de control**, en la parte **Para vos**.
+- [Torre de control y trabajos detenidos](/es-ar/bots/control-tower): seguí los pedidos, poné límites a los especialistas, mirá el historial y dejá que Berga se ocupe de lo que se frenó.
+- [Modo Director, avisos y Concentración](/es-ar/bots/director-and-notices): recibí un resumen de lo que te necesita, ajustá tus avisos y retenelos cuando quieras concentrarte.
 
 ## Límites generales
 
-- Hasta **5 pedidos simultáneos** por persona y equipo, hasta **6 pasos** por pedido.
-- Plazo de **2 horas** por pedido (se renueva cada vez que respondés una pregunta abierta).
+- Hasta **5 pedidos simultáneos** por persona y equipo, más 5 en pausa, y hasta **6 pasos** por pedido.
+- Plazo de **2 horas** por pedido (se renueva cada vez que se responde una pregunta abierta).
 - Los trabajos delegados nunca heredan el **Acceso total** del especialista.

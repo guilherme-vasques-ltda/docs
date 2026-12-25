@@ -1,12 +1,14 @@
 ---
-title: "Berga und der Kontrollturm"
-sidebarTitle: "Berga & Kontrollturm"
-description: "Chatte mit Berga (dem CEO deines Teams), gib Spezialisten direkt im Chat frei, verfolge Arbeit im Kontrollturm und stelle Stockende Aufträge sowie den Director-Modus ein."
+title: "Berga"
+sidebarTitle: "Berga"
+description: "Chatte mit Berga (dem CEO deines Teams), erstelle Spezialisten im Chat, gib Arbeit ab und lege fest, was Berga ohne Nachfrage tun darf."
 ---
 
-**Berga** ist der CEO und Koordinator deines Bot-Teams. Es bleibt oben in **Bots** in Mexerica Desktop angeheftet — in einem privaten Chat pro Person und Team.
+**Berga** ist der CEO und Koordinator deines Bot-Teams. Es bleibt oben in **Bots** auf Desktop, iPhone und Android angeheftet — in einem privaten Chat pro Person und Team.
 
 Standardmäßig auf dem Server kann Berga sowohl **direkte Aufträge mit Werkzeugen erledigen** als auch **mehrstufige Arbeit an Spezialisten delegieren** (deine Bots) und dir das gebündelte Ergebnis zurückbringen. Außerdem liest es das eingebaute Produkthandbuch von Mexerica und `docs.mexerica.app`, um Produktfragen genau zu beantworten. Auf Servern im reinen Koordinationsmodus delegiert Berga ausschließlich an Spezialisten ohne direkten Computer- oder Dateizugriff.
+
+Fragen und kleine Dinge erledigt Berga sofort. Lange Arbeit, etwa eine Recherche über mehrere Quellen, geht an einen Spezialisten. Berga sagt dir, wer sie hat, damit das Gespräch frei bleibt. Berga läuft nie mit **Voller Zugriff**.
 
 Ein Teamwechsel wechselt auch Verlauf, Spezialisten, Regeln und Berechtigungen von Berga. Ein normaler Bot namens Berga bleibt unabhängig.
 
@@ -29,6 +31,41 @@ Ein Teamwechsel wechselt auch Verlauf, Spezialisten, Regeln und Berechtigungen v
 
 Fällt Arbeit außerhalb des Rahmens eines Bots, kann er eine **Übergabe** an einen anderen Bot vorschlagen. Prüfe Empfänger und Text vor dem Bestätigen. Um den Bot eines Teamkollegen einzubeziehen, nutze einen Gruppenchat.
 
+## Fragen, welche Bots du hast
+
+Frag Berga zum Beispiel: „Welche Bots habe ich?“. Berga antwortet sofort mit deinen Bots und den öffentlichen Bots deiner Teamkollegen, was jeder macht und ob er gerade arbeiten kann. Ein reservierter Bot erscheint in dieser Antwort nicht.
+
+In deinem privaten Chat braucht der Blick in den Kontrollturm, auf deine Bot-Liste oder die verfügbaren KIs bei Claude oder Codex keine Freigabe. Andere KIs fragen vielleicht trotzdem. Für das Übergeben von Arbeit gelten weiter eigene Regeln.
+
+Sah etwas, das Berga gelesen hat, so aus, als enthielte es eine Anweisung, wartet alles, was Berga in dieser Antwort speichern will, auf deine Freigabe.
+
+## Wie jeder Schritt endet
+
+Ein Schritt erscheint erst als **Abgeschlossen**, wenn der Bot ihn mit einer Zusammenfassung, den Belegen für das Geprüfte und dem noch Offenen abschließt. Das ist die Aussage des Bots, keine automatische Prüfung.
+
+- Kann der Bot nicht fertig werden, hält er den Schritt als **Blockiert**, **Unvollständig** oder **Übergabe nötig** an, immer mit den nächsten Schritten. Der nächste Schritt startet nicht.
+- Hört der Bot einfach auf zu antworten, gilt der Schritt nicht als erledigt: Mexerica versucht es einmal erneut und, hört er wieder auf, schlägt der Schritt fehl.
+- Sagt der Bot, er sei fertig, zeigt aber keine Belege, wartet der Schritt in **Bereit zur Überprüfung**.
+- Öffne im Kontrollturm beim Schritt **Details anzeigen**, um Belege und nächste Schritte zu lesen.
+- Im Chat gibt Berga nur einen kurzen Hinweis, Blockaden zuerst, und unterbricht nie die Nachricht, die du gerade schreibst.
+- Eine Antwort, die nach Ende des Schritts eintrifft (zum Beispiel auf eine alte Frage), öffnet den Schritt nicht von selbst wieder: Sie wird zurückgehalten, und der Kontrollturm sagt dir, sie zu prüfen.
+
+## Wiederholen, bis die Prüfungen bestanden sind
+
+Bitte Berga, einen Bot einen Schritt so lange wiederholen zu lassen, bis alle Prüfungen eines **Pull Requests, der schon auf GitHub existiert**, bestanden sind. Der Bot braucht eine GitHub-Verbindung. Es ist standardmäßig an, aber der Serveradministrator kann es ausschalten.
+
+Nenne die drei Grenzen in deiner Anfrage. Alle sind Pflicht:
+
+- **Versuche:** 2 bis 10.
+- **Zeit:** 10 bis 120 Minuten.
+- **Geschätzte Kosten:** 0,10 bis 100 US-Dollar.
+
+Der Server liest die Prüfungen selbst auf GitHub. Dass der Bot sagt, er sei fertig, zählt nicht. Die Wiederholung endet, wenn die Prüfungen bestehen, wenn eine Grenze erreicht ist, wenn die Kosten nicht messbar sind oder GitHub nicht lesbar ist, oder wenn der Bot dich braucht. Ein laufender Versuch kann die Kosten leicht überschreiten. **Anfrage stoppen** beendet sie endgültig. Auf Desktop zeigt der Kontrollturm jeden Versuch unter **Versuche anzeigen**.
+
+## Eine Antwort, die du schon gegeben hast
+
+Stellt ein Bot erneut eine Frage zu deinen Vorlieben, die du in diesem Team schon beantwortet hast, kann die Fragekarte im **Posteingang** auf Desktop **Berga suggests** mit deiner früheren Antwort zeigen. Klicke auf **Diese Antwort verwenden** oder **Nicht mehr vorschlagen**. Ohne deinen Klick wird nichts beantwortet.
+
 ## Ohne Nachfrage handeln, wenn es sich rückgängig machen lässt
 
 In der Desktop-App, auf dem iPhone und auf Android standardmäßig eingeschaltet. Wenn du in deinem privaten Chat darum bittest, erledigen Berga und die Bots mit **Automatisch freigeben** Folgendes sofort, ohne Freigabekarte:
@@ -44,13 +81,17 @@ Der Chat zeigt, was sich geändert hat, mit **Rückgängig machen**. Dieselbe Ze
 - Berga und die Bots fragen auch, wenn du die Anfrage nicht selbst gestartet hast oder wenn sie dabei etwas von außen gelesen haben, zum Beispiel eine Seite oder einen Anhang.
 - Auf iPhone und Android findest du die Auswahl unter **Bereiche → Einstellungen → Gespräche**; dort zeigt **Änderungen, die du rückgängig machen kannst** die letzten 30 Tage.
 - In der CLI fragen sie weiterhin.
+- Ein Gespräch, das auf **Vorher fragen** steht, fragt ebenfalls weiter.
 
 ## Automatische Freigaben
 
-Nach **5 manuellen Freigaben in Folge** für dieselbe private Übergabe innerhalb von 30 Tagen schlägt Berga eine Regel im Turm vor. Solange du nicht annimmst, fragt es weiter.
+Nach **5 manuellen Freigaben in Folge** für dieselbe private Übergabe innerhalb von 30 Tagen schlägt Berga eine Regel vor. Solange du nicht annimmst, fragt es weiter.
+
+Auf Desktop siehst und widerrufst du die Regeln unter **Einstellungen → Privatsphäre und Sicherheit → Automatische Genehmigungen**. Die Seite zeigt Bot für Bot, was **Lernt noch** (wie viele Freigaben in Folge bisher zählen), **Vorgeschlagen**, **Aktiv**, **Pausiert**, **Abgelaufen** oder **Widerrufen** ist.
 
 - Regeln gelten für **10 Nutzungen oder 30 Tage** (je nachdem, was zuerst eintritt) und lassen sich jederzeit widerrufen.
 - Änderungen an Titel, Anweisungen, Verbindungsrechten oder Spezialisten-Setup sorgen dafür, dass Berga erneut fragt.
+- Lehnst du eine identische Anfrage ab, wird die Regel widerrufen, und die Zählung beginnt neu.
 - Übergaberegeln vergeben niemals Vollzugriff und erlauben weder Zahlungen noch Veröffentlichungen oder externe Nachrichten von allein.
 
 ## Leitfaden für die KI-Wahl
@@ -63,30 +104,16 @@ Wenn Berga einen Auftrag an einen Bot übergibt, kann er einen Leitfaden in einf
   - **Dein Leitfaden:** gilt nur für dich und beginnt leer. Wenn er leer ist, gilt der Team-Leitfaden; sobald du einen schreibst, gilt er statt des Team-Leitfadens. **Den des Teams nutzen** löscht deinen Leitfaden, und der Team-Leitfaden gilt wieder.
 - Schreib den Text und klick auf **Leitfaden speichern**. Der Zähler daneben zeigt, wie viele Zeichen du schon verwendest.
 - Der Leitfaden ist nur eine Vorliebe: Berga schaltet nie einen Bot oder eine KI ein, die aus ist, gibt nie Zugriff und lehnt eine ausgeschaltete KI weiter ab. Bei Unsicherheit kann er die KI des Bots selbst behalten.
+- **Nur für eine Anfrage:** Schreibe `@` und den Modellnamen in deine Nachricht an Berga. Die Wahl gilt nur für die Aufträge dieser Anfrage und hat Vorrang vor den Leitfäden.
 - Die Funktion ist standardmäßig an, und ein eigener Server kann sie ausschalten. Dein Leitfaden wird gelöscht, wenn dein Konto gelöscht wird, und beide werden gelöscht, wenn das Team gelöscht wird.
 
-## Stockende Aufträge (Autopilot)
+## Kontrollturm, blockierte Aufträge, Director und Hinweise
 
-Unter **Stockende Aufträge** beobachtet Berga deine privaten Aufträge, die länger als 3 Minuten ruhen (ausgenommen aktive Läufe, eingereihte Durchläufe, offene Fragen, geteilte Aufgaben und Aufträge mit Vollzugriff):
-
-- **Jetzt prüfen** erstellt Vorschläge im Turm (**Antwortvorschlag** oder **Braucht deine Entscheidung**), ohne selbst etwas zu senden.
-- **Zeitplan:** automatische Prüfungen alle **15, 30 (Standard), 60 oder 120 Minuten** (1–24 Prüfungen/Tag, Standard **8**), unter Beachtung von Ruhezeiten und Fokusmodus.
-- **Begrenzte automatische Antworten:** nach ausdrücklicher Zustimmung sind **1–3 Sendungen/Tag** (Standard **3**) mit einer Pause je Auftrag von **15, 30, 60 (Standard), 120 oder 360 Min.** erlaubt — nach **3 Erinnerungen in Folge** ohne menschliche Antwort ist Schluss. Gesendet wird nur eine feste sichere Servernachricht (bis 280 Zeichen), niemals KI-generierter Text. Dafür ist ein aktueller Server nötig, und es ist für jede Person anfangs aus: Schalte es auf Desktop unter **Kontrollturm → Blockierte Aufträge** ein, sobald die automatischen Prüfungen laufen.
-- **Betriebsregeln:** vorgeschlagen aus deinen privaten Nachrichten der letzten 30 Tage mit Zitaten und einem Link **Auftrag öffnen**; max. **12 aktive Regeln** pro Person und Team.
-
-## Director-Modus, Hinweise und Fokus
-
-Der **Director-Modus** steht standardmäßig auf **Sag es mir einfach** (handelt nie allein) und wacht alle **60 Minuten** auf (einstellbar von 5 Minuten bis 1 Tag oder aus), selbst bei geschlossener App.
-
-- **Code-basierter Vorfilter:** prüft sichtbare Turm-Aufträge, die ≥ 3 Min. ruhen und in den letzten 7 Tagen aktiv waren; hat sich nichts geändert, wird kein Modell aufgerufen.
-- **Director-Grenzen:** bis zu **48 Modell-Aufwacher/Tag** (Standard **12**), bis zu **10 Hinweise/Tag** (Standard **3**), bis zu **30 Lektionen** (Auftrag, Projekt oder allgemein), eigene Modellwahl mit bis zu **3 Ausweichmodellen** und automatischer Bremse bei **80 % im Gratis-Tarif** bzw. **90 % in bezahlten Tarifen** des täglichen KI-Verbrauchs.
-- **Turm-Aktionen:** **Alle Aufträge erneut ansehen** umgeht das Director-Gedächtnis einmalig; **Unterhaltung neu starten** löscht es.
-- **Hinweise, Ruhezeiten und Fokus:** Hinweisquellen starten ausgeschaltet; Standard-Ruhezeiten sind **22:00–08:00** (`America/Sao_Paulo`), mit täglicher Zusammenfassung ohne KI (steigende Abstände 1, 1, 2, 4, 7 Tage). Der **Fokusmodus** hält normale Hinweise zurück und lässt nur dringende Alarme durch (z. B. ein Meeting in ≤ 4 Minuten).
-- **Rhythmus der täglichen Zusammenfassung:** Bevor die Zusammenfassung seltener kommt, sagt sie dir, in wie vielen Tagen die nächste kommt. Wähle **Täglich beibehalten**, um sie jeden Tag zu erhalten. Zum Rückgängigmachen schaltest du den gleichnamigen Schalter aus: auf dem Desktop in **Einstellungen für Hinweise**, auf iPhone und Android in **Kontrollturm**. Offene Entscheidungen und dringende Hinweise erscheinen bei jedem Rhythmus noch am selben Tag.
-- **Aus Antworten lernen (Desktop, iPhone, Android):** Wähle bei Hinweisen zu E-Mails, Meetings und nicht mehr blockierten Pull Requests **Früher**, **Später** oder **Nicht nötig**. Bei Meetings gibt es **Später** nicht. Zwei gleiche Antworten hintereinander werden zur Regel, ohne KI. Unter **Einstellungen für Hinweise → Was Berga gelernt hat** siehst du jede Regel und kannst sie rückgängig machen. Hinweise, die auf die Zusammenfassung warten, stehen unter **Für die tägliche Zusammenfassung aufgehoben**. Offene Entscheidungen, geänderte Meetings, blockierte Pull Requests und Probleme mit Quellen werden nie stummgeschaltet. Auf iPhone und Android findest du Hinweise und Regeln in **Kontrollturm** unter **Für dich**.
+- [Kontrollturm und blockierte Aufträge](/de/bots/control-tower): Anfragen verfolgen, Grenzen für Spezialisten setzen, den Verlauf ansehen und Berga sich um Liegengebliebenes kümmern lassen.
+- [Director-Modus, Hinweise und Fokus](/de/bots/director-and-notices): eine Zusammenfassung dessen bekommen, was dich braucht, deine Hinweise anpassen und sie zurückhalten, wenn du dich konzentrieren willst.
 
 ## Allgemeine Grenzen
 
-- Bis zu **5 gleichzeitige Anfragen** pro Person und Team, bis zu **6 Schritte** pro Anfrage.
+- Bis zu **5 gleichzeitige Anfragen** pro Person und Team, dazu 5 pausierte, bis zu **6 Schritte** pro Anfrage.
 - **2 Stunden** Frist je Anfrage (wird erneuert, sobald eine offene Frage beantwortet wird).
 - Delegierte Aufträge erben niemals den **Vollzugriff** des Spezialisten.

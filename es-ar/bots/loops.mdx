@@ -6,20 +6,26 @@ description: "Dejá que un Bot vuelva a revisar automáticamente un tema abierto
 
 Un **Loop** es una revisión de seguimiento que un Bot se programa a sí mismo cuando espera algo sin terminar — un pull request en revisión, un despliegue o una respuesta externa.
 
-El Bot crea el Loop durante la charla con un motivo (hasta 200 caracteres), instrucciones de revisión (hasta 1.000 caracteres) y un plazo (**1 hora a 30 días**).
+El Bot crea el Loop durante la charla con un motivo (hasta 200 caracteres), instrucciones de revisión (hasta 1.000 caracteres) y un plazo (**1 hora a 30 días**, por defecto **7 días**).
+
+## Pedir un Loop
+
+Pedilo en la conversación del Bot, en cualquier app. Por ejemplo: "Seguí este pull request y avisame cuando esté aprobado". Decí también cuánto tiene que seguir intentando, si importa. La primera revisión es a los 15 minutos, salvo que pidas otro momento.
 
 ## Cómo funciona y límites
 
 - **Espera progresiva:** si sigue sin resolverse, las revisiones se espacian en **15 minutos → 1 hora → 4 horas → 1 día** hasta resolverse, vencer o quedarse sin revisiones (intervalo mínimo 10 minutos).
 - **Revisiones por Loop:** **1 a 20 revisiones** (predeterminado: **8**).
 - **Topes activos:** hasta **10 Loops activos por Bot** y **30 Loops activos por persona**.
-- **Tal vez olvidado:** los Loops activos que llegan a **3 o más revisiones** sin resolverse se marcan como **Tal vez olvidado** para que los revises.
+- **Quizás olvidado:** los Loops activos que llegan a **3 o más revisiones** sin resolverse se marcan como **Quizás olvidado** para que los revises.
 - **Seguridad:** despertar un Loop **nunca aprueba acciones nuevas** — siguen aplicando todos los permisos de herramientas. En la última revisión sin resolver, el Bot lo cierra como **Se rindió** (resultado hasta 300 caracteres).
 - **Retención:** los Loops terminados quedan visibles por **30 días** antes de limpiarse solos.
 
 ## El panel de Loops
 
-El panel lista Loops activos y terminados junto al gasto de tokens de **Esta semana** y los **Mayores consumidores esta semana**. Podés **Pausar**, **Reanudar** o **Eliminar** cualquier Loop (eliminar no se puede deshacer).
+**Dónde funciona:** Desktop (Mac, Windows y Linux). Abrí el **Calendario de automatizaciones** y andá a la pestaña **Loops**. Las próximas revisiones también aparecen en el propio calendario.
+
+El panel lista Loops activos y terminados junto con el **Gasto de esta semana**, en tokens, y **Los que más gastaron esta semana**. Podés **Pausar**, **Reanudar** o **Eliminar** cualquier Loop (eliminar no se puede deshacer).
 
 | Estado | Significado |
 | :--- | :--- |
@@ -28,6 +34,10 @@ El panel lista Loops activos y terminados junto al gasto de tokens de **Esta sem
 | **Resuelto** | Se cumplió la condición esperada y el Bot cerró el Loop. |
 | **Se rindió** | Se quedó sin revisiones o llegó al plazo sin resolverse. |
 | **Eliminado** | Cancelado por vos o por el Bot. |
+
+Si Berga sugiere pausar, reanudar o cancelar un Loop, muestra una tarjeta y espera tu confirmación. Si el Loop cambió después de la sugerencia, se rechaza.
+
+Para mirar una dirección web una sola vez, sin despertar al Bot, usá una [verificación única](/es-ar/bots/one-time-checks).
 
 <Note>
   Los Loops dependen de que el servidor los soporte. En servidores más viejos, el panel y las herramientas de Loops están ocultos.

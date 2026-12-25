@@ -1,0 +1,67 @@
+---
+title: "Zatwierdzanie działań"
+sidebarTitle: "Zatwierdzanie działań"
+description: "Wybierz, czy Boty działają same, czy najpierw pytają, i sprawdź, co zawsze wymaga Twojej zgody."
+---
+
+Bot może działać na dwa sposoby:
+
+- **Zatwierdzaj automatycznie:** działa bez pytania. Niebezpieczne polecenia nadal wymagają potwierdzenia.
+- **Pytaj najpierw:** pyta przed działaniami, które coś zmieniają.
+
+## Wybierz, jak zaczynają się nowe rozmowy
+
+- **Pulpit:** **Ustawienia → Prywatność i bezpieczeństwo → Zatwierdzanie działań**. Dotyczy nowych rozmów na tym komputerze.
+- **iPhone i Android:** **Ustawienia → Rozmowy → Zatwierdzanie działań**.
+- **CLI:** użyj `/full-access` w rozmowie. Twój ostatni wybór zostaje zapamiętany.
+
+Jeśli nigdy nic nie wybrano, a Twój serwer sprawdza niebezpieczne polecenia, nowe rozmowy zaczynają się w trybie **Zatwierdzaj automatycznie**. Aplikacja informuje o tym raz, przed pierwszą wiadomością. Na serwerze bez takiego sprawdzania zaczynają się w trybie **Pytaj najpierw**. Twój własny wybór zawsze ma pierwszeństwo przed ustawieniem domyślnym.
+
+## Zmień to dla jednej rozmowy
+
+W polu wiadomości przełączaj między **Tryb automatyczny** i **Pełny dostęp**:
+
+- **Tryb automatyczny:** działania, które coś zmieniają, czekają na Twoje OK.
+- **Pełny dostęp:** Bot działa bez pytania, z wyjątkiem poniższej listy.
+
+Prośby pojawiają się w rozmowie i w [Skrzynce](/pl/bots/inbox).
+
+## Co zawsze wymaga Twojej zgody
+
+Nawet przy **Pełnym dostępie** Bot zatrzymuje się i pyta, zanim:
+
+- wyczyści dysk, Twój folder domowy albo folder systemowy;
+- sformatuje lub wymaże dysk;
+- wykona force push do gałęzi `main` lub `master` repozytorium albo ją usunie;
+- usunie repozytorium, bazę danych, projekt w chmurze, klaster albo [Box](/pl/bots/rented-computers).
+
+Przy tych prośbach nie ma opcji zezwalania na zawsze. W automatycznej odpowiedzi, gdy nikogo nie ma w rozmowie, polecenie nie zostanie wykonane.
+
+Gdy Mexerica nie ma pewności, co robi polecenie, pyta.
+
+## Zlecenia przekazane przez jednego Bota drugiemu
+
+W delegowanym zleceniu Bot potrzebuje Twojej zgody także przed tym, jak:
+
+- wypchnie kod do `main` lub `master` albo scali pull request;
+- utworzy tag lub wydanie;
+- opublikuje pakiet albo coś uruchomi produkcyjnie;
+- otworzy element [Vaultu](/pl/areas/vault).
+
+Zlecenia przekazane przez Berga i rozmowy otwarte przez zewnętrzną usługę nigdy nie dziedziczą **Pełnego dostępu**.
+
+## Ograniczenia
+
+<Warning>
+  To sprawdzanie pomaga zapobiegać wypadkom. Nie zastępuje kopii zapasowej.
+</Warning>
+
+- Niektóre programy AI, na przykład Codex, mają własny terminal. To, co w nim uruchamiają, nie przechodzi przez to sprawdzanie.
+- Mexerica czyta polecenie, ale nie zawartość skryptu, który to polecenie wywołuje.
+- Polecenie zbyt długie, żeby je sprawdzić, nie zostanie wykonane.
+
+## Zobacz też
+
+- [Zatwierdzanie automatyczne](/pl/bots/berga#automatyczne-zatwierdzenia): reguły, których Berga uczy się z Twoich odpowiedzi.
+- [Dostęp do komputera](/pl/security/overview#dostęp-do-komputera): podgląd ekranu, używanie aplikacji i terminala.
+- [Sprawdzanie ukrytych poleceń](/pl/security/hidden-order-check). Po ostrzeżeniu **Pełny dostęp** jest wstrzymany, dopóki nie napiszesz znów w aplikacji, lub przez 36 godzin.

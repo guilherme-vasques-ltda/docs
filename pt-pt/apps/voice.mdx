@@ -10,19 +10,54 @@ O Mexerica reúne **ditado**, **texto para voz (TTS)**, **voz em direto** e **tr
   No **Mexerica Cloud**, a voz está ativa. Num **servidor auto-hospedado**, as funcionalidades de voz (ditado, texto para voz, voz **Live**, **Gemini Live** e ações faladas com o Berga) ficam desligadas até o administrador as ativar. Em **Definições → Voz**, vê apenas as opções que o seu servidor oferece.
 </Note>
 
+## Onde está cada definição
+
+Na Área de trabalho, **Definições → Voz** tem quatro separadores:
+
+- **Leitura e ditado:** ouvir uma resposta escrita e falar em vez de escrever.
+- **Voz ao vivo:** conversar com um Bot por voz.
+- **Transcrição e tradução:** quem transforma gravações em texto.
+- **Ferramentas de áudio:** que Bots podem criar ou limpar áudio.
+
+Use **Adicionar ligação** para guardar a chave de um serviço uma vez e a usar em tudo o que esse serviço oferece. Se não vir os separadores, a sua app ou o seu servidor ainda usa o ecrã antigo, com secções separadas.
+
+### Uma voz para cada Bot
+
+Escolha um separador e depois um Bot que tenha criado, ou **Todos** para os Bots que aparecem ali. **Anular** repõe a alteração. O ditado é sempre uma definição sua, não do Bot.
+
+- No painel do Bot, em **Voz**, **Abrir Voz** leva-o direto a estas definições.
+- **Usar a minha voz habitual** retira a voz própria do Bot.
+- Quem ouve ou liga usa e paga a sua própria chave.
+- No iPhone e no Android, abra **Áreas → Definições → Voz e microfone**. Precisa de um servidor com vozes por Bot.
+
 ## Ditado e Texto para Voz (com a sua chave)
 
 Quando ativo no servidor, use as suas próprias chaves de API para falar com os Bots e ouvir respostas:
 
-- **Voz para texto (ditado):** em **Definições → Voz → Ditado**, o bloco **Quem transforma a sua fala em texto** lista **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs** e **Muse (Meta)**, consoante o que o servidor oferece. Cada fornecedor mostra o estado (**Incluído**, **Pago ao fornecedor, com a sua chave** ou **Precisa de ligar**) e uma frase sobre o que faz ao áudio. O Mexerica não guarda o áudio no servidor.
+- **Ditado normal:** use o microfone na caixa de mensagem, ou **⇧⌘U** num Mac e **Ctrl+Shift+U** no Windows e no Linux. Até **10 minutos** e **25 MiB** por gravação. Reveja o texto antes de o enviar.
+- **Voz para texto com a sua chave:** em **Definições → Voz → Leitura e ditado**, o bloco **Quem transforma a sua fala em texto** lista **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**, **OpenRouter** e **Vercel AI Gateway**, consoante o que o servidor oferece. Cada fornecedor mostra o estado (**Incluído**, **Pago ao fornecedor, com a sua chave** ou **Precisa de ligar**) e uma frase sobre o que faz ao áudio. A Mexerica não guarda o áudio no servidor.
   - **Deepgram:** usa a mesma chave guardada para transcrição de áudio e vídeo; uma chave serve para ambos.
   - **ElevenLabs:** usa a chave ElevenLabs guardada em Voz. A ElevenLabs pode guardar o áudio e o texto segundo os seus termos.
-  - **Muse (Meta):** use uma chave Meta (**Obter chave Meta**). Antes do primeiro uso, lê e aceita um aviso: o áudio vai para a Meta, que pode guardá-lo sem prazo definido e, se a chave vier de uma subscrição de programação da Meta, pode usar os dados para treino. Cada gravação Muse pode ter até 10 minutos.
+  - **Google:** cada gravação pode ter até **14 MiB**.
+  - **Muse (Meta):** use uma chave criada no painel da Meta (**Obter chave Meta**). A chave de uma subscrição Muse Code não funciona no ditado. Antes do primeiro uso, leia e aceite um aviso: o seu áudio vai para a Meta, que não treina com ele mas pode guardá-lo sem prazo geral de eliminação. **Retirar aceitação** impede envios futuros, mas não apaga o que já foi enviado. Cada gravação pode ter até 10 minutos.
+  - **OpenRouter** e **Vercel AI Gateway:** o áudio passa por eles até quem fez o modelo, e a conta deles é que paga.
+- **Mudar de conversa sem parar o ditado (Área de trabalho):** a gravação continua, e o texto vai para o rascunho da conversa onde começou. Um aviso flutuante mostra **Ir para a conversa**, **Parar e guardar rascunho** e **Descartar gravação**. Só há uma gravação de cada vez.
 - **Ditar noutras aplicações (Desktop, ligado de origem):** prima **⌥⇧⌘D** no Mac ou **Ctrl+Alt+Shift+D** no Windows e no Linux em qualquer aplicação, fale e prima de novo. O texto vai para a área de transferência, pronto a colar. Cada ditado vai até **5 minutos** e usa a mesma transcrição do ditado, também com a sua própria chave, por isso uma equipa sem subscrição também pode usar. Com a app em segundo plano, um aviso do sistema diz que o microfone está a ouvir.
-  - Mude as teclas ou desligue em **Definições → Voz → Ditar noutras aplicações**: clique no atalho e prima as novas teclas (o atalho precisa sempre de uma tecla modificadora, como Ctrl, ⌘, Alt ou Shift).
+  - Mude as teclas ou desligue em **Definições → Voz → Leitura e ditado → Ditar noutras aplicações**: clique no atalho e carregue nas teclas novas (um atalho precisa sempre de uma tecla modificadora, como Ctrl, ⌘, Alt ou Shift).
   - Se outra aplicação já usar essas teclas, o interruptor fica desligado e o ecrã avisa. O atalho fica em pausa enquanto uma reunião está a ser gravada em Notas. No Linux com Wayland, o sistema pode não deixar a app usar atalhos.
-- **Texto para voz (TTS):** suporta **ElevenLabs**, **Google** e **xAI (Grok)** (OpenAI TTS está desligado por padrão).
-- **Ferramentas ElevenLabs:** quando ligado, trabalhos autorizados podem gerar áudio diretamente.
+- **Ouvir em voz alta:** clique no altifalante por baixo de uma resposta. Cada pedido lê até **4000 caracteres**.
+  - **A voz deste computador (grátis):** a voz do próprio sistema, sem enviar o texto a ninguém.
+  - Com a sua chave: **ElevenLabs**, **Google**, **xAI (Grok)**, **Deepgram**, **OpenRouter** ou **Vercel AI Gateway**, consoante o servidor. A leitura pela **OpenAI**, quando disponível, só funciona até 6 de janeiro de 2027.
+  - Ouvir uma amostra de uma voz paga pode ter custo.
+
+### Reserva para leitura e ditado
+
+Se o servidor a oferecer, pode escolher um segundo serviço. Vem desligada.
+
+1. Em **Leitura e ditado**, ligue outro serviço e escolha-o em **Reserva (opcional)**.
+2. Clique em **Ativar reserva**, leia o aviso e clique em **Permitir reserva**.
+
+A reserva só é usada quando o servidor não consegue encontrar o endereço do serviço principal, antes de se enviar alguma coisa. Uma chave em falta, um limite atingido ou uma recusa do serviço não a ativam. Ela recebe o texto ou o áudio e pode cobrar-lhe. Não se aplica a chamadas nem à transcrição de ficheiros. Para a retirar, use **Remover reserva**.
 
 ## Escolher o microfone
 
@@ -50,12 +85,46 @@ Pergunte sobre algo que está no ecrã sem sair da aplicação em que está:
 - **O que é enviado, e quando:** a gravação segue para transcrição assim que acaba de falar, pelo mesmo serviço do seu ditado, também com a sua própria chave. A imagem e a pergunta só seguem quando clica em **Enviar**. Esc ou **Descartar** elimina as duas.
 - **Janelas protegidas:** com uma janela de banco, pagamento ou gestor de palavras-passe aberta, a app recusa captar a imagem. Minimize a janela e tente de novo. As janelas são reconhecidas pelo nome, por isso confira a imagem antes de enviar.
 - No Mac, precisa da permissão de Gravação de Ecrã. O atalho fica em pausa enquanto uma reunião está a ser gravada.
-- Mude as teclas ou desligue em **Definições → Voz → Mostrar no ecrã**.
+- Mude as teclas ou desligue em **Definições → Voz → Leitura e ditado → Mostrar no ecrã**.
 
 ## Voz Live e Berga por voz
 
-- **Live:** conversa contínua de voz com baixa latência (incluindo **Gemini Live**, quando ativo no servidor e após aceitar os termos do fornecedor).
+- **Live:** uma conversa de voz nos dois sentidos, com a sua própria chave da **OpenAI** ou da **Google** (**Gemini Live**, depois de aceitar os termos). Costuma custar mais do que ouvir uma resposta escrita.
+- **Como ligar:** na conversa direta com o Bot ou com o Berga, clique no telefone ao lado do microfone (**Ligar ao Bot**). Não funciona em grupos.
 - **Berga por voz:** pergunte como está a correr o trabalho, peça-lhe que faça algo ou passe um trabalho a um dos seus Bots. No carro, em **Para si**, aprovar exige um toque no ecrã (veja [No carro](/pt-pt/apps/carplay)).
+
+### Durante a chamada
+
+- **Falar conta como escrever:** o pedido vai para o mesmo Bot, com as mesmas ferramentas e permissões. Com a OpenAI, ele trabalha enquanto continua a falar. Se desligar, o trabalho continua e o resultado fica na conversa.
+- **Aprovar por voz:** quando o Bot pediria aprovação no chat, a voz lê tudo o que vai acontecer e responde. Palavras-passe, chaves e inícios de sessão ficam sempre no ecrã. Quem falar na sua chamada fala por si, por isso desligue antes de deixar o dispositivo com alguém.
+- **Se a ligação cair:** com a OpenAI, o servidor volta a ligar e a chamada continua passados uns segundos. Com o Gemini, a chamada termina. Se o seu próprio dispositivo perder a ligação, a chamada também termina.
+
+Limites: uma chamada por pessoa, **30 minutos** por predefinição, cerca de **10 minutos** no Gemini, e termina sozinha depois de **60 segundos** de silêncio. O servidor tem de usar HTTPS.
+
+**A chamada falhou no iPhone?** Em **Áreas → Definições → Voz e microfone → Voz**, toque em **Share call report**. O resumo cobre só a última tentativa e não tem áudio, mensagens nem dados da conta. Nada é enviado sem escolher.
+
+## Utilização, custo e limite mensal
+
+Na Área de trabalho, em **Definições → Voz**, o cartão **Uso e custo deste mês** mostra quanto usou este mês **com as suas próprias chaves**: minutos ditados, caracteres lidos em voz alta, minutos de chamadas ao vivo, minutos transcritos e utilizações das ferramentas de áudio. Ao lado está um custo aproximado (≈), em dólares americanos, aos preços públicos dos fornecedores. É uma estimativa: a fatura do fornecedor é que conta. Quando não há preço por utilização, mostra **Sem estimativa**.
+
+- **Teto mensal (opcional):** em **Teto mensal**, escolha um valor ou deixe **Sem teto**, que é o predefinido. A partir de 80% do teto, o ecrã avisa-o. Quando é atingido, a leitura em voz alta, o ditado com a sua chave, as amostras de voz e as conversas **Live** novas param até ao mês seguinte. As ferramentas de áudio dos Bots e a transcrição de áudio e vídeo não param: só contam para a estimativa.
+- **O teto ajuda, mas não é uma garantia:** usa estimativas, e o gasto real pode ultrapassá-lo um pouco.
+- **Calculadora:** mostra quanto custaria por mês uma certa utilização, aos mesmos preços de tabela. Não custa nada.
+- **Por Bot:** nas definições de um Bot, só quem o criou vê **Uso de voz neste mês**.
+- **O que não é contado:** a utilização incluída pelo servidor (o plano da equipa). O administrador do servidor pode desligar este ecrã, e os servidores mais antigos não mostram o custo.
+
+## Ferramentas de áudio para Bots
+
+Com a sua chave da **ElevenLabs**, um Bot pode criar e limpar áudio. Isto não muda a voz do Bot. Vem desligado.
+
+1. Em **Definições → Voz → Ferramentas de áudio**, ligue a ElevenLabs.
+2. Ative só o que quiser:
+   - **Criar fala em áudio:** até **2500 caracteres**.
+   - **Efeitos sonoros:** uma descrição de até **450 caracteres**, um som de **0,5 a 30 segundos**.
+   - **Limpar uma gravação:** um ficheiro de até **25 MiB**. Só quem criou o Bot o pode pedir.
+3. Em **Quais Bots podem usar**, escolha os Bots.
+
+Depois pede na conversa, por exemplo “narra este parágrafo”. Cada Bot pode usá-las até **20 vezes por dia**.
 
 ## Mudar a voz e o ritmo durante a chamada
 
@@ -75,8 +144,23 @@ A transcrição transforma áudio e vídeo recebidos por um Bot (como notas de v
 
 - **Mamute (fornecedor padrão):** pode usar os minutos incluídos pelo servidor ou a sua própria chave de acesso.
 - **Deepgram:** disponível com a sua própria chave Deepgram; guarda o áudio só enquanto transcreve e o Mexerica pede que não o use para melhorar o serviço.
+- **Escolhe um:** em **Definições → Voz → Transcrição e tradução**, use **Quem transcreve**. A Mexerica nunca troca de um para o outro sozinha: com o Deepgram escolhido e sem chave, nada é transcrito.
+- **Onde permitir a transcrição:** ligue ou desligue **WhatsApp**, **Arquivos nas conversas** e **Reuniões**. Os três vêm ligados. Com **Reuniões** desligado, os Bots não entram em reuniões por si.
+- **Traduzir:** envie a gravação na conversa e peça, por exemplo “transcreve isto e traduz o resumo para espanhol”. A tradução usa o Mamute e aceita de 1 a 10 idiomas.
+- **Limites predefinidos:** **60 minutos** e **100 MiB** por ficheiro. O servidor pode usar outros valores.
 - **Na CLI:** corra `mexerica transcription status` para ver o que o servidor oferece e os minutos mensais, e `mexerica transcription key set | test | remove` para gerir a sua chave (a CLI não transcreve ficheiros locais diretamente).
 
 <Note>
   **Privacidade da Mamute:** a Mamute guarda o áudio e o texto durante **7 dias** e apaga-os automaticamente; não é possível apagá-los antes.
 </Note>
+
+## Tentar de novo um ditado que falhou
+
+**Onde funciona:** Desktop.
+
+Se não for possível transformar a gravação em texto, o aviso pode mostrar **Tentar de novo**. A Mexerica envia a mesma gravação, sem ter de falar outra vez.
+
+- O texto vai para a conversa onde o ditado começou. Não é enviado sozinho.
+- Também funciona quando dita a resposta a uma pergunta de um Bot: verifique o texto no campo e clique em **Enviar**.
+- Nas respostas, a gravação fica apenas em memória enquanto o aviso estiver aberto. Fechar o aviso ou mudar de equipa descarta-a.
+- Cada tentativa pode voltar a contar no seu fornecedor de voz.

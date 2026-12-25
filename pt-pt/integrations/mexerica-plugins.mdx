@@ -4,28 +4,51 @@ sidebarTitle: "Conectores e Mexerica Plugins"
 description: "Ligue serviços através do catálogo Mexerica Plugins ou registe os seus próprios servidores MCP, com acesso controlado Bot a Bot."
 ---
 
-Para que os Bots possam usar ferramentas da empresa sem espalhar chaves de API pelos computadores de todos, o Mexerica junta as integrações em **Conectores**, com dois caminhos: **Mexerica Plugins** e servidores **MCP** personalizados. Abra **Conectores** na barra lateral ou nas definições da equipa.
+Para que os Bots possam usar ferramentas da empresa sem espalhar chaves de API pelos computadores de todos, o Mexerica junta as integrações em **Conectores**, com dois caminhos: **Mexerica Plugins** e servidores **MCP** personalizados. Abra **Conectores** na barra lateral.
+
+- Quer saber o que pode ligar? Veja a [lista de conectores](/pt-pt/integrations/connector-catalog).
+- Quer escolher o que cada Bot faz? Veja [Permissões dos Bots](/pt-pt/integrations/bot-permissions).
+- Quer avisar outro sistema ou ser avisado por ele? Veja [Webhooks](/pt-pt/integrations/webhooks).
+
+## Encontrar um conector
+
+A página tem três separadores: **Todos**, **Ligados** e **Partilhados**. Procure por nome, filtre por **Categorias** ou mude a ordem em **Ordenar**. **Gerir ligações**, no topo, junta tudo o que já está ligado.
 
 ## Mexerica Plugins
 
-O catálogo **Mexerica Plugins** reúne conectores geridos para ferramentas de engenharia, produto e operações — como **GitHub**, **Linear**, **Slack**, **Notion**, **Figma**, **Canva**, **Trello**, **Supabase**, **Vercel**, fornecedores cloud, bases de dados e contas **Google** (Gmail e Calendar).
+O catálogo **Mexerica Plugins** reúne serviços que liga com a sua própria conta, como HubSpot, Airtable, Zoom, ClickUp e Stripe. Aparece quando o servidor o oferece.
 
 ### Ligar um serviço
 
 <Steps>
   <Step title="Abra Conectores">
-    Escolha o âmbito: a equipa (a ligação fica disponível para os Bots que autorizar) ou a sua área pessoal (só você a usa).
+    Procure o serviço e abra a página dele.
   </Step>
   <Step title="Escolha o serviço e autorize">
-    Inicie sessão com a conta do serviço ou introduza a chave de API pedida. O serviço mostra as permissões que concede; leia-as antes de confirmar.
+    Inicie sessão com a conta do serviço. Se usar uma chave, introduza-a na página segura que se abre, nunca no chat. Leia as permissões antes de confirmar. Tem 10 minutos para terminar.
   </Step>
   <Step title="Dê um nome à ligação">
-    Use um nome curto que identifique a conta ou organização, como “Loja Bling” ou “GitHub da Empresa”. Pode manter mais do que uma ligação ao mesmo serviço, cada uma com nome e permissões próprias.
+    Use um nome curto que identifique a conta ou organização, como “Vendas HubSpot” ou “GitHub da Empresa”. Pode manter mais do que uma ligação ao mesmo serviço, cada uma com nome e permissões próprias.
   </Step>
   <Step title="Autorize Bots">
-    Escolha quais Bots podem usar essa ligação. No Desktop, o Mexerica pergunta isto antes do início de sessão: veja [Quais Bots podem usar cada conta](/pt-pt/integrations/account-bots). Um Bot novo começa sem acesso, a menos que tenha autorizado todos os Bots.
+    Escolha quais Bots podem usar essa ligação. Na Área de trabalho, o Mexerica pergunta isto antes do início de sessão: veja [Quais Bots podem usar cada conta](/pt-pt/integrations/account-bots). Um Bot novo começa sem acesso, a menos que tenha autorizado todos os Bots.
   </Step>
 </Steps>
+
+Limites: até 50 ligações por pessoa e 50 para a equipa, e até 60 ações por minuto.
+
+### Partilhar com a equipa
+
+Cada ligação nova é só sua. Para a equipa também a usar:
+
+- **Se for administrador:** use **Ligar para a equipa** ou **Partilhar com a equipa** e escolha os membros em **Quem pode usar**.
+- **Se não for administrador:** clique em **Partilhar com a equipa**. O pedido aparece a um administrador em **Pedidos para partilhar**, para aprovar ou recusar.
+
+Depois de partilhada, só os administradores gerem a ligação. **Tornar privada** anula a partilha.
+
+<Warning>
+  Quem usar uma ligação partilhada age com a conta que ligou. Partilhe uma conta da empresa, não a sua conta pessoal.
+</Warning>
 
 ### Conectores oficiais
 
@@ -33,6 +56,10 @@ Alguns serviços ligam-se com a sua própria conta, e os Bots só podem ler: **B
 
 - **Ligados por predefinição:** aparecem em **Conectores** sem configurar nada, quando o servidor está pronto para eles. No Desktop, o Mexerica pergunta que Bots podem usar uma conta nova antes do início de sessão. Uma conta ligada no telemóvel começa sem nenhum Bot autorizado.
 - **Ainda não está ligado:** aparece num serviço que o servidor não ligou, depois dos que funcionam. Abra-o e escolha **Copiar pedido** para ter uma mensagem pronta a enviar a quem gere o servidor. Funciona no Desktop, no iPhone e no Android.
+- **Várias contas:** na Área de trabalho liga até 10 contas por serviço. O iPhone e o Android gerem apenas a primeira.
+- **Iniciar sessão outra vez:** se o acesso expirar, a conta mantém o nome, mas tem de autorizar os Bots de novo.
+- **Acesso alargado:** o Helium 10 e a Himetrica pedem uma permissão mais ampla do que só leitura. A app avisa antes, e os Bots continuam só a ler.
+- **Dinzo:** ao desligar, remova também o Mexerica na Dinzo, em **Settings → AI & API connections → Connected AIs**.
 - **Servidor próprio:** precisa de um endereço HTTPS público e de uma chave de cifra. Quem o gere pode desligar estes conectores ou oferecer apenas alguns.
 
 <Note>
@@ -42,6 +69,19 @@ Alguns serviços ligam-se com a sua própria conta, e os Bots só podem ler: **B
 ### Ver o que um Bot pode usar
 
 No Desktop, ao lado da sua conversa com o Bot, abra **Ligações** para ver o ícone e o nome de cada serviço que autorizou. **Ver ligações do Bot** leva ao editor do Bot, onde pesquisa e muda o que cada um pode fazer.
+
+### Encontrar tudo no Catálogo (Desktop)
+
+O **Catálogo**, no fundo da barra lateral, junta quatro separadores:
+
+- **Conectores:** as suas contas e serviços.
+- **Plugins:** extensões e serviços de desenvolvimento.
+- **Apps do dispositivo:** que Bots podem usar as apps dos seus computadores.
+- **Marketplace:** Bots e skills prontos a adicionar. Adicionar um nunca liga uma conta.
+
+Em **Conectores**, clique num cartão para abrir a página do serviço. Abri-la não inicia sessão. O botão **Filtrar por origem** separa **Mexerica Native** e **Mexerica Plugins**. Um serviço que exista nos dois aparece só uma vez, e **Voltar para a lista** leva-o de volta ao sítio onde estava.
+
+A página do serviço também diz se os seus Bots já têm uma **Skill** que os ensina a usar esse serviço. Abrir ou ligar não instala nada.
 
 ### Ligar a partir do chat
 
@@ -53,8 +93,8 @@ Numa conversa sua com um Bot, peça-lhe para ligar um serviço, por exemplo “l
 
 ### O que controla
 
-- **Acesso por Bot:** apenas os Bots autorizados veem as ferramentas dessa ligação. Pode mudar a permissão a qualquer momento.
-- **Equipa vs. pessoal:** ligações da equipa ficam no âmbito da equipa; ligações pessoais ficam na sua área e não aparecem a outras pessoas.
+- **Acesso por Bot:** apenas os Bots autorizados veem as ferramentas dessa ligação. Veja [Permissões dos Bots](/pt-pt/integrations/bot-permissions).
+- **Equipa vs. pessoal:** um administrador liga os conectores da equipa. As suas ligações pessoais não são mostradas a outras pessoas.
 - **Permissões do serviço:** o que um Bot pode fazer é o que a conta autorizou no serviço. Siga o princípio do menor privilégio: escolha contas e permissões ajustadas ao trabalho.
 - **Revogar ou remover:** remover uma ligação apaga a credencial guardada no Mexerica e corta o acesso dos Bots. Para invalidar o acesso no próprio serviço, revogue-o também nas definições desse serviço.
 
@@ -68,38 +108,7 @@ Para um Bot pesquisar na documentação pública do Mintlify, veja [Pesquisa do 
 
 ## Servidores MCP
 
-Quando a equipa usa uma ferramenta interna ou um serviço fora do catálogo, registe qualquer servidor **MCP (Model Context Protocol)** em **Conectores**:
-
-1. Introduza o endereço remoto ou comando local do servidor e os cabeçalhos ou credenciais necessárias.
-2. Escolha o âmbito: equipa ou pessoal.
-3. Autorize exatamente que Bots podem chamar as ferramentas expostas por esse servidor.
-
-O servidor pode exigir as suas próprias credenciais; ficam guardadas no Mexerica e nunca aparecem no chat nem nas instruções dos Bots.
-
-### Quando um servidor MCP lhe pede algo (Desktop)
-
-Enquanto conversa com um Bot, um servidor MCP que ele usa pode fazer uma pausa e pedir-lhe uma informação. Aparece um cartão por cima da caixa de mensagem com o nome do servidor, um aviso de que o pedido vem de um servidor externo e a pergunta. O cartão pode ser de dois tipos:
-
-- **Formulário curto:** até 20 campos (texto, número, data, uma escolha ou algumas caixas de seleção). Os campos obrigatórios têm um `*`. Clique em **Enviar** para responder ou em **Recusar**.
-- **Ligação externa:** clique em **Abrir ligação HTTPS e continuar** ou em **Recusar**. A ligação só abre no navegador quando clica, e tem de ser um endereço `https://` da internet pública.
-
-É bom saber:
-
-- Os formulários nunca pedem palavras-passe, chaves, códigos ou números de cartão. Se um servidor tentar, o pedido é recusado.
-- Se houver vários pedidos à espera, o cartão mostra quantos faltam.
-- A resposta do Bot fica à sua espera enquanto o cartão está aberto. Um pedido sem resposta durante 5 minutos é descartado, e parar a resposta do Bot cancela o pedido.
-- Estes cartões só aparecem nas conversas em que está a escrever diretamente, nunca em automações nem canais. Mais ninguém lhes pode responder.
-
-### Prompts MCP no menu `/` (Desktop)
-
-Os prompts disponibilizados pelos servidores MCP que um Bot pode usar aparecem no menu `/` da caixa de mensagem, com a etiqueta **MCP** e o nome do servidor.
-
-1. Escreva `/` na caixa de mensagem e escolha um prompt com a etiqueta **MCP**.
-2. Preencha os campos na janela que se abre. Os obrigatórios têm um `*`, e cada um aceita até 2000 caracteres.
-3. Clique em **Pré-visualizar** para ver o texto completo que o servidor devolve.
-4. Clique em **Inserir na mensagem** para pôr esse texto na caixa de mensagem. Não é enviado, por isso pode editá-lo antes.
-
-As imagens e outras partes que não são texto ficam de fora. Os prompts muito longos são cortados aos 20 000 caracteres, e a janela avisa.
+Quando a equipa usa uma ferramenta interna ou um serviço fora do catálogo, um administrador pode adicionar um servidor MCP remoto. Os passos, os limites, os pedidos que um servidor lhe faz e os prompts do menu `/` estão em [Servidores MCP](/pt-pt/integrations/mcp-servers).
 
 <Note>
   O catálogo e os conectores disponíveis dependem do servidor. Numa instalação auto-hospedada, o operador escolhe que ligações e fornecedores ativar.

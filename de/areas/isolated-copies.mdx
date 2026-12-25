@@ -29,10 +29,34 @@ Wenn dein Projektordner mindestens zwei Git-Repositorys enthält, gibt es unter 
 Für jeden Ordner siehst du eine kleine Markierung mit Namen und einer Übersicht der Änderungen. Klicke auf eine Markierung, um **Isolierte Kopie verwalten** zu öffnen. Dort siehst du den Branch und den Status jedes Ordners und kannst seine eigenen Schaltflächen verwenden:
 
 - **Ordner öffnen** öffnet diesen Ordner. **Vom Hauptprojekt aktualisieren** holt die neuesten Änderungen. **Zum Hauptprojekt hinzufügen** übernimmt die Änderungen des Ordners ins Hauptprojekt.
-- **Zur Überprüfung senden** erscheint, wenn der Ordner Änderungen enthält und die Option **Schaltfläche „Speichern und senden“** aktiviert ist. Die App speichert deine Änderungen auf deinem Computer, sendet den Branch an GitHub und öffnet einen Pull Request oder verwendet einen vorhandenen. Wenn die Überprüfung bereits läuft, heißt die Schaltfläche **Änderungen senden**. Zwischen den Schritten kannst du **Abbrechen** wählen. Alles, was bereits gespeichert wurde, bleibt auf deinem Computer.
+- **Terminal öffnen** öffnet die Kopie im Terminal, wenn sie ein einziges Repository hat. **Aktualisieren** prüft den Status erneut.
+- **Zur Überprüfung senden** erscheint, wenn der Ordner Änderungen enthält und die Option **Schaltfläche „Speichern und senden“** aktiviert ist. Die App speichert deine Änderungen auf deinem Computer, sendet den Branch an GitHub und öffnet einen Pull Request oder verwendet einen vorhandenen. Wenn die Überprüfung bereits läuft, heißt die Schaltfläche **Änderungen senden**. Zwischen den Schritten kannst du **Abbrechen** wählen. Alles, was bereits gespeichert wurde, bleibt auf deinem Computer. Die App weigert sich, Dateien zu speichern, die wie Geheimnisse aussehen, etwa `.env`-Dateien und Schlüssel, und listet sie auf, damit du sie in `.gitignore` aufnehmen kannst.
 - Wenn eine Aktualisierung pausiert, wähle **Aktualisierung fortsetzen** oder **Aktualisierung abbrechen**. Bei Konflikten kannst du auch **Bot um Korrektur bitten** wählen, wenn die Option aktiviert ist.
 
 **Isolierte Kopie abschließen** und **Isolierte Kopie verwerfen** gelten für die ganze Kopie, nicht für einzelne Ordner. Normalerweise bleibt **Isolierte Kopie abschließen** deaktiviert, bis du die Änderungen aller Ordner zum Hauptprojekt hinzugefügt hast.
+
+- **Isolierte Kopie verwerfen** wirft die Kopie und ihre Dateien weg.
+- **Von der Unterhaltung trennen** behält die Kopie, aber ohne Verbindung zu dieser Unterhaltung.
+- **Fertigen Branch löschen** entfernt den Branch, der nach dem Abschließen übrig bleibt.
+
+Kannst du eine Schaltfläche nicht nutzen, steht darunter in einem Satz, warum.
+
+## Sehen, was der Bot geändert hat
+
+Öffne bei einer Kopie mit einem einzigen Repository **Isolierte Kopie verwalten** und wähle **Was der Bot geändert hat**. Das Panel zeigt die Dateien, die sich seit dem Branch geändert haben, von dem die Kopie ausging.
+
+- Wähle **Gestapelt** oder **Nebeneinander**. Du kannst auch **Nur Leerzeichenänderungen ausblenden** und **Farben für Farbenblinde** nutzen.
+- Klicke auf eine Zeile, um einen Kommentar zu schreiben. Halte Shift und klicke auf eine weitere Zeile derselben Seite, um einen Bereich zu markieren. **Kommentar hinzufügen** setzt die Zeilen und deine Notiz ins Nachrichtenfeld, und der Bot bekommt sie beim Senden.
+- Sehr große, binäre oder generierte Dateien erscheinen ohne Inhalt, mit Angabe des Grunds.
+- **Letzte Runde** gibt es noch nicht.
+
+Zum Kommentieren öffne das Panel aus einem Gespräch. Du kannst es unter **Einstellungen → Aussehen** abschalten.
+
+## Alle Kopien auf diesem Computer sehen
+
+Unter **Einstellungen → Dieser Computer** zeigt die Liste **Isolierte Kopien** Projekt, Branch, Ordner und Änderungen jeder Kopie. **In Verwendung** bedeutet, dass ein Bot darin arbeitet.
+
+Mit **Gespräch öffnen** oder **Ordner öffnen** gehst du zur Kopie. Die Liste löscht und schließt nichts ab, und abgeschlossene Kopien sind nicht aufgeführt. Die Größe wird nur unter Linux gemessen; Mac und Windows zeigen **Größe nicht verfügbar**.
 
 ## Konflikte lösen
 
@@ -40,7 +64,9 @@ Wenn sich dieselben Dateien in der Kopie und im Hauptprojekt geändert haben, ka
 
 ## Einstellungen ändern
 
-Gehe zu **Einstellungen** → **Aussehen** → **Isolierte Kopien**. Beide Optionen sind standardmäßig aktiviert:
+Um **Zur Überprüfung senden** auszublenden, schalte in **Isolierte Kopie verwalten** die Option **Schaltfläche „Speichern und senden“** aus.
+
+Die anderen Optionen findest du unter **Einstellungen** → **Aussehen** → **Isolierte Kopien**. Beide Optionen sind standardmäßig aktiviert:
 
 - **Zeigt die Schaltfläche, um den Bot zu bitten, Konflikte in isolierten Kopien zu beheben.**
 - **Erlaubt einer neuen isolierten Kopie, mehrere Repositorys einzuschließen, wenn der Projektordner mehr als eines hat.**

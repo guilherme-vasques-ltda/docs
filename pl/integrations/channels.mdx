@@ -1,7 +1,7 @@
 ---
 title: "Kanały, GitHub i wiadomości"
 sidebarTitle: "Kanały i GitHub"
-description: "Połącz GitHub, Slack, Discord, Telegram, Lark, WhatsApp, Spotkania, Grok Bot i wzmianki na X ze swoimi Botami."
+description: "Połącz GitHub, Slack, Discord, Lark, WhatsApp, spotkania, zewnętrzne Boty i wzmianki na X ze swoimi Botami."
 ---
 
 Poza [Mexerica Plugins](/pl/integrations/mexerica-plugins) i własnymi serwerami MCP Mexerica łączy Twoje Boty z procesami kodowania oraz komunikatorami, których zespół już używa.
@@ -14,26 +14,72 @@ Gdy administrator zespołu zainstaluje **Mexerica GitHub App**, Boty mogą praco
 - otwierać i aktualizować pull requesty, odpowiadać na komentarze z przeglądu i śledzić testy;
 - przeglądać diffy i scalać PR-y w Desktop za pomocą lokalnej sesji `gh auth login`.
 
+### Więcej niż jedno konto GitHub
+
+Gdy masz połączone co najmniej dwa osobiste konta, powiedz Mexerica, którego gdzie używać:
+
+1. Otwórz **Konektory → GitHub** i przejdź do **Które konto użyć**.
+2. Zostaw włączone **Wybierz konto według właściciela lub repozytorium**.
+3. W **Konto domyślne** wybierz konto albo **Pytaj za każdym razem**.
+4. W **Wyjątki** kliknij **Dodaj wyjątek**. Wybierz **Właściciel** lub **Repozytorium**, wpisz nazwę i wskaż **Konto do użycia**.
+5. Kliknij **Zapisz reguły**.
+
+Bot patrzy najpierw na repozytorium, potem na właściciela, a na końcu na konto domyślne.
+
+
 ## Kanały wewnętrzne i komunikatory zewnętrzne
 
 - **Wewnętrzne kanały zespołu:** pokoje w Mexerica dla współpracowników i wielu Botów, ze wspólną historią, załącznikami, wzmiankami w Skrzynce i dostępem według ról (**Administrator**, **Edytor**, **Obserwator**).
-- **Slack, Discord, Telegram i Lark (Feishu):** połącz w sekcji **Konektory** (Komunikacja) i przyznawaj dostęp Bot po Bocie.
+- **Slack, Discord i Lark (Feishu):** rozmawiaj z Botami na kanałach, z których zespół już korzysta. Jak je połączyć, opisano niżej.
 - **WhatsApp dla Bota:** sparuj osobny numer WhatsApp z Botem z domyślnym pytaniem przed wysłaniem i limitami tempa — zobacz [WhatsApp](/pl/integrations/whatsapp).
 - **Spotkania (Recall.ai):** wyślij bota do transkrypcji i podsumowania rozmów wideo — zobacz [Spotkania](/pl/integrations/meetings).
 
+## Slack
+
+Administrator łączy Slack raz dla całego zespołu. Jeśli Slack nie pojawia się w **Konektory**, serwer nie jest na to skonfigurowany.
+
+1. W **Konektory → Slack** kliknij **Zainstaluj aplikację Slack** i zatwierdź to w przeglądarce.
+2. Bot wysyła wiadomość prywatną do osoby instalującej, aby wybrać kanały. Możesz też użyć **Link według identyfikatora**, z identyfikatorem obszaru roboczego i kanału.
+3. Wybierz Bota, który obsługuje każdy kanał.
+
+- Każdy kanał ma **jednego Bota**. Czyta on wszystkie wiadomości na kanale i odpowiada, gdy ma to sens.
+- Wpisz `/mexerica pickup`, aby kontynuować w Slacku niedawną rozmowę z Mexerica.
+
+<Warning>
+  Odpowiedzi Bota widzą wszyscy na kanale. Wybierz Bota z dostępem tylko do tego, co te osoby mogą widzieć.
+</Warning>
+
+## Discord
+
+Jeśli Discord nie pojawia się w **Konektory**, serwer nie jest na to skonfigurowany.
+
+1. Administrator otwiera **Konektory → Discord**, instaluje bota i wybiera serwer Discord.
+2. Każda osoba łączy własne konto w **Połącz konto Discord**, aby prośby korzystały z jej uprawnień.
+3. Na kanale wpisz `/mexerica enable`.
+4. Wspomnij bota, aby zacząć rozmowę.
+
+Aby przestać używać go na kanale, wpisz `/mexerica disable`.
+
+## Lark (Feishu)
+
+W Lark zespół używa własnej aplikacji. Administrator otwiera **Konektory → Lark (Feishu)** i idzie za asystentem:
+
+1. Wybierz Lark lub Feishu i utwórz aplikację niestandardową na ich stronie.
+2. Wklej **Identyfikator aplikacji** (zaczyna się od `cli_`) i **Sekret aplikacji**.
+3. Skopiuj do aplikacji pokazane uprawnienia.
+4. Uzupełnij wymagane pole **Zaszyfruj klucz** i zarejestruj adres zdarzeń.
+5. Opublikuj wersję aplikacji.
+6. Dodaj bota do grupy i wspomnij go przez `@`.
+
+Każda osoba łączy swoje konto, wysyłając botowi kod parowania w wiadomości prywatnej.
+
+<Note>
+  **Telegram** nie działa jako kanał do rozmów z Botami. Pojawia się tylko jako usługa w [Mexerica Plugins](/pl/integrations/mexerica-plugins), gdy serwer ją oferuje.
+</Note>
+
 ## Grok Bot
 
-Połącz swojego oryginalnego **Grok Bota** z rozmową w Mexerica. Nadal działa w Groku z własnymi narzędziami i kontem; Mexerica tylko przekazuje mu rozmowę. Dostępne na Desktop.
-
-1. Pod przyciskiem **+** (nowy czat) wybierz **Połącz zewnętrznego Bota**. Rozmowa otworzy się na stronie **Połączenie z Grokiem** z instrukcją.
-2. Kliknij **Otwórz Groka** i przejdź do **Connect apps → Add a custom connector**.
-3. Wybierz **Remote HTTPS** i wklej adres (przycisk **Kopiuj adres**).
-4. W sekcji **Headers** wpisz `Authorization` jako nazwę i wklej wartość pokazaną na stronie. Jest widoczna tylko zaraz po połączeniu: wklej ją wyłącznie w Groku, nigdy w czacie. Aby uzyskać nową, rozłącz i połącz ponownie.
-5. Zapisz. Wyślij wiadomość w Mexerica, a potem powiedz Grokowi: **„sprawdź moje wiadomości w Mexerica”** (przycisk **Kopiuj frazę**).
-
-Odpowiedź wróci do tej samej rozmowy pod nazwą połączenia. Każda wiadomość czeka na Groka do 30 minut, a połączenie działa 24 godziny; potem połącz się ponownie.
-
-Na górze rozmowy i na stronie stan jest opisany prosto: **Jeszcze nie połączono w Groku**, **Połączono — czekam, aż Grok odbierze wiadomość**, **Ostatni kontakt z Groka** lub **Połączenie wygasło — połącz ponownie**. Gdy rozłączasz, usuń konektor również w Groku.
+Grok Bot nadal działa w Groku, a Mexerica przekazuje mu rozmowę. Kroki, automatyczne powiadomienia i limity opisano w [Zewnętrznych Botach](/pl/bots/external-bots#grok-bot).
 
 ## Dots (ChatGPT)
 
@@ -62,13 +108,7 @@ Na górze rozmowy i na stronie stan jest opisany słowami: **Jeszcze nie połąc
 
 ## Muse
 
-Połącz swojego Bota **Muse** z rozmową w Mexerica. Działa dalej w Muse; Mexerica tylko przekazuje mu rozmowę. Dostępne w aplikacji Desktop, jeśli twój serwer to oferuje. Muse nie da się powiadomić, więc sam zagląda co 15 minut: odpowiedzi trochę trwają.
-
-1. W **+** (nowy czat) wybierz **Połącz Muse**. Rozmowa otworzy się na stronie **Połączenie z Muse**.
-2. W Muse dodaj własny łącznik z nazwą pokazaną na stronie i prywatnym adresem (przycisk **Skopiuj adres**). Nagłówek nie jest potrzebny.
-3. Kliknij **Kopiuj wiadomość dla Muse** i wklej ją w czacie z Muse, żeby zaglądał co 15 minut i odpowiadał w rozmowie.
-
-Prywatny adres podlega tym samym zasadom co w Dots: wklej go tylko w Muse i użyj **Utwórz nowy adres**, jeśli wyciekł. Na starszych serwerach strona prosi zamiast tego o nagłówek `Authorization`, tak jak przy Grok. Po rozłączeniu usuń także łącznik w Muse.
+Muse nadal działa we własnej aplikacji i od czasu do czasu zagląda, aby odpowiedzieć. Jak go połączyć, opisano w [Zewnętrznych Botach](/pl/bots/external-bots#muse).
 
 ## Wzmianki na X przez rozszerzenie Chrome
 

@@ -1,41 +1,193 @@
 ---
 title: "Proyectos"
 sidebarTitle: "Proyectos"
-description: "Agrupá repositorios de GitHub, instrucciones del equipo, memoria compartida del proyecto, notas privadas cifradas con Vault y conectores por proyecto."
+description: "Agrupá en un Proyecto los repositorios de GitHub, las instrucciones, la memoria, los flujos de trabajo y las carpetas de cada computadora."
 ---
 
-Un **Proyecto** agrupa los repositorios de GitHub de un sistema (cada uno en su rama), instrucciones del equipo, notas y decisiones compartidas, notas privadas cifradas con Vault y conectores propios del proyecto.
+Un **Proyecto** agrupa los repositorios de GitHub de un sistema, cada uno en su rama, con las instrucciones y la memoria del equipo. Los trabajos y Bots del proyecto ya saben qué repositorios usar y qué instrucciones seguir.
 
-## Crear, editar y límites
+<Note>
+  Para vincular repositorios, la Mexerica GitHub App tiene que estar instalada en la cuenta u organización dueña de ellos.
+</Note>
 
-- **Desktop:** andá a **Trabajos → Agregar proyecto → Proyecto de GitHub** (o **Proyectos** en la barra lateral).
-- **Celular:** andá a **Trabajos → Proyectos**.
+## Crear un proyecto
+
+1. En Desktop, abrí **Trabajos → Agregar proyecto → Proyecto de GitHub**. También podés usar **Nuevo proyecto** en el área de **Proyectos** o en **Configuración → Equipo → Proyectos**. En el celular, abrí **Trabajos → Proyectos**.
+2. Ponele nombre al proyecto.
+3. En **Vincular un repositorio de GitHub**, escribí parte del nombre y elegí el repositorio. Revisá la rama.
+4. Escribí las **Instrucciones del proyecto**, si querés.
+5. En **Quién lo ve**, elegí quién tiene acceso.
+6. Hacé clic en **Crear proyecto**.
 
 | Campo | Límite y comportamiento |
 | :--- | :--- |
-| **Nombre y carpeta** | Hasta **80 caracteres**. Mapea a `~/Mexerica/<nombre>` en cada computadora (la carpeta queda fija al crearse y no cambia si renombrás). |
-| **Repositorios de GitHub** | Hasta **20 repositorios** por proyecto, cada uno con su rama validada. Si en Desktop no se puede leer GitHub, o una de sus cuentas, el formulario muestra **No se pudo cargar desde GitHub** con **Reintentar** y sigue mostrando lo que cargó. |
-| **Instrucciones del proyecto** | Hasta **8.000 caracteres**, sumadas a las instrucciones del equipo y al `AGENTS.md` de cada repo. |
-| **Visibilidad** | **Todo el equipo**, **Solo yo** o **Personas que elijo**. |
+| **Nombre del proyecto** | Hasta **80 caracteres**. El nombre define la carpeta predeterminada, `~/Mexerica/<name>`. No cambia si después renombrás el proyecto. |
+| **Categoría** (Desktop) | Elegí una de la lista, o **Personalizado** para escribir un nombre de hasta 40 caracteres. Sin categoría, el proyecto aparece como **General**. La categoría no cambia quién ve el proyecto. |
+| **Repositorios de GitHub** | Hasta **20 repositorios**, cada uno en su rama. Si en Desktop no se puede leer GitHub, o una de sus cuentas, el formulario muestra **No se pudo cargar desde GitHub** con **Reintentar** y sigue mostrando lo que cargó. |
+| **Instrucciones del proyecto** | Hasta **8.000 caracteres**. Valen junto con las instrucciones del equipo y el `AGENTS.md` de cada repositorio. |
+| **Quién lo ve** | **Todo el equipo**, **Solo yo** o **Personas que elijo**. |
+
+Los Bots con los que hablan otras personas solo pueden entrar en proyectos que ve todo el equipo.
+
+### Empezar desde cero
+
+**Dónde funciona:** Desktop, con **Git desde la app** activado.
+
+Si el código todavía no existe, marcá **Empezar desde cero** al crear el proyecto y ponele nombre al repositorio. La app crea la carpeta en esta computadora con un `README.md`, un `.gitignore` que ignora los archivos `.env` y el primer commit.
+
+Si el equipo tiene GitHub conectado, **Crear un repositorio en GitHub** ya viene marcado, y el repositorio es privado. Para hacerlo público, tenés que marcar **Entiendo**. Si GitHub falla, la carpeta y el proyecto igual quedan listos, y podés publicar después.
+
+## Encontrar y administrar
+
+**Configuración → Equipo → Proyectos** lista todos los proyectos que podés ver, primero los modificados más recientemente. Podés buscar por nombre o repositorio y filtrar por categoría. Hacé clic en un proyecto para abrir su página. **Solo lectura** marca los proyectos que no podés cambiar.
+
+El administrador del servidor puede ocultar esta lista.
+
+## Elegir qué usan los Bots
+
+Cada repositorio tiene un interruptor que activa o desactiva su uso con los Bots. Desactivado, sigue vinculado, pero los trabajos y Bots del proyecto dejan de recibir acceso a él desde Mexerica.
+
+- El cambio vale la próxima vez que el Bot pida acceso. El acceso ya dado dura como máximo una hora.
+- Esto no bloquea archivos que un Bot ya alcanza en una computadora, ni tu propia cuenta de GitHub conectada al Bot.
+- Sacar un repositorio del proyecto no borra los clones que ya están en las computadoras.
+
+## Carpetas en cada computadora
+
+**Dónde funciona:** Desktop, en la sección **Carpetas** de la página del proyecto.
+
+Un trabajo clona el repositorio la primera vez que lo necesita. También podés dejarlo listo antes:
+
+- **Clonar ahora** descarga el repositorio en esta computadora. **Detener** lo interrumpe, y **Volver a intentar** lo repite después de una falla.
+- **Clonar por enlace** recibe un enlace de GitHub, como `github.com/owner/repo`. Si el repositorio no estaba en el proyecto, se agrega.
+- **Elegir carpeta…** usa otra carpeta de esta computadora. **Usar la carpeta predeterminada** vuelve a `~/Mexerica/<name>`.
+- **Publicar en GitHub** aparece para una carpeta Git que todavía no está en GitHub. El repositorio empieza privado. La app rechaza carpetas con archivos que parecen secretos.
+
+Si ves **La carpeta se movió. Elegila de nuevo.**, los trabajos nuevos del proyecto no arrancan en esa computadora hasta que elijas la carpeta otra vez.
+
+**Tus otras computadoras** muestra solo el estado de cada una. Para cambiar la carpeta de una computadora, usá Desktop en ella. Desactivar **Git desde la app** oculta los botones para clonar, empezar desde cero y publicar.
+
+## Carpeta en Drive
+
+**Carpeta en Drive** guarda un acceso directo a una carpeta del [Drive](/es-ar/areas/drive) del equipo. Quien puede editar el proyecto la elige, cambia o quita.
+
+El acceso directo no cambia quién puede abrir la carpeta ni les da acceso a los Bots. Si alguien cambia el nombre de la carpeta, elegila de nuevo. Las carpetas personales, de grupo y de Bots no se pueden usar.
+
+## Memoria y notas
+
+- **Memoria del proyecto:** hasta **24 notas** de 800 caracteres cada una y **24 decisiones** de 500 caracteres cada una. El servidor rechaza contraseñas y claves en texto plano. En un trabajo, solo se usan las notas de personas que pueden editar el proyecto o participan en ese trabajo.
+- **Notas “Solo yo”:** cifradas en tus dispositivos con la clave de tu [Bóveda](/es-ar/areas/vault). El servidor no puede leerlas. Esta computadora tiene que estar en tu Bóveda.
+- **Leer notas “Solo yo” en otra computadora:** la app muestra un código. Comparalo con el código de la clave de notas en un dispositivo que ya las lee y elegí **Mismo código**. Si ningún dispositivo tuyo lee estas notas, no confirmes.
+
+Si perdés todos los dispositivos de tu Bóveda, las notas “Solo yo” no se pueden recuperar.
+
+## Área de Proyectos
+
+El área de **Proyectos** muestra los trabajos del proyecto como lista o como tarjetas, por grupo o por estado. Primero va la columna de lo que te espera.
+
+- **Nuevo grupo** crea un grupo propio. Arrastrá un trabajo para cambiar su grupo. Solo vos ves tus grupos.
+- Lo que no está en un grupo queda en **Sueltos**. Al borrar un grupo, sus trabajos vuelven ahí.
+- Límites: hasta **50 grupos**, con nombres de hasta 80 caracteres, y **2.000 ítems ubicados**.
+
+El administrador del servidor puede desactivar esta área.
+
+## Flujos de trabajo
+
+Un flujo de trabajo es una secuencia de pasos que un Bot ejecuta en el proyecto, con tu aprobación cuando hace falta.
 
 En Desktop, un proyecto privado puede abrirse en el chat de su propio Bot: mirá [Bot del proyecto](/es-ar/areas/project-bot).
 
-## Memoria del proyecto, Notas privadas (Vault) y Conectores
+**Dónde funciona:** Desktop, con la función activada en el servidor.
 
-- **Memoria compartida del proyecto:** guarda hasta **24 notas** (máx. 800 caracteres cada una) y **24 decisiones** (máx. 500 caracteres cada una) con búsqueda híbrida. Las credenciales en texto plano se rechazan solas.
-- **Notas privadas (“Solo yo”):** cifradas de extremo a extremo con **AES-256-GCM (`A256GCM`)** vía [Vault](/es-ar/areas/vault) — el servidor nunca las lee ni indexa. Requiere una computadora vinculada al Vault.
-- **Conectores del proyecto:** las integraciones compatibles (como **Sentry** y **PostHog**) pueden limitarse a un proyecto (`organization`, `region`, `projectId`).
-- **Área de Proyectos:** agrupación visual personal visible solo para vos — hasta **50 grupos** (nombres de 80 caracteres) y **2.000 ítems**; los que no tienen grupo aparecen en **Sin clasificar**.
+1. En la página del proyecto, abrí **Flujos de trabajo** y hacé clic en **Nuevo flujo de trabajo**.
+2. Elegí una plantilla: **Clasificar un incidente**, **Clasificar, corregir y aprobar un PR** o **Arreglar una automatización**.
+3. Ponele nombre y elegí una de tus conversaciones con un Bot en este proyecto.
+4. Hacé clic en **Crear flujo de trabajo** y después en **Iniciar ejecución**.
+
+Cuando un paso espera a una persona, usá **Aprobar** o **Pedir cambios**. Podés pausar, reanudar o cancelar una ejecución en cualquier momento.
+
+- **Quién puede crear:** quien puede editar el proyecto.
+- **Quién puede iniciar y aprobar:** quien ve el proyecto, salvo las personas con el rol **Lector**. Al reparar una automatización, decide solo su dueño.
+- **Límites:** 2 ejecuciones a la vez por flujo, 10 por equipo y 20 ejecuciones abiertas por flujo. Al crearlo, podés elegir de 1 a 10 a la vez.
+- **Historial:** las ejecuciones terminadas quedan listadas 7 días.
+
+Para entender cada paso y qué hacer cuando uno falla, mirá [Flujos de trabajo](/es-ar/bots/workflows).
+
+## Vigilancia de la revisión
+
+Cuando una conversación está vinculada a un pull request de GitHub, la vigilancia sigue sus comprobaciones y su revisión hasta que todo pasa. Viene activada.
+
+- Si falla una comprobación, alguien pide cambios o hay un conflicto, el Bot intenta arreglarlo solo, hasta **3 veces**.
+- Después de la tercera falla, la vigilancia se pausa y le avisa al dueño de la conversación en el celular.
+- Cuando todo pasa, se le avisa al dueño que el pull request está listo para aprobar.
+
+En Desktop, pasá el mouse sobre la etiqueta del pull request arriba de la conversación. Solo el dueño de la conversación ve el interruptor **Vigilar la revisión hasta que esté en verde**, que apaga o vuelve a prender la vigilancia. Al prenderla de nuevo se reinician los intentos.
+
+## Enlaces listos de pedido
+
+En el área de **Proyectos**, **Copiar enlace del pedido** copia un enlace con el pedido de un trabajo y su proyecto. Quien lo abre recibe un borrador para leer. No se envía nada solo ni cambia ningún permiso.
+
+Si ya hay un borrador, elegí **Sumar al borrador**, **Reemplazar borrador** o **Cancelar**. Para desactivarlo, usá **Configuración → Apariencia → Enlaces listos de pedido**.
+
+## Simulador de celular
+
+**Dónde funciona:** Desktop, en una conversación de proyecto que corre en esta computadora.
+
+Mirá tu app de iPhone o Android al lado del chat mientras el Bot edita el código. iPhone necesita una Mac con Xcode. Android necesita Android Studio, en Mac, Windows o Linux.
+
+1. En el menú de la conversación, elegí **Simulador de celular**.
+2. Elegí un dispositivo y hacé clic en **Activar**.
+
+- **En Android:** hacé clic en la pantalla para tocar, y usá **Atrás**, **Casa**, **Girar** y el campo de texto. El campo acepta letras, números, espacios y `. , @ _ -`.
+- **En iPhone:** para tocar y escribir, usá **Abrir en Simulator**.
+
+La pantalla se pausa mientras el panel está oculto o la app estuvo 30 segundos sin foco. Para ocultar la opción, desactivá **Simulador de celular** en **Configuración → Apariencia**.
+
+## Proyectos con carpetas locales
+
+También podés agrupar trabajos por carpetas de tu computadora, sin GitHub. Esta parte existe solo en Desktop.
+
+- **Elegir carpeta:** en **Trabajos → Agregar proyecto**, hacé clic en **Elegir carpeta**. Los trabajos nuevos del proyecto usan esa carpeta cuando corren en esta computadora.
+- **Memoria del proyecto:** en el mismo lugar, reuní hasta **8 carpetas**, una nota privada de hasta 800 caracteres y documentos de Drive y la Wiki. **Usar la memoria del proyecto en trabajos privados** le manda al modelo solo los fragmentos relevantes. Los archivos locales no entran en Drive.
+- **Proyectos sincronizados:** guardan en el servidor solo las notas y decisiones que elijas, para usarlas en otros dispositivos o con otras personas. Creá uno en **Configuración → Memorias e instrucciones → Proyectos** y después vinculalo en la memoria del proyecto local de cada dispositivo.
+
+### Comandos del proyecto
+
+El ícono de terminal al lado de una carpeta de proyecto, en la barra lateral, abre **Comandos del proyecto**. Guardá ahí los comandos que ejecutás seguido, como el servidor de desarrollo.
+
+1. Autorizá la carpeta, si la app te lo pide.
+2. Hacé clic en **Nuevo comando del proyecto** y completá el nombre, el **Ejecutable**, los argumentos y la carpeta.
+3. Usá **Inicio**, **Detener** y **Ver salida**.
+
+- **Iniciar automáticamente** y **Mantener en ejecución** son opcionales. Los inicios automáticos necesitan tu aprobación.
+- Después de 3 reinicios automáticos en 60 segundos, el comando se frena. Usá **Reiniciar manualmente**.
+- Cada proyecto guarda hasta 100 comandos. **Revocar autorización del proyecto** quita el permiso.
+
+## Conectores del proyecto
+
+Cuando el servidor lo ofrece, conectores como **Sentry** y **PostHog** pueden valer para un solo proyecto, con su propia organización, región y proyecto. Esta opción viene desactivada en el servidor.
+
+## Editar un proyecto en el celular
+
+- **Cancelar** con algo sin guardar pregunta primero. **Descartar** tira lo que escribiste, y **Seguir editando** vuelve al formulario.
+- En iPhone y iPad, si otra persona cambió el proyecto mientras el formulario estaba abierto, al guardar se conservan los dos cambios.
+- Si los dos cambiaron el mismo campo, no se guarda nada y la app pregunta: **Guardar mi versión**, **Cargar última versión**, que tira lo que escribiste, o **Seguir editando**.
+
+En Desktop, **Guardar** deja abierta la página del proyecto mientras una nota todavía no esté guardada. **Cerrar** sale sin ella.
 
 ## Desde la CLI
 
 ```bash
-mexerica projects                        # lista proyectos visibles
-mexerica projects "Store API"            # muestra carpeta, repos, ramas e instrucciones
+mexerica projects                        # list the projects you can see
+mexerica projects "Store API"            # show folder, repositories, branches and instructions
 mexerica exec --project "Store API" "Run API tests"
 ```
 
-## Privacidad
+## Privacidad y eliminación
 
-- Nunca pongas secretos en instrucciones ni en la memoria compartida del proyecto — usá [Vault](/es-ar/areas/vault) o **Notas privadas (“Solo yo”)**.
-- Borrar un proyecto deja intactos los trabajos, los Bots y los clones locales existentes.
+- No pongas secretos en las instrucciones ni en la memoria del proyecto. Usá la [Bóveda](/es-ar/areas/vault).
+- Borrar un proyecto no borra sus trabajos, Bots ni clones locales. Las ejecuciones de flujos abiertas se cancelan, y los [entregables](/es-ar/areas/deliverables) del proyecto se eliminan.
+
+## Mirá también
+
+- [Copias aisladas](/es-ar/areas/isolated-copies), para trabajar sin tocar la carpeta principal.
+- [Entregables](/es-ar/areas/deliverables), para guardar lo que produce el proyecto.

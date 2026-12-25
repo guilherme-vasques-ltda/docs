@@ -1,0 +1,105 @@
+---
+title: "Przepływy pracy"
+sidebarTitle: "Przepływy pracy"
+description: "Ułóż w projekcie krótką sekwencję kroków: Bot pracuje, człowiek zatwierdza, a wynik trafia do rozmowy."
+---
+
+**Przepływ pracy** to krótka sekwencja kroków w projekcie. Bot wykonuje pracę, a w razie potrzeby człowiek ją zatwierdza. Przyda się, gdy ten sam proces się powtarza, na przykład: naprawić problem, poprosić o zgodę i ogłosić, że gotowe.
+
+**Gdzie działa:** wersja na komputer (Mac, Windows i Linux), z aktualnym serwerem. Domyślnie włączone, ale administrator serwera może to wyłączyć. iPhone i Android nie mają strony przepływów pracy.
+
+## Utwórz przepływ pracy
+
+Najpierw otwórz przynajmniej jedną rozmowę ze swoim Botem w tym projekcie. Przepływ pracy używa tej rozmowy.
+
+1. Otwórz projekt i kliknij **Przepływy pracy**. Przycisk pojawia się tylko, gdy serwer oferuje tę funkcję.
+2. Kliknij **Nowy przepływ pracy**.
+3. Wybierz **Szablon**. Jego kroki pojawią się zaraz poniżej.
+4. Sprawdź **Nazwa przepływu pracy**.
+5. W **Bot rozmowa** wybierz Bota, który wykona pracę.
+6. W **Maksymalnie równoczesnych wykonań (1 do 10)** wybierz limit. Domyślnie 2.
+7. Kliknij **Utwórz przepływ pracy**.
+
+Każdy przepływ zaczyna się od szablonu. Nie możesz jeszcze budować własnych kroków ani edytować ich w aplikacji.
+
+## Szablony
+
+- **Klasyfikuj, napraw i zatwierdź PR:** Bot czyta zgłoszenie lub pull request, robi poprawkę, czeka na zatwierdzenie przez człowieka i publikuje wynik w rozmowie.
+- **Klasyfikuj incydent:** Bot czyta incydent, czeka na zatwierdzenie i publikuje aktualizację w rozmowie.
+- **Sprawdź i opublikuj:** Bot przegląda zmiany, czeka na zatwierdzenie i informuje, że są gotowe do publikacji. Sam przepływ niczego nie publikuje.
+- **Zatrzymana automatyzacja:** Bot ustala, dlaczego Twoja automatyzacja się zatrzymała. Zobacz [Napraw zatrzymaną automatyzację](#napraw-zatrzymaną-automatyzację).
+
+## Uruchom i śledź wykonanie
+
+1. Na karcie przepływu sprawdź, czy jest **Włączone**.
+2. Kliknij **Rozpocznij wykonanie**.
+3. Śledź kroki w tym samym miejscu. **Ostatnie wyjście** pokazuje, co Bot ostatnio zgłosił.
+
+Możesz też poprosić Bota o uruchomienie przepływu. Może to zrobić tylko z rozmowy tego przepływu i tylko, gdy przepływ jest włączony.
+
+- **Pauza** i **Wznów:** wznowienie zaczyna bieżący krok od nowa. Bot jest wywoływany ponownie, a to, co mówi o wcześniejszym wywołaniu, się nie liczy.
+- **Anuluj:** kolejne kroki się nie zaczną. Bot, który już pracuje, może jeszcze skończyć swój krok. Aby zatrzymać Bota, użyj zatrzymania w jego rozmowie.
+- **Usuwanie przepływu:** otwórz menu karty i wybierz **Usuń**. Nie da się tego cofnąć. Jeśli ma otwarte wykonania, najpierw je zakończ lub anuluj.
+
+Po anulowaniu krok, na którym było wykonanie, pokazuje, co się stało: **Nie rozpoczęło się**, **Może się jeszcze zakończyć**, **Zakończył się po anulowaniu** lub **Brak odpowiedzi**.
+
+## Zatwierdź krok
+
+Gdy wykonanie dojdzie do zatwierdzenia, pokazuje **Czeka na twoje zatwierdzenie** i czeka. Czekanie nic nie kosztuje.
+
+- **Zatwierdź:** zaczyna się następny krok.
+- **Poproś o zmiany:** odrzuca krok i kończy wykonanie jako **Nie powiodło się**. Bot sam nie zaczyna od nowa. Napisz mu w rozmowie, co zmienić, i uruchom kolejne wykonanie.
+
+Zatwierdzenie pojawia się też w **Skrzynka odbiorcza**, w sekcji **Potrzebuje spojrzenia**, z przyciskami **Zatwierdź** i **Otwórz przepływ pracy**. **Odrzuć** tylko usuwa powiadomienie z tego urządzenia.
+
+## Gdy krok się nie powiedzie
+
+Gdy Bot nie może dokończyć kroku, wykonanie pokazuje **Krok się nie powiódł** i czeka na człowieka. To, co już zrobiono, zostaje. Pokazuje powód i to, co powiedział Bot, a Ty wybierasz, co dalej:
+
+- **Spróbuj ponownie:** ten sam Bot zaczyna krok od nowa. Możesz dopisać wskazówki do **500 znaków**, na przykład żeby zrobił tylko pierwszą część. Pole pojawia się tylko, gdy możesz pisać do tego Bota. Jeśli krok coś wysyła lub publikuje, najpierw sprawdź, czy to już nie wyszło.
+- **Przekaż innemu Botowi:** inny Twój Bot wykonuje tylko ten krok.
+- **Sprawdzone, kontynuuj:** krok uznaje się za zrobiony i zaczyna się następny.
+- **Pomiń ten krok:** następny krok dostaje informację, że ten nie ma wyniku.
+- **Anuluj wykonanie:** kończy wykonanie.
+
+Bot nigdy sam nie podejmuje tej decyzji. Wykonanie czeka, aż ktoś odpowie.
+
+### Przekaż innemu Botowi
+
+- **Który Bot:** tylko Twoja rozmowa z Botem w tym samym projekcie. Kolejne kroki wracają do Bota przepływu.
+- **Co dostaje:** instrukcje kroku, które widzisz przed potwierdzeniem, to, z czym zaczęło się wykonanie, ostatni wynik i Twoje wskazówki. Nie czyta drugiej rozmowy.
+- **Kto to czyta:** wszyscy, którzy widzą projekt, czytają to, co Bot zgłasza. Tylko Ty widzisz, która rozmowa ma ten krok.
+- **Jeśli przepływ napisał ktoś inny:** Twój Bot nie może w tym kroku używać Twojego Chrome.
+- **Jeśli stracisz dostęp do projektu:** Twój Bot nie jest wywoływany, krok się nie udaje i ktoś inny wybiera, co dalej.
+
+## Napraw zatrzymaną automatyzację
+
+Automatyzacja wyłącza się sama po 5 nieudanych próbach z rzędu. Szablon **Zatrzymana automatyzacja** pomaga włączyć z powrotem Twoją automatyzację w tym projekcie.
+
+1. Utwórz przepływ z szablonem **Zatrzymana automatyzacja** w rozmowie, którą możesz czytać tylko Ty.
+2. Kliknij **Rozpocznij wykonanie** i wybierz automatyzację.
+3. Bot czyta jej ustawienia i ostatnie wykonania i zgłasza prawdopodobną przyczynę. Niczego nie zmienia.
+4. Wykonanie czeka na Ciebie i pokazuje, jak automatyzacja wygląda teraz i jak będzie wyglądać.
+5. Wybierz **Włącz** albo **Pozostaw wyłączoną**.
+
+- **Włączona nie znaczy naprawiona:** wykonanie czeka do **30 dni** na następne uruchomienie automatyzacji. Tylko uruchomienie, które dojdzie do końca, pokazuje **Naprawiona**.
+- **Jeśli znów zawiedzie:** wybierz **Wyłącz ponownie** albo **Pozostaw włączoną**. Wyłączenie nie cofa tego, co już wysłała lub zmieniła.
+- **Jeśli w tym czasie się nie uruchomi:** wynikiem jest **Bez dowodu**, a automatyzacja zostaje włączona.
+- **Kto może to zrobić:** tylko osoba, która utworzyła przepływ, i tylko dla własnych automatyzacji. Inni w projekcie widzą postęp, bez nazwy i szczegółów automatyzacji.
+- **Jeśli rozmowa zostanie udostępniona, gdy wykonanie czeka:** wykonanie jest wstrzymywane i to komunikuje.
+- Administrator serwera może wyłączyć naprawy. Wtedy szablon się nie pojawia.
+
+## Kto co może
+
+- **Widzieć przepływy i wykonania:** każdy, kto widzi projekt.
+- **Tworzyć, włączać, wyłączać i usuwać:** każdy, kto może edytować projekt.
+- **Uruchamiać, wstrzymywać, wznawiać, zatwierdzać, anulować i wybierać po błędzie:** każdy, kto widzi projekt, poza osobami z dostępem tylko do odczytu.
+
+Przepływ wywołuje Bota osoby, która go utworzyła. Jeśli ta osoba straci dostęp do projektu albo zabierze z niego rozmowę z Botem, otwarte wykonanie zatrzyma się na najbliższym kroku Bota i ktoś inny może przekazać je własnemu Botowi. Nowe wykonanie się nie uruchomi: utwórz inny przepływ. Usunięcie projektu anuluje jego otwarte wykonania.
+
+## Limity
+
+- Do **10 wykonań jednocześnie** na zespół.
+- Do **20 otwartych wykonań** na przepływ, łącznie z tymi, które czekają na Ciebie.
+- Zakończone wykonania zostają na liście przez **7 dni**.
+- **Po odczycie przez plugin:** jeśli w tej samej rozmowie poprosisz Bota o odczytanie danych przez Mexerica Plugins i od tego czasu nic do niego nie napiszesz, jego następne kroki mogą tylko czytać, a wykonanie nie pokazuje jego podsumowania. Chroni to Twoje dane, bo wykonanie czytają inni w projekcie. Napisz do Bota, aby wrócić do normy.

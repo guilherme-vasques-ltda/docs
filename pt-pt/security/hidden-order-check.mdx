@@ -23,6 +23,10 @@ O Mexerica procura sempre truques conhecidos no que os seus Bots leem. É gratui
 
 O Bot já leu este texto. Verifique antes de aprovar algo com base nele. A ausência de aviso não significa que o texto seja seguro.
 
+- **O que examina:** páginas, pesquisas e serviços MCP lidos pelo Claude Code, serviços MCP lidos pelo Codex e a pesquisa web própria do Mexerica. Não examina a pesquisa própria do Codex, os comandos de terminal nem os outros motores.
+- **O que reconhece:** frases em português, inglês e espanhol, mesmo disfarçadas, como em base64, com letras trocadas ou escritas ao contrário. Os textos muito longos não são lidos por inteiro.
+- **É só um aviso:** nada é bloqueado nem removido.
+
 ## Procurar ordens escondidas com IA
 
 A verificação por IA está desligada até a ligar, e usa as suas próprias chaves.
@@ -51,7 +55,11 @@ O que os seus Bots leem vai para o Google e, em caso de dúvida, para a OpenAI. 
 
 Vê um aviso, e o Bot não age sozinho até lhe escrever de novo. A mensagem de um link de aviso espera por si.
 
-A CLI mostra apenas o aviso, por baixo da ação que leu o texto.
+A CLI mostra o aviso e o motivo por baixo da ação que leu o texto.
+
+### O que verifica
+
+Pesquisa e páginas web, pesquisa na web, serviços MCP ligados, email e outras contas que o Bot lê, e o que um webhook entrega. Uma chave recusada ou sem saldo aparece no mesmo ecrã. Remover a chave da Google desliga a verificação.
 
 ### Custo estimado
 
@@ -62,3 +70,9 @@ De US\$ 0,20 a US\$ 0,60 por mês para cerca de 900 textos, cobrados pelo Google
 Até 2.000 textos por dia. Depois disso, ou quando uma IA não responde, a verificação gratuita do Mexerica continua sozinha.
 
 No nosso teste, com 56 ordens plantadas e 50 textos comuns, todos inventados, a verificação gratuita encontrou 14 ordens, o Google sozinho encontrou 54, e o Google com a OpenAI encontrou as 56. Nenhum dos três assinalou um texto comum. O seu resultado pode ser diferente.
+
+### Durante quanto tempo o Bot deixa de agir sozinho
+
+A partir da versão a seguir à 0.179.0, a pausa abrange também o que o Bot faz sozinho, como um gatilho ou um trabalho agendado. Termina quando lhe escreve na app ou ao fim de **36 horas**. Se foi um trabalho auxiliar a ler o texto, o Bot que o criou também começa a perguntar.
+
+Um único webhook usa no máximo um quarto dos textos do dia.

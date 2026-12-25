@@ -9,16 +9,16 @@ O Mexerica organiza a segurança em camadas claras para que mantenha controlo di
 ## Autenticação, 2FA e Passkeys
 
 - **OTP por email:** código de 6 dígitos válido por **10 minutos** (60 s para reenviar, máx. 5 tentativas, 10/dia por email, 30/hora por IP). Funciona para registo e início de sessão.
-- **Google, Apple e OIDC:** novos registos com Google são permitidos para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro com OTP por email e podem ligar a Google em **Definições → Segurança**.
-- **Autenticação em dois fatores (2FA TOTP):** aplicação autenticadora padrão de 6 dígitos a cada 30 s + **10 códigos de recuperação** de uso único.
-- **Passkeys:** até **10 Passkeys** por conta nas versões oficiais Desktop e iOS. **Requer 2FA (TOTP) ativo primeiro** — as Passkeys funcionam como segundo fator extra, não como início de sessão sem palavra-passe isolado.
-- **Sessões e dispositivos com sessão iniciada:** tokens expiram após **14 dias sem uso** ou **30 dias no máximo**. Revogue dispositivos individuais ou termine sessão em todos os outros em **Dispositivos com sessão iniciada**.
+- **Google, Apple e OIDC:** novos registos com Google são permitidos para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro com OTP por email e podem ligar a Google em **Definições → Privacidade e segurança → Segurança**.
+- **Autenticação em dois fatores (2FA TOTP):** aplicação autenticadora padrão de 6 dígitos a cada 30 s + **10 códigos de recuperação** de uso único. Veja [como a ativar](/pt-pt/account#ativar-a-verificação-em-duas-etapas).
+- **Passkeys:** até **10 passkeys** por conta, apenas na app oficial para **Área de trabalho**. Ainda não estão disponíveis no iPhone nem no Android. **Requer 2FA (TOTP) ativo primeiro** — as passkeys funcionam como segundo fator extra, não como início de sessão sem palavra-passe isolado.
+- **Sessões e dispositivos com sessão iniciada:** os tokens expiram após **14 dias sem uso** ou **30 dias no máximo**. Revogue dispositivos individuais ou termine sessão em todos os outros em **Definições → Privacidade e segurança → Dispositivos ligados**.
 
 ## Papéis, aprovações e gatilhos seguros
 
-- **Papéis da equipa:** **Administrador** (membros, conectores, webhooks, MCPs personalizados, motores), **Editor** (Bots, trabalhos, projetos, Skills, memórias, gatilhos) e **Leitor** (conversas e consultas só de leitura).
+- **Papéis da equipa:** **Administrador** (membros, conectores, webhooks, MCPs personalizados, motores), **Editor** (Bots, trabalhos, projetos, Skills, memórias, gatilhos) e **Leitor** (conversa com Bots e faz consultas só de leitura). Veja [o que cada papel pode fazer](/pt-pt/areas/team#o-que-cada-papel-pode-fazer).
 - **Acesso a conectores por Bot:** cada novo Bot começa **sem ligações externas**; autorize cada conector como **Nada**, **Personalizado** ou **Tudo**.
-- **Modo de aprovação (padrão) vs. Acesso total:** por padrão, ações sensíveis param para o seu OK na **Caixa de entrada**. Trabalhos delegados pelo Berga nunca herdam Acesso total.
+- **Aprovar automaticamente ou perguntar antes:** escolha se os Bots agem sozinhos ou esperam pelo seu OK. Os comandos perigosos, como apagar um disco ou uma base de dados, perguntam sempre. Os trabalhos delegados pelo Berga nunca herdam o Acesso total. Veja [Aprovação das ações](/pt-pt/security/action-approval).
 - **Gatilhos criados por Bots:** começam sempre **DESLIGADOS (rascunho)** — um Bot nunca pode ativar um gatilho sozinho.
 
 ## Encriptação ponta a ponta: Vault, Incognito e notas seladas
@@ -33,10 +33,35 @@ O Mexerica organiza a segurança em camadas claras para que mantenha controlo di
   - **Notas privadas do projeto (“Só eu”):** encriptadas com **`A256GCM`** via chaves do Vault.
 </Accordion>
 
+## Acesso ao computador
+
+Cada computador tem três interruptores de acesso permanentes. Vêm ligados no seu próprio computador e desligados num computador da equipa:
+
+- **Ver o ecrã:** o bot pode olhar para o que está no ecrã e ler janelas. As capturas podem levar o que está no ecrã para o chat.
+- **Abrir e usar apps:** o bot pode clicar e escrever em aplicações neste computador. Pode agir em seu nome em tudo o que estiver aberto.
+- **Usar o terminal:** o bot pode executar comandos num terminal deste computador. Um comando pode ler, alterar ou apagar ficheiros.
+
+O que está ligado, o bot faz sozinho, mesmo quando está ausente. O que está desligado mostra um cartão de aprovação na conversa, e nada corre sem a sua resposta. Um sim vale só para essa conversa: uma conversa partilhada não herda o acesso de outra pessoa. O Mac volta a verificar o interruptor em cada ação.
+
+Só quem gere o computador (o dono e os gestores indicados) pode mudar estes interruptores:
+
+- **Área de trabalho:** em **Computadores**, abra o menu **⋯** do computador e escolha **Definições…**. Os interruptores estão em **O que o bot pode fazer neste computador sem pedir a si**.
+- **iOS e Android:** no seu perfil, abra **Acesso ao computador**.
+
+No próprio computador, a janela da Área de trabalho mostra também o cartão **Quanta liberdade seus Bots têm aqui**, só a quem pode gerir o acesso. Não aparece numa Box:
+
+- **Manter os bots fora dos navegadores:** os bots não leem nem escrevem em navegadores web neste computador. Os campos de palavra-passe e de cartão ficam fora do alcance de qualquer forma. Desligado por predefinição no seu próprio computador.
+- **Perguntar antes de cada app:** os seus próprios bots perguntam no chat antes de usarem cada aplicação. Os convidados, os bots de outras pessoas e as tarefas automáticas perguntam sempre. Desligado por predefinição no seu próprio computador.
+- **Retomar pelo telemóvel:** depois de uma pausa, também pode retomar os bots deste computador pelo telemóvel. Ligado por predefinição no seu próprio computador.
+
+Enquanto segura o ecrã a partir do telemóvel, o bot fica em pausa. Parar um turno corta-lhe o acesso ao computador de imediato, e desligar um interruptor fecha o que está aberto.
+
 ## Privacidade, telemetria e eliminação
 
-- **Privacidade (`Definições → Privacidade`):** **“Enviar relatórios de falhas e dados de uso”**, **DESLIGADO por padrão (opt-in)**, e **Modo apresentação**, que esconde emails, endereços IP, chaves, tokens e valores em dinheiro no ecrã enquanto partilha o ecrã (veja [Desktop](/pt-pt/apps/desktop)).
+- **Privacidade (`Definições → Privacidade e segurança → Privacidade`):** **“Enviar relatórios de falhas e dados de uso”**, **DESLIGADO por padrão (opt-in)**, e **Modo apresentação**, que esconde emails, endereços IP, chaves, tokens e valores em dinheiro no ecrã enquanto partilha o ecrã (veja [Área de trabalho](/pt-pt/apps/desktop)).
 - **Exportação e eliminação:** administradores podem exportar dados da equipa em ZIP (excluindo credenciais, sessões ativas e ficheiros); a eliminação de equipa e conta segue uma janela de 30 dias. Veja a [política de privacidade](https://www.mexerica.app/privacy).
+- **Consentimento de IA no telemóvel:** no iPhone e no Android, pode impedir novos trabalhos de IA a partir dessa app em **Definições → Privacidade → Retirar permissão de partilha de dados com IA**. Não desfaz o que já foi enviado, não para trabalhos agendados nem o trabalho noutros dispositivos, e apaga os rascunhos não enviados. A Área de trabalho não tem esse botão.
+- **Imagens externas:** a Área de trabalho, o iPhone e o Android não carregam automaticamente imagens de outros sites nas mensagens. Aparece um cartão, e a imagem só carrega quando clica (na Área de trabalho, **Clique para carregar a imagem de** seguido do domínio).
 
 ### Dados pessoais nos relatos de erro e de suporte
 
@@ -55,9 +80,13 @@ Isto fica sempre ligado e não precisa de nenhum ajuste. Não depende de **“En
 
 ### Eliminação da conta
 
-Pode pedir a eliminação na app, a partir do seu perfil, confirmando com a sua palavra-passe ou um código enviado por e-mail. Desligamos de imediato as suas ligações pessoais ao GitHub e ao Linear e apagamos a sua fotografia. Em até 30 dias, a conta é desativada e anonimizada: removemos de forma permanente o seu endereço de e-mail, nome, fotografia, número de telefone e formas de iniciar sessão (palavra-passe, Apple, Google e início de sessão da empresa), e apagamos automaticamente os seus inícios de sessão e sessões, o cofre de palavras-passe, as memórias e instruções pessoais, os dispositivos registados para notificações, as ligações a outros serviços que ficaram a meio, os dados que o Mexerica guarda sobre si e os registos técnicos de execução da IA ligados a si. No iPhone e no Android: **Áreas → Definições → Eliminar conta**.
+Pode pedir a eliminação na app: abra **Áreas → Definições → Eliminar conta**, confirme com a palavra-passe ou um código enviado por email, escreva **DELETE** e toque em **Request permanent deletion**. A app mostra o estado e o prazo. Voltar a iniciar sessão não cancela o pedido.
 
-As mensagens que deixou em equipas que continuam ficam com a equipa e aparecem como "Pessoa removida", sem nome, e-mail nem fotografia. As equipas de que é proprietário e em que não há mais ninguém também são eliminadas, e uma parte dos dados delas é apagada 30 dias depois. Se for proprietário de uma equipa com outras pessoas, primeiro remova-as em Membros ou elimine a equipa em Definições → Geral, no computador. O resto das suas conversas e alguns registos de integrações continuam guardados, já sem o seu nome, e-mail nem fotografia: a eliminação automática ainda não está pronta. Para pedir que sejam apagados, contacte o suporte.
+- **De imediato:** desligamos as suas contas pessoais do GitHub e do Linear e apagamos a sua fotografia.
+- **Em até 30 dias:** a conta é desativada e anonimizada. Removemos de forma permanente o seu email, nome, fotografia, número de telefone e formas de iniciar sessão (palavra-passe, Apple, Google e início de sessão da empresa). Apagamos também os seus acessos e sessões, o cofre de palavras-passe, as memórias e instruções pessoais, os dispositivos registados para notificações, as ligações a outros serviços que ficaram a meio, os dados que o Mexerica guarda sobre si e os registos de execução da IA ligados a si.
+- **"Pessoa removida":** as mensagens que deixou em equipas que continuam ficam com a equipa e aparecem como **Pessoa removida**, sem nome, email nem fotografia.
+- **Equipas:** as equipas de que é proprietário e em que não há mais ninguém também são eliminadas, e parte dos dados delas é apagada 30 dias depois. Se for proprietário de uma equipa com outras pessoas, primeiro remova-as em **Membros**, ou elimine a equipa em **Definições → Geral** num computador. Depois faça o pedido.
+- **O que fica:** o resto das suas conversas e alguns registos de integrações continuam guardados, já sem o seu nome, email nem fotografia. A eliminação automática deles ainda não está pronta. Contacte o suporte para pedir que sejam apagados.
 
 ### Registos de execução da IA
 

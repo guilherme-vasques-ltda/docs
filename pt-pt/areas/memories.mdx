@@ -1,21 +1,30 @@
 ---
-title: "Memórias"
-sidebarTitle: "Memórias"
+title: "Memórias e instruções"
+sidebarTitle: "Memórias e instruções"
 description: "Veja, corrija, pause e esqueça o que os Bots podem recordar sobre si, a sua equipa, os seus Bots e os seus canais."
 ---
 
-Em **Definições → Memórias** vê o que o Bot pode consultar e escolhe o que guardar. A memória ajuda os Bots a lembrar decisões e preferências entre trabalhos, mas passa a fazer parte do contexto enviado ao modelo — reveja o que fica guardado.
+Em **Definições → Memórias e instruções**, na Área de trabalho, veja o que os Bots podem consultar e escolha o que guardar. As **Memórias** são o que os Bots recordam. As **Instruções** são regras que devem seguir. A memória ajuda os Bots a lembrar decisões e preferências entre trabalhos, mas passa a fazer parte do contexto enviado ao modelo — reveja o que fica guardado.
 
 ## Âmbitos
 
 | Separador | O que guarda |
 | :--- | :--- |
-| **Pessoal** | Factos sobre si dentro da equipa selecionada. Uma nova equipa começa com um conjunto separado. |
-| **Partilhado da equipa** | Factos partilhados e **Playbooks** da equipa. A IA deve confirmar se estão atualizados antes de os usar. |
+| **Pessoal → Memórias** | Factos sobre si dentro da equipa selecionada. Uma nova equipa começa com um conjunto separado. |
+| **Pessoal → Instruções pessoais** | As suas regras para os seus Bots e trabalhos nesta equipa. Se usar **Sync my setup**, o texto do seu `CLAUDE.md` também aparece aqui. |
+| **Pessoal → Preferências** | Pausa, fontes bloqueadas, trabalhos temporários, revisões periódicas e estado da memória. |
+| **Equipa → Memórias** | Factos partilhados e **Playbooks** da equipa. A IA deve confirmar se um registo está atualizado antes de o usar. |
+| **Equipa → Instruções da equipa** | Regras para todos. Os membros leem-nas; só os administradores e editores as alteram. |
 | **Cadernos** | Notas de **Bot** (o Bot e o seu dono; privadas ao dono) e notas internas de **canal** (decisões, resumos, prazos, responsáveis e pendentes). |
 | **Revisões** | Sugestões da revisão periódica de memórias pessoais (desligada por padrão). |
 | **Métodos** | Playbooks e procedimentos que podem tornar-se uma Skill pessoal após confirmação. |
-| **Preferências** | Pausa, fontes bloqueadas, trabalhos temporários e a própria revisão periódica. |
+| **Projetos** | Memórias de projeto, sincronizadas entre dispositivos. Escolha que texto vai para o servidor e quem o pode ler. |
+
+Em **Pessoal → Memórias** e **Equipa → Memórias**, mude de **Ativo** para **Eliminadas** para encontrar e repor o que foi removido.
+
+## Ensinar algo a um Bot
+
+Diga na conversa o que ele deve recordar, por exemplo: "Lembra-te de que prefiro relatórios curtos". Os Bots também guardam factos úteis enquanto trabalham consigo. Veja o resultado em **Pessoal → Memórias**.
 
 ## Recordação automática em trabalhos privados
 
@@ -30,11 +39,46 @@ Corrigir ou remover um registo desativa a utilização automática; para voltar 
 ## Corrigir, pausar e esquecer
 
 - Abra um facto para ver a origem, histórico e validade. Quando o **corrige**, o servidor guarda versões anteriores e desativa a recordação automática desse facto.
+- Marque um facto como **Útil** para confirmar que continua válido.
 - Marque um facto como **incorreto** para o retirar da pesquisa; uma **validade** expirada tem o mesmo efeito.
 - Em **Preferências**, **Pausar memória pessoal** interrompe a memória nessa equipa, e **trabalhos temporários** impedem um trabalho específico de usar memória.
-- **Bloquear uma fonte** retira da pesquisa factos e Playbooks dessa origem. O bloqueio é individual.
-- **Esquecer** remove um item de forma reversível; num caderno vai para **Esquecidas**. **Apagar definitivamente** remove o texto, revisões e referências derivadas.
+- **Bloquear origem**, também em **Preferências**, retire da pesquisa factos e Playbooks de qualquer caso dessa origem. O bloqueio é individual. O limite é de **100 fontes bloqueadas** e **100 trabalhos temporários**.
+- **Remover** retira uma memória de forma reversível. **Esquecer para sempre** apaga a memória e o histórico e impede que o mesmo conteúdo volte sozinho.
+- Num caderno, **Esquecer** envia a entrada para **Esquecidos**. **Apagar para sempre** remove o texto, as revisões e as referências derivadas.
 - Informações já partilhadas com outras pessoas têm de ser corrigidas ou removidas no âmbito partilhado.
+
+Uma correção pode ter até **2000 caracteres**. O motivo de uma remoção é opcional, até **300**.
+
+## Verificar memórias antigas
+
+**Onde funciona:** Área de trabalho, com um servidor atualizado.
+
+Nenhuma memória é apagada só por ser antiga. Mas, passado algum tempo sem confirmação, mostra **Verificar**, para que o utilizador e os Bots a confirmem antes de confiarem nela:
+
+- **Factos:** 90 dias.
+- **Ficheiros:** 30 dias.
+- **Episódios:** 14 dias.
+- **Nunca pedem verificação:** preferências, regras e memórias incluídas no seu perfil.
+
+A barra em **Validade** esvazia-se à medida que a data se aproxima. Mostra apenas o tempo, não se a memória é verdadeira.
+
+Para verificar várias de uma vez:
+
+1. Em **Pessoal → Memórias**, escolha o filtro **Need a check** ou **Due in 15 days**.
+2. Marque até **50** memórias.
+3. Escolha **Ainda é válida**, **Definir validade** ou **Remover**.
+
+As memórias da equipa não têm estes filtros.
+
+## Porque é que uma memória apareceu
+
+**Onde funciona:** Área de trabalho. O iPhone, o Android e a CLI ainda não mostram o motivo.
+
+Por baixo de uma resposta, abra **Looked up N memories** para ver o que o Bot pesquisou. Cada uma pode mostrar o motivo: **palavras iguais**, **mesmo sentido**, **as duas**, **fixada no seu perfil** ou **marcou-a como útil**. Clique numa memória para abrir os detalhes.
+
+## Estado da memória
+
+Em **Pessoal → Preferências**, o **Estado da memória** mostra se a **Pesquisa por sentido** está a funcionar. Com ela, os Bots encontram uma memória mesmo quando usa palavras diferentes. Se disser **A preparar**, **Indisponível agora** ou **Desligada neste servidor**, só encontram memórias com palavras coincidentes. Nada se perde. Quem a ativa é quem gere o servidor.
 
 ## Cadernos de canal
 
@@ -48,13 +92,14 @@ Os cadernos de canal guardam decisões, resumos, prazos, responsáveis e pendent
 
 - A **revisão periódica** começa desligada. Quando ativa, o servidor procura duplicados, factos expirados ou sem uso, divergências e correções repetidas em trabalhos privados e mostra as evidências em **Revisões**. Só você aplica uma correção, remove um item ou propõe um método.
 - Em **Métodos**, um Playbook ativo ou procedimento recorrente pode tornar-se uma Skill pessoal. Copie os passos e use o procedimento em três trabalhos privados distintos, validando o resultado; o servidor exige confirmação manual em cada uma antes de aprovar o uso privado.
-- Num trabalho privado ou na conversa privada com o seu próprio Bot, ele pode perguntar **Guardar esta forma de trabalhar?** acima da caixa de mensagem na aplicação para computador. **Lembrar** só cria um candidato em **Métodos**, que ainda precisa das três confirmações e da sua aprovação; **Não** descarta-o.
+- Num trabalho privado ou na conversa privada com o seu próprio Bot, o Bot pode perguntar **Guardar esta forma de trabalhar?** acima da caixa de mensagem na Área de trabalho. **Lembrar** só cria um candidato em **Métodos**, que ainda precisa das três confirmações e da sua aprovação; **Não** descarta-o. Uma sugestão sem resposta expira em 14 dias. Para retirar um método que guardou, use **Remover** em **Métodos**.
 - Uma Skill pessoal de método guarda apenas uma referência para a versão atual; texto privado não entra no pacote.
 
 ## Privacidade
 
 - A memória pessoal aplica-se apenas aos seus trabalhos privados abertos na aplicação. Canais, tarefas partilhadas, webhooks, automações e origens externas têm regras próprias e não a recebem.
 - Uma automação pessoal ativa do dono pode consultar memória da equipa, sem acesso à memória pessoal e sem gravar aprendizagens.
+- **Bot reservado:** o que ele guarda fica com ele. Nenhum outro Bot encontra essa memória.
 - Uma memória nunca aprova despesas, publicações ou ações externas.
 - Esquecer aplica-se a novas pesquisas; conversas, documentos, texto já enviado ao modelo e cópias de segurança anteriores têm o seu próprio ciclo de vida.
 

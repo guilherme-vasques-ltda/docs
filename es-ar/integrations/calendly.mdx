@@ -1,0 +1,89 @@
+---
+title: "Calendly"
+sidebarTitle: "Calendly"
+description: "Conectá tu Calendly con una clave personal, mirá tus reuniones en Mexerica y elegí qué puede hacer cada Bot."
+---
+
+Mexerica se conecta directo a **tu** Calendly. Ves tus reuniones, recibís un aviso cuando alguien reserva, cancela o reprograma, y elegís, Bot por Bot, quién puede usar la cuenta y para qué.
+
+<Info>
+  Calendly está en **Conectores → Calendarios → Calendly**. Viene activado; el administrador del servidor puede desactivarlo.
+</Info>
+
+## Cómo conseguir tu clave de Calendly
+
+La conexión usa una **clave personal**: un código que Calendly crea para vos (Calendly lo llama *personal access token*). Lo creás una vez y lo pegás en Mexerica.
+
+<Steps>
+  <Step title="Abrí la página de claves de Calendly">
+    En Mexerica, hacé clic en **Abrir Calendly** en la página de Calendly. O entrá a Calendly y andá a **Integrations › API and webhooks**.
+  </Step>
+  <Step title="Creá una clave nueva">
+    En **Personal access tokens**, generá una clave nueva y ponele un nombre que reconozcas, como "Mexerica".
+  </Step>
+  <Step title="Marcá los permisos">
+    Marcá los permisos que lista la página de Mexerica:
+
+    | Qué hace Mexerica | Nombre en Calendly |
+    | --- | --- |
+    | Ver tu cuenta | `users:read` |
+    | Ver tus tipos de evento y horarios libres | `event_types:read` |
+    | Ver tus reuniones | `scheduled_events:read` |
+    | Reservar y cancelar reuniones | `scheduled_events:write` |
+    | Crear enlaces de un solo uso | `scheduling_links:write` |
+    | Avisarte cuando alguien reserva o cancela | `webhooks:write` |
+
+    Si falta alguno, Mexerica igual se conecta. La tarjeta de la cuenta dice qué no puede hacer sin él y muestra **Abrir Calendly**: creá una clave nueva con todo marcado y hacé clic en **Pegar una clave nueva**.
+  </Step>
+  <Step title="Copiá la clave">
+    Calendly muestra la clave **una sola vez**. Copiala enseguida.
+  </Step>
+  <Step title="Pegala en Mexerica">
+    Volvé a Mexerica, pegá la clave y hacé clic en **Conectar**. Mexerica verifica la clave con Calendly antes de que aparezca la cuenta.
+  </Step>
+</Steps>
+
+<Warning>
+  Tratá la clave como una contraseña: no la mandes en un mensaje ni la pegues en ningún otro lado. Mexerica la guarda cifrada en el servidor y no la vuelve a mostrar; la pantalla muestra solo sus últimos 4 caracteres. Los Bots nunca la reciben.
+</Warning>
+
+## Cuentas y Bots
+
+- Podés conectar hasta **10 cuentas de Calendly**, cada una con el nombre que elijas ("Calendly", "Calendly 2").
+- Toda cuenta empieza **sin ningún Bot permitido**. Cada Bot muestra **Puede usar** o **No puede usar**. Cuando permitís un Bot, elegís:
+  - **Lectura**: solo consulta (ve tus reuniones, invitados y horarios libres).
+  - **Personalizado**: marcás las acciones. **Crear** reserva reuniones y genera enlaces de un solo uso; **Editar** mueve reuniones y marca quién no apareció; **Eliminar** cancela reuniones.
+  - **Todo**: permite todas las acciones, incluidas las nuevas.
+
+  **Personalizado** y **Todo** siempre piden confirmación.
+- Un Bot permitido usa Calendly cuando se lo pedís en tu propio chat con él, o en un Trabajo que dependa de él, solo con lo que marcaste. No lo usa en grupos, canales ni automatizaciones del Bot.
+- Si la clave es de un administrador de una organización de Calendly, Mexerica igual usa solo **tu** calendario.
+
+## Qué hace el Bot en tu Calendly
+
+- **Reservar** (con Crear): el Bot reserva una reunión en un horario libre de uno de tus tipos de evento, para el invitado que nombres. Calendly le manda la invitación al invitado, y el Bot te cuenta qué reservó, con quién y cuándo.
+- **Reprogramar** (con Editar): cuando ya elegiste el horario nuevo, el Bot lo reserva y después cancela el viejo. El invitado recibe un correo de cancelación y una invitación nueva. Para que el invitado elija el horario, pedile al Bot que le mande su enlace de reprogramación.
+- **Marcar una ausencia** (con Editar): el Bot marca, o desmarca, a un invitado que no apareció.
+- **Cancelar** (con Eliminar): el Bot cancela la reunión para todos los invitados, con el motivo que le des. Calendly les manda un correo, y no se puede deshacer.
+- **Compartir**: el Bot manda tu enlace de reservas, un enlace de un solo uso o uno de reprogramación en el chat o donde se lo pidas.
+
+<Note>
+  En el plan gratis de Calendly, el Bot puede reservar hasta **5 reuniones por día** por cuenta. Pasado el límite, no se reserva nada y el Bot ofrece un enlace de un solo uso.
+</Note>
+
+## Avisos de reservas
+
+Cuando alguien reserva, cancela o reprograma en tu Calendly, tu teléfono y tu computadora reciben un aviso con el nombre del invitado, la reunión y su horario. Una reprogramación es un solo aviso con el horario viejo y el nuevo.
+
+- Cada cuenta tiene tres interruptores, todos activados al principio: **Reservas nuevas**, **Cancelaciones** y **Reuniones reprogramadas**.
+- Las cancelaciones que hacés vos no te avisan.
+- Los avisos necesitan el permiso "Avisarte cuando alguien reserva o cancela" y un servidor al que Calendly pueda llegar. Si algo lo impide, la tarjeta de la cuenta dice por qué.
+
+## Reemplazar o borrar la clave
+
+- Si Calendly deja de aceptar la clave, la tarjeta muestra **Pegar una clave nueva**. Creá otra en Calendly y pegala en el mismo lugar: la cuenta sigue siendo la misma.
+- **Desconectar** borra la clave en Mexerica enseguida. La clave sigue existiendo en Calendly hasta que la borres ahí, en **Integrations › API and webhooks**.
+
+## Otras formas de usar Calendly
+
+Calendly también está en **Mexerica Plugins**. Solo la conexión de esta página muestra tus reuniones en Mexerica y te deja elegir qué puede hacer cada Bot.

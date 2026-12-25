@@ -29,10 +29,34 @@ Se la cartella del progetto contiene almeno due repository Git, **Cartelle da in
 Per ogni cartella vedi un’etichetta con il nome e un riepilogo delle modifiche. Fai clic su un’etichetta per aprire **Gestisci copia isolata**. Puoi vedere il ramo e lo stato di ogni cartella e usare i relativi comandi:
 
 - **Apri cartella** apre quella cartella. **Aggiorna dal progetto principale** recupera le ultime modifiche. **Aggiungi al progetto principale** aggiunge le modifiche di quella cartella al progetto principale.
-- **Invia per revisione** appare se la cartella contiene modifiche e il **Pulsante salva e invia** è attivo. L’app salva le modifiche sul tuo computer, invia il ramo a GitHub e apre o riutilizza una pull request. Se c’è già una revisione aperta, il pulsante mostra **Invia modifiche**. Puoi scegliere **Annulla** tra un passaggio e l’altro. Quello che hai già salvato rimane sul tuo computer.
+- **Apri terminale** apre la copia nel terminale, quando ha un solo repository. **Aggiorna** ricontrolla lo stato.
+- **Invia per revisione** appare se la cartella contiene modifiche e il **Pulsante salva e invia** è attivo. L’app salva le modifiche sul tuo computer, invia il ramo a GitHub e apre o riutilizza una pull request. Se c’è già una revisione aperta, il pulsante mostra **Invia modifiche**. Puoi scegliere **Annulla** tra un passaggio e l’altro. Quello che hai già salvato rimane sul tuo computer. L’app rifiuta di salvare file che sembrano segreti, come file `.env` e chiavi, e li elenca perché tu possa aggiungerli a `.gitignore`.
 - Quando un aggiornamento è in pausa, usa **Continua aggiornamento** o **Annulla aggiornamento**. Se ci sono conflitti e l’opzione è attiva, puoi anche scegliere **Chiedi al Bot di correggere**.
 
 **Completa copia isolata** e **Scarta copia isolata** valgono per tutta la copia, non per le singole cartelle. Di norma, **Completa copia isolata** non è disponibile finché non aggiungi al progetto principale le modifiche di tutte le cartelle.
+
+- **Scarta copia isolata** butta via la copia e i suoi file.
+- **Scollega dalla conversazione** mantiene la copia, ma non più collegata a questa conversazione.
+- **Elimina il ramo finito** rimuove il ramo che resta dopo aver finito.
+
+Quando non puoi usare un pulsante, una frase sotto spiega perché.
+
+## Vedere cosa ha cambiato il Bot
+
+In una copia con un solo repository, apri **Gestisci copia isolata** e scegli **Cosa ha cambiato il Bot**. Il pannello mostra i file cambiati rispetto al ramo da cui è partita la copia.
+
+- Scegli **Impilato** o **Affiancato**. Puoi anche **Ignora spazi** e usare **Colori per daltonici**.
+- Fai clic su una riga per scrivere un commento. Tieni premuto Shift e fai clic su un’altra riga dello stesso lato per segnare un intervallo. **Aggiungi commento** mette le righe e la tua nota nella casella del messaggio e il Bot le riceve quando invii.
+- I file molto grandi, binari o generati compaiono senza contenuto, con il motivo.
+- **Last round** non è ancora disponibile.
+
+Per commentare, apri il pannello da una conversazione. Puoi disattivare il pannello in **Impostazioni → Aspetto**.
+
+## Vedere tutte le copie di questo computer
+
+In **Impostazioni → Questo computer**, l’elenco **Copie isolate** mostra progetto, ramo, cartella e modifiche di ogni copia. **In uso** significa che un Bot ci sta lavorando.
+
+Usa **Apri conversazione** o **Apri cartella** per andare alla copia. L’elenco non elimina né completa niente, e le copie finite non sono elencate. La dimensione si misura solo su Linux; Mac e Windows mostrano **Dimensione non disponibile**.
 
 ## Risolvi i conflitti
 
@@ -40,7 +64,9 @@ Se gli stessi file sono cambiati nella copia e nel progetto principale, l’aggi
 
 ## Modifica le impostazioni
 
-Vai su **Impostazioni** → **Aspetto** → **Copie isolate**. Entrambe le opzioni sono attive per impostazione predefinita:
+Per nascondere **Invia per revisione**, disattiva **Pulsante salva e invia** in **Gestisci copia isolata**.
+
+Per le altre opzioni, vai su **Impostazioni** → **Aspetto** → **Copie isolate**. Entrambe le opzioni sono attive per impostazione predefinita:
 
 - **Mostra il pulsante per chiedere al Bot di correggere i conflitti nelle copie isolate.**
 - **Permette a una nuova copia isolata di includere più repository quando la cartella del progetto ne ha più di uno.**

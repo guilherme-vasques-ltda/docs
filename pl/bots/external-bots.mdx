@@ -1,0 +1,102 @@
+---
+title: "Boty zewnętrzne"
+sidebarTitle: "Boty zewnętrzne"
+description: "Rozmawiaj z Grok Bot, Muse, Dots, swoimi Kapitanami Capy i Devinem w prywatnym czacie w Mexerica, podczas gdy działają w swoich usługach."
+---
+
+**Zewnętrzny Bot** działa nadal w swojej usłudze, na Twoim koncie tam. Mexerica tylko przenosi rozmowę: piszesz w prywatnym czacie w Mexerica, a odpowiedź wraca do tego samego czatu. Tylko tekst.
+
+Zacznij od **Boty → +**. Każda opcja pojawia się tylko, gdy Twój serwer Mexerica ją oferuje.
+
+<Note>
+Czaty zewnętrzne (Grok, Muse, Dots, Capy i Devin) liczą się razem: do 12 na osobę. Każdy odnawia się sam, dopóki jest używany, i kończy się po 30 dniach bez użycia.
+</Note>
+
+**Gdzie działa:** podłączasz w wersji na komputer.
+
+## Grok Bot
+
+Grok Bot wymaga płatnego planu Grok (darmowy okres próbny też działa).
+
+<Steps>
+  <Step title="Otwórz połączenie">
+    Kliknij **Boty → + → Podłącz zewnętrzne Bot**. Na stronie **Połączenie z Grok** otwiera się prywatny czat „Grok” (potem „Grok 2”…).
+  </Step>
+  <Step title="Dodaj konektor w Grok">
+    Otwórz Grok (**Otwórz Grok tutaj** lub **Otwórz w przeglądarce**), przejdź do **Connect apps → Add a custom connector**, nazwij go „Mexerica”, wybierz **Remote HTTPS** i wklej adres (**Skopiuj adres**). W **Headers** wpisz `Authorization` i wklej wartość (**Skopiuj wartość**). Wartość widać tylko zaraz po połączeniu.
+  </Step>
+  <Step title="Pozwól Mexerica budzić Grok (domyślnie włączone)">
+    Kliknij **Kopiuj wiadomość dla Grok** i wklej ją w czacie z Grok. Mówi ona Grok, co wolno mu robić (czytać Twoje wiadomości z Mexerica i na nie odpowiadać; wszystko inne wymaga Twojego OK), i prosi o utworzenie rutyny „Mexerica” z wyzwalaczem webhook. Wklej adres i klucz webhooka rutyny z sekcji **Webhook** i kliknij **Zapisz rutynę**.
+  </Step>
+</Steps>
+
+Od tej pory, gdy napiszesz, Mexerica powiadamia rutynę. Powiadomienie nie zawiera treści wiadomości: Grok pobiera ją przez konektor i odpowiada w czacie. Klucz jest przechowywany zaszyfrowany, nigdy nie wraca do aplikacji i jest usuwany po rozłączeniu. Przyjmowane są tylko adresy z własnej witryny Grok.
+
+- **Powiadamiaj Grok, gdy piszę** wyłącza powiadomienie. **Testuj teraz** wysyła jedno. **Zmień rutynę** wkleja nowy adres i klucz.
+- Jeśli Grok nie przychodzi, Mexerica powiadamia jeszcze kilka razy w ciągu pół godziny od wiadomości (najwyżej 20 powiadomień na godzinę na połączenie). **Grok odmówił czy nie odpowiada?** pokazuje, co sprawdzić.
+- Bez rutyny Grok odpowiada tylko, gdy poprosisz go tam: „sprawdź moje wiadomości w Mexerica”.
+- Każda wiadomość czeka na Grok do 30 minut, a jednocześnie może czekać do 40 wiadomości.
+
+## Muse
+
+Muse nie da się powiadomić, więc sam zagląda co 15 minut. Odpowiedzi trochę trwają.
+
+<Steps>
+  <Step title="Otwórz połączenie">
+    Kliknij **Boty → + → Połącz Muse**. Na stronie **Connection with Muse** otwiera się prywatny czat „Muse” (potem „Muse 2”…).
+  </Step>
+  <Step title="Dodaj konektor w Muse">
+    W Muse dodaj konektor „Mexerica” z adresem (**Skopiuj adres**). W **Headers** dodaj `Authorization` z wartością (**Skopiuj wartość**, widoczna tylko zaraz po połączeniu).
+  </Step>
+  <Step title="Poproś Muse, żeby zaglądał">
+    Kliknij **Kopiuj wiadomość dla Muse** i wklej ją w czacie z Muse. Prosi ona Muse, by zaglądał co 15 minut, pobierał Twoje wiadomości i odpowiadał w czacie.
+  </Step>
+</Steps>
+
+Status pokazuje, jak często Muse zagląda i kiedy był ostatnio, na przykład że zajrzał 5 minut temu.
+
+Na nowszych serwerach Muse używa tylko **prywatnego adresu**, bez nagłówka. Działa jak hasło: wklej go wyłącznie w Muse. Jeśli wycieknie, kliknij **Utwórz nowy adres**; stary przestaje działać od razu.
+
+## Dots (ChatGPT)
+
+Dots działa w ChatGPT i zagląda o ustalonych porach: domyślnie co godzinę od 9:00 do 17:00 (czas brazylijski), codziennie. Wiadomość poza tymi godzinami dostaje odpowiedź przy następnym zajrzeniu.
+
+Aby połączyć, kliknij **Boty → + → Połącz Dots (ChatGPT)** i wykonaj kroki na stronie **Connection with Dots**. Zrób to na komputerze: aplikacja ChatGPT na telefon nie pozwala dodawać pluginów. Pełne kroki są w [Kanałach](/pl/integrations/channels).
+
+- **Zmiana godzin:** na stronie połączenia ustaw **Godziny zaglądania** i kliknij **Zapisz godziny**. Potem skopiuj wiadomość ponownie i wklej ją Dots.
+- **Jeśli nie zagląda:** status mówi na przykład, że Dots nie zajrzał o 14:00. W ChatGPT poproś go, żeby teraz sprawdził Mexerica.
+- **Adres prywatny:** działa jak hasło. Wklejaj go tylko w ChatGPT i użyj **Utwórz nowy adres**, jeśli ktoś go zobaczył.
+
+## Kapitanowie Capy i Devin
+
+Rozmawiaj ze swoimi Kapitanami Capy albo z Devinem. Mexerica wysyła to, co piszesz, przez ich oficjalne API z Twoim kluczem i przynosi odpowiedzi.
+
+<Steps>
+  <Step title="Wklej klucz">
+    Kliknij **Boty → + → Porozmawiaj z Kapitanem Capy** (albo **Porozmawiaj z Devinem**). Za pierwszym razem wklej klucz. W Capy jest w **Settings › API**. W Devinie w **Settings › API keys**, razem z Twoją organizacją (zaczyna się od `org-`). **Testuj i zapisuj** sprawdza klucz przed zapisaniem.
+  </Step>
+  <Step title="Wybierz, z kim rozmawiać">
+    Capy wyświetla Twoich Kapitanów (zarchiwizowani są pomijani). **Rozpocznij czat** otwiera prywatny czat o nazwie Kapitana. Jeśli czat z nim już istnieje, **Otwórz czat** prowadzi do niego. Każdy czat z Devinem to nowa sesja Devina.
+  </Step>
+</Steps>
+
+- Wszystkie czaty Kapitanów są razem pod jednym wierszem **Capy** na liście.
+- Przenoszone jest tylko to, co przyszło po Twojej pierwszej wiadomości w tym czacie: wcześniejsza historia Kapitana zostaje w Capy, choćby była bardzo długa. Długie odpowiedzi są ucinane po 8000 znaków.
+- Klucz jest przechowywany zaszyfrowany na serwerze Mexerica, nigdy nie wraca do aplikacji ani do Botów i jest usuwany po rozłączeniu.
+
+### Kapitanowie Capy na pasku bocznym
+
+Na zgodnych serwerach pasek boczny ma grupę **Kapitanowie Capy**. Kliknij **Zarządzaj**, połącz swój klucz i wybierz do 10 Kapitanów.
+
+- **Otwierasz oryginalną rozmowę Capy:** czytasz wcześniejsze wiadomości i wysyłasz do 4000 znaków. Wszyscy z dostępem do niej w Capy też czytają to, co wysyłasz.
+- **W kolejce** oznacza, że Capy przyjęło wiadomość. To jeszcze nie odpowiedź.
+- **Zlecenia:** rozwiń Kapitana, aby zobaczyć jego aktywne zlecenia i ich podagentów.
+- Wybór obowiązuje do zamknięcia aplikacji lub zmiany połączenia. Użycie może zużywać kredyty z Twojego konta Capy.
+
+## Status i rozłączanie
+
+Status u góry każdego czatu mówi, w jakim stanie jest połączenie. Kliknij go, aby znów otworzyć stronę połączenia.
+
+- **Rozłącz** na stronie czatu zatrzymuje ten czat. Dla Grok i Muse usuń też konektor (i rutynę Grok) w ich usłudze. Dla Dots usuń plugin w ChatGPT.
+- **Co dowodzi status:** przyjęte powiadomienie mówi tylko, że Grok je dostał. Pobrana wiadomość oznacza, że Bot odebrał tekst. Dopiero zapisana odpowiedź potwierdza, że dotarła.
+- Rozłączenie Capy (lub Devina) w oknie **+** usuwa Twój klucz i zatrzymuje wszystkie te czaty. Rozmowy zostają w Capy lub Devinie. Usuń klucz także tam, jeśli już go nie używasz.
