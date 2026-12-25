@@ -8,7 +8,7 @@ Berga może od czasu do czasu przeglądać Twoje zlecenia i mówić Ci, co wymag
 
 ## Tryb reżyserski
 
-**Gdzie działa:** ustawiasz go w wersji na komputer. Działa na serwerze, więc pracuje także przy zamkniętej aplikacji. Domyślnie jest włączony jako **Po prostu mi powiedz**, a administrator serwera może go wyłączyć.
+**Gdzie działa:** ustawiasz go w wersji na komputer. Serwer planuje kontrole. Domyślnie jest włączony jako **Po prostu mi powiedz**, a administrator serwera może go wyłączyć.
 
 Reżyser patrzy na zlecenia, które stoją od co najmniej 3 minut i najwyżej 7 dni. Jeśli od ostatniego razu nic się nie zmieniło, nie wywołuje AI i nic nie kosztuje. Nigdy niczego nie archiwizuje, nie zatrzymuje, nie usuwa, nie zaczyna ani nie zatwierdza.
 
@@ -18,14 +18,20 @@ Reżyser patrzy na zlecenia, które stoją od co najmniej 3 minut i najwyżej 7 
 2. W sekcji zablokowanych zleceń kliknij **Tryb reżyserski**. Przycisk jest też w szczegółach Berga.
 3. Włącz lub wyłącz przełącznikiem.
 4. Wybierz, co ma robić i jak często sprawdzać: od 5 minut do 1 dnia (domyślnie 1 godzina).
-5. W polu modelu wybierz AI. Domyślnie jest **Taki sam jak Berga**.
+5. Jeśli masz własny serwer, wybierz **model główny** i opcjonalnie **model decyzyjny**. Jeśli nic nie wybierzesz, Dyrektor użyje domyślnego modelu zespołu. Jeśli ten jest niedostępny, użyje modelu Berga, o ile jest zgodny.
 6. Aby sprawdzić od razu, kliknij **Sprawdź teraz**.
 
 <Note>
   Aby korzystać z **Zajmij się tym, jeśli to możliwe**, włącz zaplanowane kontrole i ograniczone odpowiedzi automatyczne. Dyrektor może ponowić przerwany odczyt lub wznowić zlecony krok po zaakceptowaniu bez zmian dwóch kolejnych sugestii w tym samym projekcie lub czacie. Edycja lub odrzucenie przerywa serię. Dyrektor nie zatwierdza kart.
 
-  Opcjonalny model decyzyjny (Gemini Decision 2 lub Jev 1.16) otrzymuje do sprawdzenia Twoją prośbę i ostatnie pytanie Bota. Mogą obowiązywać opłaty. W razie wątpliwości Dyrektor czeka.
+  Jeśli wybierzesz model decyzyjny, dostawca otrzyma Twoją prośbę i ostatnie pytanie Bota. Mogą obowiązywać opłaty. Bez jednoznacznej zgody Dyrektor nie wznowi pracy automatycznie.
 </Note>
+
+W **Mexerica Cloud** widzisz tylko **Mexerica AI** z ikoną kłódki. Mexerica zarządza oboma modelami.
+
+**Własny serwer.** Skorzystaj z istniejących połączeń AI i połączenia z modelem decyzyjnym w [Skyberga](/pl/apps/skyberga). W Dyrektorze nie trzeba podawać kolejnego klucza. Polecamy **DeepSeek V4.1 Flash 1214** jako model główny i **Gemini Decision 2** do dodatkowej kontroli.
+
+Możesz użyć Gemini Decision 2 bezpośrednio przez Google lub Jev 1.16 przez TypeSafe. Oba modele działają też przez OpenRouter lub Vercel AI Gateway. Komputer z tym połączeniem musi być włączony i mieć dostęp do internetu.
 
 ### Ustawienia zaawansowane
 
@@ -34,7 +40,7 @@ Otwórz **Ustawienia zaawansowane**, aby zmienić:
 - **Gdzie to może działać:** wszystkie zlecenia, tylko przypięte rozmowy albo tylko niektóre projekty.
 - **Ile razy dziennie może myśleć:** od 1 do 48 (domyślnie 12).
 - **Powiadomienia dziennie:** od zera do 10 (domyślnie 3).
-- **Modele:** do 3 zapasowych. Gdy model dojdzie do limitu, przechodzi do następnego.
+- **Modele** na własnym serwerze. Dodaj do 3 modeli zapasowych. Gdy jeden z nich osiągnie limit, Dyrektor przejdzie do następnego.
 - **Zatrzymaj się przed limitem planu:** przy **Auto** zatrzymuje się przy 80% zużycia w planie darmowym i 90% w płatnych.
 - **Podsumuj pamięć, gdy się zapełni:** od 30% do 95% (domyślnie 50%).
 - **Co powinien zrobić** (do 4000 znaków) i **O co pytać za każdym razem** (do 500). **Powrót do ustawień domyślnych** przywraca pierwotny tekst.

@@ -8,7 +8,7 @@ Berga kann von Zeit zu Zeit deine Aufträge ansehen und dir sagen, was dich brau
 
 ## Regisseurmodus
 
-**Wo es funktioniert:** Du richtest es am Desktop ein. Es läuft auf dem Server und arbeitet auch bei geschlossener App weiter. Standardmäßig ist es als **Sag es mir einfach** aktiv, und die Serveradministration kann es abschalten.
+**Wo es funktioniert:** Du richtest es am Desktop ein. Der Server plant die Prüfungen. Standardmäßig ist es als **Sag es mir einfach** aktiv, und die Serveradministration kann es abschalten.
 
 Der Regisseur betrachtet Aufträge, die seit mindestens 3 Minuten und höchstens 7 Tagen ruhen. Hat sich seit dem letzten Mal nichts geändert, ruft er die KI nicht auf und kostet nichts. Er archiviert, stoppt, löscht, startet und genehmigt nie etwas.
 
@@ -18,14 +18,20 @@ Der Regisseur betrachtet Aufträge, die seit mindestens 3 Minuten und höchstens
 2. Klicke unter **Blockierte Aufträge** auf **Regisseurmodus**. Die Schaltfläche ist auch in den Details von Berga.
 3. Schalte ihn mit dem Schalter ein oder aus.
 4. Wähle, was er tun soll und wie oft er prüfen soll: von 5 Minuten bis 1 Tag (Standard 1 Stunde).
-5. Wähle unter **Modell** die KI. Voreingestellt ist **Identisch mit Berga**.
+5. Wenn du deinen eigenen Server betreibst, wähle ein **Hauptmodell** und bei Bedarf ein **Entscheidungsmodell**. Ohne Auswahl nutzt der Direktor das Standardmodell deines Teams. Ist es nicht verfügbar, nutzt er das Modell von Berga, sofern es kompatibel ist.
 6. Um sofort zu prüfen, klicke auf **Jetzt prüfen**.
 
 <Note>
   Aktiviere für **Behandle es, wenn möglich** geplante Prüfungen und begrenzte automatische Antworten. Der Direktor kann einen abgebrochenen Lesevorgang wiederholen oder einen angeforderten Schritt nach zwei unverändert angenommenen Vorschlägen im selben Projekt oder Chat fortsetzen. Ändern oder Ablehnen unterbricht die Folge. Er genehmigt keine Karten.
 
-  Ein optionales Entscheidungsmodell (Gemini Decision 2 oder Jev 1.16) erhält deine Anfrage und die letzte Frage des Bots zur Prüfung. Es können Kosten anfallen. Bei Unsicherheit wartet der Direktor.
+  Wenn du ein Entscheidungsmodell wählst, erhält der Anbieter deine Anfrage und die letzte Frage des Bots. Dabei können Kosten entstehen. Ohne eindeutige Zustimmung setzt der Direktor die Arbeit nicht automatisch fort.
 </Note>
+
+In der **Mexerica Cloud** siehst du nur **Mexerica AI** mit einem Schloss. Mexerica verwaltet beide Modelle.
+
+**Eigener Server.** Nutze deine vorhandenen KI-Verbindungen und die Verbindung zum Entscheidungsmodell aus [Skyberga](/de/apps/skyberga). Im Direktor brauchst du keinen weiteren Schlüssel. Wir empfehlen **DeepSeek V4.1 Flash 1214** als Hauptmodell und **Gemini Decision 2** für die zweite Prüfung.
+
+Du kannst Gemini Decision 2 direkt über Google oder Jev 1.16 über TypeSafe nutzen. Beide funktionieren auch über OpenRouter oder Vercel AI Gateway. Lass den Computer mit der Verbindung eingeschaltet und online.
 
 ### Erweiterte Einstellungen
 
@@ -34,7 +40,7 @@ Der Regisseur betrachtet Aufträge, die seit mindestens 3 Minuten und höchstens
 - **Wo es funktionieren kann:** alle Aufträge, nur angeheftete Gespräche oder nur einige Projekte.
 - **Mal pro Tag kann es denken:** 1 bis 48 (Standard 12).
 - **Mitteilungen pro Tag:** keine bis 10 (Standard 3).
-- **Modelle:** bis zu 3 Reserven. Erreicht ein Modell sein Limit, geht es zum nächsten über.
+- **Modelle** auf deinem eigenen Server. Füge bis zu 3 Ersatzmodelle hinzu. Erreicht ein Modell sein Limit, wechselt der Direktor zum nächsten.
 - **Stoppe vor dem Planlimit:** bei **Automatisch** stoppt es im kostenlosen Tarif bei 80 % Nutzung und in bezahlten Tarifen bei 90 %.
 - **Fasse den Speicher zusammen, wenn er voll ist:** 30 % bis 95 % (Standard 50 %).
 - **Was es tun soll** (bis zu 4.000 Zeichen) und **Was du jedes Mal fragen sollten** (bis zu 500). **Zurück zur Standardeinstellung** holt den ursprünglichen Text zurück.

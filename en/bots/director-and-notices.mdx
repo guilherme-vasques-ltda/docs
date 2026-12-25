@@ -8,7 +8,7 @@ Berga can look at your jobs from time to time and tell you what needs you. This 
 
 ## Director mode
 
-**Where it works:** you set it up on Desktop. It runs on the server, so it goes on with the app closed. It is on by default as **Just tell me**, and the server administrator can turn it off.
+**Where it works:** you set it up on Desktop. The server schedules the checks. It is on by default as **Just tell me**, and the server administrator can turn it off.
 
 The Director looks at jobs that have been still for at least 3 minutes and at most 7 days. If nothing changed since the last time, it does not call the AI and costs nothing. It never archives, stops, deletes, starts or approves anything.
 
@@ -18,14 +18,20 @@ The Director looks at jobs that have been still for at least 3 minutes and at mo
 2. In **Stalled jobs**, click **Director mode**. The button is also in Berga's details.
 3. Use the switch to turn it on or off.
 4. Choose what it should do and how often it should check: from 5 minutes to 1 day (default 1 hour).
-5. In **Model**, choose the AI. The default is **Same as Berga**.
+5. If you host your own server, choose a **main model** and optionally a **decision model**. If you skip this step, the Director uses your team’s default model. If it’s unavailable, the Director uses Berga’s model if compatible.
 6. To check right away, click **Check now**.
 
 <Note>
   To use **Handle it when possible**, enable scheduled checks and limited automatic replies. The Director can retry an interrupted read or resume a requested step after two consecutive suggestions accepted unchanged in the same project or conversation. Editing or dismissing a suggestion breaks that pattern. It never approves cards.
 
-  If available, an optional decision model (Gemini Decision 2 or Jev 1.16) receives your request and the Bot’s last question for a second check. Charges may apply. Uncertain decisions wait for you.
+  If you select a decision model, its provider receives your request and the Bot’s last question. Charges may apply. Without a clear positive response, the Director won’t resume the job automatically.
 </Note>
+
+On **Mexerica Cloud**, you only see **Mexerica AI** with a lock. Mexerica manages both models.
+
+**Self-hosted servers.** Reuse your existing AI connections and your decision connection in [Skyberga](/en/apps/skyberga). You don’t need another key in the Director. We recommend **DeepSeek V4.1 Flash 1214** as the main model and **Gemini Decision 2** for the second check.
+
+Use Gemini Decision 2 directly through Google or Jev 1.16 through TypeSafe. Both also work through OpenRouter or Vercel AI Gateway. Keep the computer with your connection on and online.
 
 ### Advanced settings
 
@@ -34,7 +40,7 @@ Open **Advanced settings** to change:
 - **Where it can work:** all jobs, only pinned conversations or only some projects.
 - **Times per day it can think:** 1 to 48 (default 12).
 - **Notices per day:** none to 10 (default 3).
-- **Models:** up to 3 backups. When a model reaches its limit, it moves to the next one.
+- **Models** on self-hosted servers. Add up to 3 backups. When a model reaches its limit, the Director tries the next one.
 - **Stop before the plan limit:** on **Auto**, it stops at 80% of usage on the free plan and 90% on paid plans.
 - **Summarize memory when it fills up:** 30% to 95% (default 50%).
 - **What it should do** (up to 4,000 characters) and **What to ask each time** (up to 500). **Back to default** brings the original text back.

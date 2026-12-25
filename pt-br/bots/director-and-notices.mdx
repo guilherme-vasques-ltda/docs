@@ -8,7 +8,7 @@ O Berga pode olhar os seus trabalhos de tempos em tempos e avisar o que precisa 
 
 ## Modo Diretor
 
-**Onde funciona:** você configura no Desktop. O trabalho roda no servidor, então continua com o app fechado. Vem ligado em **Só me contar**, e o administrador do servidor pode desligar.
+**Onde funciona:** você configura no Desktop. O servidor agenda as verificações. Vem ligado em **Só me contar**, e o administrador do servidor pode desligar.
 
 O Diretor olha trabalhos parados há pelo menos 3 minutos e no máximo 7 dias. Se nada mudou desde a última vez, ele não chama a IA e não gasta nada. Ele nunca arquiva, para, apaga, inicia nem aprova nada.
 
@@ -18,14 +18,20 @@ O Diretor olha trabalhos parados há pelo menos 3 minutos e no máximo 7 dias. S
 2. Em **Trabalhos parados**, clique em **Modo Diretor**. O botão também aparece nos detalhes do Berga.
 3. Use a chave para ligar ou desligar.
 4. Escolha o que ele deve fazer e de quanto em quanto tempo deve olhar: de 5 minutos a 1 dia (padrão 1 hora).
-5. Em **Modelo**, escolha a IA. O padrão é **Igual ao Berga**.
+5. Se você hospeda o servidor, escolha o **modelo principal** e, se quiser, um **modelo de decisão**. Se não escolher, o Diretor usa o modelo padrão da equipe. Se esse modelo estiver indisponível, usa o do Berga, desde que seja compatível.
 6. Para olhar na hora, clique em **Olhar agora**.
 
 <Note>
   Para usar **Resolver sozinho quando puder**, ligue as verificações agendadas e as respostas automáticas limitadas. O Diretor pode repetir uma leitura interrompida ou retomar um passo já pedido após duas sugestões seguidas aceitas sem edição no mesmo projeto ou conversa. Editar ou dispensar uma sugestão interrompe esse aprendizado. Ele nunca aprova cartões.
 
-  Se disponível, o modelo de decisão opcional (Gemini Decision 2 ou Jev 1.16) recebe seu pedido e a última pergunta do Bot para uma segunda verificação. Pode haver cobrança. Em caso de dúvida, o Diretor espera por você.
+  Se você escolher um modelo de decisão, o provedor receberá seu pedido e a última pergunta do Bot. Pode haver cobrança. Sem uma resposta clara a favor, o Diretor não retoma o trabalho sozinho.
 </Note>
+
+No **Mexerica Cloud**, aparece apenas **Mexerica AI** com um cadeado. O Mexerica gerencia os dois modelos.
+
+**Servidor próprio.** Use as conexões de IA que você já tem e a conexão de decisão do [Skyberga](/pt-br/apps/skyberga). Você não precisa cadastrar outra chave no Diretor. Recomendamos **DeepSeek V4.1 Flash 1214** como principal e **Gemini Decision 2** para a segunda verificação.
+
+Use o Gemini Decision 2 pelo Google ou o Jev 1.16 pela TypeSafe. Ambos também funcionam via OpenRouter ou Vercel AI Gateway. Mantenha ligado e online o computador onde você configurou a conexão.
 
 ### Ajustes avançados
 
@@ -34,7 +40,7 @@ Abra **Ajustes avançados** para mudar:
 - **Onde pode atuar:** todos os trabalhos, só as conversas fixadas ou só alguns projetos.
 - **Vezes por dia que ele pode pensar:** de 1 a 48 (padrão 12).
 - **Avisos por dia:** de nenhum a 10 (padrão 3).
-- **Modelos:** até 3 reservas. Quando um modelo chega ao limite, ele passa para o próximo.
+- **Modelos** em servidor próprio. Adicione até 3 reservas. Quando um modelo atinge o limite, o Diretor passa para o próximo.
 - **Parar antes do limite do plano:** no **Automático**, ele para ao chegar a 80% do uso no plano grátis e 90% nos planos pagos.
 - **Resumir a memória quando encher:** de 30% a 95% (padrão 50%).
 - **O que ele deve fazer** (até 4.000 caracteres) e **O que pedir a cada vez** (até 500). **Voltar ao padrão** devolve o texto original.

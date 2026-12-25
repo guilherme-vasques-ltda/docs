@@ -8,7 +8,7 @@ Berga può guardare i tuoi lavori ogni tanto e dirti cosa ha bisogno di te. Ques
 
 ## Modalità regista
 
-**Dove funziona:** si configura su Desktop. Gira sul server, quindi continua anche con l'app chiusa. È attiva per impostazione predefinita come **Dimmelo e basta**, e l'amministratore del server può disattivarla.
+**Dove funziona:** si configura su Desktop. Il server pianifica le verifiche. È attiva per impostazione predefinita come **Dimmelo e basta**, e l'amministratore del server può disattivarla.
 
 Il regista guarda i lavori fermi da almeno 3 minuti e al massimo 7 giorni. Se non è cambiato niente dall'ultima volta, non chiama l'IA e non costa nulla. Non archivia, ferma, elimina, avvia né approva mai niente.
 
@@ -18,14 +18,20 @@ Il regista guarda i lavori fermi da almeno 3 minuti e al massimo 7 giorni. Se no
 2. In **Stalled jobs**, fai clic su **Modalità regista**. Il pulsante è anche nei dettagli di Berga.
 3. Usa l'interruttore per attivarlo o disattivarlo.
 4. Scegli cosa deve fare e ogni quanto controllare: da 5 minuti a 1 giorno (predefinito 1 ora).
-5. In **Modello**, scegli l'IA. Il valore predefinito è **Uguale a Berga**.
+5. Se gestisci un tuo server, scegli il **modello principale** e, se vuoi, un **modello decisionale**. Se non scegli, il Direttore usa il modello predefinito del team. Se non è disponibile, usa quello di Berga, se compatibile.
 6. Per controllare subito, fai clic su **Controlla ora**.
 
 <Note>
   Per usare **Gestiscilo quando possibile**, attiva i controlli pianificati e le risposte automatiche limitate. Il Direttore può riprovare una lettura interrotta o riprendere un passaggio richiesto dopo due suggerimenti accettati senza modifiche nello stesso progetto o chat. Una modifica o un rifiuto interrompe la sequenza. Non approva schede.
 
-  Un modello decisionale facoltativo (Gemini Decision 2 o Jev 1.16) riceve la richiesta e l’ultima domanda del Bot per una verifica. Possono esserci costi. Nel dubbio il Direttore attende.
+  Se scegli un modello decisionale, il fornitore riceve la tua richiesta e l’ultima domanda del Bot. Potrebbero esserci dei costi. Senza una risposta chiaramente positiva, il Direttore non riprende il lavoro in automatico.
 </Note>
+
+Su **Mexerica Cloud** vedi solo **Mexerica AI** con un lucchetto. Mexerica gestisce entrambi i modelli.
+
+**Server proprio.** Riutilizza le connessioni IA e la connessione decisionale di [Skyberga](/it/apps/skyberga). Non serve inserire un’altra chiave nel Direttore. Consigliamo **DeepSeek V4.1 Flash 1214** come modello principale e **Gemini Decision 2** per la seconda verifica.
+
+Puoi usare Gemini Decision 2 direttamente tramite Google o Jev 1.16 tramite TypeSafe. Entrambi funzionano anche tramite OpenRouter o Vercel AI Gateway. Tieni acceso e online il computer su cui hai configurato la connessione.
 
 ### Impostazioni avanzate
 
@@ -34,7 +40,7 @@ Apri **Impostazioni avanzate** per cambiare:
 - **Dove può funzionare:** tutti i lavori, solo le conversazioni fissate o solo alcuni progetti.
 - **Molte volte al giorno può pensare:** da 1 a 48 (predefinito 12).
 - **Avvisi al giorno:** da nessuno a 10 (predefinito 3).
-- **Modelli:** fino a 3 di riserva. Quando un modello raggiunge il limite, passa al successivo.
+- **Modelli** sul tuo server. Aggiungi fino a 3 modelli di riserva. Quando un modello raggiunge il limite, il Direttore passa al successivo.
 - **Interrompi prima del limite del piano:** in **Automatico**, si ferma all'80% di utilizzo nel piano gratuito e al 90% in quelli a pagamento.
 - **Riepiloga la memoria quando si riempie:** dal 30% al 95% (predefinito 50%).
 - **Cosa dovrebbe fare** (fino a 4.000 caratteri) e **Cosa chiedere ogni volta** (fino a 500). **Ritorno all'impostazione predefinita** ripristina il testo originale.
