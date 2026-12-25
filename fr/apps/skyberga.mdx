@@ -1,18 +1,29 @@
 ---
 title: "Skyberga"
 sidebarTitle: "Skyberga"
-description: "L’assistant d’écran du Mac : il voit, écoute, montre où cliquer et agit pour vous, en ne s’arrêtant qu’aux mots de passe, au Vault et aux paiements."
+description: "L’assistant d’écran du Mac : il voit, écoute, montre où cliquer et agit pour vous, et vous laisse les mots de passe et le Vault."
 ---
 
 **Skyberga** est l’assistant d’écran de Mexerica sur macOS. Il apparaît sous forme de panneau flottant (**HUD**) au-dessus de n’importe quelle application, voit l’écran, vous écoute, montre où cliquer et agit pour vous sur ce Mac. Vous gardez toujours la main.
 
-Skyberga fonctionne uniquement sur macOS et il est activé sur tous les comptes. Activé veut dire que le bouton et les réglages sont visibles : aucune session et aucun micro ne démarre sans que vous le demandiez. Pour le désactiver, allez dans **Paramètres → Ordinateurs → Skyberga**. Si vous l’aviez déjà désactivé, il le reste. Sous Windows et Linux, cet écran indique seulement qu’il n’est pas encore disponible.
+<Note>Cette page décrit le **Desktop** plus récent que la 0.180.0. Les versions antérieures demandent encore avant certaines étapes.</Note>
+
+Skyberga fonctionne uniquement sur macOS et il est activé sur tous les comptes. Activé veut dire que son visage dans la barre latérale et les réglages sont visibles : aucune session et aucun micro ne démarre sans que vous le demandiez. Pour le désactiver, allez dans **Paramètres → Ordinateurs → Skyberga**. Si vous l’aviez déjà désactivé, il le reste. Sous Windows et Linux, cet écran indique seulement qu’il n’est pas encore disponible.
+
+## Ouvrir Skyberga
+
+Sur un **Desktop** plus récent que la 0.180.0, le visage de Skyberga dans la barre latérale est la seule entrée.
+
+- **Un clic** active Skyberga, s’il est désactivé, et ouvre sa barre dans la conversation affichée. Si la barre est déjà ouverte, le clic y place le curseur.
+- **Aucune conversation ouverte :** Skyberga s’active et vous demande d’ouvrir une de vos conversations, puis de cliquer à nouveau.
+- **Le visage montre son état :** gris, désactivé ; en couleur, prêt ; avec un point, il travaille ; avec un air inquiet et un point, il a besoin de vous.
+- **Le clic ne le désactive jamais.** Cela se fait uniquement dans les Paramètres.
 
 ## L’activer
 
 - **Use Skyberga on this Mac** active le panneau flottant et le raccourci de pointage.
-- **Allow the modes that act** est activé par défaut. Activé, chaque session démarre en **Act**, et vous pouvez passer à **Show me** ou **Arrière-plan**. Désactivé, Skyberga ne fait que montrer.
-- macOS demande trois autorisations : **Enregistrement de l’écran** (pour voir ce que vous montrez ; rouvrez l’application après l’avoir accordée), **Accessibilité** (pour cliquer et taper) et **Micro** (pour **En direct** et pour parler au panneau).
+- **Allow the modes that act** est activé par défaut. Activé, Skyberga s’ouvre dans le dernier mode choisi, ou en **Act** si vous n’en avez jamais choisi, et un mode s’active au clic. Désactivé, Skyberga ne fait que montrer.
+- macOS demande trois autorisations : **Enregistrement de l’écran** (pour voir ce que vous montrez ; rouvrez l’application après l’avoir accordée), **Accessibilité** (pour pointer, cliquer et taper) et **Micro** (pour **En direct** et pour parler au panneau).
 - Sous **Protected apps**, vous voyez les applications toujours protégées fournies par Mexerica (gestionnaires de mots de passe, Réglages Système, applications et sites bancaires, et Mexerica lui-même) et pouvez en ajouter jusqu’à 100 des vôtres avec **Add app**. Dans les applications protégées, Skyberga ne lit pas l’écran, ne pointe pas et n’agit pas.
 
 ## Show me, Arrière-plan et Act
@@ -25,19 +36,19 @@ Le panneau a trois modes, toujours visibles en bas :
 | **Arrière-plan** | Agit dans la fenêtre choisie sans déplacer votre souris ni prendre votre clavier. Vous continuez à travailler ailleurs. |
 | **Show me** | Regarde seulement l’écran et montre où cliquer, avec des flèches et des surlignages. Il ne clique pas et ne tape pas. |
 
-## Il agit sans demander, sauf mots de passe, Vault et paiements
+## Il agit sans demander ; les mots de passe et le Vault vous reviennent
 
-En **Act** et en **Arrière-plan**, Skyberga agit tout de suite, sans demander d’approbation à chaque étape. Il ne s’arrête pour vous demander que dans trois cas, qu’on ne peut pas désactiver :
+En **Act** et en **Arrière-plan**, Skyberga agit tout de suite, sans demander d’approbation à chaque étape. Trois choses ont une protection qu’on ne peut pas désactiver :
 
 - **Champ de mot de passe** (et champs de code de vérification) ;
 - **Vault** ;
 - **Paiement** : les boutons et liens qu’il reconnaît comme finalisant un achat ou envoyant de l’argent, comme « Acheter maintenant », sur n’importe quel site ou application ; les sites et applications de paiement et de banque ; et les champs de carte (numéro, CVV, expiration).
 
-Dans ces cas, une carte apparaît avec une ligne **Why**, et vous choisissez **Approuver une fois** ou **Refuser**. Quand la carte a le focus, **Enter** approuve et **Esc** refuse.
+Devant un mot de passe ou dans le Vault, Skyberga n’écrit rien et vous dit que cette partie vous revient. Un paiement ne continue que si votre dernière demande dans le panneau de Skyberga était d’acheter ou de payer : il compte **3 secondes**, avec **Annuler**, et chaque demande ne paie qu’une fois. Sinon, cette étape vous est laissée.
 
 Bouger la souris ou utiliser le clavier ne met pas en pause une session que vous avez ouverte. Pour la mettre en pause, appuyez **Esc deux fois** : Skyberga affiche alors **Continuer**. Il ne reprend jamais de lui-même.
 
-Après chaque étape, Skyberga vérifie l’écran. S’il ne peut pas confirmer que cela a marché, il le dit au lieu d’annoncer que c’est fait.
+Après chaque étape, Skyberga vérifie l’écran. S’il ne peut pas confirmer que cela a marché, il le dit au lieu d’annoncer que c’est fait. Si la page change ou qu’une fenêtre s’ouvre, il regarde à nouveau et continue.
 
 ## Décisions rapides
 
@@ -65,7 +76,7 @@ Le panneau affiche les lignes **Vous**, **Skyberga** et **Now**. La ligne **Now*
 
 ### Configurer Live
 
-Dans **Paramètres → Skyberga**, choisissez le fournisseur et ce qui est diffusé, puis activez **Allow Live mode**. Si vous changez quelque chose, il redemande l’autorisation.
+Dans **Paramètres → Skyberga**, choisissez le fournisseur et ce qui est diffusé. Cela autorise déjà Live, et le choix est conservé. Ensuite, un clic sur **Live** le démarre, sans question. Pour empêcher Live de démarrer, désactivez **Autoriser le Mode Live**. Si vous aviez déjà choisi un fournisseur et que Live ne démarre pas, activez cette option une fois.
 
 - **Gemini Live** ou **OpenAI Realtime :** voix et écran, avec votre propre clé ou, quand c’est proposé, via **Mexerica Cloud**, sans clé.
 - **Conversation naturelle (bêta) :** écoute, voit et parle en même temps. Uniquement avec votre propre clé Google. Cela coûte environ 0,11 US\$ par minute avec l’écran, facturés même en silence, et fonctionne mieux en anglais.
@@ -77,7 +88,7 @@ Ce qui est diffusé : **Voix**, **Écran** ou les deux. Au moins l’un des deux
 
 - **Plafond de coût par session :** **1 US\$** par défaut, avec des choix de 0,50 à 20 US\$. Le panneau avertit à 80 %, et Live se met en pause quand il atteint le plafond. C’est une estimation : c’est le fournisseur qui vous facture.
 - **Block Live mode** désactive Live sans toucher à la dictée dans la conversation.
-- **S’il manque une autorisation :** avec le micro ou l’**Enregistrement de l’écran** désactivé dans macOS, Live se met en pause et explique pourquoi. Après l’avoir autorisé, utilisez **Continue Live**, ou **End Live** pour arrêter.
+- **S’il manque une autorisation :** avec le micro ou l’**Enregistrement de l’écran** désactivé dans macOS, Live se met en pause et explique pourquoi. Après l’avoir autorisé, utilisez **Continue Live**, ou **End Live** pour arrêter. Pour un problème de micro, un bouton dans l’avis ouvre le bon écran de macOS. Quand Mexerica est au premier plan, Live écoute et répond, mais ne voit jamais sa fenêtre.
 
 ### Mettre Live en pause
 
@@ -97,7 +108,8 @@ Sur **Desktop** plus récent que 0.179.0, une barre en haut de l’écran montre
 
 - **Une demande en plusieurs étapes :** quand vous mettez en pause, la barre montre ce qu’il reste à envoyer, enregistrer ou supprimer. À la fin, elle indique comment chaque étape s’est passée.
 - **Compris** ferme seulement l’avis. Une étape non confirmée revient jusqu’à ce que vous cliquiez sur **Compris** ou que la session se termine.
-- **Mot de passe, Vault ou paiement :** la barre attend **20 secondes**. Sans réponse, seule cette étape n’est pas faite, et le reste continue. Après la deuxième d’affilée sans réponse, Skyberga se met en pause jusqu’à ce que vous cliquiez sur **Continuer**.
+- **Mot de passe, Vault ou paiement :** quand Skyberga s’arrête sur l’un d’eux, cette étape n’est pas faite. La barre vous demande de faire cette partie, puis de demander le reste.
+- **Défilement continu :** la barre dit comment l’arrêter. Elle ne propose de dire « stop » que quand cela marche : **Répondre quand je dis « Skyberga »** activé, application en anglais ou en portugais et Live désactivé.
 - **Près du plafond de Live :** à 80 %, la barre demande s’il faut autoriser 1 \$ US de plus pour cette session ou **Garder le plafond**. Sans réponse, le plafond reste. Il ne dépasse jamais 20 \$ US.
 
 ## Demander plusieurs choses à la fois
@@ -121,12 +133,13 @@ En **Agir** ou **Arrière-plan**, une seule demande peut passer par plusieurs ap
 
 ## Point and Ask
 
-Maintenez le raccourci **Point and Ask** (par défaut **Control+Shift**, configurable), montrez ce que vous voulez et relâchez.
+Maintenez **Control+Shift** et cliquez sur ce que vous voulez, ou faites glisser sur une zone. Ou utilisez le bouton **Pointer** de la barre, sans touches : le prochain clic ou glissement choisit, et **Esc** permet de quitter.
 
-- Vous pouvez fixer jusqu’à cinq cibles (avec **Shift+clic**) ou faire glisser pour découper une zone.
-- Le calque marque la cible ; relâchez pour envoyer la question à Skyberga.
+- Maintenir les touches au-dessus d’un élément puis relâcher le choisit aussi. Le clic n’atteint jamais l’application en dessous.
+- Vous vérifiez la capture et écrivez la question. Rien ne quitte le Mac avant l’envoi.
 - La réponse s’affiche dans une bulle et peut être **Copiée**, **collée dans l’application** ou ouverte dans la **Conversation**.
 - En **Arrière-plan**, la réponse n’est pas collée dans l’application : utilisez **Copier** ou passez en **Act**.
+- **Si rien n’est choisi,** la barre dit pourquoi : une autorisation macOS est désactivée, un champ de mot de passe est utilisé, le clic était sur Mexerica, l’application ou la page est protégée, ou la fenêtre n’a pas pu être lue. S’il manque une autorisation, un bouton ouvre le bon écran de macOS.
 - Dans les applications protégées, un bouclier apparaît à la place du surlignage ; il n’y lit ni n’y colle rien.
 - **Écouter pendant que vous montrez** (activé) : tant que vous maintenez le raccourci, ce que vous dites devient le texte de la question, que vous vérifiez avant de l’envoyer. Cela fonctionne une fois le micro autorisé ; le pointage ne demande jamais cette autorisation. Si vous aviez désactivé l’option, elle le reste.
 
