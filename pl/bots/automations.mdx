@@ -22,6 +22,20 @@ description: "Planuj powtarzalne rutyny, uruchamiaj Boty przez webhooki lub zdar
 - **Filtry, wygasanie i deduplikacja:** w konfiguracji wyzwalacza możesz filtrować zdarzenia według nadawcy lub treści, pomijać duplikaty, ustawiać datę wygaśnięcia i wybierać, jakich poświadczeń Bot może używać podczas działania.
 - **Zwykłe przypomnienia:** przypomnienie bez Bota po prostu publikuje swój tekst o zaplanowanej porze bez wywoływania modelu AI.
 
+## Jedno zlecenie na element
+
+W Mexerica Desktop włącz **Jedno zlecenie na element**, gdy automatyzacja przechodzi przez listę, na przykład klientów, zamówień lub pull requestów. Bot dostaje prośbę, aby otworzyć osobne zlecenie dla każdego elementu, a następne uruchomienie pomija już obsłużone. Opcja jest na początku wyłączona, bo każde zlecenie korzysta z połączonej przez Ciebie AI.
+
+- **Zmienione elementy:** zmieniony element jest obsługiwany ponownie, o ile źródło podaje jego wersję, na przykład czas ostatniej aktualizacji.
+- **Limit:** do **20 zleceń na uruchomienie**. Reszta czeka na następne.
+- **Błędy:** jeśli zlecenie w ogóle się nie zaczęło, późniejsze uruchomienie próbuje ponownie, do **3 zleceń** dla tej samej wersji. Jeśli mogło się zacząć, element czeka na Ciebie: sprawdź zlecenie i wybierz **Obsłuż ponownie**, jeśli chcesz kolejne.
+- **Podgląd i powtórzenie:** edytor automatyzacji pokazuje, co zrobiło ostatnie uruchomienie, oraz listę elementów. **Obsłuż ponownie** sprawia, że następne uruchomienie, które znajdzie element, otworzy nowe zlecenie; **Cofnij** to wycofuje.
+- **Co jest przechowywane:** identyfikator elementu, wersja, zlecenie i daty, nigdy treść. Listę widzisz tylko Ty.
+
+<Note>
+  Identyfikator każdego elementu wybiera Bot, więc identyfikator zmieniający się między uruchomieniami może powtórzyć element. Opcja nie działa w automatyzacjach, które tylko publikują na kanale.
+</Note>
+
 ## Kalendarz automatyzacji
 
 Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** (widok miesiąca, tygodnia i dnia), który łączy:

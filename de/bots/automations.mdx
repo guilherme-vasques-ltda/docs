@@ -22,6 +22,20 @@ description: "Plane wiederkehrende Routinen, starte Bots über Webhooks oder Ere
 - **Filter, Ablauf und Deduplizierung:** in der Einrichtung kannst du Ereignisse nach Absender oder Inhalt filtern, doppelte Zustellungen überspringen, ein Ablaufdatum setzen und festlegen, welche Zugangsdaten der Bot nutzen darf.
 - **Einfache Erinnerungen:** eine Erinnerung ohne Bot schreibt ihren Text einfach zur geplanten Zeit, ohne ein KI-Modell aufzurufen.
 
+## Ein Auftrag pro Element
+
+Aktiviere in Mexerica Desktop **Ein Auftrag pro Element**, wenn eine Automatisierung eine Liste durchgeht, etwa Kunden, Bestellungen oder Pull Requests. Der Bot wird gebeten, für jedes Element einen eigenen Auftrag zu öffnen, und der nächste Lauf überspringt bereits bearbeitete. Die Option ist anfangs aus, weil jeder Auftrag die von dir verbundene KI nutzt.
+
+- **Geänderte Elemente:** Ein geändertes Element wird erneut bearbeitet, sofern die Quelle seine Version nennt, etwa den Zeitpunkt der letzten Aktualisierung.
+- **Grenze:** bis zu **20 Aufträge pro Lauf**. Der Rest wartet auf den nächsten.
+- **Fehler:** Hat ein Auftrag nie begonnen, versucht ein späterer Lauf das Element erneut, bis zu **3 Aufträge** für dieselbe Version. Hat er möglicherweise begonnen, wartet das Element auf dich: Prüfe den Auftrag und wähle **Erneut bearbeiten**, wenn du einen weiteren möchtest.
+- **Ansehen und wiederholen:** Der Editor der Automatisierung zeigt, was der letzte Lauf getan hat, und die Liste der Elemente. Mit **Erneut bearbeiten** öffnet der nächste Lauf, der das Element findet, einen neuen Auftrag; **Rückgängig machen** nimmt das zurück.
+- **Was gespeichert wird:** Kennung, Version, Auftrag und Daten des Elements, nie sein Inhalt. Nur du siehst die Liste.
+
+<Note>
+  Der Bot wählt die Kennung jedes Elements. Ändert sie sich zwischen Läufen, kann ein Element doppelt bearbeitet werden. Die Option gibt es nicht für Automatisierungen, die nur in einem Kanal posten.
+</Note>
+
 ## Automatisierungskalender
 
 Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** (Monats-, Wochen- und Tagesansicht) und bündelt:

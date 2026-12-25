@@ -22,6 +22,20 @@ description: "Schedule recurring routines, trigger Bots via webhooks or connecte
 - **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Bot may use when it runs.
 - **Plain reminders:** a reminder without a Bot simply posts its text at the scheduled time without calling an AI model.
 
+## One job per item
+
+In Mexerica Desktop, turn on **One job per item** when an automation goes through a list, such as clients, orders, or pull requests. The Bot is asked to open a separate job for each item, and the next run skips the ones already handled. It starts off, because each job uses the AI you connected.
+
+- **Changed items:** an item that changed is handled again, as long as its source tells its version, such as the time of its last update.
+- **Limit:** up to **20 jobs per run**. The rest waits for the next run.
+- **Failures:** if a job never started, a later run tries the item again, up to **3 jobs** for the same version. If it may have begun, the item waits for you: check the job, then choose **Handle again** if you want another.
+- **See and redo:** the automation's editor shows what the last run did and the list of items. **Handle again** makes the next run that finds the item open a new job for it; **Undo** takes that back.
+- **What is kept:** the item's id, version, job, and dates, never its content. Only you see the list.
+
+<Note>
+  The Bot chooses the id of each item, so an id that changes between runs can repeat an item. The option is not available for automations that only post to a channel.
+</Note>
+
 ## Automation calendar
 
 The calendar icon in the rail opens the **Automation calendar** (month, week, and day views), combining:
