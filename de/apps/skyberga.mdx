@@ -1,18 +1,29 @@
 ---
 title: "Skyberga"
 sidebarTitle: "Skyberga"
-description: "Der Mac-Bildschirmassistent: Er sieht, hört zu, zeigt wohin du klicken sollst und handelt für dich — stoppt nur bei Passwörtern, Vault und Zahlungen."
+description: "Der Mac-Bildschirmassistent: Er sieht, hört zu, zeigt, wohin du klicken sollst, und handelt für dich. Passwörter und den Vault überlässt er dir."
 ---
 
 **Skyberga** ist der Bildschirmassistent von Mexerica für macOS. Er erscheint als schwebendes Panel (**HUD**) über jeder App, sieht den Bildschirm, hört dir zu, zeigt auf die richtige Stelle und handelt für dich auf diesem Mac. Du behältst immer die Kontrolle.
 
-Skyberga funktioniert nur unter macOS und ist in jedem Konto eingeschaltet. Eingeschaltet heißt, dass die Schaltfläche und die Einstellungen sichtbar sind: Keine Sitzung und kein Mikrofon startet, ohne dass du es willst. Zum Ausschalten gehe zu **Einstellungen → Computer → Skyberga**. Hattest du ihn schon ausgeschaltet, bleibt er aus. Unter Windows und Linux sagt dieser Bildschirm nur, dass er dort noch nicht verfügbar ist.
+<Note>Diese Seite beschreibt einen **Desktop** neuer als 0.180.0. Ältere Versionen fragen vor manchen Schritten noch nach.</Note>
+
+Skyberga funktioniert nur unter macOS und ist in jedem Konto eingeschaltet. Eingeschaltet heißt, dass sein Gesicht in der Seitenleiste und die Einstellungen sichtbar sind: Keine Sitzung und kein Mikrofon startet, ohne dass du es willst. Zum Ausschalten gehe zu **Einstellungen → Computer → Skyberga**. Hattest du ihn schon ausgeschaltet, bleibt er aus. Unter Windows und Linux sagt dieser Bildschirm nur, dass er dort noch nicht verfügbar ist.
+
+## Skyberga öffnen
+
+In einem **Desktop** neuer als 0.180.0 ist das Gesicht von Skyberga in der Seitenleiste der einzige Zugang.
+
+- **Ein Klick** schaltet Skyberga ein, falls er aus ist, und öffnet seine Leiste im angezeigten Chat. Ist die Leiste schon offen, setzt der Klick den Cursor hinein.
+- **Kein Chat offen:** Skyberga schaltet sich ein und bittet dich, einen deiner Chats zu öffnen und noch einmal zu klicken.
+- **Das Gesicht zeigt den Zustand:** grau, aus; farbig, bereit; mit einem Punkt, bei der Arbeit; mit besorgtem Blick und einem Punkt, er braucht dich.
+- **Der Klick schaltet ihn nie aus.** Das geht nur in den Einstellungen.
 
 ## Einschalten
 
 - **Skyberga auf diesem Mac verwenden** aktiviert das schwebende Panel und das Zeigen-Tastenkürzel.
-- **Handelnde Modi erlauben** ist standardmäßig aktiv. Wenn es an ist, startet jede Sitzung in **Handeln** und du kannst zu **Zeig mir** oder **Hintergrund** wechseln. Wenn es aus ist, zeigt Skyberga nur.
-- macOS fragt nach drei Berechtigungen: **Bildschirmaufnahme** (um zu sehen, worauf du zeigst; App danach neu öffnen), **Bedienungshilfen** (zum Klicken und Tippen) und **Mikrofon** (für **Live** und um mit dem Panel zu sprechen).
+- **Handelnde Modi erlauben** ist standardmäßig aktiv. Wenn es an ist, öffnet sich Skyberga in dem Modus, den du zuletzt gewählt hast, oder in **Handeln**, wenn du noch keinen gewählt hast, und ein Modus gilt sofort nach dem Klick. Wenn es aus ist, zeigt Skyberga nur.
+- macOS fragt nach drei Berechtigungen: **Bildschirmaufnahme** (um zu sehen, worauf du zeigst; App danach neu öffnen), **Bedienungshilfen** (zum Zeigen, Klicken und Tippen) und **Mikrofon** (für **Live** und um mit dem Panel zu sprechen).
 - Unter **Geschützte Apps** siehst du die immer geschützten Apps von Mexerica (Passwortmanager, Systemeinstellungen, Banking-Apps und -Seiten sowie Mexerica selbst) und kannst mit **Add app** bis zu 100 eigene hinzufügen. In geschützten Apps liest Skyberga weder den Bildschirm noch zeigt oder handelt er dort.
 
 ## Zeig mir, Hintergrund und Handeln
@@ -25,19 +36,19 @@ Das Panel hat unten immer drei Modi sichtbar:
 | **Hintergrund** | Arbeitet im gewählten Fenster, ohne deine Maus zu bewegen oder deine Tastatur zu übernehmen. Du arbeitest einfach woanders weiter. |
 | **Zeig mir** | Schaut nur auf den Bildschirm und zeigt mit Pfeilen und Markierungen, wohin du klicken sollst. Klickt und tippt nicht. |
 
-## Handelt ohne Rückfrage — außer bei Passwörtern, Vault und Zahlungen
+## Handelt ohne Rückfrage; Passwörter und Vault bleiben bei dir
 
-In **Handeln** und **Hintergrund** legt Skyberga sofort los, ohne bei jedem Schritt nachzufragen. Er stoppt nur in drei Fällen, die sich nicht abschalten lassen:
+In **Handeln** und **Hintergrund** legt Skyberga sofort los, ohne bei jedem Schritt nachzufragen. Drei Dinge haben einen Schutz, der sich nicht abschalten lässt:
 
 - **Passwortfeld** (sowie Felder für Bestätigungscodes);
 - **Vault**;
 - **Zahlung**: Schaltflächen und Links, die es als Kaufabschluss oder Geldversand erkennt, etwa „Jetzt kaufen“, auf jeder Website und in jeder App; Zahlungs- und Banking-Seiten/-Apps; sowie Kartenfelder (Nummer, CVV, Ablaufdatum).
 
-In diesen Fällen erscheint eine Karte mit einer **Warum**-Zeile, und du wählst **Einmal erlauben** oder **Ablehnen**. Wenn die Karte den Fokus hat, bestätigt **Enter** und lehnt **Esc** ab.
+Bei einem Passwort oder im Vault tippt Skyberga nichts und sagt dir, dass dieser Teil bei dir liegt. Eine Zahlung geht nur weiter, wenn du mit deiner letzten Anfrage im Skyberga-Panel etwas kaufen oder bezahlen wolltest: Er zählt **3 Sekunden** herunter, mit **Abbrechen**, und jede Anfrage zahlt nur einmal. Sonst bleibt dieser Schritt dir überlassen.
 
 Eine Sitzung, die du geöffnet hast, pausiert nicht, wenn du die Maus bewegst oder die Tastatur nutzt. Zum Pausieren drückst du **zweimal Esc**: Skyberga zeigt dann **Fortsetzen**. Er macht niemals von allein weiter.
 
-Nach jedem Schritt prüft Skyberga den Bildschirm. Kann er nicht bestätigen, dass es geklappt hat, sagt er das, statt zu behaupten, es sei erledigt.
+Nach jedem Schritt prüft Skyberga den Bildschirm. Kann er nicht bestätigen, dass es geklappt hat, sagt er das, statt zu behaupten, es sei erledigt. Ändert sich die Seite oder öffnet sich ein Fenster, schaut er noch einmal hin und macht weiter.
 
 ## Schnelle Entscheidungen
 
@@ -65,7 +76,7 @@ Das Panel zeigt die Zeilen **Du**, **Skyberga** und **Jetzt**. Die Zeile **Jetzt
 
 ### Live einrichten
 
-Wähle unter **Einstellungen → Skyberga** den Anbieter und was übertragen wird, und aktiviere dann **Allow Live mode**. Änderst du etwas, fragt er erneut um Erlaubnis.
+Wähle unter **Einstellungen → Skyberga** den Anbieter und was übertragen wird. Damit ist Live schon erlaubt, und die Wahl bleibt gespeichert. Danach startet ein Klick auf **Live** es ohne Rückfrage. Soll Live nicht starten, schalte **Live-Modus erlauben** aus. Hattest du schon einen Anbieter gewählt und Live startet nicht, schalte diese Option einmal ein.
 
 - **Gemini Live** oder **OpenAI Realtime:** Stimme und Bildschirm, mit eigenem Schlüssel oder, falls angeboten, über **Mexerica Cloud** ohne Schlüssel.
 - **Natural conversation (beta):** hört, sieht und spricht gleichzeitig. Nur mit eigenem Google-Schlüssel. Es kostet etwa 0,11 US\$ pro Minute mit Bildschirm, auch bei Stille berechnet, und funktioniert am besten auf Englisch.
@@ -77,7 +88,7 @@ Was übertragen wird: **Stimme**, **Bildschirm** oder beides. Mindestens eines b
 
 - **Kostengrenze pro Sitzung:** standardmäßig **1 US\$**, wählbar von 0,50 bis 20 US\$. Das Panel warnt bei 80 %, und Live pausiert beim Erreichen der Grenze. Es ist eine Schätzung: Die Rechnung stellt der Anbieter.
 - **Live-Modus sperren** schaltet Live aus, ohne das Diktieren im Chat zu beeinflussen.
-- **Fehlt eine Berechtigung:** Ist das Mikrofon oder die **Bildschirmaufzeichnung** in macOS aus, pausiert Live und zeigt den Grund. Nachdem du sie erlaubt hast, nutze **Continue Live** oder **End Live** zum Beenden.
+- **Fehlt eine Berechtigung:** Ist das Mikrofon oder die **Bildschirmaufzeichnung** in macOS aus, pausiert Live und zeigt den Grund. Nachdem du sie erlaubt hast, nutze **Continue Live** oder **End Live** zum Beenden. Bei einem Mikrofonproblem öffnet eine Schaltfläche im Hinweis die richtige macOS-Seite. Ist Mexerica im Vordergrund, hört Live zu und antwortet, sieht das Fenster aber nie.
 
 ### Live pausieren
 
@@ -97,7 +108,8 @@ Auf dem **Desktop** neuer als 0.179.0 zeigt eine Leiste oben am Bildschirm, was 
 
 - **Eine Bitte mit mehreren Schritten:** Wenn du pausierst, zeigt die Leiste, was noch gesendet, gespeichert oder gelöscht werden muss. Am Ende listet sie auf, wie jeder Schritt ausgegangen ist.
 - **Got it** schließt nur den Hinweis. Ein nicht bestätigter Schritt erscheint wieder, bis du auf **Got it** klickst oder die Sitzung endet.
-- **Passwort, Vault oder Zahlung:** Die Leiste wartet **20 Sekunden**. Ohne Antwort wird nur dieser Schritt nicht ausgeführt, und der Rest läuft weiter. Nach dem zweiten in Folge ohne Antwort pausiert Skyberga, bis du auf **Fortsetzen** klickst.
+- **Passwort, Vault oder Zahlung:** Hält Skyberga dort an, wird dieser Schritt nicht ausgeführt. Die Leiste bittet dich, diesen Teil selbst zu machen und dann den Rest zu verlangen.
+- **Scrollen ohne Ende:** Die Leiste sagt, wie du es stoppst. „Sag stop“ bietet sie nur an, wenn das funktioniert: **Antworten, wenn ich „Skyberga“ sage** an, App auf Englisch oder Portugiesisch und Live aus.
 - **Kurz vor dem Live-Limit:** Bei 80 % fragt die Leiste, ob du für diese Sitzung 1 US\$ mehr erlaubst oder **Keep the cap**. Ohne Antwort bleibt das Limit. Es geht nie über 20 US\$.
 
 ## Mehrere Dinge auf einmal verlangen
@@ -121,12 +133,13 @@ In **Handeln** oder **Hintergrund** kann ein Auftrag durch mehrere Apps und Webs
 
 ## Zeigen und fragen
 
-Lass die Maus auf dem Gewünschten stehen. Halte, ohne zu klicken, das Kürzel **Zeigen und fragen** gedrückt (Standard: **Control+Shift**, anpassbar), bis die Leiste **Zeigt darauf** anzeigt, und lass dann los.
+Halte **Control+Shift** gedrückt und klicke auf das, was du willst, oder ziehe über einen Bereich. Oder nutze die Schaltfläche **Zeigen** in der Leiste, ganz ohne Tasten: Der nächste Klick oder das nächste Ziehen wählt aus, und **Esc** beendet.
 
-- In 0.180.0 funktioniert es nicht, mit diesen Tasten zu klicken, zu ziehen oder Ziele anzuheften.
+- Auch wenn du die Tasten über etwas hältst und loslässt, wird es ausgewählt. Der Klick erreicht nie die App darunter.
 - Du prüfst den Ausschnitt und schreibst die Frage. Nichts verlässt den Mac, bevor du sie sendest.
 - Die Antwort erscheint in einem kleinen Fenster und kann **Kopiert**, **In die App eingefügt** oder im **Chat** geöffnet werden.
 - In **Hintergrund** wird die Antwort nicht in die App eingefügt: nutze **Kopieren** oder wechsle zu **Handeln**.
+- **Wird nichts ausgewählt,** sagt die Leiste, warum: Eine macOS-Berechtigung ist aus, ein Passwortfeld ist aktiv, der Klick ging auf Mexerica, die App oder Seite ist geschützt, oder das Fenster konnte nicht gelesen werden. Fehlt eine Berechtigung, öffnet eine Schaltfläche die richtige macOS-Seite.
 - In geschützten Apps erscheint statt der Markierung ein Schild; dort wird nichts gelesen oder eingefügt.
 - **Beim Zeigen zuhören** (an): Solange du das Tastenkürzel hältst, wird das Gesagte zum Text der Frage, und du prüfst ihn vor dem Senden. Es funktioniert, sobald du das Mikrofon erlaubt hast; beim Zeigen wird nie nach dieser Berechtigung gefragt. Hattest du es schon ausgeschaltet, bleibt es aus.
 
