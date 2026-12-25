@@ -108,7 +108,7 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 
 Видео не проходит через сервер STUN. Подробности в `deploy/mexerica/stun.md`.
 
-## Gmail, Outlook, Todoist и автоматизации по месту
+## Gmail, Outlook и автоматизации по месту
 
 Эти функции включены по умолчанию, но некоторые появляются только после заполнения их ключей. Продакшн-рецепт уже передаёт backend все переменные ниже.
 
@@ -118,7 +118,6 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `GOOGLE_GMAIL_OAUTH_CLIENT_ID`<br />`GOOGLE_GMAIL_OAUTH_CLIENT_SECRET` | — | OAuth-клиент Google. Callback: `/mexerica-mail/oauth/gmail/callback`. |
 | `MEXERICA_MAIL_OUTLOOK_DIRECT` | Вкл. | Outlook.com и Microsoft 365 в E-mail, напрямую в Microsoft. Появляется только с двумя ключами ниже. |
 | `MICROSOFT_MAIL_OAUTH_CLIENT_ID`<br />`MICROSOFT_MAIL_OAUTH_CLIENT_SECRET` | — | Регистрация приложения Microsoft. Callback: `/mexerica-mail/oauth/outlook/callback`. |
-| `MEXERICA_TODOIST` | Вкл. | [Todoist](/ru/integrations/todoist) каждого человека. Нужны `MEXERICA_GOOGLE_CALENDAR_ENCRYPTION_KEY` и публичный адрес `https://`. Приложение в Todoist создавать не нужно. |
 | `MEXERICA_PLACE_AUTOMATIONS` | Вкл. | Автоматизации, запускающиеся, когда iPhone человека приходит в место или уходит из него. |
 | `MEXERICA_MCP_MINTLIFY_SEARCH` | Вкл. | Поиск по открытой документации [Mintlify](/ru/integrations/mintlify) без аккаунта. |
 
