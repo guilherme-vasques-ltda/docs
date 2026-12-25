@@ -6,7 +6,16 @@ description: "The Mac screen assistant: it sees, listens, points where to click 
 
 **Skyberga** is Mexerica's screen assistant on macOS. It appears as a floating panel (**HUD**) over any application, sees the screen, listens to you, points where to click and acts for you on this Mac. You are always in control.
 
-Skyberga works on macOS only and is on in every account. On means the button and the settings are in sight: no session and no microphone starts until you ask. To turn it off, go to **Settings → Computers → Skyberga**. If you had already turned it off, it stays off. On Windows and Linux, that screen only says it is not available there yet.
+Skyberga works on macOS only and is on in every account. On means its face on the side bar and the settings are in sight: no session and no microphone starts until you ask. To turn it off, go to **Settings → Computers → Skyberga**. If you had already turned it off, it stays off. On Windows and Linux, that screen only says it is not available there yet.
+
+## Open Skyberga
+
+On **Desktop** newer than 0.180.0, Skyberga's face on the side bar is the only way in.
+
+- **One click** turns Skyberga on, if it is off, and opens its bar in the conversation on the screen. If the bar is already open, the click puts the cursor in it.
+- **No conversation open:** Skyberga turns on and asks you to open one of your conversations and click again.
+- **The face shows how it is:** gray, off; in color, ready; with a dot, working; with a worried look and a dot, it needs you.
+- **The click never turns it off.** You do that only in Settings.
 
 ## Turn it on
 
@@ -35,7 +44,7 @@ In **Act** and **Background**, Skyberga acts right away, without asking for appr
 
 In these cases a card appears with a **Why** line, and you choose **Approve once** or **Decline**. With the card in focus, **Enter** approves and **Esc** declines.
 
-Moving the mouse or using the keyboard does not pause a session you opened. To pause, press **Esc twice**: Skyberga then shows **Resume**. It never resumes on its own.
+Moving the mouse or using the keyboard does not pause a session you opened. To pause, press **Esc twice**: Skyberga then shows **Continue**. It never resumes on its own.
 
 ## Skyberga Live
 
@@ -52,7 +61,28 @@ The panel shows the **You**, **Skyberga** and **Now** lines. The **Now** line sa
 
 You choose Live's voice provider and what goes live (voice only, or voice and screen) in **Settings → Skyberga**, with a spending limit per session. **Block Live mode** turns Live off without affecting chat dictation.
 
-Pausing Skyberga also takes Live off the air. **Resume** brings both back, with the microphone and the screen you had on. To keep Live off, click **End Live** first. Live comes back as a new conversation, so tell it again what you were doing. It stays off if you had already ended it, if it had stopped for another reason, such as the spending limit, or if it uses GPT-Live 1.2 through your saved OpenAI connection, which asks for a new click each time.
+Pausing Skyberga also takes Live off the air. **Continue** brings both back, with the microphone and the screen you had on. To keep Live off, click **End Live** first. With Gemini Live, it goes on in the same conversation. If Google no longer has it, or with another provider, a new conversation starts, so tell it again what you were doing. It stays off if you had already ended it, if it had stopped for another reason, such as the spending limit, or if it uses GPT-Live 1.2 through your saved OpenAI connection, which asks for a new click each time.
+
+## The Skyberga bar
+
+On **Desktop** newer than 0.180.0, a bar at the top of the screen shows what Skyberga is doing, what it needs from you, and **Pause** or **Continue**.
+
+- After **5 seconds** without use, the bar shrinks. **Pause** stays one click away, and the bar opens by itself when Skyberga needs you or something fails.
+- The arrow, or **Control+Shift+Space**, opens the conversation, where you write and choose the mode.
+- Drag the bar to move it: it remembers its place on each screen. A double-click sends it back to the top.
+- A microphone or screen icon means Live is sending it right now.
+- **Pause** also stops what a Bot is doing in your Chrome because you asked for it in this conversation. The bar says **Pausing…** until that work stops, then **Paused**. If it cannot confirm that Chrome stopped, it asks you to check there. **Continue** and **Stop** still work.
+
+## Ask for several things at once
+
+In **Act** or **Background**, one request can go through several apps and sites, such as “send Ana this reference and save it in my open note”. The Bot does the steps it already knows in order. If it has to read something new along the way, it may need another message from you.
+
+- **The right person:** before writing and sending a message, the window must show the name of the person or group you asked for. If it shows another name, or none, nothing is sent.
+- **3 seconds to cancel:** before sending or deleting for good, the bar counts down and shows **Cancel**. Several sends in a row share one countdown. After a pause, Skyberga checks the destination and counts again.
+- **The right window:** if you open another app or conversation, nothing is sent or deleted there.
+- **Sent or saved:** Skyberga says so only when the app shows it. If the result is uncertain, check the app before asking again. Sent does not mean the person received or read it.
+- **Changed your mind?** Stop the Bot or write to it, and the steps left are dropped.
+- **What it needs:** **Open and use apps** turned on and an up-to-date server. In Live, in **Act**, you can ask by voice, except with Gemini Live Duplex and GPT-Live 1.2.
 
 ## Stop
 
@@ -79,8 +109,20 @@ In **Settings → Skyberga**:
 
 - **Draw on screen** (on): arrows, boxes, cards and ink over the window. Visual only: it never clicks, types or opens links.
 - **Instant commands** (on): clear drawings, pause, stop or cancel without calling a model. In **Act**, it also opens a site or an app, scrolls, switches tabs, zooms, goes back and forward. Other commands go to the AI model you chose. You can say the app's everyday name, such as "open Chrome". If no app has that name, some well-known sites, such as YouTube, open in your browser.
-- **Voice on this Mac** (on): hold the microphone button in the panel, talk and let go. The Mac itself turns your speech into text, and the sound never leaves it. In English and Portuguese, short commands such as "stop" or "scroll down" happen right away; anything else goes into the box, and you send it. The first time, macOS asks for the **Speech Recognition** permission. If the Mac does not understand your language on its own yet, the panel tells you what to do.
+- **Voice on this Mac** (on): hold the microphone button in the panel, talk and let go. The Mac itself turns your speech into text, and the sound never leaves it. In English and Portuguese, short commands such as "stop" or "scroll down" happen right away; anything else is sent to the conversation as soon as you let go. If Skyberga may have missed part of it, the text stays in the box for you to check and send. The first time, macOS asks for the **Speech Recognition** permission. If the Mac does not understand your language on its own yet, the panel tells you what to do.
 - **Answer when I say “Skyberga”** (off): when you turn it on, the microphone stays open while the panel is open. Say “Skyberga” and then what you want, for example “open the calendar”; you have up to **6 seconds** after the name to start, and the panel tells you if it heard no request. A command happens right away, and anything else is sent to the conversation without waiting for you to check it. A request longer than **15 seconds** is not sent: the text stays in the box, with a notice, for you to check and send. What is said without the name is thrown away on the Mac. **Any voice near the Mac counts, even one in a video.** The microphone closes when Live starts, the session ends, the screen locks or the Mac sleeps.
+
+### Say it or write it
+
+These need a **Desktop** newer than 0.180.0. The phrases work in English and Portuguese, with the microphone button, after “Skyberga” or written in the panel.
+
+- **Pause, continue, end:** “stop” or “pause” pauses at once and keeps the work. “Continue” goes on. “End session” ends it. They work even with **Instant commands** off.
+- **Find something on the screen:** “where is Save?”, “show me Settings” or “circle Save” marks those words in the window in front with a box or a circle and an arrow, for about 6 seconds. It never clicks, and the Mac reads the window itself. It finds written words, not icons without a name. If it finds none, or more than four, the request goes to the conversation. It works in **Show me** and **Act**, with **Instant commands** and **Draw on screen** on.
+- **Volume:** in **Act**, “turn up the volume”, “turn it down”, “mute” and “unmute” change the sound of the Mac. Some monitors and speakers have no volume the Mac can change.
+- **Again:** “again” repeats the scroll, tab, zoom, back or volume command you gave just before. If that command failed or cannot be repeated, the panel says so and nothing goes to the Bot.
+- **Everyday phrases:** “scroll down a bit”, “go back” or “can you open Notes?” work too.
+- **Changed your mind?** Slide off the microphone button before letting go: what you said is thrown away.
+- **After “Skyberga”:** a short, complete command, such as “scroll down”, waits less before it runs. Opening an app or a site waits a little longer, because the name may still be going on.
 
 ## Shortcuts
 

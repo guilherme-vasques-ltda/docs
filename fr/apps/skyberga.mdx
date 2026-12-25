@@ -6,7 +6,16 @@ description: "L'assistant d'écran pour Mac : il voit, écoute, montre où cliqu
 
 **Skyberga** est l'assistant d'écran de Mexerica sur macOS. Il apparaît sous forme de panneau flottant (**HUD**) par-dessus n'importe quelle application, voit l'écran, vous écoute, montre où cliquer et agit pour vous sur ce Mac. Vous gardez toujours le contrôle.
 
-Skyberga fonctionne uniquement sur macOS et il est activé sur tous les comptes. Activé veut dire que le bouton et les réglages sont visibles : aucune session et aucun micro ne démarre sans que vous le demandiez. Pour le désactiver, allez dans **Réglages → Ordinateurs → Skyberga**. Si vous l'aviez déjà désactivé, il le reste. Sous Windows et Linux, cet écran indique seulement qu'il n'est pas encore disponible.
+Skyberga fonctionne uniquement sur macOS et il est activé sur tous les comptes. Activé veut dire que son visage dans la barre latérale et les réglages sont visibles : aucune session et aucun micro ne démarre sans que vous le demandiez. Pour le désactiver, allez dans **Réglages → Ordinateurs → Skyberga**. Si vous l'aviez déjà désactivé, il le reste. Sous Windows et Linux, cet écran indique seulement qu'il n'est pas encore disponible.
+
+## Ouvrir Skyberga
+
+Sur un **Desktop** plus récent que la 0.180.0, le visage de Skyberga dans la barre latérale est la seule entrée.
+
+- **Un clic** active Skyberga, s'il est désactivé, et ouvre sa barre dans la conversation affichée. Si la barre est déjà ouverte, le clic y place le curseur.
+- **Aucune conversation ouverte :** Skyberga s'active et vous demande d'ouvrir une de vos conversations, puis de cliquer à nouveau.
+- **Le visage montre son état :** gris, désactivé ; en couleur, prêt ; avec un point, il travaille ; avec un air inquiet et un point, il a besoin de vous.
+- **Le clic ne le désactive jamais.** Cela se fait uniquement dans les Réglages.
 
 ## L'activer
 
@@ -35,7 +44,7 @@ En modes **Agir** et **Arrière-plan**, Skyberga agit immédiatement, sans deman
 
 Dans ces cas, une carte s'affiche avec une ligne **Pourquoi**, et vous choisissez **Approuver une fois** ou **Refuser**. Quand la carte a le focus, **Entrée** approuve et **Échap** refuse.
 
-Bouger la souris ou utiliser le clavier ne met pas en pause une session que vous avez ouverte. Pour mettre en pause, appuyez **deux fois sur Échap** : Skyberga affiche alors **Reprendre** (**Resume**). Il ne reprend jamais tout seul.
+Bouger la souris ou utiliser le clavier ne met pas en pause une session que vous avez ouverte. Pour mettre en pause, appuyez **deux fois sur Échap** : Skyberga affiche alors **Continuer**. Il ne reprend jamais tout seul.
 
 ## Skyberga Live
 
@@ -52,11 +61,32 @@ Le panneau affiche les lignes **Vous**, **Skyberga** et **En cours**. La ligne *
 
 Vous choisissez le fournisseur vocal de Live et ce qui est diffusé (voix seule, ou voix et écran) dans **Réglages → Skyberga**, avec une limite de dépense par session. **Bloquer le mode Live** désactive Live sans affecter la dictée dans les conversations.
 
-Mettre Skyberga en pause coupe aussi Live. **Reprendre** relance les deux, avec le micro et l'écran qui étaient activés. Pour laisser Live coupé, cliquez d'abord sur **Arrêter Live**. Live revient dans une nouvelle conversation : redites-lui ce que vous étiez en train de faire. Il reste coupé si vous l'aviez déjà arrêté, s'il s'était arrêté pour une autre raison, comme la limite de dépenses, ou s'il utilise GPT-Live 1.2 avec votre connexion OpenAI enregistrée, qui demande un nouveau clic à chaque fois.
+Mettre Skyberga en pause coupe aussi Live. **Continuer** relance les deux, avec le micro et l'écran qui étaient activés. Pour laisser Live coupé, cliquez d'abord sur **Arrêter Live**. Avec Gemini Live, il continue dans la même conversation. Si Google ne l'a plus, ou avec un autre fournisseur, une nouvelle conversation commence : redites-lui ce que vous étiez en train de faire. Il reste coupé si vous l'aviez déjà arrêté, s'il s'était arrêté pour une autre raison, comme la limite de dépenses, ou s'il utilise GPT-Live 1.2 avec votre connexion OpenAI enregistrée, qui demande un nouveau clic à chaque fois.
+
+## La barre de Skyberga
+
+Sur **Desktop** plus récent que 0.180.0, une barre en haut de l'écran montre ce que fait Skyberga, ce dont il a besoin de votre part, et **Pause** ou **Continuer**.
+
+- Après **5 secondes** sans utilisation, la barre rétrécit. **Pause** reste à un clic, et la barre s'ouvre toute seule quand Skyberga a besoin de vous ou que quelque chose échoue.
+- La flèche, ou **Control+Shift+Espace**, ouvre la conversation, où vous écrivez et choisissez le mode.
+- Faites glisser la barre pour la déplacer : elle retient sa place sur chaque écran. Un double-clic la ramène en haut.
+- Une icône de micro ou d'écran signifie que Live est en train de l'envoyer.
+- **Pause** arrête aussi ce qu'un Bot fait dans votre Chrome à votre demande dans cette conversation. La barre affiche **Mise en pause…** jusqu'à l'arrêt de ce travail, puis **En pause**. Si elle ne peut pas confirmer que Chrome s'est arrêté, elle vous demande d'y vérifier. **Continuer** et **Arrêter** fonctionnent toujours.
+
+## Demander plusieurs choses à la fois
+
+En **Agir** ou **Arrière-plan**, une seule demande peut passer par plusieurs apps et sites, comme « envoie cette référence à Ana et enregistre-la dans ma note ouverte ». Le Bot fait dans l'ordre les étapes qu'il connaît déjà. S'il doit lire quelque chose de nouveau en chemin, il peut avoir besoin d'un autre message de votre part.
+
+- **La bonne personne :** avant d'écrire et d'envoyer un message, la fenêtre doit afficher le nom de la personne ou du groupe demandé. Si elle affiche un autre nom, ou aucun, rien n'est envoyé.
+- **3 secondes pour annuler :** avant d'envoyer ou de supprimer définitivement, la barre lance un compte à rebours et affiche **Annuler**. Plusieurs envois à la suite partagent un seul compte à rebours. Après une pause, Skyberga vérifie la destination et recommence le compte.
+- **La bonne fenêtre :** si vous ouvrez une autre app ou une autre conversation, rien n'y est envoyé ni supprimé.
+- **Envoyé ou enregistré :** Skyberga ne le dit que lorsque l'app le montre. Si le résultat est incertain, vérifiez dans l'app avant de redemander. Envoyé ne veut pas dire reçu ou lu.
+- **Vous avez changé d'avis ?** Arrêtez le Bot ou écrivez-lui, et les étapes restantes sont abandonnées.
+- **Ce qu'il faut :** **Ouvrir et utiliser des applications** activé et un serveur à jour. Dans Live, en **Agir**, vous pouvez demander à la voix, sauf avec Gemini Live Duplex et GPT-Live 1.2.
 
 ## Arrêter
 
-- **Arrêter** (**Stop**), dans le panneau, interrompt tout.
+- **Arrêter**, dans le panneau, interrompt tout.
 - **Échap deux fois**, depuis n'importe quelle application, met tout en pause immédiatement. Pour y mettre fin, utilisez **Arrêter**. Ce raccourci est fixe.
 - En mode Live, un seul **Échap** interrompt uniquement la parole.
 - La session se ferme toute seule après **30 minutes** sans utilisation. Tant que vous l'utilisez, elle reste ouverte.
@@ -79,8 +109,20 @@ Dans **Réglages → Skyberga** :
 
 - **Dessiner à l'écran** (activé) : flèches, cadres, cartes et traits par-dessus la fenêtre. Uniquement visuel : ne clique jamais, ne tape pas et n'ouvre pas de liens.
 - **Commandes instantanées** (activé) : effacer les dessins, mettre en pause, arrêter ou annuler sans appeler un modèle. En mode **Agir**, ouvre aussi un site ou une application, fait défiler, change d'onglet, zoome, revient en arrière ou avance. Les autres commandes vont au modèle d'IA que vous avez choisi. Vous pouvez dire le nom courant de l'application, comme « ouvre Chrome ». Si aucune application ne porte ce nom, certains sites connus, comme YouTube, s'ouvrent dans votre navigateur.
-- **Voix sur ce Mac** (activé) : maintenez le bouton du micro dans le panneau, parlez, puis relâchez. Le Mac transforme lui-même votre voix en texte, et le son n'en sort jamais. En anglais et en portugais, les commandes courtes, comme arrêter ou faire défiler, s'exécutent aussitôt ; le reste va dans la zone de texte, et c'est vous qui l'envoyez. La première fois, macOS demande l'autorisation **Reconnaissance vocale**. Si le Mac ne comprend pas encore votre langue tout seul, le panneau vous dit quoi faire.
+- **Voix sur ce Mac** (activé) : maintenez le bouton du micro dans le panneau, parlez, puis relâchez. Le Mac transforme lui-même votre voix en texte, et le son n'en sort jamais. En anglais et en portugais, les commandes courtes, comme arrêter ou faire défiler, s'exécutent aussitôt ; le reste est envoyé dans la conversation dès que vous relâchez. Si Skyberga a pu manquer une partie, le texte reste dans la zone pour que vous le vérifiiez et l'envoyiez. La première fois, macOS demande l'autorisation **Reconnaissance vocale**. Si le Mac ne comprend pas encore votre langue tout seul, le panneau vous dit quoi faire.
 - **Répondre quand je dis « Skyberga »** (désactivé) : quand vous l'activez, le micro reste ouvert tant que le panneau est ouvert. Dites « Skyberga », puis ce que vous voulez, par exemple ouvrir le calendrier ; vous avez jusqu'à **6 secondes** après le nom pour commencer, et le panneau vous prévient s'il n'entend aucune demande. Une commande s'exécute aussitôt, et le reste est envoyé dans la conversation sans attendre votre vérification. Une demande de plus de **15 secondes** n'est pas envoyée : le texte reste dans la zone de texte, avec un avis, pour que vous le vérifiiez et l'envoyiez. Ce qui est dit sans le nom est supprimé sur le Mac. **Toute voix près du Mac compte, même celle d'une vidéo.** Le micro se ferme quand Live démarre, que la session se termine, que l'écran se verrouille ou que le Mac se met en veille.
+
+### Dites-le ou écrivez-le
+
+Nécessite un **Desktop** plus récent que la 0.180.0. Les phrases fonctionnent en anglais et en portugais, avec le bouton du micro, après « Skyberga » ou écrites dans le panneau.
+
+- **Mettre en pause, continuer, terminer :** « stop » ou « pause » met en pause aussitôt, sans perdre le travail. « Continue » reprend. « End session » termine la session. Cela marche même avec **Commandes instantanées** désactivé.
+- **Trouver quelque chose à l'écran :** « where is Save? », « show me Settings » ou « circle Save » marque ces mots dans la fenêtre au premier plan avec un cadre ou un cercle et une flèche, pendant environ 6 secondes. Aucun clic n'est fait, et c'est le Mac lui-même qui lit la fenêtre. Il trouve des mots écrits, pas des icônes sans nom. S'il n'en trouve aucun, ou plus de quatre, la demande part dans la conversation. Fonctionne dans **Montre-moi** et **Agir**, avec **Commandes instantanées** et **Dessiner à l'écran** activés.
+- **Volume :** dans **Agir**, « turn up the volume », « turn it down », « mute » et « unmute » changent le son du Mac. Certains écrans et enceintes n'ont pas de volume que le Mac puisse changer.
+- **Encore :** « again » répète la commande de défilement, d'onglet, de zoom, de retour ou de volume que vous venez de donner. Si elle a échoué ou ne peut pas être répétée, le panneau le dit et rien n'est envoyé au Bot.
+- **Phrases de tous les jours :** « scroll down a bit », « go back » ou « can you open Notes? » marchent aussi.
+- **Vous changez d'avis ?** Sortez du bouton du micro avant de relâcher : ce que vous avez dit est effacé.
+- **Après « Skyberga » :** une commande courte et complète, comme « scroll down », attend moins avant de s'exécuter. Ouvrir une application ou un site attend un peu plus, car le nom n'est peut-être pas terminé.
 
 ## Raccourcis
 
