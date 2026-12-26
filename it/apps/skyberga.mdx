@@ -1,19 +1,37 @@
 ---
 title: "Skyberga"
 sidebarTitle: "Skyberga"
-description: "L'assistente dello schermo per Mac: vede, ascolta, indica dove fare clic e agisce per te, fermandosi solo davanti a password, Vault e pagamenti."
+description: "L'assistente dello schermo per Mac: vede, ascolta, indica dove fare clic e agisce per te, e lascia a te password e Vault."
 ---
 
 **Skyberga** è l'assistente dello schermo di Mexerica su macOS. Compare come pannello flottante (**HUD**) sopra qualsiasi applicazione, vede lo schermo, ti ascolta, indica dove fare clic e agisce al posto tuo su questo Mac. Hai sempre tu il controllo.
 
-Skyberga funziona solo su macOS ed è attivo in tutti gli account. Attivo vuol dire che il pulsante e le impostazioni sono in vista: nessuna sessione e nessun microfono parte senza che tu lo chieda. Per disattivarlo, vai in **Impostazioni → Computer → Skyberga**. Se lo avevi già disattivato, resta disattivato. Su Windows e Linux quella schermata dice solo che non è ancora disponibile.
+<Note>Questa pagina descrive il **Desktop** 0.182.0. Le versioni precedenti chiedono ancora prima di alcuni passaggi.</Note>
+
+Skyberga funziona solo su macOS ed è attivo in tutti gli account. Attivo vuol dire che il suo volto nella barra laterale e le impostazioni sono in vista: nessuna sessione e nessun microfono parte senza che tu lo chieda. Per disattivarlo, vai in **Impostazioni → Computer → Skyberga**. Se lo avevi già disattivato, resta disattivato. Su Windows e Linux quella schermata dice solo che non è ancora disponibile.
+
+## Aprire Skyberga
+
+Dal **Desktop** 0.182.0 in poi, il volto di Skyberga nella barra laterale è l'unico ingresso.
+
+- **Un clic** attiva Skyberga, se è disattivato, e apre la sua barra. Se la barra è già aperta, il clic vi porta il cursore.
+- **Da qualsiasi pagina di una squadra:** non serve una conversazione aperta, e cambiare conversazione non chiude la sessione.
+- **Il volto mostra lo stato:** grigio, disattivato; a colori, pronto; con un punto, al lavoro; con aria preoccupata e un punto, ha bisogno di te.
+- **Il clic non lo disattiva mai.** Lo fai solo nelle Impostazioni.
+
+## La conversazione di Skyberga
+
+Ciò che scrivi, dici o indichi nel pannello va in una conversazione solo di Skyberga, e la risposta appare lì. Nulla finisce nella conversazione del Bot sullo schermo. Ce n'è una per ogni Mac in ogni squadra, la vedi solo tu, e resta fuori dall'elenco delle conversazioni e dalla ricerca. Il server della tua squadra deve essere aggiornato.
+
+- **Una richiesta alla volta:** ciò che chiedi mentre lavora aspetta il suo turno. **Ferma** chiude la richiesta in corso e scarta quelle in attesa.
+- **I tuoi account collegati restano fuori:** per usarli, chiedi a Skyberga di passare la richiesta a Berga o a uno dei tuoi Bot.
 
 ## Attivalo
 
 - **Usa Skyberga su questo Mac** attiva il pannello flottante e la scorciatoia per puntare.
-- **Consenti le modalità che agiscono** è attiva per impostazione predefinita. Quando è attiva, ogni sessione parte in **Agisci** e puoi passare a **Mostrami** o **In background**. Se è disattivata, Skyberga si limita a mostrare.
-- macOS richiede tre permessi: **Registrazione schermo** (per vedere cosa indichi; riapri l'app dopo averlo concesso), **Accessibilità** (per fare clic e scrivere) e **Microfono** (per **Live** e per parlare al pannello).
-- Sotto **App protette** vedi le app sempre protette fornite con Mexerica (gestori di password, Impostazioni di Sistema, app e siti bancari e Mexerica stesso) e puoi aggiungerne fino a 100 con **Add app**. Nelle app protette Skyberga non legge lo schermo, non punta e non agisce.
+- **Consenti le modalità che agiscono** è attiva per impostazione predefinita. Quando è attiva, Skyberga si apre nell'ultima modalità scelta, o in **Agisci** se non ne hai mai scelta una, e la modalità si attiva al clic. Se è disattivata, Skyberga si limita a mostrare.
+- macOS richiede tre permessi: **Registrazione schermo** (per vedere cosa indichi; riapri l'app dopo averlo concesso), **Accessibilità** (per indicare, fare clic e scrivere) e **Microfono** (per **Live** e per parlare al pannello).
+- Sotto **App protette** vedi le app sempre protette fornite con Mexerica (gestori di password, Impostazioni di Sistema, app e siti bancari e Mexerica stesso) e puoi aggiungerne fino a 100 con **Add app**. Nelle app protette Skyberga non legge lo schermo, non punta e non agisce. Con una schermata protetta in primo piano, puoi comunque chiedergli di aprire un’altra app o un altro sito.
 
 ## Mostrami, In background e Agisci
 
@@ -25,19 +43,19 @@ Il pannello offre tre modalità, sempre visibili in basso:
 | **In background** | Agisce nella finestra scelta senza muovere il mouse né prendere la tastiera. Puoi continuare a lavorare altrove. |
 | **Mostrami** | Guarda solo lo schermo e indica dove fare clic con frecce ed evidenziazioni. Non fa clic né scrive. |
 
-## Agisce senza chiedere, tranne password, Vault e pagamenti
+## Agisce senza chiedere; password e Vault restano a te
 
-In **Agisci** e **In background**, Skyberga agisce subito senza chiedere conferma a ogni passaggio. Si ferma e chiede il tuo permesso solo in tre casi, impossibili da disattivare:
+In **Agisci** e **In background**, Skyberga agisce subito, senza chiedere conferma a ogni passaggio. Tre cose hanno una protezione che non si può disattivare:
 
 - **Campo password** (e campi per codici di verifica);
 - **Vault**;
 - **Pagamento**: pulsanti e link che riconosce come conclusione di un acquisto o invio di denaro, come "Acquista ora", in qualsiasi sito o app; siti e app bancarie o di pagamento; e campi carta (numero, CVV, scadenza).
 
-In questi casi appare una scheda con la riga **Perché**, e scegli **Approva una volta** o **Rifiuta**. Quando la scheda è selezionata, **Invio** approva ed **Esc** rifiuta.
+Davanti a una password o nel Vault, Skyberga non scrive e ti dice che quella parte spetta a te. Un pagamento prosegue solo se la tua ultima richiesta nel pannello di Skyberga era di comprare o pagare: conta **3 secondi**, con **Annulla**, e ogni richiesta paga una volta sola. Altrimenti quel passaggio resta a te.
 
-Muovere il mouse o usare la tastiera non mette in pausa una sessione che hai aperto tu. Per mettere in pausa, premi **Esc due volte**: Skyberga mostra **Continua**. Non riprende mai da solo.
+Muovere il mouse o usare la tastiera non mette in pausa una sessione che hai aperto tu. Per mettere in pausa, premi **Esc due volte**: Skyberga mostra **Continua**. Se cade la connessione, va in pausa e riprende da solo quando torna, senza ripetere ciò che potrebbe essere già stato inviato. Se lo hai messo in pausa tu, aspetta **Continua**. Prima di riprendere, controlla che la finestra e il pulsante o il campo siano ancora gli stessi.
 
-Dopo ogni passo, Skyberga controlla lo schermo. Se non può confermare che ha funzionato, lo dice invece di dire che è fatto.
+Dopo ogni passo, Skyberga controlla lo schermo. Se non può confermare che ha funzionato, lo dice invece di dire che è fatto. Se la pagina cambia o si apre una finestra, guarda di nuovo e continua.
 
 ## Decisioni rapide
 
@@ -58,6 +76,7 @@ Ciò che hai digitato non viene mai inviato. Quando cambi fornitore, Skyberga ch
 - **vede** lo schermo e segue la finestra o l'app a cui passi, senza chiedere di nuovo;
 - **indica** con una freccia e una breve nota, come «fai clic qui» (in **Mostrami** e **Agisci**);
 - in **Agisci**, **fa clic**, **scrive** e **scorre** su un controllo;
+- in **Agisci**, fa anche **doppio clic** e **clic destro**, **trascina** e sceglie voci dai **menu** dell’app;
 - usa la **tastiera**: Invio, ⌘A, ⌘C, ⌘V, Cancella, ⌘W e ⌘Q (mai blocco schermo, chiusura sessione o uscita forzata, e mai su Mexerica stesso);
 - **scorre** l'intera finestra, **apre o cambia app** e **apre siti** (http e https).
 
@@ -65,7 +84,7 @@ Il pannello mostra le righe **Tu**, **Skyberga** e **Ora**. La riga **Ora** indi
 
 ### Configurare Live
 
-In **Impostazioni → Skyberga**, scegli il fornitore e cosa va in diretta, poi attiva **Allow Live mode**. Se cambi qualcosa, viene chiesto di nuovo il permesso.
+In **Impostazioni → Skyberga**, scegli il fornitore e cosa va in diretta. Questo consente già Live, e la scelta viene ricordata. Poi un clic su **Live** lo avvia, senza domande. Per non far partire Live, disattiva **Consenti modalità Live**. Se avevi già scelto un fornitore e Live non parte, attiva questa opzione una volta.
 
 - **Gemini Live** o **OpenAI Realtime:** voce e schermo, con la tua chiave o, quando offerto, tramite **Mexerica Cloud**, senza chiave.
 - **Natural conversation (beta):** ascolta, vede e parla nello stesso momento. Solo con la tua chiave Google. Costa circa 0,11 USD al minuto con lo schermo, addebitati anche in silenzio, e funziona meglio in inglese.
@@ -77,7 +96,7 @@ Cosa va in diretta: **Voce**, **Schermo** o entrambi. Almeno uno resta attivo. L
 
 - **Limite di costo per sessione:** **1 USD** (\$1) per impostazione predefinita, con scelte da 0,50 a 20 USD. Il pannello avvisa all'80% e Live va in pausa quando raggiunge il limite. È una stima: a fatturare è il fornitore.
 - **Block Live mode** disattiva Live senza influire sulla dettatura in chat.
-- **Se manca un permesso:** con il microfono o **Registrazione schermo** disattivati in macOS, Live va in pausa e mostra il motivo. Dopo averlo consentito, usa **Continue Live**, o **End Live** per fermare.
+- **Se manca un permesso:** con il microfono o **Registrazione schermo** disattivati in macOS, Live va in pausa e mostra il motivo. Dopo averlo consentito, usa **Continue Live**, o **End Live** per fermare. Se il problema è il microfono, un pulsante nell'avviso apre la schermata giusta di macOS. Con Mexerica in primo piano, Live ascolta e risponde, ma non vede mai la sua finestra.
 
 ### Mettere in pausa Live
 
@@ -97,7 +116,8 @@ Su **Desktop** più recente della 0.179.0, una barra in cima allo schermo mostra
 
 - **Una richiesta con più passaggi:** quando metti in pausa, la barra mostra cosa resta ancora da inviare, salvare o eliminare. Alla fine, elenca com'è andato ciascuno.
 - **Ho capito** chiude solo l'avviso. Un passaggio non confermato ricompare finché non fai clic su **Ho capito** o la sessione termina.
-- **Password, Vault o pagamento:** la barra aspetta **20 secondi**. Senza risposta, solo quel passaggio non viene fatto e il resto continua. Dopo il secondo di fila senza risposta, Skyberga va in pausa finché non fai clic su **Continua**.
+- **Password, Vault o pagamento:** quando Skyberga si ferma su uno di questi, quel passaggio non viene fatto. La barra ti chiede di fare quella parte e poi di chiedere il resto.
+- **Scorrimento continuo:** la barra dice come fermarlo. Propone di dire “stop” solo quando funziona: **Rispondi quando dico “Skyberga”** attivo, app in inglese o portoghese e Live disattivato.
 - **Vicino al limite di Live:** all'80%, la barra chiede se consentire 1 USD (\$1) in più per questa sessione o **Keep the cap**. Senza risposta, il limite resta. Non supera mai 20 USD.
 
 ## Chiedere più cose insieme
@@ -107,7 +127,7 @@ In **Agisci** o **In background**, una sola richiesta può passare per più app 
 - **La persona giusta:** prima di scrivere e inviare un messaggio, la finestra deve mostrare il nome della persona o del gruppo che hai chiesto. Se mostra un altro nome, o nessuno, non viene inviato nulla.
 - **3 secondi per annullare:** prima di inviare o eliminare per sempre, la barra fa un conto alla rovescia e mostra **Annulla**. Più invii di seguito condividono un solo conto. Dopo una pausa, Skyberga controlla la destinazione e ricomincia il conto.
 - **La finestra giusta:** se apri un'altra app o un'altra conversazione, lì non viene inviato né eliminato nulla.
-- **Inviato o salvato:** Skyberga lo dice solo quando l'app lo mostra. Se il risultato è incerto, controlla nell'app prima di chiedere di nuovo. Inviato non significa che la persona l'abbia ricevuto o letto.
+- **Inviato o salvato:** Skyberga lo dice solo quando l'app lo mostra. Se il risultato è incerto, controlla nell'app prima di chiedere di nuovo. Inviato non significa che la persona l'abbia ricevuto o letto. Se un clic o un tasto è stato interrotto e potrebbe aver già funzionato, non ripete quell’azione in quella finestra finché non lo chiedi di nuovo.
 - **Hai cambiato idea?** Ferma il Bot o scrivigli, e i passaggi rimasti vengono scartati.
 - **Che cosa serve:** **Apri e usa le app** attivo e un server aggiornato. In Live, in **Agisci**, puoi chiederlo a voce, tranne con Gemini Live Duplex e GPT-Live 1.2.
 
@@ -121,12 +141,13 @@ In **Agisci** o **In background**, una sola richiesta può passare per più app 
 
 ## Punta e chiedi
 
-Ferma il mouse su ciò che vuoi. Senza fare clic, tieni premuta la scorciatoia **Punta e chiedi** (predefinita: **Control+Shift**, configurabile) finché la barra non mostra **Sto indicando**, poi rilascia.
+Tieni premuti **Control+Shift** e fai clic su ciò che vuoi, o trascina su un'area. Oppure usa il pulsante **Indica** nella barra, senza tasti: il clic o il trascinamento successivo sceglie, ed **Esc** esce.
 
-- Nella 0.180.0, fare clic, trascinare o fissare punti con questi tasti non funziona.
+- Anche tenere premuti i tasti su qualcosa e rilasciare lo sceglie. Il clic non arriva mai all'app sottostante.
 - Controlli il ritaglio e scrivi la domanda. Nulla lascia il Mac prima dell'invio.
 - La risposta compare in un riquadro e può essere **Copiata**, **Incollata nell'app** o aperta nella **conversazione**.
 - In **In background** la risposta non viene incollata nell'app: usa **Copia** o passa ad **Agisci**.
+- **Se non viene scelto nulla,** la barra dice perché: un permesso di macOS è disattivato, è in uso un campo password, il clic era su Mexerica, l'app o la pagina è protetta, oppure non è stato possibile leggere la finestra. Se manca un permesso, un pulsante apre la schermata giusta di macOS.
 - Nelle app protette compare uno scudo al posto dell'evidenziazione; non legge e non incolla nulla.
 - **Ascolta mentre indichi** (attivo): mentre tieni premuta la scorciatoia, ciò che dici diventa il testo della domanda, e lo controlli prima di inviare. Funziona dopo che hai consentito il microfono; indicare non chiede mai questo permesso. Se l'avevi già disattivato, resta disattivato.
 
@@ -146,6 +167,10 @@ Serve un **Desktop** più recente della 0.179.0. Le frasi funzionano in inglese 
 - **Pausa, continua, termina:** “stop” o “pause” mette subito in pausa senza perdere il lavoro. “Continue” riprende. “End session” termina la sessione. Funziona anche con **Comandi istantanei** disattivato.
 - **Trovare qualcosa sullo schermo:** “where is Save?”, “show me Settings” o “circle Save” segna quelle parole nella finestra in primo piano con un riquadro o un cerchio e una freccia, per circa 6 secondi. Non fa mai clic, ed è il Mac stesso a leggere la finestra. Trova parole scritte, non icone senza nome. Se non ne trova, o ne trova più di quattro, la richiesta va nella conversazione. Funziona in **Mostrami** e **Agisci**, con **Comandi istantanei** e **Disegna sullo schermo** attivi.
 - **Volume:** in **Agisci**, “turn up the volume”, “turn it down”, “mute” e “unmute” cambiano l'audio del Mac. Alcuni monitor e altoparlanti non hanno un volume che il Mac possa cambiare.
+- In **Agisci**, chiedigli in inglese «keep scrolling until I say stop» per far scorrere la pagina da sola. Di’ o scrivi «faster», «slower» o «stop». Funziona anche in portoghese.
+- Sempre in **Agisci**, «click this» fa clic su ciò che si trova sotto il mouse. Puoi anche chiedergli di chiudere la scheda del browser in primo piano. Nelle pagine di Safari, «click this» a volte non funziona. In quel caso, Skyberga ti avvisa e non fa clic su nulla.
+- Il volume del Mac si abbassa mentre gli parli dal microfono di questo Mac, poi torna come prima. Per disattivare questa funzione, apri **Impostazioni → Skyberga**.
+- In **Impostazioni → Skyberga**, elenca i nomi di persone, luoghi e progetti che dici spesso, così la voce su questo Mac ne tiene conto. Fino a 50.
 - **Ancora:** “again” ripete il comando di scorrimento, scheda, zoom, indietro o volume che hai appena dato. Se non è riuscito o non si può ripetere, il pannello lo dice e al Bot non arriva nulla.
 - **Frasi di tutti i giorni:** funzionano anche “scroll down a bit”, “go back” o “can you open Notes?”.
 - **Hai cambiato idea?** Esci dal pulsante del microfono prima di rilasciare: quello che hai detto viene scartato.

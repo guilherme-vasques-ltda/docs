@@ -1,19 +1,37 @@
 ---
 title: "Skyberga"
 sidebarTitle: "Skyberga"
-description: "The Mac screen assistant: it sees, listens, points where to click and acts for you, stopping only at passwords, the Vault and payments."
+description: "The Mac screen assistant: it sees, listens, points where to click and acts for you, and leaves passwords and the Vault to you."
 ---
 
 **Skyberga** is Mexerica's screen assistant on macOS. It appears as a floating panel (**HUD**) over any application, sees the screen, listens to you, points where to click and acts for you on this Mac. You are always in control.
 
-Skyberga works on macOS only and is on in every account. On means the button and the settings are in sight: no session and no microphone starts until you ask. To turn it off, go to **Settings → Computers → Skyberga**. If you had already turned it off, it stays off. On Windows and Linux, that screen only says it is not available there yet.
+<Note>This page describes **Desktop** 0.182.0. Older versions still ask before some steps.</Note>
+
+Skyberga works on macOS only and is on in every account. On means its face on the side bar and the settings are in sight: no session and no microphone starts until you ask. To turn it off, go to **Settings → Computers → Skyberga**. If you had already turned it off, it stays off. On Windows and Linux, that screen only says it is not available there yet.
+
+## Open Skyberga
+
+From **Desktop** 0.182.0 on, Skyberga's face on the side bar is the only way in.
+
+- **One click** turns Skyberga on, if it is off, and opens its bar. If the bar is already open, the click puts the cursor in it.
+- **From any page of a team:** you do not need a conversation open, and changing conversation does not end the session.
+- **The face shows how it is:** gray, off; in color, ready; with a dot, working; with a worried look and a dot, it needs you.
+- **The click never turns it off.** You do that only in Settings.
+
+## Skyberga's own conversation
+
+What you write, say or point at in the panel goes to a conversation that belongs to Skyberga, and the answer appears there. Nothing goes to the Bot's conversation on the screen. There is one for each Mac in each team, only you see it, and it stays out of the conversation list and search. It needs your team's server to be updated.
+
+- **One request at a time:** what you ask while it works waits its turn. **Stop** ends the current request and drops the ones waiting.
+- **Your connected accounts stay out:** for those, ask Skyberga to pass the request to Berga or to one of your Bots.
 
 ## Turn it on
 
 - **Use Skyberga on this Mac** turns on the floating panel and the pointing shortcut.
-- **Allow the modes that act** is on by default. On, every session starts in **Act**, and you can switch to **Show me** or **Background**. Off, Skyberga only shows.
-- macOS asks for three permissions: **Screen Recording** (to see what you point at; reopen the app after granting it), **Accessibility** (to click and type) and **Microphone** (for **Live** and to talk to the panel).
-- Under **Protected apps**, you see the always-protected apps that ship with Mexerica (password managers, System Settings, banking apps and sites, and Mexerica itself) and can add up to 100 of your own with **Add app**. In protected apps Skyberga does not read the screen, point or act.
+- **Allow the modes that act** is on by default. On, Skyberga opens in the mode you last chose, or in **Act** if you never chose one, and a mode turns on at the click. Off, Skyberga only shows.
+- macOS asks for three permissions: **Screen Recording** (to see what you point at; reopen the app after granting it), **Accessibility** (to point, click and type) and **Microphone** (for **Live** and to talk to the panel).
+- Under **Protected apps**, you see the always-protected apps that ship with Mexerica (password managers, System Settings, banking apps and sites, and Mexerica itself) and can add up to 100 of your own with **Add app**. In protected apps Skyberga does not read the screen, point or act. With a protected screen in front, you can still ask it to open another app or site.
 
 ## Show me, Background and Act
 
@@ -25,19 +43,19 @@ The panel has three modes, always visible at the bottom:
 | **Background** | Acts in the chosen window without moving your mouse or taking your keyboard. You keep working elsewhere. |
 | **Show me** | Only looks at the screen and shows where to click, with arrows and highlights. It does not click or type. |
 
-## It acts without asking, except passwords, the Vault and payments
+## It acts without asking; passwords and the Vault stay with you
 
-In **Act** and **Background**, Skyberga acts right away, without asking for approval at each step. It stops and asks you in only three cases, which cannot be turned off:
+In **Act** and **Background**, Skyberga acts right away, without asking for approval at each step. Three things have a protection that cannot be turned off:
 
 - **Password field** (and verification code fields);
 - **Vault**;
 - **Payment**: buttons and links it recognizes as finishing a purchase or sending money, such as "Buy now", on any site or app; payment and banking sites and apps; and card fields (number, CVV, expiry).
 
-In these cases a card appears with a **Why** line, and you choose **Approve once** or **Decline**. With the card in focus, **Enter** approves and **Esc** declines.
+At a password or in the Vault, Skyberga does not type and tells you that part is yours. A payment goes on only when your last request in the Skyberga panel asked to buy or pay: it counts **3 seconds**, with **Cancel**, and each request pays once. Otherwise, that step is left to you.
 
-Moving the mouse or using the keyboard does not pause a session you opened. To pause, press **Esc twice**: Skyberga then shows **Continue**. It never resumes on its own.
+Moving the mouse or using the keyboard does not pause a session you opened. To pause, press **Esc twice**: Skyberga then shows **Continue**. If the connection drops, it pauses and goes on by itself when the connection returns, without repeating what may already have been sent. If you paused it yourself, it waits for **Continue**. Before it goes on, it checks that the window and the button or field are still the same.
 
-After each step, Skyberga checks the screen. If it cannot confirm that it worked, it says so instead of saying it is done.
+After each step, Skyberga checks the screen. If it cannot confirm that it worked, it says so instead of saying it is done. If the page changes or a window opens, it looks again and goes on.
 
 ## Quick decisions
 
@@ -58,6 +76,7 @@ What you typed is never sent. When you change provider, Skyberga asks for the pe
 - **sees** the screen and follows the window or app you switch to, without asking again;
 - **points** with an arrow and a short note, such as "click here" (in **Show me** and **Act**);
 - in **Act**, **clicks**, **types** and **scrolls** on a control;
+- in **Act**, also **double-clicks**, **right-clicks**, **drags** and picks items from the app’s **menus**;
 - uses the **keyboard**: Enter, ⌘A, ⌘C, ⌘V, Delete, ⌘W and ⌘Q (never lock screen, log out or force quit, and never on Mexerica itself);
 - **scrolls** the whole window, **opens or switches apps** and **opens sites** (http and https).
 
@@ -65,7 +84,7 @@ The panel shows the **You**, **Skyberga** and **Now** lines. The **Now** line sa
 
 ### Set up Live
 
-In **Settings → Skyberga**, choose the provider and what goes live, then turn on **Allow Live mode**. If you change something, it asks for the permission again.
+In **Settings → Skyberga**, choose the provider and what goes live. That already allows Live, and the choice is remembered. After that, one click on **Live** starts it, with no question. To keep Live from starting, turn off **Allow Live mode**. If you had chosen a provider before and Live does not start, turn that switch on once.
 
 - **Gemini Live** or **OpenAI Realtime:** voice and screen, with your own key or, when offered, through **Mexerica Cloud**, without a key.
 - **Natural conversation (beta):** listens, sees and speaks at the same time. Only with your own Google key. It costs about US$0.11 per minute with the screen, billed even in silence, and works best in English.
@@ -77,7 +96,7 @@ What goes live: **Voice**, **Screen** or both. At least one stays on. The screen
 
 - **Cost cap per session:** **US\$1** by default, with choices from US\$0.50 to US\$20. The panel warns at 80%, and Live pauses when it reaches the cap. It is an estimate: the provider is the one that bills you.
 - **Block Live mode** turns Live off without affecting chat dictation.
-- **If a permission is missing:** with the microphone or **Screen Recording** off in macOS, Live pauses and shows why. After you allow it, use **Continue Live**, or **End Live** to stop.
+- **If a permission is missing:** with the microphone or **Screen Recording** off in macOS, Live pauses and shows why. After you allow it, use **Continue Live**, or **End Live** to stop. For a microphone problem, a button in the notice opens the right macOS screen. With Mexerica in front, Live listens and answers, but never sees its window.
 
 ### Pause Live
 
@@ -97,7 +116,8 @@ On **Desktop** newer than 0.179.0, a bar at the top of the screen shows what Sky
 
 - **A request with several steps:** when you pause, the bar shows what is still left to send, save or delete. At the end, it lists how each one went.
 - **Got it** only closes the notice. A step that was not confirmed comes back until you click **Got it** or the session ends.
-- **Password, Vault or payment:** the bar waits **20 seconds**. With no answer, only that step is not done, and the rest goes on. After the second one in a row with no answer, Skyberga pauses until you click **Continue**.
+- **Password, Vault or payment:** when Skyberga stops at one of these, that step is not done. The bar asks you to do that part and then ask for the rest.
+- **Scrolling without stopping:** the bar says how to stop. It offers “say stop” only when that works: **Answer when I say “Skyberga”** on, the app in English or Portuguese, and Live off.
 - **Close to the Live cap:** at 80%, the bar asks whether to allow US\$1 more for this session or **Keep the cap**. With no answer, the cap stands. It never goes past US\$20.
 
 ## Ask for several things at once
@@ -107,7 +127,7 @@ In **Act** or **Background**, one request can go through several apps and sites,
 - **The right person:** before writing and sending a message, the window must show the name of the person or group you asked for. If it shows another name, or none, nothing is sent.
 - **3 seconds to cancel:** before sending or deleting for good, the bar counts down and shows **Cancel**. Several sends in a row share one countdown. After a pause, Skyberga checks the destination and counts again.
 - **The right window:** if you open another app or conversation, nothing is sent or deleted there.
-- **Sent or saved:** Skyberga says so only when the app shows it. If the result is uncertain, check the app before asking again. Sent does not mean the person received or read it.
+- **Sent or saved:** Skyberga says so only when the app shows it. If the result is uncertain, check the app before asking again. Sent does not mean the person received or read it. If a click or a key press was interrupted and may already have worked, Skyberga does not repeat it in that window until you ask again.
 - **Changed your mind?** Stop the Bot or write to it, and the steps left are dropped.
 - **What it needs:** **Open and use apps** turned on and an up-to-date server. In Live, in **Act**, you can ask by voice, except with Gemini Live Duplex and GPT-Live 1.2.
 
@@ -121,12 +141,13 @@ In **Act** or **Background**, one request can go through several apps and sites,
 
 ## Point and Ask
 
-Rest the mouse on what you want. Without clicking, hold the **Point and Ask** shortcut (default: **Control+Shift**, configurable) until the bar shows **Pointing**, then let go.
+Hold **Control+Shift** and click what you want, or drag over an area. Or choose **Point** in the bar, with no keys: the next click or drag picks, and **Esc** leaves.
 
-- In 0.180.0, clicking, dragging or pinning targets with these keys does not work.
+- Holding the keys over something and letting go also picks it. The click never reaches the app below.
 - You check the crop and write the question. Nothing leaves the Mac before you send it.
 - The answer appears in a popup and can be **Copied**, **Pasted into the app** or opened in the **conversation**.
 - In **Background**, the answer is not pasted into the app: use **Copy** or switch to **Act**.
+- **If nothing is picked,** the bar says why: a macOS permission is off, a password field is in use, the click was on Mexerica, the app or page is protected, or the window could not be read. If a permission is missing, a button opens the right macOS screen.
 - In protected apps the shield appears instead of the highlight; it does not read or paste there.
 - **Listen while you point** (on): while you hold the shortcut, what you say becomes the text of the question, and you check it before sending. It works once you have allowed the microphone; pointing never asks for that permission. If you had already turned it off, it stays off.
 
@@ -146,6 +167,10 @@ These need a **Desktop** newer than 0.179.0. The phrases work in English and Por
 - **Pause, continue, end:** “stop” or “pause” pauses at once and keeps the work. “Continue” goes on. “End session” ends it. They work even with **Instant commands** off.
 - **Find something on the screen:** “where is Save?”, “show me Settings” or “circle Save” marks those words in the window in front with a box or a circle and an arrow, for about 6 seconds. It never clicks, and the Mac reads the window itself. It finds written words, not icons without a name. If it finds none, or more than four, the request goes to the conversation. It works in **Show me** and **Act**, with **Instant commands** and **Draw on screen** on.
 - **Volume:** in **Act**, “turn up the volume”, “turn it down”, “mute” and “unmute” change the sound of the Mac. Some monitors and speakers have no volume the Mac can change.
+- In **Act**, ask it to “keep scrolling until I say stop”. Say or write “faster”, “slower” or “stop”.
+- Also in **Act**, “click this” clicks what is under the mouse. You can also ask it to close the browser tab in front. On Safari pages, “click this” sometimes does not work. In that case, Skyberga tells you and clicks nothing.
+- The Mac's sound goes down while you talk to Skyberga through this Mac's microphone, then comes back. To turn this off, open **Settings → Skyberga**.
+- In **Settings → Skyberga**, list the names of people, places and projects you often say, so voice on this Mac takes them into account. Up to 50.
 - **Again:** “again” repeats the scroll, tab, zoom, back or volume command you gave just before. If that command failed or cannot be repeated, the panel says so and nothing goes to the Bot.
 - **Everyday phrases:** “scroll down a bit”, “go back” or “can you open Notes?” work too.
 - **Changed your mind?** Slide off the microphone button before letting go: what you said is thrown away.
