@@ -1,18 +1,29 @@
 ---
 title: "Skyberga"
 sidebarTitle: "Skyberga"
-description: "Asystent ekranowy na Maca: widzi, słucha, pokazuje gdzie kliknąć i działa za Ciebie, zatrzymując się tylko przy hasłach, Vaulcie i płatnościach."
+description: "Asystent ekranowy na Maca: widzi, słucha, pokazuje, gdzie kliknąć, i działa za Ciebie, a hasła i Vault zostawia Tobie."
 ---
 
 **Skyberga** to asystent ekranowy Mexerica dla macOS. Pojawia się jako pływający panel (**HUD**) nad dowolną aplikacją, widzi ekran, słucha Cię, pokazuje gdzie kliknąć i działa za Ciebie na tym Macu. Zawsze masz pełną kontrolę.
 
-Skyberga działa tylko na macOS i jest włączony na każdym koncie. Włączony znaczy, że przycisk i ustawienia są widoczne: żadna sesja ani mikrofon nie uruchomi się bez Twojej prośby. Aby go wyłączyć, przejdź do **Ustawienia → Komputery → Skyberga**. Jeśli był już przez Ciebie wyłączony, taki pozostanie. W Windows i Linux ten ekran mówi tylko, że nie jest tam jeszcze dostępny.
+<Note>Ta strona opisuje **Desktop** nowszy niż 0.180.0. Starsze wersje nadal pytają przed niektórymi krokami.</Note>
+
+Skyberga działa tylko na macOS i jest włączony na każdym koncie. Włączony znaczy, że jego twarz na pasku bocznym i ustawienia są widoczne: żadna sesja ani mikrofon nie uruchomi się bez Twojej prośby. Aby go wyłączyć, przejdź do **Ustawienia → Komputery → Skyberga**. Jeśli był już przez Ciebie wyłączony, taki pozostanie. W Windows i Linux ten ekran mówi tylko, że nie jest tam jeszcze dostępny.
+
+## Otwieranie Skyberga
+
+W **Desktop** nowszym niż 0.180.0 twarz Skyberga na pasku bocznym to jedyne wejście.
+
+- **Jedno kliknięcie** włącza Skyberga, jeśli jest wyłączony, i otwiera jego pasek w rozmowie widocznej na ekranie. Jeśli pasek jest już otwarty, kliknięcie ustawia w nim kursor.
+- **Brak otwartej rozmowy:** Skyberga włącza się i prosi, aby otworzyć jedną ze swoich rozmów i kliknąć ponownie.
+- **Twarz pokazuje stan:** szara – wyłączony; kolorowa – gotowy; z kropką – pracuje; ze zmartwioną miną i kropką – potrzebuje Cię.
+- **Kliknięcie nigdy go nie wyłącza.** Zrobisz to tylko w Ustawieniach.
 
 ## Włączanie
 
 - **Używaj Skyberga na tym Macu** włącza pływający panel i skrót do wskazywania.
-- **Zezwól na tryby wykonujące akcje** jest domyślnie włączone. Gdy jest włączone, każda sesja startuje w trybie **Działaj**, a możesz przełączyć się na **Pokaż mi** lub **W tle**. Gdy jest wyłączone, Skyberga tylko pokazuje.
-- macOS poprosi o trzy uprawnienia: **Nagrywanie ekranu** (aby widzieć, co wskazujesz; uruchom ponownie aplikację po przyznaniu), **Dostępność** (do klikania i pisania) oraz **Mikrofon** (dla **Live** i do mówienia do panelu).
+- **Zezwól na tryby wykonujące akcje** jest domyślnie włączone. Gdy jest włączone, Skyberga otwiera się w ostatnio wybranym trybie, a jeśli żaden nie był wybrany, w trybie **Działaj**; tryb włącza się od razu po kliknięciu. Gdy jest wyłączone, Skyberga tylko pokazuje.
+- macOS poprosi o trzy uprawnienia: **Nagrywanie ekranu** (aby widzieć, co wskazujesz; uruchom ponownie aplikację po przyznaniu), **Dostępność** (do wskazywania, klikania i pisania) oraz **Mikrofon** (dla **Live** i do mówienia do panelu).
 - W sekcji **Chronione aplikacje** zobaczysz aplikacje zawsze chronione przez Mexerica (menedżery haseł, Ustawienia systemowe, aplikacje i strony bankowe oraz samą Mexerica) i możesz dodać do 100 własnych przez **Dodaj aplikację**. W chronionych aplikacjach Skyberga nie czyta ekranu, nie wskazuje ani nie działa.
 
 ## Pokaż mi, W tle i Działaj
@@ -25,19 +36,19 @@ Panel ma na dole zawsze widoczne trzy tryby:
 | **W tle** | Działa w wybranym oknie bez ruszania Twojej myszy i przejmowania klawiatury. Możesz pracować dalej gdzie indziej. |
 | **Pokaż mi** | Tylko patrzy na ekran i pokazuje strzałkami oraz podświetleniem, gdzie kliknąć. Nie klika i nie pisze. |
 
-## Działa bez pytania, oprócz haseł, Vaultu i płatności
+## Działa bez pytania; hasła i Vault zostają po Twojej stronie
 
-W trybach **Działaj** i **W tle** Skyberga działa od razu, bez pytania przy każdym kroku. Zatrzymuje się i pyta tylko w trzech sytuacjach, których nie można wyłączyć:
+W trybach **Działaj** i **W tle** Skyberga działa od razu, bez pytania przy każdym kroku. Trzy rzeczy mają ochronę, której nie można wyłączyć:
 
 - **Pole hasła** (oraz pola kodów weryfikacyjnych);
 - **Vault**;
 - **Płatność**: przyciski i linki, które rozpoznaje jako dokończenie zakupu lub wysłanie pieniędzy, np. „Kup teraz”, na każdej stronie i w każdej aplikacji; strony i aplikacje płatnicze lub bankowe; oraz pola kart (numer, CVV, data ważności).
 
-W takich sytuacjach pojawia się karta z linią **Dlaczego**, a Ty wybierasz **Zatwierdź raz** lub **Odrzuć**. Gdy karta jest aktywna, **Enter** zatwierdza, a **Esc** odrzuca.
+Przy haśle ani w Vaulcie Skyberga niczego nie wpisuje i mówi, że ta część należy do Ciebie. Płatność idzie dalej tylko wtedy, gdy Twoja ostatnia prośba w panelu Skyberga dotyczyła zakupu lub zapłaty: odlicza **3 sekundy**, z przyciskiem **Anuluj**, a jedna prośba płaci tylko raz. W innym razie ten krok zostaje dla Ciebie.
 
 Ruch myszy ani używanie klawiatury nie wstrzymuje sesji, którą otworzysz. Aby ją wstrzymać, naciśnij **dwa razy Esc**: Skyberga pokaże **Kontynuuj**. Nigdy nie wznawia się sam.
 
-Po każdym kroku Skyberga sprawdza ekran. Jeśli nie może potwierdzić, że się udało, mówi o tym zamiast twierdzić, że gotowe.
+Po każdym kroku Skyberga sprawdza ekran. Jeśli nie może potwierdzić, że się udało, mówi o tym zamiast twierdzić, że gotowe. Jeśli strona się zmieni lub otworzy się okno, patrzy jeszcze raz i działa dalej.
 
 ## Szybkie decyzje
 
@@ -66,7 +77,7 @@ Panel pokazuje wiersze **Ty**, **Skyberga** i **Teraz**. Wiersz **Teraz** mówi,
 
 ### Konfiguracja Live
 
-W **Ustawienia → Skyberga** wybierz dostawcę i to, co ma być przesyłane, a potem włącz **Zezwól na tryb Live**. Po każdej zmianie aplikacja ponownie prosi o zgodę.
+W **Ustawienia → Skyberga** wybierz dostawcę i to, co ma być przesyłane. To już zezwala na Live, a wybór zostaje zapamiętany. Potem jedno kliknięcie **Live** uruchamia go bez pytania. Aby Live się nie uruchamiał, wyłącz **Zezwól na tryb Live**. Jeśli dostawca był wybrany już wcześniej, a Live się nie uruchamia, włącz tę opcję jeden raz.
 
 - **Gemini Live** lub **OpenAI Realtime:** głos i ekran, z własnym kluczem albo, gdy jest to oferowane, przez **Mexerica Cloud**, bez klucza.
 - **Naturalna rozmowa (beta):** słucha, widzi i mówi jednocześnie. Tylko z własnym kluczem Google. Kosztuje około 0,11 USD za minutę z ekranem, naliczane nawet w ciszy, i najlepiej działa po angielsku.
@@ -78,7 +89,7 @@ Co jest przesyłane: **Głos**, **Ekran** lub oba. Przynajmniej jedno pozostaje 
 
 - **Limit kosztu na sesję:** domyślnie **1 USD**, do wyboru od 0,50 do 20 USD. Panel ostrzega przy 80%, a po osiągnięciu limitu Live się wstrzymuje. To szacunek: rachunek wystawia dostawca.
 - **Zablokuj tryb Live** wyłącza Live bez wpływu na dyktowanie w czacie.
-- **Gdy brakuje uprawnienia:** jeśli mikrofon lub **Nagrywanie ekranu** są wyłączone w macOS, Live się wstrzymuje i pokazuje powód. Po zezwoleniu użyj **Kontynuuj Live**, albo **Zakończ Live**, aby zakończyć.
+- **Gdy brakuje uprawnienia:** jeśli mikrofon lub **Nagrywanie ekranu** są wyłączone w macOS, Live się wstrzymuje i pokazuje powód. Po zezwoleniu użyj **Kontynuuj Live**, albo **Zakończ Live**, aby zakończyć. Przy problemie z mikrofonem przycisk w powiadomieniu otwiera właściwy ekran macOS. Gdy Mexerica jest na wierzchu, Live słucha i odpowiada, ale nigdy nie widzi jej okna.
 
 ### Wstrzymywanie Live
 
@@ -98,7 +109,8 @@ Na **Desktopie** nowszym niż 0.179.0 pasek u góry ekranu pokazuje, co robi Sky
 
 - **Prośba z kilkoma krokami:** gdy wstrzymasz, pasek pokazuje, co jeszcze zostało do wysłania, zapisania lub usunięcia. Na końcu wypisuje, jak poszło każde z nich.
 - **Got it** tylko zamyka powiadomienie. Niepotwierdzony krok wraca, dopóki nie klikniesz **Got it** lub sesja się nie skończy.
-- **Hasło, Vault lub płatność:** pasek czeka **20 sekund**. Bez odpowiedzi tylko ten krok nie zostanie wykonany, a reszta idzie dalej. Po drugim z rzędu bez odpowiedzi Skyberga wstrzymuje się, dopóki nie klikniesz **Kontynuuj**.
+- **Hasło, Vault lub płatność:** gdy Skyberga zatrzyma się na jednym z nich, ten krok nie zostanie wykonany. Pasek prosi, aby zrobić tę część samodzielnie, a potem poprosić o resztę.
+- **Przewijanie bez końca:** pasek mówi, jak je zatrzymać. Proponuje powiedzenie „stop” tylko wtedy, gdy to działa: **Odpowiadaj, gdy powiem „Skyberga”** włączone, aplikacja po angielsku lub portugalsku i Live wyłączony.
 - **Blisko limitu Live:** przy 80% pasek pyta, czy pozwolić na 1 USD więcej w tej sesji, czy **Keep the cap**. Bez odpowiedzi limit zostaje. Nigdy nie przekracza 20 USD.
 
 ## Poproś o kilka rzeczy naraz
@@ -122,12 +134,13 @@ W trybie **Działaj** lub **W tle** jedna prośba może przejść przez kilka ap
 
 ## Wskaż i zapytaj
 
-Zatrzymaj mysz na tym, co chcesz wskazać. Bez klikania przytrzymaj skrót **Wskaż i zapytaj** (domyślnie: **Control+Shift**, do zmiany), aż pasek pokaże **Wskazuję**, i puść.
+Przytrzymaj **Control+Shift** i kliknij to, o co chodzi, albo przeciągnij po obszarze. Możesz też użyć przycisku **Wskaż** na pasku, bez klawiszy: następne kliknięcie lub przeciągnięcie wybiera, a **Esc** kończy.
 
-- W 0.180.0 klikanie, przeciąganie ani przypinanie celów z tymi klawiszami nie działa.
+- Przytrzymanie klawiszy nad czymś i puszczenie też to wybiera. Kliknięcie nigdy nie trafia do aplikacji pod spodem.
 - Sprawdzasz wycinek i piszesz pytanie. Nic nie opuszcza Maca, zanim go nie wyślesz.
 - Odpowiedź pojawia się w dymku i może być **Skopiowana**, **Wklejona do aplikacji** lub otwarta w **rozmowie**.
 - W trybie **W tle** odpowiedź nie jest wklejana do aplikacji: użyj **Kopiuj** albo przełącz się na **Działaj**.
+- **Jeśli nic nie zostało wybrane,** pasek mówi dlaczego: uprawnienie macOS jest wyłączone, używane jest pole hasła, kliknięcie trafiło w Mexerica, aplikacja lub strona jest chroniona albo nie udało się odczytać okna. Gdy brakuje uprawnienia, przycisk otwiera właściwy ekran macOS.
 - W chronionych aplikacjach zamiast podświetlenia pojawia się tarcza; nic nie jest tam czytane ani wklejane.
 - **Słuchaj podczas wskazywania** (włączone): gdy trzymasz skrót, to, co mówisz, staje się tekstem pytania, a Ty sprawdzasz go przed wysłaniem. Działa, gdy mikrofon ma już zgodę; wskazywanie nigdy o nią nie prosi. Jeśli ta opcja była już u Ciebie wyłączona, pozostaje wyłączona.
 
