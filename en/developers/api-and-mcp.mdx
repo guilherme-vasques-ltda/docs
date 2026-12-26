@@ -44,6 +44,8 @@ Tools never grant access the caller does not already have.
 
 ### Tools
 
+When a tool throws a recognized error, `tools/call` returns `isError: true` with `structuredContent.code` and `structuredContent.is_retryable`. A rate limit or temporary network failure can clear with time. For invalid arguments or a missing item, check the request instead. Unknown exceptions still return JSON-RPC error `-32603`. A retry hint does not mean the first call had no effect. Check before repeating an action.
+
 | Tool | What it does |
 | --- | --- |
 | `nuphos_list_teams` | Lists the teams you can access |

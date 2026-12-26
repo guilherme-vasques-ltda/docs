@@ -44,6 +44,8 @@ As ferramentas nunca dão acesso que quem chama ainda não tem.
 
 ### Ferramentas
 
+Quando a ferramenta gera um erro conhecido, `tools/call` devolve `isError: true` com `structuredContent.code` e `structuredContent.is_retryable`. Um limite de uso ou uma falha de rede pode passar com o tempo. Se os dados forem inválidos ou o item não existir, confira o pedido. Erros inesperados continuam com o código `-32603` do JSON-RPC. Mesmo que seja possível tentar de novo, confira se a primeira chamada já fez a alteração.
+
 | Ferramenta | O que faz |
 | --- | --- |
 | `nuphos_list_teams` | Lista as equipes que você pode acessar |
