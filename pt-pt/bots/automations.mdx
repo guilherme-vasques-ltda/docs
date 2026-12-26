@@ -148,7 +148,7 @@ A automação olha primeiro para os seus próprios dados e só acorda o Bot se a
 
 - **Primeira verificação:** só regista o ponto de partida. Não acorda o Bot.
 - **Onde se aplica:** só numa conversa que mais ninguém possa ler, nem sequer um canal externo.
-- **Se o Bot estiver ocupado:** essa vez é saltada, e a mudança seguinte acorda o Bot.
+- Se houver demasiadas verificações em curso, a automação salta a leitura e mantém o valor anterior. Se detetar uma alteração e a conversa estiver ocupada ou a autorização tiver sido retirada, guarda o novo valor e salta essa execução. O aviso não se repete quando a conversa fica livre.
 - **Se a leitura falhar:** o Bot não acorda. Depois de **3 falhas seguidas**, a automação fica em pausa e recebe um aviso.
 - **Para a parar:** desmarque a permissão e guarde. Nesse estado, o Bot também não acorda. Para o voltar a acordar sempre, escolha **Nenhuma**.
 - **Quem pode alterar:** só você. Um Bot nunca pode.
