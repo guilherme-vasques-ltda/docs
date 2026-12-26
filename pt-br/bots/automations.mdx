@@ -148,7 +148,8 @@ A automação olha primeiro os seus próprios dados e só acorda o Bot se algo m
 
 - **Primeira checagem:** só anota como as coisas estão. Não acorda o Bot.
 - **Onde vale:** só numa conversa que ninguém mais pode ler, nem um canal externo.
-- Se muitas checagens estiverem em andamento, a automação pula a leitura e mantém o valor anterior. Se encontrar uma mudança e a conversa estiver ocupada ou a autorização tiver sido retirada, ela guarda o novo valor e pula essa execução. Liberar a conversa não repete o aviso.
+- Se muitas checagens estiverem em andamento, a automação pula a leitura e mantém o valor anterior. Se a conversa estiver ocupada depois que a automação salvar a mudança, ela pula essa execução e não tenta de novo. Se você retirar a autorização, o Bot não acorda.
+- Só o dono da automação vê o motivo em **Editar** ou nos detalhes da **Agenda**: a conversa estava ocupada, a checagem perdeu a validade ou a autorização foi retirada.
 - **Se a leitura falhar:** o Bot não acorda. Depois de **3 falhas seguidas**, a automação é pausada e você recebe um aviso.
 - **Para parar:** desmarque a autorização e salve. Nesse estado o Bot também não acorda. Para voltar a acordar sempre, escolha **Nenhum**.
 - **Quem pode mudar:** só você. Um Bot nunca pode.
