@@ -19,6 +19,8 @@ bun run check:api      # verify the committed specification is up to date
 
 ## MCP server
 
+For long tool calls, `POST /mcp` sends a space every 20 seconds until the JSON response is ready. Read the whole response before parsing it. These spaces keep the connection active but don't extend your client's own time limit.
+
 Connect an MCP client to `POST /mcp`. The server accepts three kinds of credentials:
 
 - **An authenticated session or MCP OAuth token.** Unauthenticated requests get an MCP OAuth challenge.
