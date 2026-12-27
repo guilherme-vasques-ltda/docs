@@ -8,7 +8,7 @@ Berga peut jeter un œil à vos travaux de temps en temps et vous dire ce qui a 
 
 ## Mode Directeur
 
-**Où ça marche :** vous le configurez sur Desktop. Il tourne sur le serveur et continue donc avec l’application fermée. Il est activé par défaut sur **Juste me prévenir**, et l’administrateur du serveur peut le désactiver.
+**Où ça marche :** vous le configurez sur Desktop. Le serveur planifie les vérifications. Il est activé par défaut sur **Juste me prévenir**, et l’administrateur du serveur peut le désactiver.
 
 Le Directeur regarde les travaux immobiles depuis au moins 3 minutes et au plus 7 jours. Si rien n’a changé depuis la dernière fois, il n’appelle pas l’IA et ne coûte rien. Il n’archive, n’arrête, ne supprime, ne démarre et n’approuve jamais rien.
 
@@ -17,22 +17,35 @@ Le Directeur regarde les travaux immobiles depuis au moins 3 minutes et au plus 
 1. Ouvrez la **Tour de contrôle** sur Desktop.
 2. Dans **Stalled jobs**, cliquez sur **Mode Directeur**. Le bouton se trouve aussi dans les détails de Berga.
 3. Utilisez l’interrupteur pour l’activer ou le désactiver.
-4. Choisissez ce qu’il doit faire et à quelle fréquence vérifier : de 5 minutes à 1 jour (1 heure par défaut).
-5. Dans **Modèle**, choisissez l’IA. Par défaut, c’est **Comme Berga**.
-6. Pour vérifier tout de suite, cliquez sur **Vérifier maintenant**.
+4. Choisissez ce que doit faire le Directeur. Sous **Vérifier toutes les**, cliquez sur 5, 10, 15 ou 30 minutes ou sur 1, 2 ou 6 heures. L’intervalle par défaut est de 1 heure.
+5. Pour un autre intervalle, cliquez sur **Personnalisé**, indiquez entre 5 et 1 440 minutes et cliquez sur **Enregistrer**.
+6. Si vous hébergez votre serveur, ouvrez **Modèle principal** ou **Modèle de décision**. Choisissez le fournisseur, puis le modèle. Vous pouvez chercher par nom. Le Directeur enregistre votre choix uniquement lorsque vous sélectionnez le modèle.
+7. Pour vérifier tout de suite, cliquez sur **Vérifier maintenant**.
+
+Le panneau affiche la prochaine vérification et les limites du jour. Une question en attente déclenche une alerte et laisse avancer les autres tâches. L’activité distingue la mise en file, l’envoi automatique et le résultat signalé par la tâche.
 
 <Note>
-  L’option **S’en charger quand c’est possible** apparaît déjà, mais elle n’agit pas encore. Pour l’instant, le Directeur se contente de vous prévenir, même avec cette option choisie.
+  Pour utiliser **S’en charger quand c’est possible**, activez les vérifications planifiées et les réponses automatiques limitées. Le Directeur peut réessayer une lecture interrompue ou reprendre une étape demandée après deux suggestions acceptées sans modification dans le même projet ou échange. Modifier ou refuser interrompt cette série. Il ne valide aucune carte. Le Directeur apprend pour une même action dans un même contexte. Il reconnaît les demandes simples en anglais et en portugais pour lancer des tests locaux, vérifier les types ou lire un rapport local.
+
+  Si vous choisissez un modèle de décision, son fournisseur reçoit votre demande et la dernière question du Bot. Des frais peuvent s’appliquer. Sans réponse clairement favorable, le Directeur ne reprend pas le travail automatiquement.
 </Note>
+
+Sur **Mexerica Cloud**, seule l’option **Mexerica AI** apparaît avec un cadenas. Mexerica gère les deux modèles.
+
+**Serveur autohébergé.** Réutilisez vos connexions à l’IA et la connexion de décision de [Skyberga](/fr/apps/skyberga). Vous n’avez pas besoin d’une autre clé dans le Directeur. Nous recommandons **DeepSeek V4.1 Flash 1214** comme modèle principal et **Gemini Decision 2** pour la seconde vérification.
+
+Avec **Par défaut du système**, le Directeur utilise le modèle par défaut de votre équipe. À défaut, il utilise celui de Berga s’il est compatible. Le modèle de décision est **Désactivé** au départ.
+
+Utilisez Gemini Decision 2 directement via Google ou Jev 1.16 via TypeSafe. Les deux fonctionnent aussi via OpenRouter ou Vercel AI Gateway. Laissez l’ordinateur où vous avez configuré la connexion allumé et connecté à Internet.
 
 ### Réglages avancés
 
 Ouvrez **Réglages avancés** pour changer :
 
-- **Où il peut agir :** tous les travaux, uniquement les conversations épinglées ou seulement certains projets.
+- **Où il peut agir :** tous les travaux, uniquement les conversations épinglées ou seulement certains projets. La sélection conserve jusqu’à 50 conversations épinglées. Cliquez sur **Actualiser** pour utiliser les conversations épinglées actuellement.
 - **Nombre de fois par jour où il peut réfléchir :** de 1 à 48 (12 par défaut).
 - **Avis par jour :** de aucun à 10 (3 par défaut).
-- **Modèles :** jusqu’à 3 modèles de secours. Quand un modèle atteint sa limite, il passe au suivant.
+- **Modèles** sur votre propre serveur. Ajoutez jusqu’à 3 modèles de secours. Quand un modèle atteint sa limite, le Directeur passe au suivant.
 - **S’arrêter avant la limite du forfait :** sur **auto**, il s’arrête à 80 % de consommation avec le forfait gratuit et à 90 % avec les forfaits payants.
 - **Résumer la mémoire quand elle se remplit :** de 30 % à 95 % (50 % par défaut).
 - **Ce qu’il doit faire** (jusqu’à 4 000 caractères) et **Quoi lui demander à chaque fois** (jusqu’à 500). **Revenir à la valeur par défaut** rétablit le texte d’origine.

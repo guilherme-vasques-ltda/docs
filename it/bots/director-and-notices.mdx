@@ -8,7 +8,7 @@ Berga può guardare i tuoi lavori ogni tanto e dirti cosa ha bisogno di te. Ques
 
 ## Modalità regista
 
-**Dove funziona:** si configura su Desktop. Gira sul server, quindi continua anche con l'app chiusa. È attiva per impostazione predefinita come **Dimmelo e basta**, e l'amministratore del server può disattivarla.
+**Dove funziona:** si configura su Desktop. Il server pianifica le verifiche. È attiva per impostazione predefinita come **Dimmelo e basta**, e l'amministratore del server può disattivarla.
 
 Il regista guarda i lavori fermi da almeno 3 minuti e al massimo 7 giorni. Se non è cambiato niente dall'ultima volta, non chiama l'IA e non costa nulla. Non archivia, ferma, elimina, avvia né approva mai niente.
 
@@ -17,22 +17,35 @@ Il regista guarda i lavori fermi da almeno 3 minuti e al massimo 7 giorni. Se no
 1. Apri la **Torre di controllo** su Desktop.
 2. In **Stalled jobs**, fai clic su **Modalità regista**. Il pulsante è anche nei dettagli di Berga.
 3. Usa l'interruttore per attivarlo o disattivarlo.
-4. Scegli cosa deve fare e ogni quanto controllare: da 5 minuti a 1 giorno (predefinito 1 ora).
-5. In **Modello**, scegli l'IA. Il valore predefinito è **Uguale a Berga**.
-6. Per controllare subito, fai clic su **Controlla ora**.
+4. Scegli cosa deve fare il Direttore. In **Controlla ogni**, fai clic su 5, 10, 15 o 30 minuti oppure su 1, 2 o 6 ore. L’intervallo predefinito è di 1 ora.
+5. Per un intervallo diverso, fai clic su **Personalizzato**, inserisci un valore tra 5 e 1440 minuti e fai clic su **Salva**.
+6. Se gestisci un tuo server, apri **Modello principale** o **Modello decisionale**. Scegli prima il fornitore e poi il modello. Puoi cercare per nome. Il Direttore salva la scelta solo quando selezioni il modello.
+7. Per controllare subito, fai clic su **Controlla ora**.
+
+Il pannello mostra il prossimo controllo e i limiti giornalieri. Una domanda in sospeso genera un avviso e lascia proseguire gli altri lavori. La cronologia distingue la coda, l’invio automatico e il risultato comunicato dal lavoro.
 
 <Note>
-  L'opzione **Gestiscilo quando possibile** compare già, ma non agisce ancora. Per ora il regista ti avvisa soltanto, anche con quell'opzione scelta.
+  Per usare **Gestiscilo quando possibile**, attiva i controlli pianificati e le risposte automatiche limitate. Il Direttore può riprovare una lettura interrotta o riprendere un passaggio richiesto dopo due suggerimenti accettati senza modifiche nello stesso progetto o chat. Una modifica o un rifiuto interrompe la sequenza. Non approva schede. Il Direttore impara per la stessa azione nello stesso contesto. Riconosce richieste semplici in inglese e portoghese per eseguire test locali, controllare i tipi o leggere un rapporto locale.
+
+  Se scegli un modello decisionale, il fornitore riceve la tua richiesta e l’ultima domanda del Bot. Potrebbero esserci dei costi. Senza una risposta chiaramente positiva, il Direttore non riprende il lavoro in automatico.
 </Note>
+
+Su **Mexerica Cloud** vedi solo **Mexerica AI** con un lucchetto. Mexerica gestisce entrambi i modelli.
+
+**Server proprio.** Riutilizza le connessioni IA e la connessione decisionale di [Skyberga](/it/apps/skyberga). Non serve inserire un’altra chiave nel Direttore. Consigliamo **DeepSeek V4.1 Flash 1214** come modello principale e **Gemini Decision 2** per la seconda verifica.
+
+Con **Predefinito del sistema**, il Direttore usa il modello predefinito del team. Se non è disponibile, usa quello di Berga, se compatibile. All’inizio il modello decisionale è **Spento**.
+
+Puoi usare Gemini Decision 2 direttamente tramite Google o Jev 1.16 tramite TypeSafe. Entrambi funzionano anche tramite OpenRouter o Vercel AI Gateway. Tieni acceso e online il computer su cui hai configurato la connessione.
 
 ### Impostazioni avanzate
 
 Apri **Impostazioni avanzate** per cambiare:
 
-- **Dove può funzionare:** tutti i lavori, solo le conversazioni fissate o solo alcuni progetti.
+- **Dove può funzionare:** tutti i lavori, solo le conversazioni fissate o solo alcuni progetti. La selezione salva fino a 50 conversazioni fissate. Fai clic su **Aggiorna** per usare quelle attuali.
 - **Molte volte al giorno può pensare:** da 1 a 48 (predefinito 12).
 - **Avvisi al giorno:** da nessuno a 10 (predefinito 3).
-- **Modelli:** fino a 3 di riserva. Quando un modello raggiunge il limite, passa al successivo.
+- **Modelli** sul tuo server. Aggiungi fino a 3 modelli di riserva. Quando un modello raggiunge il limite, il Direttore passa al successivo.
 - **Interrompi prima del limite del piano:** in **Automatico**, si ferma all'80% di utilizzo nel piano gratuito e al 90% in quelli a pagamento.
 - **Riepiloga la memoria quando si riempie:** dal 30% al 95% (predefinito 50%).
 - **Cosa dovrebbe fare** (fino a 4.000 caratteri) e **Cosa chiedere ogni volta** (fino a 500). **Ritorno all'impostazione predefinita** ripristina il testo originale.

@@ -8,7 +8,7 @@ O Berga pode olhar os seus trabalhos de tempos em tempos e avisar o que precisa 
 
 ## Modo Diretor
 
-**Onde funciona:** você configura no Desktop. O trabalho roda no servidor, então continua com o app fechado. Vem ligado em **Só me contar**, e o administrador do servidor pode desligar.
+**Onde funciona:** você configura no Desktop. O servidor agenda as verificações. Vem ligado em **Só me contar**, e o administrador do servidor pode desligar.
 
 O Diretor olha trabalhos parados há pelo menos 3 minutos e no máximo 7 dias. Se nada mudou desde a última vez, ele não chama a IA e não gasta nada. Ele nunca arquiva, para, apaga, inicia nem aprova nada.
 
@@ -17,22 +17,35 @@ O Diretor olha trabalhos parados há pelo menos 3 minutos e no máximo 7 dias. S
 1. Abra a **Torre de controle** no Desktop.
 2. Em **Trabalhos parados**, clique em **Modo Diretor**. O botão também aparece nos detalhes do Berga.
 3. Use a chave para ligar ou desligar.
-4. Escolha o que ele deve fazer e de quanto em quanto tempo deve olhar: de 5 minutos a 1 dia (padrão 1 hora).
-5. Em **Modelo**, escolha a IA. O padrão é **Igual ao Berga**.
-6. Para olhar na hora, clique em **Olhar agora**.
+4. Escolha o que o Diretor deve fazer. Em **Olhar a cada**, clique em 5, 10, 15 ou 30 minutos ou em 1, 2 ou 6 horas. O padrão é 1 hora.
+5. Para outro intervalo, clique em **Personalizado**, digite de 5 a 1.440 minutos e clique em **Salvar**.
+6. Se você hospeda o servidor, abra **Modelo principal** ou **Modelo de decisão**. Escolha o provedor e depois o modelo. Você pode buscar pelo nome. O Diretor só salva a escolha quando você clica no modelo.
+7. Para olhar na hora, clique em **Olhar agora**.
+
+O painel mostra a próxima verificação e os limites do dia. Uma pergunta em aberto recebe um aviso e deixa outros trabalhos avançarem. **Na fila** indica que falta analisar. **Enviado automaticamente** confirma o envio. A atividade mostra a conclusão ou o bloqueio quando o trabalho informa o resultado daquela tentativa.
 
 <Note>
-  A opção **Resolver sozinho quando puder** já aparece, mas ainda não age. Por enquanto, o Diretor só avisa, mesmo com ela escolhida.
+  Para usar **Resolver sozinho quando puder**, ligue as verificações agendadas e as respostas automáticas limitadas. O Diretor pode repetir uma leitura interrompida ou retomar um passo já pedido após duas sugestões seguidas aceitas sem edição no mesmo projeto ou conversa. Editar ou dispensar uma sugestão interrompe esse aprendizado. Ele nunca aprova cartões. O aprendizado exige a mesma ação no mesmo contexto. O Diretor reconhece pedidos simples em português e inglês para rodar testes locais, verificar tipos ou ler um relatório local.
+
+  Se você escolher um modelo de decisão, o provedor receberá seu pedido e a última pergunta do Bot. Pode haver cobrança. Sem uma resposta clara a favor, o Diretor não retoma o trabalho sozinho.
 </Note>
+
+No **Mexerica Cloud**, aparece apenas **Mexerica AI** com um cadeado. O Mexerica gerencia os dois modelos.
+
+**Servidor próprio.** Use as conexões de IA que você já tem e a conexão de decisão do [Skyberga](/pt-br/apps/skyberga). Você não precisa cadastrar outra chave no Diretor. Recomendamos **DeepSeek V4.1 Flash 1214** como principal e **Gemini Decision 2** para a segunda verificação.
+
+Em **Padrão do sistema**, o Diretor usa o modelo padrão da equipe. Se ele estiver indisponível, usa o do Berga, desde que seja compatível. O modelo de decisão começa **Desligado**.
+
+Use o Gemini Decision 2 pelo Google ou o Jev 1.16 pela TypeSafe. Ambos também funcionam via OpenRouter ou Vercel AI Gateway. Mantenha ligado e online o computador onde você configurou a conexão.
 
 ### Ajustes avançados
 
 Abra **Ajustes avançados** para mudar:
 
-- **Onde pode atuar:** todos os trabalhos, só as conversas fixadas ou só alguns projetos.
+- **Onde pode atuar:** todos os trabalhos, só as conversas fixadas ou só alguns projetos. A seleção guarda até 50 conversas fixadas. Clique em **Atualizar** para usar as fixadas atuais.
 - **Vezes por dia que ele pode pensar:** de 1 a 48 (padrão 12).
 - **Avisos por dia:** de nenhum a 10 (padrão 3).
-- **Modelos:** até 3 reservas. Quando um modelo chega ao limite, ele passa para o próximo.
+- **Modelos** em servidor próprio. Adicione até 3 reservas. Quando um modelo atinge o limite, o Diretor passa para o próximo.
 - **Parar antes do limite do plano:** no **Automático**, ele para ao chegar a 80% do uso no plano grátis e 90% nos planos pagos.
 - **Resumir a memória quando encher:** de 30% a 95% (padrão 50%).
 - **O que ele deve fazer** (até 4.000 caracteres) e **O que pedir a cada vez** (até 500). **Voltar ao padrão** devolve o texto original.

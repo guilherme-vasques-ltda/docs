@@ -8,7 +8,7 @@ Berga puede mirar tus trabajos cada tanto y decirte qué te necesita. Esta pági
 
 ## Modo Director
 
-**Dónde funciona:** se configura en Desktop. Corre en el servidor, así que sigue con la app cerrada. Viene activado como **Solo avisarme**, y el administrador del servidor puede desactivarlo.
+**Dónde funciona:** se configura en Desktop. El servidor programa las verificaciones. Viene activado como **Solo avisarme**, y el administrador del servidor puede desactivarlo.
 
 El Director mira trabajos quietos hace al menos 3 minutos y como máximo 7 días. Si no cambió nada desde la última vez, no llama a la IA y no cuesta nada. Nunca archiva, detiene, borra, inicia ni aprueba nada.
 
@@ -17,22 +17,35 @@ El Director mira trabajos quietos hace al menos 3 minutos y como máximo 7 días
 1. Abrí la **Torre de control** en Desktop.
 2. En **Trabajos detenidos**, hacé clic en **Modo Director**. El botón también está en los detalles de Berga.
 3. Usá el interruptor para activarlo o desactivarlo.
-4. Elegí qué tiene que hacer y cada cuánto revisar: de 5 minutos a 1 día (por defecto, 1 hora).
-5. En **Modelo**, elegí la IA. Por defecto es **Igual que Berga**.
-6. Para revisar enseguida, hacé clic en **Comprobar ahora**.
+4. Elegí qué querés que haga el Director. En **Revisar cada**, hacé clic en 5, 10, 15 o 30 minutos o en 1, 2 o 6 horas. El intervalo predeterminado es de 1 hora.
+5. Para otro intervalo, hacé clic en **Personalizado**, ingresá entre 5 y 1440 minutos y hacé clic en **Guardar**.
+6. Si usás tu propio servidor, abrí **Modelo principal** o **Modelo de decisión**. Elegí el proveedor y después el modelo. Podés buscar por nombre. El Director guarda tu elección recién cuando seleccionás el modelo.
+7. Para revisar enseguida, hacé clic en **Comprobar ahora**.
+
+El panel muestra la próxima verificación y los límites del día. Una pregunta pendiente genera un aviso y permite avanzar en otros trabajos. La actividad distingue entre un trabajo en cola, el envío automático y el resultado informado por el trabajo.
 
 <Note>
-  La opción **Resolverlo por su cuenta cuando pueda** ya aparece, pero todavía no actúa. Por ahora, el Director solo te avisa, aunque la elijas.
+  Para usar **Resolverlo por su cuenta cuando pueda**, activá las verificaciones programadas y las respuestas automáticas limitadas. El Director puede reintentar una lectura interrumpida o retomar un paso pedido tras dos sugerencias seguidas aceptadas sin cambios en el mismo proyecto o conversación. Editar o descartar corta esa secuencia. Nunca aprueba tarjetas. El aprendizaje requiere la misma acción y el mismo contexto. El Director reconoce pedidos simples en inglés y portugués para ejecutar pruebas locales, verificar tipos o leer un informe local.
+
+  Si elegís un modelo de decisión, el proveedor recibe tu pedido y la última pregunta del Bot. Puede haber cargos. Sin una respuesta afirmativa clara, el Director no retoma el trabajo automáticamente.
 </Note>
+
+En **Mexerica Cloud**, solo ves **Mexerica AI** con un candado. Mexerica administra los dos modelos.
+
+**Servidor propio.** Usá tus conexiones de IA y la conexión de decisión de [Skyberga](/es-ar/apps/skyberga). No hace falta ingresar otra clave en el Director. Recomendamos **DeepSeek V4.1 Flash 1214** como modelo principal y **Gemini Decision 2** para la segunda verificación.
+
+Con **Predeterminado del sistema**, el Director usa el modelo predeterminado del equipo. Si no está disponible, usa el de Berga, siempre que sea compatible. El modelo de decisión empieza **Apagado**.
+
+Podés usar Gemini Decision 2 directamente con Google o Jev 1.16 con TypeSafe. Los dos también funcionan con OpenRouter o Vercel AI Gateway. Dejá prendida y en línea la computadora donde configuraste la conexión.
 
 ### Ajustes avanzados
 
 Abrí **Ajustes avanzados** para cambiar:
 
-- **Dónde puede trabajar:** todos los trabajos, solo las conversaciones fijadas o solo algunos proyectos.
+- **Dónde puede trabajar:** todos los trabajos, solo las conversaciones fijadas o solo algunos proyectos. La selección guarda hasta 50 conversaciones fijadas. Hacé clic en **Actualizar** para usar las actuales.
 - **Veces por día que puede pensar:** 1 a 48 (por defecto, 12).
 - **Avisos por día:** de ninguno a 10 (por defecto, 3).
-- **Modelos:** hasta 3 de respaldo. Cuando un modelo llega a su límite, pasa al siguiente.
+- **Modelos** en tu propio servidor. Agregá hasta 3 modelos de respaldo. Cuando uno llega al límite, el Director pasa al siguiente.
 - **Frenar antes del límite del plan:** en **Auto**, frena al 80% de uso en el plan gratis y al 90% en los pagos.
 - **Resumir la memoria cuando se llena:** 30% a 95% (por defecto, 50%).
 - **Lo que debe hacer** (hasta 4.000 caracteres) y **Qué pedirle cada vez** (hasta 500). **Volver al predeterminado** recupera el texto original.
