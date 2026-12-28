@@ -59,13 +59,21 @@ On newer servers, Muse uses only a **private address**, with no header. It works
 
 ## Dots (ChatGPT)
 
-Dots runs in ChatGPT and checks in at set times: by default, every hour from 9 AM to 5 PM (Brasília time), every day. A message outside those hours is answered at the next check-in.
+By default, Dots checks in every hour from 9 AM to 5 PM (Brasília time), every day. Messages you send outside those hours wait in the queue.
+
+With an updated server and Desktop app, the chat and connection page show when Dots fetched your message and when Mexerica saved the reply. If Dots misses a later check-in, the alert replaces that status.
 
 To connect, click **Bots → + → Connect Dots (ChatGPT)** and follow the steps on the **Connection with Dots** page. Do this on a computer: the ChatGPT phone app cannot add plugins. The full steps are in [Channels](/en/integrations/channels).
 
 - **Change the times:** on the connection page, set **Check-in times** and click **Save times**. Then copy the message again and paste it for Dots.
 - **If it does not come by:** the status says, for example, "Dots did not check in at 14:00". In ChatGPT, ask it to check in on Mexerica now.
 - **Private address:** it works like a password. Paste it only in ChatGPT and use **Make a new address** if someone saw it.
+
+## How long Grok, Muse and Dots have to reply
+
+On updated servers, **Grok** has 30 minutes to fetch your message. **Muse** has 60 minutes by default. **Dots** can fetch it until 30 minutes after the second scheduled check-in, even if that falls on the next day. Schedule changes apply to new messages.
+
+The same time limit starts over when the Bot first fetches the message. Mexerica reserves it for 10 minutes. If there’s still no reply, the Bot can fetch the same message once more at its next check-in before the deadline. Grok may get another notice if its routine is on. After the second fetch, the Bot has 30 minutes to reply.
 
 ## Capy Captains and Devin
 
