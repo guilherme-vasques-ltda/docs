@@ -156,7 +156,8 @@ Fora do Compose, preencha estes endereços e chaves. No Compose, a pilha já def
 | `ATLAS_SKILLS_BUCKET`<br />`ATLAS_SKILLS_S3_ACCESS_KEY_ID`<br />`ATLAS_SKILLS_S3_SECRET_ACCESS_KEY`<br />`ATLAS_SKILLS_S3_ENDPOINT` | — | Bucket, chaves e endereço das skills da equipe. Sem bucket, elas ficam desligadas. |
 | `JOURNAL_S3_BUCKET`<br />`JOURNAL_AWS_ACCESS_KEY_ID`<br />`JOURNAL_AWS_SECRET_ACCESS_KEY`<br />`JOURNAL_S3_ENDPOINT` | — | Onde o diário de auditoria é selado. Precisa de Redis. |
 | `JOURNAL_HMAC_KEY` † | — | Chave das marcas usadas no lugar do texto removido do diário. |
-| `JOURNAL_RETENTION_DAYS` † | `400` | Dias que o diário é guardado. |
+| `JOURNAL_RETENTION_DAYS` † | `400` | Dias que as cópias seladas ficam guardadas. |
+| `AGENT_JOURNAL_RETENTION_DAYS` | `0`, guarda tudo; na receita, `30` | Dias que o registro de auditoria guarda o que os Agentes fizeram. Não vale enquanto `JOURNAL_S3_BUCKET` estiver definida, e a receita a define. Para usar o prazo nela, deixe `MEXERICA_JOURNAL_BUCKET` vazia. |
 
 ## Cofre
 
