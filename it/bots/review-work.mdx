@@ -10,7 +10,7 @@ Dalla raccolta di Skills del team puoi iniziare un’altra Skill anche se ne esi
 
 Quando incolli il riferimento a una Skill, controlla la selezione nell’anteprima. In caso di dubbio, indica la cartella della Skill. Il testo incollato non viene eseguito.
 
-Se serve una Skill specifica, indica il nome e l’account da usare. Berga verifica che lo specialista abbia la Skill e gli accessi necessari. I passaggi indipendenti possono proseguire. Ripristina l’accesso e chiedi una nuova verifica nella conversazione originale. Se la versione della Skill è cambiata, conferma il cambio.
+Berga verifica solo le Skills del pacchetto installato sullo specialista. La presenza della Skill nella libreria personale o del team non basta. Se serve una Skill specifica, indica il nome e l’account da usare. Berga verifica che lo specialista abbia la Skill e gli accessi necessari. I passaggi indipendenti possono proseguire. Ripristina l’accesso e chiedi una nuova verifica nella conversazione originale. Se la versione della Skill è cambiata, conferma il cambio.
 
 Se cambi IA nella conversazione privata con Berga, gli estratti delle correzioni e dei limiti aiutano a riprendere il lavoro.
 
@@ -18,12 +18,12 @@ In un’altra conversazione che l’Agente può leggere, chiedigli di cercare un
 
 Su Desktop usa la campanella per lasciare o modificare una nota su questo dispositivo. Appare una volta quando torni dopo almeno 30 minuti di assenza, anche senza nuovi messaggi. Puoi annullarla.
 
-Controlla la selezione prima di inviare la copia. Se scegli una parte di un file, si salva solo quella versione. Deseleziona i file fuori dalla cartella del progetto. Senza selezione devi confermare l’inclusione di tutte le modifiche della cartella.
+Controlla la selezione prima di inviare la copia. Se scegli una parte di un file, si salva solo quella versione. Deseleziona i file fuori dalla cartella del progetto. Senza selezione devi confermare l’inclusione di tutte le modifiche della cartella. Se l'invio si interrompe a causa di un file riservato già salvato, controlla le versioni salvate. Se la destinazione o la versione su GitHub è cambiata, controlla la revisione prima di riprovare.
 
-Su Desktop, passa il puntatore sulla richiesta di revisione GitHub nella conversazione. Puoi vedere insieme un errore, una richiesta di modifiche e un conflitto. Mexerica aspetta tutti i risultati della versione corrente prima di annunciare che i controlli sono superati.
+Su Desktop, passa il puntatore sulla richiesta di revisione GitHub nella conversazione. Puoi vedere insieme un errore, una richiesta di modifiche e un conflitto. Mexerica aspetta tutti i risultati della versione corrente prima di annunciare che i controlli sono superati. I controlli con lo stesso nome vengono contati separatamente. Se sono tutti ignorati o neutri, Mexerica non annuncia il successo.
 
-Prima di completare o scartare una copia isolata, controlla le cartelle con file locali che verrebbero eliminati. Puoi aprire la cartella e salvarli altrove. Poi riapri la conferma.
+Prima di completare o scartare una copia isolata, controlla le cartelle con file locali che verrebbero eliminati. Puoi aprire la cartella e salvarli altrove. Poi riapri la conferma. Se la rimozione si interrompe a metà, le cartelle già rimosse non vengono ripristinate. Controlla quelle rimanenti prima di riprovare.
 
 In una routine pianificata tramite API, usa `precheck.confirmJsonField` per osservare un campo semplice al primo livello di una risposta JSON pubblica via HTTPS. La prima lettura diventa il riferimento. Una modifica avvia la routine solo se la successiva lettura pianificata la conferma. Questo aggiunge un tempo di attesa. Invia la configurazione di verifica senza questo campo per tornare alla modalità immediata.
 
-In Antigravity, se una connessione MCP personalizzata non riesce a elencare le azioni e torna a offrirle alla richiesta successiva entro 60 secondi, la conversazione interessata può avvisare una volta. Nessuna azione viene ripetuta.
+In Antigravity, se una connessione MCP personalizzata non riesce a elencare le azioni, l’Agente può avvisarti una volta quando tornano disponibili. Serve un’altra richiesta nella stessa conversazione entro 60 secondi, gestita dallo stesso processo del server. Nessuna azione viene ripetuta.

@@ -10,7 +10,7 @@ Dans la bibliothèque de Skills de l’équipe, vous pouvez créer une autre Ski
 
 Quand vous collez la référence d’une Skill, vérifiez la sélection dans l’aperçu. En cas de doute, indiquez le dossier de la Skill. Le texte collé n’est jamais exécuté.
 
-Si le travail exige une Skill précise, indiquez son nom et le compte à utiliser. Berga vérifie que le spécialiste dispose de cette Skill et des accès requis. Les étapes indépendantes peuvent continuer. Rétablissez les accès et demandez une nouvelle vérification dans la conversation initiale. Si la version de la Skill a changé, confirmez le changement.
+Berga vérifie uniquement les Skills du paquet installé sur le spécialiste. La présence de la Skill dans votre bibliothèque personnelle ou celle de votre équipe ne suffit pas. Si le travail exige une Skill précise, indiquez son nom et le compte à utiliser. Berga vérifie que le spécialiste dispose de cette Skill et des accès requis. Les étapes indépendantes peuvent continuer. Rétablissez les accès et demandez une nouvelle vérification dans la conversation initiale. Si la version de la Skill a changé, confirmez le changement.
 
 Quand vous changez d’IA dans une conversation privée avec Berga, des extraits de vos corrections et limites facilitent la reprise.
 
@@ -18,12 +18,12 @@ Dans une autre conversation que l’Agent peut lire, demandez-lui de rechercher 
 
 Sur Desktop, utilisez la cloche pour laisser ou modifier une note sur cet appareil. Elle apparaît une fois à votre retour après au moins 30 minutes d’absence, même sans nouveau message. Vous pouvez l’annuler.
 
-Vérifiez la sélection avant d’envoyer la copie. Si vous avez choisi une partie du fichier, seule cette version est enregistrée. Désélectionnez les fichiers hors du dossier du projet. Sans sélection, vous devez confirmer l’ajout de toutes les modifications du dossier.
+Vérifiez la sélection avant d’envoyer la copie. Si vous avez choisi une partie du fichier, seule cette version est enregistrée. Désélectionnez les fichiers hors du dossier du projet. Sans sélection, vous devez confirmer l’ajout de toutes les modifications du dossier. Si l’envoi s’arrête à cause d’un fichier confidentiel déjà enregistré, vérifiez les versions enregistrées. Si la destination ou la version sur GitHub a changé, vérifiez la révision avant de réessayer.
 
-Sur Desktop, survolez la demande de fusion GitHub dans la conversation. Un échec, une demande de modification et un conflit peuvent apparaître ensemble. Mexerica attend tous les résultats de la version actuelle avant d’annoncer la réussite des vérifications.
+Sur Desktop, survolez la demande de fusion GitHub dans la conversation. Un échec, une demande de modification et un conflit peuvent apparaître ensemble. Mexerica attend tous les résultats de la version actuelle avant d’annoncer la réussite des vérifications. Les vérifications portant le même nom comptent séparément. Si elles sont toutes ignorées ou neutres, Mexerica n’annonce pas de réussite.
 
-Avant de terminer ou de supprimer une copie isolée, vérifiez les dossiers dont les fichiers locaux seraient supprimés. Vous pouvez ouvrir le dossier et enregistrer ces fichiers ailleurs. Rouvrez ensuite la confirmation.
+Avant de terminer ou de supprimer une copie isolée, vérifiez les dossiers dont les fichiers locaux seraient supprimés. Vous pouvez ouvrir le dossier et enregistrer ces fichiers ailleurs. Rouvrez ensuite la confirmation. Si la suppression s’arrête en cours de route, les dossiers déjà supprimés ne sont pas restaurés. Vérifiez les dossiers restants avant de réessayer.
 
 Dans une routine planifiée par l’API, utilisez `precheck.confirmJsonField` pour surveiller un champ simple au premier niveau d’une réponse JSON publique via HTTPS. La première lecture sert de référence. Un changement ne déclenche la routine que si la prochaine lecture planifiée le confirme. Cela ajoute un délai d’attente. Envoyez la configuration de vérification sans ce champ pour revenir au mode immédiat.
 
-Dans Antigravity, si une connexion MCP personnalisée ne parvient pas à lister les actions puis les propose à nouveau lors de la demande suivante dans un délai de 60 secondes, la conversation concernée peut vous avertir une fois. Aucune action n’est répétée.
+Dans Antigravity, si une connexion MCP personnalisée ne peut pas lister les actions, l’Agent peut vous avertir une fois à leur retour. Il faut une autre demande dans la même conversation dans les 60 secondes, traitée par le même processus du serveur. Aucune action n’est répétée.

@@ -10,7 +10,7 @@ W bibliotece Skills zespołu możesz zacząć tworzyć kolejną Skill, nawet je�
 
 Gdy wkleisz odwołanie do Skill, sprawdź zaznaczenie w podglądzie. W razie wątpliwości wskaż folder Skill. Wklejony tekst nie jest wykonywany.
 
-Jeśli zadanie wymaga konkretnej Skill, podaj jej nazwę i konto. Berga sprawdzi, czy specjalista ma tę Skill i wymagany dostęp. Niezależne etapy mogą trwać dalej. Przywróć dostęp i poproś o ponowne sprawdzenie w pierwotnej rozmowie. Jeśli wersja Skill się zmieniła, potwierdź zmianę.
+Berga sprawdza tylko Skills z pakietu zainstalowanego u specjalisty. Sama obecność Skill w bibliotece osobistej lub zespołowej nie wystarczy. Jeśli zadanie wymaga konkretnej Skill, podaj jej nazwę i konto. Berga sprawdzi, czy specjalista ma tę Skill i wymagany dostęp. Niezależne etapy mogą trwać dalej. Przywróć dostęp i poproś o ponowne sprawdzenie w pierwotnej rozmowie. Jeśli wersja Skill się zmieniła, potwierdź zmianę.
 
 Po zmianie AI w prywatnej rozmowie z Berga fragmenty poprawek i ograniczeń ułatwiają powrót do pracy.
 
@@ -18,12 +18,12 @@ W innej rozmowie, którą Agent może odczytać, poproś go o wyszukanie słowa 
 
 W Desktop użyj dzwonka, by zostawić lub edytować notatkę na tym urządzeniu. Zobaczysz ją raz po co najmniej 30 minutach poza rozmową, nawet bez nowych wiadomości. Możesz ją anulować.
 
-Sprawdź wybór przed wysłaniem kopii. Jeśli wybierzesz część pliku, zostanie zapisana tylko ta wersja. Odznacz pliki spoza folderu projektu. Bez zaznaczenia uwzględnienie wszystkich zmian w folderze wymaga potwierdzenia.
+Sprawdź wybór przed wysłaniem kopii. Jeśli wybierzesz część pliku, zostanie zapisana tylko ta wersja. Odznacz pliki spoza folderu projektu. Bez zaznaczenia uwzględnienie wszystkich zmian w folderze wymaga potwierdzenia. Jeśli wysyłanie zatrzyma się z powodu wcześniej zapisanego poufnego pliku, sprawdź zapisane wersje. Jeśli miejsce docelowe lub wersja w GitHub uległy zmianie, sprawdź przegląd przed ponowną próbą.
 
-W Desktop najedź na zgłoszenie GitHub w rozmowie. Błąd, prośba o zmiany i konflikt mogą pojawić się razem. Mexerica czeka na wszystkie wyniki bieżącej wersji, zanim poinformuje o powodzeniu kontroli.
+W Desktop najedź na zgłoszenie GitHub w rozmowie. Błąd, prośba o zmiany i konflikt mogą pojawić się razem. Mexerica czeka na wszystkie wyniki bieżącej wersji, zanim poinformuje o powodzeniu kontroli. Kontrole o tej samej nazwie są liczone osobno. Jeśli wszystkie zostaną pominięte lub mają neutralny wynik, Mexerica nie ogłosi sukcesu.
 
-Zanim zakończysz pracę z oddzielną kopią lub ją odrzucisz, sprawdź foldery z plikami lokalnymi do usunięcia. Możesz otworzyć folder i zapisać pliki gdzie indziej. Potem ponownie otwórz okno potwierdzenia.
+Zanim zakończysz pracę z oddzielną kopią lub ją odrzucisz, sprawdź foldery z plikami lokalnymi do usunięcia. Możesz otworzyć folder i zapisać pliki gdzie indziej. Potem ponownie otwórz okno potwierdzenia. Jeśli usuwanie zatrzyma się w trakcie, usunięte już foldery nie zostaną przywrócone. Przed ponowną próbą sprawdź pozostałe foldery.
 
 W procedurze zaplanowanej przez API użyj `precheck.confirmJsonField`, aby obserwować proste pole na pierwszym poziomie publicznej odpowiedzi JSON przez HTTPS. Pierwszy odczyt stanowi punkt odniesienia. Zmiana uruchomi procedurę tylko wtedy, gdy potwierdzi ją następny zaplanowany odczyt. Wprowadza to czas oczekiwania. Wyślij konfigurację sprawdzania bez tego pola, aby wrócić do trybu natychmiastowego.
 
-W Antigravity, jeśli niestandardowe połączenie MCP nie wyświetli listy działań, a przy następnym żądaniu w ciągu 60 sekund znów je zaoferuje, w danej rozmowie może pojawić się jednorazowe powiadomienie. Żadne działanie nie jest powtarzane.
+Jeśli w Antigravity niestandardowe połączenie MCP nie może wyświetlić listy działań, Agent może raz powiadomić o ich powrocie. W ciągu 60 sekund ten sam proces serwera musi obsłużyć kolejne żądanie w tej samej rozmowie. Żadne działanie nie zostanie powtórzone.
