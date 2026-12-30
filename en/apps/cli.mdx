@@ -117,6 +117,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger spending over the last 7 days
 ```
 
+`agents … --login` — Choose by number or name. Paste keys, codes or the full return address only at the hidden prompt. The CLI pauses its timer while you answer. The provider can still end the request.
+
 - `model` without `--session` only lists the engine's models.
 - `--avatar` takes the id of a Mexeriquinha, such as `01-vermeer-girl`.
 - A Bot's name has up to 120 characters.
@@ -221,6 +223,12 @@ To use WhatsApp yourself in the terminal, without connecting a Bot, see [wacli](
 ## Run this computer's engines
 
 `"$MEXERICA_CLI" agent` makes the computer a Mexerica device, as Desktop does: the Claude Code and Codex already installed show up in every team you belong to while `agent` runs.
+
+**Optional proxy** — Before installing the service with `agent`, set `HTTPS_PROXY` or `ALL_PROXY` to an HTTP or HTTPS URL. Use `NO_PROXY` for exceptions. For an internal certificate, set `NODE_EXTRA_CA_CERTS` to the trusted PEM file. Keep proxy passwords private.
+
+Images in Agent replies use the proxy set in the service environment for both Mexerica and file storage. Allow both destinations. Local connections and addresses in `NO_PROXY` go directly.
+
+On a managed computer, set `MEXERICA_TOOL_UPDATES=codex` before installing the service to try optional updates. With automatic updates on, the idle service prepares a separate copy of an installed npm tool after seven days from release. The next launch uses it. Reinstall the service without the variable to use the original.
 
 - On a server with nobody signed in, use `"$MEXERICA_CLI" agent --join -` with a one-time token provided on another device or by the self-hosted server's administrator.
 - On Linux with systemd, the command installs and starts the user service `mexerica-agent.service`; on macOS it installs the LaunchAgent `computer.mexerica.agent`. Without a service manager (a container) it runs in the foreground.
