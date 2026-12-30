@@ -6,7 +6,7 @@ description: "O assistente de ecrã para Mac: vê, ouve, aponta onde clicar e ag
 
 O **Skyberga** é o assistente de ecrã do Mexerica em macOS. Aparece como um painel flutuante (**HUD**) sobre qualquer aplicação, vê o ecrã, ouve-o, aponta onde clicar e age por si neste Mac. Tem sempre o controlo.
 
-<Note>Esta página descreve o **Desktop** 0.182.0. As versões anteriores ainda perguntam antes de alguns passos.</Note>
+<Note>Esta página descreve o **Desktop** mais recente que o 0.186.0. As versões anteriores ao 0.182.0 ainda perguntam antes de alguns passos.</Note>
 
 Este guia abrange o macOS, onde o Skyberga vem ativado. Ligado quer dizer que o rosto dele na barra lateral e as definições ficam à vista: nenhuma sessão e nenhum microfone começa sem o pedir. Para desligar, vá a **Definições → Computadores → Skyberga**. Se já o tinha desligado, continua desligado.
 
@@ -111,11 +111,13 @@ No **Desktop** mais recente que o 0.179.0, uma barra no topo do ecrã mostra o q
 - Arraste a barra para a mudar de sítio: ela lembra-se da posição em cada ecrã. Um duplo clique leva-a de volta ao topo.
 - Um ícone de microfone ou de ecrã significa que o Live está a enviá-lo agora.
 - **Pausar** também para o que um Bot está a fazer no seu Chrome a seu pedido nesta conversa. A barra diz **A pausar…** até esse trabalho parar, e depois **Em pausa**. Se não conseguir confirmar que o Chrome parou, pede-lhe que verifique lá. **Continuar** e **Parar** continuam a funcionar.
+- **Separador de trás no Chrome:** com a extensão do Chrome atualizada, a Skyberga pode ler um separador que está atrás enquanto continua no separador da frente.
 
 ### O que falta e o que não correu bem
 
 - **Um pedido com vários passos:** quando pausa, a barra mostra o que ainda falta enviar, guardar ou apagar. No fim, lista como correu cada um.
-- **Entendi** só fecha o aviso. Um passo que não foi confirmado volta a aparecer até clicar em **Entendi** ou a sessão terminar.
+- **Percebi** só fecha o aviso. O que ficou por confirmar depois de enviar, guardar ou apagar volta a aparecer até clicar em **Percebi** ou a sessão terminar.
+- **Pedido demorado:** o andamento e o resultado aparecem no próprio painel, por baixo da barra. A Skyberga confere o resultado sem repetir nenhum passo. Um passo em dúvida aparece como **Sem confirmação**: verifique na aplicação antes de voltar a pedir. **Percebi** fecha só o resultado desse pedido. O aviso também fecha quando pausa, pede outra coisa ou termina a sessão. Precisa do servidor da sua equipa atualizado.
 - **Palavra-passe, Vault ou pagamento:** quando o Skyberga para num deles, esse passo não é feito. A barra pede-lhe que faça essa parte e depois peça o resto.
 - **Deslizar sem parar:** a barra diz como parar. Só propõe dizer “pare” quando isso funciona: **Responder quando eu disser “Skyberga”** ligado, aplicação em português ou inglês e Live desligado.
 - **Perto do limite do Live:** aos 80%, a barra pergunta se permite mais US\$1 nesta sessão ou **Keep the cap**. Sem resposta, o limite mantém-se. Nunca passa de US\$20.
@@ -124,8 +126,11 @@ No **Desktop** mais recente que o 0.179.0, uma barra no topo do ecrã mostra o q
 
 Em **Agir** ou **Segundo plano**, um só pedido pode passar por várias aplicações e sites, como “envia esta referência à Ana e guarda-a na minha nota aberta”. O Bot faz por ordem os passos que já conhece. Se precisar de ler algo novo pelo caminho, pode precisar de outra mensagem sua.
 
+- **Encontrar o botão:** a Skyberga procura o botão também pela descrição, além do nome. Se não encontrar uma opção clara, volte a pedir com o nome completo.
+- **Número de encomenda ou comprovativo:** só aparece quando o ecrã deixa claro que é esse o número. Se não aparecer, verifique na própria aplicação.
 - **A pessoa certa:** antes de escrever e enviar uma mensagem, a janela tem de mostrar o nome da pessoa ou do grupo que pediu. Se mostrar outro nome, ou nenhum, nada é enviado.
 - **3 segundos para cancelar:** antes de enviar ou de eliminar de vez, a barra faz uma contagem e mostra **Cancelar**. Vários envios seguidos partilham uma só contagem. Depois de uma pausa, o Skyberga verifica o destino e conta de novo.
+- **Editar não é enviar:** editar um rascunho não conta como envio, e repetir a mesma ação não aumenta a contagem.
 - **A janela certa:** se abrir outra aplicação ou outra conversa, nada é enviado nem eliminado ali.
 - **Enviado ou guardado:** o Skyberga só o diz quando a aplicação o mostra. Se o resultado for incerto, verifique na aplicação antes de pedir de novo. Enviado não significa que a pessoa recebeu ou leu. Se um clique ou uma tecla foi interrompido e já pode ter funcionado, ele não repete essa ação nessa janela até pedir de novo.
 - **Mudou de ideias?** Pare o Bot ou escreva-lhe, e os passos que faltam são descartados.
@@ -150,6 +155,8 @@ Mantenha **Control+Shift** e clique no que quer, ou arraste sobre uma área. Ou 
 - **Se nada for escolhido,** a barra diz porquê: uma permissão do macOS está desligada, há um campo de palavra-passe em uso, o clique foi no Mexerica, a aplicação ou página está protegida, ou não foi possível ler a janela. Se faltar uma permissão, um botão abre o ecrã certo do macOS.
 - Em aplicações protegidas aparece o escudo em vez do destaque; não lê nem cola aí.
 - **Ouvir enquanto aponta** (ligado): enquanto mantém o atalho premido, o que diz passa a ser o texto da pergunta, e confere-o antes de enviar. Funciona depois de ter autorizado o microfone; apontar nunca pede essa permissão. Se já o tinha desligado, continua desligado.
+- **Só o recorte:** para enviar sem pergunta, deixe o campo vazio e clique em **Enviar com o recorte**. A Skyberga já não fica à espera de uma pergunta. Se escrever uma, segue com o recorte, numa só mensagem.
+- **Depois de enviar:** o painel mostra **A enviar o recorte** enquanto o transfere e **A pensar** enquanto espera pela resposta.
 
 ## Skyberga Rápido
 
@@ -157,6 +164,7 @@ Em **Definições → Skyberga**:
 
 - **Desenhar no ecrã** (ligado): setas, caixas, cartões e traços sobre a janela. Só visual: nunca clica, escreve nem abre ligações.
 - **Comandos instantâneos** (ligado): limpar desenhos, pausar, parar ou cancelar sem chamar um modelo. Em **Agir**, também abre um site ou uma aplicação, faz scroll, muda de separador, faz zoom, recua e avança, e abre a pesquisa da página (o termo é escrito por si). Os outros comandos vão para o modelo de IA que escolheu. Pode dizer o nome do dia a dia da aplicação, como "abre o Chrome". Se nenhuma aplicação tiver esse nome, alguns sites conhecidos, como o YouTube, abrem no seu navegador. Se o Skyberga não tiver a certeza de qual aplicação quer, não abre nenhuma e pede-lhe que a abra.
+- **Abrir aplicações e sites:** use o nome que vê no Finder ou um nome curto comum, como “Chrome”. A Skyberga confere o destino antes de abrir, também no Live e em pedidos com vários passos.
 - **Voz neste Mac** (ligado): mantenha premido o botão do microfone no painel, fale e solte. O próprio Mac transforma a sua fala em texto, e o som nunca sai dele. Em português e inglês, comandos curtos, como parar ou deslocar a página, acontecem de imediato; o resto vai para a caixa de texto, e é você que envia. Na primeira vez, o macOS pede a permissão de **Reconhecimento de Fala**. Se o Mac ainda não entender o seu idioma sozinho, o painel diz o que fazer.
 - **Responder quando eu disser “Skyberga”** (desligado): quando o liga, o microfone fica aberto enquanto o painel está aberto. Diga “Skyberga” e depois o que quer, por exemplo “abre a agenda”; tem até **6 segundos** depois do nome para começar, e o painel avisa se não ouvir nenhum pedido. Um comando acontece de imediato, e o resto é enviado para a conversa sem esperar que o confira. Um pedido com mais de **15 segundos** não é enviado: o texto fica na caixa, com um aviso, para o conferir e enviar. Enquanto o Skyberga executa passos, basta dizer “pare” ou “pausa” para o pausar, sem o nome, com a aplicação em português ou inglês e o Live desligado. O resto que for dito sem o nome é eliminado no Mac. **Qualquer voz perto do Mac conta, até a de um vídeo.** O microfone fecha quando o Live começa, a sessão termina, o ecrã é bloqueado ou o Mac entra em suspensão.
 
@@ -165,7 +173,7 @@ Em **Definições → Skyberga**:
 Precisa de um **Desktop** mais recente do que o 0.179.0. As frases funcionam em português e inglês, com o botão do microfone, depois de “Skyberga” ou escritas no painel.
 
 - **Pausar, continuar, encerrar:** “pare” ou “pausa” pausa de imediato, sem perder o trabalho. “Continua” retoma. “Encerrar” termina a sessão. Funciona mesmo com **Comandos instantâneos** desligado.
-- **Encontrar algo no ecrã:** “onde está Guardar?”, “mostra Definições” ou “circula Guardar” marca essas palavras na janela da frente com uma caixa ou um círculo e uma seta, durante cerca de 6 segundos. Nunca clica, e é o próprio Mac que lê a janela. Encontra palavras escritas, não ícones sem nome. Se não encontrar, ou encontrar mais de quatro, o pedido vai para a conversa. Funciona em **Mostrar-me** e **Agir**, com **Comandos instantâneos** e **Desenhar no ecrã** ligados.
+- **Encontrar algo no ecrã:** “onde está Guardar?”, “mostra Definições” ou “circula Guardar” marca essas palavras na janela da frente com uma caixa ou um círculo e uma seta, durante cerca de 6 segundos. Nunca clica, e é o próprio Mac que lê a janela. Encontra palavras escritas, não ícones sem nome. Se não encontrar, ou encontrar mais de quatro, o pedido vai para a conversa. Funciona em **Mostrar-me** e **Agir**, com **Comandos instantâneos** e **Desenhar no ecrã** ligados. A seta e a marcação não tapam as palavras.
 - **Volume:** em **Agir**, “aumenta o volume”, “abaixa o volume”, “tira o som” e “volta o som” mudam o som do Mac. Alguns monitores e colunas não têm um volume que o Mac possa mudar.
 - No modo **Agir**, peça «continua rolando até eu falar pare» para ele percorrer a página sozinho. Diga ou escreva «mais rápido», «mais devagar» ou «pare».
 - Também no modo **Agir**, «clica nisso» clica no que está debaixo do rato, e «fecha a aba» fecha o separador do navegador que está à frente. Em páginas do Safari, «clica nisso» por vezes não funciona. Nesse caso, o Skyberga avisa e não clica em nada.
