@@ -38,6 +38,14 @@ Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisa
   Le Bot choisit l’identifiant de chaque élément : un identifiant qui change d’une exécution à l’autre peut donc répéter un élément. L’option n’est pas disponible pour les automatisations qui publient seulement dans un canal.
 </Note>
 
+### Un devis par commande
+
+Sur ordinateur, modifiez l’automatisation et activez **Exiger un devis par commande** sous **Un travail par élément**. Seul le propriétaire peut activer cette option, désactivée par défaut, si la destination est le Bot du projet ou un de ses travaux et que le projet permet d’enregistrer des livrables internes.
+
+La liste distingue l’état du travail et celui du devis. **Livré** indique que cette tentative a enregistré un devis interne pour la commande. Sélectionnez **Ouvrir le devis** pour lire la révision associée. Si vous voyez **Devis manquant** ou **Non confirmé**, sélectionnez **Vérifier le travail** si l’action est disponible. Le compte rendu du Bot à lui seul ne confirme pas la livraison.
+
+Chaque tentative peut créer un devis. Vous choisissez d’approuver, d’exporter ou d’envoyer le document. Pour refaire le travail, sélectionnez **Traiter à nouveau**.
+
 ## 7 prochains jours
 
 Sur Desktop, demandez deux fois quelles automatisations sont à venir dans la conversation privée avec votre Bot, puis essayez une fois et confirmez la lecture du calendrier. L’aperçu utilise le calendrier de Power et indique la prochaine exécution de chaque automatisation dans les sept jours. Pour répéter le résumé, choisissez une heure, vérifiez le fuseau horaire et enregistrez.
@@ -120,6 +128,8 @@ Sur Desktop, le calendrier s’ouvre en **Semaine**. Le bouton de filtre ouvre l
 
 ## Modifier une automatisation
 
+Sur ordinateur, ouvrez une de vos automatisations récurrentes et choisissez **Dupliquer** si possible. Sélectionnez une conversation privée, vérifiez le texte, l’heure et le fuseau horaire, puis enregistrez la copie désactivée. Vérifiez les comptes avant de l’activer. Les approbations et l’historique restent avec l’original. Certaines règles empêchent la copie.
+
 La lecture privée est désactivée par défaut pendant le pilote. Sur ordinateur, modifiez une automatisation planifiée. Choisissez séparément la catégorie de Notes, la liste de Mes tâches ou les champs de Personnes. Vérifiez ce que recevra l’IA de l’Agent avant d’autoriser la lecture. Elle peut consommer des crédits. Vous seul voyez le résultat dans l’historique de l’automatisation. Dans ce mode, elle ne peut ni envoyer de message ni modifier vos données. Retirez l’accès à tout moment. Si vous changez les consignes ou la destination, revérifiez les autorisations. L’accès aux notes inclut le texte intégral des notes sélectionnées. Retirer la dernière autorisation met la routine en attente. Confirmez séparément le retour au mode normal.
 
 **Où ça marche :** Desktop. Seul le propriétaire de l’automatisation peut la modifier.
@@ -134,6 +144,8 @@ Enregistrer n’active ni ne désactive l’automatisation, et ses exécutions p
 La **Durée maximale par exécution** est facultative, de **30 secondes à 30 minutes**. Le chronomètre démarre quand le Bot accepte l’exécution, pas pendant qu’elle attend dans la file. À l’expiration, le Bot s’arrête et l’exécution compte comme un échec. Ce qu’il a déjà fait n’est pas annulé.
 
 Sur ordinateur, insérez un champ et affichez l’exemple pour vérifier la consigne sans enregistrer ni lancer l’automatisation. Pour Gmail, comparez un nouveau message à un groupe. Chaque message a son propre code. Les données manquantes sont soulignées.
+
+Sur ordinateur, vérifiez la prochaine exécution après avoir modifié l’horaire, le fuseau horaire ou l’expiration. Si elle tombe à l’expiration ou plus tard, l’application affiche les deux heures dans votre fuseau. Choisissez **Modifier l’horaire** ou **Modifier l’expiration** pour accéder au champ correspondant.
 
 ## Créer une automatisation par webhook ou événement de compte
 
@@ -178,6 +190,8 @@ L’automatisation regarde d’abord vos propres données et ne réveille le Bot
 - **Webhooks et événements de compte :** ils utilisent un événement de test, le Bot peut donc ne rien trouver à faire.
 - **Si le Bot est occupé :** l’exécution attend qu’il ait fini.
 - **Qui peut l’utiliser :** seulement le propriétaire de l’automatisation. Un Bot n’utilise jamais ce bouton.
+
+Si la routine ne démarre pas, consultez le calendrier après 15 minutes pour retrouver l’horaire manqué. Modifier le nom ou les instructions conserve l’alerte. Le décompte reprend à zéro si vous changez l’horaire ou le fuseau horaire, ou si vous réactivez la routine.
 
 ## Avertir seulement quand il y a du nouveau
 
@@ -251,3 +265,12 @@ Après l’exécution, une Box gratuite se met en pause au bout de 30 minutes sa
 - [Workflows](/fr/bots/workflows) : des étapes avec l’approbation d’une personne, et comment réparer une automatisation arrêtée.
 - [Loops](/fr/bots/loops) : le Bot revient vérifier quelque chose tout seul.
 - [Vérifications uniques](/fr/bots/one-time-checks) : consulter une adresse web une fois, sans IA.
+
+
+Sur Desktop, modifiez votre automatisation planifiée et choisissez le solde à réserver et le délai maximal pour une lecture flexible. L’option est désactivée au départ. Pendant l’attente, l’éditeur affiche l’heure prévue de renouvellement. Pour annuler, désactivez l’option et enregistrez. Modifier ou désactiver le programme annule aussi l’attente. Exécuter maintenant conserve son fonctionnement habituel. Le pilote exige une lecture récente du même compte. Si le renouvellement est inconnu ou dépasse le délai, le programme habituel s’applique. L’accès, le compte et les réglages sont vérifiés avant la reprise.
+
+
+Dans le pilote facultatif sur Desktop, la proposition d’agenda hebdomadaire apparaît après des demandes identiques auxquelles il a été répondu à des jours locaux différents dans une semaine. La fermer masque cette proposition pour le même Agent, compte et équipe sur cet appareil pendant 14 jours. Vous pouvez toujours créer vous-même une automatisation.
+
+
+Le pilote concerne les Agents locaux qui demandent avant d’agir et n’ont aucune autorisation d’action automatique. Le renouvellement doit précéder l’échéance et la prochaine exécution. Pendant l’attente, le serveur vérifie à nouveau jusqu’à l’échéance si la lecture est indisponible ou le solde encore faible. Un changement de compte ou de réglages annule l’attente. L’éditeur affiche l’échec ou l’annulation près de l’heure initiale.
