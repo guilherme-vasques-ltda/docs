@@ -1,17 +1,17 @@
 ---
 title: "Webhooks"
 sidebarTitle: "Webhooks"
-description: "Informiere deine Systeme, wenn ein Bot antwortet, fehlschlägt oder dich braucht, und wecke einen Bot, wenn ein anderer Dienst anruft."
+description: "Informiere deine Systeme, wenn ein Agent antwortet, fehlschlägt oder dich braucht, und wecke einen Agenten, wenn ein anderer Dienst anruft."
 ---
 
 Ein webhook ist eine automatische Benachrichtigung zwischen zwei Systemen, die als HTTPS-Aufruf gesendet wird. In Mexerica funktionieren sie in beide Richtungen:
 
 - **Ausgehend:** Mexerica sagt deinem System, wenn in einem Gespräch etwas passiert. Ein Teamadministrator richtet das ein.
-- **Eingehend (Auslöser):** Ein anderer Dienst ruft eine Mexerica-Adresse auf und weckt einen Bot. Du bittest den Bot, ihn anzulegen.
+- **Eingehend (Auslöser):** Ein anderer Dienst ruft eine Mexerica-Adresse auf und weckt einen Agenten. Du bittest den Agenten, ihn anzulegen.
 
 ## Ausgehende Webhooks
 
-Nutze sie, um einen Ablauf außerhalb von Mexerica fortzusetzen, ohne immer wieder nachzusehen, ob der Bot fertig ist. Zum Beispiel: die Antwort in deinem eigenen System speichern oder die Bereitschaft alarmieren, wenn ein Auftrag fehlschlägt.
+Nutze sie, um einen Ablauf außerhalb von Mexerica fortzusetzen, ohne immer wieder nachzusehen, ob der Agent fertig ist. Zum Beispiel: die Antwort in deinem eigenen System speichern oder die Bereitschaft alarmieren, wenn ein Auftrag fehlschlägt.
 
 <Info>
   Nur **Teamadministratoren** erstellen und ändern Webhooks. Der Bildschirm ist in der Desktop-App.
@@ -46,7 +46,7 @@ Nutze sie, um einen Ablauf außerhalb von Mexerica fortzusetzen, ohne immer wied
 ### Geltungsbereich
 
 - **Pro Unterhaltung (Standard):** gilt nur für neue Gespräche, die über die Mexerica-API mit `nuphos_ask` und der `webhook_id` dieses webhook gestartet werden. Von diesem Gespräch geöffnete Aufträge sind auch abgedeckt. Siehe [API und MCP](/en/developers/api-and-mcp).
-- **Ganzes Team:** gilt für jedes mit dem Team geteilte Gespräch. Private Gespräche und Gespräche mit Bots sind ausgenommen.
+- **Ganzes Team:** gilt für jedes mit dem Team geteilte Gespräch. Private Gespräche und Gespräche mit Agenten sind ausgenommen.
 
 ### Ereignisse
 
@@ -140,24 +140,24 @@ Grenzen: 20 Webhooks pro Team und 10 Header je Webhook.
 
 ## Eingehende Webhooks
 
-Nutze sie, damit ein Bot auf etwas von außen reagiert: ein geöffneter Pull Request, eine Zahlung, ein Monitoring-Alarm oder das Ende eines Prozesses.
+Nutze sie, damit ein Agent auf etwas von außen reagiert: ein geöffneter Pull Request, eine Zahlung, ein Monitoring-Alarm oder das Ende eines Prozesses.
 
 ### Einen erstellen
 
-1. Öffne das Gespräch mit deinem Bot und bitte ihn darum. Zum Beispiel: „Erstelle einen webhook für GitHub. Wenn ein Pull Request geöffnet wird, prüfe ihn und nenne mir die Risiken.“
-2. Der Bot gibt dir die Adresse (`https://…/webhooks/…`), das Geheimnis und den zu nutzenden Header. Das Geheimnis wird nur in diesem Moment genannt. Bewahre es sicher auf.
+1. Öffne das Gespräch mit deinem Agenten und bitte ihn darum. Zum Beispiel: „Erstelle einen webhook für GitHub. Wenn ein Pull Request geöffnet wird, prüfe ihn und nenne mir die Risiken.“
+2. Der Agent gibt dir die Adresse (`https://…/webhooks/…`), das Geheimnis und den zu nutzenden Header. Das Geheimnis wird nur in diesem Moment genannt. Bewahre es sicher auf.
 3. Trage im anderen Dienst Adresse und Geheimnis ein.
-4. Bitte den Bot, es zu testen, oder nutze **Jetzt ausführen**. Ist die Automatisierung aus, prüfe sie und schalte sie ein. Siehe [Automatisierungen](/de/bots/automations).
+4. Bitte den Agenten, es zu testen, oder nutze **Jetzt ausführen**. Ist die Automatisierung aus, prüfe sie und schalte sie ein. Siehe [Automatisierungen](/de/bots/automations).
 
 Nur die Person, der das Gespräch gehört, kann den webhook ändern, testen oder löschen und sein Geheimnis erneuern. Das Formular **Neue Automatisierung** erstellt nur geplante Automatisierungen.
 
 <Warning>
-  Behandle eine Adresse mit `?secret=` wie ein Passwort. Gelangt das Geheimnis nach außen, bitte den Bot, es zu erneuern. Das alte funktioniert dann sofort nicht mehr.
+  Behandle eine Adresse mit `?secret=` wie ein Passwort. Gelangt das Geheimnis nach außen, bitte den Agenten, es zu erneuern. Das alte funktioniert dann sofort nicht mehr.
 </Warning>
 
 ### Wie sich der andere Dienst ausweist
 
-Der Modus **Automatisch** erkennt die folgenden Formate. Du kannst den Bot bitten, nur eines zu akzeptieren; danach gibt es kein Zurück zu Automatisch.
+Der Modus **Automatisch** erkennt die folgenden Formate. Du kannst den Agenten bitten, nur eines zu akzeptieren; danach gibt es kein Zurück zu Automatisch.
 
 - **Einfaches Geheimnis:** Header `X-Webhook-Secret`. Unterstützt der Dienst keine Header, nutze `?secret=` in der Adresse.
 - **Bearer:** `Authorization: Bearer` mit dem Geheimnis.
@@ -172,14 +172,14 @@ Der Modus **Automatisch** erkennt die folgenden Formate. Du kannst den Bot bitte
 
 Stripe, Linear, Sentry, Standard Webhooks und generisches HMAC können das vom Dienst selbst erzeugte Geheimnis nutzen.
 
-### Filtern, was den Bot weckt
+### Filtern, was den Agenten weckt
 
-Bitte den Bot um einen Filter. Zum Beispiel: „nur wenn `action` gleich `opened` oder `ready_for_review` ist“. Was den Filter nicht passiert, weckt den Bot nicht und nutzt keine KI.
+Bitte den Agenten um einen Filter. Zum Beispiel: „nur wenn `action` gleich `opened` oder `ready_for_review` ist“. Was den Filter nicht passiert, weckt den Agenten nicht und nutzt keine KI.
 
 - Bis zu 10 Regeln, und alle müssen zutreffen.
 - Jede Regel prüft ein JSON-Feld und akzeptiert oder verweigert bis zu 50 genaue Werte.
 
-Du kannst auch um ein **Mindestintervall** bitten. Was darin ankommt, wird zurückgehalten, bis zu 20 Zustellungen, und der Bot bekommt sie zusammen.
+Du kannst auch um ein **Mindestintervall** bitten. Was darin ankommt, wird zurückgehalten, bis zu 20 Zustellungen, und der Agent bekommt sie zusammen.
 
 ### Was Mexerica antwortet
 
@@ -203,4 +203,4 @@ Die Automatisierung im Gespräch zeigt das Ergebnis des letzten webhook, etwa **
 - **In meinem System kommt nichts an:** Sieh dir die letzte Zustellung auf der Karte an und prüfe dann, ob der webhook an ist und sein Geltungsbereich dieses Gespräch umfasst. Private Gespräche gehören nie zu **Ganzes Team**.
 - **Die Signatur passt nie:** Nutze den rohen Body und das neueste Geheimnis. Eine neue URL erzeugt ein neues.
 - **Der Dienst bekommt 401:** Prüfe Geheimnis, Header und die Uhr des sendenden Servers.
-- **Der Dienst bekommt 200, aber der Bot wacht nicht auf:** Sieh nach, ob die Antwort `filtered`, `duplicate` oder `trigger_disabled` sagt.
+- **Der Dienst bekommt 200, aber der Agent wacht nicht auf:** Sieh nach, ob die Antwort `filtered`, `duplicate` oder `trigger_disabled` sagt.

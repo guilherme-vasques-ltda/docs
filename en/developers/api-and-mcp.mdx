@@ -25,7 +25,7 @@ Connect an MCP client to `POST /mcp`. The server accepts three kinds of credenti
 - **A personal CLI token.** It acts as you.
 - **An agent CLI token.** It acts as an agent, is held to one team and has the limits in the next section.
 
-The token of a single Bot (`mexerica bots NAME --token`) does not work at `/mcp`, which answers `403`. It only reads and posts in that Bot's channels, at `GET` and `POST /agent/conversations/{id}/channel-messages`, and stops working when its Bot is archived.
+The token of a single Agent (`mexerica bots NAME --token`) does not work at `/mcp`, which answers `403`. It only reads and posts in that Agent's channels, at `GET` and `POST /agent/conversations/{id}/channel-messages`, and stops working when its Agent is archived.
 
 ### Decisions that stay with the person
 
@@ -38,7 +38,7 @@ Over MCP, an agent caller gets these limits:
 - `nuphos_update_credentials` is refused.
 - `nuphos_check` lists pending requests without their `request_id`.
 
-On the REST API, the same callers cannot approve a tool call, answer a question card, set the auto-mode bypass, change a conversation's credentials or apply a Bot import. They also cannot manage the account, its tokens, computers, the team's agents, team membership or billing.
+On the REST API, the same callers cannot approve a tool call, answer a question card, set the auto-mode bypass, change a conversation's credentials or apply an Agent import. They also cannot manage the account, its tokens, computers, the team's agents, team membership or billing.
 
 Tools never grant access the caller does not already have.
 

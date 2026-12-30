@@ -50,9 +50,9 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 
 Die Anmeldung liegt im Passwortspeicher des Systems (Schlüsselbund, Anmeldeinformationsverwaltung oder Secret Service).
 
-### Bot-Token
+### Agent-Token
 
-`"$MEXERICA_CLI" bots NAME --token` erzeugt ein Token, das als der Bot NAME handelt, damit ein Skript in seinen Kanälen lesen und schreiben kann. Das Token wird nur einmal angezeigt und gilt, bis der Bot archiviert wird.
+`"$MEXERICA_CLI" bots NAME --token` erzeugt ein Token, das als der Agent NAME handelt, damit ein Skript in seinen Kanälen lesen und schreiben kann. Das Token wird nur einmal angezeigt und gilt, bis der Agent archiviert wird.
 
 ### Name und Bild eines Agents
 
@@ -72,7 +72,7 @@ Das Bild kann eine Datei oder die Adresse eines PNG-, JPEG- oder WebP-Bilds bis 
 "$MEXERICA_CLI" team NAME          # switches the active team (or /team inside the TUI)
 ```
 
-In der TUI zeigt `ctrl+\` (bzw. `ctrl+4` in Terminals ohne Kitty-Tastaturprotokoll) deine Bots unter **Angeheftet**, **Geteilt** und **Bots** an, und `p` heftet Favoriten an oder löst sie. Wenn du wechselst, während eine Antwort noch läuft, arbeitet der Server den Schritt einfach weiter ab.
+In der TUI zeigt `ctrl+\` (bzw. `ctrl+4` in Terminals ohne Kitty-Tastaturprotokoll) deine Agenten unter **Angeheftet**, **Geteilt** und **Agenten** an, und `p` heftet Favoriten an oder löst sie. Wenn du wechselst, während eine Antwort noch läuft, arbeitet der Server den Schritt einfach weiter ab.
 
 ## Befehle für Skripte
 
@@ -98,7 +98,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 | `1` | Es gab einen Fehler. |
 | `2` | Eine Aktion brauchte eine Freigabe und wurde abgelehnt. |
 
-### Gespräche, Teams, Motoren und Bots
+### Gespräche, Teams, Motoren und Agenten
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # recent conversations or title search
@@ -110,8 +110,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 "$MEXERICA_CLI" agents NAME --login                    # sign in to an engine's account again
 "$MEXERICA_CLI" model --session ID                     # show a job's model and effort
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # change the model and effort
-"$MEXERICA_CLI" bots                                   # list your Bots in the team
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # create a Bot
+"$MEXERICA_CLI" bots                                   # list your Agents in the team
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # create an Agent
 "$MEXERICA_CLI" projects [NAME]                        # list projects or show one
 "$MEXERICA_CLI" triggers [SESSION]                     # a job's triggers or your own
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger spending over the last 7 days
@@ -119,11 +119,11 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 
 - `model` ohne `--session` listet nur die Modelle des Motors auf.
 - `--avatar` nimmt die ID eines Mexeriquinha, etwa `01-vermeer-girl`.
-- Der Name eines Bots darf bis zu 120 Zeichen lang sein.
+- Der Name eines Agenten darf bis zu 120 Zeichen lang sein.
 
-### Bot-Dateien
+### Agent-Dateien
 
-Diese Befehle funktionieren, wenn der Server [Bot-Dateien](/de/areas/drive) anbietet.
+Diese Befehle funktionieren, wenn der Server [Agent-Dateien](/de/areas/drive) anbietet.
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # name, size, date and id of the files
@@ -161,7 +161,7 @@ Anrufe und die Einstellungen für [Sprache](/de/apps/voice) sind in der App.
 
 Ein [Inkognito](/de/bots/incognito)-Gespräch ist Ende-zu-Ende verschlüsselt und nimmt nur Text, getippt oder von der Standardeingabe, bis zu 32 KiB je Nachricht.
 
-- `--device` wählt den Computer des Bots, wenn dein Vault mehr als ein weiteres Gerät hat.
+- `--device` wählt den Computer des Agenten, wenn dein Vault mehr als ein weiteres Gerät hat.
 - `--wait` legt fest, wie viele Sekunden auf die Antwort gewartet wird. Standard ist 120.
 - Beim ersten Mal bestätigst du den Code des Geräts im Terminal. `--yes` überspringt diese Bestätigung nicht.
 
@@ -205,7 +205,7 @@ Mit dem **Tresor-Passwort** tritt ein neues Gerät bei, ohne auf eine Freigabe z
 
 `"$MEXERICA_CLI" vault restart` startet einen neuen, leeren Vault, nachdem du alle Geräte verloren hast. Es funktioniert nur, wenn der Server es anbietet, und Server haben es standardmäßig aus.
 
-Um WhatsApp selbst im Terminal zu nutzen, ohne einen Bot zu verbinden, siehe [wacli](/de/integrations/wacli).
+Um WhatsApp selbst im Terminal zu nutzen, ohne einen Agenten zu verbinden, siehe [wacli](/de/integrations/wacli).
 
 ## Das Gedächtnis der KI komprimieren
 
@@ -217,7 +217,7 @@ Um WhatsApp selbst im Terminal zu nutzen, ohne einen Bot zu verbinden, siehe [wa
 
 ## Projektregeln im Terminal
 
-`mexerica projects NAME` zeigt auch **Rules in force**, der Person, die das Projekt erstellt hat, und solange es privat ist. Regelentwürfe erscheinen nicht. Siehe [Projekt-Bot](/de/areas/project-bot).
+`mexerica projects NAME` zeigt auch **Rules in force**, der Person, die das Projekt erstellt hat, und solange es privat ist. Regelentwürfe erscheinen nicht. Siehe [Projekt-Agent](/de/areas/project-bot).
 
 ## Motoren dieses Computers ausführen
 
@@ -257,7 +257,7 @@ Diese Optionen funktionieren bei jedem Befehl:
 | :--- | :--- |
 | `MEXERICA_API_URL` | Der Server, mit dem sich die CLI verbindet. Er geht der gespeicherten Anmeldung und der auf dem Anmeldebildschirm von Desktop gespeicherten Adresse vor. |
 | `MEXERICA_LOGIN_URL` | Die Anmeldeseite im Browser. Lass sie leer, außer sie zeigt auf deinen eigenen Server. |
-| `MEXERICA_CLI_TOKEN` | Ein Bot-Token, das verwendet wird, ohne gespeichert zu werden. |
+| `MEXERICA_CLI_TOKEN` | Ein Agent-Token, das verwendet wird, ohne gespeichert zu werden. |
 | `MEXERICA_JOIN_TOKEN` | Ein Einmal-Token für `agent`, als Alternative zu `--join`. |
 | `MEXERICA_TEAM` | Das zu nutzende Team, wie `--team`. |
 | `MEXERICA_AGENT_HOME` | Der Ordner, in dem `agent` seine Daten ablegt. |

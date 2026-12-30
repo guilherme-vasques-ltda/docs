@@ -25,8 +25,8 @@ Das Repository liefert zwei sich ergänzende Ebenen:
 | `backup/README.md` | Verschlüsselte Backup-Routine in einen S3-kompatiblen Bucket samt Wiederherstellungstest. |
 | `conferir-arquivos.sh` | Prüft vor dem Start des Backends, ob Ziel und Schlüssel jedes Speichers zusammenpassen. |
 | `stun.compose.yml` und `stun.md` | Optionaler STUN-Server für den Live-Bildschirm über WebRTC. |
-| `whatsapp.compose.yml` | Optionale Brücke für WhatsApp pro Bot. |
-| `whatsapp-turns.compose.yml` | Antworten der Bots auf WhatsApp-Nachrichten. |
+| `whatsapp.compose.yml` | Optionale Brücke für WhatsApp pro Agent. |
+| `whatsapp-turns.compose.yml` | Antworten der Agenten auf WhatsApp-Nachrichten. |
 | `README.md` | Überblick über das Rezept und Prüfliste vor der Freigabe. |
 
 Die Umgebungsvariablen stehen in `deploy/mexerica/env.exemplo`. Die Seite [Umgebungsvariablen](/en/hosting/environment-variables) erklärt, was jede einschaltet, ihren Standardwert und was sie braucht.
@@ -51,16 +51,16 @@ Nach dem Update sind diese Funktionen für alle eingeschaltet. Um eine auszuscha
 | Funktion | Variable |
 | :--- | :--- |
 | Plugin-Katalog, nur zum Ansehen | `MEXERICA_PLUGIN_CATALOG` |
-| Protokoll der Aufrufe von Mexerica-eigenen Werkzeugen durch Bots, im Audit-Protokoll (benötigt Redis) | `MEXERICA_MCP_CALL_AUDIT` |
-| Automatisierung, die deine Daten prüft, bevor sie den Bot weckt | `MEXERICA_SCHEDULED_READS_GATES` |
+| Protokoll der Aufrufe von Mexerica-eigenen Werkzeugen durch Agenten, im Audit-Protokoll (benötigt Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automatisierung, die deine Daten prüft, bevor sie den Agenten weckt | `MEXERICA_SCHEDULED_READS_GATES` |
 | Inkognito | `MEXERICA_PRIVATE_ROOMS` |
-| Die Nachricht wartet in der Warteschlange, solange der Bot beschäftigt ist | `MEXERICA_QUEUE_FIRST` |
+| Die Nachricht wartet in der Warteschlange, solange der Agent beschäftigt ist | `MEXERICA_QUEUE_FIRST` |
 | Reihenfolge der Warteschlange ändern | `MEXERICA_QUEUE_REORDER` |
 | Reaktionen | `MEXERICA_REACTIONS` |
 | Skill-Pakete | `MEXERICA_SKILL_PACKS` |
-| Der Bot schlägt im Chat Änderungen an seinen eigenen Einstellungen vor, und du entscheidest | `MEXERICA_CHAT_SETTINGS` |
+| Der Agent schlägt im Chat Änderungen an seinen eigenen Einstellungen vor, und du entscheidest | `MEXERICA_CHAT_SETTINGS` |
 | Eigener Name für jede Verbindung | `MEXERICA_CONNECTION_NAMES` |
-| Geräte-Apps, jede für alle Bots gesperrt, bis du sie erlaubst | `MEXERICA_DEVICE_APPS` |
+| Geräte-Apps, jede für alle Agenten gesperrt, bis du sie erlaubst | `MEXERICA_DEVICE_APPS` |
 
 Wie du auf einem Kubernetes-Cluster oder auf Railway betreibst, steht unter [Kubernetes mit Helm](/en/hosting/kubernetes) und [Railway](/en/hosting/railway).
 
@@ -69,8 +69,8 @@ Wie du auf einem Kubernetes-Cluster oder auf Railway betreibst, steht unter [Kub
 - **Client-IP:** Setze `CLIENT_IP_SOURCE=cloudflare` in `.env`, bevor du das Backend neu erstellst. Die Ratenbegrenzung nutzt dann die Besucheradresse, die Cloudflare meldet, statt die des Tunnels. In diesem Modus sollte das Backend nur über den Tunnel erreichbar sein, und du solltest seinen Port nie direkt veröffentlichen.
 - **Server, die vor der Umbenennung installiert wurden:** Das Compose-Projekt heißt jetzt `mexerica-local` statt `nuphos-local`. Die Volumes behalten ihre alten physischen Namen (`nuphos-local_*`), es werden also keine Daten verschoben. Füge auf einem bereits laufenden Server `COMPOSE_PROJECT_NAME=nuphos-local` in `.env` ein, damit `docker compose` die laufenden Container und Netzwerke findet. Ohne das landet ein neu erstelltes Backend in einem neuen Netzwerk ohne Zugriff auf Datenbank, Redis oder Tunnel.
 - **Bucket-Namen:** Ist `ARQUIVOS_S3_ENDPOINT` gesetzt, gehen Übertragungen und Skills nach Cloudflare R2 in die Standard-Buckets `nuphos-file-transfers` und `nuphos-skills`. Wechsle zu `mexerica-file-transfers` und `mexerica-skills` (in `ARQUIVOS_TRANSFERENCIAS_BUCKET` und `ARQUIVOS_SKILLS_BUCKET`) erst, nachdem du die Objekte kopiert hast, wie `arquivos-r2.md` es beschreibt. Jede Übertragung speichert ihren Bucket-Namen in der Datenbank, deshalb gehen beim Umbenennen ohne Kopieren die Dateien verloren. Das Audit-Journal bleibt auf RustFS, im Bucket `nuphos-journal`.
-- **Passwort des Kontos, dem der Motor gehört:** Der Motor meldet sich mit dem Konto der Person an, die das Beitritts-token erstellt hat. Ändert diese Person ihr Passwort, endet die Sitzung des Motors. Erstelle ein neues token, ersetze den Wert in `.env` und erstelle den Dienst `runtime` neu. Er tritt als neuer Computer bei: Verschiebe deine Bots dorthin, bevor du den alten entfernst.
-- **Vorübergehende Übertragungen:** Der Übertragungs-Bucket hält jede Datei nur im Durchlauf. Bestätigt der Computer des Bots, dass er eine Datei heruntergeladen hat, löscht das Backend das Objekt. Füge dem Bucket eine Lebenszyklusregel hinzu, die Objekte nach 1 Tag löscht, als Sicherheitsnetz für nie bestätigte Dateien.
+- **Passwort des Kontos, dem der Motor gehört:** Der Motor meldet sich mit dem Konto der Person an, die das Beitritts-token erstellt hat. Ändert diese Person ihr Passwort, endet die Sitzung des Motors. Erstelle ein neues token, ersetze den Wert in `.env` und erstelle den Dienst `runtime` neu. Er tritt als neuer Computer bei: Verschiebe deine Agenten dorthin, bevor du den alten entfernst.
+- **Vorübergehende Übertragungen:** Der Übertragungs-Bucket hält jede Datei nur im Durchlauf. Bestätigt der Computer des Agenten, dass er eine Datei heruntergeladen hat, löscht das Backend das Objekt. Füge dem Bucket eine Lebenszyklusregel hinzu, die Objekte nach 1 Tag löscht, als Sicherheitsnetz für nie bestätigte Dateien.
 
 ## Optionale Funktionen einschalten
 
@@ -78,7 +78,7 @@ Wie du auf einem Kubernetes-Cluster oder auf Railway betreibst, steht unter [Kub
 
 ### Dateien, Drive und Vault-Dokumente
 
-Das Backend läuft nicht als root. Bevor du Bot-Dateien oder typisierte Vault-Einträge einschaltest, übergib die Ordner einmal an seinen Benutzer:
+Das Backend läuft nicht als root. Bevor du Agent-Dateien oder typisierte Vault-Einträge einschaltest, übergib die Ordner einmal an seinen Benutzer:
 
 ```sh
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage

@@ -62,7 +62,7 @@ flowchart LR
 | `apps/extension` | Apache-2.0 | Extensão do Mexerica para o Chrome |
 | `apps/whatsapp-bridge` | GPL-3.0-only | Processo separado de ponte com o WhatsApp Web |
 | `packages/design-tokens` | Apache-2.0 | Tokens de design semânticos compartilhados |
-| `packages/mexeriquinhas` | Apache-2.0 | Catálogo compartilhado de 119 papéis de Bot e 22 conjuntos de arte 3D |
+| `packages/mexeriquinhas` | Apache-2.0 | Catálogo compartilhado de 119 papéis de Agente e 22 conjuntos de arte 3D |
 | `packages/chat-ui` | Apache-2.0 | Partes da conversa usadas por mais de um cliente |
 | `packages/comment-anchor` | Apache-2.0 | Âncora dos comentários dos entregáveis, a mesma no Desktop e no servidor |
 | `packages/personal-areas` | Apache-2.0 | Tipos compartilhados de Minhas tarefas, Pessoas e Notas |
@@ -84,11 +84,11 @@ A imagem de produção é montada a partir de `apps/backend/Dockerfile`. Ela rod
 
 ## Runtimes de agente
 
-Cada Bot roda num runtime de agente. O runtime executa o gateway OpenAB, que fala ACP com o backend por WebSocket ou túnel, e um adaptador ACP para o agente escolhido: Claude Code, Codex, OpenCode, Grok Build, Antigravity ou Hermes. Um runtime pode ser uma máquina remota sua ou o seu próprio notebook. Veja [Runtimes](/pt-br/bots/runtimes).
+Cada Agente roda num runtime de agente. O runtime executa o gateway OpenAB, que fala ACP com o backend por WebSocket ou túnel, e um adaptador ACP para o agente escolhido: Claude Code, Codex, OpenCode, Grok Build, Antigravity ou Hermes. Um runtime pode ser uma máquina remota sua ou o seu próprio notebook. Veja [Runtimes](/pt-br/bots/runtimes).
 
 ## Ponte do WhatsApp
 
-`apps/whatsapp-bridge` liga um Bot ao WhatsApp Web. A biblioteca de WhatsApp que ela usa depende de código GPL-3.0, então a ponte tem licença GPL-3.0-only e roda como processo separado. O backend fala com ela só por um socket Unix local. Nunca importe código de `apps/whatsapp-bridge` nos apps e pacotes Apache-2.0.
+`apps/whatsapp-bridge` liga um Agente ao WhatsApp Web. A biblioteca de WhatsApp que ela usa depende de código GPL-3.0, então a ponte tem licença GPL-3.0-only e roda como processo separado. O backend fala com ela só por um socket Unix local. Nunca importe código de `apps/whatsapp-bridge` nos apps e pacotes Apache-2.0.
 
 ## Nomes herdados
 

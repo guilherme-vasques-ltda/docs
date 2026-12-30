@@ -4,7 +4,7 @@ sidebarTitle: "Sicherheit & Berechtigungen"
 description: "Anmeldung, 2FA und Passkeys, Teamrollen, Freigaben, Vault, Inkognito E2E, versiegelte Notizen und Datenschutz."
 ---
 
-Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kontrolle über Zugangsdaten, Verbindungen und externe Bot-Aktionen behältst.
+Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kontrolle über Zugangsdaten, Verbindungen und externe Agent-Aktionen behältst.
 
 ## Anmeldung, 2FA und Passkeys
 
@@ -18,20 +18,20 @@ Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kon
 
 ## Rollen, Freigaben und sichere Auslöser
 
-- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Herausgeber** (Bots, Aufträge, Projekte, Skills, Erinnerungen, Auslöser) und **Zuschauer** (chattet mit Bots und führt Abfragen aus, die nur lesen). Siehe [was jede Rolle darf](/de/areas/team).
-- **Connector-Zugriff je Bot:** jeder neue Bot startet **ohne externe Verbindungen**; vergib jeden Connector als **Nichts**, **Benutzerdefiniert** oder **Alles**.
-- **Automatisch freigeben oder erst fragen:** Du wählst, ob Bots von selbst handeln oder auf dein OK warten. Gefährliche Befehle, etwa eine Festplatte löschen oder eine Datenbank entfernen, fragen immer. Von Berga delegierte Aufträge erben niemals **Voller Zugriff**. Siehe [Aktionen freigeben](/de/security/action-approval).
-- **Von Bots erstellte Auslöser:** starten immer **AUS (Entwurf)** — ein Bot kann einen Auslöser niemals selbst einschalten.
+- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Herausgeber** (Agenten, Aufträge, Projekte, Skills, Erinnerungen, Auslöser) und **Zuschauer** (chattet mit Agenten und führt Abfragen aus, die nur lesen). Siehe [was jede Rolle darf](/de/areas/team).
+- **Connector-Zugriff je Agent:** jeder neue Agent startet **ohne externe Verbindungen**; vergib jeden Connector als **Nichts**, **Benutzerdefiniert** oder **Alles**.
+- **Automatisch freigeben oder erst fragen:** Du wählst, ob Agenten von selbst handeln oder auf dein OK warten. Gefährliche Befehle, etwa eine Festplatte löschen oder eine Datenbank entfernen, fragen immer. Von Berga delegierte Aufträge erben niemals **Voller Zugriff**. Siehe [Aktionen freigeben](/de/security/action-approval).
+- **Von Agenten erstellte Auslöser:** starten immer **AUS (Entwurf)** — ein Agent kann einen Auslöser niemals selbst einschalten.
 
 ## Ende-zu-Ende-Verschlüsselung: Vault, Inkognito und versiegelte Notizen
 
-- **Vault:** speichert Geheimnisse und Schlüssel Ende-zu-Ende verschlüsselt ausschließlich für deine bestätigten Geräte (der Server liest die Werte nie; Werkzeugausgaben zeigen `[vault:NAME]`). Ein Eintrag darf niemals nur Bots oder Boxen gehören — mindestens ein bestätigtes persönliches Gerät muss Leser bleiben. Siehe [Vault](/de/areas/vault).
-- **Inkognito:** reiner Text-Nebenchat, Ende-zu-Ende verschlüsselt zwischen deinem Gerät und dem Computer des Bots — null Werkzeuge, außerhalb des Verlaufs, landet nie in den Erinnerungen. Siehe [Inkognito](/de/bots/incognito).
+- **Vault:** speichert Geheimnisse und Schlüssel Ende-zu-Ende verschlüsselt ausschließlich für deine bestätigten Geräte (der Server liest die Werte nie; Werkzeugausgaben zeigen `[vault:NAME]`). Ein Eintrag darf niemals nur Agenten oder Boxen gehören — mindestens ein bestätigtes persönliches Gerät muss Leser bleiben. Siehe [Vault](/de/areas/vault).
+- **Inkognito:** reiner Text-Nebenchat, Ende-zu-Ende verschlüsselt zwischen deinem Gerät und dem Computer des Agenten — null Werkzeuge, außerhalb des Verlaufs, landet nie in den Erinnerungen. Siehe [Inkognito](/de/bots/incognito).
 - **Private Projektnotizen („Nur ich“):** Ende-zu-Ende verschlüsselt über den Vault (anders als persönliche **Notizen**, die ohne Ende-zu-Ende-Verschlüsselung auf dem Server liegen).
 
 <Accordion title="Technische Kryptografie-Details">
   - **Vault:** **X25519**-Schlüssel je Gerät (privater Schlüssel im Betriebssystem-Schlüsselbund), **HPKE (RFC 9180)**-Schlüsselkapselung und **AES-256-GCM**-Nutzdaten (max. **64 KiB** pro Eintrag; Eintragsnamen sind nicht verschlüsselt).
-  - **Inkognito:** symmetrischer 32-Byte-Schlüssel pro Chat, mit **HPKE** für dein Gerät und den Computer des Bots gekapselt.
+  - **Inkognito:** symmetrischer 32-Byte-Schlüssel pro Chat, mit **HPKE** für dein Gerät und den Computer des Agenten gekapselt.
   - **Private Projektnotizen („Nur ich“):** verschlüsselt mit **`A256GCM`** über Vault-Schlüssel.
 </Accordion>
 
@@ -39,24 +39,24 @@ Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kon
 
 Jeder Computer hat drei dauerhafte Zugriffsschalter. Auf deinem eigenen Computer sind sie von Anfang an an, auf einem Team-Computer aus:
 
-- **Bildschirm ansehen:** Der Bot kann sehen, was auf dem Bildschirm ist, und Fenster lesen. Screenshots können den Bildschirminhalt in den Chat zurückbringen.
-- **Apps öffnen und verwenden:** Der Bot kann in Apps auf diesem Computer klicken und tippen. Er kann in deinem Namen in allem handeln, was offen ist.
-- **Terminal verwenden:** Der Bot kann Befehle in einem Terminal auf diesem Computer ausführen. Ein Befehl kann Dateien lesen, ändern oder löschen.
+- **Bildschirm ansehen:** Der Agent kann sehen, was auf dem Bildschirm ist, und Fenster lesen. Screenshots können den Bildschirminhalt in den Chat zurückbringen.
+- **Apps öffnen und verwenden:** Der Agent kann in Apps auf diesem Computer klicken und tippen. Er kann in deinem Namen in allem handeln, was offen ist.
+- **Terminal verwenden:** Der Agent kann Befehle in einem Terminal auf diesem Computer ausführen. Ein Befehl kann Dateien lesen, ändern oder löschen.
 
-Was eingeschaltet ist, macht der Bot von selbst, auch wenn du weg bist. Alles Ausgeschaltete zeigt eine Freigabekarte im Gespräch, und ohne deine Antwort läuft nichts. Ein Ja gilt nur für dieses Gespräch: Ein geteiltes Gespräch erbt nicht den Zugriff einer anderen Person. Der Mac prüft den Schalter bei jeder Aktion erneut.
+Was eingeschaltet ist, macht der Agent von selbst, auch wenn du weg bist. Alles Ausgeschaltete zeigt eine Freigabekarte im Gespräch, und ohne deine Antwort läuft nichts. Ein Ja gilt nur für dieses Gespräch: Ein geteiltes Gespräch erbt nicht den Zugriff einer anderen Person. Der Mac prüft den Schalter bei jeder Aktion erneut.
 
 Nur wer den Computer verwaltet (Besitzer und benannte Verwalter), kann diese Schalter ändern:
 
-- **Desktop:** Öffne unter **Computer** das Menü **⋯** des Computers und wähle **Einstellungen…**. Die Schalter stehen unter **Was der Bot auf diesem Computer tun darf, ohne zu fragen**.
+- **Desktop:** Öffne unter **Computer** das Menü **⋯** des Computers und wähle **Einstellungen…**. Die Schalter stehen unter **Was der Agent auf diesem Computer tun darf, ohne zu fragen**.
 - **iOS und Android:** Öffne in deinem Profil **Computerzugriff**.
 
-Am Computer selbst zeigt das Desktop-Fenster außerdem die Karte **Wie kostenlos deine Bots hier sind**, nur für Personen, die den Zugriff verwalten dürfen. Bei einer Box erscheint sie nicht:
+Am Computer selbst zeigt das Desktop-Fenster außerdem die Karte **Wie kostenlos deine Agenten hier sind**, nur für Personen, die den Zugriff verwalten dürfen. Bei einer Box erscheint sie nicht:
 
-- **Hältst du Bots von Browsern fern:** Bots lesen und tippen auf diesem Computer nicht in Webbrowsern. Passwort- und Kartenfelder bleiben in jedem Fall tabu. Auf deinem eigenen Computer anfangs aus.
-- **Frag vor jeder App:** Deine eigenen Bots fragen im Chat, bevor sie eine App verwenden. Gäste, Bots anderer Personen und automatische Aufträge fragen immer. Auf deinem eigenen Computer anfangs aus.
-- **Fortsetzen von deinem Telefon aus:** Nach einer Pause kannst du die Bots auf diesem Computer auch vom Telefon aus fortsetzen. Auf deinem eigenen Computer anfangs an.
+- **Hältst du Agenten von Browsern fern:** Agenten lesen und tippen auf diesem Computer nicht in Webbrowsern. Passwort- und Kartenfelder bleiben in jedem Fall tabu. Auf deinem eigenen Computer anfangs aus.
+- **Frag vor jeder App:** Deine eigenen Agenten fragen im Chat, bevor sie eine App verwenden. Gäste, Agenten anderer Personen und automatische Aufträge fragen immer. Auf deinem eigenen Computer anfangs aus.
+- **Fortsetzen von deinem Telefon aus:** Nach einer Pause kannst du die Agenten auf diesem Computer auch vom Telefon aus fortsetzen. Auf deinem eigenen Computer anfangs an.
 
-Während du den Bildschirm vom Telefon aus steuerst, pausiert der Bot. Eine Antwort zu stoppen kappt seinen Zugriff auf den Computer sofort, und einen Schalter auszuschalten schließt, was offen ist.
+Während du den Bildschirm vom Telefon aus steuerst, pausiert der Agent. Eine Antwort zu stoppen kappt seinen Zugriff auf den Computer sofort, und einen Schalter auszuschalten schließt, was offen ist.
 
 ## Datenschutz, Telemetrie und Löschung
 
@@ -96,7 +96,7 @@ Du kannst die Löschung in der App beantragen: Öffne **Bereiche → Einstellung
 
 ### Protokolle der KI-Ausführungen
 
-Wir bewahren das technische Protokoll jeder Bot-Ausführung (Schritte, genutzte Werkzeuge und Ergebnisse) 30 Tage lang für Support und Fehlersuche auf und löschen es dann. Es wird auch gelöscht, wenn das Team oder das Konto gelöscht wird.
+Wir bewahren das technische Protokoll jeder Agent-Ausführung (Schritte, genutzte Werkzeuge und Ergebnisse) 30 Tage lang für Support und Fehlersuche auf und löschen es dann. Es wird auch gelöscht, wenn das Team oder das Konto gelöscht wird.
 
 ## Lizenz und Sicherheitslücken melden
 

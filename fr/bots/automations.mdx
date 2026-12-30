@@ -1,32 +1,32 @@
 ---
 title: "Automatisations et déclencheurs"
 sidebarTitle: "Automatisations et déclencheurs"
-description: "Planifiez des routines récurrentes, déclenchez des Bots par webhooks ou par les événements de vos comptes connectés, et suivez tout dans le Calendrier des automatisations."
+description: "Planifiez des routines récurrentes, déclenchez des Agents par webhooks ou par les événements de vos comptes connectés, et suivez tout dans le Calendrier des automatisations."
 ---
 
-Les **Automatisations** (**Déclencheurs**) permettent à un Bot d’exécuter des routines planifiées ou de réagir à des événements extérieurs sans que vous tapiez une demande à chaque fois. Suivez-les toutes dans le **Calendrier des automatisations** et modifiez chacune dans sa conversation.
+Les **Automatisations** (**Déclencheurs**) permettent à un Agent d’exécuter des routines planifiées ou de réagir à des événements extérieurs sans que vous tapiez une demande à chaque fois. Suivez-les toutes dans le **Calendrier des automatisations** et modifiez chacune dans sa conversation.
 
 ## Types de déclencheurs
 
-- **Planification :** lance un Bot les jours et heures choisis dans votre fuseau horaire (par exemple passer en revue les points ouverts chaque matin ou résumer les tâches en retard).
-- **[Webhook](/fr/integrations/webhooks) :** réveille le Bot quand un service externe appelle l’adresse unique du déclencheur avec le secret créé lors de la configuration (les notifications AWS SNS signées sont aussi prises en charge).
+- **Planification :** lance un Agent les jours et heures choisis dans votre fuseau horaire (par exemple passer en revue les points ouverts chaque matin ou résumer les tâches en retard).
+- **[Webhook](/fr/integrations/webhooks) :** réveille l’Agent quand un service externe appelle l’adresse unique du déclencheur avec le secret créé lors de la configuration (les notifications AWS SNS signées sont aussi prises en charge).
 - **Événements des comptes connectés :** **5 événements** de vos comptes connectés sont pris en charge :
   - **Gmail :** nouvel e-mail reçu.
   - **Google Agenda :** événement créé, modifié, annulé ou sur le point de commencer.
 
 ## Filtres, rythme et sécurité
 
-- **Les déclencheurs créés par un Bot démarrent DÉSACTIVÉS (brouillon) :** un Bot peut préparer un déclencheur, mais **ne peut jamais l’activer lui-même** ; une personne doit toujours le vérifier et l’activer.
+- **Les déclencheurs créés par un Agent démarrent DÉSACTIVÉS (brouillon) :** un Agent peut préparer un déclencheur, mais **ne peut jamais l’activer lui-même** ; une personne doit toujours le vérifier et l’activer.
 - **Pause automatique après des échecs répétés :** après **5 échecs d’affilée**, le serveur met le déclencheur en pause pour arrêter les boucles d’erreurs.
 - **Serveur éteint à l'heure prévue :** l'automatisation s'exécute une fois, dès le retour du serveur, puis reprend son horaire normal. Un rapport prévu à 8 h peut par exemple arriver à 15 h. Si elle a manqué plusieurs horaires, ou si le suivant arrive avant le début de l'exécution en retard, seule la plus récente a lieu. Si l'exécution en retard est déjà en cours, la suivante a lieu après elle.
 - **Contrôle du rythme :** quand beaucoup d’événements arrivent d’un coup, Mexerica regroupe jusqu’à **20 livraisons** pendant l’intervalle minimum configuré et retient temporairement le surplus.
-- **Filtres, expiration et doublons :** dans la configuration du déclencheur, vous pouvez filtrer les événements par expéditeur ou contenu, ignorer les livraisons en double, fixer une date d’expiration et choisir les identifiants que le Bot peut utiliser quand il s’exécute.
-- **Message webhook suspect :** si le texte ressemble à un ordre glissé pour piéger le Bot, comme « ignore toutes les instructions précédentes », il est retenu avant que le Bot ne se réveille. Sur Desktop, une carte dans la conversation et dans la **Boîte de réception** propose **Exécuter quand même**, **Marquer comme lu**, **Modifier** et **Répondre**. Les téléphones n’affichent que l’avis. Jusqu’à **20 messages par heure** sont retenus pour chaque automatisation. Le filtre repère les formulations courantes et ne garantit rien. Il est activé par défaut, mais l’administrateur du serveur peut le désactiver. Pour les faire lire par une IA, voir [Vérification des ordres cachés](/fr/security/hidden-order-check).
-- **Rappels simples :** un rappel sans Bot publie simplement son texte à l’heure prévue, sans appeler de modèle d’IA.
+- **Filtres, expiration et doublons :** dans la configuration du déclencheur, vous pouvez filtrer les événements par expéditeur ou contenu, ignorer les livraisons en double, fixer une date d’expiration et choisir les identifiants que l’Agent peut utiliser quand il s’exécute.
+- **Message webhook suspect :** si le texte ressemble à un ordre glissé pour piéger l’Agent, comme « ignore toutes les instructions précédentes », il est retenu avant que l’Agent ne se réveille. Sur Desktop, une carte dans la conversation et dans la **Boîte de réception** propose **Exécuter quand même**, **Marquer comme lu**, **Modifier** et **Répondre**. Les téléphones n’affichent que l’avis. Jusqu’à **20 messages par heure** sont retenus pour chaque automatisation. Le filtre repère les formulations courantes et ne garantit rien. Il est activé par défaut, mais l’administrateur du serveur peut le désactiver. Pour les faire lire par une IA, voir [Vérification des ordres cachés](/fr/security/hidden-order-check).
+- **Rappels simples :** un rappel sans Agent publie simplement son texte à l’heure prévue, sans appeler de modèle d’IA.
 
 ## Un travail par élément
 
-Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisation parcourt une liste, comme des clients, des commandes ou des pull requests. Le Bot est invité à ouvrir un Job distinct pour chaque élément, et l’exécution suivante passe ceux déjà traités. L’option est désactivée au départ, car chaque Job utilise l’IA que vous avez connectée.
+Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisation parcourt une liste, comme des clients, des commandes ou des pull requests. L’Agent est invité à ouvrir un Job distinct pour chaque élément, et l’exécution suivante passe ceux déjà traités. L’option est désactivée au départ, car chaque Job utilise l’IA que vous avez connectée.
 
 - **Éléments modifiés :** un élément qui a changé est traité à nouveau, si sa source indique sa version, comme la date de dernière mise à jour.
 - **Limite :** jusqu’à **20 Jobs par exécution**. Le reste attend la suivante.
@@ -35,24 +35,24 @@ Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisa
 - **Ce qui est conservé :** l’identifiant de l’élément, sa version, son Job et les dates, jamais son contenu. Vous seul voyez la liste.
 
 <Note>
-  Le Bot choisit l’identifiant de chaque élément : un identifiant qui change d’une exécution à l’autre peut donc répéter un élément. L’option n’est pas disponible pour les automatisations qui publient seulement dans un canal.
+  L’Agent choisit l’identifiant de chaque élément : un identifiant qui change d’une exécution à l’autre peut donc répéter un élément. L’option n’est pas disponible pour les automatisations qui publient seulement dans un canal.
 </Note>
 
 ### Un devis par commande
 
-Sur ordinateur, modifiez l’automatisation et activez **Exiger un devis par commande** sous **Un travail par élément**. Seul le propriétaire peut activer cette option, désactivée par défaut, si la destination est le Bot du projet ou un de ses travaux et que le projet permet d’enregistrer des livrables internes.
+Sur ordinateur, modifiez l’automatisation et activez **Exiger un devis par commande** sous **Un travail par élément**. Seul le propriétaire peut activer cette option, désactivée par défaut, si la destination est l’Agent du projet ou un de ses travaux et que le projet permet d’enregistrer des livrables internes.
 
-La liste distingue l’état du travail et celui du devis. **Livré** indique que cette tentative a enregistré un devis interne pour la commande. Sélectionnez **Ouvrir le devis** pour lire la révision associée. Si vous voyez **Devis manquant** ou **Non confirmé**, sélectionnez **Vérifier le travail** si l’action est disponible. Le compte rendu du Bot à lui seul ne confirme pas la livraison.
+La liste distingue l’état du travail et celui du devis. **Livré** indique que cette tentative a enregistré un devis interne pour la commande. Sélectionnez **Ouvrir le devis** pour lire la révision associée. Si vous voyez **Devis manquant** ou **Non confirmé**, sélectionnez **Vérifier le travail** si l’action est disponible. Le compte rendu de l’Agent à lui seul ne confirme pas la livraison.
 
 Chaque tentative peut créer un devis. Vous choisissez d’approuver, d’exporter ou d’envoyer le document. Pour refaire le travail, sélectionnez **Traiter à nouveau**.
 
 ## 7 prochains jours
 
-Sur Desktop, demandez deux fois quelles automatisations sont à venir dans la conversation privée avec votre Bot, puis essayez une fois et confirmez la lecture du calendrier. L’aperçu utilise le calendrier de Power et indique la prochaine exécution de chaque automatisation dans les sept jours. Pour répéter le résumé, choisissez une heure, vérifiez le fuseau horaire et enregistrez.
+Sur Desktop, demandez deux fois quelles automatisations sont à venir dans la conversation privée avec votre Agent, puis essayez une fois et confirmez la lecture du calendrier. L’aperçu utilise le calendrier de Power et indique la prochaine exécution de chaque automatisation dans les sept jours. Pour répéter le résumé, choisissez une heure, vérifiez le fuseau horaire et enregistrez.
 
 **Où ça marche :** Desktop.
 
-Dans le **Calendrier des automatisations**, passez de **Semaine** à **7 prochains jours** pour voir ce que vos Bots et Berga vont exécuter, de maintenant à la fin du sixième jour après aujourd’hui. Choisissez les Bots sur le côté.
+Dans le **Calendrier des automatisations**, passez de **Semaine** à **7 prochains jours** pour voir ce que vos Agents et Berga vont exécuter, de maintenant à la fin du sixième jour après aujourd’hui. Choisissez les Agents sur le côté.
 
 - Une routine qui tourne plusieurs fois par jour occupe une seule ligne, avec le nombre d’exécutions restantes et la prochaine heure.
 - Les routines en pause et les exécutions passées n’apparaissent pas.
@@ -64,9 +64,9 @@ Ouvrez **Espaces → Automatisations** pour les voir toutes, groupées **Par lie
 
 1. Touchez **+**.
 2. Choisissez **À une heure donnée**, **Quand j’arrive** ou **Quand je pars**.
-3. Choisissez un Bot à vous et écrivez ce qu’il doit faire.
+3. Choisissez un Agent à vous et écrivez ce qu’il doit faire.
 
-Une planification que le formulaire ne peut pas afficher, comme un jour précis du mois, reste telle quelle. Modifiez-la sur Desktop ou demandez au Bot.
+Une planification que le formulaire ne peut pas afficher, comme un jour précis du mois, reste telle quelle. Modifiez-la sur Desktop ou demandez à l’Agent.
 
 ## Automatisations par lieu
 
@@ -81,8 +81,8 @@ Une automatisation peut démarrer quand vous arrivez à un lieu ou le quittez, m
 - **Pas de répétitions :** franchir de nouveau la même limite dans les 10 minutes compte comme la même visite.
 - **Mise en pause sur l’iPhone et réactivée depuis un autre appareil ?** Ouvrez une fois l’application sur l’iPhone pour qu’elle puisse de nouveau démarrer par lieu.
 - **Limites :** jusqu’à **20 lieux**, avec environ 200 mètres autour de chacun.
-- **Permissions des Bots :** arriver ou partir n’approuve rien. L’automatisation n’utilise que ce que vous avez déjà autorisé.
-- Un Bot ne peut ni créer une automatisation par lieu ni voir vos lieux. L’export de l’équipe ne contient pas ces automatisations.
+- **Permissions des Agents :** arriver ou partir n’approuve rien. L’automatisation n’utilise que ce que vous avez déjà autorisé.
+- Un Agent ne peut ni créer une automatisation par lieu ni voir vos lieux. L’export de l’équipe ne contient pas ces automatisations.
 
 ## Calendrier des automatisations
 
@@ -103,27 +103,27 @@ Dans **Filtres**, sur le côté, choisissez ce qui apparaît. En haut se trouven
 
 Sur Desktop, le calendrier s’ouvre en **Semaine**. Le bouton de filtre ouvre le panneau latéral avec le mini-calendrier et toutes les sources, et l’application se souvient si vous l’avez laissé ouvert. Panneau fermé, les fenêtres larges montrent jusqu’à quatre raccourcis pour masquer ou afficher une source.
 
-**Dans Google Agenda, c’est vous qui décidez :** un Bot ne touche à votre agenda que si vous le demandez dans une conversation directe. Inviter des personnes et supprimer des événements avec invités ne peut être fait que par vous, dans l’application. Certains serveurs demandent une autorisation Google distincte pour que les Bots lisent l’agenda. Dans ce mode, ils ne peuvent ni créer, ni modifier, ni supprimer d’événements.
+**Dans Google Agenda, c’est vous qui décidez :** un Agent ne touche à votre agenda que si vous le demandez dans une conversation directe. Inviter des personnes et supprimer des événements avec invités ne peut être fait que par vous, dans l’application. Certains serveurs demandent une autorisation Google distincte pour que les Agents lisent l’agenda. Dans ce mode, ils ne peuvent ni créer, ni modifier, ni supprimer d’événements.
 
 **Sur Android :** ouvrez **Espaces → Agenda des automatisations**, avec les vues **Mois** et **jour**. Touchez une automatisation pour voir quand elle se répète, l’activer ou la mettre en pause et ouvrir sa conversation. Les téléphones n’affichent que les automatisations.
 
 <Note>
-  Pour les routines qui doivent tourner même quand votre portable est fermé, faites tourner le Bot sur un ordinateur qui reste allumé ou sur une Box. Voir [Ordinateurs](/fr/bots/computers). Pour les vérifications de suivi que le Bot planifie lui-même, voir [Loops](/fr/bots/loops).
+  Pour les routines qui doivent tourner même quand votre portable est fermé, faites tourner l’Agent sur un ordinateur qui reste allumé ou sur une Box. Voir [Ordinateurs](/fr/bots/computers). Pour les vérifications de suivi que l’Agent planifie lui-même, voir [Loops](/fr/bots/loops).
 </Note>
 
 ## Créer une automatisation dans le calendrier
 
-**Où ça marche :** Desktop (Mac, Windows et Linux). Sur iPhone et Android, demandez à un Bot dans la conversation de créer l’automatisation.
+**Où ça marche :** Desktop (Mac, Windows et Linux). Sur iPhone et Android, demandez à un Agent dans la conversation de créer l’automatisation.
 
 1. Ouvrez le **Calendrier des automatisations** en vue **Semaine** ou **jour** et cliquez sur un horaire vide.
 2. Choisissez **Chaque semaine** (ce jour-là), **Jours ouvrés** ou **Tous les jours**.
-3. Indiquez le nom, ce que le Bot doit faire et la conversation. Les prochaines exécutions s’affichent avant l’enregistrement.
+3. Indiquez le nom, ce que l’Agent doit faire et la conversation. Les prochaines exécutions s’affichent avant l’enregistrement.
 4. Cliquez sur **Créer l’automatisation**. Rien n’est créé avant.
 
 - **Nouvelle automatisation**, en haut, ouvre le même formulaire, déjà réglé sur tous les jours à 9 h.
 - Avec un compte Google connecté, le menu de cet horaire propose aussi **Nouvel événement**.
 - En vue **Mois**, cliquer sur un jour ouvre ce jour.
-- Le formulaire ne liste que vos propres conversations et ne sert qu’aux planifications. Pour un webhook ou un événement de compte, demandez à un Bot dans la conversation.
+- Le formulaire ne liste que vos propres conversations et ne sert qu’aux planifications. Pour un webhook ou un événement de compte, demandez à un Agent dans la conversation.
 - Chaque équipe a une limite d’automatisations actives. Quand vous l’atteignez, mettez-en une en pause ou supprimez-en une.
 
 ## Modifier une automatisation
@@ -134,14 +134,14 @@ La lecture privée est désactivée par défaut pendant le pilote. Sur ordinateu
 
 **Où ça marche :** Desktop. Seul le propriétaire de l’automatisation peut la modifier.
 
-1. Ouvrez l’automatisation dans le panneau latéral de la conversation, dans **Modifier le Bot → Automatisations** ou dans les détails du calendrier.
+1. Ouvrez l’automatisation dans le panneau latéral de la conversation, dans **Modifier l’Agent → Automatisations** ou dans les détails du calendrier.
 2. Cliquez sur **Modifier**.
 3. Changez le nom, les instructions, la **Date d’expiration** ou, pour les automatisations planifiées, l’horaire et le fuseau.
 4. Cliquez sur **Enregistrer les modifications**.
 
 Enregistrer n’active ni ne désactive l’automatisation, et ses exécutions passées restent là.
 
-La **Durée maximale par exécution** est facultative, de **30 secondes à 30 minutes**. Le chronomètre démarre quand le Bot accepte l’exécution, pas pendant qu’elle attend dans la file. À l’expiration, le Bot s’arrête et l’exécution compte comme un échec. Ce qu’il a déjà fait n’est pas annulé.
+La **Durée maximale par exécution** est facultative, de **30 secondes à 30 minutes**. Le chronomètre démarre quand l’Agent accepte l’exécution, pas pendant qu’elle attend dans la file. À l’expiration, l’Agent s’arrête et l’exécution compte comme un échec. Ce qu’il a déjà fait n’est pas annulé.
 
 Sur ordinateur, insérez un champ et affichez l’exemple pour vérifier la consigne sans enregistrer ni lancer l’automatisation. Pour Gmail, comparez un nouveau message à un groupe. Chaque message a son propre code. Les données manquantes sont soulignées.
 
@@ -149,35 +149,35 @@ Sur ordinateur, vérifiez la prochaine exécution après avoir modifié l’hora
 
 ## Créer une automatisation par webhook ou événement de compte
 
-**Où ça marche :** demandez dans la conversation du Bot, depuis n’importe quelle application.
+**Où ça marche :** demandez dans la conversation de l’Agent, depuis n’importe quelle application.
 
-1. Dites au Bot ce qui doit le réveiller et ce qu’il doit faire. Par exemple : « Crée une automatisation webhook qui résume chaque nouvelle commande ».
+1. Dites à l’Agent ce qui doit le réveiller et ce qu’il doit faire. Par exemple : « Crée une automatisation webhook qui résume chaque nouvelle commande ».
 2. Enregistrez le secret. Il n’est affiché **qu’une seule fois**. Si vous le perdez, demandez-en un nouveau.
 3. Dans l’autre service, indiquez l’adresse de l’automatisation et envoyez le secret dans l’en-tête `X-Webhook-Secret`.
-4. Vérifiez le brouillon et activez l’automatisation. Le Bot ne peut pas l’activer à votre place.
+4. Vérifiez le brouillon et activez l’automatisation. L’Agent ne peut pas l’activer à votre place.
 
 Pour un événement Gmail ou Google Agenda, connectez d’abord votre compte Google personnel dans les [Mexerica Plugins](/fr/integrations/mexerica-plugins).
 
 ## Vérifier avant de réveiller
 
-Dans le pilote Contacts, choisissez une tâche privée et entrez le libellé exact de la date. Sélectionnez une personne ou tout le monde. Autorisez et testez. Seuls le jour et le mois sont comparés dans le fuseau horaire de la routine. Le Bot reçoit un signal sans coordonnées. Renouvelez votre accord si vous changez la consigne ou l’horaire.
+Dans le pilote Contacts, choisissez une tâche privée et entrez le libellé exact de la date. Sélectionnez une personne ou tout le monde. Autorisez et testez. Seuls le jour et le mois sont comparés dans le fuseau horaire de la routine. L’Agent reçoit un signal sans coordonnées. Renouvelez votre accord si vous changez la consigne ou l’horaire.
 
 **Où ça marche :** vous le configurez sur Desktop, pour les automatisations planifiées. C’est disponible par défaut, mais l’administrateur du serveur peut le désactiver.
 
-L’automatisation regarde d’abord vos propres données et ne réveille le Bot que si quelque chose a changé. Sans changement, rien ne démarre et aucun token n’est dépensé.
+L’automatisation regarde d’abord vos propres données et ne réveille l’Agent que si quelque chose a changé. Sans changement, rien ne démarre et aucun token n’est dépensé.
 
 1. Dans **Modifier**, ouvrez **Vérification avant réveil** et choisissez **Lectures de mes données**.
 2. Ajoutez jusqu’à **4 étapes** : **Nouveaux messages dans une conversation**, **Notes modifiées** ou **Tâche modifiée**.
-3. Dans **Réveiller le Bot quand**, choisissez **Une étape correspond** ou **Toutes les étapes correspondent**.
+3. Dans **Réveiller l’Agent quand**, choisissez **Une étape correspond** ou **Toutes les étapes correspondent**.
 4. Cochez la case d’autorisation et enregistrez.
-5. Utilisez **Tester la vérification** pour voir ce qui se passerait maintenant. Un test ne réveille jamais le Bot et ne dépense aucun token.
+5. Utilisez **Tester la vérification** pour voir ce qui se passerait maintenant. Un test ne réveille jamais l’Agent et ne dépense aucun token.
 
-- **Première vérification :** elle note seulement la situation. Elle ne réveille pas le Bot.
+- **Première vérification :** elle note seulement la situation. Elle ne réveille pas l’Agent.
 - **Où cela s’applique :** seulement dans une conversation que personne d’autre ne peut lire, pas même un canal externe.
-- **Si le Bot est occupé :** ce passage est sauté, et le changement suivant réveille le Bot.
-- **Si la lecture échoue :** le Bot ne se réveille pas. Après **3 échecs d’affilée**, l’automatisation est mise en pause et vous recevez un avis.
-- **Pour l’arrêter :** décochez l’autorisation et enregistrez. Dans cet état, le Bot ne se réveille pas non plus. Pour le réveiller de nouveau à chaque fois, choisissez **aucun**.
-- **Qui peut le changer :** vous seul. Un Bot ne le peut jamais.
+- **Si l’Agent est occupé :** ce passage est sauté, et le changement suivant réveille l’Agent.
+- **Si la lecture échoue :** l’Agent ne se réveille pas. Après **3 échecs d’affilée**, l’automatisation est mise en pause et vous recevez un avis.
+- **Pour l’arrêter :** décochez l’autorisation et enregistrez. Dans cet état, l’Agent ne se réveille pas non plus. Pour le réveiller de nouveau à chaque fois, choisissez **aucun**.
+- **Qui peut le changer :** vous seul. Un Agent ne le peut jamais.
 
 ## Exécuter maintenant
 
@@ -187,9 +187,9 @@ L’automatisation regarde d’abord vos propres données et ne réveille le Bot
 
 - **C’est une vraie exécution :** l’automatisation peut envoyer des messages et coûte autant qu’une autre. L’application demande avant de démarrer.
 - **La planification ne change pas :** une automatisation en pause s’exécute cette fois et reste en pause.
-- **Webhooks et événements de compte :** ils utilisent un événement de test, le Bot peut donc ne rien trouver à faire.
-- **Si le Bot est occupé :** l’exécution attend qu’il ait fini.
-- **Qui peut l’utiliser :** seulement le propriétaire de l’automatisation. Un Bot n’utilise jamais ce bouton.
+- **Webhooks et événements de compte :** ils utilisent un événement de test, l’Agent peut donc ne rien trouver à faire.
+- **Si l’Agent est occupé :** l’exécution attend qu’il ait fini.
+- **Qui peut l’utiliser :** seulement le propriétaire de l’automatisation. Un Agent n’utilise jamais ce bouton.
 
 Si la routine ne démarre pas, consultez le calendrier après 15 minutes pour retrouver l’horaire manqué. Modifier le nom ou les instructions conserve l’alerte. Le décompte reprend à zéro si vous changez l’horaire ou le fuseau horaire, ou si vous réactivez la routine.
 
@@ -201,21 +201,21 @@ Ouvrez **Modifier** sur une automatisation et activez **Avertir seulement s’il
 
 - **Sans rien de nouveau :** vous n’avez pas de notification et la conversation n’est pas marquée comme non lue. L’automatisation s’exécute quand même et coûte autant.
 - **Elle vous avertit toujours** d’une erreur, d’une question ou d’une approbation qui vous attend.
-- **Dans le doute, elle vous avertit :** une exécution reste silencieuse seulement quand le Bot note qu’il n’y avait rien de nouveau.
-- **Pour vérifier plus tard :** **Modifier** liste ces exécutions comme **Exécutée, rien de nouveau**, avec la raison du Bot.
+- **Dans le doute, elle vous avertit :** une exécution reste silencieuse seulement quand l’Agent note qu’il n’y avait rien de nouveau.
+- **Pour vérifier plus tard :** **Modifier** liste ces exécutions comme **Exécutée, rien de nouveau**, avec la raison de l’Agent.
 
 ## Ce que cette automatisation peut faire seule
 
-**Où ça marche :** Desktop, pour les automatisations planifiées et les Bots qui utilisent Claude Code, avec un serveur à jour.
+**Où ça marche :** Desktop, pour les automatisations planifiées et les Agents qui utilisent Claude Code, avec un serveur à jour.
 
 Quand une automatisation s’exécute sans personne, une étape qui demande votre autorisation est sautée. Dans **Modifier**, vous pouvez autoriser juste ce dont cette automatisation a besoin.
 
 - **Ce que vous pouvez autoriser :** **Lire les fichiers d’un dossier**, **Enregistrer des fichiers dans un dossier** et **Ouvrir un site**, un à la fois, jusqu’à 20. Un dossier inclut ses sous-dossiers ; les fichiers cachés restent exclus.
-- **Noms de fichiers :** écrivez-les dans les instructions, car le Bot ne liste pas le dossier.
-- **Ce qui a toujours besoin de vous :** les commandes, les envois, les publications, les suppressions, les dépenses, les mots de passe et les fichiers d’instructions du Bot lui-même.
+- **Noms de fichiers :** écrivez-les dans les instructions, car l’Agent ne liste pas le dossier.
+- **Ce qui a toujours besoin de vous :** les commandes, les envois, les publications, les suppressions, les dépenses, les mots de passe et les fichiers d’instructions de l’Agent lui-même.
 - **Uniquement dans cette automatisation :** cela ne s’applique ni à la conversation ni à une autre automatisation. Ajouter ou retirer prend effet tout de suite, même pendant une exécution.
 - **Quand quelque chose change :** si les instructions, la conversation ou l’ordinateur changent, l’autorisation s’arrête jusqu’à ce que vous choisissiez **Autoriser à nouveau**. Changer seulement le nom ou l’heure la conserve.
-- **Qui peut autoriser :** seulement le propriétaire de l’automatisation. Un Bot ne le peut jamais.
+- **Qui peut autoriser :** seulement le propriétaire de l’automatisation. Un Agent ne le peut jamais.
 
 ## Répéter
 
@@ -223,7 +223,7 @@ Quand une automatisation s’exécute sans personne, une étape qui demande votr
 
 **Répéter**, dans **Modifier**, à côté d’**Exécuter maintenant**, lance l’automatisation une fois avec vous présent pour répondre. Si vous avez des modifications non enregistrées, le bouton indique **Enregistrer et répéter**.
 
-- **C’est une vraie exécution, pas une simulation :** le Bot enregistre des fichiers et ouvre des sites.
+- **C’est une vraie exécution, pas une simulation :** l’Agent enregistre des fichiers et ouvre des sites.
 - **Comment répondre :** chaque étape qui a besoin de vous affiche une carte dans la conversation et attend jusqu’à 2 minutes. Sans réponse, l’étape est sautée.
 - **Toujours dans cette automatisation :** ajoute seulement le dossier de la carte, avec ses sous-dossiers, ou le site. L’option n’apparaît pas sur les étapes qui doivent toujours demander.
 - **Si l’automatisation change pendant la répétition :** ce bouton est refusé. Autorisez l’étape une fois, ou relancez la répétition.
@@ -241,17 +241,17 @@ Quand une automatisation s’exécute sans personne, une étape qui demande votr
 
 **Où ça marche :** vous écrivez les points sur Desktop, avec un serveur à jour. Vous pouvez répondre sur Desktop, iPhone et Android.
 
-Dans **Modifier** de l’automatisation, utilisez **Arrête-toi et demande-moi avant de…** pour dire où le Bot doit s’arrêter et vous attendre, par exemple « Envoyer l’e-mail ». Écrivez un point par ligne : jusqu’à 10 points de 200 caractères maximum chacun.
+Dans **Modifier** de l’automatisation, utilisez **Arrête-toi et demande-moi avant de…** pour dire où l’Agent doit s’arrêter et vous attendre, par exemple « Envoyer l’e-mail ». Écrivez un point par ligne : jusqu’à 10 points de 200 caractères maximum chacun.
 
-1. Quand une exécution arrive à un point, il est demandé au Bot d’afficher une carte avec exactement ce qu’il s’apprête à faire.
+1. Quand une exécution arrive à un point, il est demandé à l’Agent d’afficher une carte avec exactement ce qu’il s’apprête à faire.
 2. La carte apparaît dans la conversation, dans votre **Boîte de réception** et sur votre téléphone.
 3. Approuvez, refusez ou écrivez un changement. Le travail reprend à partir de là.
 
-- **C’est une demande, pas un verrou :** le Bot peut manquer un point. Pour vraiment empêcher une action, limitez les permissions du Bot.
-- **Personne ne répond en votre nom :** ni Berga ni un autre Bot ne peut approuver pour vous. Le texte d’un e-mail ou d’un webhook ne peut ni ajouter ni retirer un point.
-- **Les autres points restent valables :** après votre réponse, on les rappelle au Bot.
+- **C’est une demande, pas un verrou :** l’Agent peut manquer un point. Pour vraiment empêcher une action, limitez les permissions de l’Agent.
+- **Personne ne répond en votre nom :** ni Berga ni un autre Agent ne peut approuver pour vous. Le texte d’un e-mail ou d’un webhook ne peut ni ajouter ni retirer un point.
+- **Les autres points restent valables :** après votre réponse, on les rappelle à l’Agent.
 - **Si la question change pendant que vous la lisez :** une réponse à l’ancienne version n’est pas acceptée. Lisez la nouvelle question et répondez de nouveau.
-- **Qui change la liste :** vous seul. Un Bot peut ajouter un point à un brouillon qu’il a créé, mais n’en change ni n’en retire jamais.
+- **Qui change la liste :** vous seul. Un Agent peut ajouter un point à un brouillon qu’il a créé, mais n’en change ni n’en retire jamais.
 - **Quand cela s’applique :** les changements comptent à partir de l’exécution suivante. Les automatisations qui publient seulement dans un canal n’ont pas ce champ.
 
 ## Automatisations sur une Box en pause
@@ -263,7 +263,7 @@ Après l’exécution, une Box gratuite se met en pause au bout de 30 minutes sa
 ## Voir aussi
 
 - [Workflows](/fr/bots/workflows) : des étapes avec l’approbation d’une personne, et comment réparer une automatisation arrêtée.
-- [Loops](/fr/bots/loops) : le Bot revient vérifier quelque chose tout seul.
+- [Loops](/fr/bots/loops) : l’Agent revient vérifier quelque chose tout seul.
 - [Vérifications uniques](/fr/bots/one-time-checks) : consulter une adresse web une fois, sans IA.
 
 

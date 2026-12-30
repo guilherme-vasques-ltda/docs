@@ -50,9 +50,9 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 
 The sign-in is kept in the system's password store (Keychain, Credential Manager or Secret Service).
 
-### Bot token
+### Agent token
 
-`"$MEXERICA_CLI" bots NAME --token` makes a token that acts as the Bot NAME, so a script can read and post in its channels. The token is shown only once and works until the Bot is archived.
+`"$MEXERICA_CLI" bots NAME --token` makes a token that acts as the Agent NAME, so a script can read and post in its channels. The token is shown only once and works until the Agent is archived.
 
 ### An agent's name and picture
 
@@ -98,7 +98,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 | `1` | There was an error. |
 | `2` | An action needed approval and was denied. |
 
-### Conversations, teams, engines and Bots
+### Conversations, teams, engines and Agents
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # recent conversations or title search
@@ -110,8 +110,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 "$MEXERICA_CLI" agents NAME --login                    # sign in to an engine's account again
 "$MEXERICA_CLI" model --session ID                     # show a job's model and effort
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # change the model and effort
-"$MEXERICA_CLI" bots                                   # list your Bots in the team
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # create a Bot
+"$MEXERICA_CLI" bots                                   # list your Agents in the team
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # create an Agent
 "$MEXERICA_CLI" projects [NAME]                        # list projects or show one
 "$MEXERICA_CLI" triggers [SESSION]                     # a job's triggers or your own
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger spending over the last 7 days
@@ -119,11 +119,11 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 
 - `model` without `--session` only lists the engine's models.
 - `--avatar` takes the id of a Mexeriquinha, such as `01-vermeer-girl`.
-- A Bot's name has up to 120 characters.
+- An Agent's name has up to 120 characters.
 
-### Bot files
+### Agent files
 
-These commands work when the server offers [Bot files](/en/areas/drive).
+These commands work when the server offers [Agent files](/en/areas/drive).
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # name, size, date and id of the files
@@ -161,7 +161,7 @@ Calls and [voice](/en/apps/voice) settings are in the app.
 
 An [Incognito](/en/bots/incognito) conversation is end-to-end encrypted and takes only text, typed or read from standard input, up to 32 KiB per message.
 
-- `--device` picks the Bot's computer when your Vault has more than one other device.
+- `--device` picks the Agent's computer when your Vault has more than one other device.
 - `--wait` says how many seconds to wait for the reply. The default is 120.
 - The first time, you confirm the device's code in the terminal. `--yes` does not skip that confirmation.
 
@@ -205,7 +205,7 @@ With the **Vault password**, a new device joins without waiting for approval:
 
 `"$MEXERICA_CLI" vault restart` starts a new, empty Vault after you lose every device. It works only if the server offers it, and servers have it off by default.
 
-To use WhatsApp yourself in the terminal, without connecting a Bot, see [wacli](/en/integrations/wacli).
+To use WhatsApp yourself in the terminal, without connecting an Agent, see [wacli](/en/integrations/wacli).
 
 ## Compact the AI's memory
 
@@ -217,7 +217,7 @@ To use WhatsApp yourself in the terminal, without connecting a Bot, see [wacli](
 
 ## Project rules in the terminal
 
-`mexerica projects NAME` also shows **Rules in force**, to the person who made the project and while it is private. Draft rules do not appear. See [Project Bot](/en/areas/project-bot).
+`mexerica projects NAME` also shows **Rules in force**, to the person who made the project and while it is private. Draft rules do not appear. See [Project Agent](/en/areas/project-bot).
 ## Run this computer's engines
 
 `"$MEXERICA_CLI" agent` makes the computer a Mexerica device, as Desktop does: the Claude Code and Codex already installed show up in every team you belong to while `agent` runs.
@@ -256,7 +256,7 @@ These options work with every command:
 | :--- | :--- |
 | `MEXERICA_API_URL` | The server the CLI connects to. It outranks the saved sign-in and the address saved on the Desktop sign-in screen. |
 | `MEXERICA_LOGIN_URL` | The browser sign-in page. Leave it unset unless it points at your own server. |
-| `MEXERICA_CLI_TOKEN` | A Bot token used without saving it. |
+| `MEXERICA_CLI_TOKEN` | An Agent token used without saving it. |
 | `MEXERICA_JOIN_TOKEN` | A one-time token for `agent`, as an alternative to `--join`. |
 | `MEXERICA_TEAM` | The team to use, like `--team`. |
 | `MEXERICA_AGENT_HOME` | The folder where `agent` keeps its data. |

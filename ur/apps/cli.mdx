@@ -42,21 +42,21 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 ## سائن ان کریں
 
 - **براؤزر والی مشین:** `"$MEXERICA_CLI" login` براؤزر کھولتا ہے۔ اگر Desktop سائن ان ہو تو CLI اس کا سائن ان استعمال کرتا ہے۔
-- **SSH یا بغیر اسکرین سرور:** `"$MEXERICA_CLI" login --device` ایک کوڈ دکھاتا ہے جسے دوسرے آلے پر منظور کرنا ہوتا ہے، اپنے طور پر یا ایک ٹیم میں اپنے نام والے agent کے طور پر۔
-- **Agent token:** `"$MEXERICA_CLI" login --token -` token کو standard input سے پڑھتا ہے، تاکہ وہ شیل ہسٹری میں نہ رہے۔
+- **SSH یا بغیر اسکرین سرور:** `"$MEXERICA_CLI" login --device` ایک کوڈ دکھاتا ہے جسے دوسرے آلے پر منظور کرنا ہوتا ہے، اپنے طور پر یا ایک ٹیم میں اپنے نام والے ایجنٹ کے طور پر۔
+- **ایجنٹ token:** `"$MEXERICA_CLI" login --token -` token کو standard input سے پڑھتا ہے، تاکہ وہ شیل ہسٹری میں نہ رہے۔
 - **زیرِ استعمال اکاؤنٹ دیکھیں:** `"$MEXERICA_CLI" auth status` دکھاتا ہے کہ کون سائن ان ہے اور سائن ان کہاں رکھا ہے۔ `auth list` اکاؤنٹس گنواتا ہے اور `auth switch ACCOUNT` اکاؤنٹ بدلتا ہے۔
-- **رسائی کا انتظام:** `"$MEXERICA_CLI" token list` CLI سائن انز اور agent tokens دکھاتا ہے۔ `token revoke ID` ایک وقت میں ایک منسوخ کرتا ہے۔
+- **رسائی کا انتظام:** `"$MEXERICA_CLI" token list` CLI سائن انز اور ایجنٹ tokens دکھاتا ہے۔ `token revoke ID` ایک وقت میں ایک منسوخ کرتا ہے۔
 - **سائن آؤٹ:** `"$MEXERICA_CLI" logout` صرف CLI سے سائن آؤٹ کرتا ہے۔ Desktop سائن ان رہتا ہے۔
 
 سائن ان سسٹم کے پاس ورڈ اسٹور (Keychain، Credential Manager یا Secret Service) میں رکھا جاتا ہے۔
 
-### Bot token
+### ایجنٹ token
 
-`"$MEXERICA_CLI" bots NAME --token` ایسا token بناتا ہے جو Bot NAME کے طور پر کام کرتا ہے، تاکہ اسکرپٹ اس کے چینلز پڑھ اور ان میں پوسٹ کر سکے۔ token صرف ایک بار دکھایا جاتا ہے اور Bot آرکائیو ہونے تک چلتا ہے۔
+`"$MEXERICA_CLI" bots NAME --token` ایسا token بناتا ہے جو ایجنٹ NAME کے طور پر کام کرتا ہے، تاکہ اسکرپٹ اس کے چینلز پڑھ اور ان میں پوسٹ کر سکے۔ token صرف ایک بار دکھایا جاتا ہے اور ایجنٹ آرکائیو ہونے تک چلتا ہے۔
 
-### Agent کا نام اور تصویر
+### ایجنٹ کا نام اور تصویر
 
-`login --device` سے منظور شدہ agent وہ نام اور تصویر بدل سکتا ہے جو اس کے پیغامات دکھاتے ہیں:
+`login --device` سے منظور شدہ ایجنٹ وہ نام اور تصویر بدل سکتا ہے جو اس کے پیغامات دکھاتے ہیں:
 
 ```sh
 "$MEXERICA_CLI" agent-profile --name "On call" --avatar picture.png
@@ -98,7 +98,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # پیغام standard inp
 | `1` | غلطی ہوئی۔ |
 | `2` | ایک کام کو منظوری چاہیے تھی اور رد ہوئی۔ |
 
-### بات چیتیں، ٹیمیں، انجن اور Bots
+### بات چیتیں، ٹیمیں، انجن اور ایجنٹ
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # حالیہ بات چیتیں یا عنوان سے تلاش
@@ -110,8 +110,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # پیغام standard inp
 "$MEXERICA_CLI" agents NAME --login                    # انجن کے اکاؤنٹ میں دوبارہ سائن ان
 "$MEXERICA_CLI" model --session ID                     # Job کا ماڈل اور کوشش دکھائیں
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # ماڈل اور کوشش بدلیں
-"$MEXERICA_CLI" bots                                   # ٹیم میں اپنے Bots کی فہرست
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # Bot بنائیں
+"$MEXERICA_CLI" bots                                   # ٹیم میں اپنے ایجنٹوں کی فہرست
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # ایجنٹ بنائیں
 "$MEXERICA_CLI" projects [NAME]                        # پروجیکٹس کی فہرست یا ایک دکھائیں
 "$MEXERICA_CLI" triggers [SESSION]                     # Job کے triggers یا آپ کے اپنے
 "$MEXERICA_CLI" triggers usage TRIGGER                 # پچھلے 7 دن کا trigger خرچ
@@ -119,11 +119,11 @@ cat request.txt | "$MEXERICA_CLI" exec -               # پیغام standard inp
 
 - `--session` کے بغیر `model` صرف انجن کے ماڈل گنواتا ہے۔
 - `--avatar` Mexeriquinha کا id لیتا ہے، جیسے `01-vermeer-girl`۔
-- Bot کے نام میں 120 تک حروف ہوتے ہیں۔
+- ایجنٹ کے نام میں 120 تک حروف ہوتے ہیں۔
 
-### Bot فائلیں
+### ایجنٹ فائلیں
 
-یہ کمانڈز تب کام کرتی ہیں جب سرور [Bot فائلیں](/ur/areas/drive) دیتا ہو۔
+یہ کمانڈز تب کام کرتی ہیں جب سرور [ایجنٹ فائلیں](/ur/areas/drive) دیتا ہو۔
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # فائلوں کا نام، سائز، تاریخ اور id
@@ -161,7 +161,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # پیغام standard inp
 
 [انکوگنیٹو](/ur/bots/incognito) بات چیت end-to-end انکرپٹڈ ہوتی ہے اور صرف متن لیتی ہے، ٹائپ کیا ہوا یا standard input سے پڑھا ہوا، فی پیغام 32 KiB تک۔
 
-- جب آپ کے والٹ میں ایک سے زیادہ دوسرے آلات ہوں تو `--device` Bot کا کمپیوٹر چنتا ہے۔
+- جب آپ کے والٹ میں ایک سے زیادہ دوسرے آلات ہوں تو `--device` ایجنٹ کا کمپیوٹر چنتا ہے۔
 - `--wait` بتاتا ہے کہ جواب کا کتنے سیکنڈ انتظار ہو۔ پہلے سے 120 ہے۔
 - پہلی بار آپ ٹرمینل میں آلے کے کوڈ کی تصدیق کرتے ہیں۔ `--yes` یہ تصدیق نہیں چھوڑتا۔
 
@@ -205,7 +205,7 @@ printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # standard input سے ق�
 
 `"$MEXERICA_CLI" vault restart` تمام آلات کھو دینے کے بعد نیا، خالی والٹ شروع کرتا ہے۔ یہ صرف تب چلتا ہے جب سرور اسے دے، اور سرورز پر یہ پہلے سے بند ہوتا ہے۔
 
-Bot جوڑے بغیر ٹرمینل میں خود WhatsApp استعمال کرنے کے لیے [wacli](/ur/integrations/wacli) دیکھیں۔
+ایجنٹ جوڑے بغیر ٹرمینل میں خود WhatsApp استعمال کرنے کے لیے [wacli](/ur/integrations/wacli) دیکھیں۔
 
 ## AI کی یادداشت مختصر کریں
 
@@ -217,7 +217,7 @@ Bot جوڑے بغیر ٹرمینل میں خود WhatsApp استعمال کرن�
 
 ## ٹرمینل میں پروجیکٹ کے اصول
 
-`mexerica projects NAME` **Rules in force** بھی دکھاتا ہے، پروجیکٹ بنانے والے کو اور جب تک وہ نجی ہو۔ مسودہ اصول ظاہر نہیں ہوتے۔ [پروجیکٹ Bot](/ur/areas/project-bot) دیکھیں۔
+`mexerica projects NAME` **Rules in force** بھی دکھاتا ہے، پروجیکٹ بنانے والے کو اور جب تک وہ نجی ہو۔ مسودہ اصول ظاہر نہیں ہوتے۔ [پروجیکٹ ایجنٹ](/ur/areas/project-bot) دیکھیں۔
 
 ## اس کمپیوٹر کے انجن چلائیں
 
@@ -257,7 +257,7 @@ Linux پر، سیشن سے سائن آؤٹ کے بعد بھی سروس چلتی 
 | :--- | :--- |
 | `MEXERICA_API_URL` | وہ سرور جس سے CLI جڑتا ہے۔ محفوظ سائن ان اور Desktop سائن ان اسکرین پر محفوظ پتے پر اسے فوقیت ہے۔ |
 | `MEXERICA_LOGIN_URL` | براؤزر سائن ان صفحہ۔ اپنے سرور کی طرف نہ ہو تو خالی چھوڑیں۔ |
-| `MEXERICA_CLI_TOKEN` | محفوظ کیے بغیر استعمال ہونے والا Bot token۔ |
+| `MEXERICA_CLI_TOKEN` | محفوظ کیے بغیر استعمال ہونے والا ایجنٹ token۔ |
 | `MEXERICA_JOIN_TOKEN` | `agent` کے لیے ایک بار والا token، `--join` کا متبادل۔ |
 | `MEXERICA_TEAM` | استعمال ہونے والی ٹیم، `--team` کی طرح۔ |
 | `MEXERICA_AGENT_HOME` | وہ فولڈر جہاں `agent` اپنا ڈیٹا رکھتا ہے۔ |
