@@ -10,6 +10,8 @@ Mexerica układa zabezpieczenia warstwami, abyś zawsze miał bezpośrednią kon
 
 - **E-mail OTP:** 6-cyfrowy kod ważny **10 minut** (60 s przerwy na ponowne wysłanie, maks. 5 prób, 10/dzień na e-mail, 30/godz. na IP). Działa przy rejestracji i logowaniu.
 - **Google, Apple i OIDC:** nowe rejestracje przez Google są dozwolone dla `@gmail.com` / `@googlemail.com`; inne domeny logują się najpierw kodem e-mail i mogą połączyć Google w **Ustawienia → Prywatność i bezpieczeństwo → Bezpieczeństwo**.
+- Jeśli zaczynasz dodawać metodę logowania w aplikacji, potwierdź kod z e-maila i wróć do tej samej aplikacji. Sprawdź w ustawieniach, czy metoda została dodana.
+- Jeśli logujesz się do aplikacji inną metodą, wróć do aplikacji po potwierdzeniu kodu z e-maila. Jeśli korzystasz z weryfikacji dwuetapowej, dokończ ją w aplikacji.
 - **Weryfikacja dwuetapowa (2FA TOTP):** standardowa aplikacja uwierzytelniająca (6 cyfr / 30 s) + **10 jednorazowych kodów odzyskiwania**. Zobacz, [jak ją włączyć](/pl/account#włącz-weryfikację-dwuetapową).
 - **Passkeys:** do **10 kluczy Passkey** na konto, tylko w oficjalnej aplikacji na **komputer**. Na iPhonie i Androidzie nie są jeszcze dostępne. **Wymaga najpierw włączonego 2FA (TOTP)** — Passkeys działają jako dodatkowy drugi składnik, a nie samodzielne logowanie bez hasła.
 - **Sesje i zalogowane urządzenia:** tokeny wygasają po **14 dniach bezczynności** lub **30 dniach łącznie**. Unieważniaj pojedyncze urządzenia lub wyloguj pozostałe w **Ustawienia → Prywatność i bezpieczeństwo → Zalogowane urządzenia**.
@@ -74,6 +76,10 @@ Zanim raport o awarii, raport o błędzie, zdarzenie diagnostyczne lub raport do
 - wrażliwe parametry linków, takie jak `token`, `key`, `secret`, `password`, `code`, `signature` i podobne;
 - nagłówki bezpieczeństwa, takie jak `Authorization`, `Cookie` i `Set-Cookie`;
 - znane formaty kluczy i tokenów.
+
+Podczas zapisywania lub importowania rozmów Mexerica ukrywa też rozpoznane klucze w tytułach, cytatach i wiadomościach. Filtr może pominąć nieznane formaty. Sprawdź treść przed udostępnieniem.
+
+Desktop ukrywa rozpoznane klucze i adresy e-mail w powiadomieniach systemowych. Inne dane mogą pozostać widoczne. Jeśli magazyn umiejętności działa wolno, Mexerica czeka do trzech sekund na aktualizację i sprawdza zapisane kopie przed użyciem. Jeśli brakuje umiejętności, spróbuj ponownie później.
 
 Diagnostyka odsłon stron nigdy nie zawiera tytułu rozmowy, dokumentu ani arkusza.
 

@@ -6,6 +6,8 @@ description: "Korzystaj z Mexerica Desktop na Macu, Windowsie lub Linuksie: Berg
 
 **Mexerica Desktop** łączy **Berga**, Twoje wyspecjalizowane Boty oraz codzienne narzędzia programistyczne i operacyjne w jednym oknie na **macOS (Apple Silicon i Intel)**, **Windows** i **Linux**.
 
+Otwieraj załączniki PDF obok rozmowy. Na tablicy projektu pobierz kopię widocznych zadań w formacie HTML. Administratorzy zespołu mogą wyłączyć pamięć lub instrukcje bez usuwania zapisanej treści.
+
 ## Instalacja, synchronizacja i aktualizacje
 
 Pobierz instalator ze strony [mexerica.app/download](https://mexerica.app/download). Aby połączyć inny komputer lub telefon, zainstaluj aplikację i **zaloguj się na to samo konto** — Twoje zespoły, Berga, Boty i historia zsynchronizują się automatycznie. Jeśli wolisz, zbuduj aplikację ze źródeł w [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
@@ -231,6 +233,8 @@ Aby zobaczyć narzędzia używane przez Boty w rozmowach zespołu, otwórz **Ust
 
 ## Otwieranie i pobieranie strony Bota
 
+Na prywatnej stronie otwórz przegląd komentarzy. Zaznacz do pięciu miejsc i przy każdym wpisz prośbę. Sprawdź obrazy, zmień lub usuń prośby i dodaj je razem do pierwotnego czatu. Szkic wyślesz samodzielnie.
+
 Gdy Twój Bot pokazuje w rozmowie stronę HTML, trafia ona też do sekcji **Pliki** Bota, do folderu **Artefakty**. Każda nowa wersja to osobny plik. Nic nie jest publikowane.
 
 Na karcie strony:
@@ -240,3 +244,19 @@ Na karcie strony:
 - Jeśli widzisz **Nie zapisano w Drive**, wybierz **Spróbuj ponownie**.
 
 Strony zajmują miejsce właściciela Bota. Strony, o które prosi ktoś inny, nie są zachowywane.
+
+## Publikowanie strony Bota w sieci
+
+Jeśli Twój serwer publikuje strony, karta ma też przycisk **Publikuj**. Nic nie trafi do sieci, zanim nie potwierdzisz.
+
+- Strona dostaje własny adres w `mexerica.page` i na początku ma ustawienie **Tylko Ty**. W **Udostępnij** wybierz **Każdy, kto ma link**, aby inni mogli ją otworzyć bez logowania.
+- Jeśli na serwerze włączono sprawdzanie, strona pozostaje prywatna, dopóki zgłoszona wersja nie zostanie zatwierdzona. Podczas sprawdzania zmian ostatnia zatwierdzona wersja nadal jest dostępna. W Desktop 0.183.0 sprawdzisz stan w sekcji **Moje strony**: **W trakcie sprawdzania**, **Zatwierdzono do publikacji**, **Odrzucono publikację**. Jeśli podano powód odmowy, zobaczysz go w aplikacji. Nowe zdjęcia profilowe też wymagają zatwierdzenia, a serwer odrzuca imiona i nazwy użytkownika zawierające wyraźnie obraźliwe wyrażenia. Te same stany są widoczne w profilu podczas sprawdzania nowego zdjęcia.
+- Nowa wersja od Bota nie zmienia strony w sieci. Użyj **Zaktualizuj stronę**, kiedy zechcesz. Adres pozostaje ten sam.
+- Każde konto może opublikować 10 nowych stron miesięcznie. Aktualizacje się nie liczą, a usunięcie nie zwraca strony do puli.
+- W **Ustawienia → Ty → Moje strony** otworzysz, udostępnisz, przemianujesz lub usuniesz swoje strony. Przycisk z nazwą Bota otwiera jego czat z załączoną najnowszą wersją. Jeśli ten Bot został zarchiwizowany, użyj **Wybierz Bot**.
+- Opublikowane strony wygasają po 30 dniach. Jeśli zespół, w którym publikujesz stronę, ma aktywną usługę Cloud, strona wygasa po sześciu miesiącach. W sekcji **Moje strony** znajdziesz powiadomienie i opcję odnowienia. Wygasła strona znika z sieci, ale można ją odnowić pod tym samym adresem.
+- Usunięcie strony trwale usuwa publikację i jej historię. Usuwa też oryginalny HTML i wersje, które w Drive Bota są nadal powiązane ze stroną.
+
+## MCP · OAuth
+
+W sekcji **Połączone aplikacje** sprawdź ostatnie użycie każdego klienta OAuth dla `/mcp`. Wybierz **Odwołaj dostęp** i potwierdź. Spowoduje to zakończenie wszystkich sesji tego klienta MCP.

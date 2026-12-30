@@ -1,7 +1,7 @@
 ---
 title: "Voice, Live and Mamute"
 sidebarTitle: "Voice & Mamute"
-description: "Dictate messages, hold live voice conversations with Berga or your Bots, and transcribe received audio and video with Mamute or Deepgram."
+description: "Dictate messages, hold live voice conversations with Berga or your Agents, and transcribe received audio and video with Mamute or Deepgram."
 ---
 
 Mexerica brings together **dictation**, **text-to-speech (TTS)**, **live voice**, and **transcription of received audio and video** under **Settings → Voice**.
@@ -15,26 +15,29 @@ Mexerica brings together **dictation**, **text-to-speech (TTS)**, **live voice**
 On Desktop, **Settings → Voice** has four tabs:
 
 - **Reading and dictation:** hear a written reply, and speak instead of typing.
-- **Live voice:** talk back and forth with a Bot.
+- **Live voice:** talk back and forth with an Agent.
 - **Transcription and translation:** who turns recordings into text.
-- **Audio tools:** which Bots can create or clean up audio.
+- **Audio tools:** which Agents can create or clean up audio.
 
 Use **Add connection** to save a service's key once and use it for everything that service offers. If you do not see the tabs, your app or server still uses the older screen, with separate sections.
 
-### A voice for each Bot
+### A voice for each Agent
 
-Choose a tab and then a Bot you created, or **All** for the Bots shown there. **Undo** reverts the change. Dictation is always your own setting, not the Bot's.
+Choose a tab and then an Agent you created, or **All** for the Agents shown there. **Undo** reverts the change. Dictation is always your own setting, not the Agent's.
 
-- In the Bot panel, under **Voice**, **Open Voice** takes you straight to these settings.
-- **Use my usual voice** removes the Bot's own voice.
+- In the Agent panel, under **Voice**, **Open Voice** takes you straight to these settings.
+- **Use my usual voice** removes the Agent's own voice.
 - Whoever listens or calls uses and pays for their own key.
-- On iPhone and Android, open **Areas → Settings → Voice and microphone**. It needs a server with per-Bot voices.
+- On iPhone and Android, open **Settings → Voice and microphone**. It needs a server with per-Agent voices.
 
 ## Dictation and Text-to-Speech (your own key)
 
-When enabled on the server, bring your own API keys to speak to your Bots and listen to replies:
+If a short dictation repeats a phrase unusually often, immediate sending stops at the draft. Check, edit or clear it before sending.
+
+When enabled on the server, bring your own API keys to speak to your Agents and listen to replies:
 
 - **Standard dictation:** use the microphone in the message box, or **⇧⌘U** on a Mac and **Ctrl+Shift+U** on Windows and Linux. Up to **10 minutes** and **25 MiB** per recording. You check the text before sending it.
+- **Dictation on iOS** · Tap the microphone. The message field stays visible while a dotted waveform follows your voice and a timer shows the elapsed time. Stop recording, review the text that appears and tap the arrow to send.
 - **Speech-to-text with your own key:** under **Settings → Voice → Reading and dictation**, the **Who turns your speech into text** block lists **OpenAI**, **Google (Gemini)**, **xAI (Grok)**, **Deepgram**, **ElevenLabs**, **Muse (Meta)**, **OpenRouter**, and **Vercel AI Gateway**, depending on what the server offers. Each provider shows its state (**Included**, **Paid to the provider, with your key**, or **Needs connecting**) and one sentence on what it does with the audio. Mexerica does not keep the audio on the server.
   - **Deepgram:** uses the same key saved for audio and video transcription; one key serves both.
   - **ElevenLabs:** uses the ElevenLabs key saved in Voice. ElevenLabs may keep the audio and the text under its own terms.
@@ -90,41 +93,46 @@ Ask a question about something on your screen without leaving the app you are in
 ## Live voice and Berga by voice
 
 - **Live:** a back and forth voice conversation, with your own **OpenAI** or **Google** key (**Gemini Live**, after accepting the terms). It usually costs more than hearing a written reply.
-- **How to call:** in the direct conversation with the Bot or with Berga, click the phone next to the microphone (**Call the Bot**). It does not work in groups.
-- **Berga by voice:** ask how your work is going, have it do something or hand work to one of your Bots. In the car, under **For you**, approving takes a tap on the screen (see [In the car](/en/apps/carplay)).
+- **How to call** · Open a direct chat with your Agent or Berga. Calls are unavailable in groups.
+  - **iOS** · To call, tap the waveform button next to the message field when available. Use the microphone for dictation.
+  - **Desktop / Android** · Select the phone next to the microphone (**Call the Agent**).
+- **Berga by voice:** ask how your work is going, have it do something or hand work to one of your Agents. In the car, under **For you**, approving takes a tap on the screen (see [In the car](/en/apps/carplay)).
 
 ### During the call
 
-- **Talking counts as writing:** the request goes to the same Bot, with the same tools and permissions. With OpenAI, it works while you keep talking. If you hang up, the work goes on and the result is in the conversation.
-- **Approve by voice:** when the Bot would ask for approval in the chat, the voice reads out everything that will happen and you answer. Passwords, keys and sign-ins always stay on the screen. Whoever speaks in your call speaks for you, so hang up before leaving the device with someone.
+- **Calls on iOS** · A compact bar below the chat header shows a waveform that follows the microphone input. Use the bar to open settings, mute the microphone or end the call. Tap the waveform or avatar to see the live transcript on supported servers. Tap the arrow to collapse the view without hanging up.
+  - The app keeps the transcript in memory only during the call. The transcript itself creates no chat messages. Requests sent to the Agent still appear in the chat.
+- **Chat history** · Ask the Agent in the active session to check earlier messages. The Agent needs access. With Gemini, the server must offer this feature and you must give consent in advance. Voice-only mode may be unaware of earlier messages.
+- **Requests sent to the Agent** · The Agent uses the same tools and permissions as in the chat. With OpenAI, it works while you keep talking. If you hang up, the work goes on and the result is in the conversation.
+- **Approve by voice:** when the Agent would ask for approval in the chat, the voice reads out everything that will happen and you answer. Passwords, keys and sign-ins always stay on the screen. Whoever speaks in your call speaks for you, so hang up before leaving the device with someone.
 - **If the connection drops:** with OpenAI, the server reconnects and the call goes on after a few seconds. With Gemini, the call ends. If your own device loses its connection, the call also ends.
 
 Limits: one call per person, **30 minutes** by default, about **10 minutes** on Gemini, and it ends by itself after **60 seconds** of silence. The server must use HTTPS.
 
-**The call failed on iPhone?** In **Areas → Settings → Voice and microphone → Voice**, tap **Share call report**. The summary covers only the last attempt and has no audio, messages or account details. Nothing is sent unless you choose to.
+**The call failed on iPhone?** In **You → Settings → Voice and microphone → Voice**, tap **Share call report**. The summary covers only the last attempt and has no audio, messages or account details. Nothing is sent unless you choose to.
 
 ## Use, cost and monthly cap
 
 On Desktop, in **Settings → Voice**, the **Use and cost this month** card shows how much you used this month **with your own keys**: minutes dictated, characters read aloud, minutes of live calls, minutes transcribed and uses of the audio tools. Beside it is an approximate cost (≈), in US dollars, at the providers' public prices. It is an estimate: your provider's invoice is the one that counts. When there is no price per use, it shows **No estimate**.
 
-- **Monthly cap (optional):** under **Monthly cap**, pick an amount or leave **No cap**, which is the default. From 80% of the cap, the screen warns you. Once it is reached, reading aloud, dictation with your key, voice previews and new **Live** conversations stop until next month. Audio tools for Bots and audio and video transcription do not stop: they only count toward the estimate.
+- **Monthly cap (optional):** under **Monthly cap**, pick an amount or leave **No cap**, which is the default. From 80% of the cap, the screen warns you. Once it is reached, reading aloud, dictation with your key, voice previews and new **Live** conversations stop until next month. Audio tools for Agents and audio and video transcription do not stop: they only count toward the estimate.
 - **The cap helps but is not a guarantee:** it uses estimates, and real spending can go a little over it.
 - **Calculator:** shows how much a certain amount of use would cost per month at the same list prices. It costs nothing.
-- **Per Bot:** in a Bot's settings, only the person who created it sees **Voice use this month**.
+- **Per Agent:** in an Agent's settings, only the person who created it sees **Voice use this month**.
 - **What is not counted:** use included by the server (the team plan). The server administrator can turn this screen off, and older servers do not show the cost.
 
-## Audio tools for Bots
+## Audio tools for Agents
 
-With your own **ElevenLabs** key, a Bot can create and clean up audio. This does not change the Bot's voice. It starts off.
+With your own **ElevenLabs** key, an Agent can create and clean up audio. This does not change the Agent's voice. It starts off.
 
 1. In **Settings → Voice → Audio tools**, connect ElevenLabs.
 2. Turn on only what you want:
    - **Make speech audio:** up to **2,500 characters**.
    - **Sound effects:** a description of up to **450 characters**, a sound of **0.5 to 30 seconds**.
-   - **Clean up a recording:** a file of up to **25 MiB**. Only the person who created the Bot can ask for it.
-3. Under **Which Bots can use it**, choose the Bots.
+   - **Clean up a recording:** a file of up to **25 MiB**. Only the person who created the Agent can ask for it.
+3. Under **Which Agents can use it**, choose the Agents.
 
-Then ask in the conversation, for example “narrate this paragraph”. Each Bot can use them up to **20 times a day**.
+Then ask in the conversation, for example “narrate this paragraph”. Each Agent can use them up to **20 times a day**.
 
 ## Change the voice and the pace during a call
 
@@ -133,18 +141,18 @@ Then ask in the conversation, for example “narrate this paragraph”. Each Bot
 During the call, open **Voice and pace**:
 
 - **Speaking pace** (OpenAI calls): choose slow, normal or fast. The call goes on, and the change starts with the next sentences. The result can vary.
-  - If the Bot has its own OpenAI voice for calls, the pace also stays for its next calls. Otherwise, it holds only for that call.
+  - If the Agent has its own OpenAI voice for calls, the pace also stays for its next calls. Otherwise, it holds only for that call.
   - On Gemini, the speaking pace does not change, and the screen says so.
 - **Voice:** the call in progress keeps its voice. The one you pick starts with the next call.
-  - If the Bot has a voice of its own, only that Bot changes. If it uses your usual voice, the other Bots with no voice of their own change too, on that device.
+  - If the Agent has a voice of its own, only that Agent changes. If it uses your usual voice, the other Agents with no voice of their own change too, on that device.
 ## Media transcription (Mamute and Deepgram)
 
-Transcription turns audio and video received by a Bot (such as **WhatsApp** voice notes) into text alongside the message, and can also be turned on as a per-Bot transcription tool (off by default).
+Transcription turns audio and video received by an Agent (such as **WhatsApp** voice notes) into text alongside the message, and can also be turned on as a per-Agent transcription tool (off by default).
 
 - **Mamute (standard provider):** can use the minutes included by the server or your own access key.
 - **Deepgram:** available with your own Deepgram key; keeps audio only while transcribing, and Mexerica asks it not to use your audio to improve its service.
 - **Choose one:** in **Settings → Voice → Transcription and translation**, use **Who transcribes**. Mexerica never switches from one to the other by itself: with Deepgram picked and no key, nothing is transcribed.
-- **Where to allow transcription:** turn **WhatsApp**, **Files in chats** and **Meetings** on or off. All three start on. With **Meetings** off, Bots do not join meetings for you.
+- **Where to allow transcription:** turn **WhatsApp**, **Files in chats** and **Meetings** on or off. All three start on. With **Meetings** off, Agents do not join meetings for you.
 - **Translate:** send the recording in the conversation and ask, for example “transcribe this and translate the summary into Spanish”. Translation uses Mamute and takes 1 to 10 languages.
 - **Default limits:** **60 minutes** and **100 MiB** per file. The server can use other values.
 - **From the CLI:** run `mexerica transcription status` to inspect what the server offers and your monthly minutes, and `mexerica transcription key set | test | remove` to manage your own key (the CLI does not transcribe local files directly).
@@ -160,6 +168,6 @@ Transcription turns audio and video received by a Bot (such as **WhatsApp** voic
 If the recording cannot be turned into text, the notice may show **Try again**. Mexerica sends the same recording, without you speaking again.
 
 - The text goes to the conversation where the dictation started. It is not sent by itself.
-- It also works when you dictate the answer to a Bot's question: check the text in the field and click **Send**.
+- It also works when you dictate the answer to an Agent's question: check the text in the field and click **Send**.
 - For answers, the recording stays only in memory while the notice is open. Closing the notice or switching teams discards it.
 - Each try may count again on your voice provider.
