@@ -6,7 +6,7 @@ description: "Chat with Grok Bot, Muse, Dots, your Capy Captains and Devin from 
 
 An **external Bot** keeps running in its own service, on your own account there. Mexerica only carries the conversation: you write in a private chat in Mexerica, and the answer comes back to the same chat. Text only.
 
-Start from **Bots → +**. Each option appears only when your Mexerica server offers it.
+Start from **Agents → +**. Each option appears only when your Mexerica server offers it.
 
 <Note>
 External chats (Grok, Muse, Dots, Capy and Devin) count together: up to 12 per person. Each one renews by itself while it is used and ends after 30 days without use.
@@ -20,55 +20,58 @@ Grok Bot needs a paid Grok plan (a free trial works too).
 
 <Steps>
   <Step title="Open the connection">
-    Click **Bots → + → Connect external Bot**. A private chat named "Grok" (then "Grok 2"…) opens on the **Connection with Grok** page.
+    Click **Agents → + → Connect external Bot**. A private chat named "Grok" (then "Grok 2"…) opens on the **Connection with Grok** page.
   </Step>
   <Step title="Add the connector in Grok">
     Open Grok (**Open Grok here** or **Open in browser**), go to **Connect apps → Add a custom connector**, name it "Mexerica", choose **Remote HTTPS** and paste the address (**Copy address**). Under **Headers**, type `Authorization` and paste the value (**Copy value**). The value is shown only right after connecting.
+  </Step>
+  <Step title="Try a manual check-in">
+    Send a request from the Mexerica conversation. Use **Copy manual check-in** and paste the phrase in your chat with Grok. Confirm that Grok fetched the request before setting up the routine.
   </Step>
   <Step title="Let Mexerica wake Grok (on by default)">
     Click **Copy message for Grok** and paste it in your chat with Grok. It tells Grok what it may do (read and answer your Mexerica messages; anything else needs your OK) and asks it to create a routine called "Mexerica" with a webhook trigger. Paste the routine's webhook address and key from its **Webhook** section and click **Save routine**.
   </Step>
 </Steps>
 
-From then on, when you write, Mexerica notifies the routine. The notice carries no message content: Grok fetches the message through the connector and answers in the chat. The key is stored encrypted, never comes back to the app, and is deleted when you disconnect. Use the address shown in the routine, not the connector address. It can be on Grok's site or in the format `https://api2.cursor.sh/automations/webhook/<uuid>`.
+With the routine on, Mexerica can notify Grok when a message is waiting. The notice only says that a message is waiting. Grok can fetch it through the connector and reply in the conversation. The key is stored encrypted, never comes back to the app, and is deleted when you disconnect. Use the address shown in the routine, not the connector address. It can be on Grok's site or in the format `https://api2.cursor.sh/automations/webhook/<uuid>`.
 
 If the routine won't save, check the webhook address or key the app points out. If the server can't store the key, ask your server administrator.
 
-- **Notify Grok when I write** turns the notice off. **Test now** sends one notice. **Change routine** pastes a new address and key.
+- **Notify Grok when I write** controls notices. **Test now** queues a test notice without a request. **Test scheduled** confirms the queue entry. **Notice accepted** appears after the webhook accepts the notice. **Change routine** lets you paste a new address and key.
 - If Grok does not come, Mexerica notifies again a few times within the message's half hour (at most 20 notices per hour per connection). **Grok said no, or is not answering?** lists what to check.
 - Without the routine, Grok answers only when you ask it there: "check my messages on Mexerica".
 - Each message waits up to 30 minutes for Grok, and up to 40 messages can wait at once.
 
 ## Muse
 
-Muse has no way to be notified, so it comes by on its own every 15 minutes. Answers take a while.
+Muse checks messages through its connector. Start with a manual check-in.
 
 <Steps>
   <Step title="Open the connection">
-    Click **Bots → + → Connect Muse**. A private chat named "Muse" (then "Muse 2"…) opens on the **Connection with Muse** page.
+    Click **Agents → + → Connect Muse**. A private chat named "Muse" (then "Muse 2"…) opens on the **Connection with Muse** page.
   </Step>
   <Step title="Add the connector in Muse">
-    In Muse, add a connector named "Mexerica" with the address (**Copy address**). Under **Headers**, add `Authorization` with the value (**Copy value**, shown only right after connecting).
+    In Muse, use the connector name shown on the connection page and paste the address from **Copy address**. When the page lists a header, add `Authorization` under **Headers** and paste the value from **Copy value**. The value only appears right after connecting.
   </Step>
-  <Step title="Ask Muse to come by">
-    Click **Copy message for Muse** and paste it in your chat with Muse. It asks Muse to come by every 15 minutes, fetch your messages and answer in the chat.
+  <Step title="Copy manual check-in">
+    Click **Copy manual check-in** and paste the message in your conversation with Muse. It asks for one check-in and a reply to any waiting messages.
   </Step>
 </Steps>
 
-The status shows how often Muse comes by and when it last did, for example "Muse last came by 5 min ago".
+After the first check-in, use **Copy schedule request** to ask Muse for checks every 15 minutes. Recurring checks depend on Muse. The header shows the last confirmed check-in in this conversation.
 
 On newer servers, Muse uses only a **private address**, with no header. It works like a password: paste it only in Muse. If it leaks, click **Make a new address**; the old one stops at once.
 
 ## Dots (ChatGPT)
 
-By default, Dots checks in every hour from 9 AM to 5 PM (Brasília time), every day. Messages you send outside those hours wait in the queue.
+The suggested Dots schedule is every hour from 9 AM to 5 PM (Brasília time), daily. A request stays available for a check-in until its deadline, including when you send it outside those hours.
 
-With an updated server and Desktop app, the chat and connection page show when Dots fetched your message and when Mexerica saved the reply. If Dots misses a later check-in, the alert replaces that status.
+On an updated server and Desktop app, the header shows the last confirmed check-in for this conversation and pending requests. Under each message you can see its own pickup, reply or expiration, even if another reply arrived first.
 
-To connect, click **Bots → + → Connect Dots (ChatGPT)** and follow the steps on the **Connection with Dots** page. Do this on a computer: the ChatGPT phone app cannot add plugins. The full steps are in [Channels](/en/integrations/channels).
+To connect, click **Agents → + → Connect Dots (ChatGPT)** and follow the steps on the **Connection with Dots** page. Do this on a computer: the ChatGPT phone app cannot add plugins. The full steps are in [Channels](/en/integrations/channels).
 
-- **Change the times:** on the connection page, set **Check-in times** and click **Save times**. Then copy the message again and paste it for Dots.
-- **If it does not come by:** the status says, for example, "Dots did not check in at 14:00". In ChatGPT, ask it to check in on Mexerica now.
+- After the first check-in, under **Schedule request**, choose the first and last hours and the time zone. Click **Save times**, then use **Copy schedule request** and paste it into ChatGPT. Recurring check-ins depend on ChatGPT.
+- If Dots has not checked in, ask it to check in manually in ChatGPT.
 - **Private address:** it works like a password. Paste it only in ChatGPT and use **Make a new address** if someone saw it.
 
 ## How long Grok, Muse and Dots have to reply
@@ -109,5 +112,6 @@ On compatible servers, the sidebar has a **Capy Captains** group. Click **Manage
 The status at the top of each chat says where the connection stands. Click it to open the connection page again.
 
 - **Disconnect** on a chat's page stops that chat. For Grok and Muse, also remove the connector (and Grok's routine) in their service. For Dots, remove the plugin in ChatGPT.
-- **What the status proves:** "Notice accepted" only says Grok got the notice. "Fetched your message" says the Bot picked up the text. Only "Reply saved" confirms that the answer arrived.
+- Each request has its own status. A request can be available for one more pickup or expire before pickup or without a reply. With an active connection, choose **Draft new request** to prepare a fresh message and review it before sending.
 - **Disconnect Capy** (or Devin) in the **+** dialog deletes your key and stops all those chats. The conversations stay in Capy or Devin. Delete the key there too if you no longer use it.
+- On servers with team blocking support for external delivery, explicitly blocking the team ends Grok, Muse and Dots delivery connections and preserves conversation history. After unblocking, connect again for new deliveries.
