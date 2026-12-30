@@ -117,6 +117,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger spending over the last 7 days
 ```
 
+`agents … --login` — Wähle per Nummer oder Name. Füge Schlüssel, Code oder die vollständige Rücksprungadresse nur im verdeckten Feld ein. Die CLI hält die Zeit beim Antworten an. Die Anfrage kann beim Anbieter trotzdem ablaufen.
+
 - `model` ohne `--session` listet nur die Modelle des Motors auf.
 - `--avatar` nimmt die ID eines Mexeriquinha, etwa `01-vermeer-girl`.
 - Der Name eines Agenten darf bis zu 120 Zeichen lang sein.
@@ -222,6 +224,10 @@ Um WhatsApp selbst im Terminal zu nutzen, ohne einen Agenten zu verbinden, siehe
 ## Motoren dieses Computers ausführen
 
 `"$MEXERICA_CLI" agent` macht den Computer zu einem Mexerica-Gerät, genau wie Desktop: Bereits installierte Claude Code und Codex erscheinen in jedem deiner Teams, solange `agent` läuft.
+
+**Optionaler Proxy** — Setze vor der Installation des Dienstes mit `agent` die Variable `HTTPS_PROXY` oder `ALL_PROXY` auf eine HTTP- oder HTTPS-Adresse. Nutze `NO_PROXY` für Ausnahmen. Gib für interne Zertifikate die vertrauenswürdige PEM-Datei in `NODE_EXTRA_CA_CERTS` an. Halte das Proxy-Passwort geheim.
+
+Setze auf einem verwalteten Rechner vor der Dienstinstallation `MEXERICA_TOOL_UPDATES=codex`, um am Test teilzunehmen. Bei aktiven automatischen Updates erstellt der Dienst im Leerlauf frühestens sieben Tage nach Veröffentlichung eine separate Kopie des mit npm installierten Werkzeugs. Der nächste Start nutzt die Kopie. Installiere den Dienst ohne die Variable neu, um das Original zu verwenden.
 
 - Auf einem Server ohne angemeldete Person nutze `"$MEXERICA_CLI" agent --join -` mit einem Einmal-Token von einem anderen Gerät oder vom Admin des selbst gehosteten Servers.
 - Unter Linux mit systemd installiert und startet der Befehl den Benutzerdienst `mexerica-agent.service`; unter macOS den LaunchAgent `computer.mexerica.agent`. Ohne Dienstverwaltung (z. B. im Container) läuft er im Vordergrund.
