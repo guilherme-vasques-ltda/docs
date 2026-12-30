@@ -156,7 +156,8 @@ Outside Compose, fill in these addresses and keys. In Compose, the stack already
 | `ATLAS_SKILLS_BUCKET`<br />`ATLAS_SKILLS_S3_ACCESS_KEY_ID`<br />`ATLAS_SKILLS_S3_SECRET_ACCESS_KEY`<br />`ATLAS_SKILLS_S3_ENDPOINT` | — | Bucket, keys and address of the team's skills. Without a bucket, they are off. |
 | `JOURNAL_S3_BUCKET`<br />`JOURNAL_AWS_ACCESS_KEY_ID`<br />`JOURNAL_AWS_SECRET_ACCESS_KEY`<br />`JOURNAL_S3_ENDPOINT` | — | Where the audit journal is sealed. Needs Redis. |
 | `JOURNAL_HMAC_KEY` † | — | Key of the marks used in place of text removed from the journal. |
-| `JOURNAL_RETENTION_DAYS` † | `400` | Days the journal is kept. |
+| `JOURNAL_RETENTION_DAYS` † | `400` | Days the sealed copies are kept. |
+| `AGENT_JOURNAL_RETENTION_DAYS` | `0`, keeps everything; in the recipe, `30` | Days the audit log keeps what Agents did. Ignored while `JOURNAL_S3_BUCKET` is set, and the recipe sets it. To use the period there, leave `MEXERICA_JOURNAL_BUCKET` empty. |
 
 ## Vault
 

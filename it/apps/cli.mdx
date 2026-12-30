@@ -117,6 +117,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # legge il messaggio dall
 "$MEXERICA_CLI" triggers usage TRIGGER                 # spesa di un trigger negli ultimi 7 giorni
 ```
 
+`agents … --login` — Scegli per numero o nome. Incolla la chiave, il codice o l’indirizzo di ritorno completo solo nel campo nascosto. La CLI sospende il conteggio mentre rispondi. La richiesta può comunque scadere presso il fornitore.
+
 - `model` senza `--session` elenca solo i modelli del motore.
 - `--avatar` accetta l'id di una Mexeriquinha, per esempio `01-vermeer-girl`.
 - Il nome di un Bot ha fino a 120 caratteri.
@@ -222,6 +224,10 @@ Per usare WhatsApp da solo nel terminale, senza collegare un Bot, vedi [wacli](/
 ## Esegui i motori di questo computer
 
 `"$MEXERICA_CLI" agent` trasforma il computer in un dispositivo Mexerica, come Desktop: Claude Code e Codex già installati compaiono in ogni team di cui fai parte mentre `agent` è in esecuzione.
+
+**Proxy facoltativo** — Prima di installare il servizio con `agent`, imposta `HTTPS_PROXY` o `ALL_PROXY` su un indirizzo HTTP o HTTPS. Usa `NO_PROXY` per le eccezioni. Per i certificati interni, indica il file PEM attendibile in `NODE_EXTRA_CA_CERTS`. Mantieni segreta la password del proxy.
+
+Su un computer gestito, imposta `MEXERICA_TOOL_UPDATES=codex` prima di installare il servizio per provare la funzione. Con gli aggiornamenti automatici attivi, il servizio inattivo prepara una copia separata dello strumento installato con npm almeno sette giorni dopo la pubblicazione. Il prossimo avvio usa la copia. Reinstalla il servizio senza la variabile per tornare all’originale.
 
 - Su un server senza nessuno collegato, usa `"$MEXERICA_CLI" agent --join -` con un token monouso fornito da un altro dispositivo o dall'amministratore del server self-hosted.
 - Su Linux con systemd, il comando installa e avvia il servizio utente `mexerica-agent.service`; su macOS installa il LaunchAgent `computer.mexerica.agent`. Senza un gestore di servizi (un container) gira in primo piano.

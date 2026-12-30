@@ -117,6 +117,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger spending over the last 7 days
 ```
 
+`agents … --login` — Choisissez par numéro ou par nom. Collez la clé, le code ou l’adresse de retour complète uniquement dans le champ masqué. La CLI suspend le décompte pendant votre réponse. Le fournisseur peut toujours mettre fin à la demande.
+
 - `model` sans `--session` ne fait que lister les modèles du moteur.
 - `--avatar` prend l’identifiant d’une Mexeriquinha, comme `01-vermeer-girl`.
 - Le nom d’un Bot compte 120 caractères maximum.
@@ -222,6 +224,10 @@ Pour utiliser vous-même WhatsApp dans le terminal, sans connecter de Bot, voir 
 ## Faire tourner les moteurs de cet ordinateur
 
 `"$MEXERICA_CLI" agent` fait de l’ordinateur un appareil Mexerica, comme Desktop : Claude Code et Codex déjà installés apparaissent dans toutes les équipes auxquelles vous appartenez tant que `agent` tourne.
+
+**Proxy facultatif** — Avant d’installer le service avec `agent`, définissez une adresse HTTP ou HTTPS dans `HTTPS_PROXY` ou `ALL_PROXY`. Utilisez `NO_PROXY` pour les exceptions. Pour les certificats internes, indiquez le fichier PEM de confiance dans `NODE_EXTRA_CA_CERTS`. Gardez le mot de passe du proxy secret.
+
+Sur un ordinateur géré, définissez `MEXERICA_TOOL_UPDATES=codex` avant d’installer le service pour participer au test. Si les mises à jour automatiques sont actives, le service au repos prépare une copie distincte de l’outil installé par npm au moins sept jours après la publication. Le prochain lancement utilise cette copie. Réinstallez le service sans la variable pour revenir à l’original.
 
 - Sur un serveur où personne n’est connecté, utilisez `"$MEXERICA_CLI" agent --join -` avec un token à usage unique fourni sur un autre appareil ou par l’administrateur du serveur auto-hébergé.
 - Sous Linux avec systemd, la commande installe et démarre le service utilisateur `mexerica-agent.service` ; sur macOS, elle installe le LaunchAgent `computer.mexerica.agent`. Sans gestionnaire de services (un conteneur), elle tourne au premier plan.

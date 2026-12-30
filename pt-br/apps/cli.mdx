@@ -117,6 +117,8 @@ cat pedido.txt | "$MEXERICA_CLI" exec -                # lê a mensagem da entra
 "$MEXERICA_CLI" triggers usage GATILHO                 # gasto do gatilho nos últimos 7 dias
 ```
 
+`agents … --login` — Escolha pelo número ou nome. Cole a chave, o código ou o endereço completo de retorno só no campo oculto. A CLI pausa a contagem enquanto você responde. O provedor ainda pode encerrar a solicitação.
+
 - `model` sem `--session` só lista os modelos do motor.
 - `--avatar` recebe o id de uma Mexeriquinha, como `01-vermeer-girl`.
 - O nome de um Bot tem até 120 caracteres.
@@ -221,6 +223,10 @@ Para usar o WhatsApp você mesmo no terminal, sem conectar um Bot, veja [wacli](
 ## Rodar os motores deste computador
 
 `"$MEXERICA_CLI" agent` transforma o computador num dispositivo do Mexerica, como o Desktop faz: o Claude Code e o Codex já instalados aparecem nas equipes de que você participa enquanto o `agent` roda.
+
+**Proxy opcional** — Antes de instalar o serviço com `agent`, defina `HTTPS_PROXY` ou `ALL_PROXY` com um endereço HTTP ou HTTPS. Use `NO_PROXY` para exceções. Para certificados internos, indique o arquivo PEM confiável em `NODE_EXTRA_CA_CERTS`. Mantenha a senha do proxy em segredo.
+
+Em um computador gerenciado, defina `MEXERICA_TOOL_UPDATES=codex` antes de instalar o serviço para testar o piloto. Com as atualizações automáticas ligadas e sem tarefas em andamento, o serviço prepara uma cópia separada da ferramenta instalada pelo npm pelo menos sete dias após a publicação. A próxima execução usa a cópia. Reinstale o serviço sem a variável para voltar à original.
 
 - Em um servidor sem pessoa logada, use `"$MEXERICA_CLI" agent --join -` com um token de uso único fornecido em outro aparelho ou pelo administrador do servidor próprio.
 - No Linux com systemd, o comando instala e inicia o serviço de usuário `mexerica-agent.service`; no macOS, instala o LaunchAgent `computer.mexerica.agent`. Sem gerenciador de serviços (um contêiner), roda em primeiro plano.
