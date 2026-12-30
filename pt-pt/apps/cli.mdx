@@ -225,6 +225,8 @@ Para usar o WhatsApp por si no terminal, sem ligar um Bot, veja [wacli](/pt-pt/i
 
 **Proxy opcional** — Antes de instalar o serviço com `agent`, defina `HTTPS_PROXY` ou `ALL_PROXY` com um endereço HTTP ou HTTPS. Use `NO_PROXY` para exceções. Para certificados internos, indique o ficheiro PEM de confiança em `NODE_EXTRA_CA_CERTS`. Mantenha a palavra-passe do proxy em segredo.
 
+Num computador gerido, defina `MEXERICA_TOOL_UPDATES=codex` antes de instalar o serviço para testar o piloto. Com as atualizações automáticas ativas e sem tarefas em curso, o serviço prepara uma cópia separada da ferramenta instalada pelo npm pelo menos sete dias após a publicação. A próxima execução usa a cópia. Reinstale o serviço sem a variável para voltar à original.
+
 - Num servidor sem ninguém com sessão iniciada, use `"$MEXERICA_CLI" agent --join -` com um token de utilização única fornecido noutro dispositivo ou pelo administrador do servidor próprio.
 - No Linux com systemd, o comando instala e arranca o serviço de utilizador `mexerica-agent.service`; no macOS instala o LaunchAgent `computer.mexerica.agent`. Sem um gestor de serviços (num contentor), corre em primeiro plano.
 - **Requisito:** Node.js 22 ou mais recente. Se não houver Node.js, o comando transfere um só para si.
