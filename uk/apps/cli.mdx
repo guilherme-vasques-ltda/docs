@@ -223,6 +223,8 @@ printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # save the value from sta
 
 `"$MEXERICA_CLI" agent` перетворює комп’ютер на пристрій Mexerica, як і Desktop: уже встановлені Claude Code та Codex з’являються в кожній вашій команді, поки працює `agent`.
 
+**Необов’язковий проксі** — Перед установленням служби командою `agent` укажіть адресу HTTP або HTTPS у `HTTPS_PROXY` або `ALL_PROXY`. Винятки задайте в `NO_PROXY`. Для внутрішніх сертифікатів укажіть довірений файл PEM у `NODE_EXTRA_CA_CERTS`. Тримайте пароль проксі в таємниці.
+
 - На сервері, де ніхто не ввійшов, використовуйте `"$MEXERICA_CLI" agent --join -` з одноразовим token, наданим на іншому пристрої або адміністратором власного сервера.
 - У Linux із systemd команда встановлює та запускає користувацьку службу `mexerica-agent.service`; у macOS — LaunchAgent `computer.mexerica.agent`. Без менеджера служб (у контейнері) вона працює на передньому плані.
 - **Вимога:** Node.js 22 або новіший. Якщо Node.js немає, команда завантажує його лише для себе.
