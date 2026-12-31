@@ -50,9 +50,9 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 
 La sesión se guarda en el almacén de contraseñas del sistema (Keychain, Credential Manager o Secret Service).
 
-### Token de Bot
+### Token de Agente
 
-`"$MEXERICA_CLI" bots NAME --token` crea un token que actúa como el Bot NAME, para que un script pueda leer y publicar en sus canales. El token se muestra una sola vez y funciona hasta que se archiva el Bot.
+`"$MEXERICA_CLI" bots NAME --token` crea un token que actúa como el Agente NAME, para que un script pueda leer y publicar en sus canales. El token se muestra una sola vez y funciona hasta que se archiva el Agente.
 
 ### El nombre y la foto de un agente
 
@@ -98,7 +98,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # lee el mensaje desde la
 | `1` | Hubo un error. |
 | `2` | Una acción necesitaba aprobación y se rechazó. |
 
-### Conversaciones, equipos, motores y Bots
+### Conversaciones, equipos, motores y Agentes
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # conversaciones recientes o búsqueda por título
@@ -110,20 +110,22 @@ cat request.txt | "$MEXERICA_CLI" exec -               # lee el mensaje desde la
 "$MEXERICA_CLI" agents NAME --login                    # vuelve a iniciar sesión en la cuenta de un motor
 "$MEXERICA_CLI" model --session ID                     # muestra el modelo y el esfuerzo de un trabajo
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # cambia el modelo y el esfuerzo
-"$MEXERICA_CLI" bots                                   # lista tus Bots del equipo
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # crea un Bot
+"$MEXERICA_CLI" bots                                   # lista tus Agentes del equipo
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # crea un Agente
 "$MEXERICA_CLI" projects [NAME]                        # lista proyectos o muestra uno
 "$MEXERICA_CLI" triggers [SESSION]                     # disparadores de un trabajo o los tuyos
 "$MEXERICA_CLI" triggers usage TRIGGER                 # gasto del disparador en los últimos 7 días
 ```
 
+`agents … --login` — Elegí por número o nombre. Pegá la clave, el código o la dirección completa de retorno solo en el campo oculto. La CLI pausa el contador mientras respondés. El proveedor todavía puede cerrar la solicitud.
+
 - `model` sin `--session` solo lista los modelos del motor.
 - `--avatar` recibe el id de una Mexeriquinha, como `01-vermeer-girl`.
-- El nombre de un Bot tiene hasta 120 caracteres.
+- El nombre de un Agente tiene hasta 120 caracteres.
 
-### Archivos de los Bots
+### Archivos de los Agentes
 
-Estos comandos funcionan cuando el servidor ofrece [archivos de Bots](/es-ar/areas/drive).
+Estos comandos funcionan cuando el servidor ofrece [archivos de Agentes](/es-ar/areas/drive).
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # nombre, tamaño, fecha e id de los archivos
@@ -161,7 +163,7 @@ Las llamadas y los ajustes de [voz](/es-ar/apps/voice) están en la app.
 
 Una conversación [Incognito](/es-ar/bots/incognito) está cifrada de extremo a extremo y solo admite texto, escrito o leído desde la entrada estándar, de hasta 32 KiB por mensaje.
 
-- `--device` elige la computadora del Bot cuando tu Bóveda tiene más de un dispositivo aparte de este.
+- `--device` elige la computadora del Agente cuando tu Bóveda tiene más de un dispositivo aparte de este.
 - `--wait` indica cuántos segundos esperar la respuesta. Por defecto, 120.
 - La primera vez, confirmás el código del dispositivo en la terminal. `--yes` no saltea esa confirmación.
 
@@ -205,7 +207,7 @@ Con la **contraseña de la Bóveda**, un dispositivo nuevo se suma sin esperar a
 
 `"$MEXERICA_CLI" vault restart` empieza una Bóveda nueva y vacía cuando perdés todos los dispositivos. Funciona solo si el servidor lo ofrece, y los servidores lo tienen desactivado por defecto.
 
-Para usar WhatsApp vos mismo en la terminal, sin conectar un Bot, mirá [wacli](/es-ar/integrations/wacli).
+Para usar WhatsApp vos mismo en la terminal, sin conectar un Agente, mirá [wacli](/es-ar/integrations/wacli).
 
 ## Compactar la memoria de la IA
 
@@ -217,11 +219,17 @@ Para usar WhatsApp vos mismo en la terminal, sin conectar un Bot, mirá [wacli](
 
 ## Reglas del proyecto en la terminal
 
-`mexerica projects NAME` también muestra las **Rules in force**, a quien creó el proyecto y mientras es privado. Las reglas en borrador no aparecen. Mirá [Bot del proyecto](/es-ar/areas/project-bot).
+`mexerica projects NAME` también muestra las **Rules in force**, a quien creó el proyecto y mientras es privado. Las reglas en borrador no aparecen. Mirá [Agente del proyecto](/es-ar/areas/project-bot).
 
 ## Correr los motores de esta computadora
 
 `"$MEXERICA_CLI" agent` convierte la computadora en un dispositivo Mexerica, igual que Desktop: Claude Code y Codex ya instalados aparecen en todos tus equipos mientras corre `agent`.
+
+**Proxy opcional** — Antes de instalar el servicio con `agent`, configurá `HTTPS_PROXY` o `ALL_PROXY` con una dirección HTTP o HTTPS. Usá `NO_PROXY` para las excepciones. Para certificados internos, indicá el archivo PEM de confianza en `NODE_EXTRA_CA_CERTS`. No compartas la contraseña del proxy.
+
+Para enviar imágenes en las respuestas del Agente, el servicio usa el proxy configurado en el entorno. Permití el acceso a Mexerica y al almacenamiento de archivos. Las conexiones locales y las direcciones de `NO_PROXY` van por vía directa.
+
+En un equipo administrado, definí `MEXERICA_TOOL_UPDATES=codex` antes de instalar el servicio para probar el piloto. Con las actualizaciones automáticas activas y sin tareas en curso, el servicio prepara una copia de la herramienta instalada con npm al menos siete días después de la publicación. Se usa en el próximo inicio. Reinstalá el servicio sin la variable para volver al original.
 
 - En un servidor sin nadie con sesión iniciada, usá `"$MEXERICA_CLI" agent --join -` con un token de un solo uso generado en otro dispositivo o por el administrador del servidor propio.
 - En Linux con systemd, el comando instala e inicia el servicio de usuario `mexerica-agent.service`; en macOS instala el LaunchAgent `computer.mexerica.agent`. Sin gestor de servicios (un contenedor), corre en primer plano.
@@ -257,7 +265,7 @@ Estas opciones funcionan con todos los comandos:
 | :--- | :--- |
 | `MEXERICA_API_URL` | El servidor al que se conecta la CLI. Tiene prioridad sobre la sesión guardada y la dirección guardada en la pantalla de inicio de Desktop. |
 | `MEXERICA_LOGIN_URL` | La página de inicio de sesión del navegador. Dejala sin definir salvo que apunte a tu propio servidor. |
-| `MEXERICA_CLI_TOKEN` | Un token de Bot que se usa sin guardarlo. |
+| `MEXERICA_CLI_TOKEN` | Un token de Agente que se usa sin guardarlo. |
 | `MEXERICA_JOIN_TOKEN` | Un token de un solo uso para `agent`, como alternativa a `--join`. |
 | `MEXERICA_TEAM` | El equipo a usar, igual que `--team`. |
 | `MEXERICA_AGENT_HOME` | La carpeta donde `agent` guarda sus datos. |

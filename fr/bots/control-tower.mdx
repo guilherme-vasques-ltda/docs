@@ -1,10 +1,10 @@
 ---
 title: "Tour de contrôle et travaux bloqués"
 sidebarTitle: "Tour de contrôle"
-description: "Voyez ce que fait chaque Bot, décidez ce qui vous attend, fixez des limites aux spécialistes et occupez-vous des travaux bloqués."
+description: "Voyez ce que fait chaque Agent, décidez ce qui vous attend, fixez des limites aux spécialistes et occupez-vous des travaux bloqués."
 ---
 
-La **Tour de contrôle** rassemble les demandes que vous avez faites à Berga, vos travaux, vos conversations avec des Bots et ce qui attend une décision de votre part. Elle fonctionne même sans IA connectée.
+La **Tour de contrôle** rassemble les demandes que vous avez faites à Berga, vos travaux, vos conversations avec des Agents et ce qui attend une décision de votre part. Elle fonctionne même sans IA connectée.
 
 **Où ça marche :** au complet sur Desktop (Mac, Windows et Linux). L’iPhone et Android ont une version réduite : propositions, éléments qui ont besoin de vous, demandes déléguées et la partie **Pour vous**.
 
@@ -26,11 +26,19 @@ Si le suivi du courriel est réglé sur **En attente de réponse** et si le serv
 Pour dissocier la décision, modifiez le suivi. Sous **Associer une décision**, choisissez **Aucun** dans le sélecteur **Projet**, puis sélectionnez **Confirmer**.
 
 1. Utilisez les états en haut pour ne voir que ce qui vous attend, est bloqué, est en cours ou est prêt à être relu.
-2. Filtrez par exécutant (quel Bot) ou par origine : **Requêtes**, **Conversations avec des Bots** ou **Jobs**.
+2. Filtrez par exécutant (quel Agent) ou par origine : **Requêtes**, **Conversations avec des Agents** ou **Jobs**.
 3. Ou tapez dans **Rechercher un travail**.
-4. Ouvrez un élément pour voir ses étapes. Dans chaque étape, **Détails du résultat** affiche le résumé, les preuves et les suites.
+4. Ouvrez un élément pour voir ses étapes. Lorsqu’une étape a un résultat, **Détails du résultat** affiche le résumé, les preuves et les suites.
 
 Dans une demande ouverte, vous pouvez utiliser **Suspendre les prochaines étapes**, **Reprendre la demande** ou **Arrêter la requête**. Arrêter n’annule pas ce qui est déjà fait.
+
+Si une étape déléguée est déclarée terminée sans préciser ce qui a été vérifié, elle reste en attente de vérification. Sur ordinateur, lisez l’avis sur l’étape et ouvrez sa conversation si elle est accessible. Berga attend avant de lancer les étapes qui en dépendent. Un rapport corrigé avec un résumé et des preuves permet de les lancer.
+
+## Voir pourquoi une étape utilise cette IA
+
+Chaque étape d’une demande affiche une ligne avec l’IA, l’ordinateur, la raison du choix et, si elle est connue, la part du forfait déjà utilisée. Pour les détails, comme les personnes qui partagent le forfait, survolez l’icône d’information ou cliquez dessus.
+
+**Où ça marche :** Desktop, avec un serveur à jour.
 
 ## Fixer des limites à un spécialiste
 
@@ -38,19 +46,23 @@ Quand un spécialiste atteint sa limite d’utilisation, la tour de contrôle ex
 
 **Où ça marche :** Desktop.
 
-Dans **Spécialistes**, trouvez un de vos Bots et cliquez sur **Ordinateur et règle** :
+Dans **Spécialistes**, trouvez un de vos Agents et cliquez sur **Ordinateur et règle** :
 
-- **Ordinateurs sur lesquels il peut tourner :** le premier coché est prioritaire. Si aucun n’est coché, seul l’ordinateur du Bot compte.
-- **Modèles :** les IA que Berga peut choisir pour ce Bot.
+- **Ordinateurs sur lesquels il peut tourner :** le premier coché est prioritaire. Si aucun n’est coché, seul l’ordinateur de l’Agent compte.
+- **Modèles :** les IA que Berga peut choisir pour cet Agent.
 - **Exécutions par mois** et **Dépense par mois (US$) :** une fois la limite atteinte, Berga ne lui confie plus de travail.
 
-Cliquez sur **Enregistrer la règle**. **Effacer la règle** revient à la normale. La limite de dépense ne compte que les coûts mesurés. Si le coût du Bot ne peut pas être mesuré, utilisez la limite d’exécutions.
+Cliquez sur **Enregistrer la règle**. **Effacer la règle** revient à la normale.
+
+Le plafond de dépense additionne les coûts indiqués par chaque travail. Le travail couvert par un forfait compte pour zéro dès que l’ordinateur a lu l’utilisation de ce forfait. Si un travail n’indique pas son coût, les étapes suivantes peuvent attendre. Dans ce cas, utilisez la limite d’exécutions.
+
+Une étape retenue par un plafond affiche **Pas commencée**. Cliquez sur **Modifier le plafond**, saisissez la nouvelle valeur, puis cliquez sur **Enregistrer le plafond**. Ou cliquez sur **Commencer quand même** pour lancer uniquement cette étape.
 
 ## Historique
 
 **Où ça marche :** Desktop, avec un serveur à jour.
 
-**Historique**, en haut de la Tour, liste ce qui a été fait en votre nom dans cette équipe : réponses à des travaux bloqués, travaux confiés à des Bots, requêtes vers des services externes et changements que vous pouvez annuler. Filtrez par période, Bot et type.
+**Historique**, en haut de la Tour, liste ce qui a été fait en votre nom dans cette équipe : réponses à des travaux bloqués, travaux confiés à des Agents, requêtes vers des services externes et changements que vous pouvez annuler. Filtrez par période, Agent et type.
 
 - **Vous seul voyez** votre historique.
 - **Annuler** n’apparaît que sur les changements réversibles.
@@ -90,7 +102,7 @@ Avec les vérifications automatiques activées, vous pouvez activer les **Répon
 
 - **Par jour :** de 1 à 3 réponses (3 par défaut).
 - **Délai entre deux réponses pour un même travail :** 15 minutes, 30 minutes, 1 heure (par défaut), 2 heures ou 6 heures.
-- Si le problème revient après trois tentatives automatiques consécutives sans nouveau message de votre part, consultez l’**activité récente** sur ordinateur. Ouvrez le travail pour guider le Bot. L’ouverture n’envoie aucune réponse.
+- Si le problème revient après trois tentatives automatiques consécutives sans nouveau message de votre part, consultez l’**activité récente** sur ordinateur. Ouvrez le travail pour guider l’Agent. L’ouverture n’envoie aucune réponse.
 - **Activité** montre tout ce qui a été envoyé ou ignoré.
 
 ### Règles de fonctionnement
