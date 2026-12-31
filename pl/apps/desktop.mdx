@@ -10,9 +10,13 @@ Otwieraj załączniki PDF obok rozmowy. Na tablicy projektu pobierz kopię widoc
 
 ## Instalacja, synchronizacja i aktualizacje
 
+Jeśli Desktop łączy się z Mexerica przez systemowy serwer proxy HTTP lub HTTPS, narzędzia Botów korzystają z niego w nowych sesjach. Pierwszeństwo ma serwer proxy ustawiony w terminalu. Dla tych narzędzi wybierz HTTP lub HTTPS zamiast SOCKS.
+
 Pobierz instalator ze strony [mexerica.app/download](https://mexerica.app/download). Aby połączyć inny komputer lub telefon, zainstaluj aplikację i **zaloguj się na to samo konto** — Twoje zespoły, Berga, Boty i historia zsynchronizują się automatycznie. Jeśli wolisz, zbuduj aplikację ze źródeł w [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 W **Ustawienia → Aktualizacje** możesz wybrać **Zainstaluj aktualizacje automatycznie**, sprawdzić, czy jest nowa wersja, i uruchomić aplikację ponownie, aby ją zainstalować. W Linuksie po ponownym uruchomieniu w celu instalacji aktualizacji AppImage odczekaj do 10 sekund, zanim znów otworzysz Mexerica.
+
+Pasek boczny pokazuje, że aktualizacja jest dostępna, pobierana lub gotowa, a powiadomienie pozwala uruchomić aplikację ponownie od razu lub później. Jeśli wybierzesz później, powiadomienie o tej wersji nie wróci. Gdy opcja **Zainstaluj aktualizacje automatycznie** jest włączona (domyślnie), aplikacja uruchamia się ponownie sama po 10 minutach bez użycia klawiatury i myszy, ale tylko gdy nic nie trwa: żaden Bot nie odpowiada, nie ma otwartego terminala, przesyłania plików, nagrywania, rozmowy ani niewysłanego tekstu. Jeśli nie może tego potwierdzić, nie uruchamia się ponownie. W Linuksie pakiet `.deb` zawsze wymaga ręcznego ponownego uruchomienia.
 
 Aby zobaczyć swoją wersję, otwórz **Ustawienia → Pomoc → O Mexerica** albo przycisk **?** u dołu paska bocznego. **Kopiuj wersję** kopiuje sam numer wersji. Na tym samym ekranie są **Sprawdź aktualizacje**, pliki do pobrania, dokumentacja oraz linki do regulaminu, prywatności i licencji.
 
@@ -57,7 +61,7 @@ Obok każdej rozmowy możesz otwierać wbudowane karty:
 - **Mapy** (`/mapa` / `/map`) — diagramy przepływów i architektury (w tym tryb izometryczny 3D).
 - **Ekrany** (`/tela` / `/screen`) — klikalne zestawy ekranów i prototypy.
 - **Monitorowanie** — sprawdzanie dostępności i stanu z podłączonych dostawców (Better Stack, Grafana itp.).
-- **Desktop** — podgląd lub przycisk **Przejmij kontrolę** na ekranie podłączonego komputera lub Boxa podczas pracy Bota.
+- **Desktop** — podgląd lub przycisk **Przejmij kontrolę** na ekranie podłączonego komputera lub Boxa podczas pracy Bota. Jeśli komunikat wymaga nagrywania ekranu lub dostępności, zezwól wskazanej aplikacji na dostęp na zdalnym Macu w Ustawienia systemowe → Prywatność i ochrona. Jeśli udostępnianie zostało zatrzymane, odczekaj dwie minuty przed kolejną próbą.
 
 **Nowa zakładka** pokazuje też ulubione i do sześciu ostatnich miejsc. Wpisz adres, aby otworzyć go w przeglądarce. Terminale i monitorowanie są w sekcji **Zaawansowane**. Liczba kart otwiera listę stron, na której duplikujesz bieżącą kartę, zamykasz pozostałe lub otwierasz ostatnio zamkniętą.
 
@@ -176,6 +180,8 @@ U góry **Statystyki** sekcja **Podsumowanie rozmów z Botami** w jednym lub dw�
 
 ## Powiadomienia na komputerze
 
+Kiedy Bot napisze na obserwowanym czacie, Desktop powiadomi Cię nawet w tle. Kliknij powiadomienie, aby otworzyć czat. Aby wyłączyć te powiadomienia, kliknij czat prawym przyciskiem myszy i wybierz **Przestań obserwować czat**. Starsze wiadomości i czaty Slack nie wywołują tych powiadomień.
+
 Komputer informuje Cię, gdy Bot kończy, zawodzi lub czeka na Ciebie oraz gdy ktoś Cię wspomni. Jeśli w używanym oknie już widać tę rozmowę, powiadomienia nie ma.
 
 **Kliknięcie powiadomienia** otwiera dokładne miejsce: wiadomość ze wzmianką, kartę czekającą na zgodę w **Skrzynka odbiorcza** lub ostatnią odpowiedź zlecenia.
@@ -203,6 +209,8 @@ Wstrzymaj powiadomienia na jakiś czas, na przykład podczas spotkania. Otwórz 
 - Przerwa jest przypisana do konta: działa we wszystkich Twoich zespołach, na komputerach i telefonach.
 
 ## GitHub i panele operacyjne
+
+`github_unavailable` (503): GitHub jest chwilowo niedostępny. Spróbuj ponownie później.
 
 Obok Kubernetesa, Grafany, Lineara, GitLaba i baz danych Desktop pokazuje drzewa zmienionych plików, diffy, status testów oraz akcje PR w **GitHub** (**Zatwierdź**, **Poproś o zmiany**, **Komentuj** i **Scal** przez `merge`, `squash` lub `rebase`) przy użyciu lokalnej sesji `gh auth login`.
 
@@ -258,3 +266,11 @@ Jeśli Twój serwer publikuje strony, karta ma też przycisk **Publikuj**. Nic n
 - W **Ustawienia → Ty → Moje strony** otworzysz, udostępnisz, przemianujesz lub usuniesz swoje strony. Przycisk z nazwą Bota otwiera jego czat z załączoną najnowszą wersją. Jeśli ten Bot został zarchiwizowany, użyj **Wybierz Bot**.
 - Opublikowane strony wygasają po 30 dniach. Jeśli zespół, w którym publikujesz stronę, ma aktywną usługę Cloud, strona wygasa po sześciu miesiącach. W sekcji **Moje strony** znajdziesz powiadomienie i opcję odnowienia. Wygasła strona znika z sieci, ale można ją odnowić pod tym samym adresem.
 - Usunięcie strony trwale usuwa publikację i jej historię. Usuwa też oryginalny HTML i wersje, które w Drive Bota są nadal powiązane ze stroną.
+
+## MCP · OAuth
+
+W sekcji **Połączone aplikacje** sprawdź ostatnie użycie każdego klienta OAuth dla `/mcp`. Wybierz **Odwołaj dostęp** i potwierdź. Spowoduje to zakończenie wszystkich sesji tego klienta MCP.
+
+## Sprawdź wynik zmiany
+
+Na swoich stronach ustal cel dla opublikowanej strony i wybierz podobne strony, które pozostaną bez zmian. Wróć po 14 i 28 dniach. Wpisz wyniki z równych okresów przed zmianą i po niej. Nie wyciągaj wniosków, jeśli zmieniła się wersja lub brakuje danych. Zapisz decyzję. Poprawa nie dowodzi przyczyny. Prywatne powiadomienie w skrzynce odbiorczej otwiera twoje strony i czeka w trybie skupienia.

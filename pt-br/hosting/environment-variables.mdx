@@ -156,7 +156,8 @@ Fora do Compose, preencha estes endereços e chaves. No Compose, a pilha já def
 | `ATLAS_SKILLS_BUCKET`<br />`ATLAS_SKILLS_S3_ACCESS_KEY_ID`<br />`ATLAS_SKILLS_S3_SECRET_ACCESS_KEY`<br />`ATLAS_SKILLS_S3_ENDPOINT` | — | Bucket, chaves e endereço das skills da equipe. Sem bucket, elas ficam desligadas. |
 | `JOURNAL_S3_BUCKET`<br />`JOURNAL_AWS_ACCESS_KEY_ID`<br />`JOURNAL_AWS_SECRET_ACCESS_KEY`<br />`JOURNAL_S3_ENDPOINT` | — | Onde o diário de auditoria é selado. Precisa de Redis. |
 | `JOURNAL_HMAC_KEY` † | — | Chave das marcas usadas no lugar do texto removido do diário. |
-| `JOURNAL_RETENTION_DAYS` † | `400` | Dias que o diário é guardado. |
+| `JOURNAL_RETENTION_DAYS` † | `400` | Dias que as cópias seladas ficam guardadas. |
+| `AGENT_JOURNAL_RETENTION_DAYS` | `0`, guarda tudo; na receita, `30` | Dias que o registro de auditoria guarda o que os Agentes fizeram. Não vale enquanto `JOURNAL_S3_BUCKET` estiver definida, e a receita a define. Para usar o prazo nela, deixe `MEXERICA_JOURNAL_BUCKET` vazia. |
 
 ## Cofre
 
@@ -202,6 +203,7 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `AGENT_AUTO_ARCHIVE_IDLE_DAYS` † | `7` | Dias parada até uma conversa ser arquivada, até 365. `0` desliga. |
 | `MEXERICA_IDLE_MEMORY_MINUTES` † | `15` | Minutos até reduzir a memória de conversas terminadas, de 1 a 55. `0` desliga. |
 | `MEXERICA_IDLE_HIBERNATION` | Ligado | Para o programa do agente depois de 30 minutos parado e o retoma na próxima mensagem. |
+| `MEXERICA_IDLE_SESSION_HOURS` | `4` | Horas antes de o servidor liberar a memória de uma conversa parada sem encerrá-la. Use de 4 a 720 horas, nunca menos que o prazo da sessão no motor, ou `0` para desligar. Valores de 1 a 3 contam como 4. |
 | `ATLAS_AGENT_MAX_OUTPUT_TOKENS` † | `32000` | Limite de tokens de saída de cada resposta, até 128.000. |
 | `MEXERICA_SHARED_TASKS_READ`<br />`MEXERICA_SHARED_TASKS_WRITE` | Desligado | Tarefas compartilhadas entre pessoas, em teste. Escrever exige ler. |
 

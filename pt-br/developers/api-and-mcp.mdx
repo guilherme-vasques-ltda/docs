@@ -19,6 +19,8 @@ bun run check:api      # confere se a especificação commitada está atualizada
 
 ## Servidor MCP
 
+Quando uma ferramenta demora, `POST /mcp` envia um espaço a cada 20 segundos até a resposta em JSON ficar pronta. Leia a resposta inteira antes de interpretar o JSON. Os espaços mantêm a conexão ativa, mas não aumentam o prazo definido pelo seu cliente.
+
 Conecte um cliente MCP em `POST /mcp`. O servidor aceita três tipos de credencial:
 
 - **Uma sessão autenticada ou um token OAuth do MCP.** Requisições sem autenticação recebem um desafio OAuth do MCP.
@@ -28,6 +30,8 @@ Conecte um cliente MCP em `POST /mcp`. O servidor aceita três tipos de credenci
 O token de um único Bot (`mexerica bots NAME --token`) não funciona no `/mcp`, que responde `403`. Ele só lê e publica nos canais desse Bot, em `GET` e `POST /agent/conversations/{id}/channel-messages`, e deixa de funcionar quando o Bot é arquivado.
 
 ### Decisões que ficam com a pessoa
+
+Quando outro aplicativo usa o Mexerica via MCP, um token de Agente só pode retirar da fila mensagens enviadas com esse mesmo token. Tarefas automáticas não podem retirar mensagens. Só você pode responder a perguntas ou aprovar o uso de ferramentas.
 
 Aprovar chamadas de ferramenta, ligar o Acesso total e escolher as credenciais de uma sessão são decisões da pessoa. Um token da CLI que não seja pessoal e a execução de agente de um Trabalho não podem tomá-las. A sua sessão, um token OAuth do MCP e um token pessoal da CLI não mudam.
 
@@ -43,6 +47,8 @@ Na API REST, os mesmos chamadores não podem aprovar uma chamada de ferramenta, 
 As ferramentas nunca dão acesso que quem chama ainda não tem.
 
 ### Ferramentas
+
+Quando a ferramenta gera um erro conhecido, `tools/call` devolve `isError: true` com `structuredContent.code` e `structuredContent.is_retryable`. Um limite de uso ou uma falha de rede pode passar com o tempo. Se os dados forem inválidos ou o item não existir, confira o pedido. Erros inesperados continuam com o código `-32603` do JSON-RPC. Mesmo que seja possível tentar de novo, confira se a primeira chamada já fez a alteração.
 
 | Ferramenta | O que faz |
 | --- | --- |

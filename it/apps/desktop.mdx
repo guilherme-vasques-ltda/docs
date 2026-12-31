@@ -10,9 +10,13 @@ Apri gli allegati PDF accanto alla chat. Dalla bacheca del progetto scarica una 
 
 ## Installa, sincronizza e aggiorna
 
+Se Desktop si collega a Mexerica tramite il proxy HTTP o HTTPS del sistema, gli strumenti dei Bot usano lo stesso proxy nelle nuove sessioni. Il proxy impostato nel terminale ha la precedenza. Per questi strumenti usa HTTP o HTTPS invece di SOCKS.
+
 Scarica il programma di installazione su [mexerica.app/download](https://mexerica.app/download). Per collegare un altro computer o il telefono, installa l'app e **accedi con lo stesso account**: team, Berga, Bot e cronologia si sincronizzano automaticamente. Se preferisci, compila dal sorgente in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 In **Impostazioni → Aggiornamenti** scegli **Installa gli aggiornamenti automaticamente**, cerchi una nuova versione e riavvii l'app per installarla. Su Linux, dopo il riavvio per installare un aggiornamento AppImage, aspetta fino a 10 secondi prima di riaprire Mexerica.
+
+La barra laterale mostra quando un aggiornamento è disponibile, in download o pronto, e un avviso propone di riavviare subito o più tardi. Se scegli più tardi, l'avviso non torna per quella versione. Con **Installa gli aggiornamenti automaticamente** attivo, come da impostazione predefinita, l'app si riavvia da sola dopo 10 minuti senza usare tastiera o mouse, e solo se non c'è nulla in corso: nessun Bot che risponde, terminale aperto, trasferimento di file, registrazione, chiamata o testo non inviato. Se non può confermarlo, non si riavvia. Su Linux, il pacchetto `.deb` richiede sempre un riavvio manuale.
 
 Per vedere la tua versione, apri **Impostazioni → Aiuto → Informazioni su Mexerica**, o il pulsante **?** in fondo alla barra laterale. **Copia versione** copia solo il numero di versione. Nella stessa schermata ci sono **Controlla gli aggiornamenti**, i download, la documentazione e i link a termini, privacy e licenze.
 
@@ -57,7 +61,7 @@ Accanto a qualsiasi conversazione puoi aprire schede integrate:
 - **Mappe** (`/mapa` / `/map`) — diagrammi di flusso e architettura (inclusa la modalità 3D isometrica).
 - **Schermate** (`/tela` / `/screen`) — serie di schermate cliccabili e prototipi.
 - **Monitoraggio** — controlli di disponibilità e stato dai fornitori collegati (Better Stack, Grafana, ecc.).
-- **Desktop** — osserva o fai clic su **Prendi il controllo** sullo schermo di un computer o Box collegato mentre un Bot ci lavora.
+- **Desktop** — osserva o fai clic su **Prendi il controllo** sullo schermo di un computer o Box collegato mentre un Bot ci lavora. Se l’avviso richiede la registrazione dello schermo o l’accessibilità, autorizza l’app indicata sul Mac remoto in Impostazioni di Sistema → Privacy e sicurezza. Se la condivisione è stata interrotta, attendi due minuti prima di riprovare.
 
 **Nuova scheda** mostra anche i preferiti e fino a sei destinazioni recenti. Scrivi un indirizzo per aprirlo nel browser. Terminali e monitoraggio sono in **Avanzato**. Il numero delle schede apre l’elenco delle pagine, dove duplichi la scheda attuale, chiudi le altre o riapri l’ultima chiusa.
 
@@ -176,6 +180,8 @@ In cima alle **Statistiche**, **Riepilogo delle conversazioni con i Bot** dice i
 
 ## Notifiche sul computer
 
+Quando un Bot scrive in una chat che segui, Desktop ti avvisa anche in background. Fai clic sulla notifica per aprire la chat. Per interrompere questi avvisi, fai clic destro sulla chat e scegli **Non seguire più la chat**. I messaggi precedenti e le chat di Slack non generano questi avvisi.
+
 Il computer ti avvisa quando un Bot finisce, fallisce o ti sta aspettando, e quando qualcuno ti menziona. Se la finestra che stai usando mostra già quella conversazione, non c'è notifica.
 
 **Un clic su una notifica** apre il punto esatto: il messaggio con la menzione, la scheda in attesa di approvazione nella **Posta in arrivo** o l'ultima risposta del lavoro.
@@ -203,6 +209,8 @@ Sospendi gli avvisi per un po', per esempio durante una riunione. Vai in **Impos
 - La pausa segue il tuo account: vale per tutti i tuoi team, computer e telefoni.
 
 ## GitHub e pannelli operativi
+
+`github_unavailable` (503): GitHub non è al momento disponibile. Riprova più tardi.
 
 Insieme a Kubernetes, Grafana, Linear, GitLab e database, Desktop mostra alberi di file modificati, diff, stato dei controlli e azioni PR di **GitHub** (**Approva**, **Richiedi modifiche**, **Commenta** e **Merge** con `merge`, `squash` o `rebase`) usando la tua sessione locale `gh auth login`.
 
@@ -258,3 +266,11 @@ Se il tuo server pubblica pagine, la scheda ha anche **Pubblica**. Niente va onl
 - In **Impostazioni → Tu → Le mie pagine** apri, condividi, rinomini o elimini le tue pagine. Il pulsante con il nome del Bot apre la sua chat con la versione più recente allegata. Se quel Bot è stato archiviato, usa **Scegli un Bot**.
 - Le pagine pubblicate scadono dopo 30 giorni. Se Cloud è attivo nel team in cui hai pubblicato la pagina, la durata è di sei mesi. In **Le mie pagine** trovi l’avviso e puoi rinnovare. Una pagina scaduta è offline, ma puoi rinnovarla allo stesso indirizzo.
 - Eliminare una pagina cancella definitivamente la pubblicazione e la sua cronologia. Cancella anche l’HTML originale e le versioni ancora collegati alla pagina nel Drive del Bot.
+
+## MCP · OAuth
+
+In **App collegate**, verifica l’ultimo utilizzo di ogni client OAuth di `/mcp`. Scegli **Revoca l'accesso** e conferma. Verranno chiuse tutte le sessioni di questo client MCP.
+
+## Verificare il risultato di una modifica
+
+Nelle tue pagine imposta un obiettivo per una pagina pubblicata e scegli pagine simili che resteranno invariate. Torna dopo 14 e 28 giorni. Inserisci i valori di periodi uguali prima e dopo. Se la versione cambia o mancano dati, evita conclusioni. Salva la decisione. Un miglioramento non dimostra la causa. L’avviso privato nella posta in arrivo apre le tue pagine e attende durante la modalità concentrazione.

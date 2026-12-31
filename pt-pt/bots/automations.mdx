@@ -17,7 +17,7 @@ As **Automações** (**gatilhos**) permitem que um Bot execute rotinas agendadas
 ## Filtros, ritmo e segurança
 
 - **Gatilhos criados por Bots começam DESLIGADOS (rascunho):** um Bot pode preparar um rascunho, mas **nunca o pode ativar sozinho** — um humano tem sempre de rever e ligar.
-- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro.
+- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro. Se parares uma execução, não conta como falha.
 - **Servidor desligado à hora marcada:** a automação é executada uma vez, assim que o servidor volta, e depois retoma o horário normal. Um relatório das 8h pode chegar às 15h, por exemplo. Se falhou vários horários, ou se o seguinte chegar antes de a execução atrasada começar, só a mais recente é executada. Se a execução atrasada já estiver em curso, a seguinte é executada depois dela.
 - **Controlo de ritmo:** quando chegam muitos eventos ao mesmo tempo, o Mexerica agrupa rajadas até **20 entregas** no intervalo mínimo configurado e retém temporariamente o excesso.
 - **Filtros, validade e deduplicação:** na configuração do gatilho, pode filtrar eventos por remetente ou conteúdo, ignorar duplicados, definir data de expiração e escolher que credenciais o Bot pode usar ao correr.
@@ -37,6 +37,14 @@ No Mexerica Desktop, liga **Um trabalho por item** quando uma automação percor
 <Note>
   É o Bot que escolhe o identificador de cada item, por isso um identificador que muda entre execuções pode repetir um item. A opção não está disponível para automações que só publicam num canal.
 </Note>
+
+### Um orçamento por pedido
+
+No computador, edita a automação e ativa **Exigir um orçamento por pedido** em **Um trabalho por item**. O proprietário pode ativar a opção, desativada por predefinição, quando o destino é o Bot do projeto ou um dos seus trabalhos e o projeto permite guardar entregáveis internos.
+
+A lista apresenta separadamente o estado do trabalho e do orçamento. **Entregue** significa que essa tentativa guardou um orçamento interno para o pedido. Seleciona **Abrir orçamento** para leres a revisão associada. Se vires **Por entregar** ou **Sem confirmação**, seleciona **Verificar trabalho** quando disponível. O relato do Bot, por si só, não confirma a entrega.
+
+Cada tentativa pode criar um orçamento. Cabe-te decidir se aprovas, exportas ou envias o documento. Para repetires o trabalho, seleciona **Tratar de novo**.
 
 ## Próximos 7 dias
 
@@ -78,6 +86,8 @@ Uma automação pode começar quando chega a um lugar ou sai dele, mesmo com a a
 
 ## Calendário de automações
 
+Na vista **Mês** do computador, se ainda houver quatro ou mais execuções da mesma automatização num dia, ficam numa só linha. Clica nela para veres cada horário. As falhas e os outros compromissos ficam separados.
+
 Na aplicação para computador, selecione **Automações** no fundo da barra lateral da equipa. O calendário abre na área principal sem alterar a barra lateral. A barra lateral da equipa continua disponível mesmo recolhida. **Automações** fica selecionado.
 
 O ícone de calendário na barra lateral abre o **Calendário de automações**, nas vistas **Mês**, **Semana** e **Dia**. Junta:
@@ -118,6 +128,10 @@ No Desktop, o calendário abre em **Semana**. O botão de filtro abre o painel l
 
 ## Editar uma automação
 
+No computador, abra uma automatização recorrente sua e escolha **Duplicar**, se disponível. Selecione uma conversa privada, reveja o texto, a hora e o fuso horário e guarde a cópia desativada. Confirme as contas do novo destino antes de ativar. As aprovações e o histórico ficam no original. Algumas regras especiais impedem a duplicação.
+
+O piloto de leitura privada começa desligado. No computador, edita uma rotina com horário. Escolhe em separado a categoria das Notas, a lista das tuas tarefas ou os campos de Pessoas. Confere o que a IA do Agente vai receber antes de autorizares. A leitura pode consumir saldo. O resultado fica em privado no histórico da rotina. Neste modo, a rotina não envia mensagens nem altera os teus dados. Podes retirar o acesso quando quiseres. Se mudares as instruções ou o destino, revê a autorização. Nas Notas, isto inclui o texto integral das notas selecionadas. Ao retirares a última permissão, a rotina fica em espera. Confirma em separado o regresso ao modo normal.
+
 **Onde funciona:** Área de trabalho. Só o dono da automação a pode editar.
 
 1. Abra a automação no painel lateral da conversa, em **Editar Bot → Automações** ou nos detalhes do calendário.
@@ -130,6 +144,8 @@ Guardar não liga nem desliga a automação, e as execuções anteriores mantêm
 O **Limite de tempo por execução** é opcional, de **30 segundos a 30 minutos**. O relógio começa quando o Bot aceita a execução, não enquanto espera na fila. Quando o tempo acaba, o Bot para e a execução conta como falha. O que já fez não é desfeito.
 
 No computador, insira um campo e veja o exemplo para conferir as instruções sem guardar nem executar a automatização. Para novos emails do Gmail, compare uma mensagem com várias em conjunto. Cada mensagem tem o seu código. Os dados em falta aparecem sublinhados.
+
+No computador, confirme a próxima execução depois de alterar o horário, o fuso ou a validade. Se coincidir com o vencimento ou for posterior, a aplicação mostra as duas horas no seu fuso. Escolha **Ajustar horário** ou **Ajustar validade** para ir ao campo correspondente.
 
 ## Criar uma automação por webhook ou por evento de conta
 
@@ -158,7 +174,8 @@ A automação olha primeiro para os seus próprios dados e só acorda o Bot se a
 
 - **Primeira verificação:** só regista o ponto de partida. Não acorda o Bot.
 - **Onde se aplica:** só numa conversa que mais ninguém possa ler, nem sequer um canal externo.
-- **Se o Bot estiver ocupado:** essa vez é saltada, e a mudança seguinte acorda o Bot.
+- Se houver demasiadas verificações em curso, a automação salta a leitura e mantém o valor anterior. Se a conversa estiver ocupada depois de a automação guardar a alteração, a automação ignora essa execução e não volta a tentar. Se retirar a autorização, o Bot não é ativado.
+- Só o proprietário da automação vê o motivo em **Editar** ou nos detalhes da **Agenda**: a conversa estava ocupada, a verificação perdeu a validade ou a autorização foi retirada.
 - **Se a leitura falhar:** o Bot não acorda. Depois de **3 falhas seguidas**, a automação fica em pausa e recebe um aviso.
 - **Para a parar:** desmarque a permissão e guarde. Nesse estado, o Bot também não acorda. Para o voltar a acordar sempre, escolha **Nenhuma**.
 - **Quem pode alterar:** só você. Um Bot nunca pode.
@@ -174,6 +191,10 @@ A automação olha primeiro para os seus próprios dados e só acorda o Bot se a
 - **Webhook e evento de conta:** usam um evento de teste, por isso o Bot pode não encontrar nada para fazer.
 - **Se o Bot estiver ocupado:** a execução espera que ele termine.
 - **Quem pode usar:** só o dono da automação. Um Bot nunca usa este botão.
+
+Se a rotina não arrancar, consulte o calendário após 15 minutos para ver a hora em falta. Alterar o nome ou as instruções mantém o aviso. Alterar o horário ou o fuso horário, ou reativar a rotina, inicia uma nova contagem.
+
+Se uma automatização falhar por a ferramenta não estar disponível no computador ligado, o primeiro aviso indica a hora e o motivo. Verifique a ferramenta antes de voltar a executar a automatização.
 
 ## Avisar só quando houver novidades
 
@@ -247,3 +268,12 @@ Depois da execução, uma Box gratuita entra em pausa após 30 minutos sem uso. 
 - [Fluxos de trabalho](/pt-pt/bots/workflows): etapas com aprovação de uma pessoa e como reparar uma automação parada.
 - [Loops](/pt-pt/bots/loops): o Bot volta a verificar algo sozinho.
 - [Verificações únicas](/pt-pt/bots/one-time-checks): ver um endereço web uma vez, sem IA.
+
+
+No Desktop, edite a sua automação agendada e escolha o saldo a reservar e o tempo máximo de espera para uma consulta flexível. A opção começa desligada. Durante a espera, o editor mostra a previsão de renovação. Para cancelar, desligue a opção e guarde. Editar ou desativar a agenda também cancela a espera. Executar agora mantém o horário normal. O piloto precisa de uma leitura atual da mesma conta. Se a renovação for desconhecida ou posterior ao prazo, aplica-se a agenda normal. Antes de retomar, o acesso, a conta e as definições são verificados novamente.
+
+
+No piloto opcional do Desktop, a oferta da agenda semanal aparece após pedidos iguais respondidos em dias locais diferentes dentro de uma semana. Dispensar oculta a oferta para o mesmo Agente, conta e equipa neste dispositivo durante 14 dias. Continua a poder criar uma automação por iniciativa própria.
+
+
+O piloto abrange Agentes locais que perguntam antes de agir e não têm permissões de ação automática. A renovação tem de ocorrer antes do prazo e da próxima execução agendada. Durante a espera, o servidor tenta novamente até ao prazo se a leitura estiver indisponível ou o saldo continuar baixo. Alterações na conta ou nas definições cancelam a espera. O editor mostra o resultado de falha ou cancelamento junto à hora original.
