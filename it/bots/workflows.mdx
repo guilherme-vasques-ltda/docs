@@ -1,22 +1,22 @@
 ---
 title: "Flussi di lavoro"
 sidebarTitle: "Flussi di lavoro"
-description: "Imposta una breve sequenza di passaggi in un progetto: un Bot lavora, una persona approva e il risultato viene pubblicato nella conversazione."
+description: "Imposta una breve sequenza di passaggi in un progetto: un Agente lavora, una persona approva e il risultato viene pubblicato nella conversazione."
 ---
 
-Un **Flusso di lavoro** è una breve sequenza di passaggi dentro un progetto. Il lavoro lo fa un Bot e una persona approva quando serve. Usalo quando lo stesso processo si ripete, per esempio correggere un problema, chiedere l'approvazione e annunciare che è fatto.
+Un **Flusso di lavoro** è una breve sequenza di passaggi dentro un progetto. Il lavoro lo fa un Agente e una persona approva quando serve. Usalo quando lo stesso processo si ripete, per esempio correggere un problema, chiedere l'approvazione e annunciare che è fatto.
 
 **Dove funziona:** Desktop (Mac, Windows e Linux), con un server aggiornato. È attivo per impostazione predefinita, ma l'amministratore del server può disattivarlo. iPhone e Android non hanno la pagina dei flussi.
 
 ## Creare un flusso di lavoro
 
-Prima apri almeno una conversazione con un tuo Bot in quel progetto. Il flusso usa quella conversazione.
+Prima apri almeno una conversazione con un tuo Agente in quel progetto. Il flusso usa quella conversazione.
 
 1. Apri il progetto e fai clic su **Flussi di lavoro**. Il pulsante compare solo quando il server offre la funzione.
 2. Fai clic su **Nuovo flusso di lavoro**.
 3. Scegli un **Modello**. I passaggi compaiono subito sotto.
 4. Controlla il **Nome del flusso di lavoro**.
-5. In **Conversazione Bot**, scegli il Bot che farà il lavoro.
+5. In **Conversazione dell’Agente**, scegli l'Agente che farà il lavoro.
 6. In **Massimo di esecuzioni contemporanee (da 1 a 10)**, scegli il limite. Il valore predefinito è 2.
 7. Fai clic su **Crea flusso di lavoro**.
 
@@ -24,28 +24,30 @@ Ogni flusso parte da un modello. Per ora non puoi costruire passaggi tuoi né mo
 
 ## I modelli
 
-- **Valuta, correggi e approva una PR:** il Bot legge la issue o la pull request, fa la correzione, aspetta che una persona approvi e pubblica il risultato nella conversazione.
-- **Valuta un incidente:** il Bot legge l'incidente, aspetta l'approvazione e pubblica un aggiornamento nella conversazione.
-- **Rivedi e pubblica:** il Bot rivede le modifiche, aspetta l'approvazione e scrive che sono pronte per la pubblicazione. Il flusso non pubblica niente da solo.
-- **Automazione ferma:** il Bot scopre perché una tua automazione si è fermata. Vedi [Riparare un'automazione ferma](#riparare-un’automazione-ferma).
+- **Valuta, correggi e approva una PR:** l'Agente legge la issue o la pull request, fa la correzione, aspetta che una persona approvi e pubblica il risultato nella conversazione.
+- **Valuta un incidente:** l'Agente legge l'incidente, aspetta l'approvazione e pubblica un aggiornamento nella conversazione.
+- **Rivedi e pubblica:** l'Agente rivede le modifiche, aspetta l'approvazione e scrive che sono pronte per la pubblicazione. Il flusso non pubblica niente da solo.
+- **Automazione ferma:** l'Agente scopre perché una tua automazione si è fermata. Vedi [Riparare un'automazione ferma](#riparare-un’automazione-ferma).
 
 ## Avviare e seguire un'esecuzione
 
 Nei flussi del progetto, Power può segnalare l’attesa di un posto nel flusso o nel team. Se il motivo è incerto, l’esecuzione appare in coda. L’avviso scompare alla ripresa.
 
-1. Sulla scheda del flusso, controlla che sia **Su**.
+1. Sulla scheda del flusso, controlla che sia **Acceso**.
 2. Fai clic su **Avvia esecuzione**.
-3. Segui i passaggi lì. **Ultimo output** mostra l'ultima cosa che il Bot ha comunicato.
+3. Segui i passaggi lì. **Ultimo output** mostra l'ultima cosa che l'Agente ha comunicato.
 
-Puoi anche chiedere al Bot di avviare il flusso. Può farlo solo dalla conversazione del flusso e solo se il flusso è attivo.
+Puoi anche chiedere all'Agente di avviare il flusso. Può farlo solo dalla conversazione del flusso e solo se il flusso è attivo.
 
-- **Pausa** e **Riprendi:** riprendendo si ricomincia il passaggio corrente. Il Bot viene richiamato e ciò che dice sulla chiamata precedente non conta.
-- **Annulla:** i passaggi successivi non partono. Un Bot già al lavoro può comunque finire il suo passaggio. Per fermare il Bot, usa **Fermare** nella sua conversazione.
+- **Pausa** e **Riprendi:** riprendendo si ricomincia il passaggio corrente. L'Agente viene richiamato e ciò che dice sulla chiamata precedente non conta.
+- **Annulla:** i passaggi successivi non partono. Un Agente già al lavoro può comunque finire il suo passaggio. Per fermare l'Agente, usa **Ferma** nella sua conversazione.
 - **Rimuovere il flusso:** apri il menu della scheda e scegli **Rimuovi**. Non si può annullare. Se ha esecuzioni aperte, prima finiscile o annullale.
 
 Dopo l'annullamento, il passaggio in cui si trovava l'esecuzione mostra cosa è successo: **Non è iniziato**, **Può ancora finire**, **Terminato dopo l’annullamento** o **Nessuna risposta**.
 
-Il **tempo totale** include la coda e l’attesa delle decisioni. Apri il risultato di un passaggio completato dal Bot per leggere il riepilogo disponibile e l’orario. Il risultato può essere nascosto, vuoto o non registrato. Se mancano i passaggi originali, riprova prima di approvare.
+Il **tempo totale** include la coda e l’attesa delle decisioni. Apri il risultato di un passaggio completato dall'Agente per leggere il riepilogo disponibile e l’orario. Il risultato può essere nascosto, vuoto o non registrato. Se mancano i passaggi originali, riprova prima di approvare.
+
+Prima di approvare, controlla da quale passaggio viene il risultato. Se il passaggio è stato saltato o manca il riepilogo, i controlli precedenti non valgono. Se non puoi verificarne l’origine, chiedi una nuova prova.
 
 ### Quando l’elenco si carica solo in parte
 
@@ -58,30 +60,34 @@ Se l’app non riesce a mostrare nessuno dei flussi restituiti, **Nuovo flusso d
 Quando un'esecuzione arriva a un'approvazione, mostra **In attesa della tua approvazione** e aspetta. Mentre aspetta non costa nulla.
 
 - **Approva:** parte il passaggio successivo.
-- **Chiedi modifiche:** rifiuta il passaggio e chiude l'esecuzione come **Fallito**. Il Bot non ricomincia da solo. Digli cosa cambiare nella conversazione e avvia un'altra esecuzione.
+- **Chiedi modifiche:** rifiuta il passaggio e chiude l'esecuzione come **Fallito**. L'Agente non ricomincia da solo. Digli cosa cambiare nella conversazione e avvia un'altra esecuzione.
 
 L'approvazione compare anche nella tua **Posta in arrivo**, sotto **Ha bisogno di un'occhiata**, con **Approva** e **Apri flusso di lavoro**. **Ignora** toglie solo l'avviso da questo dispositivo.
 
+Se la posta in arrivo indica che il risultato è stato trattenuto, apri il flusso e chiedi una nuova prova prima di approvare.
+
 ## Quando un passaggio fallisce
 
-Quando un Bot non riesce a finire un passaggio, l'esecuzione mostra **Un passaggio non è riuscito** e aspetta una persona. Ciò che è già fatto resta. Mostra il motivo e cosa ha detto il Bot, e tu scegli come proseguire:
+Se il tempo scade dopo l’invio all’Agente, l’esecuzione si ferma. Prima di riprovare verifica se l’azione è già avvenuta. Esaurito il budget, nessun Agente avvia un altro passaggio.
 
-- **Riprova:** lo stesso Bot ricomincia il passaggio. Puoi scrivere un'indicazione di massimo **500 caratteri**, per esempio di fare solo la prima parte. Il campo compare solo se puoi scrivere a quel Bot. Se il passaggio invia o pubblica qualcosa, controlla prima che non sia già uscito.
-- **Passa a un altro Bot:** un altro tuo Bot fa solo questo passaggio.
+Quando un Agente non riesce a finire un passaggio, l'esecuzione mostra **Un passaggio non è riuscito** e aspetta una persona. Ciò che è già fatto resta. Mostra il motivo e cosa ha detto l'Agente, e tu scegli come proseguire:
+
+- **Riprova:** lo stesso Agente ricomincia il passaggio. Puoi scrivere un'indicazione di massimo **500 caratteri**, per esempio di fare solo la prima parte. Il campo compare solo se puoi scrivere a quell'Agente. Se il passaggio invia o pubblica qualcosa, controlla prima che non sia già uscito.
+- **Passa a un altro Agente:** un altro tuo Agente fa solo questo passaggio.
 - **Ho controllato, continua:** il passaggio conta come fatto e parte il successivo.
 - **Salta questo passaggio:** al passaggio successivo viene detto che questo non ha un risultato.
 - **Annulla esecuzione:** termina l'esecuzione.
 
-Questa scelta non la fa mai un Bot. L'esecuzione aspetta che qualcuno risponda.
+Questa scelta non la fa mai un Agente. L'esecuzione aspetta che qualcuno risponda.
 
-### Passare a un altro Bot
+### Passare a un altro Agente
 
-- **Quale Bot:** solo una tua conversazione con un Bot, nello stesso progetto. I passaggi successivi tornano al Bot del flusso.
-- **Cosa riceve:** le istruzioni del passaggio, che vedi prima di confermare, ciò con cui è partita l'esecuzione, l'ultimo risultato e la tua indicazione. Non legge l'altra conversazione.
+- **Quale Agente:** solo una tua conversazione con un Agente, nello stesso progetto. I passaggi successivi tornano all'Agente del flusso.
+- **Prima di confermare**, controlla le istruzioni. Se disponibile, l’anteprima mostra quanto della richiesta originale e del risultato precedente verrà inviato. Aggiungi i vincoli mancanti nelle indicazioni, inviate per intero. L’Agente non legge l’altra conversazione.
 - **Errore precedente:** l’Agente può ricevere un breve estratto del resoconto precedente se chiunque possa leggere la sua conversazione può ancora leggere quella originale. Se l’accesso o la destinazione cambia prima dell’inizio, l’estratto viene omesso.
-- **Chi lo legge:** tutti quelli che vedono il progetto leggono ciò che il Bot comunica. Solo tu vedi quale conversazione ha il passaggio.
-- **Se il flusso l'ha scritto un altro:** il tuo Bot non può usare il tuo Chrome in questo passaggio.
-- **Se perdi l'accesso al progetto:** il tuo Bot non viene chiamato, il passaggio fallisce e qualcun altro sceglie come proseguire.
+- **Chi lo legge:** tutti quelli che vedono il progetto leggono ciò che l'Agente comunica. Solo tu vedi quale conversazione ha il passaggio.
+- **Se il flusso l'ha scritto un altro:** il tuo Agente non può usare il tuo Chrome in questo passaggio.
+- **Se perdi l'accesso al progetto:** il tuo Agente non viene chiamato, il passaggio fallisce e qualcun altro sceglie come proseguire.
 
 ## Riparare un'automazione ferma
 
@@ -89,7 +95,7 @@ Un'automazione si disattiva dopo 5 errori di fila. Il modello **Automazione ferm
 
 1. Crea il flusso con il modello **Automazione ferma**, in una conversazione che solo tu puoi leggere.
 2. Fai clic su **Avvia esecuzione** e scegli l'automazione.
-3. Il Bot legge le impostazioni e le ultime esecuzioni e indica la causa probabile. Non cambia niente.
+3. L'Agente legge le impostazioni e le ultime esecuzioni e indica la causa probabile. Non cambia niente.
 4. L'esecuzione ti aspetta e mostra com'è l'automazione ora e come sarà.
 5. Scegli **Accendi** o **Lascia spenta**.
 
@@ -106,16 +112,18 @@ Un'automazione si disattiva dopo 5 errori di fila. Il modello **Automazione ferm
 - **Creare, attivare, disattivare o rimuovere:** chiunque possa modificare il progetto.
 - **Avviare, mettere in pausa, riprendere, approvare, annullare o scegliere dopo un errore:** chiunque veda il progetto, tranne chi ha solo accesso in lettura.
 
-Un flusso chiama il Bot della persona che l'ha creato. Se quella persona perde l'accesso al progetto, o toglie la conversazione del Bot dal progetto, un'esecuzione aperta si ferma al successivo passaggio del Bot e qualcun altro può passarlo a un proprio Bot. Una nuova esecuzione non parte: crea un altro flusso. Eliminando il progetto si annullano le esecuzioni aperte.
+Un flusso chiama l'Agente della persona che l'ha creato. Se quella persona perde l'accesso al progetto, o toglie la conversazione dell'Agente dal progetto, un'esecuzione aperta si ferma al successivo passaggio dell'Agente e qualcun altro può passarlo a un proprio Agente. Una nuova esecuzione non parte: crea un altro flusso. Eliminando il progetto si annullano le esecuzioni aperte.
 
 ## Limiti
 
 - Fino a **10 esecuzioni contemporanee** per team.
 - Fino a **20 esecuzioni aperte** per flusso, contando quelle che ti aspettano.
 - Le esecuzioni terminate restano nell'elenco per **7 giorni**.
-- **Dopo la lettura di un plugin:** se hai chiesto al Bot, nella stessa conversazione, di leggere dati tramite Mexerica Plugins e da allora non gli hai più scritto, i passaggi successivi possono solo leggere e l'esecuzione non mostra il riepilogo. Così i tuoi dati sono protetti, perché altre persone del progetto leggono l'esecuzione. Scrivi al Bot per tornare alla normalità.
+- **Dopo la lettura di un plugin:** se hai chiesto all'Agente, nella stessa conversazione, di leggere dati tramite Mexerica Plugins e da allora non gli hai più scritto, i passaggi successivi possono solo leggere e l'esecuzione non mostra il riepilogo. Così i tuoi dati sono protetti, perché altre persone del progetto leggono l'esecuzione. Scrivi all'Agente per tornare alla normalità.
 
 
 Su Desktop, cerca nei Workflows del progetto prima di crearne un altro. Scegli Nuova bozza per ordinare i passaggi dell’Agente e di approvazione, poi controlla e salva. La bozza nasce disattivata. Attivala prima di avviare un’esecuzione. Nella conversazione privata del progetto puoi chiedere all’Agente di salvare una bozza autorizzata. Solo chi l’ha creata può modificarla. Se un’altra finestra ha già salvato, riapri l’editor. Le esecuzioni esistenti mantengono i passaggi. La duplicazione non copia le connessioni.
 
 Se la versione è cambiata, ricontrolla i passaggi prima di avviare il flusso dal computer o dalla conversazione. Confronta le istruzioni precedenti con quelle nuove.
+
+Quando rivedi la bozza, segna i passaggi che possono cambiare il risultato. Se manca un’approvazione dopo l’ultima modifica segnata, cambia l’ordine o aggiungi un’approvazione. I segni spariscono quando chiudi l’editor. Puoi comunque salvare.

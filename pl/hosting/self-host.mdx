@@ -25,8 +25,8 @@ Repozytorium zawiera dwie uzupełniające się warstwy:
 | `backup/README.md` | Szyfrowana procedura kopii zapasowych do bucketu kompatybilnego z S3 i test odtwarzania. |
 | `conferir-arquivos.sh` | Przed startem backendu sprawdza, czy miejsce docelowe i klucz każdego magazynu do siebie pasują. |
 | `stun.compose.yml` i `stun.md` | Opcjonalny serwer STUN dla ekranu na żywo przez WebRTC. |
-| `whatsapp.compose.yml` | Opcjonalny mostek dla WhatsApp dla Bota. |
-| `whatsapp-turns.compose.yml` | Odpowiedzi Botów na wiadomości z WhatsApp. |
+| `whatsapp.compose.yml` | Opcjonalny mostek dla WhatsApp dla Agenta. |
+| `whatsapp-turns.compose.yml` | Odpowiedzi Agentów na wiadomości z WhatsApp. |
 | `README.md` | Przegląd przepisu i lista kontrolna przed udostępnieniem serwera. |
 
 Zmienne środowiskowe są w `deploy/mexerica/env.exemplo`. Strona [Zmienne środowiskowe](/en/hosting/environment-variables) wyjaśnia, co włącza każda z nich, jaka jest jej wartość domyślna i czego potrzebuje.
@@ -51,16 +51,16 @@ Po aktualizacji te funkcje są włączone dla wszystkich. Aby wyłączyć jedną
 | Funkcja | Zmienna |
 | :--- | :--- |
 | Katalog wtyczek, tylko do podglądu | `MEXERICA_PLUGIN_CATALOG` |
-| Zapis wywołań własnych narzędzi Mexerica przez Boty, w dzienniku audytu (wymaga Redis) | `MEXERICA_MCP_CALL_AUDIT` |
-| Automatyzacja, która sprawdza Twoje dane przed wybudzeniem Bota | `MEXERICA_SCHEDULED_READS_GATES` |
+| Zapis wywołań własnych narzędzi Mexerica przez Agentów, w dzienniku audytu (wymaga Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automatyzacja, która sprawdza Twoje dane przed wybudzeniem Agenta | `MEXERICA_SCHEDULED_READS_GATES` |
 | Incognito | `MEXERICA_PRIVATE_ROOMS` |
-| Wiadomość czeka w kolejce, gdy Bot jest zajęty | `MEXERICA_QUEUE_FIRST` |
+| Wiadomość czeka w kolejce, gdy Agent jest zajęty | `MEXERICA_QUEUE_FIRST` |
 | Zmiana kolejności w kolejce | `MEXERICA_QUEUE_REORDER` |
 | Reakcje | `MEXERICA_REACTIONS` |
 | Pakiety Skills | `MEXERICA_SKILL_PACKS` |
-| Bot proponuje w rozmowie zmiany własnych ustawień, a Ty decydujesz | `MEXERICA_CHAT_SETTINGS` |
+| Agent proponuje w rozmowie zmiany własnych ustawień, a Ty decydujesz | `MEXERICA_CHAT_SETTINGS` |
 | Własna nazwa każdego połączenia | `MEXERICA_CONNECTION_NAMES` |
-| Aplikacje na urządzeniu, każda zamknięta dla wszystkich Botów, dopóki jej nie dopuścisz | `MEXERICA_DEVICE_APPS` |
+| Aplikacje na urządzeniu, każda zamknięta dla wszystkich Agentów, dopóki jej nie dopuścisz | `MEXERICA_DEVICE_APPS` |
 
 Aby uruchomić serwer w klastrze Kubernetes lub na Railway, zobacz [Kubernetes z Helm](/en/hosting/kubernetes) i [Railway](/en/hosting/railway).
 
@@ -69,8 +69,8 @@ Aby uruchomić serwer w klastrze Kubernetes lub na Railway, zobacz [Kubernetes z
 - **IP klienta:** przed odtworzeniem backendu ustaw w `.env` `CLIENT_IP_SOURCE=cloudflare`. Limity żądań będą wtedy używać adresu odwiedzającego podanego przez Cloudflare zamiast adresu tunelu. W tym trybie backend ma być dostępny tylko przez tunel i nigdy nie publikuj bezpośrednio jego portu.
 - **Serwery zainstalowane przed zmianą nazwy:** projekt Compose zmienił nazwę z `nuphos-local` na `mexerica-local`. Wolumeny zachowują stare fizyczne nazwy (`nuphos-local_*`), więc dane się nie przenoszą. Na serwerze, który już działał, dodaj do `.env` `COMPOSE_PROJECT_NAME=nuphos-local`, aby `docker compose` znalazł działające kontenery i sieci. Bez tego odtworzony backend trafi do nowej sieci bez dostępu do bazy, Redisa i tunelu.
 - **Nazwy bucketów:** gdy ustawione jest `ARQUIVOS_S3_ENDPOINT`, transfery i skills trafiają do Cloudflare R2, do domyślnych bucketów `nuphos-file-transfers` i `nuphos-skills`. Przejdź na `mexerica-file-transfers` i `mexerica-skills` (w `ARQUIVOS_TRANSFERENCIAS_BUCKET` i `ARQUIVOS_SKILLS_BUCKET`) dopiero po skopiowaniu obiektów, jak opisuje `arquivos-r2.md`. Każdy transfer zapisuje nazwę swojego bucketu w bazie, więc zmiana nazwy bez kopiowania oznacza utratę plików. Dziennik audytu zostaje w RustFS, w buckecie `nuphos-journal`.
-- **Hasło konta będącego właścicielem silnika:** silnik loguje się kontem osoby, która utworzyła token dołączania. Jeśli ta osoba zmieni hasło, sesja silnika się kończy. Utwórz nowy token, podmień wartość w `.env` i odtwórz usługę `runtime`. Dołączy jako nowy komputer: przenieś na niego Boty, zanim usuniesz stary.
-- **Tymczasowe transfery:** bucket transferów przechowuje każdy plik tylko przelotnie. Gdy komputer bota potwierdzi pobranie pliku, backend usuwa obiekt. Dodaj do bucketu regułę cyklu życia usuwającą obiekty starsze niż 1 dzień, jako zabezpieczenie dla plików nigdy niepotwierdzonych.
+- **Hasło konta będącego właścicielem silnika:** silnik loguje się kontem osoby, która utworzyła token dołączania. Jeśli ta osoba zmieni hasło, sesja silnika się kończy. Utwórz nowy token, podmień wartość w `.env` i odtwórz usługę `runtime`. Dołączy jako nowy komputer: przenieś na niego Agentów, zanim usuniesz stary.
+- **Tymczasowe transfery:** bucket transferów przechowuje każdy plik tylko przelotnie. Gdy komputer Agenta potwierdzi pobranie pliku, backend usuwa obiekt. Dodaj do bucketu regułę cyklu życia usuwającą obiekty starsze niż 1 dzień, jako zabezpieczenie dla plików nigdy niepotwierdzonych.
 
 ## Włączanie funkcji opcjonalnych
 
@@ -78,7 +78,7 @@ Zmieniaj w `.env` po jednej funkcji, zastosuj zmianę tym samym zestawem plików
 
 ### Pliki, Drive i dokumenty Vaultu
 
-Backend nie działa jako root. Zanim włączysz pliki Botów lub wpisywane wpisy Vaultu, przekaż raz foldery jego użytkownikowi:
+Backend nie działa jako root. Zanim włączysz pliki Agentów lub wpisywane wpisy Vaultu, przekaż raz foldery jego użytkownikowi:
 
 ```sh
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage

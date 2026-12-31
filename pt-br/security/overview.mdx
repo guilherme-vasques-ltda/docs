@@ -4,7 +4,7 @@ sidebarTitle: "Segurança e permissões"
 description: "Autenticação, 2FA e Passkeys, papéis da equipe, aprovações, Cofre, Incógnito E2E, notas seladas e privacidade."
 ---
 
-O Mexerica organiza a segurança em camadas claras para que você mantenha controle sobre credenciais, acessos e ações externas dos seus Bots.
+O Mexerica organiza a segurança em camadas claras para que você mantenha controle sobre credenciais, acessos e ações externas dos seus Agentes.
 
 ## Autenticação, 2FA e Passkeys
 
@@ -18,20 +18,20 @@ O Mexerica organiza a segurança em camadas claras para que você mantenha contr
 
 ## Papéis, aprovações e gatilhos seguros
 
-- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Bots, trabalhos, projetos, skills, memórias e gatilhos) e **Leitor** (conversa com Bots e faz consultas somente leitura). Veja [o que cada função pode fazer](/pt-br/areas/team#o-que-cada-função-pode-fazer).
-- **Permissões por Bot:** todo Bot novo nasce **sem conexões externas**; você libera cada conector em **Nada**, **Personalizado** ou **Tudo**.
-- **Aprovar automaticamente ou perguntar antes:** você escolhe se os Bots agem sozinhos ou esperam o seu OK. Comandos perigosos, como apagar um disco ou excluir um banco de dados, sempre perguntam. Trabalhos delegados pelo Berga nunca herdam Acesso total. Veja [Aprovação das ações](/pt-br/security/action-approval).
-- **Gatilhos criados por Bots:** nascem sempre **desligados (rascunho)** — um Bot nunca ativa uma automação sozinho.
+- **Papéis na equipe:** **Administrador** (membros, conectores, webhooks, MCPs e motores), **Editor** (Agentes, trabalhos, projetos, skills, memórias e gatilhos) e **Leitor** (conversa com Agentes e faz consultas somente leitura). Veja [o que cada função pode fazer](/pt-br/areas/team#o-que-cada-função-pode-fazer).
+- **Permissões por Agente:** todo Agente novo nasce **sem conexões externas**; você libera cada conector em **Nada**, **Personalizado** ou **Tudo**.
+- **Aprovar automaticamente ou perguntar antes:** você escolhe se os Agentes agem sozinhos ou esperam o seu OK. Comandos perigosos, como apagar um disco ou excluir um banco de dados, sempre perguntam. Trabalhos delegados pelo Berga nunca herdam Acesso total. Veja [Aprovação das ações](/pt-br/security/action-approval).
+- **Gatilhos criados por Agentes:** nascem sempre **desligados (rascunho)** — um Agente nunca ativa uma automação sozinho.
 
 ## Criptografia ponta a ponta: Cofre, Incógnito e Notas seladas
 
-- **Cofre:** guarda segredos e chaves cifrados de ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; nas saídas das ferramentas aparece `[vault:NOME]`). Um item nunca pode ficar acessível apenas para Bots ou Boxes — sempre há pelo menos um aparelho pessoal confirmado. Veja [Cofre](/pt-br/areas/vault).
-- **Incógnito:** conversa paralela somente em texto cifrada ponta a ponta entre seu aparelho e o computador do Bot — zero ferramentas, fora do histórico e fora da memória. Veja [Incógnito](/pt-br/bots/incognito).
+- **Cofre:** guarda segredos e chaves cifrados de ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; nas saídas das ferramentas aparece `[vault:NOME]`). Um item nunca pode ficar acessível apenas para Agentes ou Boxes — sempre há pelo menos um aparelho pessoal confirmado. Veja [Cofre](/pt-br/areas/vault).
+- **Incógnito:** conversa paralela somente em texto cifrada ponta a ponta entre seu aparelho e o computador do Agente — zero ferramentas, fora do histórico e fora da memória. Veja [Incógnito](/pt-br/bots/incognito).
 - **Notas privadas de Projeto (“Só eu”):** cifradas ponta a ponta via Cofre (diferente de **Notas** nas Áreas pessoais, que ficam no servidor sem criptografia ponta a ponta).
 
 <Accordion title="Detalhes técnicos de criptografia">
   - **Cofre:** chaves **X25519** por dispositivo (chave privada no chaveiro do sistema operacional), embrulho **HPKE (RFC 9180)** e conteúdo cifrado com **AES-256-GCM** (máximo de **64 KiB** por item; nomes de itens não são cifrados).
-  - **Incógnito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e para o computador do Bot.
+  - **Incógnito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e para o computador do Agente.
   - **Notas privadas de Projeto (“Só eu”):** conteúdo cifrado com **`A256GCM`** usando as chaves do Cofre.
 </Accordion>
 
@@ -39,24 +39,24 @@ O Mexerica organiza a segurança em camadas claras para que você mantenha contr
 
 Cada computador tem três interruptores de acesso permanente. Eles vêm ligados por padrão no seu próprio computador e desligados num computador de equipe:
 
-- **Ver a tela:** o bot pode olhar o que está na tela e ler janelas. Capturas de tela podem levar o que está na tela de volta para o chat.
-- **Abrir e usar apps:** o bot pode clicar e digitar nos apps deste computador. Ele pode agir em seu nome no que estiver aberto.
-- **Usar o terminal:** o bot pode rodar comandos em um terminal neste computador. Um comando pode ler, alterar ou apagar arquivos.
+- **Ver a tela:** o Agente pode olhar o que está na tela e ler janelas. Capturas de tela podem levar o que está na tela de volta para o chat.
+- **Abrir e usar apps:** o Agente pode clicar e digitar nos apps deste computador. Ele pode agir em seu nome no que estiver aberto.
+- **Usar o terminal:** o Agente pode rodar comandos em um terminal neste computador. Um comando pode ler, alterar ou apagar arquivos.
 
-O que estiver ligado, o bot faz sozinho, inclusive enquanto você está fora. O que estiver desligado aparece como um cartão de aprovação na conversa, e nada roda sem a sua resposta. Um "sim" vale só para aquela conversa: uma conversa compartilhada não herda o acesso de outra pessoa. O Mac confere o interruptor de novo a cada ação.
+O que estiver ligado, o Agente faz sozinho, inclusive enquanto você está fora. O que estiver desligado aparece como um cartão de aprovação na conversa, e nada roda sem a sua resposta. Um "sim" vale só para aquela conversa: uma conversa compartilhada não herda o acesso de outra pessoa. O Mac confere o interruptor de novo a cada ação.
 
 Só quem gerencia o computador (o dono e os gestores nomeados) pode mudar esses interruptores:
 
-- **Desktop:** em **Computadores**, abra o menu **⋯** do computador e escolha **Configurações…**. Os interruptores ficam em **O que o bot pode fazer neste computador sem pedir a você**.
+- **Desktop:** em **Computadores**, abra o menu **⋯** do computador e escolha **Configurações…**. Os interruptores ficam em **O que o Agente pode fazer neste computador sem pedir a você**.
 - **iOS e Android:** no perfil, abra **Acesso ao computador**.
 
-No próprio computador, a janela do Desktop mostra também o cartão **Quanta liberdade seus Bots têm aqui**, só para quem pode gerenciar o acesso. Ele não aparece para um Box:
+No próprio computador, a janela do Desktop mostra também o cartão **Quanta liberdade seus Agentes têm aqui**, só para quem pode gerenciar o acesso. Ele não aparece para um Box:
 
-- **Manter os Bots fora dos navegadores:** os Bots não leem nem digitam nos navegadores deste computador. Campos de senha e de cartão ficam fora de alcance de qualquer jeito. Desligado por padrão no seu próprio computador.
-- **Perguntar antes de cada app:** os seus Bots perguntam no chat antes de usar cada app. Convidados, Bots de outras pessoas e tarefas automáticas sempre perguntam. Desligado por padrão no seu próprio computador.
-- **Retomar pelo celular:** depois de uma pausa, você pode retomar os Bots deste computador também pelo celular. Ligado por padrão no seu próprio computador.
+- **Manter os Agentes fora dos navegadores:** os Agentes não leem nem digitam nos navegadores deste computador. Campos de senha e de cartão ficam fora de alcance de qualquer jeito. Desligado por padrão no seu próprio computador.
+- **Perguntar antes de cada app:** os seus Agentes perguntam no chat antes de usar cada app. Convidados, Agentes de outras pessoas e tarefas automáticas sempre perguntam. Desligado por padrão no seu próprio computador.
+- **Retomar pelo celular:** depois de uma pausa, você pode retomar os Agentes deste computador também pelo celular. Ligado por padrão no seu próprio computador.
 
-Enquanto você segura a tela pelo celular, o bot pausa. Parar uma resposta corta na hora o acesso dele ao computador, e desligar um interruptor fecha o que estiver aberto.
+Enquanto você segura a tela pelo celular, o Agente pausa. Parar uma resposta corta na hora o acesso dele ao computador, e desligar um interruptor fecha o que estiver aberto.
 
 ## Privacidade, telemetria e exclusão
 
@@ -100,7 +100,7 @@ Você pode pedir a exclusão no app: abra **Áreas → Ajustes → Excluir conta
 
 ### Registros de execução da IA
 
-Guardamos o registro técnico de cada execução dos Bots (etapas, ferramentas usadas e resultados) por 30 dias, para suporte e correção de falhas. Depois disso ele é apagado. Ele também é apagado quando a equipe ou a conta é excluída.
+Guardamos o registro técnico de cada execução dos Agentes (etapas, ferramentas usadas e resultados) por 30 dias, para suporte e correção de falhas. Depois disso ele é apagado. Ele também é apagado quando a equipe ou a conta é excluída.
 
 ## Licença e relato de vulnerabilidade
 
