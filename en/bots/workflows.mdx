@@ -47,6 +47,8 @@ After you cancel, the step the run was on shows what happened: **Did not start**
 
 **Total time** on a finished run includes time in the queue and time waiting for decisions. Select **View result** on a completed Bot step for the available summary and its timestamp. A result may be withheld, empty or unrecorded. If the original steps are unavailable, retry before approving.
 
+Before approving, check which step produced the result. A skipped step or one without a summary does not inherit the previous step’s checks. Ask for new evidence if you cannot verify the source.
+
 ### When the list loads only partly
 
 If some workflows fail to load, Desktop shows how many are missing above the cards. You can keep using the cards that loaded while you select **Try again**. The notice clears once the whole list loads.
@@ -62,7 +64,11 @@ When a run reaches an approval, it shows **Waiting for your approval** and waits
 
 The approval also appears in your **Inbox**, under **Needs a look**, with **Approve** and **Open workflow**. **Dismiss** only removes the notice from this device.
 
+If the Inbox says the result was withheld, open the workflow and ask for new evidence before approving.
+
 ## When a step fails
+
+If time runs out after the step was sent to the Bot, the run pauses. Check whether the action already happened before retrying. No Bot starts another step once the budget is spent.
 
 When a Bot cannot finish a step, the run shows **A step failed** and waits for a person. What is already done is kept. It shows the reason and what the Bot said, and you choose how to go on:
 
@@ -77,7 +83,7 @@ A Bot never makes this choice. The run waits until someone answers.
 ### Hand to another Bot
 
 - **Which Bot:** only a conversation of yours with a Bot, in the same project. The next steps go back to the Bot of the workflow.
-- **What it gets:** the instructions of the step, which you see before confirming, what the run started with, the last result and your guidance. It does not read the other conversation.
+- **Before confirming**, check the step instructions. If a preview is available, check how much of the original request and previous result will be sent. Add any missing constraint to your guidance, which is sent in full. The Agent cannot read the other conversation.
 - **Who reads it:** everyone who sees the project reads what the Bot reports. Only you see which conversation has the step.
 - **If someone else wrote the workflow:** your Bot cannot use your Chrome in this step.
 - **If you lose access to the project:** your Bot is not called, the step fails, and someone else chooses how to go on.
@@ -118,3 +124,5 @@ A workflow calls the Bot of the person who created it. If that person loses acce
 On Desktop, search the project’s Workflows before creating a new one. Choose New draft to arrange Agent and approval steps, then review and save. The draft starts off. Turn it on before starting a run. In your private project conversation, you can ask the Agent to save an authorized draft. Only the creator can edit it. If another window saved first, reopen the editor. Existing runs keep their steps. Duplicating does not copy connections.
 
 If the version changed, review the steps again before starting from the app or the conversation. Compare the old and new instructions side by side.
+
+When reviewing the draft, mark steps that can change the result. If no approval follows the last marked change, reorder the steps or add an approval. The marks last only until you close the editor. You can still save.
