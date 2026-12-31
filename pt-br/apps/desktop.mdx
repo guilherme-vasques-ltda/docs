@@ -10,9 +10,13 @@ Abra anexos em PDF ao lado da conversa. No quadro do projeto, clique em **Baixar
 
 ## Instalar, sincronizar e atualizar
 
+Se o Desktop usa o proxy HTTP ou HTTPS do sistema para se conectar ao Mexerica, as ferramentas dos Agentes usam o mesmo proxy nas novas sessões. O proxy que você definir no terminal tem prioridade. Para essas ferramentas, use HTTP ou HTTPS em vez de SOCKS.
+
 Baixe o instalador em [mexerica.app/download](https://mexerica.app/download). Para conectar outro computador ou seu celular, basta instalar o app e **entrar com a mesma conta** — equipes, Berga, Agentes e histórico sincronizam automaticamente. Quem prefere pode compilar do código aberto em [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 Em **Configurações → Atualizações** você escolhe **Instalar atualizações automaticamente**, procura uma versão nova e reinicia o app para instalar. No Linux, depois de reiniciar para instalar uma atualização do AppImage, espere até 10 segundos antes de abrir o Mexerica de novo.
+
+A barra lateral mostra quando há uma atualização disponível, baixando ou pronta, e um aviso oferece **Reiniciar agora** ou **Depois**. **Depois** esconde o aviso para aquela versão. Com **Instalar atualizações automaticamente** ligado, que é o padrão, o app reinicia sozinho após 10 minutos sem uso do teclado ou do mouse, e só se nada estiver rodando: nenhum Agente respondendo, terminal aberto, envio de arquivo, gravação, chamada ou texto não enviado. Se não der para confirmar isso, ele não reinicia. No Linux, o pacote `.deb` sempre pede reinício manual.
 
 Para saber a sua versão, abra **Configurações → Ajuda → Sobre a Mexerica**, ou o botão **?** no fim da barra lateral. **Copiar versão** copia só o número da versão. Na mesma tela ficam **Buscar atualizações**, os downloads, a documentação e os links de Termos, privacidade e licenças.
 
@@ -199,6 +203,8 @@ No topo de **Estatísticas**, **Resumo das conversas com os Agentes** diz em uma
 
 ## Notificações no computador
 
+Quando um Agente publica em uma conversa que você acompanha, o Desktop avisa, mesmo em segundo plano. Clique no aviso para abrir a conversa. Para parar de receber esses avisos, clique com o botão direito na conversa e escolha **Deixar de acompanhar conversa**. Mensagens antigas e conversas do Slack não geram esses avisos.
+
 O computador avisa quando um Agente termina, falha ou espera por você, e quando alguém menciona você. Se a janela em uso já mostra aquela conversa, não há aviso.
 
 **Clicar no aviso** abre o ponto exato: a mensagem da menção, o cartão que espera aprovação na **Caixa de entrada** ou a última resposta do trabalho.
@@ -226,6 +232,8 @@ Pause os avisos por um tempo, por exemplo durante uma reunião. Vá em **Configu
 - A pausa acompanha a sua conta: vale para todas as suas equipes, computadores e celulares.
 
 ## GitHub e painéis de operação
+
+`github_unavailable` (503): O GitHub está indisponível no momento. Tente de novo mais tarde.
 
 Além de Kubernetes, Grafana, Linear, GitLab e bancos de dados, o Desktop mostra os pedidos de mudança no código do **GitHub** (pull requests): a lista de arquivos alterados, as diferenças, as verificações automáticas e as ações **Aprovar**, **Solicitar alterações**, **Comentário** e **Mesclar** (com as três formas de juntar do GitHub). Ele usa a conta do GitHub já conectada no seu computador pela linha de comando (`gh auth login`).
 

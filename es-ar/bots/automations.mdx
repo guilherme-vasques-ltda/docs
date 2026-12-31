@@ -17,7 +17,7 @@ Las **Automatizaciones** (**disparadores**) permiten que un Agente corra rutinas
 ## Filtros, ritmo y seguridad
 
 - **Los disparadores creados por Agentes arrancan APAGADOS (borrador):** un Agente puede armar un borrador, pero **nunca puede activarlo solo** — siempre una persona tiene que revisarlo y prenderlo.
-- **Pausa automática por fallas seguidas:** tras **5 fallas consecutivas**, el servidor pausa automáticamente el disparador para frenar bucles de error.
+- **Pausa automática por fallas seguidas:** tras **5 fallas consecutivas**, el servidor pausa automáticamente el disparador para frenar bucles de error. Si frenás una ejecución vos, no cuenta como una falla.
 - **Servidor apagado a la hora programada:** la automatización corre una vez, apenas vuelve el servidor, y después sigue con su horario normal. Por ejemplo, un informe de las 8 puede llegarte a las 15. Si se perdió varios horarios, o si el próximo llega antes de que arranque la ejecución atrasada, corre solo la más reciente. Si la ejecución atrasada ya está en marcha, la próxima corre después.
 - **Control de ritmo:** cuando llegan muchos eventos juntos, Mexerica agrupa ráfagas de hasta **20 entregas** dentro del intervalo mínimo configurado y frena temporalmente el exceso.
 - **Filtros, vencimiento y deduplicación:** en la configuración del disparador podés filtrar eventos por remitente o contenido, saltar duplicados, poner fecha de vencimiento y elegir qué credenciales puede usar el Agente al correr.
@@ -174,7 +174,8 @@ La automatización mira primero tus datos y despierta al Agente solo si algo cam
 
 - **Primera verificación:** solo anota cómo están las cosas. No despierta al Agente.
 - **Dónde se aplica:** solo en una conversación que nadie más puede leer, ni siquiera un canal externo.
-- **Si el Agente está ocupado:** ese horario se saltea, y el próximo cambio despierta al Agente.
+- Si hay demasiadas verificaciones en curso, la automatización saltea la lectura y conserva el valor anterior. Si la conversación está ocupada después de guardar el cambio, la automatización saltea esa ejecución y no la reintenta. Si retirás el permiso, el Agente no se activa.
+- Solo el dueño de la automatización puede ver el motivo al editarla o al abrir los detalles en el calendario: la conversación estaba ocupada o la verificación o el permiso ya no eran válidos.
 - **Si falla la lectura:** el Agente no despierta. Después de **3 fallas seguidas**, la automatización se pausa y recibís un aviso.
 - **Para detenerla:** desmarcá el permiso y guardá. En ese estado el Agente tampoco despierta. Para que vuelva a despertar siempre, elegí **Ninguna**.
 - **Quién puede cambiarla:** solo vos. Un Agente nunca.

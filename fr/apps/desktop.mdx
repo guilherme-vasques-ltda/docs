@@ -10,9 +10,13 @@ Ouvrez les PDF joints à côté de la conversation. Dans le tableau du projet, t
 
 ## Installer, synchroniser et mettre à jour
 
+Si Desktop se connecte à Mexerica via le proxy HTTP ou HTTPS du système, les outils des Agents utilisent ce même proxy dans les nouvelles sessions. Le proxy que vous configurez dans le terminal est prioritaire. Pour ces outils, utilisez HTTP ou HTTPS plutôt que SOCKS.
+
 Téléchargez l’installateur sur [mexerica.app/download](https://mexerica.app/download). Pour connecter un autre ordinateur ou votre téléphone, installez l’application et **connectez-vous avec le même compte** : vos équipes, Berga, vos Agents et l’historique se synchronisent automatiquement. Si vous préférez, compilez depuis les sources dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 Dans **Paramètres → Mises à jour**, vous choisissez **Installer les mises à jour automatiquement**, cherchez une nouvelle version et redémarrez l’application pour l’installer. Sous Linux, après le redémarrage qui installe une mise à jour AppImage, attendez jusqu’à 10 secondes avant de rouvrir Mexerica.
+
+La barre latérale indique quand une mise à jour est disponible, en cours de téléchargement ou prête, et un avis propose de redémarrer tout de suite ou plus tard. Si vous choisissez plus tard, l’avis ne revient pas pour cette version. Avec **Installer les mises à jour automatiquement** activé, ce qui est le réglage par défaut, l’application redémarre seule après 10 minutes sans clavier ni souris, et seulement si rien n’est en cours : aucun Agent qui répond, terminal ouvert, transfert de fichier, enregistrement, appel ou texte non envoyé. Si elle ne peut pas le confirmer, elle ne redémarre pas. Sous Linux, le paquet `.deb` demande toujours un redémarrage manuel.
 
 ## Connecter votre propre serveur
 
@@ -174,6 +178,8 @@ En haut des **Statistiques**, **Résumé des conversations avec les Agents** dit
 
 ## Notifications sur l’ordinateur
 
+Quand un Agent publie dans une discussion que vous suivez, Desktop vous prévient même en arrière-plan. Cliquez sur la notification pour ouvrir la discussion. Pour désactiver ces alertes, faites un clic droit sur la discussion et choisissez **Ne plus suivre la discussion**. Les anciens messages et les discussions Slack ne déclenchent pas ces alertes.
+
 L’ordinateur vous prévient quand un Agent termine, échoue ou vous attend, et quand quelqu’un vous mentionne. Si la fenêtre que vous utilisez affiche déjà cette conversation, il n’y a pas de notification.
 
 **Cliquer sur une notification** ouvre l’endroit exact : le message avec la mention, la carte en attente d’approbation dans la **Boîte de réception** ou la dernière réponse du travail.
@@ -201,6 +207,8 @@ Suspendez les alertes un moment, par exemple pendant une réunion. Allez dans **
 - La pause suit votre compte : elle vaut pour toutes vos équipes, vos ordinateurs et vos téléphones.
 
 ## Panneaux GitHub et exploitation
+
+`github_unavailable` (503): GitHub est temporairement indisponible. Réessayez plus tard.
 
 En plus de Kubernetes, Grafana, Linear, GitLab et des bases de données, Desktop affiche l’arborescence des fichiers modifiés, les diffs, l’état des vérifications et les actions de PR **GitHub** (**Approuver**, **Demander des modifications**, **Commentaire** et **Fusionner** via `merge`, `squash` ou `rebase`) avec votre session locale `gh auth login`.
 

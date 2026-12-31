@@ -19,6 +19,8 @@ bun run check:api      # confere se a especificação commitada está atualizada
 
 ## Servidor MCP
 
+Quando uma ferramenta demora, `POST /mcp` envia um espaço a cada 20 segundos até a resposta em JSON ficar pronta. Leia a resposta inteira antes de interpretar o JSON. Os espaços mantêm a conexão ativa, mas não aumentam o prazo definido pelo seu cliente.
+
 Conecte um cliente MCP em `POST /mcp`. O servidor aceita três tipos de credencial:
 
 - **Uma sessão autenticada ou um token OAuth do MCP.** Requisições sem autenticação recebem um desafio OAuth do MCP.
@@ -45,6 +47,8 @@ Na API REST, os mesmos chamadores não podem aprovar uma chamada de ferramenta, 
 As ferramentas nunca dão acesso que quem chama ainda não tem.
 
 ### Ferramentas
+
+Quando a ferramenta gera um erro conhecido, `tools/call` devolve `isError: true` com `structuredContent.code` e `structuredContent.is_retryable`. Um limite de uso ou uma falha de rede pode passar com o tempo. Se os dados forem inválidos ou o item não existir, confira o pedido. Erros inesperados continuam com o código `-32603` do JSON-RPC. Mesmo que seja possível tentar de novo, confira se a primeira chamada já fez a alteração.
 
 | Ferramenta | O que faz |
 | --- | --- |

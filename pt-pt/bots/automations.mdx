@@ -17,7 +17,7 @@ As **Automações** (**gatilhos**) permitem que um Agente execute rotinas agenda
 ## Filtros, ritmo e segurança
 
 - **Gatilhos criados por Agentes começam DESLIGADOS (rascunho):** um Agente pode preparar um rascunho, mas **nunca o pode ativar sozinho** — um humano tem sempre de rever e ligar.
-- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro.
+- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro. Se parares uma execução, não conta como falha.
 - **Servidor desligado à hora marcada:** a automação é executada uma vez, assim que o servidor volta, e depois retoma o horário normal. Um relatório das 8h pode chegar às 15h, por exemplo. Se falhou vários horários, ou se o seguinte chegar antes de a execução atrasada começar, só a mais recente é executada. Se a execução atrasada já estiver em curso, a seguinte é executada depois dela.
 - **Controlo de ritmo:** quando chegam muitos eventos ao mesmo tempo, o Mexerica agrupa rajadas até **20 entregas** no intervalo mínimo configurado e retém temporariamente o excesso.
 - **Filtros, validade e deduplicação:** na configuração do gatilho, pode filtrar eventos por remetente ou conteúdo, ignorar duplicados, definir data de expiração e escolher que credenciais o Agente pode usar ao correr.
@@ -174,7 +174,8 @@ A automação olha primeiro para os seus próprios dados e só acorda o Agente s
 
 - **Primeira verificação:** só regista o ponto de partida. Não acorda o Agente.
 - **Onde se aplica:** só numa conversa que mais ninguém possa ler, nem sequer um canal externo.
-- **Se o Agente estiver ocupado:** essa vez é saltada, e a mudança seguinte acorda o Agente.
+- Se houver demasiadas verificações em curso, a automação salta a leitura e mantém o valor anterior. Se a conversa estiver ocupada depois de a automação guardar a alteração, a automação ignora essa execução e não volta a tentar. Se retirar a autorização, o Agente não é ativado.
+- Só o proprietário da automação vê o motivo em **Editar** ou nos detalhes da **Agenda**: a conversa estava ocupada, a verificação perdeu a validade ou a autorização foi retirada.
 - **Se a leitura falhar:** o Agente não acorda. Depois de **3 falhas seguidas**, a automação fica em pausa e recebe um aviso.
 - **Para a parar:** desmarque a permissão e guarde. Nesse estado, o Agente também não acorda. Para o voltar a acordar sempre, escolha **Nenhuma**.
 - **Quem pode alterar:** só você. Um Agente nunca pode.

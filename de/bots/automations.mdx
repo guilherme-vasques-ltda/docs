@@ -17,7 +17,7 @@ description: "Plane wiederkehrende Routinen, starte Agenten über Webhooks oder 
 ## Filter, Taktung und Sicherheit
 
 - **Von Agenten erstellte Auslöser starten AUS (Entwurf):** ein Agent darf einen Auslöser entwerfen, ihn aber **niemals selbst einschalten** — ein Mensch muss ihn immer prüfen und aktivieren.
-- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen.
+- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen. Wenn du eine Ausführung selbst stoppst, zählt sie nicht als Fehler.
 - **Server zur geplanten Zeit ausgeschaltet:** die Automatisierung läuft einmal, sobald der Server wieder da ist, und folgt danach wieder ihrem Zeitplan. Ein Bericht für 8:00 Uhr kann also zum Beispiel erst um 15:00 Uhr kommen. Hat sie mehrere Termine verpasst oder kommt der nächste, bevor der verspätete Lauf beginnt, läuft nur der neueste. Ist der verspätete Lauf schon im Gange, startet der nächste danach.
 - **Ratenbegrenzung:** treffen viele Ereignisse gleichzeitig ein, bündelt Mexerica Spitzen von bis zu **20 Zustellungen** innerhalb des konfigurierten Mindestabstands und hält Überschuss vorübergehend zurück.
 - **Filter, Ablauf und Deduplizierung:** in der Einrichtung kannst du Ereignisse nach Absender oder Inhalt filtern, doppelte Zustellungen überspringen, ein Ablaufdatum setzen und festlegen, welche Zugangsdaten der Agent nutzen darf.
@@ -174,7 +174,8 @@ Die Automatisierung schaut zuerst selbst in deine Daten und weckt den Agenten nu
 
 - **Erste Prüfung:** Sie merkt sich nur den aktuellen Stand. Sie weckt den Agenten nicht.
 - **Wo es gilt:** nur in einem Gespräch, das sonst niemand lesen kann, auch kein externer Kanal.
-- **Wenn der Agent beschäftigt ist:** Dieser Termin wird übersprungen, und die nächste Änderung weckt den Agenten.
+- Laufen zu viele Prüfungen gleichzeitig, überspringt die Automatisierung das Lesen und behält den bisherigen Wert. Ist der Chat nach dem Speichern einer Änderung belegt, fällt der Lauf aus. Die Automatisierung holt ihn nicht nach. Entziehst du die Berechtigung, wird der Agent nicht geweckt.
+- Nur wer die Automatisierung besitzt, sieht beim Bearbeiten oder in den Kalenderdetails den Grund: Der Chat war belegt oder die Prüfung oder Berechtigung war nicht mehr gültig.
 - **Wenn das Lesen fehlschlägt:** Der Agent wacht nicht auf. Nach **3 Fehlern in Folge** wird die Automatisierung pausiert und du bekommst einen Hinweis.
 - **Zum Beenden:** Entferne den Haken bei der Erlaubnis und speichere. In diesem Zustand wacht der Agent ebenfalls nicht auf. Damit er wieder jedes Mal aufwacht, wähle **Keine**.
 - **Wer es ändern kann:** nur du. Ein Agent kann es nie.

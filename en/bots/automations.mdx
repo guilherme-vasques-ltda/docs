@@ -17,7 +17,7 @@ description: "Schedule recurring routines, trigger Agents via webhooks or connec
 ## Filtering, pacing and safety
 
 - **Agent-created triggers start OFF (draft):** an Agent may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
-- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops.
+- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops. Stopping a run yourself does not count as a failure.
 - **Server off at the scheduled time:** the automation runs once, as soon as the server is back, and then follows its schedule again. An 8:00 report may arrive at 15:00, for example. If it missed several times, or the next time comes before the late run starts, only the newest one runs. If the late run is already working, the next one runs after it.
 - **Rate control:** when many events arrive at once, Mexerica batches bursts of up to **20 deliveries** within the configured minimum interval and temporarily holds excess traffic.
 - **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Agent may use when it runs.
@@ -174,7 +174,8 @@ The automation looks at your own data first and wakes the Agent only if somethin
 
 - **First check:** it only notes where things stand. It does not wake the Agent.
 - **Where it applies:** only in a conversation nobody else can read, not even an outside channel.
-- **If the Agent is busy:** that time is skipped, and the next change wakes the Agent.
+- If too many checks are running, the automation skips the read and keeps the previous value. If the chat is busy after the automation saves a change, it skips that run without retrying. Withdrawing permission stops the Agent from waking up.
+- Only the automation owner sees the reason when editing the automation or opening the event details in Calendar: the chat was busy, or the check or permission was no longer valid.
 - **If the read fails:** the Agent does not wake. After **3 failures in a row**, the automation is paused and you get a notice.
 - **To stop it:** untick the permission and save. In that state the Agent does not wake either. To wake it every time again, choose **None**.
 - **Who can change it:** only you. An Agent never can.

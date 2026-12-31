@@ -17,7 +17,7 @@ Le **Automazioni** (**trigger**) permettono a un Agente di eseguire routine prog
 ## Filtri, ritmo e sicurezza
 
 - **I trigger creati dall'Agente partono SPENTI (bozza):** un Agente può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
-- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
+- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori. Se interrompi tu un’esecuzione, non conta come errore.
 - **Server spento all'orario previsto:** l'automazione viene eseguita una volta, appena il server torna attivo, e poi riprende il suo orario normale. Un report delle 8:00, per esempio, può arrivare alle 15:00. Se ha saltato più orari, o se quello successivo arriva prima che l'esecuzione in ritardo inizi, viene eseguita solo la più recente. Se l'esecuzione in ritardo è già in corso, la successiva parte dopo.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali l'Agente può usare quando viene eseguito.
@@ -174,7 +174,8 @@ L'automazione prima guarda i tuoi dati e sveglia l'Agente solo se è cambiato qu
 
 - **Primo controllo:** annota solo lo stato attuale. Non sveglia l'Agente.
 - **Dove vale:** solo in una conversazione che nessun altro può leggere, nemmeno un canale esterno.
-- **Se l'Agente è occupato:** quell'orario viene saltato e il cambiamento successivo sveglia l'Agente.
+- Se ci sono troppi controlli in corso, l’automazione salta la lettura e mantiene il valore precedente. Se la chat è occupata dopo il salvataggio della modifica, l’automazione salta l’esecuzione senza riprovare. Se revochi il permesso, l’Agente non si attiva.
+- Solo il proprietario dell’automazione vede il motivo quando la modifica o apre i dettagli nel calendario: la chat era occupata oppure il controllo o l’autorizzazione non erano più validi.
 - **Se la lettura fallisce:** l'Agente non si sveglia. Dopo **3 errori di fila**, l'automazione va in pausa e ricevi un avviso.
 - **Per fermarlo:** togli il permesso e salva. In quello stato l'Agente non si sveglia nemmeno. Per svegliarlo di nuovo ogni volta, scegli **Nessuna**.
 - **Chi può cambiarlo:** solo tu. Un Agente mai.
