@@ -1,24 +1,24 @@
 ---
 title: "Loops"
 sidebarTitle: "Loops"
-description: "Deixe um Bot voltar a conferir um assunto mais tarde, acompanhe o gasto em tokens e entenda os limites de cada Loop."
+description: "Deixe um Agente voltar a conferir um assunto mais tarde, acompanhe o gasto em tokens e entenda os limites de cada Loop."
 ---
 
-Um **Loop** é uma verificação periódica que um Bot agenda sobre si mesmo quando precisa acompanhar algo que ainda não terminou — um pedido de mudança no código (pull request) em revisão, uma publicação em andamento ou uma resposta externa.
+Um **Loop** é uma verificação periódica que um Agente agenda sobre si mesmo quando precisa acompanhar algo que ainda não terminou — um pedido de mudança no código (pull request) em revisão, uma publicação em andamento ou uma resposta externa.
 
-O próprio Bot cria o Loop durante a conversa com um motivo (até 200 caracteres), o que deve conferir (até 1.000 caracteres) e um prazo final (**1 hora a 30 dias**, padrão **7 dias**).
+O próprio Agente cria o Loop durante a conversa com um motivo (até 200 caracteres), o que deve conferir (até 1.000 caracteres) e um prazo final (**1 hora a 30 dias**, padrão **7 dias**).
 
 ## Pedir um Loop
 
-Peça na conversa com o Bot, em qualquer app. Por exemplo: "Acompanhe este pull request e me avise quando for aprovado". Diga também até quando ele deve tentar, se isso importar. A primeira verificação acontece em 15 minutos, se você não pedir outro horário.
+Peça na conversa com o Agente, em qualquer app. Por exemplo: "Acompanhe este pull request e me avise quando for aprovado". Diga também até quando ele deve tentar, se isso importar. A primeira verificação acontece em 15 minutos, se você não pedir outro horário.
 
 ## Como funciona e limites
 
 - **Espera progressiva (backoff):** cada verificação que ainda não resolve o assunto agenda a próxima em **15 minutos → 1 hora → 4 horas → 1 dia**, até resolver, vencer o prazo ou atingir o limite de verificações (intervalo mínimo técnico de 10 minutos).
 - **Verificações por Loop:** de **1 a 20 verificações** (padrão: **8**).
-- **Limites simultâneos:** até **10 Loops ativos por Bot** e até **30 Loops ativos por pessoa**.
+- **Limites simultâneos:** até **10 Loops ativos por Agente** e até **30 Loops ativos por pessoa**.
 - **Talvez esquecido:** Loops ativos que completam **3 ou mais verificações** sem resolução recebem o aviso **Talvez esquecido** para você revisar.
-- **Segurança:** acordar um Loop **nunca aprova ações novas** — todas as travas de permissão continuam valendo. Ao atingir a última verificação sem resolução, o Bot encerra como **Desistiu** (resultado de até 300 caracteres).
+- **Segurança:** acordar um Loop **nunca aprova ações novas** — todas as travas de permissão continuam valendo. Ao atingir a última verificação sem resolução, o Agente encerra como **Desistiu** (resultado de até 300 caracteres).
 - **Retenção:** Loops encerrados permanecem visíveis por **30 dias** antes da limpeza automática.
 
 ## O painel de Loops
@@ -31,13 +31,13 @@ No painel você acompanha seus Loops ativos e encerrados, além do bloco **Nesta
 | :--- | :--- |
 | **Ativo** | Vai conferir de novo no horário marcado. |
 | **Pausado** | Fica parado até você retomar. |
-| **Resolvido** | O assunto esperado foi concluído e o Bot encerrou o Loop. |
+| **Resolvido** | O assunto esperado foi concluído e o Agente encerrou o Loop. |
 | **Desistiu** | As verificações acabaram ou o prazo venceu sem resolução. |
-| **Excluídas** | Cancelado por você ou pelo Bot. |
+| **Excluídas** | Cancelado por você ou pelo Agente. |
 
 Se o Berga sugerir pausar, retomar ou cancelar um Loop, ele mostra um cartão e espera a sua confirmação. Se o Loop mudou depois da sugestão, ela é recusada.
 
-Para olhar um endereço da web uma vez só, sem acordar o Bot, use uma [verificação única](/pt-br/bots/one-time-checks).
+Para olhar um endereço da web uma vez só, sem acordar o Agente, use uma [verificação única](/pt-br/bots/one-time-checks).
 
 <Note>
   Loops dependem de o servidor anunciar o recurso. Em servidor antigo, o painel e as ferramentas de Loop não aparecem.
