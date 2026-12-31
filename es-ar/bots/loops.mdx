@@ -1,24 +1,24 @@
 ---
 title: "Loops"
 sidebarTitle: "Loops"
-description: "Dejá que un Bot vuelva a revisar automáticamente un tema abierto, seguí el consumo de tokens y conocé los límites de los Loops."
+description: "Dejá que un Agente vuelva a revisar automáticamente un tema abierto, seguí el consumo de tokens y conocé los límites de los Loops."
 ---
 
-Un **Loop** es una revisión de seguimiento que un Bot se programa a sí mismo cuando espera algo sin terminar — un pull request en revisión, un despliegue o una respuesta externa.
+Un **Loop** es una revisión de seguimiento que un Agente se programa a sí mismo cuando espera algo sin terminar — un pull request en revisión, un despliegue o una respuesta externa.
 
-El Bot crea el Loop durante la charla con un motivo (hasta 200 caracteres), instrucciones de revisión (hasta 1.000 caracteres) y un plazo (**1 hora a 30 días**, por defecto **7 días**).
+El Agente crea el Loop durante la charla con un motivo (hasta 200 caracteres), instrucciones de revisión (hasta 1.000 caracteres) y un plazo (**1 hora a 30 días**, por defecto **7 días**).
 
 ## Pedir un Loop
 
-Pedilo en la conversación del Bot, en cualquier app. Por ejemplo: "Seguí este pull request y avisame cuando esté aprobado". Decí también cuánto tiene que seguir intentando, si importa. La primera revisión es a los 15 minutos, salvo que pidas otro momento.
+Pedilo en la conversación del Agente, en cualquier app. Por ejemplo: "Seguí este pull request y avisame cuando esté aprobado". Decí también cuánto tiene que seguir intentando, si importa. La primera revisión es a los 15 minutos, salvo que pidas otro momento.
 
 ## Cómo funciona y límites
 
 - **Espera progresiva:** si sigue sin resolverse, las revisiones se espacian en **15 minutos → 1 hora → 4 horas → 1 día** hasta resolverse, vencer o quedarse sin revisiones (intervalo mínimo 10 minutos).
 - **Revisiones por Loop:** **1 a 20 revisiones** (predeterminado: **8**).
-- **Topes activos:** hasta **10 Loops activos por Bot** y **30 Loops activos por persona**.
+- **Topes activos:** hasta **10 Loops activos por Agente** y **30 Loops activos por persona**.
 - **Quizás olvidado:** los Loops activos que llegan a **3 o más revisiones** sin resolverse se marcan como **Quizás olvidado** para que los revises.
-- **Seguridad:** despertar un Loop **nunca aprueba acciones nuevas** — siguen aplicando todos los permisos de herramientas. En la última revisión sin resolver, el Bot lo cierra como **Se rindió** (resultado hasta 300 caracteres).
+- **Seguridad:** despertar un Loop **nunca aprueba acciones nuevas** — siguen aplicando todos los permisos de herramientas. En la última revisión sin resolver, el Agente lo cierra como **Se rindió** (resultado hasta 300 caracteres).
 - **Retención:** los Loops terminados quedan visibles por **30 días** antes de limpiarse solos.
 
 ## El panel de Loops
@@ -31,14 +31,19 @@ El panel lista Loops activos y terminados junto con el **Gasto de esta semana**,
 | :--- | :--- |
 | **Activo** | Programado para volver a revisar a la próxima hora. |
 | **Pausado** | Detenido hasta que lo reanudes. |
-| **Resuelto** | Se cumplió la condición esperada y el Bot cerró el Loop. |
+| **Resuelto** | Se cumplió la condición esperada y el Agente cerró el Loop. |
 | **Se rindió** | Se quedó sin revisiones o llegó al plazo sin resolverse. |
-| **Eliminado** | Cancelado por vos o por el Bot. |
+| **Eliminado** | Cancelado por vos o por el Agente. |
 
 Si Berga sugiere pausar, reanudar o cancelar un Loop, muestra una tarjeta y espera tu confirmación. Si el Loop cambió después de la sugerencia, se rechaza.
 
-Para mirar una dirección web una sola vez, sin despertar al Bot, usá una [verificación única](/es-ar/bots/one-time-checks).
+Para mirar una dirección web una sola vez, sin despertar al Agente, usá una [verificación única](/es-ar/bots/one-time-checks).
 
 <Note>
   Los Loops dependen de que el servidor los soporte. En servidores más viejos, el panel y las herramientas de Loops están ocultos.
 </Note>
+
+
+En Desktop, abrí Metas en los detalles del Agente o en la agenda de automatizaciones. Elegí el valor, la dirección y el plazo. En el piloto, contá tareas atrasadas de tu lista o ingresá valores manualmente. La lista se revisa al guardar, con la frecuencia elegida, a pedido y cerca del plazo. Pausar detiene las revisiones. Si se pierde el acceso, queda el último conteo confirmado y la meta se pausa. Sin revisión final al vencer, el resultado queda sin verificar. La Torre destaca metas que necesitan atención. Consultar la meta no usa saldo de IA ni envía mensajes.
+
+Podés corregir un valor manual en el mismo minuto. Si falla la lectura, se conserva el recuento anterior con su fecha, sin confirmar el resultado.

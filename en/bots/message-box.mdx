@@ -4,7 +4,7 @@ sidebarTitle: "Message box"
 description: "What each button in the Desktop message box does, the / commands and the @ mentions."
 ---
 
-The message box is where you write to a Bot, a group or a Job. This page explains each of its buttons and shortcuts.
+The message box is where you write to an Agent, a group or a Job. This page explains each of its buttons and shortcuts.
 
 **Where it works:** Desktop (Mac, Windows and Linux). Some buttons only show in certain conversations, because they depend on the AI, the server or you being the owner.
 
@@ -21,7 +21,7 @@ Type `/` at the start of a message to open the list. Use the arrows and **Enter*
 | `/memories` | Opens your team's **Memories**. |
 | `/model` | Opens the model picker, when the conversation lets you change it. |
 | `/auto-compact` | Opens **Automatic conversation summaries**, to adjust when a long conversation is summarized. Only in a conversation that has started. |
-| `/sidechat` | In your chat with a Bot, sends a job to a new [topic](/en/bots/topics) of that Bot. Type the whole command: it is not in the list. |
+| `/sidechat` | In your chat with an Agent, sends a job to a new [topic](/en/bots/topics) of that Agent. Type the whole command: it is not in the list. |
 
 The list also shows:
 
@@ -30,11 +30,13 @@ The list also shows:
 
 ## Mentions with @
 
+On desktop, type `@tod` in a private conversation with your Agent and select **Todoist**. Connect if needed, pick a project and review access. Adding a project also makes it available to other Agents already authorized for that account. **Use in this request** replaces just the mention with the chosen project. Review before sending. Canceling keeps your draft. Manage any connection you already approved in **Connectors**.
+
 Type `@` and part of the name. Pick from the list: text you only typed mentions nobody.
 
-- **People**, **Bots and jobs** and **Computers** in the team.
+- **People**, **Agents and jobs** and **Computers** in the team.
 - **Deliverables**, in conversations inside a project. See [Cite a deliverable](/en/areas/deliverables).
-- **Models:** the Bot uses the chosen model for the helper jobs of that request. The conversation's own model stays the same. If the model is not allowed, the Bot follows the normal guide and tells you. To remove models from the list, turn off **Suggest models in @** in **Settings → Appearance**.
+- **Models:** the Agent uses the chosen model for the helper jobs of that request. The conversation's own model stays the same. If the model is not allowed, the Agent follows the normal guide and tells you. To remove models from the list, turn off **Suggest models in @** in **Settings → Appearance**.
 
 You can type a first name, a surname or the full name, with or without accents. **Esc** closes the list until the next `@`.
 
@@ -44,9 +46,11 @@ You can type a first name, a surname or the full name, with or without accents. 
 - **Analyze an image:** sends a PNG, JPEG or WebP image and your instructions to an AI provider you connected with a key. You review the text and choose **Add to draft**. The provider may charge you.
 - **Create or edit images:** opens the image studio. See [Image creation](/en/integrations/image-creation).
 - **Ask Meta about a PDF:** needs a Meta key only for documents and a test with a made-up PDF. Before each send, it shows who pays and the most it may cost. The whole PDF goes to Meta. The answer shows only in that window and is not saved in the history.
-- **Search the web:** shows in your private chat with a Bot that uses your Anthropic API key. See [below](#search-the-web).
+- **Search the web:** shows in your private chat with an Agent that uses your Anthropic API key. See [below](#search-the-web).
 - **Quote a Wiki page:** choose a published page, select the passage and click **Add to draft**. It shows when the team uses Drive.
 - **Claude Code session** or **Codex session:** attaches a conversation you had in the program installed on this computer. In a new conversation the name becomes **Continue a Claude Code conversation** (or **Codex**), and you pick up where it stopped.
+
+If an attachment fails to download on Desktop, the app tells you and keeps the attachment card in the conversation. Try again, or ask for a new copy.
 
 <Tip>
 To send a screenshot, use your system's shortcut and paste it into the box. Mexerica has no screenshot shortcut of its own.
@@ -65,7 +69,7 @@ Only the search text leaves Mexerica; the chat history does not. Each confirmati
 
 - **Model and effort:** changes the conversation's AI and how much it thinks. If the new model does not have the saved effort level, Mexerica uses the closest one.
 - **Usage remaining:** shows how much of your AI plan is left, when the provider reports it.
-- **Authorization mode:** in **Auto Mode**, risky commands ask for your approval. In **Full Access**, the Bot acts without asking, except for dangerous commands, which always need approval. See [Action approval](/en/security/action-approval).
+- **Authorization mode:** in **Auto Mode**, risky commands ask for your approval. In **Full Access**, the Agent acts without asking, except for dangerous commands, which always need approval. See [Action approval](/en/security/action-approval).
 - **Copy request link:** shows when there is text in the box. See [below](#ready-to-send-request-link).
 - **Conversation space:** the percentage below the message box shows how much is used. See [Detailed conversation usage](/en/bots/sessions-and-tasks).
 - **Voice input:** dictates the message. See [Voice](/en/apps/voice).
@@ -73,14 +77,22 @@ Only the search text leaves Mexerica; the chat history does not. Each confirmati
 
 ## Send, wait or stop
 
-While the Bot is replying, you can keep writing. Open **Send options**, the arrow next to the send button:
+While the Agent is replying, you can keep writing. Open **Send options**, the arrow next to the send button:
 
 - **Send now:** the message enters the running reply and may interrupt the tool in progress.
 - **Queue after this turn:** the message waits for the reply to end. Waiting messages stay above the box, where you can change their order or use **Take back** to return one to the box.
 
 **Stop** interrupts the reply. What was already done stays done.
 
-If the Bot's computer is off, choose **Wait up to 24 hours** and the message goes when it comes back. If your own internet dropped, see [Send offline](/en/bots/send-offline).
+If the tool ignores Stop and keeps sending updates, Mexerica tries to end that process after about 30 seconds. Pressing Stop again does not restart the timer. The deadline applies only to this reply.
+
+If the Agent's computer is off, choose **Wait up to 24 hours** and the message goes when it comes back. If your own internet dropped, see [Send offline](/en/bots/send-offline).
+
+On Desktop, if you’re already writing, click **Move up** or **Take back** on a queued message and keep typing where you left off. The selection in your message box stays in place.
+
+A titled conversation you’ve left shows **Draft** next to its name if it has unsent text, even when pinned. A request that needs your attention, such as an approval, takes priority. Open the conversation on the same computer to keep writing. The list shows only the label.
+
+With a screen reader, choose **Stop** to hear that you requested a stop. Wait for confirmation or a notice that the stop couldn’t be confirmed. You can hear the outcome before any reply text appears.
 
 ## Message box shortcuts
 
@@ -101,7 +113,7 @@ If the Bot's computer is off, choose **Wait up to 24 hours** and the message goe
 
 ## What you paste
 
-- **Long text:** from 2,000 characters or 30 lines, it becomes a chip in the box. The Bot gets the whole text.
+- **Long text:** from 2,000 characters or 30 lines, it becomes a chip in the box. The Agent gets the whole text.
 - **A key or password:** the app says **This looks like a key or password** and offers **Save to Vault**. The message then names it instead of showing the value. The [Vault](/en/areas/vault) has to be on for this computer.
 
 ## Ready-to-send request link
@@ -113,3 +125,10 @@ A request link carries a ready text to someone else, or to you for later.
 3. The person checks it and sends it. Nothing is sent or run on its own.
 
 If there is already a draft, the app asks whether to add to it, replace it or cancel. To turn this off, go to **Settings → Appearance → Ready-to-send request links**.
+
+
+## Check a quoted reply
+
+In a group, the automatic reply preview favors the respondent’s own words. A message that only quotes someone appears in quotation marks, with the name of the person who quoted it. On Desktop, choose **Expand** to see the text before sending and **Collapse** to close the preview.
+
+When you quote a selection, up to 500 characters are sent. The preview tells you when it shortened your selection.

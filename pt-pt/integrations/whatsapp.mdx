@@ -1,24 +1,24 @@
 ---
-title: "WhatsApp por Bot"
+title: "WhatsApp por Agente"
 sidebarTitle: "WhatsApp"
-description: "Ligue um número de WhatsApp dedicado a um Bot com definições prudentes, aprovação antes de enviar e limites de ritmo."
+description: "Ligue um número de WhatsApp dedicado a um Agente com definições prudentes, aprovação antes de enviar e limites de ritmo."
 ---
 
-O Mexerica permite ligar um número **WhatsApp** diretamente a um Bot específico usando a ponte WhatsApp (instalada quando precisa em **Plugins** no Desktop ou alojada no servidor).
+O Mexerica permite ligar um número **WhatsApp** diretamente a um Agente específico usando a ponte WhatsApp (instalada quando precisa em **Plugins** no Desktop ou alojada no servidor).
 
 <Warning>
   Esta ligação usa o WhatsApp Web através de um cliente não oficial — **não** é um produto oficial do WhatsApp. O WhatsApp pode limitar ou bloquear o número. Use sempre um **número dedicado** que possa perder e leia o aviso de risco antes de emparelhar.
 </Warning>
 
 <Info>
-  O WhatsApp vem **desligado** no servidor. Se não aparecer em **Plugins** nem nos detalhes do Bot, peça a quem gere o servidor que o ligue. Só o dono do Bot vê e altera esta parte.
+  O WhatsApp vem **desligado** no servidor. Se não aparecer em **Plugins** nem nos detalhes do Agente, peça a quem gere o servidor que o ligue. Só o dono do Agente vê e altera esta parte.
 </Info>
 
 ## Antes de começar
 
-- um número só para o Bot, com o WhatsApp aberto num telemóvel;
-- um computador com o Mexerica Desktop aberto, onde o Bot corre;
-- uma IA **Claude Code** escolhida para o Bot.
+- um número só para o Agente, com o WhatsApp aberto num telemóvel;
+- um computador com o Mexerica Desktop aberto, onde o Agente corre;
+- uma IA **Claude Code** escolhida para o Agente.
 
 ## Ligar o número
 
@@ -26,40 +26,40 @@ O Mexerica permite ligar um número **WhatsApp** diretamente a um Bot específic
   <Step title="Instale">
     Na Área de trabalho, abra **Plugins**, encontre **WhatsApp** e clique em **Instalar**.
   </Step>
-  <Step title="Abra o WhatsApp do Bot">
-    Vá a **Ajustes dos Bots → Ligações → WhatsApp**, com o Bot selecionado. Leia o aviso de risco e clique em **Entendi, continuar**.
+  <Step title="Abra o WhatsApp do Agente">
+    Vá a **Ajustes dos Agentes → Ligações → WhatsApp**, com o Agente selecionado. Leia o aviso de risco e clique em **Entendi, continuar**.
   </Step>
   <Step title="Ligue o telemóvel">
     Clique em **Ligar com código QR**. No telemóvel, abra o WhatsApp, vá a **Dispositivos associados → Associar um dispositivo** e leia o código. Também pode ligar com um código: escreva o número com o indicativo do país e use **Ligar com número de telefone** no telemóvel.
   </Step>
-  <Step title="Marque quem acorda o Bot">
-    Em **Contactos**, ative **Acorda o bot** para as pessoas certas. As mensagens de quem não estiver marcado não acordam o Bot.
+  <Step title="Marque quem acorda o Agente">
+    Em **Contactos**, ative **Acorda o Agente** para as pessoas certas. As mensagens de quem não estiver marcado não acordam o Agente.
   </Step>
   <Step title="Escolha o que pode fazer">
-    Em **Definições**, veja as predefinições abaixo. O Bot começa só a ler.
+    Em **Definições**, veja as predefinições abaixo. O Agente começa só a ler.
   </Step>
 </Steps>
 
 Na área do WhatsApp vê também as conversas, com pesquisa e filtros, e os ficheiros recebidos.
 
-Para usar o WhatsApp por si no terminal, sem ligar um Bot, veja [wacli](/pt-pt/integrations/wacli).
+Para usar o WhatsApp por si no terminal, sem ligar um Agente, veja [wacli](/pt-pt/integrations/wacli).
 
 ## Onde corre a ligação
 
-- **No computador do Bot (padrão no Desktop):** instalada na página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e seladas** no seu computador; o servidor recebe apenas avisos mínimos com um identificador anonimizado da conversa. Quando chega uma foto, um áudio ou um ficheiro, recebe também o tipo, a duração e o tamanho.
+- **No computador do Agente (padrão no Desktop):** instalada na página **Plugins** do Desktop. A sessão e a caixa de entrada do WhatsApp ficam **locais e seladas** no seu computador; o servidor recebe apenas avisos mínimos com um identificador anonimizado da conversa. Quando chega uma foto, um áudio ou um ficheiro, recebe também o tipo, a duração e o tamanho.
 - **No servidor:** apenas em instalações próprias que escolheram este modo. O servidor guarda a sessão encriptada.
 
-Se o computador do Bot estiver desligado, o WhatsApp fica em pausa. As mensagens continuam a chegar ao telemóvel, e o Bot volta a lê-las quando o computador for ligado.
+Se o computador do Agente estiver desligado, o WhatsApp fica em pausa. As mensagens continuam a chegar ao telemóvel, e o Agente volta a lê-las quando o computador for ligado.
 
 ## Predefinições prudentes
 
-Cada Bot ligado começa com definições conservadoras:
+Cada Agente ligado começa com definições conservadoras:
 
-- **Quando o Bot acorda:** **Só quando pedido no chat** (padrão), **Em cada nova mensagem** ou **Num intervalo fixo** (15 a 1.440 min, padrão 60 min).
-- **O que o Bot pode fazer:** **Só ler** (padrão), **Responder em chats diretos** ou **Responder em chats diretos e grupos**.
+- **Quando o Agente acorda:** **Só quando pedido no chat** (padrão), **Em cada nova mensagem** ou **Num intervalo fixo** (15 a 1.440 min, padrão 60 min).
+- **O que o Agente pode fazer:** **Só ler** (padrão), **Responder em chats diretos** ou **Responder em chats diretos e grupos**.
 - **Envio:** **Perguntar antes de enviar** (padrão, aguarda o seu OK na Caixa de entrada) ou **Enviar sozinho**.
-- **Retenção:** 7, 30 ou 90 dias. No computador do Bot começa como **Ainda não escolhido**, e nada é apagado por ser antigo até escolher. No servidor, a predefinição é 30 dias.
-- **Mensagens antigas:** o Bot só lê o que veio do telemóvel se ativar **Deixar o bot ler mensagens antigas**.
+- **Retenção:** 7, 30 ou 90 dias. No computador do Agente começa como **Ainda não escolhido**, e nada é apagado por ser antigo até escolher. No servidor, a predefinição é 30 dias.
+- **Mensagens antigas:** o Agente só lê o que veio do telemóvel se ativar **Deixar o Agente ler mensagens antigas**.
 - **Transcrição de áudio e vídeo:** quando ativa, áudios e vídeos recebidos são transcritos e guardados selados junto à mensagem.
 
 ## Limites de resposta
@@ -73,21 +73,21 @@ Para manter as mensagens naturais e evitar bloqueios, o Mexerica aplica limites 
 
 ## Fotos, áudios e ficheiros
 
-**Onde funciona:** quando o WhatsApp corre no computador do Bot (Mac, Windows ou Linux), através do Desktop ou da CLI, com um servidor atualizado. A transcrição e o envio de ficheiros precisam da versão mais recente do WhatsApp: no Desktop, atualize em **Plugins**.
+**Onde funciona:** quando o WhatsApp corre no computador do Agente (Mac, Windows ou Linux), através do Desktop ou da CLI, com um servidor atualizado. A transcrição e o envio de ficheiros precisam da versão mais recente do WhatsApp: no Desktop, atualize em **Plugins**.
 
-- **Receber:** fotos, vídeos, áudios e documentos vão para os **Ficheiros** do Bot, se o servidor tiver o armazenamento ligado.
-- **Transcrever:** com a transcrição ligada, o texto de áudios e vídeos fica no computador do Bot e aparece enquanto ele estiver ligado. Se o computador estiver desligado mais de uma hora depois de o áudio chegar, a transcrição falha.
-- **Enviar:** na sua conversa com o Bot, peça-lhe que envie a um contacto marcado uma foto, um vídeo, um áudio ou um documento dos **Ficheiros** dele. Aplicam-se as mesmas permissões, a mesma aprovação e o mesmo ritmo do texto.
-- **Só texto:** o Bot responde só com texto quando é acordado por uma mensagem recebida e quando a ligação corre no servidor.
+- **Receber:** fotos, vídeos, áudios e documentos vão para os **Ficheiros** do Agente, se o servidor tiver o armazenamento ligado.
+- **Transcrever:** com a transcrição ligada, o texto de áudios e vídeos fica no computador do Agente e aparece enquanto ele estiver ligado. Se o computador estiver desligado mais de uma hora depois de o áudio chegar, a transcrição falha.
+- **Enviar:** na sua conversa com o Agente, peça-lhe que envie a um contacto marcado uma foto, um vídeo, um áudio ou um documento dos **Ficheiros** dele. Aplicam-se as mesmas permissões, a mesma aprovação e o mesmo ritmo do texto.
+- **Só texto:** o Agente responde só com texto quando é acordado por uma mensagem recebida e quando a ligação corre no servidor.
 
 ## Desligar
 
-1. Na área do WhatsApp do Bot, desligue o número.
+1. Na área do WhatsApp do Agente, desligue o número.
 2. No telemóvel, abra **Dispositivos associados** e remova o dispositivo.
 
 Remover o WhatsApp em **Plugins** apenas tira o programa do computador. O número continua ligado e volta a funcionar se o instalar outra vez.
 
-## Atualizar o WhatsApp no computador do Bot
+## Atualizar o WhatsApp no computador do Agente
 
 - **No Desktop:** atualize em **Plugins**.
 - **Através da CLI:** atualiza-se sozinho, da próxima vez que o WhatsApp se ligar. Vem ativado e segue a atualização automática da CLI: com ela desativada, o WhatsApp também não se atualiza.

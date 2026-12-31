@@ -4,32 +4,34 @@ sidebarTitle: "Sicherheit & Berechtigungen"
 description: "Anmeldung, 2FA und Passkeys, Teamrollen, Freigaben, Vault, Inkognito E2E, versiegelte Notizen und Datenschutz."
 ---
 
-Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kontrolle über Zugangsdaten, Verbindungen und externe Bot-Aktionen behältst.
+Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kontrolle über Zugangsdaten, Verbindungen und externe Agent-Aktionen behältst.
 
 ## Anmeldung, 2FA und Passkeys
 
 - **E-Mail-OTP:** 6-stelliger Code, **10 Minuten** gültig (60 s Wartezeit vor erneutem Versand, max. 5 Versuche, 10/Tag je E-Mail, 30/Stunde je IP). Gilt für Registrierung und Anmeldung.
 - **Google, Apple und OIDC:** neue Google-Anmeldungen sind für `@gmail.com` / `@googlemail.com` erlaubt; andere Domains melden sich zuerst per E-Mail-OTP an und können Google unter **Einstellungen → Privatsphäre und Sicherheit → Sicherheit** verknüpfen.
+- Wenn du die Verknüpfung einer Anmeldemethode in der App gestartet hast, bestätige den Code aus der E-Mail und kehre in dieselbe App zurück. Prüfe in den Einstellungen, ob die Methode verknüpft ist.
+- Wenn du dich in der App mit einer anderen Methode anmeldest, kehre nach der Bestätigung des E-Mail-Codes zur App zurück. Wenn du die Bestätigung in zwei Schritten nutzt, schließe sie in der App ab.
 - **Zwei-Faktor-Anmeldung (2FA TOTP):** übliche Authenticator-App (6 Ziffern / 30 s) + **10 Einmal-Wiederherstellungscodes**. Siehe [wie du sie einschaltest](/de/account).
 - **Passkeys:** bis zu **10 Passkeys** je Konto, nur in der offiziellen **Desktop**-App. Auf iPhone und Android gibt es sie noch nicht. **Erfordert zuerst aktiviertes 2FA (TOTP)** — Passkeys dienen als zusätzlicher zweiter Faktor, nicht als passwortloser Einzel-Login.
 - **Sitzungen & angemeldete Geräte:** Tokens laufen nach **14 Tagen Inaktivität** oder **30 Tagen insgesamt** ab. Widerrufe einzelne Geräte oder melde alle anderen unter **Einstellungen → Privatsphäre und Sicherheit → Angemeldete Geräte** ab.
 
 ## Rollen, Freigaben und sichere Auslöser
 
-- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Herausgeber** (Bots, Aufträge, Projekte, Skills, Erinnerungen, Auslöser) und **Zuschauer** (chattet mit Bots und führt Abfragen aus, die nur lesen). Siehe [was jede Rolle darf](/de/areas/team).
-- **Connector-Zugriff je Bot:** jeder neue Bot startet **ohne externe Verbindungen**; vergib jeden Connector als **Nichts**, **Benutzerdefiniert** oder **Alles**.
-- **Automatisch freigeben oder erst fragen:** Du wählst, ob Bots von selbst handeln oder auf dein OK warten. Gefährliche Befehle, etwa eine Festplatte löschen oder eine Datenbank entfernen, fragen immer. Von Berga delegierte Aufträge erben niemals **Voller Zugriff**. Siehe [Aktionen freigeben](/de/security/action-approval).
-- **Von Bots erstellte Auslöser:** starten immer **AUS (Entwurf)** — ein Bot kann einen Auslöser niemals selbst einschalten.
+- **Teamrollen:** **Administrator** (Mitglieder, Connectors, Webhooks, eigene MCPs, Motoren), **Herausgeber** (Agenten, Aufträge, Projekte, Skills, Erinnerungen, Auslöser) und **Zuschauer** (chattet mit Agenten und führt Abfragen aus, die nur lesen). Siehe [was jede Rolle darf](/de/areas/team).
+- **Connector-Zugriff je Agent:** jeder neue Agent startet **ohne externe Verbindungen**; vergib jeden Connector als **Nichts**, **Benutzerdefiniert** oder **Alles**.
+- **Automatisch freigeben oder erst fragen:** Du wählst, ob Agenten von selbst handeln oder auf dein OK warten. Gefährliche Befehle, etwa eine Festplatte löschen oder eine Datenbank entfernen, fragen immer. Von Berga delegierte Aufträge erben niemals **Voller Zugriff**. Siehe [Aktionen freigeben](/de/security/action-approval).
+- **Von Agenten erstellte Auslöser:** starten immer **AUS (Entwurf)** — ein Agent kann einen Auslöser niemals selbst einschalten.
 
 ## Ende-zu-Ende-Verschlüsselung: Vault, Inkognito und versiegelte Notizen
 
-- **Vault:** speichert Geheimnisse und Schlüssel Ende-zu-Ende verschlüsselt ausschließlich für deine bestätigten Geräte (der Server liest die Werte nie; Werkzeugausgaben zeigen `[vault:NAME]`). Ein Eintrag darf niemals nur Bots oder Boxen gehören — mindestens ein bestätigtes persönliches Gerät muss Leser bleiben. Siehe [Vault](/de/areas/vault).
-- **Inkognito:** reiner Text-Nebenchat, Ende-zu-Ende verschlüsselt zwischen deinem Gerät und dem Computer des Bots — null Werkzeuge, außerhalb des Verlaufs, landet nie in den Erinnerungen. Siehe [Inkognito](/de/bots/incognito).
+- **Vault:** speichert Geheimnisse und Schlüssel Ende-zu-Ende verschlüsselt ausschließlich für deine bestätigten Geräte (der Server liest die Werte nie; Werkzeugausgaben zeigen `[vault:NAME]`). Ein Eintrag darf niemals nur Agenten oder Boxen gehören — mindestens ein bestätigtes persönliches Gerät muss Leser bleiben. Siehe [Vault](/de/areas/vault).
+- **Inkognito:** reiner Text-Nebenchat, Ende-zu-Ende verschlüsselt zwischen deinem Gerät und dem Computer des Agenten — null Werkzeuge, außerhalb des Verlaufs, landet nie in den Erinnerungen. Siehe [Inkognito](/de/bots/incognito).
 - **Private Projektnotizen („Nur ich“):** Ende-zu-Ende verschlüsselt über den Vault (anders als persönliche **Notizen**, die ohne Ende-zu-Ende-Verschlüsselung auf dem Server liegen).
 
 <Accordion title="Technische Kryptografie-Details">
   - **Vault:** **X25519**-Schlüssel je Gerät (privater Schlüssel im Betriebssystem-Schlüsselbund), **HPKE (RFC 9180)**-Schlüsselkapselung und **AES-256-GCM**-Nutzdaten (max. **64 KiB** pro Eintrag; Eintragsnamen sind nicht verschlüsselt).
-  - **Inkognito:** symmetrischer 32-Byte-Schlüssel pro Chat, mit **HPKE** für dein Gerät und den Computer des Bots gekapselt.
+  - **Inkognito:** symmetrischer 32-Byte-Schlüssel pro Chat, mit **HPKE** für dein Gerät und den Computer des Agenten gekapselt.
   - **Private Projektnotizen („Nur ich“):** verschlüsselt mit **`A256GCM`** über Vault-Schlüssel.
 </Accordion>
 
@@ -37,24 +39,24 @@ Mexerica schichtet Sicherheit klar und nachvollziehbar, damit du die direkte Kon
 
 Jeder Computer hat drei dauerhafte Zugriffsschalter. Auf deinem eigenen Computer sind sie von Anfang an an, auf einem Team-Computer aus:
 
-- **Bildschirm ansehen:** Der Bot kann sehen, was auf dem Bildschirm ist, und Fenster lesen. Screenshots können den Bildschirminhalt in den Chat zurückbringen.
-- **Apps öffnen und verwenden:** Der Bot kann in Apps auf diesem Computer klicken und tippen. Er kann in deinem Namen in allem handeln, was offen ist.
-- **Terminal verwenden:** Der Bot kann Befehle in einem Terminal auf diesem Computer ausführen. Ein Befehl kann Dateien lesen, ändern oder löschen.
+- **Bildschirm ansehen:** Der Agent kann sehen, was auf dem Bildschirm ist, und Fenster lesen. Screenshots können den Bildschirminhalt in den Chat zurückbringen.
+- **Apps öffnen und verwenden:** Der Agent kann in Apps auf diesem Computer klicken und tippen. Er kann in deinem Namen in allem handeln, was offen ist.
+- **Terminal verwenden:** Der Agent kann Befehle in einem Terminal auf diesem Computer ausführen. Ein Befehl kann Dateien lesen, ändern oder löschen.
 
-Was eingeschaltet ist, macht der Bot von selbst, auch wenn du weg bist. Alles Ausgeschaltete zeigt eine Freigabekarte im Gespräch, und ohne deine Antwort läuft nichts. Ein Ja gilt nur für dieses Gespräch: Ein geteiltes Gespräch erbt nicht den Zugriff einer anderen Person. Der Mac prüft den Schalter bei jeder Aktion erneut.
+Was eingeschaltet ist, macht der Agent von selbst, auch wenn du weg bist. Alles Ausgeschaltete zeigt eine Freigabekarte im Gespräch, und ohne deine Antwort läuft nichts. Ein Ja gilt nur für dieses Gespräch: Ein geteiltes Gespräch erbt nicht den Zugriff einer anderen Person. Der Mac prüft den Schalter bei jeder Aktion erneut.
 
 Nur wer den Computer verwaltet (Besitzer und benannte Verwalter), kann diese Schalter ändern:
 
-- **Desktop:** Öffne unter **Computer** das Menü **⋯** des Computers und wähle **Einstellungen…**. Die Schalter stehen unter **Was der Bot auf diesem Computer tun darf, ohne zu fragen**.
+- **Desktop:** Öffne unter **Computer** das Menü **⋯** des Computers und wähle **Einstellungen…**. Die Schalter stehen unter **Was der Agent auf diesem Computer tun darf, ohne zu fragen**.
 - **iOS und Android:** Öffne in deinem Profil **Computerzugriff**.
 
-Am Computer selbst zeigt das Desktop-Fenster außerdem die Karte **Wie kostenlos deine Bots hier sind**, nur für Personen, die den Zugriff verwalten dürfen. Bei einer Box erscheint sie nicht:
+Am Computer selbst zeigt das Desktop-Fenster außerdem die Karte **Wie frei deine Agenten hier sind**, nur für Personen, die den Zugriff verwalten dürfen. Bei einer Box erscheint sie nicht:
 
-- **Hältst du Bots von Browsern fern:** Bots lesen und tippen auf diesem Computer nicht in Webbrowsern. Passwort- und Kartenfelder bleiben in jedem Fall tabu. Auf deinem eigenen Computer anfangs aus.
-- **Frag vor jeder App:** Deine eigenen Bots fragen im Chat, bevor sie eine App verwenden. Gäste, Bots anderer Personen und automatische Aufträge fragen immer. Auf deinem eigenen Computer anfangs aus.
-- **Fortsetzen von deinem Telefon aus:** Nach einer Pause kannst du die Bots auf diesem Computer auch vom Telefon aus fortsetzen. Auf deinem eigenen Computer anfangs an.
+- **Agenten von Browsern fernhalten:** Agenten lesen und tippen auf diesem Computer nicht in Webbrowsern. Passwort- und Kartenfelder bleiben in jedem Fall tabu. Auf deinem eigenen Computer anfangs aus.
+- **Frag vor jeder App:** Deine eigenen Agenten fragen im Chat, bevor sie eine App verwenden. Gäste, Agenten anderer Personen und automatische Aufträge fragen immer. Auf deinem eigenen Computer anfangs aus.
+- **Fortsetzen von deinem Telefon aus:** Nach einer Pause kannst du die Agenten auf diesem Computer auch vom Telefon aus fortsetzen. Auf deinem eigenen Computer anfangs an.
 
-Während du den Bildschirm vom Telefon aus steuerst, pausiert der Bot. Eine Antwort zu stoppen kappt seinen Zugriff auf den Computer sofort, und einen Schalter auszuschalten schließt, was offen ist.
+Während du den Bildschirm vom Telefon aus steuerst, pausiert der Agent. Eine Antwort zu stoppen kappt seinen Zugriff auf den Computer sofort, und einen Schalter auszuschalten schließt, was offen ist.
 
 ## Datenschutz, Telemetrie und Löschung
 
@@ -74,6 +76,10 @@ Bevor ein Absturzbericht, ein Fehlerbericht, ein Diagnoseereignis oder ein Suppo
 - Sicherheits-Header wie `Authorization`, `Cookie` und `Set-Cookie`;
 - bekannte Formate von Schlüsseln und Tokens.
 
+Beim Speichern oder Importieren von Unterhaltungen blendet Mexerica erkannte Schlüssel auch in Titeln, Zitaten und Nachrichten aus. Unbekannte Formate können dem Filter entgehen. Prüfe den Inhalt vor dem Teilen.
+
+Desktop blendet erkannte Schlüssel und E-Mail-Adressen in Systembenachrichtigungen aus. Andere Angaben können sichtbar bleiben. Bei langsamem Skill-Speicher wartet Mexerica bis zu drei Sekunden auf die Aktualisierung und prüft gespeicherte Kopien vor der Nutzung. Wenn ein Skill fehlt, versuche es später erneut.
+
 Seitenaufruf-Diagnosen enthalten niemals den Titel einer Unterhaltung, eines Dokuments oder einer Tabelle.
 
 Das ist immer an und braucht keine Einstellung. Es hängt nicht von **„Absturzberichte und Nutzungsdaten senden“** ab, das unter **Einstellungen → Privatsphäre** liegt und standardmäßig aus ist. Auf der Versandkarte des Supportberichts sagt die App: **„Genau das wird gesendet. Dein Name in Ordnern, Passwörter in Links und Schlüssel wurden bereits entfernt.“** Auf älteren Servern behält die Karte die ältere Bereinigung und zeigt diesen Satz nicht.
@@ -90,7 +96,7 @@ Du kannst die Löschung in der App beantragen: Öffne **Bereiche → Einstellung
 
 ### Protokolle der KI-Ausführungen
 
-Wir bewahren das technische Protokoll jeder Bot-Ausführung (Schritte, genutzte Werkzeuge und Ergebnisse) 30 Tage lang für Support und Fehlersuche auf und löschen es dann. Es wird auch gelöscht, wenn das Team oder das Konto gelöscht wird.
+Wir bewahren das technische Protokoll jeder Agent-Ausführung (Schritte, genutzte Werkzeuge und Ergebnisse) 30 Tage lang für Support und Fehlersuche auf und löschen es dann. Es wird auch gelöscht, wenn das Team oder das Konto gelöscht wird.
 
 ## Lizenz und Sicherheitslücken melden
 

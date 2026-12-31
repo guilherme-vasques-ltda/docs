@@ -25,8 +25,8 @@ Repositorio ome'ẽ mokõi nivel ojoajúva:
 | `backup/README.md` | Rutina respaldo cifrado bucket compatible S3-pe ha prueba restauración. |
 | `conferir-arquivos.sh` | Ohecha, backend oñepyrũ mboyve, cada almacenamiento destino ha clave ojoajúpa. |
 | `stun.compose.yml` ha `stun.md` | STUN servidor opcional, pantalla en vivo WebRTC rupive g̃uarã. |
-| `whatsapp.compose.yml` | Puente opcional WhatsApp-pe g̃uarã Bot rupi. |
-| `whatsapp-turns.compose.yml` | Bot mbohovái WhatsApp mensaje-pe. |
+| `whatsapp.compose.yml` | Puente opcional WhatsApp-pe g̃uarã Agente rupi. |
+| `whatsapp-turns.compose.yml` | Agente mbohovái WhatsApp mensaje-pe. |
 | `README.md` | Resumen receta ha mba'épa ehechava'erã eipe'a mboyve servidor. |
 
 Entorno variable oĩ `deploy/mexerica/env.exemplo`-pe. [Variable entorno](/en/hosting/environment-variables) página omyesakã mba'épa omyendy cada uno, ipredeterminado ha mba'épa oikotevẽ.
@@ -51,16 +51,16 @@ Oñembopyahu rire, ko’ã función hendy opavavépe g̃uarã. Embogue hag̃ua p
 | Función | Variable |
 | :--- | :--- |
 | Plugin catálogo, jehecha hag̃uánte | `MEXERICA_PLUGIN_CATALOG` |
-| Bots llamada registro Mexerica rembipuru teépe, auditoría-pe (oikotevẽ Redis) | `MEXERICA_MCP_CALL_AUDIT` |
-| Automatización ohechajeýva ne dato omombáy mboyve Bot-pe | `MEXERICA_SCHEDULED_READS_GATES` |
+| Agente-kuéra llamada registro Mexerica rembipuru teépe, auditoría-pe (oikotevẽ Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automatización ohechajeýva ne dato omombáy mboyve Agente-pe | `MEXERICA_SCHEDULED_READS_GATES` |
 | Incógnito | `MEXERICA_PRIVATE_ROOMS` |
-| Marandu oha’arõ cola-pe Bot oĩ aja ocupado | `MEXERICA_QUEUE_FIRST` |
+| Marandu oha’arõ cola-pe Agente oĩ aja ocupado | `MEXERICA_QUEUE_FIRST` |
 | Emoambue cola orden | `MEXERICA_QUEUE_REORDER` |
 | Reacción | `MEXERICA_REACTIONS` |
 | Skills paquete-kuéra | `MEXERICA_SKILL_PACKS` |
-| Bot oikuave’ẽ chat-pe moambue iñemboheko teépe, ha nde rejapo decisión | `MEXERICA_CHAT_SETTINGS` |
+| Agente oikuave’ẽ chat-pe moambue iñemboheko teépe, ha nde rejapo decisión | `MEXERICA_CHAT_SETTINGS` |
 | Téra tee káda joaju-pe g̃uarã | `MEXERICA_CONNECTION_NAMES` |
-| Aplicación tembipuru rehegua, peteĩteĩ mboty opa Bot-pe g̃uarã remoneĩ peve | `MEXERICA_DEVICE_APPS` |
+| Aplicación tembipuru rehegua, peteĩteĩ mboty opa Agente-pe g̃uarã remoneĩ peve | `MEXERICA_DEVICE_APPS` |
 
 Remomba'apo hag̃ua Kubernetes cluster térã Railway-pe, ehecha [Kubernetes Helm ndive](/en/hosting/kubernetes) ha [Railway](/en/hosting/railway).
 
@@ -69,8 +69,8 @@ Remomba'apo hag̃ua Kubernetes cluster térã Railway-pe, ehecha [Kubernetes Hel
 - **Cliente IP:** emoĩ `CLIENT_IP_SOURCE=cloudflare` `.env`-pe rejapo jey mboyve backend. Upéi límite oipuru visitante dirección Cloudflare he'íva, ndaha'éi túnel mba'e. Ko modo-pe, eheja backend ojehupytýva túnel rupive añónte ha araka'eve ani emosarambi ipuerto directo.
 - **Servidor oñemohendáva téra ñemoambue mboyve:** Compose proyecto oñemoambue `nuphos-local`-gui `mexerica-local`-pe. Volumen oñongatu itéra físico ymaguare (`nuphos-local_*`), upévare mba'eve dato ndoku'éi. Servidor omba'apómava-pe, embojoapy `COMPOSE_PROJECT_NAME=nuphos-local` `.env`-pe `docker compose` ojuhu hag̃ua contenedor ha red omba'apóva. Upéva'ỹre, backend ojejapo jeýva ho'a red pyahu-pe jeike'ỹre base de datos, Redis térã túnel-pe.
 - **Bucket réra:** `ARQUIVOS_S3_ENDPOINT` oñemoĩ jave, transferencia ha skill oho Cloudflare R2-pe bucket predeterminado `nuphos-file-transfers` ha `nuphos-skills`-pe. Emoambue `mexerica-file-transfers` ha `mexerica-skills`-pe (`ARQUIVOS_TRANSFERENCIAS_BUCKET` ha `ARQUIVOS_SKILLS_BUCKET`-pe) rekopia rire objeto, `arquivos-r2.md` he'iháicha. Cada transferencia oñongatu ibucket réra base de datos-pe, upévare rembohéra jey rekopia'ỹre ombokañy archivo. Auditoría journal opyta RustFS-pe, `nuphos-journal` bucket-pe.
-- **Motor jára cuenta contraseña:** motor oike join token ojapova'ekue cuenta reheve. Upe tapicha omoambúramo icontraseña, motor sesión opa. Ejapo ambue token, emyengovia valor `.env`-pe ha ejapo jey `runtime` servicio. Oike computadora pyahu ramo: ehasa ne Bot upépe renohẽ mboyve tuja.
-- **Transferencia sapy'agua:** transferencia bucket oguereko cada archivo ohasa aja añónte. Bot computadora omoañete vove omboguejy hague peteĩ archivo, backend ombogue objeto. Embojoapy bucket-pe lifecycle regla ombogue hag̃ua objeto 1 ára-gui itujavéva, red de seguridad ramo araka'eve noñemoañetéiva archivo-pe g̃uarã.
+- **Motor jára cuenta contraseña:** motor oike join token ojapova'ekue cuenta reheve. Upe tapicha omoambúramo icontraseña, motor sesión opa. Ejapo ambue token, emyengovia valor `.env`-pe ha ejapo jey `runtime` servicio. Oike computadora pyahu ramo: ehasa ne Agente upépe renohẽ mboyve tuja.
+- **Transferencia sapy'agua:** transferencia bucket oguereko cada archivo ohasa aja añónte. Agente computadora omoañete vove omboguejy hague peteĩ archivo, backend ombogue objeto. Embojoapy bucket-pe lifecycle regla ombogue hag̃ua objeto 1 ára-gui itujavéva, red de seguridad ramo araka'eve noñemoañetéiva archivo-pe g̃uarã.
 
 ## Emyendy función opcional
 
@@ -78,7 +78,7 @@ Emoambue peteĩ función peteĩ jave `.env`-pe, eaplika Compose archivo conjunto
 
 ### Archivo, Drive ha Vault kuatia
 
-Backend ndomba'apói root ramo. Remyendy mboyve Bot archivo térã Vault item ojehaíva, eme'ẽ carpeta iusuario-pe peteĩ jey:
+Backend ndomba'apói root ramo. Remyendy mboyve Agente archivo térã Vault item ojehaíva, eme'ẽ carpeta iusuario-pe peteĩ jey:
 
 ```sh
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage

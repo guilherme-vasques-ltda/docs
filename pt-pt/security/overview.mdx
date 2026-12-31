@@ -4,32 +4,34 @@ sidebarTitle: "Segurança e permissões"
 description: "Autenticação, 2FA e Passkeys, papéis de equipa, aprovações, Vault, Incognito E2E, notas seladas e privacidade."
 ---
 
-O Mexerica organiza a segurança em camadas claras para que mantenha controlo direto sobre credenciais, ligações e ações externas dos Bots.
+O Mexerica organiza a segurança em camadas claras para que mantenha controlo direto sobre credenciais, ligações e ações externas dos Agentes.
 
 ## Autenticação, 2FA e Passkeys
 
 - **OTP por email:** código de 6 dígitos válido por **10 minutos** (60 s para reenviar, máx. 5 tentativas, 10/dia por email, 30/hora por IP). Funciona para registo e início de sessão.
 - **Google, Apple e OIDC:** novos registos com Google são permitidos para `@gmail.com` / `@googlemail.com`; outros domínios entram primeiro com OTP por email e podem ligar a Google em **Definições → Privacidade e segurança → Segurança**.
+- Se começaste a ligar um método de início de sessão na aplicação, confirma o código que recebeste por email e volta à mesma aplicação. Confirma nas Definições se o método ficou ligado.
+- Se estiveres a iniciar sessão com outro método, volta à aplicação depois de confirmares o código recebido por email. Se usas a autenticação de dois fatores, termina essa verificação na aplicação.
 - **Autenticação em dois fatores (2FA TOTP):** aplicação autenticadora padrão de 6 dígitos a cada 30 s + **10 códigos de recuperação** de uso único. Veja [como a ativar](/pt-pt/account#ativar-a-verificação-em-duas-etapas).
 - **Passkeys:** até **10 passkeys** por conta, apenas na app oficial para **Área de trabalho**. Ainda não estão disponíveis no iPhone nem no Android. **Requer 2FA (TOTP) ativo primeiro** — as passkeys funcionam como segundo fator extra, não como início de sessão sem palavra-passe isolado.
 - **Sessões e dispositivos com sessão iniciada:** os tokens expiram após **14 dias sem uso** ou **30 dias no máximo**. Revogue dispositivos individuais ou termine sessão em todos os outros em **Definições → Privacidade e segurança → Dispositivos ligados**.
 
 ## Papéis, aprovações e gatilhos seguros
 
-- **Papéis da equipa:** **Administrador** (membros, conectores, webhooks, MCPs personalizados, motores), **Editor** (Bots, trabalhos, projetos, Skills, memórias, gatilhos) e **Leitor** (conversa com Bots e faz consultas só de leitura). Veja [o que cada papel pode fazer](/pt-pt/areas/team#o-que-cada-papel-pode-fazer).
-- **Acesso a conectores por Bot:** cada novo Bot começa **sem ligações externas**; autorize cada conector como **Nada**, **Personalizado** ou **Tudo**.
-- **Aprovar automaticamente ou perguntar antes:** escolha se os Bots agem sozinhos ou esperam pelo seu OK. Os comandos perigosos, como apagar um disco ou uma base de dados, perguntam sempre. Os trabalhos delegados pelo Berga nunca herdam o Acesso total. Veja [Aprovação das ações](/pt-pt/security/action-approval).
-- **Gatilhos criados por Bots:** começam sempre **DESLIGADOS (rascunho)** — um Bot nunca pode ativar um gatilho sozinho.
+- **Papéis da equipa:** **Administrador** (membros, conectores, webhooks, MCPs personalizados, motores), **Editor** (Agentes, trabalhos, projetos, Skills, memórias, gatilhos) e **Leitor** (conversa com Agentes e faz consultas só de leitura). Veja [o que cada papel pode fazer](/pt-pt/areas/team#o-que-cada-papel-pode-fazer).
+- **Acesso a conectores por Agente:** cada novo Agente começa **sem ligações externas**; autorize cada conector como **Nada**, **Personalizado** ou **Tudo**.
+- **Aprovar automaticamente ou perguntar antes:** escolha se os Agentes agem sozinhos ou esperam pelo seu OK. Os comandos perigosos, como apagar um disco ou uma base de dados, perguntam sempre. Os trabalhos delegados pelo Berga nunca herdam o Acesso total. Veja [Aprovação das ações](/pt-pt/security/action-approval).
+- **Gatilhos criados por Agentes:** começam sempre **DESLIGADOS (rascunho)** — um Agente nunca pode ativar um gatilho sozinho.
 
 ## Encriptação ponta a ponta: Vault, Incognito e notas seladas
 
-- **Vault:** guarda segredos e chaves encriptados ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; as saídas mostram `[vault:NAME]`). Um item nunca pode ser dado só a Bots ou Boxes — pelo menos um dispositivo pessoal confirmado tem de ficar como leitor. Veja [Vault](/pt-pt/areas/vault).
-- **Incognito:** conversa paralela só em texto encriptada ponta a ponta entre o seu dispositivo e o computador do Bot — sem ferramentas, fora do histórico, nunca entra em Memórias. Veja [Incognito](/pt-pt/bots/incognito).
+- **Vault:** guarda segredos e chaves encriptados ponta a ponta apenas para os seus dispositivos confirmados (o servidor nunca lê os valores; as saídas mostram `[vault:NAME]`). Um item nunca pode ser dado só a Agentes ou Boxes — pelo menos um dispositivo pessoal confirmado tem de ficar como leitor. Veja [Vault](/pt-pt/areas/vault).
+- **Incognito:** conversa paralela só em texto encriptada ponta a ponta entre o seu dispositivo e o computador do Agente — sem ferramentas, fora do histórico, nunca entra em Memórias. Veja [Incognito](/pt-pt/bots/incognito).
 - **Notas privadas do projeto (“Só eu”):** encriptadas ponta a ponta via Vault (ao contrário das **Notas** pessoais, guardadas no servidor sem encriptação ponta a ponta).
 
 <Accordion title="Detalhes técnicos de criptografia">
   - **Vault:** chaves **X25519** por dispositivo (chave privada no porta-chaves do SO), **HPKE (RFC 9180)** para troca de chaves e payloads **AES-256-GCM** (máx. **64 KiB** por item; os nomes dos itens não são encriptados).
-  - **Incognito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e o computador do Bot.
+  - **Incognito:** chave simétrica de 32 bytes por conversa embrulhada com **HPKE** para o seu dispositivo e o computador do Agente.
   - **Notas privadas do projeto (“Só eu”):** encriptadas com **`A256GCM`** via chaves do Vault.
 </Accordion>
 
@@ -37,24 +39,24 @@ O Mexerica organiza a segurança em camadas claras para que mantenha controlo di
 
 Cada computador tem três interruptores de acesso permanentes. Vêm ligados no seu próprio computador e desligados num computador da equipa:
 
-- **Ver o ecrã:** o bot pode olhar para o que está no ecrã e ler janelas. As capturas podem levar o que está no ecrã para o chat.
-- **Abrir e usar apps:** o bot pode clicar e escrever em aplicações neste computador. Pode agir em seu nome em tudo o que estiver aberto.
-- **Usar o terminal:** o bot pode executar comandos num terminal deste computador. Um comando pode ler, alterar ou apagar ficheiros.
+- **Ver o ecrã:** o Agente pode olhar para o que está no ecrã e ler janelas. As capturas podem levar o que está no ecrã para o chat.
+- **Abrir e usar apps:** o Agente pode clicar e escrever em aplicações neste computador. Pode agir em seu nome em tudo o que estiver aberto.
+- **Usar o terminal:** o Agente pode executar comandos num terminal deste computador. Um comando pode ler, alterar ou apagar ficheiros.
 
-O que está ligado, o bot faz sozinho, mesmo quando está ausente. O que está desligado mostra um cartão de aprovação na conversa, e nada corre sem a sua resposta. Um sim vale só para essa conversa: uma conversa partilhada não herda o acesso de outra pessoa. O Mac volta a verificar o interruptor em cada ação.
+O que está ligado, o Agente faz sozinho, mesmo quando está ausente. O que está desligado mostra um cartão de aprovação na conversa, e nada corre sem a sua resposta. Um sim vale só para essa conversa: uma conversa partilhada não herda o acesso de outra pessoa. O Mac volta a verificar o interruptor em cada ação.
 
 Só quem gere o computador (o dono e os gestores indicados) pode mudar estes interruptores:
 
-- **Área de trabalho:** em **Computadores**, abra o menu **⋯** do computador e escolha **Definições…**. Os interruptores estão em **O que o bot pode fazer neste computador sem pedir a si**.
+- **Área de trabalho:** em **Computadores**, abra o menu **⋯** do computador e escolha **Definições…**. Os interruptores estão em **O que o Agente pode fazer neste computador sem pedir a si**.
 - **iOS e Android:** no seu perfil, abra **Acesso ao computador**.
 
-No próprio computador, a janela da Área de trabalho mostra também o cartão **Quanta liberdade seus Bots têm aqui**, só a quem pode gerir o acesso. Não aparece numa Box:
+No próprio computador, a janela da Área de trabalho mostra também o cartão **Quanta liberdade seus Agentes têm aqui**, só a quem pode gerir o acesso. Não aparece numa Box:
 
-- **Manter os bots fora dos navegadores:** os bots não leem nem escrevem em navegadores web neste computador. Os campos de palavra-passe e de cartão ficam fora do alcance de qualquer forma. Desligado por predefinição no seu próprio computador.
-- **Perguntar antes de cada app:** os seus próprios bots perguntam no chat antes de usarem cada aplicação. Os convidados, os bots de outras pessoas e as tarefas automáticas perguntam sempre. Desligado por predefinição no seu próprio computador.
-- **Retomar pelo telemóvel:** depois de uma pausa, também pode retomar os bots deste computador pelo telemóvel. Ligado por predefinição no seu próprio computador.
+- **Manter os Agentes fora dos navegadores:** os Agentes não leem nem escrevem em navegadores web neste computador. Os campos de palavra-passe e de cartão ficam fora do alcance de qualquer forma. Desligado por predefinição no seu próprio computador.
+- **Perguntar antes de cada app:** os seus próprios Agentes perguntam no chat antes de usarem cada aplicação. Os convidados, os Agentes de outras pessoas e as tarefas automáticas perguntam sempre. Desligado por predefinição no seu próprio computador.
+- **Retomar pelo telemóvel:** depois de uma pausa, também pode retomar os Agentes deste computador pelo telemóvel. Ligado por predefinição no seu próprio computador.
 
-Enquanto segura o ecrã a partir do telemóvel, o bot fica em pausa. Parar um turno corta-lhe o acesso ao computador de imediato, e desligar um interruptor fecha o que está aberto.
+Enquanto segura o ecrã a partir do telemóvel, o Agente fica em pausa. Parar um turno corta-lhe o acesso ao computador de imediato, e desligar um interruptor fecha o que está aberto.
 
 ## Privacidade, telemetria e eliminação
 
@@ -74,6 +76,10 @@ Antes de um relato de falha, relato de erro, evento de diagnóstico ou relato de
 - campos de segurança como `Authorization`, `Cookie` e `Set-Cookie`;
 - formatos conhecidos de chaves e tokens.
 
+O Mexerica também oculta chaves reconhecidas em títulos, citações e mensagens ao guardar ou importar conversas. O filtro pode deixar passar formatos desconhecidos. Reveja o conteúdo antes de o partilhar.
+
+O Desktop oculta chaves e endereços de correio eletrónico reconhecidos nas notificações do sistema. Outros dados podem aparecer. Se o armazenamento de competências estiver lento, o Mexerica aguarda até três segundos pela atualização e verifica as cópias guardadas antes de as usar. Se faltar uma competência, tente novamente mais tarde.
+
 As visitas às páginas nunca levam o título de uma conversa, documento ou folha de cálculo.
 
 Isto fica sempre ligado e não precisa de nenhum ajuste. Não depende de **“Enviar relatórios de falhas e dados de uso”**, que fica em **Definições → Privacidade** e vem desligado por padrão. No cartão de envio do relato de suporte, a app avisa: **“Isto é exatamente o que será enviado. O seu nome nas pastas, palavras-passe em ligações e chaves já foram retirados.”** Em servidores mais antigos, o cartão mantém a limpeza anterior e não mostra essa frase.
@@ -90,7 +96,7 @@ Pode pedir a eliminação na app: abra **Áreas → Definições → Eliminar co
 
 ### Registos de execução da IA
 
-Guardamos o registo técnico de cada execução de um Bot (passos, ferramentas usadas e resultados) durante 30 dias para suporte e resolução de problemas e depois apagamo-lo. Também é apagado quando a equipa ou a conta é eliminada.
+Guardamos o registo técnico de cada execução de um Agente (passos, ferramentas usadas e resultados) durante 30 dias para suporte e resolução de problemas e depois apagamo-lo. Também é apagado quando a equipa ou a conta é eliminada.
 
 ## Licença e reporte de vulnerabilidades
 

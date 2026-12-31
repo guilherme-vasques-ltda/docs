@@ -1,21 +1,21 @@
 ---
 title: "Podstawowe pojęcia"
 sidebarTitle: "Podstawowe pojęcia"
-description: "Poznaj elementy składowe Mexerica Power: Zespół, Bot, Tura, Zlecenie, Skrzynka, Silnik i Komputer."
+description: "Poznaj elementy składowe Mexerica Power: Zespół, Agent, Tura, Zlecenie, Skrzynka, Silnik i Komputer."
 ---
 
-Mexerica Power porządkuje pracę z AI wokół kilku prostych pojęć, dzięki czemu możesz prowadzić Boty samodzielnie lub w zespole.
+Mexerica Power porządkuje pracę z AI wokół kilku prostych pojęć, dzięki czemu możesz prowadzić Agentów samodzielnie lub w zespole.
 
 ## Elementy przestrzeni roboczej
 
 | Pojęcie | Do czego służy |
 | :--- | :--- |
-| **Zespół** | Wspólna przestrzeń zawierająca członków (administrator, edytor lub obserwator), Boty, komputery, instrukcje zespołu i konektory. |
-| **Bot** | Stały pomocnik AI z nazwą, awatarem, właścicielem i stałymi instrukcjami. Prowadzi z Tobą ciągły czat i może dołączać do kanałów zespołu. |
-| **Tura** | Jeden cykl pracy Bota: czyta Twoją wiadomość (lub wyzwalacz automatyzacji), myśli, używa narzędzi i odpowiada. |
-| **Zlecenie** | Osobna rozmowa poświęcona jednej sprawie. Tworzona ręcznie (**Nowe zlecenie**) lub delegowana przez Bota jako zlecenie w tle. |
+| **Zespół** | Wspólna przestrzeń zawierająca członków (administrator, edytor lub obserwator), Agentów, komputery, instrukcje zespołu i konektory. |
+| **Agent** | Stały pomocnik AI z nazwą, awatarem, właścicielem i stałymi instrukcjami. Prowadzi z Tobą ciągły czat i może dołączać do kanałów zespołu. |
+| **Tura** | Jeden cykl pracy Agenta: czyta Twoją wiadomość (lub wyzwalacz automatyzacji), myśli, używa narzędzi i odpowiada. |
+| **Zlecenie** | Osobna rozmowa poświęcona jednej sprawie. Tworzona ręcznie (**Nowe zlecenie**) lub delegowana przez Agenta jako zlecenie w tle. |
 | **Zadanie** | Coś, co robi człowiek. Jest w **Moje zadania** lub **Wspólne zadania**, osobno od Zleceń. |
-| **Skrzynka** | Trzecia karta na pasku bocznym (po **Botach** i **Zleceniach**). Zawiera tylko elementy czekające na Twoją odpowiedź lub zgodę. |
+| **Skrzynka** | Trzecia karta na pasku bocznym (po **Agentach** i **Zleceniach**). Zawiera tylko elementy czekające na Twoją odpowiedź lub zgodę. |
 | **Komputer** | Lokalna lub zdalna maszyna, na której leżą pliki i wykonywane są polecenia — Twój laptop albo własny serwer. Zobacz [Komputery](/pl/bots/computers). |
 | **Silnik** | Narzędzie AI zainstalowane na tym komputerze (Claude Code, Codex, OpenCode, Grok Build, Antigravity lub Hermes), które wykonuje tury. |
 
@@ -23,14 +23,14 @@ Mexerica Power porządkuje pracę z AI wokół kilku prostych pojęć, dzięki c
 
 ```mermaid
 flowchart TD
-  A[Piszesz do Bota] --> B[Tura: czyta, planuje i uruchamia narzędzia]
+  A[Piszesz do Agenta] --> B[Tura: czyta, planuje i uruchamia narzędzia]
   B -->|załatwia od razu| R[Odpowiada w czacie]
   B -->|prosisz o delegowanie| T[Tworzy zlecenie pomocnicze w tle]
   B -->|potrzebuje decyzji lub zgody| Q[Wysyła element do Skrzynki]
-  T -->|kończy lub napotyka blokadę| REP[Raportuje do głównego Bota]
-  REP --> B2[Nowa tura Bota podsumowuje dla Ciebie]
+  T -->|kończy lub napotyka blokadę| REP[Raportuje do głównego Agenta]
+  REP --> B2[Nowa tura Agenta podsumowuje dla Ciebie]
   B2 --> R
-  Q -->|odpowiadasz, zatwierdzasz lub odrzucasz| W[Natychmiast budzi Bota]
+  Q -->|odpowiadasz, zatwierdzasz lub odrzucasz| W[Natychmiast budzi Agenta]
   W --> B
   G[Zaplanowana automatyzacja lub webhook] --> B
 ```
@@ -38,7 +38,7 @@ flowchart TD
 ## Zakres i granice
 
 - **Zespół vs zakres osobisty:** instrukcje, skills i konektory mogą być wspólne dla zespołu albo prywatne tylko dla Ciebie.
-- **Dziedziczenie przez zlecenie pomocnicze:** gdy Bot deleguje zlecenie w tle, przejmuje ono włączone połączenia i tryb uprawnień głównego Bota.
+- **Dziedziczenie przez zlecenie pomocnicze:** gdy Agent deleguje zlecenie w tle, przejmuje ono włączone połączenia i tryb uprawnień głównego Agenta.
 - **Komputer lokalny vs zdalny serwer:** osobisty laptop działa tylko wtedy, gdy jest włączony; zdalny serwer pozwala pracować dalej po zamknięciu laptopa.
 
 <Tip>
