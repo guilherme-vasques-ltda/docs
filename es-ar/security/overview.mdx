@@ -10,6 +10,8 @@ Mexerica organiza la seguridad en capas claras para que mantengas el control dir
 
 - **OTP por mail:** código de 6 dígitos válido por **10 minutos** (60 s para reenviar, máx. 5 intentos, 10/día por mail, 30/hora por IP). Sirve para registrarse y entrar.
 - **Google, Apple y OIDC:** nuevos registros con Google se permiten para `@gmail.com` / `@googlemail.com`; otros dominios entran primero con OTP por mail y pueden vincular Google en **Configuración → Privacidad y seguridad → Seguridad**.
+- Si empezaste a vincular una forma de entrar desde la app, confirmá el código que te llegó por mail y volvé a la misma app. Fijate en Configuración si quedó vinculada.
+- Si estás entrando a la app de otra forma, volvé a la app después de confirmar el código por mail. Si usás la verificación en dos pasos, completala en la app.
 - **Autenticación en dos factores (2FA TOTP):** app autenticadora estándar de 6 dígitos cada 30 s + **10 códigos de recuperación** de un solo uso. Mirá [cómo activarla](/es-ar/account#activar-la-verificación-en-dos-pasos).
 - **Passkeys:** hasta **10 Passkeys** por cuenta, solo en la app oficial de **Desktop**. Todavía no están disponibles en iPhone ni Android. **Requiere tener 2FA (TOTP) activo primero** — las Passkeys funcionan como segundo factor adicional, no como acceso sin contraseña por sí solas.
 - **Sesiones y dispositivos conectados:** los tokens vencen tras **14 días sin uso** o **30 días en total**. Revocá dispositivos puntuales o cerrá sesión en todos los demás desde **Configuración → Privacidad y seguridad → Dispositivos con sesión iniciada**.
@@ -73,6 +75,10 @@ Antes de que un reporte de falla, un reporte de error, un evento de diagnóstico
 - parámetros sensibles en links, como `token`, `key`, `secret`, `password`, `code`, `signature` y similares;
 - encabezados de seguridad como `Authorization`, `Cookie` y `Set-Cookie`;
 - formatos conocidos de claves y tokens.
+
+Mexerica también oculta las claves que reconoce en títulos, citas y mensajes al guardar o importar conversaciones. El filtro puede pasar por alto formatos desconocidos. Revisá el contenido antes de compartirlo.
+
+Desktop oculta las claves y direcciones de correo que reconoce en las notificaciones del sistema. Otros datos pueden quedar visibles. Si el almacenamiento de habilidades está lento, Mexerica espera hasta tres segundos por la actualización y verifica las copias guardadas antes de usarlas. Si falta una habilidad, volvé a intentarlo más tarde.
 
 Las visitas de página nunca llevan el título de una conversación, documento u hoja de cálculo.
 

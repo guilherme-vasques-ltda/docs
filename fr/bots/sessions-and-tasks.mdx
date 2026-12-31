@@ -20,6 +20,8 @@ Dans un groupe, chacun peut voir quand un Bot prépare une réponse pour ce grou
 
 ## Jobs, duplication, plans et partage
 
+Si 50 étapes sur 54 sont terminées, la progression indique 50 sur 54 et les quatre étapes restantes. Si une partie des étapes manque, vous voyez **Liste partielle**.
+
 - **Jobs autonomes et délégués :** lancez-en un avec **New job**, ou laissez Berga ou un autre Bot créer un Job d’aide en arrière-plan qui rend compte une fois terminé.
 - **Dupliquer (`/fork`) :** choisissez **Fork job** (ou **Dupliquer le Bot**) dans le menu de la conversation, ou tapez `/fork`, pour essayer une autre voie sans changer l’originale. Pour travailler séparément sur du code, utilisez une [copie isolée](/fr/areas/isolated-copies).
 - **Plan de travail :** un plan étape par étape avec un **Résultat attendu** et jusqu’à 20 étapes. Vous pouvez **Approuver**, **Valider l’étape**, **Demander des modifications**, **Suspendre**, **Reprendre** ou **Annuler le plan**, et chaque étape peut porter des preuves. Toute personne qui peut lire le Job voit le plan ; approuver ne déclenche pas un Bot à lui seul.
@@ -91,6 +93,7 @@ Quand vous confirmez un plan qu’un Bot envoie à un service de code connecté 
 Un Bot peut lancer la conversation quand il a quelque chose à dire sur son propre travail. C’est désactivé pour chaque Bot. Ouvrez les réglages du Bot (sur téléphone, ses détails) et, sous **Engager la conversation**, activez **Laisser ce Bot vous écrire en premier**.
 
 - **Quand il écrit :** une question vous attend depuis 2 heures, un Job s’est terminé il y a 1 heure et vous n’y êtes pas revenu, ou une échéance arrive dans les 24 heures. Sinon, il se tait.
+- Le Bot donne la priorité à l’échéance la plus proche si elle tombe avant la prochaine vérification. Avant de vous écrire, il vérifie que le sujet est toujours en attente. Même si vous changez de sujet, il peut encore vous transmettre un résultat en attente.
 - **Il ne fait que parler :** il n’agit jamais de lui-même. Il n’écrit que dans votre conversation privée avec lui, jamais dans un groupe.
 - **Limites :** jusqu’à **4** messages par jour pour chaque Bot et **6** par jour tous Bots confondus. Chaque Bot demande à l’IA jusqu’à 4 fois par jour s’il doit écrire, et cela compte dans votre usage d’IA.
 - **Quand il reste silencieux :** pendant les **Heures calmes** (de 22 h à 8 h tant que vous ne les changez pas), en Concentration et en **Ne pas déranger**.
@@ -98,6 +101,8 @@ Un Bot peut lancer la conversation quand il a quelque chose à dire sur son prop
 - **Sur Desktop uniquement :** changez les heures calmes, cliquez sur **Tester** pour voir ce qu’il dirait maintenant sans rien envoyer, lisez **Dernières décisions** et ouvrez **Pourquoi ai-je reçu ceci ?** sous un message qu’il a lancé.
 
 ## Compteurs de la barre latérale
+
+Sur ordinateur, quand un Agent épinglé demande votre aide et que la barre latérale est ouverte, son fond change brièvement de couleur. L’Agent reste à sa place. Les demandes précédentes restent dans la boîte de réception.
 
 Dans **Bots**, les groupes de sessions et la liste repliée des Jobs d’aide d’un Bot sur Desktop, de petits compteurs montrent ce qui a besoin de vous : un nombre orange pour les conversations ou les Jobs d’aide qui vous attendent (le même orange que le point d’attente de la ligne ; de `1` à `9`, puis `9+`) et une icône d’alerte rouge avec le nombre à côté pour ceux qui ont échoué (de `1` à `9`, puis `9+`). Au survol d’un compteur, le total s’affiche en toutes lettres, et les lecteurs d’écran entendent la même chose.
 
@@ -135,11 +140,11 @@ Le serveur de votre équipe doit être à jour. L’iPhone, Android et la CLI n�
 
 ## Utilisation détaillée de la conversation (Desktop)
 
-Sur Desktop, après une réponse, le petit anneau à droite de la zone de saisie montre quelle part de l’espace de conversation est utilisée. Cliquez dessus (ou placez-y le focus et appuyez sur Entrée ; le tactile marche aussi) pour ouvrir le détail ; Échap le ferme.
+Sur Desktop, le pourcentage sous la zone de saisie montre quelle part de l’espace de la conversation est utilisée. Cliquez dessus pour ouvrir le détail. **Indisponible** signifie qu’il n’y a pas de mesure confirmée pour ce modèle.
 
 Le détail montre la part utilisée, ce qui reste, **Total utilisé** et, seulement quand le fournisseur d’IA les indique : **Lu pour la première fois** (nouveau texte lu par l’IA dans la dernière réponse), **Relu dans la conversation** (texte plus ancien relu à moindre coût), **Gardé pour la prochaine réponse** (texte conservé pour être réutilisé dans la réponse suivante) et **Écrit dans la dernière réponse** (ce que l’IA a écrit). Quand le fournisseur n’en indique qu’une partie, une courte note dit qu’il n’indique pas les autres ; un fournisseur ou un ancien serveur qui n’en indique aucune ne montre que le total.
 
-Sur Desktop seulement pour l’instant : iOS, Android et la CLI n’affichent pas l’anneau.
+Pour l’instant, ce détail existe seulement sur Desktop.
 
 ## La liste d’étapes du Bot (Desktop)
 
@@ -217,6 +222,8 @@ La recherche (**⌘K** / **Ctrl+K**) trouve aussi des mots dans les messages, pa
 2. Les messages correspondants apparaissent dans leur propre groupe **Messages**. Pour ne voir qu’eux, choisissez le filtre **Messages**.
 3. Chaque résultat montre la conversation, un court extrait avec vos mots surlignés, l’expéditeur et la date. Cliquez dessus (ou appuyez sur Entrée) pour ouvrir la conversation à ce message.
 
+Sur Desktop, quand vous ouvrez un message très ancien d’un travail, vous accédez directement à cet extrait de la conversation. Il s’affiche à part, au-dessus des messages récents. Cliquez sur **Aller aux plus récents** pour revenir à la conversation en cours.
+
 - **Pièces jointes :** les noms des fichiers joints sont aussi cherchés, et le résultat montre le fichier trouvé. Pour chercher aussi à l’intérieur des PDF et des `.zip`, activez **Chercher aussi dans les fichiers**, qui apparaît sous les filtres quand le serveur le propose. L’option est désactivée au départ et ne couvre que les fichiers envoyés après que le serveur a commencé à les lire.
 - **Ce qui est cherché :** seulement les conversations et canaux que vous pouvez ouvrir en ce moment. Si vous perdez l’accès, leurs messages n’apparaissent plus. Les messages supprimés ou retirés sortent de la recherche. Les conversations archivées et la conversation de Berga ne sont pas cherchées.
 - **Limites :** jusqu’à 200 caractères par recherche. Les résultats arrivent par 20 ; cliquez sur **Charger plus** pour les suivants.
@@ -229,7 +236,7 @@ L’iPhone et Android ont aussi une recherche, et sur Desktop elle trouve aussi 
 
 La **Boîte de réception** ne contient que ce qui vous attend (**Attend votre réponse**, **En attente de vous**, **À examiner** et **Mentions**) :
 
-- **Cartes de décision et d’approbation d’outils :** **Approuver une fois**, **Refuser**, **Choisir** ou **Ignorer**.
+- **Cartes de décision et d’approbation d’outils :** **Approuver une fois**, **Refuser**, **Choisir** ou **Ignorer**. Sur Desktop, une fois votre décision acceptée, la demande ne se rouvre pas à la reconnexion. Examinez chaque nouvelle demande séparément.
 - **Je ne comprends pas (Desktop, iPhone et Android) :** le Bot explique la même question avec des mots simples, avec ce qui arrive pour chaque option et un exemple. L’explication apparaît sur la carte, sous **En d’autres termes**. Demander ne compte jamais comme une réponse : la question reste ouverte avec les mêmes options. Cela marche jusqu’à 3 fois par question et n’apparaît pas sur les cartes de secret. Quand le Bot demande la permission d’une action, cette carte a aussi le bouton : Mexerica AI ou votre Claude connecté explique l’action avec des mots simples, jusqu’à 3 fois par carte. Demander n’approuve ni ne refuse jamais.
 - **Enregistrer un secret dans le Coffre :** quand un Bot demande un identifiant, la carte le chiffre et l’enregistre directement dans le [Vault](/fr/areas/vault) sur votre appareil. La valeur **n’apparaît jamais dans la conversation ni pour l’IA**.
 - **Mentions et demandes d’accès à l’ordinateur.**
@@ -242,3 +249,8 @@ Sur un **Desktop** plus récent que la 0.179.0 :
 - **Tous / Non lus :** sous **Actif / Reportées / Terminé**, ne voyez que les conversations actives qui ont du nouveau. La conversation ouverte reste dans la liste jusqu’à ce que vous la quittiez.
 - **Aperçu d’un Bot épinglé :** survolez-le pour voir son dernier message et son état, sans l’ouvrir ni le marquer comme lu. **Esc** le ferme.
 - **Une réponse qui n’a pas pu être envoyée :** la question revient avec la raison et avec ce que vous aviez choisi ou écrit. Cliquez de nouveau sur **Envoyer**. Elle revient vide si le Bot a changé la question, si vous avez rechargé l’application, ainsi que pour les approbations et les secrets.
+
+
+Sur Desktop, ouvrez Mes demandes à côté de la conversation pour retrouver et copier vos demandes précédentes. Seuls les messages chargés apparaissent. Chargez les messages antérieurs pour les inclure. Si vous quittez une question ordinaire, votre texte et vos choix peuvent être récupérés tant que la même fenêtre reste ouverte. Les mots de passe et approbations sont exclus. Dans une conversation de travail, sélectionnez un passage enregistré pour poser une question privée. La réponse isolée peut consommer du solde. Fermez-la ou ajoutez-la au brouillon avant l’envoi.
+
+La récupération est limitée au même compte, à la même conversation et à la même version de la question. Utilisez **Supprimer le brouillon** pour effacer le texte et les choix récupérés.

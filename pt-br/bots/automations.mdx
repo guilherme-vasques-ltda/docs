@@ -17,7 +17,7 @@ As **Automações** (os **gatilhos**) permitem que um Bot execute trabalho recor
 ## Filtros, ritmo e segurança
 
 - **Gatilhos criados por Bots nascem desligados (rascunho):** um Bot pode preparar um gatilho como rascunho, mas **nunca consegue ligá-lo sozinho** — somente uma pessoa pode revisar e ativar.
-- **Pausa automática por falha:** após **5 falhas consecutivas**, o servidor pausa o gatilho automaticamente para evitar repetições de erro.
+- **Pausa automática por falha:** após **5 falhas consecutivas**, o servidor pausa o gatilho automaticamente para evitar repetições de erro. Se você parar uma execução, ela não conta como falha.
 - **Servidor desligado na hora marcada:** a automação roda uma vez, assim que o servidor volta, e depois segue a agenda normal. Um relatório das 8h pode chegar às 15h, por exemplo. Se ela perdeu vários horários, ou se o próximo chega antes de a execução atrasada começar, só a mais recente roda. Se a execução atrasada já estiver em andamento, a próxima roda depois dela.
 - **Controle de frequência:** quando chegam vários eventos em sequência, o Mexerica agrupa enxurradas de até **20 entregas** dentro do intervalo mínimo configurado e segura excessos temporariamente.
 - **Filtros, validade e deduplicação:** na configuração do gatilho você pode filtrar eventos por remetente ou conteúdo, ignorar entregas repetidas, definir data de expiração e escolher quais credenciais ficam liberadas para aquela execução.
@@ -38,7 +38,17 @@ No Mexerica Desktop, ligue **Um trabalho por item** quando uma automação perco
   O Bot escolhe o identificador de cada item, então um identificador que muda entre execuções pode repetir um item. A opção não vale para automações que só publicam em um canal.
 </Note>
 
+### Um orçamento por pedido
+
+No Desktop, edite a automação e, em **Um trabalho por item**, ligue **Exigir um orçamento por pedido**. O dono pode ativar a opção, desligada por padrão, se o destino for o Bot do projeto ou um trabalho dele e o projeto permitir gravar entregáveis internos.
+
+A lista separa o estado do trabalho do estado do orçamento. **Entregue** indica que aquela tentativa gravou um orçamento interno para aquele pedido. Use **Abrir orçamento** para ler a revisão vinculada. Se o orçamento estiver como **Faltou entregar** ou **Sem confirmação**, use **Conferir trabalho** quando disponível. Um relato do Bot, sozinho, não confirma a entrega.
+
+Cada tentativa pode criar um orçamento. Você decide se aprova, exporta ou envia o documento. Para repetir o trabalho, use **Tratar de novo**.
+
 ## Próximos 7 dias
+
+No Desktop, depois de repetir um pedido sobre suas próximas automações no chat privado com seu Bot, escolha **Experimentar uma vez** e confirme a leitura da agenda. A prévia mostra a próxima execução de cada automação nos próximos sete dias e usa apenas a agenda do Power. Para repetir o resumo, escolha o horário, confira o fuso e salve.
 
 **Onde funciona:** Desktop.
 
@@ -76,6 +86,10 @@ Uma automação pode começar quando você chega a um lugar ou sai dele, mesmo c
 
 ## Calendário de automações
 
+Na visão **Mês** do computador, se uma automação ainda tiver quatro ou mais horários no mesmo dia, eles ocupam uma linha. Clique nela para ver cada horário. Falhas e outros compromissos continuam separados.
+
+No Desktop, escolha **Automações** no rodapé da barra lateral da equipe. O calendário abre na área principal, e a barra lateral fica como estava. Mesmo recolhida, a barra da equipe continua disponível. **Automações** fica selecionado.
+
 O ícone de calendário na barra lateral abre o **Calendário de automações**, nas visões **Mês**, **Semana** e **Dia**. Ele reúne:
 
 - execuções passadas e próximas das automações;
@@ -86,6 +100,8 @@ O ícone de calendário na barra lateral abre o **Calendário de automações**,
 - posts agendados nas suas contas conectadas do Otto, só para leitura.
 
 Em **Filtros**, na lateral, escolha o que aparece. No topo ficam as abas **Loops** e **Verificações únicas**, quando o servidor oferece. Veja [Loops](/pt-br/bots/loops) e [Verificações únicas](/pt-br/bots/one-time-checks).
+
+No Desktop, o calendário abre em **Semana**. O botão de filtro abre o painel lateral com o minicalendário e todas as fontes, e o app lembra se você o deixou aberto. Com o painel fechado, janelas largas mostram até quatro atalhos para esconder ou mostrar uma fonte.
 
 **No Google Agenda, você decide:** um Bot só mexe na sua agenda quando você pede numa conversa direta. Convidar pessoas e apagar eventos com convidados só dá para fazer por você, no app. Alguns servidores pedem uma autorização separada do Google para os Bots lerem a agenda. Nesse modo, eles não criam, mudam nem apagam eventos.
 
@@ -112,6 +128,10 @@ Em **Filtros**, na lateral, escolha o que aparece. No topo ficam as abas **Loops
 
 ## Editar uma automação
 
+No computador, abra uma automação recorrente sua e escolha **Duplicar**, se disponível. Selecione uma conversa privada, confira o texto, o horário e o fuso e salve a cópia desligada. Verifique as contas do novo destino antes de ativar. A cópia não herda aprovações nem histórico. Algumas regras especiais impedem a duplicação.
+
+No piloto de leitura privada, desligado por padrão, edite uma rotina com horário no computador. Escolha separadamente a categoria de Notas, a lista de Minhas tarefas ou os campos de Pessoas. Confira o que a IA do Agente vai receber antes de autorizar. A leitura pode consumir saldo. O resultado fica em particular no histórico da rotina. Ela não envia mensagens nem altera seus dados nesse modo. Retire o acesso quando quiser. Se mudar as instruções ou o destino, revise a permissão de novo. Em Notas, isso inclui o texto completo das notas selecionadas. Se retirar a última permissão, a rotina fica em espera. Para voltar ao modo comum, confirme essa escolha à parte.
+
 **Onde funciona:** Desktop. Só quem é dono da automação pode editar.
 
 1. Abra a automação no painel lateral da conversa, em **Editar Bot → Automações** ou nos detalhes do calendário.
@@ -122,6 +142,10 @@ Em **Filtros**, na lateral, escolha o que aparece. No topo ficam as abas **Loops
 Salvar não liga nem desliga a automação, e o histórico de execuções continua lá.
 
 **Tempo limite por execução** é opcional, de **30 segundos a 30 minutos**. O tempo começa a contar quando o Bot aceita a execução, não enquanto ela espera na fila. Quando acaba, o Bot para e a execução conta como falha. O que ele já fez não é desfeito.
+
+No computador, use **Inserir dado** e **Ver exemplo** para conferir a instrução sem salvar ou executar a rotina. Para novos e-mails do Gmail, compare uma mensagem com várias juntas. Cada mensagem tem seu próprio código. O exemplo sublinha os dados que faltam.
+
+No Desktop, confira a próxima execução depois de mudar o horário, o fuso ou a validade. Se ela cair no vencimento ou depois dele, o app mostra os dois horários no seu fuso. Use **Ajustar horário** ou **Ajustar validade** para ir ao campo correspondente.
 
 ## Criar um webhook ou uma automação por evento
 
@@ -135,6 +159,8 @@ Salvar não liga nem desliga a automação, e o histórico de execuções contin
 Para um evento do Gmail ou do Google Agenda, conecte antes a sua conta pessoal do Google em [Plugins Mexerica](/pt-br/integrations/mexerica-plugins).
 
 ## Checagem antes de acordar
+
+No piloto de Pessoas, escolha uma tarefa privada e informe o nome exato da data. Selecione uma pessoa ou todas. Autorize e teste. Só o dia e o mês são comparados no fuso da rotina. O Bot recebe um aviso sem os dados do contato. Se mudar a instrução ou o horário, autorize de novo.
 
 **Onde funciona:** você configura no Desktop, em automações com horário. Vem disponível, mas o administrador do servidor pode desligar.
 
@@ -164,6 +190,10 @@ A automação olha primeiro os seus próprios dados e só acorda o Bot se algo m
 - **Webhook e evento de conta:** usam um evento de teste, então o Bot pode não achar nada para fazer.
 - **Se o Bot estiver ocupado:** a execução espera ele terminar.
 - **Quem pode usar:** só quem é dono da automação. Um Bot nunca usa este botão.
+
+Se a rotina não começar, procure o horário perdido no calendário após 15 minutos. Trocar o nome ou as instruções mantém o aviso. Mudar o horário, mudar o fuso ou reativar a rotina inicia uma nova contagem.
+
+Se uma automação perder um horário porque a ferramenta está indisponível no computador conectado, o primeiro aviso informa o horário e o motivo. Confira a ferramenta antes de executar de novo.
 
 ## Avisar só quando houver novidade
 
@@ -237,3 +267,12 @@ Depois da execução, uma Box grátis pausa após 30 minutos sem uso. Uma Box de
 - [Fluxos de trabalho](/pt-br/bots/workflows): etapas com aprovação de uma pessoa, e como consertar uma automação parada.
 - [Loops](/pt-br/bots/loops): o Bot volta a conferir um assunto sozinho.
 - [Verificações únicas](/pt-br/bots/one-time-checks): olhar um endereço da web uma vez, sem IA.
+
+
+No Desktop, edite sua automação agendada e escolha quanto saldo preservar e o tempo máximo de espera para uma consulta flexível. A opção começa desligada. Durante a espera, o editor mostra a previsão de renovação. Para cancelar, desligue a opção e salve. Editar ou desativar a agenda também cancela a espera. Rodar agora mantém o horário normal. O piloto precisa de uma leitura atual da mesma conta. Se a renovação for desconhecida ou posterior ao prazo, vale a agenda normal. Antes de retomar, o acesso, a conta e as configurações são conferidos novamente.
+
+
+No piloto opcional do Desktop, a oferta da agenda semanal aparece após pedidos iguais respondidos em dias locais diferentes dentro de uma semana. Dispensar oculta essa oferta para o mesmo Agente, conta e equipe neste aparelho por 14 dias. Você ainda pode criar uma automação por conta própria.
+
+
+O piloto atende Agentes locais que perguntam antes de agir e não têm permissões de ação automática. A renovação precisa ocorrer antes do prazo e da próxima execução agendada. Durante a espera, o servidor tenta novamente até o prazo se a leitura estiver indisponível ou o saldo continuar baixo. Mudanças na conta ou nas configurações cancelam a espera. O editor mostra o resultado de falha ou cancelamento junto ao horário original.

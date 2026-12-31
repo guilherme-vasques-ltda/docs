@@ -17,7 +17,7 @@ description: "Planuj powtarzalne rutyny, uruchamiaj Boty przez webhooki lub zdar
 ## Filtrowanie, tempo i bezpieczeństwo
 
 - **Wyzwalacze tworzone przez Bota startują WYŁĄCZONE (szkic):** Bot może przygotować wyzwalacz, ale **nigdy nie może go sam włączyć** — człowiek zawsze musi go sprawdzić i włączyć.
-- **Automatyczna pauza przy powtarzających się błędach:** po **5 kolejnych błędach** serwer automatycznie wstrzymuje wyzwalacz, aby zatrzymać pętle błędów.
+- **Automatyczna pauza przy powtarzających się błędach:** po **5 kolejnych błędach** serwer automatycznie wstrzymuje wyzwalacz, aby zatrzymać pętle błędów. Jeśli samodzielnie zatrzymasz uruchomienie, nie liczy się ono jako błąd.
 - **Serwer wyłączony o zaplanowanej porze:** automatyzacja uruchamia się raz, gdy tylko serwer wróci, a potem działa dalej według harmonogramu. Na przykład raport z 8:00 może przyjść o 15:00. Jeśli przepadło kilka terminów albo kolejny nadejdzie, zanim spóźnione uruchomienie się zacznie, wykona się tylko najnowsze. Jeśli spóźnione uruchomienie już trwa, następne wykona się po nim.
 - **Kontrola tempa:** gdy jednocześnie napływa wiele zdarzeń, Mexerica łączy serie do **20 dostarczeń** w ustawionym minimalnym odstępie i chwilowo wstrzymuje nadmiarowy ruch.
 - **Filtry, wygasanie i deduplikacja:** w konfiguracji wyzwalacza możesz filtrować zdarzenia według nadawcy lub treści, pomijać duplikaty, ustawiać datę wygaśnięcia i wybierać, jakich poświadczeń Bot może używać podczas działania.
@@ -38,7 +38,21 @@ W Mexerica Desktop włącz **Jedno zlecenie na element**, gdy automatyzacja prze
   Identyfikator każdego elementu wybiera Bot, więc identyfikator zmieniający się między uruchomieniami może powtórzyć element. Opcja nie działa w automatyzacjach, które tylko publikują na kanale.
 </Note>
 
+### Jedna wycena na zamówienie
+
+Na komputerze otwórz edycję automatyzacji i włącz **Wymagaj jednej wyceny na zamówienie** w sekcji **Jedno zlecenie na element**. Opcja jest domyślnie wyłączona. Właściciel może ją włączyć, jeśli celem automatyzacji jest Bot projektu lub jedno z jego zleceń, a projekt pozwala zapisywać wewnętrzne dokumenty.
+
+Lista osobno pokazuje stan zlecenia i stan wyceny. **Dostarczona** oznacza, że w tej próbie zapisano wewnętrzną wycenę dla danego zamówienia. Wybierz **Otwórz wycenę**, aby przeczytać powiązaną wersję. Jeśli widzisz **Brak wyceny** lub **Niepotwierdzona**, wybierz **Sprawdź pracę**, o ile ta opcja jest dostępna. Sam raport Bot nie potwierdza dostarczenia.
+
+W każdej próbie może powstać jedna wycena. Ty decydujesz, czy zatwierdzić, wyeksportować lub wysłać dokument. Wybierz **Obsłuż ponownie**, aby powtórzyć zlecenie.
+
 ## Kalendarz automatyzacji
+
+W widoku **Miesiąc** na komputerze co najmniej cztery nadchodzące uruchomienia tej samej automatyzacji w jednym dniu zajmują jeden wiersz. Kliknij go, aby zobaczyć wszystkie godziny. Błędy i inne wydarzenia widać osobno.
+
+W Desktop zapytaj dwa razy swojego Bot w prywatnej rozmowie o nadchodzące automatyzacje. Wypróbuj raz i potwierdź odczyt harmonogramu. Podgląd korzysta z kalendarza Power i pokazuje termin następnego uruchomienia każdej automatyzacji w ciągu siedmiu dni. Aby powtarzać podsumowanie, wybierz godzinę, sprawdź strefę czasową i zapisz.
+
+W aplikacji komputerowej wybierz **Automatyka** u dołu paska bocznego zespołu. Kalendarz otworzy się w głównej części okna, a pasek boczny pozostanie bez zmian. Pasek boczny zespołu jest dostępny także po zwinięciu. Opcja **Automatyka** pozostaje zaznaczona.
 
 Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** w widokach **Miesiąc**, **Tydzień** i **Dzień**. Łączy:
 
@@ -50,6 +64,8 @@ Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** w widokach
 - posty zaplanowane na podłączonych kontach Otto, tylko do odczytu.
 
 W filtrach z boku wybierasz, co się pokazuje. Na górze są karty **Loopy** i **Jednorazowe sprawdzenia**, gdy serwer je oferuje. Zobacz [Loopy](/pl/bots/loops) i [Jednorazowe sprawdzenia](/pl/bots/one-time-checks).
+
+Na Desktopie kalendarz otwiera się w widoku **Tydzień**. Przycisk filtra otwiera panel boczny z małym kalendarzem i wszystkimi źródłami, a aplikacja pamięta, czy był otwarty. Gdy panel jest zamknięty, szerokie okna pokazują do czterech skrótów do ukrywania i pokazywania źródła.
 
 **W Kalendarzu Google decydujesz Ty:** Bot rusza Twój kalendarz tylko, gdy poprosisz w rozmowie bezpośredniej. Zapraszać osoby i usuwać wydarzenia z gośćmi możesz tylko Ty, w aplikacji. Niektóre serwery wymagają osobnej autoryzacji Google, by Boty mogły czytać kalendarz. W tym trybie nie mogą tworzyć, zmieniać ani usuwać wydarzeń.
 
@@ -112,6 +128,10 @@ Automatyzacja może ruszyć, gdy przyjdziesz w jakieś miejsce lub z niego wyjdz
 
 ## Edytuj automatyzację
 
+Na komputerze otwórz własną cykliczną automatyzację i wybierz opcję **Duplikat**, jeśli jest dostępna. Wybierz prywatną rozmowę, sprawdź treść, godzinę i strefę czasową i zapisz wyłączoną kopię. Przed jej włączeniem sprawdź konta. Zgody i historia pozostają w oryginale. Niektóre reguły uniemożliwiają kopiowanie.
+
+Pilotaż prywatnego odczytu jest domyślnie wyłączony. Na komputerze edytuj zaplanowaną automatyzację. Osobno wybierz kategorię notatek, listę swoich zadań lub pola w sekcji Osoby. Przed zezwoleniem sprawdź, co otrzyma AI używana przez Agenta. Odczyt może zużywać kredyty. Tylko Ty widzisz wynik w historii automatyzacji. W tym trybie nie wysyła ona wiadomości ani nie zmienia Twoich danych. Dostęp możesz wycofać w dowolnym momencie. Po zmianie instrukcji lub miejsca docelowego ponownie sprawdź uprawnienia. Dostęp do notatek obejmuje pełną treść wybranych notatek. Po cofnięciu ostatniego uprawnienia automatyzacja czeka. Powrót do zwykłego trybu wymaga osobnego potwierdzenia.
+
 **Gdzie działa:** komputer. Edytować może tylko właściciel automatyzacji.
 
 1. Otwórz automatyzację w panelu bocznym rozmowy, w **Edytuj Bot → Automatyzacje** albo w szczegółach kalendarza.
@@ -122,6 +142,10 @@ Automatyzacja może ruszyć, gdy przyjdziesz w jakieś miejsce lub z niego wyjdz
 Zapisanie nie włącza ani nie wyłącza automatyzacji, a wcześniejsze uruchomienia zostają.
 
 **Limit czasu na uruchomienie** jest opcjonalny, od **30 sekund do 30 minut**. Zegar rusza, gdy Bot przyjmie uruchomienie, nie gdy czeka w kolejce. Po upływie czasu Bot się zatrzymuje, a uruchomienie liczy się jako błąd. Tego, co już zrobił, nie cofa się.
+
+Na komputerze wstaw pole i wyświetl przykład, aby sprawdzić instrukcję bez zapisywania ani uruchamiania automatyzacji. W Gmailu porównaj nową wiadomość z grupą wiadomości. Każda ma własny kod. Brakujące dane są podkreślone.
+
+Na komputerze sprawdź następne uruchomienie po zmianie harmonogramu, strefy czasowej lub daty wygaśnięcia. Jeśli wypada w chwili wygaśnięcia lub później, aplikacja pokaże oba terminy w Twojej strefie czasowej. Wybierz **Zmień harmonogram** lub **Zmień datę wygaśnięcia**, aby przejść do odpowiedniego pola.
 
 ## Utwórz automatyzację z webhookiem lub zdarzeniem z konta
 
@@ -135,6 +159,8 @@ Zapisanie nie włącza ani nie wyłącza automatyzacji, a wcześniejsze uruchomi
 Dla zdarzenia z Gmaila lub Kalendarza Google najpierw podłącz swoje osobiste konto Google w [Mexerica Plugins](/pl/integrations/mexerica-plugins).
 
 ## Sprawdź przed obudzeniem
+
+W pilotażu Osób wybierz prywatne zadanie i wpisz dokładną nazwę daty. Wybierz jedną osobę lub wszystkich. Zezwól na sprawdzenie i je przetestuj. Porównujemy tylko dzień i miesiąc w strefie czasowej harmonogramu. Bot otrzymuje sygnał bez danych kontaktowych. Po zmianie instrukcji lub harmonogramu ponownie wyraź zgodę.
 
 **Gdzie działa:** ustawiasz na komputerze, dla automatyzacji z harmonogramem. Domyślnie dostępne, ale administrator serwera może to wyłączyć.
 
@@ -164,6 +190,10 @@ Automatyzacja najpierw patrzy na Twoje dane i budzi Bota tylko, gdy coś się zm
 - **Webhooki i zdarzenia z konta:** używają zdarzenia testowego, więc Bot może nie znaleźć nic do zrobienia.
 - **Jeśli Bot jest zajęty:** uruchomienie czeka, aż skończy.
 - **Kto może użyć:** tylko właściciel automatyzacji. Bot nigdy nie używa tego przycisku.
+
+Jeśli automatyzacja się nie uruchomi, po 15 minutach sprawdź w kalendarzu pominięty termin. Zmiana nazwy lub instrukcji zachowuje powiadomienie. Zmiana harmonogramu, strefy czasowej lub ponowne włączenie automatyzacji rozpoczyna liczenie od nowa.
+
+Jeśli automatyzacja nie ruszy, bo narzędzie na połączonym komputerze jest niedostępne, pierwszy alert poda godzinę i przyczynę. Sprawdź narzędzie przed ponownym uruchomieniem.
 
 ## Powiadamiaj tylko o nowościach
 
@@ -237,3 +267,12 @@ Po uruchomieniu darmowy Box wstrzymuje się po 30 minutach bez użycia. Box w pl
 - [Przepływy pracy](/pl/bots/workflows): kroki z zatwierdzeniem przez człowieka i naprawa zatrzymanej automatyzacji.
 - [Loopy](/pl/bots/loops): Bot sam wraca do sprawy.
 - [Jednorazowe sprawdzenia](/pl/bots/one-time-checks): zajrzenie pod adres internetowy raz, bez AI.
+
+
+Na Desktop edytuj zaplanowaną automatyzację i wybierz rezerwę środków oraz maksymalny czas oczekiwania dla elastycznego odczytu. Opcja jest początkowo wyłączona. Podczas oczekiwania edytor pokazuje przewidywany czas odnowienia. Aby anulować, wyłącz opcję i zapisz. Zmiana lub wyłączenie harmonogramu także anuluje oczekiwanie. Uruchom teraz działa jak zwykle. Pilotaż wymaga aktualnego odczytu tego samego konta. Jeśli termin odnowienia jest nieznany lub wypada po terminie, obowiązuje zwykły harmonogram. Przed wznowieniem dostęp, konto i ustawienia są ponownie sprawdzane.
+
+
+W opcjonalnym pilotażu na Desktop propozycja tygodniowej agendy pojawia się po jednakowych prośbach z odpowiedzią w różnych lokalnych dniach tygodnia. Odrzucenie ukrywa propozycję dla tego samego Agenta, konta i zespołu na tym urządzeniu przez 14 dni. Nadal możesz samodzielnie utworzyć automatyzację.
+
+
+Pilotaż obejmuje lokalnych Agentów pytających przed działaniem, bez automatycznych uprawnień. Odnowienie musi nastąpić przed terminem i kolejnym uruchomieniem. Podczas oczekiwania serwer sprawdza ponownie do terminu, jeśli odczyt jest niedostępny lub saldo nadal niskie. Zmiana konta lub ustawień anuluje oczekiwanie. Edytor pokazuje wynik błędu lub anulowania przy pierwotnym czasie.
