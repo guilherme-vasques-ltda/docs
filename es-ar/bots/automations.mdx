@@ -17,7 +17,7 @@ Las **Automatizaciones** (**disparadores**) permiten que un Bot corra rutinas pr
 ## Filtros, ritmo y seguridad
 
 - **Los disparadores creados por Bots arrancan APAGADOS (borrador):** un Bot puede armar un borrador, pero **nunca puede activarlo solo** — siempre una persona tiene que revisarlo y prenderlo.
-- **Pausa automática por fallas seguidas:** tras **5 fallas consecutivas**, el servidor pausa automáticamente el disparador para frenar bucles de error.
+- **Pausa automática por fallas seguidas:** tras **5 fallas consecutivas**, el servidor pausa automáticamente el disparador para frenar bucles de error. Si frenás una ejecución vos, no cuenta como una falla.
 - **Servidor apagado a la hora programada:** la automatización corre una vez, apenas vuelve el servidor, y después sigue con su horario normal. Por ejemplo, un informe de las 8 puede llegarte a las 15. Si se perdió varios horarios, o si el próximo llega antes de que arranque la ejecución atrasada, corre solo la más reciente. Si la ejecución atrasada ya está en marcha, la próxima corre después.
 - **Control de ritmo:** cuando llegan muchos eventos juntos, Mexerica agrupa ráfagas de hasta **20 entregas** dentro del intervalo mínimo configurado y frena temporalmente el exceso.
 - **Filtros, vencimiento y deduplicación:** en la configuración del disparador podés filtrar eventos por remitente o contenido, saltar duplicados, poner fecha de vencimiento y elegir qué credenciales puede usar el Bot al correr.
@@ -174,7 +174,8 @@ La automatización mira primero tus datos y despierta al Bot solo si algo cambi�
 
 - **Primera verificación:** solo anota cómo están las cosas. No despierta al Bot.
 - **Dónde se aplica:** solo en una conversación que nadie más puede leer, ni siquiera un canal externo.
-- **Si el Bot está ocupado:** ese horario se saltea, y el próximo cambio despierta al Bot.
+- Si hay demasiadas verificaciones en curso, la automatización saltea la lectura y conserva el valor anterior. Si la conversación está ocupada después de guardar el cambio, la automatización saltea esa ejecución y no la reintenta. Si retirás el permiso, el Bot no se activa.
+- Solo el dueño de la automatización puede ver el motivo al editarla o al abrir los detalles en el calendario: la conversación estaba ocupada o la verificación o el permiso ya no eran válidos.
 - **Si falla la lectura:** el Bot no despierta. Después de **3 fallas seguidas**, la automatización se pausa y recibís un aviso.
 - **Para detenerla:** desmarcá el permiso y guardá. En ese estado el Bot tampoco despierta. Para que vuelva a despertar siempre, elegí **Ninguna**.
 - **Quién puede cambiarla:** solo vos. Un Bot nunca.
@@ -276,3 +277,15 @@ En el piloto opcional de Desktop, la oferta de agenda semanal aparece después d
 
 
 El piloto cubre Agentes locales que preguntan antes de actuar y no tienen permisos de acción automática. La renovación debe llegar antes del plazo y de la próxima ejecución. Durante la espera, el servidor vuelve a comprobar hasta el plazo si la lectura no está disponible o el saldo sigue bajo. Cambiar la cuenta o la configuración cancela la espera. El editor muestra el resultado fallido o cancelado junto al horario original.
+
+## Calendario y comprobación de automatizaciones
+
+En Desktop en portugués, el título de un evento nuevo de Google Calendar puede decir cuándo es, como ‘Revisão sexta das 14h às 15h’ o ‘Jantar 15/01 das 7h às 9h da noite’. Revisá el título, la fecha y las horas sugeridas y elegí **Aplicar** o presioná Enter en el título. Elegí **Descartar** para conservar el original. Cuando el día o el horario no están claros, no hay sugerencia. Revisá antes de guardar. Un nombre en el título no invita a la persona.
+
+En Desktop, editá una automatización programada y activa en un Trabajo privado. Con **Avisar solo cuando haya novedades** activado y sin una comprobación activa, elegí **Probar el ahorro de la automatización**, seleccioná una tarea abierta y autorizá la consulta de finalización. La automatización sigue ejecutándose y usando IA. La primera ejecución establece la referencia. Las siguientes comparan la comprobación con el resultado real. Las ejecuciones inconclusas quedan fuera de la comparación. La prueba termina tras 20 horarios o 30 días. Si perdería una novedad, mantené la configuración actual. Cuando haya una ejecución coincidente con novedades y otra sin ellas, completá la comprobación normal, revisala y autorizala antes de guardar. Si la tarea de la prueba ya está hecha, elegí la siguiente tarea abierta para seguir. La comprobación guardada comienza con una referencia nueva. Podés descartar la prueba sin cambiar la automatización.
+
+Si la prueba termina sin suficientes resultados comparables, mantené la configuración actual o descartá la prueba y empezá otra.
+
+## Recibir un correo al terminar una automatización
+
+En Desktop, editá una automatización privada programada y buscá **Correo al terminar**. Elegí **Activar**, ingresá el código de un solo uso enviado al correo de tu cuenta y elegí **Confirmar**. Podés elegir **Desactivar** en cualquier momento. Si cambia la dirección, confirmá la nueva. El correo avisa que el resultado está listo. Su enlace abre la conversación en la app, en la computadora o en el celular. No incluye el resultado, nombres de clientes ni el título de la automatización. No molestar demora la entrega hasta un día. Recibís hasta 20 de estos correos por día, sumando todas tus automatizaciones. El editor muestra si el último aviso está pendiente, enviado, falló o superó el límite del día. Una automatización que falla avisa solo en la app. El resultado sigue en Mexerica. El servidor debe tener configurado el envío de correo. El envío al WhatsApp personal no está disponible aquí.

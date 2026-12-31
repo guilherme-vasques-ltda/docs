@@ -10,11 +10,17 @@ Otwieraj załączniki PDF obok rozmowy. Na tablicy projektu pobierz kopię widoc
 
 ## Instalacja, synchronizacja i aktualizacje
 
+Jeśli Desktop łączy się z Mexerica przez systemowy serwer proxy HTTP lub HTTPS, narzędzia Botów korzystają z niego w nowych sesjach. Pierwszeństwo ma serwer proxy ustawiony w terminalu. Dla tych narzędzi wybierz HTTP lub HTTPS zamiast SOCKS.
+
 Pobierz instalator ze strony [mexerica.app/download](https://mexerica.app/download). Aby połączyć inny komputer lub telefon, zainstaluj aplikację i **zaloguj się na to samo konto** — Twoje zespoły, Berga, Boty i historia zsynchronizują się automatycznie. Jeśli wolisz, zbuduj aplikację ze źródeł w [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 W **Ustawienia → Aktualizacje** możesz wybrać **Zainstaluj aktualizacje automatycznie**, sprawdzić, czy jest nowa wersja, i uruchomić aplikację ponownie, aby ją zainstalować. W Linuksie po ponownym uruchomieniu w celu instalacji aktualizacji AppImage odczekaj do 10 sekund, zanim znów otworzysz Mexerica.
 
+Pasek boczny pokazuje, że aktualizacja jest dostępna, pobierana lub gotowa, a powiadomienie pozwala uruchomić aplikację ponownie od razu lub później. Jeśli wybierzesz później, powiadomienie o tej wersji nie wróci. Gdy opcja **Zainstaluj aktualizacje automatycznie** jest włączona (domyślnie), aplikacja uruchamia się ponownie sama po 10 minutach bez użycia klawiatury i myszy, ale tylko gdy nic nie trwa: żaden Bot nie odpowiada, nie ma otwartego terminala, przesyłania plików, nagrywania, rozmowy ani niewysłanego tekstu. Jeśli nie może tego potwierdzić, nie uruchamia się ponownie. W Linuksie pakiet `.deb` zawsze wymaga ręcznego ponownego uruchomienia.
+
 Aby zobaczyć swoją wersję, otwórz **Ustawienia → Pomoc → O Mexerica** albo przycisk **?** u dołu paska bocznego. **Kopiuj wersję** kopiuje sam numer wersji. Na tym samym ekranie są **Sprawdź aktualizacje**, pliki do pobrania, dokumentacja oraz linki do regulaminu, prywatności i licencji.
+
+Po aktualizacji okno pokazuje raz, co zmieniło się w każdej wersji od ostatniej, której używasz. Czeka, aż nic nie będzie w toku. Otworzysz je ponownie tutaj: **Ustawienia → Pomoc → Co nowego**. **Zobacz pełne informacje** otwiera [Nowości](/pl/changelog).
 
 ### Regulamin i prywatność
 
@@ -132,6 +138,8 @@ Udostępniasz ekran lub nagrywasz film? Włącz **Tryb nadawania**: ukrywa na ek
 - Włącz go w **Ustawienia → Prywatność i bezpieczeństwo → Prywatność**, w menu **Zobacz**, z palety poleceń (**Cmd/Ctrl+K**) lub skrótem **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows i Linux). Gdy jest aktywny, w rogu okna widnieje plakietka **Tryb nadawania włączony**.
 - Domyślnie jest wyłączony i zapisywany na tym komputerze.
 
+Chcesz ukryć także nazwy? W polu **Własne terminy do ukrycia** wpisz po jednej nazwie lub jednym terminie w wierszu i wybierz **Zapisz zmiany**. Włącz tryb i sprawdź ekran. Lista zostaje na tym komputerze i znika po wylogowaniu. Skopiowany tekst nadal zawiera nazwy.
+
 <Warning>
   Tryb nadawania działa **tylko wizualnie**. Nie zmienia tekstu, który kopiujesz, wpisujesz czy wysyłasz, i nie zastępuje ochrony po stronie serwera. Nie zakrywa też terminala, stron otwartych we wbudowanej przeglądarce ani bardzo dużych bloków. Zamknij wszystko, co wrażliwe, przed udostępnieniem.
 </Warning>
@@ -174,6 +182,8 @@ U góry **Statystyki** sekcja **Podsumowanie rozmów z Botami** w jednym lub dw�
 
 ## Powiadomienia na komputerze
 
+Kiedy Bot napisze na obserwowanym czacie, Desktop powiadomi Cię nawet w tle. Kliknij powiadomienie, aby otworzyć czat. Aby wyłączyć te powiadomienia, kliknij czat prawym przyciskiem myszy i wybierz **Przestań obserwować czat**. Starsze wiadomości i czaty Slack nie wywołują tych powiadomień.
+
 Komputer informuje Cię, gdy Bot kończy, zawodzi lub czeka na Ciebie oraz gdy ktoś Cię wspomni. Jeśli w używanym oknie już widać tę rozmowę, powiadomienia nie ma.
 
 **Kliknięcie powiadomienia** otwiera dokładne miejsce: wiadomość ze wzmianką, kartę czekającą na zgodę w **Skrzynka odbiorcza** lub ostatnią odpowiedź zlecenia.
@@ -201,6 +211,8 @@ Wstrzymaj powiadomienia na jakiś czas, na przykład podczas spotkania. Otwórz 
 - Przerwa jest przypisana do konta: działa we wszystkich Twoich zespołach, na komputerach i telefonach.
 
 ## GitHub i panele operacyjne
+
+`github_unavailable` (503): GitHub jest chwilowo niedostępny. Spróbuj ponownie później.
 
 Obok Kubernetesa, Grafany, Lineara, GitLaba i baz danych Desktop pokazuje drzewa zmienionych plików, diffy, status testów oraz akcje PR w **GitHub** (**Zatwierdź**, **Poproś o zmiany**, **Komentuj** i **Scal** przez `merge`, `squash` lub `rebase`) przy użyciu lokalnej sesji `gh auth login`.
 

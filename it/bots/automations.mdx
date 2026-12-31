@@ -17,7 +17,7 @@ Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine program
 ## Filtri, ritmo e sicurezza
 
 - **I trigger creati dal Bot partono SPENTI (bozza):** un Bot può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
-- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
+- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori. Se interrompi tu un’esecuzione, non conta come errore.
 - **Server spento all'orario previsto:** l'automazione viene eseguita una volta, appena il server torna attivo, e poi riprende il suo orario normale. Un report delle 8:00, per esempio, può arrivare alle 15:00. Se ha saltato più orari, o se quello successivo arriva prima che l'esecuzione in ritardo inizi, viene eseguita solo la più recente. Se l'esecuzione in ritardo è già in corso, la successiva parte dopo.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
@@ -174,7 +174,8 @@ L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qual
 
 - **Primo controllo:** annota solo lo stato attuale. Non sveglia il Bot.
 - **Dove vale:** solo in una conversazione che nessun altro può leggere, nemmeno un canale esterno.
-- **Se il Bot è occupato:** quell'orario viene saltato e il cambiamento successivo sveglia il Bot.
+- Se ci sono troppi controlli in corso, l’automazione salta la lettura e mantiene il valore precedente. Se la chat è occupata dopo il salvataggio della modifica, l’automazione salta l’esecuzione senza riprovare. Se revochi il permesso, il Bot non si attiva.
+- Solo il proprietario dell’automazione vede il motivo quando la modifica o apre i dettagli nel calendario: la chat era occupata oppure il controllo o l’autorizzazione non erano più validi.
 - **Se la lettura fallisce:** il Bot non si sveglia. Dopo **3 errori di fila**, l'automazione va in pausa e ricevi un avviso.
 - **Per fermarlo:** togli il permesso e salva. In quello stato il Bot non si sveglia nemmeno. Per svegliarlo di nuovo ogni volta, scegli **Nessuna**.
 - **Chi può cambiarlo:** solo tu. Un Bot mai.
@@ -276,3 +277,15 @@ Nel pilota facoltativo su Desktop, la proposta di agenda settimanale appare dopo
 
 
 Il pilota riguarda Agenti locali che chiedono prima di agire e non hanno autorizzazioni automatiche. Il rinnovo deve avvenire prima della scadenza e della prossima esecuzione. Durante l’attesa, il server ricontrolla fino alla scadenza se la lettura è indisponibile o il saldo resta basso. Cambiare account o impostazioni annulla l’attesa. L’editor mostra errore o annullamento accanto all’orario originale.
+
+## Calendario e verifica delle automazioni
+
+Su Desktop in portoghese, il titolo di un nuovo evento di Google Calendar può dire quando si svolge, come ‘Revisão sexta das 14h às 15h’ o ‘Jantar 15/01 das 7h às 9h da noite’. Controlla titolo, data e ore suggeriti e scegli **Applicare** o premi Invio nel titolo. Scegli **Ignora** per conservare l’originale. Quando il giorno o l’orario non sono chiari, non compare alcun suggerimento. Controlla prima di salvare. Un nome nel titolo non invita nessuno.
+
+Su Desktop modifica un’automazione programmata attiva in un Lavoro privato. Con **Avvisa solo quando ci sono novità** attivo e senza un controllo attivo, scegli **Valuta il risparmio dell’automazione**, seleziona un’attività aperta e autorizza la lettura del completamento. L’automazione continua a usare l’IA. La prima esecuzione stabilisce un riferimento. Le successive confrontano il controllo con il risultato reale. I risultati incerti sono esclusi. La prova termina dopo 20 orari o 30 giorni. Se perderebbe una novità, mantieni le impostazioni attuali. Quando hai un’esecuzione corrispondente con novità e una senza, compila il controllo normale, rivedilo e autorizzalo prima di salvare. Se l’attività della prova è già completata, scegli la prossima attività aperta da seguire. Il controllo salvato parte da un nuovo riferimento. Puoi eliminare la prova senza modificare l’automazione.
+
+Se la prova termina senza abbastanza risultati confrontabili, mantieni le impostazioni attuali oppure elimina la prova e ricomincia.
+
+## Ricevere un’e-mail al termine di un’automazione
+
+Su Desktop modifica un’automazione privata programmata e cerca **Email al termine**. Scegli **Abilita**, inserisci il codice monouso inviato all’e-mail del tuo account e scegli **Conferma**. Puoi scegliere **Spegni** in qualsiasi momento. Se l’indirizzo cambia, conferma quello nuovo. L’e-mail avvisa che il risultato è pronto. Il suo link apre la conversazione nell’app, sul computer o sul telefono. Non contiene il risultato, nomi di clienti o il titolo dell’automazione. Non disturbare rimanda l’invio fino a un giorno. Ricevi fino a 20 di queste e-mail al giorno, per tutte le tue automazioni insieme. L’editor mostra se l’ultimo avviso è in attesa, inviato, fallito o oltre il limite giornaliero. Un’automazione che fallisce viene segnalata solo nell’app. Il risultato resta in Mexerica. Il server deve essere configurato per inviare e-mail. L’invio al WhatsApp personale non è disponibile qui.

@@ -17,7 +17,7 @@ description: "Schedule recurring routines, trigger Bots via webhooks or connecte
 ## Filtering, pacing and safety
 
 - **Bot-created triggers start OFF (draft):** a Bot may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
-- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops.
+- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops. Stopping a run yourself does not count as a failure.
 - **Server off at the scheduled time:** the automation runs once, as soon as the server is back, and then follows its schedule again. An 8:00 report may arrive at 15:00, for example. If it missed several times, or the next time comes before the late run starts, only the newest one runs. If the late run is already working, the next one runs after it.
 - **Rate control:** when many events arrive at once, Mexerica batches bursts of up to **20 deliveries** within the configured minimum interval and temporarily holds excess traffic.
 - **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Bot may use when it runs.
@@ -174,7 +174,8 @@ The automation looks at your own data first and wakes the Bot only if something 
 
 - **First check:** it only notes where things stand. It does not wake the Bot.
 - **Where it applies:** only in a conversation nobody else can read, not even an outside channel.
-- **If the Bot is busy:** that time is skipped, and the next change wakes the Bot.
+- If too many checks are running, the automation skips the read and keeps the previous value. If the chat is busy after the automation saves a change, it skips that run without retrying. Withdrawing permission stops the Bot from waking up.
+- Only the automation owner sees the reason when editing the automation or opening the event details in Calendar: the chat was busy, or the check or permission was no longer valid.
 - **If the read fails:** the Bot does not wake. After **3 failures in a row**, the automation is paused and you get a notice.
 - **To stop it:** untick the permission and save. In that state the Bot does not wake either. To wake it every time again, choose **None**.
 - **Who can change it:** only you. A Bot never can.
@@ -276,3 +277,15 @@ In the optional Desktop trial, the weekly agenda offer appears after matching re
 
 
 The pilot covers local Agents that ask before acting and have no automatic action grants. Renewal must be before the deadline and the next scheduled occurrence. During a wait, the server checks again if the reading is unavailable or the balance is still low, until the deadline. A changed account or settings cancel the wait. The editor shows a failed or cancelled result beside the original scheduled time.
+
+## Calendar and automation checks
+
+On Desktop in Portuguese, the title of a new Google Calendar event can say when it happens, such as ‘Revisão sexta das 14h às 15h’ or ‘Jantar 15/01 das 7h às 9h da noite’. Check the suggested title, date and times, then select **Apply** or press Enter in the title. Select **Dismiss** to keep the original. When the day or the hours are unclear, there is no suggestion. Review the form before saving. A name in the title does not invite a guest.
+
+On Desktop, edit an enabled scheduled automation in a private Job. With **Notify only when there is news** enabled and no active check, select **Test automation savings**, choose an open task and allow the completion check. The automation still runs and uses AI. The first run establishes a baseline. Later runs compare the check with the actual result. Inconclusive runs are excluded. The trial ends after 20 scheduled runs or 30 days. If it would miss news, keep the current settings. When the history includes a matching run with news and one without, fill the regular check for review and authorize it before saving. If the task of the trial is already done, choose the next open task to watch. The saved check starts from a new baseline. You can discard the trial without changing the automation.
+
+If the trial ends without enough comparable results, keep your current settings or discard the trial and start a new one.
+
+## Email when an automation finishes
+
+On Desktop, edit a private scheduled automation and find **Email when done**. Choose **Enable**, enter the one-time code sent to your account email and choose **Confirm**. You can choose **Turn off** at any time. A new address needs a new confirmation. The email says that the result is ready. Its link opens the conversation in the app, on the computer or the phone. It does not include the result, customer names or the automation title. Do not disturb delays delivery for up to one day. You get up to 20 of these emails a day, for all your automations together. The editor shows whether the latest notice is waiting, sent, failed or over the daily limit. An automation that fails is reported in the app only. The result remains in Mexerica. The server must have email delivery configured. Personal WhatsApp delivery is not available here.

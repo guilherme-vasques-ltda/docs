@@ -10,11 +10,17 @@ description: "Nutze Mexerica Desktop auf Mac, Windows oder Linux: Berga, Arbeits
 
 ## Installieren, synchronisieren und aktualisieren
 
+Wenn Desktop über den HTTP- oder HTTPS-Proxy des Systems auf Mexerica zugreift, verwenden die Bot-Tools diesen Proxy in neuen Sitzungen. Ein in der Shell festgelegter Proxy hat Vorrang. Verwende für diese Tools HTTP oder HTTPS statt SOCKS.
+
 Lade das Installationsprogramm unter [mexerica.app/download](https://mexerica.app/download) herunter. Um einen weiteren Computer oder dein Telefon zu verbinden, installiere die App und **melde dich mit demselben Konto an** — deine Teams, Berga, Bots und der Verlauf werden automatisch synchronisiert. Wenn du magst, baust du aus dem Quellcode in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 Unter **Einstellungen → Aktualisierungen** wählst du **Updates automatisch installieren**, suchst nach einer neuen Version und startest die App neu, um sie zu installieren. Warte unter Linux nach dem Neustart für ein AppImage-Update bis zu 10 Sekunden, bevor du Mexerica erneut öffnest.
 
+Die Seitenleiste zeigt, wenn eine Aktualisierung verfügbar ist, geladen wird oder bereit ist, und ein Hinweis bietet an, sofort oder später neu zu starten. Wählst du später, erscheint der Hinweis für diese Version nicht mehr. Ist **Updates automatisch installieren** eingeschaltet (Standard), startet die App nach 10 Minuten ohne Tastatur- oder Mauseingabe von selbst neu, aber nur, wenn nichts läuft: kein antwortender Bot, offenes Terminal, keine Dateiübertragung, Aufnahme, kein Anruf und kein nicht gesendeter Text. Kann sie das nicht bestätigen, startet sie nicht neu. Unter Linux braucht das `.deb`-Paket immer einen manuellen Neustart.
+
 Deine Version siehst du unter **Einstellungen → Hilfe → Über Mexerica** oder über die Schaltfläche **?** unten in der Seitenleiste. **Version kopieren** kopiert nur die Versionsnummer. Auf demselben Bildschirm findest du **Suche nach Updates**, die Downloads, die Dokumentation und die Links zu Nutzungsbedingungen, Datenschutz und Lizenzen.
+
+Nach einem Update zeigt ein Fenster einmal, was sich in jeder Version seit deiner letzten geändert hat. Es wartet, bis nichts mehr läuft. Du öffnest es erneut unter **Einstellungen → Hilfe → Was ist neu?**. **Alle Hinweise ansehen** öffnet die [Neuigkeiten](/de/changelog).
 
 ### Bedingungen und Datenschutz
 
@@ -132,6 +138,8 @@ Du teilst deinen Bildschirm oder nimmst ein Video auf? Aktiviere den **Broadcast
 - Einschalten unter **Einstellungen → Privatsphäre und Sicherheit → Privatsphäre**, im Menü **Ansicht**, über die Befehlspalette (**Cmd/Ctrl+K**) oder mit **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows und Linux). Solange er aktiv ist, zeigt die Ecke des Fensters das Abzeichen **Broadcast-Modus aktiv**.
 - Er startet ausgeschaltet und wird auf diesem Computer gespeichert.
 
+Möchtest du auch Namen verbergen? Schreibe unter **Eigene Begriffe zum Ausblenden** einen Namen oder Begriff pro Zeile und wähle **Änderungen speichern**. Schalte den Modus ein und prüfe deinen Bildschirm. Die Liste bleibt auf diesem Computer und wird gelöscht, wenn du dich abmeldest. Kopierter Text enthält die Namen weiterhin.
+
 <Warning>
   Der Broadcast-Modus ist **rein visuell**. Er verändert keinen Text, den du kopierst, tippst oder sendest, und ersetzt keinen Schutz auf dem Server. Er deckt außerdem weder das Terminal noch Seiten im eingebauten Browser oder sehr große Blöcke ab. Schließe alles Sensible, bevor du teilst.
 </Warning>
@@ -174,6 +182,8 @@ Oben in **Statistiken** sagt **Übersicht der Unterhaltungen mit Bots** in ein o
 
 ## Benachrichtigungen auf dem Computer
 
+Wenn ein Bot in einem Chat schreibt, dem du folgst, benachrichtigt dich Desktop auch im Hintergrund. Klicke auf die Benachrichtigung, um den Chat zu öffnen. Um diese Meldungen abzustellen, klicke mit der rechten Maustaste auf den Chat und wähle **Chat nicht mehr folgen**. Alte Nachrichten und Slack-Chats lösen diese Meldungen nicht aus.
+
 Der Computer sagt dir, wenn ein Bot fertig ist, fehlschlägt oder auf dich wartet und wenn dich jemand erwähnt. Zeigt das Fenster, das du nutzt, dieses Gespräch schon, gibt es keine Benachrichtigung.
 
 **Ein Klick auf eine Benachrichtigung** öffnet genau die Stelle: die Nachricht mit der Erwähnung, die Karte, die im **Posteingang** auf Freigabe wartet, oder die letzte Antwort des Auftrags.
@@ -201,6 +211,8 @@ Pausiere Hinweise für eine Weile, zum Beispiel während eines Meetings. Öffne 
 - Die Pause gehört zu deinem Konto: Sie gilt für alle deine Teams, Computer und Telefone.
 
 ## GitHub- und Betriebsansichten
+
+`github_unavailable` (503): GitHub ist vorübergehend nicht verfügbar. Versuche es später erneut.
 
 Neben Kubernetes, Grafana, Linear, GitLab und Datenbanken zeigt Desktop Dateibäume mit Änderungen, Diffs, Check-Status und **GitHub**-PR-Aktionen (**Genehmigen**, **Änderungen anfordern**, **Kommentieren** und **Merge** per `merge`, `squash` oder `rebase`) über deine lokale `gh auth login`-Sitzung.
 

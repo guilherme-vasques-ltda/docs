@@ -8,6 +8,10 @@ No dia a dia, trabalha em três separadores principais na barra lateral: **Bots*
 
 ## Conversas privadas, grupos e conversão
 
+No grupo, todos podem ver quando um Bot está a preparar uma resposta para esse grupo. O indicador não revela mensagens privadas nem o que o Bot faz noutras conversas. Desaparece quando o Bot precisa de uma resposta ou aprovação.
+
+No Desktop, ao perguntares a um Bot sobre um painel, a pergunta fica a seguir ao texto que já está na caixa de mensagem, incluindo mensagens que não foi possível enviar. Nada é enviado até selecionares **Enviar**.
+
 - **Chat privado com Bot:** conversa direta e contínua entre si e um Bot.
 - **Canais e grupos de Bots:** reúna colegas e vários Bots — todos veem cada mensagem e decidem se respondem, com **Responder** direto, menções e **Bots externos** (apenas grupos privados e texto direcionado). Veja [Grupos e pessoas numa conversa](/pt-pt/bots/groups).
 - **[Tópicos com o mesmo Bot](/pt-pt/bots/topics):** abra conversas separadas com o mesmo Bot, uma por assunto, na Área de trabalho.
@@ -23,6 +27,7 @@ Com 50 de 54 etapas concluídas, **Progresso** mostra 50 de 54 e as quatro etapa
 - **Trabalhos avulsos e delegados:** crie um através de **Novo trabalho** ou deixe o Berga / outro Bot abrir um trabalho auxiliar em segundo plano que reporta quando termina.
 - **Fork (`/fork`):** escolha **Fazer fork do trabalho** (ou **Fazer fork do bot**) no menu da conversa, ou escreva `/fork`, para tentar outro caminho sem alterar o original. Para trabalhar no código em separado, use uma [cópia isolada](/pt-pt/areas/isolated-copies).
 - **Plano de trabalho:** um plano passo a passo com um **Resultado esperado** e até 20 passos. Pode **Aprovar**, **Aprovar passo**, **Pedir alterações**, **Pausar**, **Retomar** ou **Cancelar plano**, e cada passo pode levar provas. Quem pode ler o trabalho vê o plano; aprovar não aciona um Bot sozinho.
+- Ao pedir alterações, pode explicar o que falta. Quem lê o plano vê o motivo junto da última prova devolvida. Envie uma nova prova antes de aprovar a etapa.
 - **[Adicionar pessoas](/pt-pt/bots/groups):** partilhe um trabalho como **Dono**, **Pode ver** (só leitura) ou **Pode responder**. Responder num trabalho ligado ao seu computador requer primeiro permissão de acesso ao computador.
 - **Tarefas partilhadas (1:1):** área dedicada na barra lateral para atribuir tarefas diretas entre dois colegas (**Para mim**, **Atribuídas por mim**, **Fechadas**), visíveis apenas para quem atribui e quem recebe.
 
@@ -235,6 +240,7 @@ O iPhone e o Android também têm pesquisa, e na Área de trabalho ela encontra 
 A **Caixa de entrada** guarda apenas itens à espera de si (**Precisa da sua resposta**, **À sua espera**, **Precisa de atenção** e **Menções**):
 
 - **Cartões de decisão e aprovação de ferramentas:** **Aprovar uma vez**, **Recusar**, **Escolher** ou **Dispensar**. No Desktop, depois de a sua decisão ser aceite, o pedido não volta a abrir quando a ligação é restabelecida. Analise cada novo pedido em separado.
+- **Autorizações (Desktop mais recente do que a 0.185.0):** cada pedido diz que Bot pede e o que quer fazer, com o comando exato, ou o que muda em cada ficheiro, à vista. Se não indicar a ferramenta nem o comando, ou não puder ser mostrado por inteiro, pode recusar ou pedir uma explicação, mas não aprovar. Um pedido a que ninguém responde a tempo expira e nada é feito: **Pedir de novo** leva o Bot a pedir outra vez, e **Dispensar** fecha o pedido. Nenhum dos dois autoriza nada.
 - **Não percebi (Desktop, iPhone e Android):** o Bot explica a mesma pergunta em palavras simples, com o que acontece em cada opção e um exemplo. A explicação aparece no cartão, em **Por outras palavras**. Pedir isto nunca conta como resposta: a pergunta continua aberta, com as mesmas opções. Pode fazê-lo até 3 vezes por pergunta e não aparece em cartões de segredos. Quando o Bot pede permissão para uma ação, esse cartão também tem o botão: a IA do Mexerica ou o seu Claude ligado explica a ação em palavras simples, até 3 vezes por cartão. Pedir isto nunca aprova nem recusa a ação.
 - **Guardar segredo no Vault:** quando um Bot pede uma credencial, o cartão encripta e guarda diretamente no [Vault](/pt-pt/areas/vault) no seu dispositivo — o valor **nunca aparece no chat nem para a IA**.
 - **Menções e pedidos de acesso ao computador.**
@@ -252,3 +258,11 @@ Num **Desktop** mais recente do que o 0.179.0:
 No Desktop, abra Os meus pedidos ao lado da conversa para encontrar e copiar pedidos anteriores. A lista mostra as mensagens carregadas. Carregue mensagens anteriores para as incluir. Ao sair de uma pergunta comum, o texto e as escolhas podem ser recuperados enquanto a mesma janela estiver aberta. Palavras-passe e aprovações ficam de fora. Numa conversa de trabalho, selecione um trecho guardado para esclarecer uma dúvida em privado. A resposta isolada pode consumir saldo. Feche-a ou junte-a ao rascunho antes de enviar.
 
 A recuperação aplica-se à mesma conta, conversa e versão da pergunta. Use **Descartar rascunho** para apagar o texto e as escolhas recuperados.
+
+## Quando um Trabalho termina sem resultado
+
+Se um Trabalho disser que vai verificar, fizer a consulta e terminar sem resultado, o Mexerica pede um resumo uma vez. A verificação reconhece frases comuns em português, inglês e espanhol. Não pergunta quando o Trabalho diz quando vai verificar, como “na sexta-feira”.
+
+## Anexar ficheiros a uma resposta
+
+No Desktop, abra na conversa ou na Caixa uma pergunta privada que aceite resposta livre. Escolha **Anexar ficheiros** sob a pergunta ou cole uma imagem no campo da resposta. Aguarde até o ficheiro estar pronto. Antes de enviar, pode remover, substituir ou tentar novamente cada ficheiro. Uma pergunta sem opções pode aceitar apenas um ficheiro. Se a pergunta mudar durante o envio, reveja-a e adicione os ficheiros novamente. A resposta e os ficheiros mantêm-se associados na conversa privada original. O controlo não aparece em aprovações, pedidos de credenciais, tópicos do Agente ou servidores antigos.

@@ -8,6 +8,10 @@ Au quotidien, vous travaillez dans trois onglets principaux de la barre latéral
 
 ## Conversations privées, groupes et conversion
 
+Dans un groupe, chacun peut voir quand un Bot prépare une réponse pour ce groupe. L’indicateur ne révèle ni les messages privés ni l’activité dans les autres conversations. Il disparaît quand le Bot attend une réponse ou une approbation.
+
+Sur Desktop, si vous interrogez un Bot à propos d’un panneau, la question s’ajoute après le texte déjà présent dans la zone de saisie, y compris les messages qui n’ont pas pu être envoyés. Rien ne part avant que vous sélectionniez **Envoyer**.
+
 - **Conversation privée avec un Bot :** échange direct et continu entre vous et un Bot.
 - **Canaux et groupes de Bots :** réunissez des coéquipiers et plusieurs Bots. Chacun voit chaque message et décide s’il répond, avec **Répondre** ciblé, les mentions et les **External Bots** (groupes privés uniquement, texte adressé seulement). Voir [Groupes et personnes dans une conversation](/fr/bots/groups).
 - **[Sujets avec le même Bot](/fr/bots/topics) :** ouvrez des conversations séparées avec le même Bot, une par sujet, sur Desktop.
@@ -23,6 +27,7 @@ Si 50 étapes sur 54 sont terminées, la progression indique 50 sur 54 et les qu
 - **Jobs autonomes et délégués :** lancez-en un avec **New job**, ou laissez Berga ou un autre Bot créer un Job d’aide en arrière-plan qui rend compte une fois terminé.
 - **Dupliquer (`/fork`) :** choisissez **Fork job** (ou **Dupliquer le Bot**) dans le menu de la conversation, ou tapez `/fork`, pour essayer une autre voie sans changer l’originale. Pour travailler séparément sur du code, utilisez une [copie isolée](/fr/areas/isolated-copies).
 - **Plan de travail :** un plan étape par étape avec un **Résultat attendu** et jusqu’à 20 étapes. Vous pouvez **Approuver**, **Valider l’étape**, **Demander des modifications**, **Suspendre**, **Reprendre** ou **Annuler le plan**, et chaque étape peut porter des preuves. Toute personne qui peut lire le Job voit le plan ; approuver ne déclenche pas un Bot à lui seul.
+- Quand vous demandez des modifications, vous pouvez préciser ce qui manque. Les lecteurs du plan voient le motif à côté du dernier justificatif renvoyé. Envoyez un nouveau justificatif avant de valider l’étape.
 - **[Ajouter des personnes](/fr/bots/groups) :** partagez un Job avec les accès **propriétaire**, **Peut consulter** (lecture seule) ou **Peut répondre**. Répondre dans un Job lié à votre ordinateur demande d’abord l’autorisation d’accès à l’ordinateur.
 - **Tâches partagées (1:1) :** un espace dédié de la barre latérale pour confier des tâches directes entre deux coéquipiers (**Pour moi**, **Que j’ai attribuées**, **Clôturées**), visibles seulement par la personne qui attribue et celle qui reçoit.
 
@@ -235,6 +240,7 @@ L’iPhone et Android ont aussi une recherche, et sur Desktop elle trouve aussi 
 La **Boîte de réception** ne contient que ce qui vous attend (**Attend votre réponse**, **En attente de vous**, **À examiner** et **Mentions**) :
 
 - **Cartes de décision et d’approbation d’outils :** **Approuver une fois**, **Refuser**, **Choisir** ou **Ignorer**. Sur Desktop, une fois votre décision acceptée, la demande ne se rouvre pas à la reconnexion. Examinez chaque nouvelle demande séparément.
+- **Autorisations (Desktop plus récent que la 0.185.0) :** chaque demande indique quel Bot la fait et ce qu’il veut faire, avec la commande exacte, ou ce qui change dans chaque fichier, sous les yeux. Si elle ne nomme ni outil ni commande, ou ne peut pas être affichée en entier, vous pouvez la refuser ou demander une explication, mais pas l’approuver. Une demande restée sans réponse expire et rien n’est fait : **Redemander** amène le Bot à refaire sa demande, et **Ignorer** la ferme. Aucun des deux n’autorise quoi que ce soit.
 - **Je ne comprends pas (Desktop, iPhone et Android) :** le Bot explique la même question avec des mots simples, avec ce qui arrive pour chaque option et un exemple. L’explication apparaît sur la carte, sous **En d’autres termes**. Demander ne compte jamais comme une réponse : la question reste ouverte avec les mêmes options. Cela marche jusqu’à 3 fois par question et n’apparaît pas sur les cartes de secret. Quand le Bot demande la permission d’une action, cette carte a aussi le bouton : Mexerica AI ou votre Claude connecté explique l’action avec des mots simples, jusqu’à 3 fois par carte. Demander n’approuve ni ne refuse jamais.
 - **Enregistrer un secret dans le Coffre :** quand un Bot demande un identifiant, la carte le chiffre et l’enregistre directement dans le [Vault](/fr/areas/vault) sur votre appareil. La valeur **n’apparaît jamais dans la conversation ni pour l’IA**.
 - **Mentions et demandes d’accès à l’ordinateur.**
@@ -252,3 +258,11 @@ Sur un **Desktop** plus récent que la 0.179.0 :
 Sur Desktop, ouvrez Mes demandes à côté de la conversation pour retrouver et copier vos demandes précédentes. Seuls les messages chargés apparaissent. Chargez les messages antérieurs pour les inclure. Si vous quittez une question ordinaire, votre texte et vos choix peuvent être récupérés tant que la même fenêtre reste ouverte. Les mots de passe et approbations sont exclus. Dans une conversation de travail, sélectionnez un passage enregistré pour poser une question privée. La réponse isolée peut consommer du solde. Fermez-la ou ajoutez-la au brouillon avant l’envoi.
 
 La récupération est limitée au même compte, à la même conversation et à la même version de la question. Utilisez **Supprimer le brouillon** pour effacer le texte et les choix récupérés.
+
+## Quand un Travail se termine sans résultat
+
+Si un Travail promet une vérification, effectue la recherche puis se termine sans résultat, Mexerica demande un résumé une fois. Cette vérification reconnaît les expressions courantes en anglais, portugais et espagnol. Il ne demande rien quand le Travail dit quand il va vérifier, par exemple « vendredi ».
+
+## Joindre des fichiers à une réponse
+
+Sur Desktop, ouvrez dans la conversation ou la boîte de réception une question privée acceptant une réponse libre. Choisissez **Joindre des fichiers** sous la question ou collez une image dans le champ de réponse. Attendez que le fichier soit prêt. Avant l’envoi, vous pouvez supprimer, remplacer ou réessayer chaque fichier. Une question sans options peut accepter un fichier seul. Si la question change pendant l’envoi, vérifiez-la et ajoutez de nouveau les fichiers. La réponse et ses fichiers restent associés dans la conversation privée d’origine. Cette commande est absente des approbations, demandes d’identifiants, sujets de l’Agent et anciens serveurs.

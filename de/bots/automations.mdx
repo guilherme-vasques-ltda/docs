@@ -17,7 +17,7 @@ description: "Plane wiederkehrende Routinen, starte Bots über Webhooks oder Ere
 ## Filter, Taktung und Sicherheit
 
 - **Von Bots erstellte Auslöser starten AUS (Entwurf):** ein Bot darf einen Auslöser entwerfen, ihn aber **niemals selbst einschalten** — ein Mensch muss ihn immer prüfen und aktivieren.
-- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen.
+- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen. Wenn du eine Ausführung selbst stoppst, zählt sie nicht als Fehler.
 - **Server zur geplanten Zeit ausgeschaltet:** die Automatisierung läuft einmal, sobald der Server wieder da ist, und folgt danach wieder ihrem Zeitplan. Ein Bericht für 8:00 Uhr kann also zum Beispiel erst um 15:00 Uhr kommen. Hat sie mehrere Termine verpasst oder kommt der nächste, bevor der verspätete Lauf beginnt, läuft nur der neueste. Ist der verspätete Lauf schon im Gange, startet der nächste danach.
 - **Ratenbegrenzung:** treffen viele Ereignisse gleichzeitig ein, bündelt Mexerica Spitzen von bis zu **20 Zustellungen** innerhalb des konfigurierten Mindestabstands und hält Überschuss vorübergehend zurück.
 - **Filter, Ablauf und Deduplizierung:** in der Einrichtung kannst du Ereignisse nach Absender oder Inhalt filtern, doppelte Zustellungen überspringen, ein Ablaufdatum setzen und festlegen, welche Zugangsdaten der Bot nutzen darf.
@@ -174,7 +174,8 @@ Die Automatisierung schaut zuerst selbst in deine Daten und weckt den Bot nur, w
 
 - **Erste Prüfung:** Sie merkt sich nur den aktuellen Stand. Sie weckt den Bot nicht.
 - **Wo es gilt:** nur in einem Gespräch, das sonst niemand lesen kann, auch kein externer Kanal.
-- **Wenn der Bot beschäftigt ist:** Dieser Termin wird übersprungen, und die nächste Änderung weckt den Bot.
+- Laufen zu viele Prüfungen gleichzeitig, überspringt die Automatisierung das Lesen und behält den bisherigen Wert. Ist der Chat nach dem Speichern einer Änderung belegt, fällt der Lauf aus. Die Automatisierung holt ihn nicht nach. Entziehst du die Berechtigung, wird der Bot nicht geweckt.
+- Nur wer die Automatisierung besitzt, sieht beim Bearbeiten oder in den Kalenderdetails den Grund: Der Chat war belegt oder die Prüfung oder Berechtigung war nicht mehr gültig.
 - **Wenn das Lesen fehlschlägt:** Der Bot wacht nicht auf. Nach **3 Fehlern in Folge** wird die Automatisierung pausiert und du bekommst einen Hinweis.
 - **Zum Beenden:** Entferne den Haken bei der Erlaubnis und speichere. In diesem Zustand wacht der Bot ebenfalls nicht auf. Damit er wieder jedes Mal aufwacht, wähle **Keine**.
 - **Wer es ändern kann:** nur du. Ein Bot kann es nie.
@@ -276,3 +277,15 @@ Im optionalen Desktop-Pilot erscheint das Angebot einer Wochenübersicht nach gl
 
 
 Der Pilot gilt für lokale Agenten, die vor Aktionen fragen und keine automatischen Aktionsberechtigungen haben. Die Erneuerung muss vor der Frist und dem nächsten geplanten Lauf liegen. Während des Wartens prüft der Server bis zur Frist erneut, wenn der Wert fehlt oder das Guthaben niedrig bleibt. Änderungen an Konto oder Einstellungen beenden das Warten. Der Editor zeigt Fehler oder Abbruch neben der ursprünglichen Zeit.
+
+## Kalender und Automatisierungsprüfung
+
+Auf dem Desktop mit portugiesischer Sprache kann der Titel eines neuen Termins in Google Calendar sagen, wann er stattfindet, zum Beispiel ‘Revisão sexta das 14h às 15h’ oder ‘Jantar 15/01 das 7h às 9h da noite’. Prüfe den vorgeschlagenen Titel, das Datum und die Uhrzeiten und wähle **Anwenden** oder drücke im Titel die Eingabetaste. Mit **Verwerfen** behältst du den ursprünglichen Text. Sind Tag oder Uhrzeit unklar, gibt es keinen Vorschlag. Prüfe das Formular vor dem Speichern. Ein Name im Titel lädt niemanden ein.
+
+Bearbeite auf dem Desktop eine aktive geplante Automatisierung in einer privaten Arbeit. Aktiviere **Nur bei Neuigkeiten benachrichtigen**, und wähle ohne aktive Prüfung **Einsparungen der Automatisierung testen**. Wähle eine offene Aufgabe und erlaube die Abfrage ihres Abschlusses. Die Automatisierung läuft weiter und nutzt KI. Der erste Lauf legt eine Referenz fest. Weitere Läufe vergleichen die Prüfung mit dem tatsächlichen Ergebnis. Unklare Ergebnisse zählen nicht. Der Test endet nach 20 geplanten Läufen oder 30 Tagen. Würde er eine Neuigkeit verpassen, behalte die bisherigen Einstellungen. Nach je einem passenden Lauf mit und ohne Neuigkeit fülle die reguläre Prüfung aus, prüfe und autorisiere sie vor dem Speichern. Ist die Aufgabe des Tests schon erledigt, wähle die nächste offene Aufgabe zum Beobachten. Die gespeicherte Prüfung beginnt mit einer neuen Referenz. Du kannst den Test verwerfen, ohne die Automatisierung zu ändern.
+
+Endet der Test ohne genügend vergleichbare Ergebnisse, behalte die aktuellen Einstellungen oder verwirf den Test und starte einen neuen.
+
+## E-Mail nach Abschluss einer Automatisierung
+
+Bearbeite auf dem Desktop eine private geplante Automatisierung und suche **E-Mail nach Abschluss**. Wähle **Aktivieren**, gib den einmaligen Code aus der E-Mail an deine Kontoadresse ein und wähle **Bestätigen**. Du kannst jederzeit **Ausschalten** wählen. Bestätige eine neue Adresse erneut. Die E-Mail meldet, dass das Ergebnis fertig ist. Ihr Link öffnet die Unterhaltung in der App, auf dem Computer oder dem Telefon. Ergebnis, Kundennamen und Titel der Automatisierung stehen nicht darin. Nicht stören verzögert die Zustellung um höchstens einen Tag. Du bekommst bis zu 20 dieser E-Mails pro Tag, für alle deine Automatisierungen zusammen. Der Editor zeigt, ob die letzte Nachricht wartet, gesendet wurde, fehlgeschlagen ist oder das Tageslimit überschritten hat. Eine fehlgeschlagene Automatisierung wird nur in der App gemeldet. Das Ergebnis bleibt in Mexerica. Der Server muss für E-Mail-Versand eingerichtet sein. Versand an persönliches WhatsApp ist hier nicht verfügbar.

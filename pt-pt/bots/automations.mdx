@@ -17,7 +17,7 @@ As **Automações** (**gatilhos**) permitem que um Bot execute rotinas agendadas
 ## Filtros, ritmo e segurança
 
 - **Gatilhos criados por Bots começam DESLIGADOS (rascunho):** um Bot pode preparar um rascunho, mas **nunca o pode ativar sozinho** — um humano tem sempre de rever e ligar.
-- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro.
+- **Pausa automática em falhas repetidas:** após **5 falhas consecutivas**, o servidor pausa automaticamente o gatilho para evitar ciclos de erro. Se parares uma execução, não conta como falha.
 - **Servidor desligado à hora marcada:** a automação é executada uma vez, assim que o servidor volta, e depois retoma o horário normal. Um relatório das 8h pode chegar às 15h, por exemplo. Se falhou vários horários, ou se o seguinte chegar antes de a execução atrasada começar, só a mais recente é executada. Se a execução atrasada já estiver em curso, a seguinte é executada depois dela.
 - **Controlo de ritmo:** quando chegam muitos eventos ao mesmo tempo, o Mexerica agrupa rajadas até **20 entregas** no intervalo mínimo configurado e retém temporariamente o excesso.
 - **Filtros, validade e deduplicação:** na configuração do gatilho, pode filtrar eventos por remetente ou conteúdo, ignorar duplicados, definir data de expiração e escolher que credenciais o Bot pode usar ao correr.
@@ -174,7 +174,8 @@ A automação olha primeiro para os seus próprios dados e só acorda o Bot se a
 
 - **Primeira verificação:** só regista o ponto de partida. Não acorda o Bot.
 - **Onde se aplica:** só numa conversa que mais ninguém possa ler, nem sequer um canal externo.
-- **Se o Bot estiver ocupado:** essa vez é saltada, e a mudança seguinte acorda o Bot.
+- Se houver demasiadas verificações em curso, a automação salta a leitura e mantém o valor anterior. Se a conversa estiver ocupada depois de a automação guardar a alteração, a automação ignora essa execução e não volta a tentar. Se retirar a autorização, o Bot não é ativado.
+- Só o proprietário da automação vê o motivo em **Editar** ou nos detalhes da **Agenda**: a conversa estava ocupada, a verificação perdeu a validade ou a autorização foi retirada.
 - **Se a leitura falhar:** o Bot não acorda. Depois de **3 falhas seguidas**, a automação fica em pausa e recebe um aviso.
 - **Para a parar:** desmarque a permissão e guarde. Nesse estado, o Bot também não acorda. Para o voltar a acordar sempre, escolha **Nenhuma**.
 - **Quem pode alterar:** só você. Um Bot nunca pode.
@@ -276,3 +277,15 @@ No piloto opcional do Desktop, a oferta da agenda semanal aparece após pedidos 
 
 
 O piloto abrange Agentes locais que perguntam antes de agir e não têm permissões de ação automática. A renovação tem de ocorrer antes do prazo e da próxima execução agendada. Durante a espera, o servidor tenta novamente até ao prazo se a leitura estiver indisponível ou o saldo continuar baixo. Alterações na conta ou nas definições cancelam a espera. O editor mostra o resultado de falha ou cancelamento junto à hora original.
+
+## Calendário e verificação de automações
+
+No Desktop em português, o título de um compromisso novo no Google Calendar pode dizer quando ele acontece, como ‘Revisão sexta das 14h às 15h’ ou ‘Jantar 15/01 das 7h às 9h da noite’. Confira o título, a data e as horas sugeridas e escolha **Aplicar** ou prima Enter no título. Escolha **Dispensar** para manter o original. Quando o dia ou o horário não está claro, não há sugestão. Reveja antes de guardar. Um nome no título não convida a pessoa.
+
+No Desktop, edite uma automação agendada e ativa num Trabalho privado. Com **Avisar só quando houver novidades** ligado e sem verificação ativa, escolha **Testar poupança da automação**, selecione uma tarefa aberta e autorize a consulta de conclusão. A automação continua a executar e a usar IA. A primeira execução define a referência. As seguintes comparam a verificação com o resultado real. Execuções inconclusivas ficam fora da comparação. O ensaio termina após 20 horários ou 30 dias. Se perder uma novidade, mantenha as definições atuais. Quando houver uma execução correspondente com novidade e outra sem, preencha a verificação normal, reveja e autorize antes de guardar. Se a tarefa do ensaio já estiver concluída, escolha a próxima tarefa aberta para acompanhar. A verificação guardada começa com nova referência. Pode descartar o ensaio sem alterar a automação.
+
+Se o ensaio terminar sem resultados comparáveis suficientes, mantenha as definições atuais ou descarte o ensaio e comece outro.
+
+## Receber e-mail ao terminar uma automação
+
+No Desktop, edite uma automação privada agendada e procure **E-mail ao concluir**. Escolha **Ativar**, introduza o código de utilização única enviado para o e-mail da sua conta e escolha **Confirmar**. Pode escolher **Desativar** a qualquer momento. Se o endereço mudar, confirme o novo. O e-mail avisa que o resultado está pronto. A ligação abre a conversa na app, no computador ou no telemóvel. Não inclui o resultado, nomes de clientes nem o título da automação. O Não incomodar adia a entrega até um dia. Recebe até 20 destes e-mails por dia, somando todas as suas automações. O editor mostra se o aviso mais recente está em espera, foi enviado, falhou ou passou o limite do dia. Uma automação que falha avisa só na app. O resultado mantém-se no Mexerica. O servidor tem de ter envio de e-mail configurado. O envio para WhatsApp pessoal não está disponível aqui.

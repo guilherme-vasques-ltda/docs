@@ -8,6 +8,10 @@ Day to day, you work across three main rail tabs: **Bots**, **Jobs**, and **Inbo
 
 ## Private chats, groups and converting
 
+In a group, everyone can see when a Bot is working on a reply to that group. The indicator does not reveal private messages or work in other chats. It stops when the Bot needs an answer or approval.
+
+On Desktop, asking a Bot about a dashboard panel adds the question after any text already waiting in the chat, including messages that failed to send. Nothing is sent until you select **Send**.
+
 - **Private Bot chat:** direct ongoing conversation between you and one Bot.
 - **Channels and Bot groups:** bring teammates and multiple Bots together — everyone sees each message and decides whether to reply, with targeted **Reply**, mentions, and **External Bots** (private groups only, directed text only). See [Groups and people in a conversation](/en/bots/groups).
 - **[Topics with the same Bot](/en/bots/topics):** open separate conversations with the same Bot, one per topic, on Desktop.
@@ -23,6 +27,7 @@ With 50 of 54 steps done, **Progress** shows 50 of 54 and the four remaining ste
 - **Standalone and delegated jobs:** start one via **New job** or let Berga / another Bot spawn a background helper job that reports back when done.
 - **Fork (`/fork`):** choose **Fork job** (or **Fork Bot**) in the conversation menu, or type `/fork`, to try another path without changing the original. To work on code separately, use an [isolated copy](/en/areas/isolated-copies).
 - **Job plan:** a step-by-step plan with an **Expected result** and up to 20 steps. You can **Approve**, **Accept step**, **Request changes**, **Pause**, **Resume**, or **Cancel plan**, and each step can carry evidence. Anyone who can read the job sees the plan; approving does not trigger a Bot by itself.
+- When requesting changes, you can explain what is missing. Anyone who can read the plan sees the reason alongside the last returned evidence. Submit new evidence before accepting the step.
 - **[Add people](/en/bots/groups):** share a job with **Owner**, **Can view** (read-only), or **Can reply**. Replying on a job bound to your computer requires computer access permission first.
 - **Shared tasks (1:1):** dedicated rail area to assign direct tasks between two teammates (**Assigned to me**, **Assigned by me**, **Closed tasks**), visible only to the assigner and assignee.
 
@@ -235,6 +240,7 @@ iPhone and Android have search too, and on Desktop it also finds documents, memo
 **Inbox** holds only items waiting on you (**Needs your reply**, **Waiting for you**, **Needs a look**, and **Mentions**):
 
 - **Decision & tool approval cards:** **Approve once**, **Deny**, **Choose**, or **Dismiss**. On Desktop, once your decision is accepted, reconnecting does not reopen that request. Review each new request separately.
+- **Approvals (Desktop newer than 0.185.0):** each request says which Bot is asking and what it wants to do, with the exact command, or what changes in each file, in sight. If it names no tool or command, or cannot be shown in full, you can refuse it or ask for an explanation, but not approve it. A request nobody answers in time expires and nothing is done: **Ask again** has the Bot make a new request, and **Dismiss** closes it. Neither one approves anything.
 - **I don't understand (Desktop, iPhone and Android):** the Bot explains the same question in simple words, with what happens for each option and an example. The explanation appears on the card, under **In other words**. Asking never counts as an answer: the question stays open with the same options. It works up to 3 times per question and does not appear on secret cards. When the Bot asks permission for an action, that card has the button too: Mexerica AI or your connected Claude explains the action in simple words, up to 3 times per card. Asking never approves or denies it.
 - **Save secret to Vault:** when a Bot requests a credential, the card encrypts and stores it directly in [Vault](/en/areas/vault) on your device — the value **never appears in chat or to the AI**.
 - **Mentions and computer-access requests.**
@@ -252,3 +258,11 @@ On a **Desktop** newer than 0.179.0:
 On Desktop, open My requests beside a conversation to find and copy your earlier requests. Only loaded messages appear. Load earlier messages to include them. When you leave an ordinary question, your text and selections can be recovered while the same window stays open. Passwords and approvals are excluded. In a work conversation, select a saved passage to ask about it privately. The isolated answer may use balance. You can close it or add it to your draft before sending.
 
 Recovery only applies to the same account, conversation and version of the question. Use **Discard draft** to clear the recovered text and selections.
+
+## When a Job ends without a result
+
+If a Job says it will check, then completes a lookup without a result, Mexerica asks once for a summary. This check recognizes common phrases in English, Portuguese and Spanish. It stays quiet when the Job says when it will check, such as “on Friday”.
+
+## Attach files to an answer
+
+On Desktop, open a private question that accepts a free answer in the conversation or Inbox. Choose **Attach files** under the question, or paste an image into its answer field. Wait until the file is ready. You can remove, replace or retry each file before sending. A question without options can accept a file without text. If the question changes during upload, review it and add the files again. The answer and its files stay associated in the original private conversation. The control is unavailable for approvals, credential requests, Agent topics and older servers.
