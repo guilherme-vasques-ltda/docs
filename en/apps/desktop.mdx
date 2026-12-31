@@ -10,9 +10,13 @@ You can open PDF attachments beside the chat. In a project board, choose **Downl
 
 ## Install, sync and update
 
+If Desktop connects to Mexerica through your system’s HTTP or HTTPS proxy, Bot tools use the same proxy in new sessions. A proxy you set in your shell takes priority. For these tools, use HTTP or HTTPS instead of SOCKS.
+
 Download the installer at [mexerica.app/download](https://mexerica.app/download). To connect another computer or your phone, install the app and **sign in with the same account** — your teams, Berga, Bots, and history sync automatically. If you prefer, build from source in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 Under **Settings → Updates** you choose **Install updates automatically**, look for a new version and restart the app to install it. On Linux, after you restart to install an AppImage update, wait up to 10 seconds before you open Mexerica again.
+
+The sidebar shows when an update is available, downloading or ready, and a notice offers **Restart now** or **Later**. **Later** hides the notice for that version. With **Install updates automatically** on, which is the default, the app restarts by itself after 10 minutes without keyboard or mouse input, and only if nothing is running: no Bot replying, open terminal, file transfer, recording, call or unsent text. If it can't confirm that, it doesn't restart. Linux packages in the `.deb` format always need a manual restart.
 
 To see your version, open **Settings → Help → About Mexerica**, or the **?** button at the bottom of the sidebar. **Copy version** copies only the version number. The same screen has **Check for updates**, the downloads, the documentation and the links to Terms, privacy and licenses.
 
@@ -55,7 +59,7 @@ Beside any conversation, open integrated workspace tabs:
 - **Maps** (`/mapa` / `/map`) — flow and architecture diagrams (including isometric 3D mode).
 - **Screens** (`/tela` / `/screen`) — clickable screen sets and prototypes.
 - **Monitoring** — uptime and health checks from connected providers (Better Stack, Grafana, etc.).
-- **Desktop** — watch or click **Take over** on a connected computer or Box screen while a Bot works on it.
+- **Desktop** — watch or click **Take over** on a connected computer or Box screen while a Bot works on it. If the alert says Screen Recording or Accessibility is missing, allow the named app in System Settings → Privacy & Security on the remote Mac. If someone stopped sharing, wait two minutes before trying again.
 
 **New tab** also shows your favorites and up to six recent destinations. Type a web address to open it in the browser. Terminals and monitoring are under **Advanced**. The tab count opens the list of pages, where you can duplicate the current tab, close the others or reopen the last one you closed.
 
@@ -201,6 +205,8 @@ At the top of **Stats**, **Summary of Bot conversations** says in one or two sen
 
 ## Notifications on the computer
 
+When a Bot posts in a chat you watch, Desktop notifies you even in the background. Click the notification to open the chat. To stop these alerts, right-click the chat and choose **Unwatch chat**. Old messages and Slack chats do not trigger these alerts.
+
 The computer tells you when a Bot finishes, fails or is waiting for you, and when someone mentions you. If the window you are using already shows that conversation, there is no notification.
 
 **Clicking a notification** opens the exact place: the message with the mention, the card waiting for approval in the **Inbox**, or the last reply of the job.
@@ -228,6 +234,8 @@ Pause alerts for a while, for example during a meeting. Go to **Settings → App
 - The pause follows your account: it applies to all your teams, computers, and phones.
 
 ## GitHub and operations panels
+
+`github_unavailable` (503): GitHub is temporarily unavailable. Try again later.
 
 Alongside Kubernetes, Grafana, Linear, GitLab, and databases, Desktop shows changed-file trees, diffs, check status, and **GitHub** PR actions (**Approve**, **Request changes**, **Comment**, and **Merge** via `merge`, `squash`, or `rebase`) using your local `gh auth login` session.
 

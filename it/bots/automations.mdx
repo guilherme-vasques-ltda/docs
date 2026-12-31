@@ -17,7 +17,7 @@ Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine program
 ## Filtri, ritmo e sicurezza
 
 - **I trigger creati dal Bot partono SPENTI (bozza):** un Bot può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
-- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
+- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori. Se interrompi tu un’esecuzione, non conta come errore.
 - **Server spento all'orario previsto:** l'automazione viene eseguita una volta, appena il server torna attivo, e poi riprende il suo orario normale. Un report delle 8:00, per esempio, può arrivare alle 15:00. Se ha saltato più orari, o se quello successivo arriva prima che l'esecuzione in ritardo inizi, viene eseguita solo la più recente. Se l'esecuzione in ritardo è già in corso, la successiva parte dopo.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
@@ -174,7 +174,8 @@ L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qual
 
 - **Primo controllo:** annota solo lo stato attuale. Non sveglia il Bot.
 - **Dove vale:** solo in una conversazione che nessun altro può leggere, nemmeno un canale esterno.
-- **Se il Bot è occupato:** quell'orario viene saltato e il cambiamento successivo sveglia il Bot.
+- Se ci sono troppi controlli in corso, l’automazione salta la lettura e mantiene il valore precedente. Se la chat è occupata dopo il salvataggio della modifica, l’automazione salta l’esecuzione senza riprovare. Se revochi il permesso, il Bot non si attiva.
+- Solo il proprietario dell’automazione vede il motivo quando la modifica o apre i dettagli nel calendario: la chat era occupata oppure il controllo o l’autorizzazione non erano più validi.
 - **Se la lettura fallisce:** il Bot non si sveglia. Dopo **3 errori di fila**, l'automazione va in pausa e ricevi un avviso.
 - **Per fermarlo:** togli il permesso e salva. In quello stato il Bot non si sveglia nemmeno. Per svegliarlo di nuovo ogni volta, scegli **Nessuna**.
 - **Chi può cambiarlo:** solo tu. Un Bot mai.
@@ -192,6 +193,8 @@ L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qual
 - **Chi può usarlo:** solo il proprietario dell'automazione. Un Bot non usa mai questo pulsante.
 
 Se la routine non parte, controlla il calendario dopo 15 minuti per trovare l’orario saltato. Cambiare nome o istruzioni mantiene l’avviso. Il conteggio riparte quando cambi orario o fuso orario, oppure riattivi la routine.
+
+Se un’automazione non parte perché lo strumento non è disponibile sul computer connesso, il primo avviso indica l’ora e il motivo. Controlla lo strumento prima di riprovare.
 
 ## Avvisa solo quando ci sono novità
 

@@ -17,7 +17,7 @@ Les **Automatisations** (**Déclencheurs**) permettent à un Bot d’exécuter d
 ## Filtres, rythme et sécurité
 
 - **Les déclencheurs créés par un Bot démarrent DÉSACTIVÉS (brouillon) :** un Bot peut préparer un déclencheur, mais **ne peut jamais l’activer lui-même** ; une personne doit toujours le vérifier et l’activer.
-- **Pause automatique après des échecs répétés :** après **5 échecs d’affilée**, le serveur met le déclencheur en pause pour arrêter les boucles d’erreurs.
+- **Pause automatique après des échecs répétés :** après **5 échecs d’affilée**, le serveur met le déclencheur en pause pour arrêter les boucles d’erreurs. Si vous arrêtez vous-même une exécution, elle ne compte pas comme un échec.
 - **Serveur éteint à l'heure prévue :** l'automatisation s'exécute une fois, dès le retour du serveur, puis reprend son horaire normal. Un rapport prévu à 8 h peut par exemple arriver à 15 h. Si elle a manqué plusieurs horaires, ou si le suivant arrive avant le début de l'exécution en retard, seule la plus récente a lieu. Si l'exécution en retard est déjà en cours, la suivante a lieu après elle.
 - **Contrôle du rythme :** quand beaucoup d’événements arrivent d’un coup, Mexerica regroupe jusqu’à **20 livraisons** pendant l’intervalle minimum configuré et retient temporairement le surplus.
 - **Filtres, expiration et doublons :** dans la configuration du déclencheur, vous pouvez filtrer les événements par expéditeur ou contenu, ignorer les livraisons en double, fixer une date d’expiration et choisir les identifiants que le Bot peut utiliser quand il s’exécute.
@@ -174,7 +174,8 @@ L’automatisation regarde d’abord vos propres données et ne réveille le Bot
 
 - **Première vérification :** elle note seulement la situation. Elle ne réveille pas le Bot.
 - **Où cela s’applique :** seulement dans une conversation que personne d’autre ne peut lire, pas même un canal externe.
-- **Si le Bot est occupé :** ce passage est sauté, et le changement suivant réveille le Bot.
+- Si trop de vérifications sont en cours, l’automatisation saute la lecture et conserve la valeur précédente. Si la conversation est occupée après l’enregistrement du changement, l’automatisation saute cette exécution sans la réessayer. Si vous retirez votre autorisation, le Bot ne se réveille pas.
+- Seul le propriétaire de l’automatisation voit la raison en la modifiant ou en consultant les détails dans le calendrier : la conversation était occupée ou la vérification ou l’autorisation n’était plus valable.
 - **Si la lecture échoue :** le Bot ne se réveille pas. Après **3 échecs d’affilée**, l’automatisation est mise en pause et vous recevez un avis.
 - **Pour l’arrêter :** décochez l’autorisation et enregistrez. Dans cet état, le Bot ne se réveille pas non plus. Pour le réveiller de nouveau à chaque fois, choisissez **aucun**.
 - **Qui peut le changer :** vous seul. Un Bot ne le peut jamais.
@@ -192,6 +193,8 @@ L’automatisation regarde d’abord vos propres données et ne réveille le Bot
 - **Qui peut l’utiliser :** seulement le propriétaire de l’automatisation. Un Bot n’utilise jamais ce bouton.
 
 Si la routine ne démarre pas, consultez le calendrier après 15 minutes pour retrouver l’horaire manqué. Modifier le nom ou les instructions conserve l’alerte. Le décompte reprend à zéro si vous changez l’horaire ou le fuseau horaire, ou si vous réactivez la routine.
+
+Si une automatisation ne démarre pas car un outil est indisponible sur un ordinateur connecté, la première alerte indique l’heure et la raison. Vérifiez l’outil avant de relancer l’automatisation.
 
 ## Avertir seulement quand il y a du nouveau
 
