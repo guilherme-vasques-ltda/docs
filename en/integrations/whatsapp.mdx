@@ -1,24 +1,24 @@
 ---
-title: "WhatsApp per Bot"
+title: "WhatsApp per Agent"
 sidebarTitle: "WhatsApp"
-description: "Connect a dedicated WhatsApp number to a Bot with cautious defaults, approval before sending, and reply rate limits."
+description: "Connect a dedicated WhatsApp number to an Agent with cautious defaults, approval before sending, and reply rate limits."
 ---
 
-Mexerica lets you connect a **WhatsApp** number directly to a specific Bot using the WhatsApp bridge (installed on demand from **Plugins** on Desktop or hosted on the server).
+Mexerica lets you connect a **WhatsApp** number directly to a specific Agent using the WhatsApp bridge (installed on demand from **Plugins** on Desktop or hosted on the server).
 
 <Warning>
   This connection uses WhatsApp Web through an unofficial client — it is **not** an official WhatsApp product. WhatsApp may limit or block the number. Always use a **dedicated number** you can afford to lose and review the risk notice before pairing.
 </Warning>
 
 <Info>
-  WhatsApp comes **turned off** on the server. If it does not show in **Plugins** or in the Bot's details, ask whoever runs the server to turn it on. Only the Bot's owner sees and changes this part.
+  WhatsApp comes **turned off** on the server. If it does not show in **Plugins** or in the Agent's details, ask whoever runs the server to turn it on. Only the Agent's owner sees and changes this part.
 </Info>
 
 ## Before you start
 
-- a number just for the Bot, with WhatsApp open on a phone;
-- a computer with Mexerica Desktop open, where the Bot runs;
-- a **Claude Code** AI chosen for the Bot.
+- a number just for the Agent, with WhatsApp open on a phone;
+- a computer with Mexerica Desktop open, where the Agent runs;
+- a **Claude Code** AI chosen for the Agent.
 
 ## Connect the number
 
@@ -26,40 +26,40 @@ Mexerica lets you connect a **WhatsApp** number directly to a specific Bot using
   <Step title="Install it">
     On Desktop, open **Plugins**, find **WhatsApp** and click **Install**.
   </Step>
-  <Step title="Open the Bot's WhatsApp">
-    Go to **Bot settings → Connections → WhatsApp**, with the Bot selected. Read the risk notice and click **I understand, continue**.
+  <Step title="Open the Agent's WhatsApp">
+    Go to **Agent settings → Connections → WhatsApp**, with the Agent selected. Read the risk notice and click **I understand, continue**.
   </Step>
   <Step title="Link the phone">
     Click **Link with QR code**. On the phone, open WhatsApp, go to **Linked devices → Link a device** and scan the code. You can link with a code instead: type the number with its country code and use **Link with phone number** on the phone.
   </Step>
-  <Step title="Mark who wakes the Bot">
-    Under **Contacts**, turn on **Wakes the bot** for the right people. Messages from anyone not marked do not wake the Bot.
+  <Step title="Mark who wakes the Agent">
+    Under **Contacts**, turn on **Wakes the Agent** for the right people. Messages from anyone not marked do not wake the Agent.
   </Step>
   <Step title="Choose what it may do">
-    Under **Settings**, look at the defaults below. The Bot starts by only reading.
+    Under **Settings**, look at the defaults below. The Agent starts by only reading.
   </Step>
 </Steps>
 
 In the WhatsApp area you also see the conversations, with search and filters, and the media received.
 
-To use WhatsApp yourself in the terminal, without connecting a Bot, see [wacli](/en/integrations/wacli).
+To use WhatsApp yourself in the terminal, without connecting an Agent, see [wacli](/en/integrations/wacli).
 
 ## Where the connection runs
 
-- **On the Bot's computer (Desktop default):** installed from Desktop's **Plugins** page. The WhatsApp session and inbox stay **local and sealed** on your computer; the server receives only minimal wake notices with an anonymized chat identifier. When a photo, audio or file arrives, it also receives its type, length and size.
+- **On the Agent's computer (Desktop default):** installed from Desktop's **Plugins** page. The WhatsApp session and inbox stay **local and sealed** on your computer; the server receives only minimal wake notices with an anonymized chat identifier. When a photo, audio or file arrives, it also receives its type, length and size.
 - **On the server:** only in self-hosted installations that chose this mode. The server stores the session encrypted.
 
-If the Bot's computer is off, WhatsApp is paused. Messages keep arriving on the phone, and the Bot reads them again when the computer is back on.
+If the Agent's computer is off, WhatsApp is paused. Messages keep arriving on the phone, and the Agent reads them again when the computer is back on.
 
 ## Cautious defaults
 
-Every connected Bot starts with conservative defaults:
+Every connected Agent starts with conservative defaults:
 
-- **When the Bot wakes:** **Only when asked in the chat** (default), **On each new message**, or **At a fixed interval** (15 to 1,440 min, default 60 min).
-- **What the Bot may do:** **Only read** (default), **Reply in direct chats**, or **Reply in direct chats and groups**.
+- **When the Agent wakes:** **Only when asked in the chat** (default), **On each new message**, or **At a fixed interval** (15 to 1,440 min, default 60 min).
+- **What the Agent may do:** **Only read** (default), **Reply in direct chats**, or **Reply in direct chats and groups**.
 - **Sending:** **Ask before sending** (default, waiting for your OK in Inbox) or **Send on its own**.
-- **Retention:** 7, 30 or 90 days. On the Bot's computer it starts as **Not chosen yet**, and nothing is deleted for its age until you choose. On the server, the default is 30 days.
-- **Older messages:** the Bot reads what came from the phone only if you turn on **Let the bot read older messages**.
+- **Retention:** 7, 30 or 90 days. On the Agent's computer it starts as **Not chosen yet**, and nothing is deleted for its age until you choose. On the server, the default is 30 days.
+- **Older messages:** the Agent reads what came from the phone only if you turn on **Let the Agent read older messages**.
 - **Audio and video transcription:** when enabled, received audio and video are transcribed and stored sealed alongside the message.
 
 ## Outbound reply limits
@@ -73,21 +73,21 @@ To keep messaging natural and prevent throttling, Mexerica enforces configurable
 
 ## Photos, audio and files
 
-**Where it works:** when WhatsApp runs on the Bot's computer (Mac, Windows or Linux), through Desktop or the CLI, with an updated server. Transcription and sending files need the newest version of WhatsApp: on Desktop, update it in **Plugins**.
+**Where it works:** when WhatsApp runs on the Agent's computer (Mac, Windows or Linux), through Desktop or the CLI, with an updated server. Transcription and sending files need the newest version of WhatsApp: on Desktop, update it in **Plugins**.
 
-- **Receive:** photos, videos, audio and documents go to the Bot's **Files** if the server has storage turned on.
-- **Transcribe:** with transcription on, the text of audio and video stays on the Bot's computer and shows while that computer is on. If the computer is off for more than an hour after the audio arrives, the transcription fails.
-- **Send:** in your chat with the Bot, ask it to send a marked contact a photo, video, audio or document from its **Files**. The same permissions, approval and pace as text apply.
-- **Text only:** the Bot replies with text only when an incoming message wakes it and when the connection runs on the server.
+- **Receive:** photos, videos, audio and documents go to the Agent's **Files** if the server has storage turned on.
+- **Transcribe:** with transcription on, the text of audio and video stays on the Agent's computer and shows while that computer is on. If the computer is off for more than an hour after the audio arrives, the transcription fails.
+- **Send:** in your chat with the Agent, ask it to send a marked contact a photo, video, audio or document from its **Files**. The same permissions, approval and pace as text apply.
+- **Text only:** the Agent replies with text only when an incoming message wakes it and when the connection runs on the server.
 
 ## Disconnect
 
-1. In the Bot's WhatsApp area, disconnect the number.
+1. In the Agent's WhatsApp area, disconnect the number.
 2. On the phone, open **Linked devices** and remove the device.
 
 Removing WhatsApp in **Plugins** only takes the program off the computer. The number stays linked and works again if you install it again.
 
-## Updating WhatsApp on the Bot's computer
+## Updating WhatsApp on the Agent's computer
 
 - **On Desktop:** update it in **Plugins**.
 - **With the CLI:** it updates by itself, the next time WhatsApp connects. This is on by default and follows the CLI's automatic updates: with them off, WhatsApp is not updated either.
