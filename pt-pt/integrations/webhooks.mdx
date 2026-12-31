@@ -1,17 +1,17 @@
 ---
 title: "Webhooks"
 sidebarTitle: "Webhooks"
-description: "Avise os seus sistemas quando um Bot responde, falha ou precisa de si, e acorde um Bot quando outro serviço chamar."
+description: "Avise os seus sistemas quando um Agente responde, falha ou precisa de si, e acorde um Agente quando outro serviço chamar."
 ---
 
 Um webhook é um aviso automático entre dois sistemas, enviado como uma chamada HTTPS. Na Mexerica funcionam nos dois sentidos:
 
 - **Saída:** a Mexerica avisa o seu sistema quando acontece alguma coisa numa conversa. É um administrador da equipa que configura.
-- **Entrada (gatilhos):** outro serviço chama um endereço da Mexerica e acorda um Bot. Peça ao Bot que o crie.
+- **Entrada (gatilhos):** outro serviço chama um endereço da Mexerica e acorda um Agente. Peça ao Agente que o crie.
 
 ## Webhooks de saída
 
-Use-os para continuar um processo fora da Mexerica sem ter de verificar vezes sem conta se o Bot já acabou. Por exemplo: guardar a resposta no seu próprio sistema ou avisar quem está de prevenção quando um trabalho falha.
+Use-os para continuar um processo fora da Mexerica sem ter de verificar vezes sem conta se o Agente já acabou. Por exemplo: guardar a resposta no seu próprio sistema ou avisar quem está de prevenção quando um trabalho falha.
 
 <Info>
   Só os **administradores da equipa** criam e alteram webhooks. O ecrã está na app da Área de trabalho.
@@ -46,7 +46,7 @@ Use-os para continuar um processo fora da Mexerica sem ter de verificar vezes se
 ### Âmbito
 
 - **Por conversa (predefinição):** abrange só as conversas novas iniciadas pela API da Mexerica com `nuphos_ask` e o `webhook_id` deste webhook. Os trabalhos abertos por essa conversa também são abrangidos. Veja [API e MCP](/en/developers/api-and-mcp).
-- **Toda a equipa:** abrange todas as conversas partilhadas com a equipa. As conversas privadas e as conversas com Bots ficam de fora.
+- **Toda a equipa:** abrange todas as conversas partilhadas com a equipa. As conversas privadas e as conversas com Agentes ficam de fora.
 
 ### Eventos
 
@@ -140,24 +140,24 @@ Limites: 20 webhooks por equipa e 10 cabeçalhos em cada um.
 
 ## Webhooks de entrada
 
-Use-os para um Bot reagir a alguma coisa de fora: um pull request aberto, um pagamento, um alerta de monitorização ou o fim de um processo.
+Use-os para um Agente reagir a alguma coisa de fora: um pull request aberto, um pagamento, um alerta de monitorização ou o fim de um processo.
 
 ### Criar um
 
-1. Abra a conversa com o seu Bot e peça. Por exemplo: "Cria um webhook para o GitHub. Quando um pull request for aberto, revê-o e diz-me os riscos."
-2. O Bot dá-lhe o endereço (`https://…/webhooks/…`), o segredo e o cabeçalho a usar. O segredo só é dado nesse momento. Guarde-o num sítio seguro.
+1. Abra a conversa com o seu Agente e peça. Por exemplo: "Cria um webhook para o GitHub. Quando um pull request for aberto, revê-o e diz-me os riscos."
+2. O Agente dá-lhe o endereço (`https://…/webhooks/…`), o segredo e o cabeçalho a usar. O segredo só é dado nesse momento. Guarde-o num sítio seguro.
 3. No outro serviço, introduza o endereço e o segredo.
-4. Peça ao Bot que o teste, ou use **Executar agora**. Se a automação estiver desligada, reveja-a e ligue-a. Veja [Automações](/pt-pt/bots/automations).
+4. Peça ao Agente que o teste, ou use **Executar agora**. Se a automação estiver desligada, reveja-a e ligue-a. Veja [Automações](/pt-pt/bots/automations).
 
 Só o dono da conversa pode alterar, testar ou apagar o webhook e renovar o segredo. O formulário **Nova automatização** só cria automações agendadas.
 
 <Warning>
-  Trate um endereço com `?secret=` como uma palavra-passe. Se o segredo escapar, peça ao Bot que o renove. O antigo deixa logo de funcionar.
+  Trate um endereço com `?secret=` como uma palavra-passe. Se o segredo escapar, peça ao Agente que o renove. O antigo deixa logo de funcionar.
 </Warning>
 
 ### Como o outro serviço se identifica
 
-O modo **Automático** reconhece os formatos abaixo. Pode pedir ao Bot que aceite só um; depois disso, não pode voltar ao automático.
+O modo **Automático** reconhece os formatos abaixo. Pode pedir ao Agente que aceite só um; depois disso, não pode voltar ao automático.
 
 - **Segredo simples:** cabeçalho `X-Webhook-Secret`. Se o serviço não suportar cabeçalhos, use `?secret=` no endereço.
 - **Bearer:** `Authorization: Bearer` com o segredo.
@@ -172,14 +172,14 @@ O modo **Automático** reconhece os formatos abaixo. Pode pedir ao Bot que aceit
 
 O Stripe, o Linear, o Sentry, o Standard Webhooks e o HMAC genérico podem usar o segredo criado pelo próprio serviço.
 
-### Filtrar o que acorda o Bot
+### Filtrar o que acorda o Agente
 
-Peça ao Bot que filtre. Por exemplo: "só quando `action` for `opened` ou `ready_for_review`". O que não passar no filtro não acorda o Bot nem usa IA.
+Peça ao Agente que filtre. Por exemplo: "só quando `action` for `opened` ou `ready_for_review`". O que não passar no filtro não acorda o Agente nem usa IA.
 
 - Até 10 regras, e todas têm de se cumprir.
 - Cada regra olha para um campo do JSON e aceita ou recusa até 50 valores exatos.
 
-Também pode pedir um **intervalo mínimo**. O que chegar dentro dele fica retido, até 20 entregas, e o Bot recebe-as junta.
+Também pode pedir um **intervalo mínimo**. O que chegar dentro dele fica retido, até 20 entregas, e o Agente recebe-as junta.
 
 ### O que a Mexerica responde
 
@@ -203,4 +203,4 @@ A automação na conversa mostra o resultado do último webhook, como **Disparad
 - **Não chega nada ao meu sistema:** veja a última entrega no cartão e confirme que o webhook está ligado e que o âmbito abrange essa conversa. As conversas privadas nunca fazem parte de **Toda a equipa**.
 - **A assinatura nunca coincide:** use o corpo em bruto e o segredo mais recente. Mudar o URL cria um novo.
 - **O serviço recebe 401:** verifique o segredo, o cabeçalho e o relógio do servidor que envia.
-- **O serviço recebe 200 mas o Bot não acorda:** veja se a resposta diz `filtered`, `duplicate` ou `trigger_disabled`.
+- **O serviço recebe 200 mas o Agente não acorda:** veja se a resposta diz `filtered`, `duplicate` ou `trigger_disabled`.
