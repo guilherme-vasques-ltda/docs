@@ -17,7 +17,7 @@ description: "Schedule recurring routines, trigger Bots via webhooks or connecte
 ## Filtering, pacing and safety
 
 - **Bot-created triggers start OFF (draft):** a Bot may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
-- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops.
+- **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops. Stopping a run yourself does not count as a failure.
 - **Server off at the scheduled time:** the automation runs once, as soon as the server is back, and then follows its schedule again. An 8:00 report may arrive at 15:00, for example. If it missed several times, or the next time comes before the late run starts, only the newest one runs. If the late run is already working, the next one runs after it.
 - **Rate control:** when many events arrive at once, Mexerica batches bursts of up to **20 deliveries** within the configured minimum interval and temporarily holds excess traffic.
 - **Filters, expiration and deduplication:** in the trigger setup, you can filter events by sender or content, skip duplicate deliveries, set an expiration date, and choose which credentials the Bot may use when it runs.
@@ -38,7 +38,17 @@ In Mexerica Desktop, turn on **One job per item** when an automation goes throug
   The Bot chooses the id of each item, so an id that changes between runs can repeat an item. The option is not available for automations that only post to a channel.
 </Note>
 
+### One quote per order
+
+On Desktop, edit the automation and turn on **Require one quote per order** under **One job per item**. The owner can enable this option, off by default, when the destination is the project Bot or one of its jobs and the project can save internal deliverables.
+
+The list shows the job and quote states separately. **Delivered** means that attempt saved an internal quote for that order. Select **Open quote** to read the linked revision. If you see **Quote missing** or **Unconfirmed**, select **Check job** when available. A Bot's report alone does not confirm delivery.
+
+Each attempt can create one quote. You choose whether to approve, export, or send the document. Select **Handle again** to repeat the job.
+
 ## Next 7 days
+
+On Desktop, after asking about your upcoming automations twice in your private Bot chat, choose **Try once** and confirm the schedule read. The preview uses your Power schedule and shows each automation's next run in the coming seven days. To repeat the summary, choose a schedule, check the time zone and save.
 
 **Where it works:** Desktop.
 
@@ -76,6 +86,10 @@ An automation can start when you arrive at a place or leave it, even with the ap
 
 ## Automation calendar
 
+In **Month** view on desktop, four or more upcoming runs of the same automation on one day share a row. Click it to see each time. Failed runs and other events stay separate.
+
+On Desktop, select **Automations** at the bottom of the team sidebar. The calendar opens in the main area without changing the sidebar. The team sidebar stays available even when collapsed. **Automations** stays selected.
+
 The calendar icon in the rail opens the **Automation calendar**, in **Month**, **Week** and **Day** views. It combines:
 
 - past and upcoming automation runs;
@@ -86,6 +100,8 @@ The calendar icon in the rail opens the **Automation calendar**, in **Month**, *
 - posts scheduled in your connected Otto accounts, read only.
 
 In **Filters**, on the side, choose what appears. At the top are the **Loops** and **One-time checks** tabs, when the server offers them. See [Loops](/en/bots/loops) and [One-time checks](/en/bots/one-time-checks).
+
+On Desktop, the calendar opens in **Week**. The filter button opens the side panel with the mini calendar and all sources, and the app remembers whether you left it open. With the panel closed, wide windows show up to four shortcuts to hide or show a source.
 
 **In Google Calendar, you decide:** a Bot only touches your calendar when you ask in a direct conversation. Inviting people and deleting events with guests can only be done by you, in the app. Some servers require a separate Google authorization for Bots to read the calendar. In that mode, they cannot create, change or delete events.
 
@@ -112,6 +128,10 @@ In **Filters**, on the side, choose what appears. At the top are the **Loops** a
 
 ## Edit an automation
 
+On desktop, open a recurring automation you own and choose **Duplicate** if available. Select a private conversation, review the instructions, time and time zone, and save the copy turned off. Check the destination accounts before enabling it. Approvals and history stay with the original. Some special rules prevent copying.
+
+The private reading pilot is off by default. On desktop, edit a scheduled automation. Choose a Notes category, a My tasks list or the People fields separately. Check what the Agent’s AI will receive before granting access. Reads may use credits. See your private result in the automation’s history. In this mode it cannot send messages or change your data. You can revoke access at any time. Review permissions again if you change the instructions or destination. Notes access includes the full text of selected notes. Removing the last permission puts the automation on hold. Confirm separately to return to ordinary runs.
+
 **Where it works:** Desktop. Only the owner of the automation can edit it.
 
 1. Open the automation in the conversation's side panel, in **Edit Bot → Automations** or in the calendar details.
@@ -122,6 +142,10 @@ In **Filters**, on the side, choose what appears. At the top are the **Loops** a
 Saving does not turn the automation on or off, and its past runs stay there.
 
 **Time limit per run** is optional, from **30 seconds to 30 minutes**. The clock starts when the Bot accepts the run, not while it waits in the queue. When time runs out, the Bot stops and the run counts as a failure. What it already did is not undone.
+
+On Desktop, use **Insert field** and **View example** to check the draft without saving or running the automation. For new Gmail messages, compare a single message with a group. Each message has its own code. The example underlines missing values.
+
+On Desktop, after changing the schedule, time zone or expiry, check the next run. If it falls at or after expiry, the app shows both times in your local time zone. Choose **Adjust schedule** or **Adjust expiry** to go to the corresponding field.
 
 ## Create a webhook or an account event automation
 
@@ -135,6 +159,8 @@ Saving does not turn the automation on or off, and its past runs stay there.
 For a Gmail or Google Calendar event, first connect your personal Google account in [Mexerica Plugins](/en/integrations/mexerica-plugins).
 
 ## Check before waking
+
+In the People pilot, choose a private task and enter the exact date label. Select one person or everyone. Allow the check and test it. Only the day and month are compared in the schedule’s time zone. The Bot receives a signal without contact details. Renew permission if you change the instruction or schedule.
 
 **Where it works:** you set it up on Desktop, for scheduled automations. It is available by default, but the server administrator can turn it off.
 
@@ -164,6 +190,10 @@ The automation looks at your own data first and wakes the Bot only if something 
 - **Webhooks and account events:** they use a test event, so the Bot may find nothing to do.
 - **If the Bot is busy:** the run waits until it finishes.
 - **Who can use it:** only the owner of the automation. A Bot never uses this button.
+
+If a run never starts, check the calendar for the missed time after 15 minutes. Editing the name or instructions keeps the alert. Changing the schedule or time zone, or turning the automation back on, starts a new count.
+
+If an automation misses a run because a tool is unavailable on a connected computer, the first alert shows the time and reason. Check the tool before running it again.
 
 ## Notify only when there is news
 
@@ -237,3 +267,12 @@ After the run, a free Box pauses after 30 minutes without use. A Box on a plan s
 - [Workflows](/en/bots/workflows): steps with a person's approval, and how to repair a stopped automation.
 - [Loops](/en/bots/loops): the Bot checks back on something by itself.
 - [One-time checks](/en/bots/one-time-checks): look at a web address once, without AI.
+
+
+On Desktop, edit your scheduled automation and choose how much balance to keep and the maximum wait for a flexible read. The setting starts off. During a wait, the editor shows the expected renewal time. Turn the setting off and save to cancel. Editing or disabling the schedule also cancels the wait. Run now keeps its usual timing. The pilot needs a fresh reading for the same account. If the renewal is unknown or would come after the deadline, the normal schedule applies. Access, account and settings are checked again before resuming.
+
+
+In the optional Desktop trial, the weekly agenda offer appears after matching requests are answered on different local days within a week. Dismissing it hides that offer for the same Agent, account and team on this device for 14 days. You can still create an automation yourself.
+
+
+The pilot covers local Agents that ask before acting and have no automatic action grants. Renewal must be before the deadline and the next scheduled occurrence. During a wait, the server checks again if the reading is unavailable or the balance is still low, until the deadline. A changed account or settings cancel the wait. The editor shows a failed or cancelled result beside the original scheduled time.
