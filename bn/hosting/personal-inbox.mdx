@@ -18,9 +18,17 @@ description: "ব্যক্তিগত ইনবক্স যে Slack ও As
 ## ঠিকানা
 
 - **লগইন ফেরত, Slack ও Asana:** `/mexerica/personal-inbox/oauth/callback`, ব্যাকএন্ডের পাবলিক ঠিকানায়।
-- **Slack ইভেন্ট:** `/mexerica/personal-inbox/slack/events`, ব্যাকএন্ডের পাবলিক ঠিকানায়।
+- **Slack ইভেন্ট:** `/mexerica/personal-inbox/slack/events`, ব্যাকএন্ডের পাবলিক ঠিকানায়। Slack অ্যাপে ব্যবহারকারীর পক্ষ থেকে `message.channels`, `tokens_revoked` ও `app_uninstalled` ইভেন্ট চালু করুন।
 
 ## অনুমতি
 
 - **Slack, ব্যবহারকারী স্কোপ:** `channels:history`, `channels:read` ও `users:read`। উত্তর দিতে `chat:write`।
 - **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` ও `stories:read`। মন্তব্য করতে `stories:write`।
+
+## Slack স্টোরের বাইরের সীমা
+
+Slack স্টোরের বাইরে গ্রাহকদের জন্য বিতরণ করা অ্যাপ প্রতি ওয়ার্কস্পেসে মিনিটে একবার ইতিহাস পড়ে, একবারে ১৫টি বার্তা। নিজের ওয়ার্কস্পেসেই থাকা অভ্যন্তরীণ অ্যাপের এমন সীমা নেই। দেখুন [Slack স্টোরের বাইরের অ্যাপের জন্য Slackের সীমা পরিবর্তন](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/)।
+
+## বন্ধ করুন
+
+সার্ভারে ব্যক্তিগত ইনবক্স বন্ধ করতে `MEXERICA_PERSONAL_INBOX=false` দিন।

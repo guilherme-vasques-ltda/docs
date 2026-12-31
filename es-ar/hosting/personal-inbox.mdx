@@ -18,9 +18,17 @@ La app de Slack de la Bandeja personal no tiene bot y está separada del Slack d
 ## Direcciones
 
 - **Retorno del inicio de sesión, Slack y Asana:** `/mexerica/personal-inbox/oauth/callback`, en la dirección pública del backend.
-- **Eventos de Slack:** `/mexerica/personal-inbox/slack/events`, en la dirección pública del backend.
+- **Eventos de Slack:** `/mexerica/personal-inbox/slack/events`, en la dirección pública del backend. En la app de Slack, activá los eventos `message.channels`, en nombre del usuario, `tokens_revoked` y `app_uninstalled`.
 
 ## Permisos
 
 - **Slack, alcances de usuario:** `channels:history`, `channels:read` y `users:read`. Para responder, `chat:write`.
 - **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` y `stories:read`. Para comentar, `stories:write`.
+
+## Límites de Slack fuera de la tienda
+
+Fuera de la tienda de Slack, una app distribuida a clientes lee el historial una vez por minuto por espacio de trabajo, 15 mensajes por vez. Una app interna, en su propio espacio de trabajo, no tiene ese límite. Mirá [cambios de límite de Slack para apps fuera de la tienda](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Desactivar
+
+Para desactivar la Bandeja personal en el servidor, usá `MEXERICA_PERSONAL_INBOX=false`.

@@ -18,9 +18,17 @@ L’application Slack de la Boîte personnelle n’a pas de bot et est séparée
 ## Adresses
 
 - **Retour de connexion, Slack et Asana :** `/mexerica/personal-inbox/oauth/callback`, à l’adresse publique du backend.
-- **Événements Slack :** `/mexerica/personal-inbox/slack/events`, à l’adresse publique du backend.
+- **Événements Slack :** `/mexerica/personal-inbox/slack/events`, à l’adresse publique du backend. Dans l’application Slack, activez les événements `message.channels`, au nom de l’utilisateur, `tokens_revoked` et `app_uninstalled`.
 
 ## Autorisations
 
 - **Slack, portées utilisateur :** `channels:history`, `channels:read` et `users:read`. Pour répondre, `chat:write`.
 - **Asana :** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` et `stories:read`. Pour commenter, `stories:write`.
+
+## Limites Slack hors de la boutique
+
+Hors de la boutique Slack, une application distribuée à des clients lit l’historique une fois par minute par espace de travail, 15 messages à la fois. Une application interne, dans son propre espace de travail, n’a pas cette limite. Voir [les changements de limite de Slack pour les applications hors boutique](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Désactiver
+
+Pour désactiver la Boîte personnelle sur le serveur, utilisez `MEXERICA_PERSONAL_INBOX=false`.

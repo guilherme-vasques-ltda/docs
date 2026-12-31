@@ -18,9 +18,17 @@ description: "Настройте приложения Slack и Asana для Ли
 ## Адреса
 
 - **Возврат после входа, Slack и Asana:** `/mexerica/personal-inbox/oauth/callback`, по публичному адресу backend.
-- **События Slack:** `/mexerica/personal-inbox/slack/events`, по публичному адресу backend.
+- **События Slack:** `/mexerica/personal-inbox/slack/events`, по публичному адресу backend. В приложении Slack включите события `message.channels`, от имени пользователя, `tokens_revoked` и `app_uninstalled`.
 
 ## Разрешения
 
 - **Slack, пользовательские области:** `channels:history`, `channels:read` и `users:read`. Для ответов `chat:write`.
 - **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` и `stories:read`. Для комментариев `stories:write`.
+
+## Лимиты Slack вне магазина
+
+Вне магазина Slack приложение, распространённое среди клиентов, читает историю раз в минуту на рабочее пространство, по 15 сообщений за раз. Внутреннее приложение в своём рабочем пространстве такого лимита не имеет. См. [изменения лимитов Slack для приложений вне магазина](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Отключить
+
+Чтобы отключить Личные входящие на сервере, задайте `MEXERICA_PERSONAL_INBOX=false`.

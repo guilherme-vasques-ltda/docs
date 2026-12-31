@@ -18,9 +18,17 @@ Aplikacja Slacka Skrzynki osobistej nie ma bota i jest oddzielna od Slacka Agent
 ## Adresy
 
 - **Powrót po zalogowaniu, Slack i Asana:** `/mexerica/personal-inbox/oauth/callback`, pod publicznym adresem backendu.
-- **Zdarzenia Slacka:** `/mexerica/personal-inbox/slack/events`, pod publicznym adresem backendu.
+- **Zdarzenia Slacka:** `/mexerica/personal-inbox/slack/events`, pod publicznym adresem backendu. W aplikacji Slack włącz zdarzenia `message.channels`, w imieniu użytkownika, `tokens_revoked` i `app_uninstalled`.
 
 ## Uprawnienia
 
 - **Slack, zakresy użytkownika:** `channels:history`, `channels:read` i `users:read`. Do odpowiadania `chat:write`.
 - **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` i `stories:read`. Do komentowania `stories:write`.
+
+## Limity Slacka poza sklepem
+
+Poza sklepem Slacka aplikacja dystrybuowana klientom odczytuje historię raz na minutę na przestrzeń roboczą, po 15 wiadomości naraz. Aplikacja wewnętrzna, w swojej przestrzeni roboczej, nie ma takiego limitu. Zobacz [zmiany limitów Slacka dla aplikacji spoza sklepu](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Wyłączyć
+
+Aby wyłączyć Skrzynkę osobistą na serwerze, ustaw `MEXERICA_PERSONAL_INBOX=false`.

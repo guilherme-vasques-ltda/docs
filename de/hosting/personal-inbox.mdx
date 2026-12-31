@@ -18,9 +18,17 @@ Die Slack-App des Persönlichen Posteingangs hat keinen Bot und ist getrennt vom
 ## Adressen
 
 - **Rückkehr der Anmeldung, Slack und Asana:** `/mexerica/personal-inbox/oauth/callback`, unter der öffentlichen Adresse des Backends.
-- **Slack-Ereignisse:** `/mexerica/personal-inbox/slack/events`, unter der öffentlichen Adresse des Backends.
+- **Slack-Ereignisse:** `/mexerica/personal-inbox/slack/events`, unter der öffentlichen Adresse des Backends. Aktiviere in der Slack-App die Ereignisse `message.channels`, im Namen der Person, `tokens_revoked` und `app_uninstalled`.
 
 ## Berechtigungen
 
 - **Slack, Benutzerbereiche:** `channels:history`, `channels:read` und `users:read`. Zum Antworten `chat:write`.
 - **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` und `stories:read`. Zum Kommentieren `stories:write`.
+
+## Slack-Limits außerhalb des Marktplatzes
+
+Außerhalb des Slack-Marktplatzes liest eine an Kunden verteilte App den Verlauf einmal pro Minute pro Arbeitsbereich, 15 Nachrichten auf einmal. Eine interne App im eigenen Arbeitsbereich hat dieses Limit nicht. Siehe [Slack-Limitänderungen für Nicht-Marktplatz-Apps](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Ausschalten
+
+Um den Persönlichen Posteingang auf dem Server auszuschalten, setze `MEXERICA_PERSONAL_INBOX=false`.

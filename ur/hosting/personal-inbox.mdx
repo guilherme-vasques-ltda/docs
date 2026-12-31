@@ -18,9 +18,17 @@ description: "ذاتی اِن باکس کے Slack اور Asana ایپ سیٹ ک�
 ## پتے
 
 - **لاگ ان کی واپسی، Slack اور Asana:** `/mexerica/personal-inbox/oauth/callback`، بیک اینڈ کے عوامی پتے پر۔
-- **Slack ایونٹس:** `/mexerica/personal-inbox/slack/events`، بیک اینڈ کے عوامی پتے پر۔
+- **Slack ایونٹس:** `/mexerica/personal-inbox/slack/events`، بیک اینڈ کے عوامی پتے پر۔ Slack ایپ میں `message.channels` (صارف کی طرف سے)، `tokens_revoked` اور `app_uninstalled` ایونٹس آن کریں۔
 
 ## اجازتیں
 
 - **Slack، صارف کے دائرے:** `channels:history`، `channels:read` اور `users:read`۔ جواب دینے کے لیے `chat:write`۔
 - **Asana:** `users:read`، `workspaces:read`، `projects:read`، `tasks:read` اور `stories:read`۔ تبصرہ کرنے کے لیے `stories:write`۔
+
+## Slack اسٹور سے باہر کی حدیں
+
+Slack اسٹور سے باہر، گاہکوں کو دی گئی ایپ ہر ورک اسپیس پر منٹ میں ایک بار تاریخ پڑھتی ہے، ایک بار میں 15 پیغامات۔ اپنے ہی ورک اسپیس میں چلنے والی اندرونی ایپ پر یہ حد نہیں۔ دیکھیں [Slack اسٹور سے باہر کی ایپس کے لیے Slack کی حد میں تبدیلی](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/)۔
+
+## بند کریں
+
+سرور پر ذاتی اِن باکس بند کرنے کے لیے `MEXERICA_PERSONAL_INBOX=false` مقرر کریں۔

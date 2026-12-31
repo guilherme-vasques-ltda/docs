@@ -18,9 +18,17 @@ O app do Slack da Caixa pessoal não tem bot e é separado do Slack dos Agentes.
 ## Endereços
 
 - **Retorno do login, Slack e Asana:** `/mexerica/personal-inbox/oauth/callback`, no endereço público do backend.
-- **Eventos do Slack:** `/mexerica/personal-inbox/slack/events`, no endereço público do backend.
+- **Eventos do Slack:** `/mexerica/personal-inbox/slack/events`, no endereço público do backend. No app do Slack, ligue os avisos `message.channels`, em nome do usuário, `tokens_revoked` e `app_uninstalled`.
 
 ## Permissões
 
 - **Slack, escopos de usuário:** `channels:history`, `channels:read` e `users:read`. Para responder, `chat:write`.
 - **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` e `stories:read`. Para comentar, `stories:write`.
+
+## Limite do Slack fora da loja
+
+Fora da loja do Slack, um aplicativo distribuído a clientes lê o histórico uma vez por minuto por espaço de trabalho, 15 mensagens por vez. Um aplicativo interno, no próprio espaço de trabalho, não tem esse limite. Veja [mudanças de limite do Slack para apps fora da loja](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Desligar
+
+Para desligar a Caixa pessoal no servidor, use `MEXERICA_PERSONAL_INBOX=false`.
