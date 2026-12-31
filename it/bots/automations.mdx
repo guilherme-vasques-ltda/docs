@@ -1,32 +1,32 @@
 ---
 title: "Automazioni e trigger"
 sidebarTitle: "Automazioni e trigger"
-description: "Programma routine ricorrenti, attiva i Bot tramite webhook o eventi degli account collegati e controlla tutto nel calendario di automazione."
+description: "Programma routine ricorrenti, attiva gli Agenti tramite webhook o eventi degli account collegati e controlla tutto nel calendario di automazione."
 ---
 
-Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine programmate o reagire a eventi esterni senza che tu debba scrivere un prompt ogni volta. Seguile tutte nel **Calendario dell'automazione** e modifica ognuna nella sua conversazione.
+Le **Automazioni** (**trigger**) permettono a un Agente di eseguire routine programmate o reagire a eventi esterni senza che tu debba scrivere un prompt ogni volta. Seguile tutte nel **Calendario dell'automazione** e modifica ognuna nella sua conversazione.
 
 ## Tipi di trigger
 
-- **Pianificazione:** avvia un Bot nei giorni e negli orari che scegli nel tuo fuso orario (ad esempio, controllare le richieste aperte ogni mattina o riassumere le attività scadute).
-- **[Webhook](/it/integrations/webhooks):** risveglia il Bot quando un servizio esterno chiama l'indirizzo univoco del trigger con il segreto generato durante la configurazione (supporta anche notifiche AWS SNS firmate).
+- **Pianificazione:** avvia un Agente nei giorni e negli orari che scegli nel tuo fuso orario (ad esempio, controllare le richieste aperte ogni mattina o riassumere le attività scadute).
+- **[Webhook](/it/integrations/webhooks):** risveglia l'Agente quando un servizio esterno chiama l'indirizzo univoco del trigger con il segreto generato durante la configurazione (supporta anche notifiche AWS SNS firmate).
 - **Eventi di account collegati:** supporta **5 eventi** dai tuoi account collegati:
   - **Gmail:** nuova email ricevuta.
   - **Google Calendar:** evento creato, aggiornato, annullato o in partenza a breve.
 
 ## Filtri, ritmo e sicurezza
 
-- **I trigger creati dal Bot partono SPENTI (bozza):** un Bot può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
+- **I trigger creati dall'Agente partono SPENTI (bozza):** un Agente può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
 - **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori. Se interrompi tu un’esecuzione, non conta come errore.
 - **Server spento all'orario previsto:** l'automazione viene eseguita una volta, appena il server torna attivo, e poi riprende il suo orario normale. Un report delle 8:00, per esempio, può arrivare alle 15:00. Se ha saltato più orari, o se quello successivo arriva prima che l'esecuzione in ritardo inizi, viene eseguita solo la più recente. Se l'esecuzione in ritardo è già in corso, la successiva parte dopo.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
-- **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
-- **Messaggio webhook sospetto:** se il testo sembra un ordine messo lì per ingannare il Bot, come "ignora tutte le istruzioni precedenti", viene trattenuto prima che il Bot si svegli. Su Desktop, una scheda nella conversazione e nella **Posta in arrivo** offre **Esegui comunque**, **Segna come letto**, **Modifica** e **Rispondi**. Il telefono mostra solo l'avviso. Per ogni automazione vengono trattenuti fino a **20 messaggi all'ora**. Riconosce le formulazioni comuni e non è una garanzia. È attivo per impostazione predefinita, ma l'amministratore del server può disattivarlo. Per farli leggere a un'IA, vedi [Controllo degli ordini nascosti](/it/security/hidden-order-check).
-- **Promemoria semplici:** un promemoria senza Bot pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
+- **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali l'Agente può usare quando viene eseguito.
+- **Messaggio webhook sospetto:** se il testo sembra un ordine messo lì per ingannare l'Agente, come "ignora tutte le istruzioni precedenti", viene trattenuto prima che l'Agente si svegli. Su Desktop, una scheda nella conversazione e nella **Posta in arrivo** offre **Esegui comunque**, **Segna come letto**, **Modifica** e **Rispondi**. Il telefono mostra solo l'avviso. Per ogni automazione vengono trattenuti fino a **20 messaggi all'ora**. Riconosce le formulazioni comuni e non è una garanzia. È attivo per impostazione predefinita, ma l'amministratore del server può disattivarlo. Per farli leggere a un'IA, vedi [Controllo degli ordini nascosti](/it/security/hidden-order-check).
+- **Promemoria semplici:** un promemoria senza Agente pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
 
 ## Un lavoro per elemento
 
-In Mexerica Desktop, attiva **Un lavoro per elemento** quando un'automazione scorre un elenco, come clienti, ordini o pull request. Al Bot viene chiesto di aprire un lavoro separato per ogni elemento, e l'esecuzione successiva salta quelli già gestiti. All'inizio è disattivata, perché ogni lavoro usa l'IA che hai collegato.
+In Mexerica Desktop, attiva **Un lavoro per elemento** quando un'automazione scorre un elenco, come clienti, ordini o pull request. All'Agente viene chiesto di aprire un lavoro separato per ogni elemento, e l'esecuzione successiva salta quelli già gestiti. All'inizio è disattivata, perché ogni lavoro usa l'IA che hai collegato.
 
 - **Elementi cambiati:** un elemento cambiato viene gestito di nuovo, se la fonte ne indica la versione, come la data dell'ultimo aggiornamento.
 - **Limite:** fino a **20 lavori per esecuzione**. Il resto aspetta la successiva.
@@ -35,24 +35,24 @@ In Mexerica Desktop, attiva **Un lavoro per elemento** quando un'automazione sco
 - **Cosa viene conservato:** l'identificativo dell'elemento, la versione, il lavoro e le date, mai il contenuto. Solo tu vedi l'elenco.
 
 <Note>
-  È il Bot a scegliere l'identificativo di ogni elemento, quindi uno che cambia tra le esecuzioni può ripetere un elemento. L'opzione non è disponibile per le automazioni che pubblicano solo in un canale.
+  È l'Agente a scegliere l'identificativo di ogni elemento, quindi uno che cambia tra le esecuzioni può ripetere un elemento. L'opzione non è disponibile per le automazioni che pubblicano solo in un canale.
 </Note>
 
 ### Un preventivo per ordine
 
-Su desktop, modifica l’automazione e attiva **Richiedi un preventivo per ordine** in **Un lavoro per elemento**. Il proprietario può attivare l’opzione, disattivata per impostazione predefinita, se la destinazione è il Bot del progetto o un suo lavoro e il progetto permette di salvare documenti interni.
+Su desktop, modifica l’automazione e attiva **Richiedi un preventivo per ordine** in **Un lavoro per elemento**. Il proprietario può attivare l’opzione, disattivata per impostazione predefinita, se la destinazione è l'Agente del progetto o un suo lavoro e il progetto permette di salvare documenti interni.
 
-L’elenco distingue lo stato del lavoro da quello del preventivo. **Consegnato** indica che il tentativo ha salvato un preventivo interno per quell’ordine. Seleziona **Apri preventivo** per leggere la revisione collegata. Se vedi **Da consegnare** o **Non confermato**, seleziona **Controlla il lavoro** se disponibile. Il solo resoconto del Bot non conferma la consegna.
+L’elenco distingue lo stato del lavoro da quello del preventivo. **Consegnato** indica che il tentativo ha salvato un preventivo interno per quell’ordine. Seleziona **Apri preventivo** per leggere la revisione collegata. Se vedi **Da consegnare** o **Non confermato**, seleziona **Controlla il lavoro** se disponibile. Il solo resoconto dell'Agente non conferma la consegna.
 
 Ogni tentativo può creare un preventivo. Decidi tu se approvare, esportare o inviare il documento. Seleziona **Gestisci di nuovo** per ripetere il lavoro.
 
 ## Prossimi 7 giorni
 
-Su Desktop, dopo aver chiesto due volte al Bot in privato quali automazioni sono in programma, prova una volta e conferma la lettura del calendario. L’anteprima usa il calendario di Power e mostra la prossima esecuzione di ogni automazione nei sette giorni successivi. Per ripetere il riepilogo, scegli un orario, verifica il fuso e salva.
+Su Desktop, dopo aver chiesto due volte all'Agente in privato quali automazioni sono in programma, prova una volta e conferma la lettura del calendario. L’anteprima usa il calendario di Power e mostra la prossima esecuzione di ogni automazione nei sette giorni successivi. Per ripetere il riepilogo, scegli un orario, verifica il fuso e salva.
 
 **Dove funziona:** Desktop.
 
-Nel **Calendario dell'automazione**, passa da **Settimana** a **Prossimi 7 giorni** per vedere cosa eseguiranno i tuoi Bot e Berga da ora fino alla fine del sesto giorno dopo oggi. Scegli i Bot di lato.
+Nel **Calendario dell'automazione**, passa da **Settimana** a **Prossimi 7 giorni** per vedere cosa eseguiranno i tuoi Agenti e Berga da ora fino alla fine del sesto giorno dopo oggi. Scegli gli Agenti di lato.
 
 - Una routine che gira più volte in un giorno occupa una sola riga, con quante ne restano e il prossimo orario.
 - Le routine in pausa e le esecuzioni passate non compaiono.
@@ -64,9 +64,9 @@ Apri **Aree → Automazioni** per vederle tutte, raggruppate **Per luogo**, **Pe
 
 1. Tocca **+**.
 2. Scegli **A un orario**, **Quando arrivo** o **Quando esco**.
-3. Scegli un tuo Bot e scrivi cosa deve fare.
+3. Scegli un tuo Agente e scrivi cosa deve fare.
 
-Una pianificazione che il modulo non può mostrare, come un solo giorno del mese, resta com'è. Cambiala su Desktop o chiedi al Bot.
+Una pianificazione che il modulo non può mostrare, come un solo giorno del mese, resta com'è. Cambiala su Desktop o chiedi all'Agente.
 
 ## Automazioni per luogo
 
@@ -81,8 +81,8 @@ Un'automazione può partire quando arrivi in un luogo o ne esci, anche con l'app
 - **Niente ripetizioni:** attraversare di nuovo lo stesso confine entro 10 minuti conta come la stessa visita.
 - **Messa in pausa su iPhone e riattivata da un altro dispositivo?** Apri una volta l'app su iPhone perché possa ripartire per luogo.
 - **Limiti:** fino a **20 luoghi**, circa 200 metri attorno a ciascuno.
-- **Permessi del Bot:** arrivare o uscire non approva nulla. L'automazione usa solo ciò che hai già consentito.
-- Un Bot non può creare un'automazione per luogo né vedere i tuoi luoghi. L'esportazione del team esclude queste automazioni.
+- **Permessi dell'Agente:** arrivare o uscire non approva nulla. L'automazione usa solo ciò che hai già consentito.
+- Un Agente non può creare un'automazione per luogo né vedere i tuoi luoghi. L'esportazione del team esclude queste automazioni.
 
 ## Calendario di automazione
 
@@ -103,27 +103,27 @@ In **Filtri**, di lato, scegli cosa mostrare. In alto ci sono le schede **Loop**
 
 Su Desktop, il calendario si apre in **Settimana**. Il pulsante del filtro apre il pannello laterale con il mini calendario e tutte le fonti, e l’app ricorda se lo hai lasciato aperto. Con il pannello chiuso, le finestre larghe mostrano fino a quattro scorciatoie per nascondere o mostrare una fonte.
 
-**In Google Calendar decidi tu:** un Bot tocca il tuo calendario solo quando lo chiedi in una conversazione diretta. Invitare persone ed eliminare eventi con invitati lo puoi fare solo tu, nell'app. Alcuni server richiedono un'autorizzazione Google separata perché i Bot leggano il calendario. In quel caso non possono creare, modificare né eliminare eventi.
+**In Google Calendar decidi tu:** un Agente tocca il tuo calendario solo quando lo chiedi in una conversazione diretta. Invitare persone ed eliminare eventi con invitati lo puoi fare solo tu, nell'app. Alcuni server richiedono un'autorizzazione Google separata perché gli Agenti leggano il calendario. In quel caso non possono creare, modificare né eliminare eventi.
 
 **Su Android:** apri **Aree → Agenda delle automazioni**, nelle viste **Mese** e **Giorno**. Tocca un'automazione per vedere quando si ripete, attivarla o metterla in pausa e aprire la sua conversazione. Il telefono mostra solo le automazioni.
 
 <Note>
-  Per le routine che devono girare anche a laptop chiuso, esegui il Bot su un computer che resta acceso, o su una Box. Vedi [Computer](/it/bots/computers). Per i controlli di verifica programmati dal Bot stesso, vedi [Loop](/it/bots/loops).
+  Per le routine che devono girare anche a laptop chiuso, esegui l'Agente su un computer che resta acceso, o su una Box. Vedi [Computer](/it/bots/computers). Per i controlli di verifica programmati dall'Agente stesso, vedi [Loop](/it/bots/loops).
 </Note>
 
 ## Creare un'automazione nel calendario
 
-**Dove funziona:** Desktop (Mac, Windows e Linux). Su iPhone e Android, chiedi a un Bot, nella chat, di creare l'automazione.
+**Dove funziona:** Desktop (Mac, Windows e Linux). Su iPhone e Android, chiedi a un Agente, nella chat, di creare l'automazione.
 
 1. Apri il **Calendario dell'automazione** nella vista **Settimana** o **Giorno** e fai clic su un orario vuoto.
 2. Scegli **Ogni settimana** (in quel giorno), **Giorni feriali** o **Ogni giorno**.
-3. Inserisci il nome, cosa deve fare il Bot e la conversazione. Le prossime esecuzioni compaiono prima di salvare.
+3. Inserisci il nome, cosa deve fare l'Agente e la conversazione. Le prossime esecuzioni compaiono prima di salvare.
 4. Fai clic su **Crea automazione**. Prima di allora non viene creato nulla.
 
 - **Nuova automazione**, in alto, apre lo stesso modulo, già impostato su ogni giorno alle 9.
 - Con un account Google collegato, il menu di quell'orario offre anche **Nuovo evento**.
 - Nella vista **Mese**, un clic su un giorno apre quel giorno.
-- Il modulo mostra solo le tue conversazioni e serve solo per gli orari. Per un webhook o un evento di un account, chiedi a un Bot nella chat.
+- Il modulo mostra solo le tue conversazioni e serve solo per gli orari. Per un webhook o un evento di un account, chiedi a un Agente nella chat.
 - Ogni team ha un limite di automazioni attive. Quando lo raggiungi, metti in pausa o elimina un'automazione.
 
 ## Modificare un'automazione
@@ -134,14 +134,14 @@ La prova di lettura privata è disattivata per impostazione predefinita. Sul com
 
 **Dove funziona:** Desktop. Può modificarla solo il proprietario dell'automazione.
 
-1. Apri l'automazione nel pannello laterale della conversazione, in **Modifica Bot → Automazioni** o nei dettagli del calendario.
+1. Apri l'automazione nel pannello laterale della conversazione, in **Modifica Agente → Automazioni** o nei dettagli del calendario.
 2. Fai clic su **Modifica**.
 3. Cambia il nome, le istruzioni, la **Data di scadenza** o, per le automazioni con orario, la pianificazione e il fuso orario.
 4. Fai clic su **Salva modifiche**.
 
 Salvare non attiva né disattiva l'automazione e le esecuzioni passate restano lì.
 
-**Limite di tempo per esecuzione** è facoltativo, da **30 secondi a 30 minuti**. Il tempo parte quando il Bot accetta l'esecuzione, non mentre aspetta in coda. Quando il tempo finisce, il Bot si ferma e l'esecuzione conta come fallita. Ciò che ha già fatto non viene annullato.
+**Limite di tempo per esecuzione** è facoltativo, da **30 secondi a 30 minuti**. Il tempo parte quando l'Agente accetta l'esecuzione, non mentre aspetta in coda. Quando il tempo finisce, l'Agente si ferma e l'esecuzione conta come fallita. Ciò che ha già fatto non viene annullato.
 
 Sul computer, inserisci un campo e visualizza l’esempio per controllare le istruzioni senza salvare o avviare l’automazione. Per Gmail, confronta un nuovo messaggio con un gruppo. Ogni messaggio ha il proprio codice. I dati mancanti sono sottolineati.
 
@@ -149,36 +149,36 @@ Su Desktop, controlla la prossima esecuzione dopo aver cambiato orario, fuso ora
 
 ## Creare un'automazione webhook o su evento di un account
 
-**Dove funziona:** chiedilo nella conversazione del Bot, da qualsiasi app.
+**Dove funziona:** chiedilo nella conversazione dell'Agente, da qualsiasi app.
 
-1. Di' al Bot cosa deve svegliarlo e cosa fare. Per esempio: "Crea un'automazione webhook che riassume ogni nuovo ordine".
+1. Di' all'Agente cosa deve svegliarlo e cosa fare. Per esempio: "Crea un'automazione webhook che riassume ogni nuovo ordine".
 2. Salva il segreto. Viene mostrato **una sola volta**. Se lo perdi, chiedine uno nuovo.
 3. Nell'altro servizio, imposta l'indirizzo dell'automazione e invia il segreto nell'intestazione `X-Webhook-Secret`.
-4. Controlla la bozza e attiva l'automazione. Il Bot non può attivarla per te.
+4. Controlla la bozza e attiva l'automazione. L'Agente non può attivarla per te.
 
 Per un evento di Gmail o Google Calendar, collega prima il tuo account Google personale in [Mexerica Plugins](/it/integrations/mexerica-plugins).
 
 ## Controllare prima di svegliare
 
-Nella prova di Persone, scegli un’attività privata e inserisci il nome esatto della data. Seleziona una persona o tutti. Autorizza e prova. Si confrontano solo giorno e mese nel fuso orario della routine. Il Bot riceve un avviso senza dati del contatto. Se cambi le istruzioni o l’orario, autorizza di nuovo.
+Nella prova di Persone, scegli un’attività privata e inserisci il nome esatto della data. Seleziona una persona o tutti. Autorizza e prova. Si confrontano solo giorno e mese nel fuso orario della routine. L'Agente riceve un avviso senza dati del contatto. Se cambi le istruzioni o l’orario, autorizza di nuovo.
 
 **Dove funziona:** si configura su Desktop, per le automazioni con orario. È disponibile per impostazione predefinita, ma l'amministratore del server può disattivarlo.
 
-L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qualcosa. Senza cambiamenti non parte niente e non si spendono token.
+L'automazione prima guarda i tuoi dati e sveglia l'Agente solo se è cambiato qualcosa. Senza cambiamenti non parte niente e non si spendono token.
 
 1. In **Modifica**, apri **Controllo prima di svegliare** e scegli **Letture dei miei dati**.
 2. Aggiungi fino a **4 passaggi**: **Nuovi messaggi in una conversazione**, **Note modificate** o **Attività modificata**.
-3. In **Sveglia il Bot quando**, scegli **Un passaggio corrisponde** o **Tutti i passaggi corrispondono**.
+3. In **Sveglia l’Agente quando**, scegli **Un passaggio corrisponde** o **Tutti i passaggi corrispondono**.
 4. Seleziona la casella del permesso e salva.
-5. Usa **Prova controllo** per vedere cosa succederebbe ora. Una prova non sveglia mai il Bot e non spende token.
+5. Usa **Prova controllo** per vedere cosa succederebbe ora. Una prova non sveglia mai l'Agente e non spende token.
 
-- **Primo controllo:** annota solo lo stato attuale. Non sveglia il Bot.
+- **Primo controllo:** annota solo lo stato attuale. Non sveglia l'Agente.
 - **Dove vale:** solo in una conversazione che nessun altro può leggere, nemmeno un canale esterno.
-- Se ci sono troppi controlli in corso, l’automazione salta la lettura e mantiene il valore precedente. Se la chat è occupata dopo il salvataggio della modifica, l’automazione salta l’esecuzione senza riprovare. Se revochi il permesso, il Bot non si attiva.
+- Se ci sono troppi controlli in corso, l’automazione salta la lettura e mantiene il valore precedente. Se la chat è occupata dopo il salvataggio della modifica, l’automazione salta l’esecuzione senza riprovare. Se revochi il permesso, l’Agente non si attiva.
 - Solo il proprietario dell’automazione vede il motivo quando la modifica o apre i dettagli nel calendario: la chat era occupata oppure il controllo o l’autorizzazione non erano più validi.
-- **Se la lettura fallisce:** il Bot non si sveglia. Dopo **3 errori di fila**, l'automazione va in pausa e ricevi un avviso.
-- **Per fermarlo:** togli il permesso e salva. In quello stato il Bot non si sveglia nemmeno. Per svegliarlo di nuovo ogni volta, scegli **Nessuna**.
-- **Chi può cambiarlo:** solo tu. Un Bot mai.
+- **Se la lettura fallisce:** l'Agente non si sveglia. Dopo **3 errori di fila**, l'automazione va in pausa e ricevi un avviso.
+- **Per fermarlo:** togli il permesso e salva. In quello stato l'Agente non si sveglia nemmeno. Per svegliarlo di nuovo ogni volta, scegli **Nessuna**.
+- **Chi può cambiarlo:** solo tu. Un Agente mai.
 
 ## Esegui ora
 
@@ -188,9 +188,9 @@ L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qual
 
 - **È un'esecuzione vera:** l'automazione può inviare messaggi e costa come sempre. L'app chiede conferma prima di iniziare.
 - **L'orario non cambia:** un'automazione in pausa viene eseguita questa volta e resta in pausa.
-- **Webhook ed eventi di un account:** usano un evento di prova, quindi il Bot potrebbe non trovare nulla da fare.
-- **Se il Bot è occupato:** l'esecuzione aspetta che finisca.
-- **Chi può usarlo:** solo il proprietario dell'automazione. Un Bot non usa mai questo pulsante.
+- **Webhook ed eventi di un account:** usano un evento di prova, quindi l'Agente potrebbe non trovare nulla da fare.
+- **Se l'Agente è occupato:** l'esecuzione aspetta che finisca.
+- **Chi può usarlo:** solo il proprietario dell'automazione. Un Agente non usa mai questo pulsante.
 
 Se la routine non parte, controlla il calendario dopo 15 minuti per trovare l’orario saltato. Cambiare nome o istruzioni mantiene l’avviso. Il conteggio riparte quando cambi orario o fuso orario, oppure riattivi la routine.
 
@@ -204,21 +204,21 @@ Apri **Modifica** in un'automazione e attiva **Avvisa solo quando ci sono novit�
 
 - **Senza novità:** non ricevi notifiche e la conversazione non risulta da leggere. L'automazione viene eseguita comunque e costa lo stesso.
 - **Ti avvisa sempre** quando c'è un errore, una domanda o un'approvazione che ti aspetta.
-- **Nel dubbio, avvisa:** un'esecuzione resta in silenzio solo quando il Bot registra che non c'erano novità.
-- **Per controllare dopo:** **Modifica** mostra queste esecuzioni come **Eseguita, nessuna novità**, con il motivo del Bot.
+- **Nel dubbio, avvisa:** un'esecuzione resta in silenzio solo quando l'Agente registra che non c'erano novità.
+- **Per controllare dopo:** **Modifica** mostra queste esecuzioni come **Eseguita, nessuna novità**, con il motivo dell'Agente.
 
 ## Cosa può fare da sola questa automazione
 
-**Dove funziona:** Desktop, per le automazioni con orario e i Bot che usano Claude Code, con un server aggiornato.
+**Dove funziona:** Desktop, per le automazioni con orario e gli Agenti che usano Claude Code, con un server aggiornato.
 
 Quando un'automazione viene eseguita e non c'è nessuno, un passaggio che richiede il tuo permesso viene saltato. In **Modifica** puoi consentire solo ciò che serve a quell'automazione.
 
 - **Cosa puoi consentire:** **Leggere i file di una cartella**, **Salvare file in una cartella** e **Aprire un sito**, uno alla volta, fino a 20. Una cartella include le sue sottocartelle; i file nascosti restano esclusi.
-- **Nomi dei file:** scrivili nelle istruzioni, perché il Bot non elenca la cartella.
-- **Cosa ha sempre bisogno di te:** comandi, invii, pubblicazioni, eliminazioni, spese, password e i file di istruzioni del Bot stesso.
+- **Nomi dei file:** scrivili nelle istruzioni, perché l'Agente non elenca la cartella.
+- **Cosa ha sempre bisogno di te:** comandi, invii, pubblicazioni, eliminazioni, spese, password e i file di istruzioni dell'Agente stesso.
 - **Solo in questa automazione:** non vale per la chat né per un'altra automazione. Consentire o togliere ha effetto subito, anche durante un'esecuzione.
 - **Quando qualcosa cambia:** se cambiano le istruzioni, la conversazione o il computer, il permesso si ferma finché non scegli **Consenti di nuovo**. Cambiare solo il nome o l'orario non lo tocca.
-- **Chi può consentire:** solo il proprietario dell'automazione. Un Bot non può mai.
+- **Chi può consentire:** solo il proprietario dell'automazione. Un Agente non può mai.
 
 ## Fai una prova
 
@@ -226,7 +226,7 @@ Quando un'automazione viene eseguita e non c'è nessuno, un passaggio che richie
 
 **Fai una prova**, in **Modifica** accanto a **Esegui ora**, esegue l'automazione una volta con te presente per rispondere. Se ci sono modifiche non salvate, il pulsante dice **Salva e fai una prova**.
 
-- **È un'esecuzione vera, non una simulazione:** il Bot salva file e apre siti.
+- **È un'esecuzione vera, non una simulazione:** l'Agente salva file e apre siti.
 - **Come rispondere:** ogni passaggio che ha bisogno di te mostra una scheda nella conversazione e aspetta fino a 2 minuti. Senza risposta, viene saltato.
 - **Sempre in questa automazione:** aggiunge solo la cartella della scheda, con le sue sottocartelle, o il sito. Non compare nei passaggi che devono sempre chiedere.
 - **Se l'automazione cambia durante la prova:** quel pulsante viene rifiutato. Consenti il passaggio una volta o rifai la prova.
@@ -244,17 +244,17 @@ In fondo alla stessa lista vedi fino a 5 esecuzioni recenti che hanno saltato un
 
 **Dove funziona:** scrivi i punti su Desktop, con un server aggiornato. Puoi rispondere su Desktop, iPhone e Android.
 
-In **Modifica**, nell'automazione, usa **Fermati e chiedimi prima di…** per indicare dove il Bot deve fermarsi e aspettarti, per esempio "Inviare l'e-mail". Scrivi un punto per riga: fino a 10 punti, con un massimo di 200 caratteri ciascuno.
+In **Modifica**, nell'automazione, usa **Fermati e chiedimi prima di…** per indicare dove l'Agente deve fermarsi e aspettarti, per esempio "Inviare l'e-mail". Scrivi un punto per riga: fino a 10 punti, con un massimo di 200 caratteri ciascuno.
 
-1. Quando un'esecuzione arriva a un punto, al Bot viene chiesto di mostrare una scheda con esattamente ciò che sta per fare.
+1. Quando un'esecuzione arriva a un punto, all'Agente viene chiesto di mostrare una scheda con esattamente ciò che sta per fare.
 2. La scheda compare nella conversazione, nella tua **Posta in arrivo** e sul telefono.
 3. Approva, rifiuta o scrivi una modifica. Il lavoro riprende da lì.
 
-- **È una richiesta, non un blocco:** al Bot può sfuggire un punto. Per impedire davvero un'azione, limita le autorizzazioni del Bot.
-- **Nessuno risponde al posto tuo:** né Berga né un altro Bot può approvare per te. Il testo di un'e-mail o di un webhook non può aggiungere o togliere un punto.
-- **Gli altri punti restano validi:** dopo la tua risposta, vengono ricordati al Bot.
+- **È una richiesta, non un blocco:** all'Agente può sfuggire un punto. Per impedire davvero un'azione, limita le autorizzazioni dell'Agente.
+- **Nessuno risponde al posto tuo:** né Berga né un altro Agente può approvare per te. Il testo di un'e-mail o di un webhook non può aggiungere o togliere un punto.
+- **Gli altri punti restano validi:** dopo la tua risposta, vengono ricordati all'Agente.
 - **Se la domanda cambia mentre la leggi:** una risposta alla versione precedente non viene accettata. Leggi la nuova domanda e rispondi di nuovo.
-- **Chi modifica l'elenco:** solo tu. Un Bot può aggiungere un punto a una bozza che ha creato, ma non ne modifica né ne rimuove mai uno.
+- **Chi modifica l'elenco:** solo tu. Un Agente può aggiungere un punto a una bozza che ha creato, ma non ne modifica né ne rimuove mai uno.
 - **Quando si applica:** le modifiche valgono dalla prossima esecuzione. Le automazioni che pubblicano soltanto in un canale non hanno questo campo.
 
 ## Automazioni su un Box in pausa
@@ -266,7 +266,7 @@ Dopo l'esecuzione, un Box gratuito va in pausa dopo 30 minuti senza uso. Un Box 
 ## Vedi anche
 
 - [Flussi di lavoro](/it/bots/workflows): passaggi con l'approvazione di una persona, e come riparare un'automazione ferma.
-- [Loop](/it/bots/loops): il Bot ricontrolla qualcosa da solo.
+- [Loop](/it/bots/loops): l'Agente ricontrolla qualcosa da solo.
 - [Controlli singoli](/it/bots/one-time-checks): guardare un indirizzo web una volta, senza IA.
 
 
