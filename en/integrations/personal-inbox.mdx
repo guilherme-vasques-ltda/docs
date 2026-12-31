@@ -1,0 +1,67 @@
+---
+title: "Personal Inbox"
+sidebarTitle: "Personal Inbox"
+description: "See your own Slack and Asana in Mexerica, reply in Slack, comment in Asana and understand Personal Inbox notices."
+---
+
+The **Personal Inbox** brings your own Slack and Asana into your **Inbox**. It uses your account, separate from team connections, and Agents have no access.
+
+<Info>
+  It only shows on Desktop, and only when the server has Slack or Asana configured for it. Without that setup, the source does not show.
+</Info>
+
+## What shows
+
+- **Slack:** direct mentions and new messages in threads you follow, in public channels only. `@channel`, `@here`, direct messages, group messages, private channels, edits and reactions do not show. Your own messages do not create an item. A new account starts from the moment it connects; older messages are not brought in.
+- **Asana:** open tasks assigned to you in every workspace of the account, with project, due date and whether someone else commented. A task counts as new again when it is assigned to you or someone else comments; your own comments and other edits do not. Open a task to read its latest comments or use **Open in Asana**. A new comment may take a few minutes to show when the task did not change.
+
+To follow a Slack thread, use the bell on a row: **Follow thread** and **Unfollow thread**. A mention does not follow the thread by itself. In **Connectors → Personal Inbox**, you can also paste the link of a Slack message (**Copy link** in Slack) and click **Follow thread**; the channel must be public and visible to that account. The thread shows as already read until something new arrives.
+
+## Connect and disconnect
+
+<Steps>
+  <Step title="Open Connectors">
+    On Desktop, open **Connectors → Personal Inbox** (or **Plugins → Connectors → Personal Inbox**).
+  </Step>
+  <Step title="Choose Slack or Asana">
+    Click **Connect** (or **Connect another account**) and approve in the browser. On Slack, you can connect more than one workspace. Slack asks to read public channels and the list of people; connecting does not let the Inbox post.
+  </Step>
+  <Step title="Return to the app">
+    The account shows in **Connectors → Personal Inbox**.
+  </Step>
+</Steps>
+
+The Personal Inbox Slack installs no bot and is separate from the Agents’ Slack. The Personal Inbox Asana is separate from the Asana your Agents use. No Agent can read or act with these accounts.
+
+To disconnect, use **Disconnect** on the account in **Connectors → Personal Inbox**. Its items leave your Inbox, along with what you read, dismissed or snoozed. Nothing changes in Slack or Asana. If the authorization expires or is taken back, the account shows **Reconnect needed** and offers **Sign in again**.
+
+## Read, snooze and dismiss
+
+In the **Inbox**, use **Mark as read**, **Mark as unread**, **Snooze** and **Dismiss**. These actions stay in Mexerica and change nothing in Slack or Asana. In Slack, new activity brings a dismissed row back. After dismissing, use **Undo** to bring it back.
+
+## Reply in Slack and comment in Asana
+
+Replying and commenting ask for a separate permission. In Slack, open a row and click **Allow replies** once; Slack then asks for the permission to post. In Asana, open a task and click **Allow comments**; Asana asks for one more permission.
+
+Before sending, the field shows the account and the destination. In Slack, it shows the account, the channel and whose thread it is; if the channel is shared with another company, the row warns. In Asana, it shows the account, the task and the project, together with **Commenting does not complete the task**.
+
+Write and click **Send** (or use `Ctrl+Enter` / `⌘+Enter`). **Send** sends at once, with no confirmation step.
+
+- **In Slack:** the reply goes to that thread only, as you, without also going to the channel. What you type is sent as text, so `@channel` notifies nobody. What you have not sent stays on that device, for that account and thread.
+- **In Asana:** the comment is plain text, goes in your own name and is posted once. Commenting does not complete the task or change anything else in it; complete it in Asana. If the task is no longer assigned to you, or you cannot comment on it, nothing is sent and your text stays.
+
+## When the send cannot be confirmed
+
+When Slack or Asana does not answer, Mexerica does not send it again on its own. The notice says it could not confirm that the reply or the comment arrived. Click **Check if it was sent** before sending again: Mexerica reads the thread or the task and only lets you send again after checking. While it cannot tell, open the thread in Slack or the task in Asana. Unsent text stays on this device.
+
+## Partial reading and an interval without delivery
+
+Some notices explain why the list may be missing items.
+
+- **Partial reading:** the notice says only part could be read, or that Slack or Asana asked to wait. In Asana, a task whose history Asana does not show stays listed as assigned. With many tasks, the first reads bring the newest ones and the rest follow.
+- **Interval without delivery, on Slack:** when Slack did not reach the server (the server was off or the account was signed out), the Personal Inbox reads back what it can: public channels where you were already mentioned or follow a thread, and the threads you follow, at most 24 hours back, slowly (about one channel a minute). The notice gives the dates and times. A mention in a channel not seen before, or a reply in a thread you do not follow, cannot be recovered: check Slack, then press **Got it** to put the notice away. It also goes away on its own a day after the reading ends.
+- If Slack stops delivering while the server is running (the Slack app set up wrongly or a network problem on the way in), Mexerica does not notice and shows no warning. When something expected is missing, check Slack.
+
+<Note>
+  For whoever runs the server, see [Personal Inbox on the server](/en/hosting/personal-inbox).
+</Note>

@@ -1,0 +1,26 @@
+---
+title: "Bandeja personal en el servidor"
+sidebarTitle: "Bandeja personal en el servidor"
+description: "Configurá las apps de Slack y Asana que usa la Bandeja personal, con variables, direcciones y permisos."
+---
+
+La **Bandeja personal** usa apps propias, separadas de las apps de Slack y Asana de los Agentes. Cada persona conecta su propia cuenta y ve los ítems en la **Bandeja de entrada** de Desktop. Una fuente sin credenciales no aparece. La guía de uso está en [Bandeja personal](/es-ar/integrations/personal-inbox).
+
+La app de Slack de la Bandeja personal no tiene bot y está separada del Slack de los Agentes.
+
+## Variables
+
+| Servicio | Variables |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Direcciones
+
+- **Retorno del inicio de sesión, Slack y Asana:** `/mexerica/personal-inbox/oauth/callback`, en la dirección pública del backend.
+- **Eventos de Slack:** `/mexerica/personal-inbox/slack/events`, en la dirección pública del backend.
+
+## Permisos
+
+- **Slack, alcances de usuario:** `channels:history`, `channels:read` y `users:read`. Para responder, `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` y `stories:read`. Para comentar, `stories:write`.

@@ -1,0 +1,26 @@
+---
+title: "Skrzynka osobista na serwerze"
+sidebarTitle: "Skrzynka osobista na serwerze"
+description: "Skonfiguruj aplikacje Slack i Asana używane przez Skrzynkę osobistą, wraz ze zmiennymi, adresami i uprawnieniami."
+---
+
+**Skrzynka osobista** używa własnych aplikacji, oddzielnych od aplikacji Slack i Asana Agentów. Każda osoba łączy własne konto i widzi pozycje w **Skrzynce odbiorczej** w Desktop. Źródło bez danych dostępowych się nie pojawia. Poradnik użytkowania jest w [Skrzynka osobista](/pl/integrations/personal-inbox).
+
+Aplikacja Slacka Skrzynki osobistej nie ma bota i jest oddzielna od Slacka Agentów.
+
+## Zmienne
+
+| Usługa | Zmienne |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Adresy
+
+- **Powrót po zalogowaniu, Slack i Asana:** `/mexerica/personal-inbox/oauth/callback`, pod publicznym adresem backendu.
+- **Zdarzenia Slacka:** `/mexerica/personal-inbox/slack/events`, pod publicznym adresem backendu.
+
+## Uprawnienia
+
+- **Slack, zakresy użytkownika:** `channels:history`, `channels:read` i `users:read`. Do odpowiadania `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` i `stories:read`. Do komentowania `stories:write`.

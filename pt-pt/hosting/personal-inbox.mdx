@@ -1,0 +1,26 @@
+---
+title: "Caixa pessoal no servidor"
+sidebarTitle: "Caixa pessoal no servidor"
+description: "Configure as aplicações do Slack e do Asana que a Caixa pessoal usa, com variáveis, endereços e permissões."
+---
+
+A **Caixa pessoal** usa aplicações próprias, separadas das aplicações do Slack e do Asana dos Agentes. Cada pessoa liga a sua própria conta e vê os itens na **Caixa de entrada** do Desktop. Uma fonte sem credenciais não aparece. O guia de utilização está em [Caixa pessoal](/pt-pt/integrations/personal-inbox).
+
+A aplicação do Slack da Caixa pessoal não tem bot e está separada do Slack dos Agentes.
+
+## Variáveis
+
+| Serviço | Variáveis |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Endereços
+
+- **Retorno do início de sessão, Slack e Asana:** `/mexerica/personal-inbox/oauth/callback`, no endereço público do backend.
+- **Eventos do Slack:** `/mexerica/personal-inbox/slack/events`, no endereço público do backend.
+
+## Permissões
+
+- **Slack, escopos de utilizador:** `channels:history`, `channels:read` e `users:read`. Para responder, `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` e `stories:read`. Para comentar, `stories:write`.

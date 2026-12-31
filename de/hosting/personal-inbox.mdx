@@ -1,0 +1,26 @@
+---
+title: "Persönlicher Posteingang auf dem Server"
+sidebarTitle: "Persönlicher Posteingang auf dem Server"
+description: "Richte die Slack- und Asana-Apps ein, die der Bereich Persönlicher Posteingang nutzt, mit Variablen, Adressen und Berechtigungen."
+---
+
+Der Bereich **Persönlicher Posteingang** nutzt eigene Apps, getrennt von den Slack- und Asana-Apps der Agenten. Jede Person verbindet ihr eigenes Konto und sieht die Einträge im **Posteingang** auf Desktop. Eine Quelle ohne Zugangsdaten erscheint nicht. Die Gebrauchsanleitung steht unter [Persönlicher Posteingang](/de/integrations/personal-inbox).
+
+Die Slack-App des Persönlichen Posteingangs hat keinen Bot und ist getrennt vom Slack der Agenten.
+
+## Variablen
+
+| Dienst | Variablen |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Adressen
+
+- **Rückkehr der Anmeldung, Slack und Asana:** `/mexerica/personal-inbox/oauth/callback`, unter der öffentlichen Adresse des Backends.
+- **Slack-Ereignisse:** `/mexerica/personal-inbox/slack/events`, unter der öffentlichen Adresse des Backends.
+
+## Berechtigungen
+
+- **Slack, Benutzerbereiche:** `channels:history`, `channels:read` und `users:read`. Zum Antworten `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` und `stories:read`. Zum Kommentieren `stories:write`.

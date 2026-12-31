@@ -1,0 +1,26 @@
+---
+title: "Личные входящие на сервере"
+sidebarTitle: "Личные входящие на сервере"
+description: "Настройте приложения Slack и Asana для Личных входящих: переменные, адреса и разрешения."
+---
+
+**Личные входящие** используют собственные приложения, отдельные от приложений Slack и Asana Агентов. Каждый человек подключает свой аккаунт и видит пункты во **Входящих** в Desktop. Источник без учётных данных не показывается. Руководство пользователя — в [Личные входящие](/ru/integrations/personal-inbox).
+
+Приложение Slack для Личных входящих не имеет бота и отделено от Slack Агентов.
+
+## Переменные
+
+| Сервис | Переменные |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Адреса
+
+- **Возврат после входа, Slack и Asana:** `/mexerica/personal-inbox/oauth/callback`, по публичному адресу backend.
+- **События Slack:** `/mexerica/personal-inbox/slack/events`, по публичному адресу backend.
+
+## Разрешения
+
+- **Slack, пользовательские области:** `channels:history`, `channels:read` и `users:read`. Для ответов `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` и `stories:read`. Для комментариев `stories:write`.

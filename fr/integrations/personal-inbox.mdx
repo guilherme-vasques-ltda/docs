@@ -1,0 +1,67 @@
+---
+title: "Boîte personnelle"
+sidebarTitle: "Boîte personnelle"
+description: "Voyez votre propre Slack et votre propre Asana dans Mexerica, répondez dans Slack, commentez dans Asana et comprenez les avis de la Boîte personnelle."
+---
+
+La **Boîte personnelle** réunit votre propre Slack et votre propre Asana dans votre **Boîte de réception**. Elle utilise votre compte, séparé des connexions de l’équipe, et les Agents n’y ont pas accès.
+
+<Info>
+  Elle n’apparaît que sur Desktop, et seulement quand le serveur a configuré Slack ou Asana pour cela. Sans cette configuration, la source n’apparaît pas.
+</Info>
+
+## Ce qui apparaît
+
+- **Slack :** les mentions directes et les nouveaux messages dans les fils que vous suivez, uniquement dans les canaux publics. `@channel`, `@here`, les messages directs, les messages de groupe, les canaux privés, les modifications et les réactions n’apparaissent pas. Vos propres messages ne créent pas d’élément. Un nouveau compte commence au moment où il se connecte ; les anciens messages ne sont pas importés.
+- **Asana :** les tâches ouvertes qui vous sont assignées dans tous les espaces de travail du compte, avec le projet, l’échéance et si quelqu’un d’autre a commenté. Une tâche compte à nouveau comme nouvelle quand elle vous est assignée ou que quelqu’un d’autre commente ; vos propres commentaires et autres modifications non. Ouvrez une tâche pour lire ses derniers commentaires ou utilisez **Ouvrir dans Asana**. Un nouveau commentaire peut mettre quelques minutes à apparaître quand la tâche n’a pas changé.
+
+Pour suivre un fil Slack, utilisez la cloche sur une ligne : **Suivre** et **Ne plus suivre**. Une mention ne suit pas le fil à elle seule. Dans **Connecteurs → Boîte personnelle**, vous pouvez aussi coller le lien d’un message Slack (**Copier le lien** dans Slack) et cliquer sur **Suivre** ; le canal doit être public et visible pour ce compte. Le fil apparaît comme déjà lu jusqu’à ce que quelque chose de nouveau arrive.
+
+## Connecter et déconnecter
+
+<Steps>
+  <Step title="Ouvrez Connecteurs">
+    Sur Desktop, ouvrez **Connecteurs → Boîte personnelle** (ou **Plugins → Connecteurs → Boîte personnelle**).
+  </Step>
+  <Step title="Choisissez Slack ou Asana">
+    Cliquez sur **Connecter** (ou **Connecter un autre compte**) et autorisez dans le navigateur. Sur Slack, vous pouvez connecter plusieurs espaces de travail. Slack demande l’autorisation de lire les canaux publics et la liste des personnes ; connecter ne permet pas de publier depuis la Boîte personnelle.
+  </Step>
+  <Step title="Revenez à l’application">
+    Le compte apparaît dans **Connecteurs → Boîte personnelle**.
+  </Step>
+</Steps>
+
+Le Slack de la Boîte personnelle n’installe aucun bot et est séparé du Slack des Agents. L’Asana de la Boîte personnelle est séparé de l’Asana que vos Agents utilisent. Aucun Agent ne lit ni n’agit avec ces comptes.
+
+Pour déconnecter, utilisez **Déconnecter** sur le compte dans **Connecteurs → Boîte personnelle**. Les éléments quittent votre Boîte de réception, avec ce que vous avez lu, ignoré ou reporté. Rien ne change dans Slack ni dans Asana. Si l’autorisation expire ou est retirée, le compte affiche **Reconnexion nécessaire** et propose **Se reconnecter**.
+
+## Lire, reporter et ignorer
+
+Dans la **Boîte de réception**, utilisez **Marquer comme lu**, **Marquer comme non lu**, **Reporter** et **Ignorer**. Ces actions restent dans Mexerica et ne changent rien dans Slack ni dans Asana. Dans Slack, une nouvelle activité fait revenir une ligne ignorée. Après avoir ignoré, utilisez **Annuler** pour revenir en arrière.
+
+## Répondre dans Slack et commenter dans Asana
+
+Répondre et commenter demandent une autorisation à part. Dans Slack, ouvrez une ligne et cliquez une fois sur **Autoriser les réponses** ; Slack demande alors l’autorisation de publier. Dans Asana, ouvrez une tâche et cliquez sur **Autoriser les commentaires** ; Asana demande une autorisation de plus.
+
+Avant l’envoi, le champ affiche le compte et la destination. Dans Slack, il affiche le compte, le canal et de quel fil il s’agit ; si le canal est partagé avec une autre entreprise, la ligne prévient. Dans Asana, il affiche le compte, la tâche et le projet, avec l’avertissement **Commenter ne termine pas la tâche**.
+
+Écrivez et cliquez sur **Envoyer** (ou utilisez `Ctrl+Enter` / `⌘+Enter`). **Envoyer** envoie tout de suite, sans étape de confirmation.
+
+- **Dans Slack :** la réponse part uniquement dans ce fil, en votre nom, sans être aussi publiée dans le canal. Ce que vous tapez est envoyé comme texte, donc `@channel` ne notifie personne. Ce que vous n’avez pas envoyé reste sur cet appareil, pour ce compte et ce fil.
+- **Dans Asana :** le commentaire est du texte simple, part en votre nom et est publié une fois. Commenter ne termine pas la tâche et ne change rien d’autre en elle ; terminez-la dans Asana. Si la tâche ne vous est plus assignée ou si vous ne pouvez pas y commenter, rien n’est envoyé et votre texte reste.
+
+## Quand l’envoi ne peut pas être confirmé
+
+Quand Slack ou Asana ne répond pas, Mexerica ne renvoie pas tout seul. L’avis indique qu’il n’a pas été possible de confirmer que la réponse ou le commentaire est arrivé. Cliquez sur **Vérifier l’envoi** avant de renvoyer : Mexerica lit le fil ou la tâche et ne permet de renvoyer qu’après vérification. Tant qu’il ne peut pas vérifier, ouvrez le fil dans Slack ou la tâche dans Asana. Le texte non envoyé reste sur cet appareil.
+
+## Lecture partielle et intervalle sans réception
+
+Certains avis expliquent pourquoi la liste peut avoir des éléments manquants.
+
+- **Lecture partielle :** l’avis dit que seule une partie a pu être lue, ou que Slack ou Asana a demandé d’attendre. Dans Asana, une tâche dont Asana ne montre pas l’historique reste listée comme assignée. Avec beaucoup de tâches, les premières lectures apportent les plus récentes et le reste suit.
+- **Intervalle sans réception, sur Slack :** quand Slack n’a pas joint le serveur (serveur éteint ou compte déconnecté), la Boîte personnelle relit ce qu’elle peut : les canaux publics où vous avez déjà été mentionné ou suivez un fil, et les fils que vous suivez, au plus 24 heures en arrière, lentement (environ un canal par minute). L’avis donne les dates et les heures. Une mention dans un canal jamais vu, ou une réponse dans un fil que vous ne suivez pas, ne peut pas être récupérée : vérifiez dans Slack, puis cliquez sur **Compris** pour écarter l’avis. Il disparaît aussi tout seul un jour après la fin de la lecture.
+- Si Slack cesse de livrer alors que le serveur tourne (application Slack mal configurée ou problème réseau à l’arrivée), Mexerica ne le remarque pas et n’affiche aucun avertissement. Quand quelque chose d’attendu manque, vérifiez dans Slack.
+
+<Note>
+  Pour qui gère le serveur, voir [Boîte personnelle sur le serveur](/fr/hosting/personal-inbox).
+</Note>

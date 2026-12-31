@@ -1,0 +1,26 @@
+---
+title: "Boîte personnelle sur le serveur"
+sidebarTitle: "Boîte personnelle sur le serveur"
+description: "Configurez les applications Slack et Asana utilisées par la Boîte personnelle, avec les variables, adresses et autorisations."
+---
+
+La **Boîte personnelle** utilise ses propres applications, séparées de celles du Slack et de l’Asana des Agents. Chaque personne connecte son propre compte et voit les éléments dans la **Boîte de réception** sur Desktop. Une source sans identifiants n’apparaît pas. Le guide d’utilisation est dans [Boîte personnelle](/fr/integrations/personal-inbox).
+
+L’application Slack de la Boîte personnelle n’a pas de bot et est séparée du Slack des Agents.
+
+## Variables
+
+| Service | Variables |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Adresses
+
+- **Retour de connexion, Slack et Asana :** `/mexerica/personal-inbox/oauth/callback`, à l’adresse publique du backend.
+- **Événements Slack :** `/mexerica/personal-inbox/slack/events`, à l’adresse publique du backend.
+
+## Autorisations
+
+- **Slack, portées utilisateur :** `channels:history`, `channels:read` et `users:read`. Pour répondre, `chat:write`.
+- **Asana :** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` et `stories:read`. Pour commenter, `stories:write`.
