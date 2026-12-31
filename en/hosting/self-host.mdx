@@ -25,8 +25,8 @@ The repository provides two complementary layers:
 | `backup/README.md` | Encrypted backup routine to an S3-compatible bucket and a restore drill. |
 | `conferir-arquivos.sh` | Checks, before the backend starts, that each storage's destination and key match. |
 | `stun.compose.yml` and `stun.md` | Optional STUN server, for the live screen over WebRTC. |
-| `whatsapp.compose.yml` | Optional bridge for WhatsApp per Bot. |
-| `whatsapp-turns.compose.yml` | Bots' replies to WhatsApp messages. |
+| `whatsapp.compose.yml` | Optional bridge for WhatsApp per Agent. |
+| `whatsapp-turns.compose.yml` | Agents' replies to WhatsApp messages. |
 | `README.md` | Recipe overview and what to check before exposing the server. |
 
 The environment variables are in `deploy/mexerica/env.exemplo`. The [Environment variables](/en/hosting/environment-variables) page explains what each one turns on, its default and what it needs.
@@ -51,16 +51,16 @@ After the update, these features are on for everyone. To turn one off, set its v
 | Feature | Variable |
 | :--- | :--- |
 | Plugin catalog, view only | `MEXERICA_PLUGIN_CATALOG` |
-| Record of Bots' calls to Mexerica's own tools, in the audit log (needs Redis) | `MEXERICA_MCP_CALL_AUDIT` |
-| Automation that checks your data before waking the Bot | `MEXERICA_SCHEDULED_READS_GATES` |
+| Record of Agents' calls to Mexerica's own tools, in the audit log (needs Redis) | `MEXERICA_MCP_CALL_AUDIT` |
+| Automation that checks your data before waking the Agent | `MEXERICA_SCHEDULED_READS_GATES` |
 | Incognito | `MEXERICA_PRIVATE_ROOMS` |
-| A message waits in the queue while the Bot is busy | `MEXERICA_QUEUE_FIRST` |
+| A message waits in the queue while the Agent is busy | `MEXERICA_QUEUE_FIRST` |
 | Change the order of the queue | `MEXERICA_QUEUE_REORDER` |
 | Reactions | `MEXERICA_REACTIONS` |
 | Skill packs | `MEXERICA_SKILL_PACKS` |
-| The Bot proposes changes to its own settings in the chat, and you decide | `MEXERICA_CHAT_SETTINGS` |
+| The Agent proposes changes to its own settings in the chat, and you decide | `MEXERICA_CHAT_SETTINGS` |
 | A name of its own for each connection | `MEXERICA_CONNECTION_NAMES` |
-| Device apps, each one closed to every Bot until you allow it | `MEXERICA_DEVICE_APPS` |
+| Device apps, each one closed to every Agent until you allow it | `MEXERICA_DEVICE_APPS` |
 
 To run on a Kubernetes cluster or on Railway, see [Kubernetes with Helm](/en/hosting/kubernetes) and [Railway](/en/hosting/railway).
 
@@ -69,8 +69,8 @@ To run on a Kubernetes cluster or on Railway, see [Kubernetes with Helm](/en/hos
 - **Client IP:** set `CLIENT_IP_SOURCE=cloudflare` in `.env` before recreating the backend. Rate limits then use the visitor address Cloudflare reports instead of the tunnel's. In this mode, keep the backend reachable only through the tunnel and never publish its port directly.
 - **Servers installed before the rename:** the Compose project changed from `nuphos-local` to `mexerica-local`. Volumes keep their old physical names (`nuphos-local_*`), so no data moves. On a server that was already running, add `COMPOSE_PROJECT_NAME=nuphos-local` to `.env` so `docker compose` finds the running containers and networks. Without it, a recreated backend lands on a new network with no access to the database, Redis or the tunnel.
 - **Bucket names:** with `ARQUIVOS_S3_ENDPOINT` set, transfers and skills go to Cloudflare R2 in the default buckets `nuphos-file-transfers` and `nuphos-skills`. Switch to `mexerica-file-transfers` and `mexerica-skills` (in `ARQUIVOS_TRANSFERENCIAS_BUCKET` and `ARQUIVOS_SKILLS_BUCKET`) only after copying the objects, as `arquivos-r2.md` describes. Each transfer stores its bucket name in the database, so renaming without copying loses the files. The audit journal stays on RustFS, in the `nuphos-journal` bucket.
-- **Password of the account that owns the engine:** the engine signs in with the account of whoever created the join token. If that person changes their password, the engine's session ends. Create another token, replace the value in `.env` and recreate the `runtime` service. It joins as a new computer: move your Bots to it before you remove the old one.
-- **Temporary transfers:** the transfer bucket only holds each file in passing. When the bot's computer confirms it downloaded a file, the backend deletes the object. Add a lifecycle rule to the bucket that deletes objects older than 1 day, as a safety net for files never confirmed.
+- **Password of the account that owns the engine:** the engine signs in with the account of whoever created the join token. If that person changes their password, the engine's session ends. Create another token, replace the value in `.env` and recreate the `runtime` service. It joins as a new computer: move your Agents to it before you remove the old one.
+- **Temporary transfers:** the transfer bucket only holds each file in passing. When the Agent's computer confirms it downloaded a file, the backend deletes the object. Add a lifecycle rule to the bucket that deletes objects older than 1 day, as a safety net for files never confirmed.
 
 ## Turn on optional features
 
@@ -78,7 +78,7 @@ Change one feature at a time in `.env`, apply it with the same set of Compose fi
 
 ### Files, Drive and Vault documents
 
-The backend does not run as root. Before you turn on Bot files or typed Vault items, give the folders to its user once:
+The backend does not run as root. Before you turn on Agent files or typed Vault items, give the folders to its user once:
 
 ```sh
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
