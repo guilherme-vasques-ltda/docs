@@ -23,7 +23,7 @@ Si le Drive est activé, ouvrez **Paramètres → Équipe → Wiki de l’équip
 | :--- | :--- |
 | **Personnel → Mémoires** | Faits vous concernant dans l'équipe choisie. Une nouvelle équipe part avec un ensemble séparé. |
 | **Personnel → Instructions personnelles** | Vos règles pour vos Bots et travaux dans cette équipe. Si vous utilisez **Synchroniser ma config**, le texte de votre `CLAUDE.md` apparaît aussi ici. |
-| **Personnel → Préférences** | Pause, sources bloquées, travaux temporaires, revues périodiques et état de la mémoire. |
+| **Personnel → Préférences** | Pause, sources bloquées, travaux temporaires, revues périodiques et état de la mémoire. Aussi **Enregistrer automatiquement**, **Révision nocturne** et **Modèle de mémoire**. |
 | **équipe → Mémoires** | Faits partagés et **Playbooks** d'équipe. L'IA doit vérifier qu'un élément est toujours à jour avant de s'en servir. |
 | **équipe → Instructions de l’équipe** | Des règles pour tout le monde. Les membres les lisent ; seuls les administrateurs et les éditeurs les modifient. |
 | **Carnets** | Notes de **Bot** (privées au propriétaire) et notes internes de **canal** (décisions, résumés, échéances, responsables et actions en attente). |
@@ -90,6 +90,25 @@ Sous une réponse, ouvrez **Looked up N memories** pour voir ce que le Bot a che
 ## État de la mémoire
 
 Dans **Personnel → Préférences**, **État de la mémoire** indique si la **Recherche par sens** fonctionne. Avec elle, les Bots retrouvent une mémoire même quand vous employez d’autres mots. Si elle indique **En préparation**, **Indisponible pour le moment** ou **Désactivée sur ce serveur**, ils ne trouvent que les mémoires qui contiennent les mêmes mots. Rien n’est perdu. C’est la personne qui gère le serveur qui l’active.
+
+## Enregistrement automatique et révision nocturne
+
+**Où ça marche :** Desktop, avec un serveur à jour.
+
+Les deux options se trouvent dans **Personnel → Préférences** et sont désactivées au départ. Chacune n’apparaît que si le serveur la propose.
+
+- **Enregistrer automatiquement :** dans les conversations privées, les Bots peuvent enregistrer vos préférences en mémoire, les décisions dans **Notes** et les contacts dans **Personnes**.
+- **Révision nocturne :** après minuit, quand le serveur est en marche, un échantillon de vos messages de la veille est comparé à une partie de vos mémoires personnelles. Les suggestions arrivent dans **Révisions**, et vous décidez de ce qu’il faut appliquer.
+
+## Modèle de mémoire
+
+**Où ça marche :** Desktop, avec un serveur à jour.
+
+Dans **Personnel → Préférences**, **Modèle de mémoire** définit les réglages **Fournisseur**, **Modèle** et **Raisonnement** utilisés quand une recherche privée dans vos mémoires personnelles ne trouve rien. Le modèle reçoit seulement la phrase de recherche et la raccourcit pour un nouvel essai. Il ne reçoit pas vos mémoires enregistrées et ne change pas le modèle qui rédige les réponses.
+
+- **Muse Ember 1.1** avec le raisonnement **Faible** est recommandé. Quand le serveur le propose, il est utilisé jusqu’à ce que vous fassiez un autre choix.
+- **Local** désactive cette aide.
+- La section n’apparaît que si le serveur propose un modèle à votre compte.
 
 ## Carnets de canal
 
