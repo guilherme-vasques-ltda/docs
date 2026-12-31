@@ -25,8 +25,8 @@ Mexerica Power ओपन सोर्स (Apache-2.0) है और इसे �
 | `backup/README.md` | S3-संगत बकेट में एन्क्रिप्टेड बैकअप दिनचर्या और रीस्टोर अभ्यास। |
 | `conferir-arquivos.sh` | backend शुरू होने से पहले जाँचता है कि हर स्टोरेज का पता और key मेल खाते हैं। |
 | `stun.compose.yml` और `stun.md` | वैकल्पिक STUN सर्वर, WebRTC पर लाइव स्क्रीन के लिए। |
-| `whatsapp.compose.yml` | हर Bot के WhatsApp के लिए वैकल्पिक ब्रिज। |
-| `whatsapp-turns.compose.yml` | WhatsApp संदेशों पर Bots के जवाब। |
+| `whatsapp.compose.yml` | हर एजेंट के WhatsApp के लिए वैकल्पिक ब्रिज। |
+| `whatsapp-turns.compose.yml` | WhatsApp संदेशों पर एजेंटों के जवाब। |
 | `README.md` | रेसिपी का अवलोकन और सर्वर को बाहर खोलने से पहले क्या जाँचें। |
 
 पर्यावरण वेरिएबल `deploy/mexerica/env.exemplo` में हैं। [Environment variables](/en/hosting/environment-variables) पेज बताता है कि हर एक क्या चालू करता है, उसका डिफ़ॉल्ट क्या है और उसे क्या चाहिए।
@@ -51,16 +51,16 @@ Mexerica Power ओपन सोर्स (Apache-2.0) है और इसे �
 | सुविधा | वेरिएबल |
 | :--- | :--- |
 | प्लगइन कैटलॉग, सिर्फ़ देखने के लिए | `MEXERICA_PLUGIN_CATALOG` |
-| Mexerica के अपने टूल पर Bots की कॉल का रिकॉर्ड, ऑडिट लॉग में (Redis चाहिए) | `MEXERICA_MCP_CALL_AUDIT` |
-| ऑटोमेशन जो Bot को जगाने से पहले आपका डेटा जाँचता है | `MEXERICA_SCHEDULED_READS_GATES` |
+| Mexerica के अपने टूल पर एजेंटों की कॉल का रिकॉर्ड, ऑडिट लॉग में (Redis चाहिए) | `MEXERICA_MCP_CALL_AUDIT` |
+| ऑटोमेशन जो एजेंट को जगाने से पहले आपका डेटा जाँचता है | `MEXERICA_SCHEDULED_READS_GATES` |
 | गुप्त मोड | `MEXERICA_PRIVATE_ROOMS` |
-| Bot व्यस्त हो तो संदेश कतार में रुकता है | `MEXERICA_QUEUE_FIRST` |
+| एजेंट व्यस्त हो तो संदेश कतार में रुकता है | `MEXERICA_QUEUE_FIRST` |
 | कतार का क्रम बदलना | `MEXERICA_QUEUE_REORDER` |
 | प्रतिक्रियाएँ | `MEXERICA_REACTIONS` |
 | Skill पैक | `MEXERICA_SKILL_PACKS` |
-| Bot चैट में अपनी सेटिंग्स में बदलाव सुझाता है, और फ़ैसला आप करते हैं | `MEXERICA_CHAT_SETTINGS` |
+| एजेंट चैट में अपनी सेटिंग्स में बदलाव सुझाता है, और फ़ैसला आप करते हैं | `MEXERICA_CHAT_SETTINGS` |
 | हर कनेक्शन का अपना नाम | `MEXERICA_CONNECTION_NAMES` |
-| डिवाइस ऐप्स, हर एक सभी Bots के लिए बंद, जब तक आप अनुमति न दें | `MEXERICA_DEVICE_APPS` |
+| डिवाइस ऐप्स, हर एक सभी एजेंटों के लिए बंद, जब तक आप अनुमति न दें | `MEXERICA_DEVICE_APPS` |
 
 Kubernetes cluster या Railway पर चलाने के लिए [Kubernetes with Helm](/en/hosting/kubernetes) और [Railway](/en/hosting/railway) देखें।
 
@@ -69,8 +69,8 @@ Kubernetes cluster या Railway पर चलाने के लिए [Kuber
 - **क्लाइंट IP:** backend दोबारा बनाने से पहले `.env` में `CLIENT_IP_SOURCE=cloudflare` सेट करें। तब rate limits टनल के पते के बजाय Cloudflare के बताए विज़िटर पते का इस्तेमाल करती हैं। इस मोड में backend तक सिर्फ़ टनल से पहुँच रखें और उसका port कभी सीधे प्रकाशित न करें।
 - **नाम बदलने से पहले इंस्टॉल हुए सर्वर:** Compose प्रोजेक्ट `nuphos-local` से `mexerica-local` हो गया। Volumes के भौतिक नाम पुराने (`nuphos-local_*`) ही रहते हैं, इसलिए कोई डेटा नहीं हिलता। पहले से चल रहे सर्वर पर `.env` में `COMPOSE_PROJECT_NAME=nuphos-local` जोड़ें, ताकि `docker compose` चल रहे containers और networks ढूँढ ले। इसके बिना दोबारा बना backend ऐसे नए network पर पहुँचता है जिसे database, Redis या टनल तक पहुँच नहीं।
 - **Bucket के नाम:** `ARQUIVOS_S3_ENDPOINT` सेट होने पर transfers और skills Cloudflare R2 के डिफ़ॉल्ट buckets `nuphos-file-transfers` और `nuphos-skills` में जाते हैं। `mexerica-file-transfers` और `mexerica-skills` पर (`ARQUIVOS_TRANSFERENCIAS_BUCKET` और `ARQUIVOS_SKILLS_BUCKET` में) तभी जाएँ जब `arquivos-r2.md` के अनुसार objects कॉपी कर लें। हर transfer अपने bucket का नाम database में रखता है, इसलिए बिना कॉपी किए नाम बदलने से फ़ाइलें खो जाती हैं। ऑडिट journal RustFS पर `nuphos-journal` bucket में ही रहता है।
-- **इंजन के मालिक खाते का पासवर्ड:** इंजन उस व्यक्ति के खाते से साइन इन करता है जिसने join token बनाया। वह व्यक्ति पासवर्ड बदले, तो इंजन का session खत्म हो जाता है। दूसरा token बनाएँ, `.env` में मान बदलें और `runtime` सेवा दोबारा बनाएँ। वह नए कंप्यूटर के रूप में जुड़ती है: पुराना हटाने से पहले अपने Bots उस पर ले जाएँ।
-- **अस्थायी transfers:** transfer bucket हर फ़ाइल को सिर्फ़ कुछ देर रखता है। जब Bot का कंप्यूटर पुष्टि करता है कि फ़ाइल डाउनलोड हो गई, तो backend object हटा देता है। जिन फ़ाइलों की कभी पुष्टि न हो, उनके लिए bucket में ऐसा lifecycle rule जोड़ें जो 1 दिन से पुराने objects हटाए।
+- **इंजन के मालिक खाते का पासवर्ड:** इंजन उस व्यक्ति के खाते से साइन इन करता है जिसने join token बनाया। वह व्यक्ति पासवर्ड बदले, तो इंजन का session खत्म हो जाता है। दूसरा token बनाएँ, `.env` में मान बदलें और `runtime` सेवा दोबारा बनाएँ। वह नए कंप्यूटर के रूप में जुड़ती है: पुराना हटाने से पहले अपने एजेंट उस पर ले जाएँ।
+- **अस्थायी transfers:** transfer bucket हर फ़ाइल को सिर्फ़ कुछ देर रखता है। जब एजेंट का कंप्यूटर पुष्टि करता है कि फ़ाइल डाउनलोड हो गई, तो backend object हटा देता है। जिन फ़ाइलों की कभी पुष्टि न हो, उनके लिए bucket में ऐसा lifecycle rule जोड़ें जो 1 दिन से पुराने objects हटाए।
 
 ## वैकल्पिक सुविधाएँ चालू करें
 
@@ -78,7 +78,7 @@ Kubernetes cluster या Railway पर चलाने के लिए [Kuber
 
 ### फ़ाइलें, Drive और Vault दस्तावेज़
 
-Backend root के रूप में नहीं चलता। Bot फ़ाइलें या टाइप वाले Vault आइटम चालू करने से पहले, उसके user को फ़ोल्डर एक बार दें:
+Backend root के रूप में नहीं चलता। एजेंट फ़ाइलें या टाइप वाले Vault आइटम चालू करने से पहले, उसके user को फ़ोल्डर एक बार दें:
 
 ```sh
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
@@ -137,7 +137,7 @@ Monid कनेक्टर तभी दिया जाता है जब �
 | `backend` | `apps/backend/Dockerfile` से built | Mexerica backend, एक replica। |
 | `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Claude Code इंजन, जो आपकी टीम में कंप्यूटर के रूप में जुड़ता है। |
 
-Compose प्रोजेक्ट का नाम `mexerica-local` है, और इसके volumes के भौतिक नाम `nuphos-local_*` ही रहते हैं, ताकि मौजूदा इंस्टॉल का डेटा बना रहे। सारा डेटा लोकल volumes में रहता है। Redis नहीं है: backend एक replica वाले in-memory मोड में चलता है। Mongo सिर्फ़ अंदरूनी `data` network पर है, और agent का कोड चलाने वाला `runtime` उस network पर नहीं है।
+Compose प्रोजेक्ट का नाम `mexerica-local` है, और इसके volumes के भौतिक नाम `nuphos-local_*` ही रहते हैं, ताकि मौजूदा इंस्टॉल का डेटा बना रहे। सारा डेटा लोकल volumes में रहता है। Redis नहीं है: backend एक replica वाले in-memory मोड में चलता है। Mongo सिर्फ़ अंदरूनी `data` network पर है, और एजेंट का कोड चलाने वाला `runtime` उस network पर नहीं है।
 
 ### पहले से क्या चाहिए
 

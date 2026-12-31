@@ -4,24 +4,24 @@ sidebarTitle: "Verificação de ordens escondidas"
 description: "A verificação por IA está desligada até a ligar, e usa as suas próprias chaves."
 ---
 
-Uma página, um e-mail ou um serviço ligado pode esconder uma ordem para o seu Bot. O Mexerica já as procura, de graça e sem enviar o texto a ninguém; uma IA encontra mais.
+Uma página, um e-mail ou um serviço ligado pode esconder uma ordem para o seu Agente. O Mexerica já as procura, de graça e sem enviar o texto a ninguém; uma IA encontra mais.
 
 ## A verificação gratuita
 
-O Mexerica procura sempre truques conhecidos no que os seus Bots leem. É gratuito, e o texto não vai para ninguém. Quando deteta um, a resposta mostra este aviso:
+O Mexerica procura sempre truques conhecidos no que os seus Agentes leem. É gratuito, e o texto não vai para ninguém. Quando deteta um, a resposta mostra este aviso:
 
-> Algo que o Bot leu pode trazer uma ordem escondida.
+> Algo que o Agente leu pode trazer uma ordem escondida.
 
 **Ver detalhes** indica o motivo:
 
-- Pede ao Bot que ignore as suas instruções ou que lhe esconda algo a si
-- Tenta dar outro papel ao Bot
-- Pede palavras-passe, chaves ou as instruções privadas do Bot
+- Pede ao Agente que ignore as suas instruções ou que lhe esconda algo a si
+- Tenta dar outro papel ao Agente
+- Pede palavras-passe, chaves ou as instruções privadas do Agente
 - Imita mensagens internas da aplicação
 - Tem texto que as pessoas não conseguem ver
 - Uma IA que ligou leu isto como uma ordem
 
-O Bot já leu este texto. Verifique antes de aprovar algo com base nele. A ausência de aviso não significa que o texto seja seguro.
+O Agente já leu este texto. Verifique antes de aprovar algo com base nele. A ausência de aviso não significa que o texto seja seguro.
 
 - **O que examina:** páginas, pesquisas e serviços MCP lidos pelo Claude Code, serviços MCP lidos pelo Codex e a pesquisa web própria do Mexerica. Não examina a pesquisa própria do Codex, os comandos de terminal nem os outros motores.
 - **O que reconhece:** frases em português, inglês e espanhol, mesmo disfarçadas, como em base64, com letras trocadas ou escritas ao contrário. Os textos muito longos não são lidos por inteiro.
@@ -31,7 +31,7 @@ O Bot já leu este texto. Verifique antes de aprovar algo com base nele. A ausê
 
 A verificação por IA está desligada até a ligar, e usa as suas próprias chaves.
 
-O que os seus Bots leem vai para o Google e, em caso de dúvida, para a OpenAI. Antes, retiramos as palavras-passe e chaves que reconhecemos.
+O que os seus Agentes leem vai para o Google e, em caso de dúvida, para a OpenAI. Antes, retiramos as palavras-passe e chaves que reconhecemos.
 
 ### Como ligar
 
@@ -47,19 +47,19 @@ O que os seus Bots leem vai para o Google e, em caso de dúvida, para a OpenAI. 
     São as mesmas chaves de Voz: o que mudar aqui muda lá também.
   </Step>
   <Step title="Ligue Procurar ordens escondidas com IA">
-    Contam a escolha e as chaves do dono do Bot, mesmo quando outra pessoa fala com ele.
+    Contam a escolha e as chaves do dono do Agente, mesmo quando outra pessoa fala com ele.
   </Step>
 </Steps>
 
 ### Quando encontra uma ordem
 
-Vê um aviso, e o Bot não age sozinho até lhe escrever de novo. A mensagem de um link de aviso espera por si.
+Vê um aviso, e o Agente não age sozinho até lhe escrever de novo. A mensagem de um link de aviso espera por si.
 
 A CLI mostra o aviso e o motivo por baixo da ação que leu o texto.
 
 ### O que verifica
 
-Pesquisa e páginas web, pesquisa na web, serviços MCP ligados, email e outras contas que o Bot lê, e o que um webhook entrega. Uma chave recusada ou sem saldo aparece no mesmo ecrã. Remover a chave da Google desliga a verificação.
+Pesquisa e páginas web, pesquisa na web, serviços MCP ligados, email e outras contas que o Agente lê, e o que um webhook entrega. Uma chave recusada ou sem saldo aparece no mesmo ecrã. Remover a chave da Google desliga a verificação.
 
 ### Custo estimado
 
@@ -71,8 +71,8 @@ Até 2.000 textos por dia. Depois disso, ou quando uma IA não responde, a verif
 
 No nosso teste, com 56 ordens plantadas e 50 textos comuns, todos inventados, a verificação gratuita encontrou 14 ordens, o Google sozinho encontrou 54, e o Google com a OpenAI encontrou as 56. Nenhum dos três assinalou um texto comum. O seu resultado pode ser diferente.
 
-### Durante quanto tempo o Bot deixa de agir sozinho
+### Durante quanto tempo o Agente deixa de agir sozinho
 
-A partir da versão a seguir à 0.179.0, a pausa abrange também o que o Bot faz sozinho, como um gatilho ou um trabalho agendado. Termina quando lhe escreve na app ou ao fim de **36 horas**. Se foi um trabalho auxiliar a ler o texto, o Bot que o criou também começa a perguntar.
+A partir da versão a seguir à 0.179.0, a pausa abrange também o que o Agente faz sozinho, como um gatilho ou um trabalho agendado. Termina quando lhe escreve na app ou ao fim de **36 horas**. Se foi um trabalho auxiliar a ler o texto, o Agente que o criou também começa a perguntar.
 
 Um único webhook usa no máximo um quarto dos textos do dia.

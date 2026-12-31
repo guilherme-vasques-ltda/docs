@@ -119,7 +119,7 @@ Each key has 32 bytes, in hex or base64. Generate one with `openssl rand -hex 32
 
 | Variable | Default | What it does |
 | :--- | :--- | :--- |
-| `MEXERICA_BOT_STORAGE` | Off | Turns Bot files on. |
+| `MEXERICA_BOT_STORAGE` | Off | Turns Agent files on. |
 | `MEXERICA_BOT_STORAGE_SHARED` | Off | Also turns on group and team spaces. |
 | `MEXERICA_BOT_STORAGE_DIR` | `~/.mexerica/storage` | Folder for the files on the server's disk. The recipe uses `/data/bot-storage`. |
 | `MEXERICA_BOT_STORAGE_MAX_FILE_MB` † | `100` | Largest size of each file, in MiB, from 1 to 5,120. |
@@ -132,10 +132,10 @@ Each key has 32 bytes, in hex or base64. Generate one with `openssl rand -hex 32
 | `MEXERICA_BOT_STORAGE_MANAGED_REGION` † | `auto` | That bucket's region. |
 | `MEXERICA_BOT_STORAGE_FREE_MB` | 1,024 in the server's bucket; no limit on disk | Space for each person, in MiB. |
 | `MEXERICA_BOT_STORAGE_ALERT_GB` † | — | Warns in the server logs when the total goes over this value. |
-| `MEXERICA_BOT_STORAGE_DEVICE` | Off | Lets a Bot's private files stay on its owner's computer. |
+| `MEXERICA_BOT_STORAGE_DEVICE` | Off | Lets an Agent's private files stay on its owner's computer. |
 | `MEXERICA_DRIVE_SERVER_DISK` | Off | Keeps Drive documents on the server's disk. This is the simplest way on your own server. |
 | `MEXERICA_DRIVE_MANAGED` | Off | Keeps Drive documents in the server's bucket. |
-| `MEXERICA_BOT_DELETION` | On | Lets people delete an archived Bot for good, with its files. Needs files on. |
+| `MEXERICA_BOT_DELETION` | On | Lets people delete an archived Agent for good, with its files. Needs files on. |
 | `MEXERICA_SEARCH_IN_FILES` | On | Lets people search inside attached PDFs and `.zip` files. |
 
 In the production recipe, before you turn `MEXERICA_BOT_STORAGE` on, give the folder to the backend's user once:
@@ -177,29 +177,29 @@ In the production recipe, before you turn `MEXERICA_VAULT_ENTRIES` on, give the 
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
 ```
 
-## Conversations and Bots
+## Conversations and Agents
 
 | Variable | Default | What it does |
 | :--- | :--- | :--- |
-| `MEXERICA_QUEUE_FIRST` | On | A message waits in the queue while the Bot works. |
+| `MEXERICA_QUEUE_FIRST` | On | A message waits in the queue while the Agent works. |
 | `MEXERICA_QUEUE_REORDER` | On | Lets people change the order of queued messages. |
 | `MEXERICA_OFFLINE_SEND` | On | Delivers messages written offline exactly once. |
 | `MEXERICA_REACTIONS` | On | Reactions on messages. |
-| `MEXERICA_CHAT_SETTINGS` | On | A Bot can propose settings changes in the conversation. |
+| `MEXERICA_CHAT_SETTINGS` | On | An Agent can propose settings changes in the conversation. |
 | `MEXERICA_CONVERSATION_REWIND` | On | Rewind a conversation to an earlier reply. |
 | `MEXERICA_TURN_UNDO` | On | Undo the file changes of a reply. |
-| `MEXERICA_TURN_PAUSE` | On | Pauses a Bot that keeps repeating itself and waits for your decision. Needs Redis. |
+| `MEXERICA_TURN_PAUSE` | On | Pauses an Agent that keeps repeating itself and waits for your decision. Needs Redis. |
 | `MEXERICA_PRIVATE_ROOMS` | On | Incognito conversations. |
-| `MEXERICA_RESERVED_BOTS` | On | Create reserved Bots. |
-| `MEXERICA_PUBLIC_BOTS` | On | Public Bots in the team. Needs a public `https://` address. |
-| `MEXERICA_PUBLIC_BOTS_DAILY_TURNS` | `20` | Replies per day of a public Bot used without its owner. `0` turns it off. |
+| `MEXERICA_RESERVED_BOTS` | On | Create reserved Agents. |
+| `MEXERICA_PUBLIC_BOTS` | On | Public Agents in the team. Needs a public `https://` address. |
+| `MEXERICA_PUBLIC_BOTS_DAILY_TURNS` | `20` | Replies per day of a public Agent used without its owner. `0` turns it off. |
 | `MEXERICA_BOT_DATA` | On | Dated numbers kept on the person's computer. |
-| `MEXERICA_DECISION_FILES` | Off | Files attached to a Bot's questions. |
+| `MEXERICA_DECISION_FILES` | Off | Files attached to an Agent's questions. |
 | `MEXERICA_DEVICE_APPS` | On | Device apps, such as Calendar and Reminders. Each person still has to allow them. |
 | `MEXERICA_MODEL_CATALOG` | On | Reads two public model lists once a day to mark new models. |
 | `MEXERICA_USAGE_SPIKE` | On | Tells people when their use goes far above normal. |
 | `MEXERICA_CUA_ALLOWED_APPS` † | No list | The only apps an agent may use on a computer, separated by commas. |
-| `MEXERICA_ENGINE_ENABLED` | Off | Lets Bots use Mexerica Engine on their owner's computer. |
+| `MEXERICA_ENGINE_ENABLED` | Off | Lets Agents use Mexerica Engine on their owner's computer. |
 | `AGENT_AUTO_ARCHIVE_IDLE_DAYS` † | `7` | Idle days before a conversation is archived, up to 365. `0` turns it off. |
 | `MEXERICA_IDLE_MEMORY_MINUTES` † | `15` | Minutes before finished chats use less memory, from 1 to 55. `0` turns it off. |
 | `MEXERICA_IDLE_HIBERNATION` | On | Stops the agent program after 30 idle minutes and resumes it on the next message. |
@@ -231,8 +231,8 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_LOOPS` | On | Loops. |
 | `MEXERICA_HELD_MESSAGES` | On | Holds a webhook call that reads like a hidden order, for you to decide. |
 | `MEXERICA_SCHEDULED_CHECKS` | On | One-time checks at a set time. |
-| `MEXERICA_SCHEDULED_READS_GATES` | On | Automations that check the person's own data before waking the Bot. |
-| `MEXERICA_SCHEDULED_HTTP_GATES` | Off | Automations that check a web address before waking the Bot. |
+| `MEXERICA_SCHEDULED_READS_GATES` | On | Automations that check the person's own data before waking the Agent. |
+| `MEXERICA_SCHEDULED_HTTP_GATES` | Off | Automations that check a web address before waking the Agent. |
 | `MEXERICA_SCHEDULED_EXEC_GATES` | Off | Automations that run an allowed program on the server. Turn it on only if you understand the risk. |
 | `MEXERICA_SCHEDULED_EXEC_GATE_ALLOWLIST` | — | Programs allowed by the option above, separated by commas. Empty, none. |
 | `MEXERICA_SCHEDULED_GATE_MAX_CONCURRENT` | `4` | Checks at once, from 1 to 16. |
@@ -242,12 +242,12 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 
 | Variable | Default | What it does |
 | :--- | :--- | :--- |
-| `MEXERICA_BERGA_FULL_ACCESS` | On | Berga uses the same tools and connections as the person's Bots. Off, it only coordinates. |
+| `MEXERICA_BERGA_FULL_ACCESS` | On | Berga uses the same tools and connections as the person's Agents. Off, it only coordinates. |
 | `MEXERICA_BERGA_DIRECTOR` | On | Director mode. |
 | `MEXERICA_BERGA_AUTOPILOT_SCHEDULER` | On | Automatic background checks. Each person still chooses to use them. |
 | `MEXERICA_BERGA_AUTOPILOT_AUTO` | On | Automatic replies with limits. Each person still chooses to use them. |
 | `MEXERICA_BERGA_OUTCOMES` | On | Each step ends with an outcome in the Control tower. |
-| `MEXERICA_BERGA_UNTIL` | On | Ask a Bot to repeat a step until the pull request passes. |
+| `MEXERICA_BERGA_UNTIL` | On | Ask an Agent to repeat a step until the pull request passes. |
 | `MEXERICA_BERGA_DELEGATION_GUIDE` | On | Guide for which AI to use for each request. |
 
 ## Skills and plugins
@@ -260,7 +260,7 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_SKILL_APPROVAL` | On | Each team decides whether new skills need approval. |
 | `MEXERICA_PLUGIN_CATALOG` | On | Plugin catalog, to view only. |
 | `MEXERICA_PLUGIN_PLATFORM` | Off | Plugin tools and jobs. |
-| `MEXERICA_BOT_PACKS` | On | Choose how each Bot loads each connector. |
+| `MEXERICA_BOT_PACKS` | On | Choose how each Agent loads each connector. |
 | `MEXERICA_MAP_TILE_URL` | OpenStreetMap | Server for maps in chat, with `{z}`, `{x}` and `{y}` in the address. |
 
 ## Connectors
@@ -273,20 +273,20 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_LINEAR`<br />`MEXERICA_CALENDLY` † | On | Linear and Calendly with each person's account. |
 | `MEXERICA_OTTO_ENABLED` † | On | Otto connector. Needs `MEXERICA_OTTO_ENCRYPTION_KEY` or the general key. |
 | `MEXERICA_MAIL` | On | Email plugin. Needs `LINEAR_TOKEN_ENCRYPTION_KEY`. |
-| `MEXERICA_COMPOSIO_API_KEY` | — | Composio key, which turns on the Mexerica Plugins services. |
-| `MEXERICA_COMPOSIO_WEBHOOK_SECRET` † | — | Secret of the Composio webhook, at `/webhooks/composio`. Needed for email and calendar triggers. |
-| `MEXERICA_COMPOSIO_CATALOG` | Off | Full Mexerica Plugins catalog. Needs the Composio key. |
+| `MEXERICA_COMPOSIO_API_KEY` | — | Mexerica Plugins key, which turns on its services. |
+| `MEXERICA_COMPOSIO_WEBHOOK_SECRET` † | — | Secret of the Mexerica Plugins webhook, at `/webhooks/composio`. Needed for email and calendar triggers. |
+| `MEXERICA_COMPOSIO_CATALOG` | Off | Full Mexerica Plugins catalog. Needs the Mexerica Plugins key. |
 | `MEXERICA_COMPOSIO_CATALOG_GOOGLEDRIVE`<br />`MEXERICA_COMPOSIO_CATALOG_GOOGLECALENDAR`<br />`MEXERICA_COMPOSIO_CATALOG_GMAIL`<br />`MEXERICA_COMPOSIO_CATALOG_FIGMA`<br />`MEXERICA_COMPOSIO_CATALOG_TRELLO` | Off | Move each service to the catalog. Figma and Trello also need team connections. |
 | `MEXERICA_COMPOSIO_TEAM` | Off | Team connections in the catalog. |
 | `MEXERICA_COMPOSIO_GENERIC_KEYS` | Off | Catalog services that use the person's own key. |
 | `MEXERICA_COMPOSIO_PROJECT_CONNECTORS` | Off | Connectors that apply to a single project. |
 | `MEXERICA_CHAT_CONNECT` | On | Connect a service from a card in the conversation. |
 | `MEXERICA_CONNECTION_NAMES` | On | A name of its own for each connection. |
-| `MEXERICA_GMAIL_ACCOUNTS` | Off | Several Gmail accounts per person, allowed Bot by Bot. |
-| `MEXERICA_GMAIL_REVIEW` | Off | The Bot proposes an email, and its owner reviews and sends it. Needs the general key. |
+| `MEXERICA_GMAIL_ACCOUNTS` | Off | Several Gmail accounts per person, allowed Agent by Agent. |
+| `MEXERICA_GMAIL_REVIEW` | Off | The Agent proposes an email, and its owner reviews and sends it. Needs the general key. |
 | `MEXERICA_GOOGLE_CALENDAR`<br />`MEXERICA_CALENDAR_FEEDS` | On | Each person's Google Calendar, and calendars by link. |
 | `GOOGLE_CALENDAR_OAUTH_CLIENT_ID`<br />`GOOGLE_CALENDAR_OAUTH_CLIENT_SECRET` | — | OAuth client just for the calendar. Callback: `/mexerica/google-calendar/oauth/callback`. |
-| `MEXERICA_GOOGLE_CALENDAR_AGENT` | Off | Calendar reading by Bots. Needs another OAuth client, in another Google Cloud project. |
+| `MEXERICA_GOOGLE_CALENDAR_AGENT` | Off | Calendar reading by Agents. Needs another OAuth client, in another Google Cloud project. |
 | `GOOGLE_CALENDAR_AGENT_OAUTH_CLIENT_ID`<br />`GOOGLE_CALENDAR_AGENT_OAUTH_CLIENT_SECRET` | — | That other client. Callback: `/mexerica/google-calendar/agent/oauth/callback`. |
 | `CONNECTOR_OAUTH_DEFERRED_BIND` | Off | Holds a connector's access until the requester's app completes the connection. |
 | `MEXERICA_MCP_CALL_AUDIT` | On | Records tool calls in the audit log, without their content. |
@@ -315,8 +315,8 @@ Each service's callback address is on the backend's public address.
 | `CLOUDFLARE_OAUTH_CLIENT_ID` †<br />`CLOUDFLARE_OAUTH_CLIENT_SECRET` †<br />`CLOUDFLARE_OAUTH_SETUP_REDIRECT` † | — | Cloudflare OAuth app. |
 | `MEXERICA_CODING_PLUGIN_TEAMS` | Every team | Teams that may connect Capy, Devin, Cursor, Paradev and T3. |
 | `MEXERICA_CODING_PLUGIN_DISABLED` | — | Which of those services to turn off: `capy`, `devin`, `cursor`, `paradev`, `t3`. |
-| `MEXERICA_GROK_BRIDGE_ENABLED` | On in production | Grok as an external Bot. |
-| `MEXERICA_BOT_BRIDGE_DOTS` | On | Dots (ChatGPT) as an external Bot. |
+| `MEXERICA_GROK_BRIDGE_ENABLED` | On in production | Grok as an external Agent. |
+| `MEXERICA_BOT_BRIDGE_DOTS` | On | Dots (ChatGPT) as an external Agent. |
 
 ## WhatsApp
 
@@ -324,12 +324,12 @@ The link to WhatsApp Web is unofficial. To use it, add `whatsapp.compose.yml` to
 
 | Variable | Default | What it does |
 | :--- | :--- | :--- |
-| `MEXERICA_WHATSAPP` | Off | Turns on WhatsApp per Bot. |
-| `MEXERICA_WHATSAPP_HOST` | Off | Runs the link on the Bot's computer. Messages stay there, and the server keeps only notices. |
+| `MEXERICA_WHATSAPP` | Off | Turns on WhatsApp per Agent. |
+| `MEXERICA_WHATSAPP_HOST` | Off | Runs the link on the Agent's computer. Messages stay there, and the server keeps only notices. |
 | `MEXERICA_WHATSAPP_BRIDGE_TOKEN` | — | Secret between the server and the bridge, with 32 characters or more. |
 | `MEXERICA_WHATSAPP_SESSION_KEY` | — | 32-byte key that protects WhatsApp sessions. |
-| `MEXERICA_WHATSAPP_KEEP_GROUPS` | On | Keeps group messages for the owner to read, even when the Bot does not reply. |
-| `MEXERICA_WHATSAPP_RUN_TURNS` | Off | The Bot answers received messages, on its Claude Code engine. |
+| `MEXERICA_WHATSAPP_KEEP_GROUPS` | On | Keeps group messages for the owner to read, even when the Agent does not reply. |
+| `MEXERICA_WHATSAPP_RUN_TURNS` | Off | The Agent answers received messages, on its Claude Code engine. |
 | `MEXERICA_WHATSAPP_TURN_TEAMS` | — | Teams with replies on while the option above is off. Use it with `whatsapp-turns.compose.yml`. |
 | `MEXERICA_WHATSAPP_MCP_URL` | — | Public address of `/mexerica-whatsapp-turn/mcp`, used for replies. |
 
@@ -349,11 +349,11 @@ The link to WhatsApp Web is unofficial. To use it, add `whatsapp.compose.yml` to
 | `MEXERICA_VOICE_MAX_CALLS` † | `20` | Calls at once on the server. `0` turns calls off. |
 | `MEXERICA_VOICE_MAX_CALLS_PER_PERSON` † | `1` | Calls at once per person. |
 | `MEXERICA_VOICE_SILENCE_SECONDS` † | `60` | Silence, in seconds, before a call hangs up. |
-| `MEXERICA_VOICE_BOT_VOICE` | On | A voice for each Bot. |
+| `MEXERICA_VOICE_BOT_VOICE` | On | A voice for each Agent. |
 | `MEXERICA_VOICE_BERGA` | On | Talk to Berga in a call. |
 | `MEXERICA_VOICE_COST` | On | Approximate cost of the month and an optional cap. |
-| `MEXERICA_VOICE_AUDIO_TOOLS` | On | Audio tools for Bots. Each person still has to turn them on. |
-| `MEXERICA_VOICE_AUDIO_TOOLS_DAILY_LIMIT` | `20` | Uses per Bot per day, from 1 to 1,000. |
+| `MEXERICA_VOICE_AUDIO_TOOLS` | On | Audio tools for Agents. Each person still has to turn them on. |
+| `MEXERICA_VOICE_AUDIO_TOOLS_DAILY_LIMIT` | `20` | Uses per Agent per day, from 1 to 1,000. |
 | `OPENAI_API_KEY` † | — | The server's key for standard dictation, with OpenAI. |
 | `MEXERICA_TRANSCRIPTION` | Off | Transcription of received audio and video. |
 | `MEXERICA_TRANSCRIPTION_UPLOAD_HOSTS` | — | Provider hosts that may receive the files. Empty, nothing is sent. |
@@ -372,7 +372,7 @@ The link to WhatsApp Web is unofficial. To use it, add `whatsapp.compose.yml` to
 | `MEXERICA_RESEARCH` | On | Web research with each person's own Exa or Firecrawl key. |
 | `MEXERICA_RESEARCH_CALLS_PER_TURN` | `10` | Searches and page reads per reply. |
 | `MEXERICA_RESEARCH_CALLS_PER_DAY` | `50` | Searches and page reads per day. |
-| `MEXERICA_IMAGES` | On | Image creation with each person's own fal.ai key. Needs Bot files on. |
+| `MEXERICA_IMAGES` | On | Image creation with each person's own fal.ai key. Needs Agent files on. |
 | `MEXERICA_IMAGES_PER_DAY` | `10` | Images per day. |
 | `MEXERICA_OUTSIDE_CHECK` | On | Hidden order check, with each person's own keys. Nothing is sent before they turn it on. |
 | `MEXERICA_OUTSIDE_CHECK_READS_PER_DAY` | `2000` | Reads by that check per person per day. |
@@ -396,7 +396,7 @@ The link to WhatsApp Web is unofficial. To use it, add `whatsapp.compose.yml` to
 | `RECALL_MAX_DURATION_SECONDS` | `7200` | Longest time in a meeting, in seconds. |
 | `RECALL_WAITING_ROOM_TIMEOUT_SECONDS`<br />`RECALL_NOONE_JOINED_TIMEOUT_SECONDS` | `300` | Wait in the waiting room and in an empty call, in seconds. |
 | `RECALL_STT_LANGUAGE` | `multi` | Transcription language, such as `pt-BR`. |
-| `MEETING_GOOGLE_TTS_API_KEY` | — | Google Cloud key so the Bot can speak in the meeting. |
+| `MEETING_GOOGLE_TTS_API_KEY` | — | Google Cloud key so the Agent can speak in the meeting. |
 
 ## Cloud computers and remote screen
 
@@ -411,7 +411,7 @@ The link to WhatsApp Web is unofficial. To use it, add `whatsapp.compose.yml` to
 
 ## Mexerica AI
 
-Sends requests to a Cloudflare AI Gateway of yours, on your account and at your cost. Leave it off if your Bots use people's own accounts.
+Sends requests to a Cloudflare AI Gateway of yours, on your account and at your cost. Leave it off if your Agents use people's own accounts.
 
 | Variable | Default | What it does |
 | :--- | :--- | :--- |
