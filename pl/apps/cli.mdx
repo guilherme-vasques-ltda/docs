@@ -50,9 +50,9 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 
 Logowanie jest przechowywane w systemowym magazynie haseł (Keychain, Credential Manager lub Secret Service).
 
-### Token Bota
+### Token Agenta
 
-`"$MEXERICA_CLI" bots NAME --token` tworzy token działający jako Bot NAME, dzięki czemu skrypt może czytać i pisać na jego kanałach. Token jest pokazywany tylko raz i działa, dopóki Bot nie zostanie zarchiwizowany.
+`"$MEXERICA_CLI" bots NAME --token` tworzy token działający jako Agent NAME, dzięki czemu skrypt może czytać i pisać na jego kanałach. Token jest pokazywany tylko raz i działa, dopóki Agent nie zostanie zarchiwizowany.
 
 ### Nazwa i zdjęcie agenta
 
@@ -98,7 +98,7 @@ Opcji `--project` nie można łączyć z `--session`. Odpowiedź trafia na stand
 | `1` | Wystąpił błąd. |
 | `2` | Działanie wymagało zgody i zostało odrzucone. |
 
-### Rozmowy, zespoły, silniki i Boty
+### Rozmowy, zespoły, silniki i Agenci
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # ostatnie rozmowy lub szukanie po tytule
@@ -110,20 +110,22 @@ Opcji `--project` nie można łączyć z `--session`. Odpowiedź trafia na stand
 "$MEXERICA_CLI" agents NAME --login                    # ponowne logowanie na konto silnika
 "$MEXERICA_CLI" model --session ID                     # model i wysiłek zlecenia
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # zmień model i wysiłek
-"$MEXERICA_CLI" bots                                   # Twoje Boty w zespole
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # utwórz Bota
+"$MEXERICA_CLI" bots                                   # Twoi Agenci w zespole
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # utwórz Agenta
 "$MEXERICA_CLI" projects [NAME]                        # lista projektów lub jeden z nich
 "$MEXERICA_CLI" triggers [SESSION]                     # wyzwalacze zlecenia lub Twoje
 "$MEXERICA_CLI" triggers usage TRIGGER                 # wydatki wyzwalacza z 7 dni
 ```
 
+`agents … --login` — Wybierz numer lub nazwę. Klucz, kod lub pełny adres powrotny wklej tylko w ukrytym polu. CLI wstrzymuje odliczanie na czas odpowiedzi. Dostawca może nadal zakończyć żądanie.
+
 - `model` bez `--session` tylko wypisuje modele silnika.
 - `--avatar` przyjmuje identyfikator Mexeriquinhy, na przykład `01-vermeer-girl`.
-- Nazwa Bota ma do 120 znaków.
+- Nazwa Agenta ma do 120 znaków.
 
-### Pliki Botów
+### Pliki Agentów
 
-Te polecenia działają, gdy serwer oferuje [pliki Botów](/pl/areas/drive).
+Te polecenia działają, gdy serwer oferuje [pliki Agentów](/pl/areas/drive).
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # nazwa, rozmiar, data i id plików
@@ -161,7 +163,7 @@ Rozmowy i ustawienia [głosu](/pl/apps/voice) są w aplikacji.
 
 Rozmowa [Incognito](/pl/bots/incognito) jest szyfrowana end-to-end i przyjmuje tylko tekst, wpisany lub ze standardowego wejścia, do 32 KiB na wiadomość.
 
-- `--device` wybiera komputer Bota, gdy w Vaulcie jest więcej niż jedno inne urządzenie.
+- `--device` wybiera komputer Agenta, gdy w Vaulcie jest więcej niż jedno inne urządzenie.
 - `--wait` określa, ile sekund czekać na odpowiedź. Domyślnie 120.
 - Za pierwszym razem potwierdzasz w terminalu kod urządzenia. `--yes` nie pomija tego potwierdzenia.
 
@@ -205,7 +207,7 @@ Z **hasłem Vault** nowe urządzenie dołącza bez czekania na zatwierdzenie:
 
 `"$MEXERICA_CLI" vault restart` tworzy nowy, pusty Vault po utracie wszystkich urządzeń. Działa tylko, gdy serwer to oferuje, a domyślnie jest to wyłączone.
 
-Aby samodzielnie używać WhatsAppa w terminalu, bez łączenia Bota, zobacz [wacli](/pl/integrations/wacli).
+Aby samodzielnie używać WhatsAppa w terminalu, bez łączenia Agenta, zobacz [wacli](/pl/integrations/wacli).
 
 ## Kompaktowanie pamięci AI
 
@@ -217,11 +219,17 @@ Aby samodzielnie używać WhatsAppa w terminalu, bez łączenia Bota, zobacz [wa
 
 ## Reguły projektu w terminalu
 
-`mexerica projects NAME` pokazuje też **Obowiązujące reguły** osobie, która utworzyła projekt, dopóki jest prywatny. Szkice reguł się nie pojawiają. Zobacz [Bot projektu](/pl/areas/project-bot).
+`mexerica projects NAME` pokazuje też **Obowiązujące reguły** osobie, która utworzyła projekt, dopóki jest prywatny. Szkice reguł się nie pojawiają. Zobacz [Agent projektu](/pl/areas/project-bot).
 
 ## Uruchamianie silników tego komputera
 
 `"$MEXERICA_CLI" agent` robi z komputera urządzenie Mexerica, tak jak aplikacja na komputer: zainstalowane Claude Code i Codex pojawiają się we wszystkich Twoich zespołach, dopóki `agent` działa.
+
+**Opcjonalny serwer proxy** — Przed instalacją usługi poleceniem `agent` ustaw adres HTTP lub HTTPS w `HTTPS_PROXY` lub `ALL_PROXY`. Wyjątki podaj w `NO_PROXY`. Dla certyfikatów wewnętrznych wskaż zaufany plik PEM w `NODE_EXTRA_CA_CERTS`. Zachowaj hasło proxy w tajemnicy.
+
+Do wysyłania obrazów w odpowiedziach Agenta usługa używa serwera proxy ustawionego w środowisku. Zezwól na dostęp do Mexerica i magazynu plików. Połączenia lokalne i połączenia z adresami w `NO_PROXY` są bezpośrednie.
+
+Na zarządzanym komputerze ustaw `MEXERICA_TOOL_UPDATES=codex` przed instalacją usługi, aby włączyć pilotaż. Przy włączonych aktualizacjach automatycznych bezczynna usługa przygotuje osobną kopię narzędzia npm najwcześniej siedem dni po publikacji. Kolejne uruchomienie użyje kopii. Zainstaluj usługę ponownie bez tej zmiennej, aby wrócić do oryginału.
 
 - Na serwerze bez zalogowanej osoby użyj `"$MEXERICA_CLI" agent --join -` z jednorazowym tokenem uzyskanym na innym urządzeniu lub od administratora własnego serwera.
 - W Linuksie z systemd polecenie instaluje i uruchamia usługę użytkownika `mexerica-agent.service`; w macOS instaluje LaunchAgent `computer.mexerica.agent`. Bez menedżera usług (kontener) działa na pierwszym planie.
@@ -257,7 +265,7 @@ Te opcje działają z każdym poleceniem:
 | :--- | :--- |
 | `MEXERICA_API_URL` | Serwer, z którym łączy się CLI. Ma pierwszeństwo przed zapisanym logowaniem i adresem z ekranu logowania aplikacji na komputer. |
 | `MEXERICA_LOGIN_URL` | Strona logowania w przeglądarce. Zostaw nieustawioną, chyba że wskazuje Twój serwer. |
-| `MEXERICA_CLI_TOKEN` | Token Bota używany bez zapisywania. |
+| `MEXERICA_CLI_TOKEN` | Token Agenta używany bez zapisywania. |
 | `MEXERICA_JOIN_TOKEN` | Jednorazowy token dla `agent`, zamiast `--join`. |
 | `MEXERICA_TEAM` | Zespół do użycia, jak `--team`. |
 | `MEXERICA_AGENT_HOME` | Folder, w którym `agent` trzyma dane. |

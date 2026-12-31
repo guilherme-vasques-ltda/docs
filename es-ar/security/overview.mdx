@@ -4,7 +4,7 @@ sidebarTitle: "Seguridad y permisos"
 description: "Autenticación, 2FA y Passkeys, roles de equipo, aprobaciones, Bóveda, Incognito E2E, notas selladas y privacidad."
 ---
 
-Mexerica organiza la seguridad en capas claras para que mantengas el control directo sobre credenciales, conexiones y acciones externas de los Bots.
+Mexerica organiza la seguridad en capas claras para que mantengas el control directo sobre credenciales, conexiones y acciones externas de los Agentes.
 
 ## Autenticación, 2FA y Passkeys
 
@@ -18,20 +18,20 @@ Mexerica organiza la seguridad en capas claras para que mantengas el control dir
 
 ## Roles, aprobaciones y disparadores seguros
 
-- **Roles de equipo:** **Administrador** (miembros, conectores, webhooks, MCPs propios, motores), **Editor** (Bots, trabajos, proyectos, Skills, memorias, disparadores) y **Lector** (chatea con Bots y hace consultas de solo lectura). Mirá [qué puede hacer cada rol](/es-ar/areas/team#qué-puede-hacer-cada-rol).
-- **Acceso a conectores por Bot:** cada Bot nuevo arranca **sin conexiones externas**; autorizá cada conector como **Nada**, **Personalizado** o **Todo**.
-- **Aprobar automáticamente o preguntar antes:** vos elegís si los Bots actúan solos o esperan tu OK. Los comandos peligrosos, como borrar un disco o eliminar una base de datos, siempre preguntan. Los trabajos delegados por Berga nunca heredan Acceso total. Mirá [Aprobación de acciones](/es-ar/security/action-approval).
-- **Disparadores creados por Bots:** arrancan siempre **APAGADOS (borrador)** — un Bot nunca puede activar uno solo.
+- **Roles de equipo:** **Administrador** (miembros, conectores, webhooks, MCPs propios, motores), **Editor** (Agentes, trabajos, proyectos, Skills, memorias, disparadores) y **Lector** (chatea con Agentes y hace consultas de solo lectura). Mirá [qué puede hacer cada rol](/es-ar/areas/team#qué-puede-hacer-cada-rol).
+- **Acceso a conectores por Agente:** cada Agente nuevo arranca **sin conexiones externas**; autorizá cada conector como **Nada**, **Personalizado** o **Todo**.
+- **Aprobar automáticamente o preguntar antes:** vos elegís si los Agentes actúan solos o esperan tu OK. Los comandos peligrosos, como borrar un disco o eliminar una base de datos, siempre preguntan. Los trabajos delegados por Berga nunca heredan Acceso total. Mirá [Aprobación de acciones](/es-ar/security/action-approval).
+- **Disparadores creados por Agentes:** arrancan siempre **APAGADOS (borrador)** — un Agente nunca puede activar uno solo.
 
 ## Cifrado de extremo a extremo: Bóveda, Incognito y notas selladas
 
-- **Bóveda:** guarda secretos y claves cifrados de extremo a extremo solo para tus dispositivos confirmados (el servidor nunca lee los valores; las salidas muestran `[vault:NAME]`). Un ítem nunca puede quedar solo para Bots o Boxes — al menos un dispositivo personal confirmado debe seguir como lector. Mirá [Bóveda](/es-ar/areas/vault).
-- **Incognito:** chat paralelo solo en texto cifrado de extremo a extremo entre tu dispositivo y la computadora del Bot — sin herramientas, fuera del historial, nunca entra en Memorias. Mirá [Incognito](/es-ar/bots/incognito).
+- **Bóveda:** guarda secretos y claves cifrados de extremo a extremo solo para tus dispositivos confirmados (el servidor nunca lee los valores; las salidas muestran `[vault:NAME]`). Un ítem nunca puede quedar solo para Agentes o Boxes — al menos un dispositivo personal confirmado debe seguir como lector. Mirá [Bóveda](/es-ar/areas/vault).
+- **Incognito:** chat paralelo solo en texto cifrado de extremo a extremo entre tu dispositivo y la computadora del Agente — sin herramientas, fuera del historial, nunca entra en Memorias. Mirá [Incognito](/es-ar/bots/incognito).
 - **Notas privadas del proyecto (“Solo yo”):** cifradas de extremo a extremo vía la Bóveda (a diferencia de **Notas** personales, guardadas en el servidor sin cifrado E2E).
 
 <Accordion title="Detalles técnicos de criptografía">
   - **Bóveda:** claves **X25519** por dispositivo (clave privada en el llavero del SO), **HPKE (RFC 9180)** para envoltura de claves y payloads **AES-256-GCM** (máx. **64 KiB** por ítem; los nombres de los ítems no se cifran).
-  - **Incognito:** clave simétrica de 32 bytes por conversación envuelta con **HPKE** para tu dispositivo y la computadora del Bot.
+  - **Incognito:** clave simétrica de 32 bytes por conversación envuelta con **HPKE** para tu dispositivo y la computadora del Agente.
   - **Notas privadas del proyecto (“Solo yo”):** cifradas con **`A256GCM`** usando claves de la Bóveda.
 </Accordion>
 
@@ -39,24 +39,24 @@ Mexerica organiza la seguridad en capas claras para que mantengas el control dir
 
 Cada computadora tiene tres interruptores de acceso permanente. Vienen activados en tu propia computadora y desactivados en una computadora del equipo:
 
-- **Ver la pantalla:** el Bot puede mirar lo que hay en la pantalla y leer las ventanas. Las capturas pueden llevar al chat lo que se ve.
-- **Abrir y usar aplicaciones:** el Bot puede hacer clic y escribir en las apps de esta computadora. Puede actuar en tu nombre en lo que esté abierto.
-- **Usar la terminal:** el Bot puede ejecutar comandos en una terminal de esta computadora. Un comando puede leer, cambiar o borrar archivos.
+- **Ver la pantalla:** el Agente puede mirar lo que hay en la pantalla y leer las ventanas. Las capturas pueden llevar al chat lo que se ve.
+- **Abrir y usar aplicaciones:** el Agente puede hacer clic y escribir en las apps de esta computadora. Puede actuar en tu nombre en lo que esté abierto.
+- **Usar la terminal:** el Agente puede ejecutar comandos en una terminal de esta computadora. Un comando puede leer, cambiar o borrar archivos.
 
-Lo que está activado, el Bot lo hace solo, incluso cuando no estás. Lo desactivado muestra una tarjeta de aprobación en la conversación, y nada corre sin tu respuesta. Un sí vale solo para esa conversación: una conversación compartida no hereda el acceso de otra persona. La Mac vuelve a revisar el interruptor en cada acción.
+Lo que está activado, el Agente lo hace solo, incluso cuando no estás. Lo desactivado muestra una tarjeta de aprobación en la conversación, y nada corre sin tu respuesta. Un sí vale solo para esa conversación: una conversación compartida no hereda el acceso de otra persona. La Mac vuelve a revisar el interruptor en cada acción.
 
 Solo quienes administran la computadora (el dueño y los gestores nombrados) pueden cambiar estos interruptores:
 
-- **Desktop:** en **Computadoras**, abrí el menú **⋯** de la computadora y elegí **Configuración…**. Los interruptores están en **Lo que el bot puede hacer en esta computadora sin pedirte permiso**.
+- **Desktop:** en **Computadoras**, abrí el menú **⋯** de la computadora y elegí **Configuración…**. Los interruptores están en **Lo que el Agente puede hacer en esta computadora sin pedirte permiso**.
 - **iOS y Android:** en tu perfil, abrí **Acceso a computadoras**.
 
-En la propia computadora, la ventana de Desktop también muestra la tarjeta **Cuánta libertad tienen tus bots aquí**, solo a quienes pueden administrar el acceso. No aparece en una Box:
+En la propia computadora, la ventana de Desktop también muestra la tarjeta **Cuánta libertad tienen tus Agentes aquí**, solo a quienes pueden administrar el acceso. No aparece en una Box:
 
-- **Mantener los bots fuera de los navegadores:** los Bots no leen ni escriben en los navegadores web de esta computadora. Los campos de contraseña y de tarjeta siguen prohibidos en cualquier caso. Viene desactivado en tu propia computadora.
-- **Preguntar antes de cada app:** tus propios Bots preguntan en el chat antes de usar cada app. Los invitados, los Bots de otras personas y las tareas automáticas siempre preguntan. Viene desactivado en tu propia computadora.
-- **Reanudar desde el celular:** después de una pausa, podés reanudar los Bots de esta computadora también desde el celular. Viene activado en tu propia computadora.
+- **Mantener los Agentes fuera de los navegadores:** los Agentes no leen ni escriben en los navegadores web de esta computadora. Los campos de contraseña y de tarjeta siguen prohibidos en cualquier caso. Viene desactivado en tu propia computadora.
+- **Preguntar antes de cada app:** tus propios Agentes preguntan en el chat antes de usar cada app. Los invitados, los Agentes de otras personas y las tareas automáticas siempre preguntan. Viene desactivado en tu propia computadora.
+- **Reanudar desde el celular:** después de una pausa, podés reanudar los Agentes de esta computadora también desde el celular. Viene activado en tu propia computadora.
 
-Mientras tenés la pantalla desde el celular, el Bot se pausa. Detener un turno corta su acceso a la computadora al instante, y desactivar un interruptor cierra lo que está abierto.
+Mientras tenés la pantalla desde el celular, el Agente se pausa. Detener un turno corta su acceso a la computadora al instante, y desactivar un interruptor cierra lo que está abierto.
 
 ## Privacidad, telemetría y eliminación
 
@@ -96,7 +96,7 @@ Podés pedir el borrado en la app: abrí **Áreas → Configuración → Elimina
 
 ### Registros de ejecución de la IA
 
-Guardamos el registro técnico de cada ejecución de un Bot (pasos, herramientas usadas y resultados) durante 30 días para soporte y resolución de problemas, y después lo borramos. También se borra cuando se borra el equipo o la cuenta.
+Guardamos el registro técnico de cada ejecución de un Agente (pasos, herramientas usadas y resultados) durante 30 días para soporte y resolución de problemas, y después lo borramos. También se borra cuando se borra el equipo o la cuenta.
 
 ## Licencia y reporte de vulnerabilidades
 
