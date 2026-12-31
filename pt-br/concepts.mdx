@@ -1,21 +1,21 @@
 ---
 title: "Conceitos principais"
 sidebarTitle: "Conceitos principais"
-description: "Entenda as peças centrais do Mexerica Power: Equipe, Bot, Turno, Trabalho, Caixa de entrada, Motor e Computador."
+description: "Entenda as peças centrais do Mexerica Power: Equipe, Agente, Turno, Trabalho, Caixa de entrada, Motor e Computador."
 ---
 
-O Mexerica Power organiza o trabalho com agentes de IA em poucas peças simples. Entender o papel de cada uma facilita coordenar Bots sozinho ou em equipe.
+O Mexerica Power organiza o trabalho com agentes de IA em poucas peças simples. Entender o papel de cada uma facilita coordenar Agentes sozinho ou em equipe.
 
 ## As peças do espaço de trabalho
 
 | Conceito | O que é na prática |
 | :--- | :--- |
-| **Equipe** | Espaço compartilhado que reúne pessoas (administrador, editor ou leitor), Bots, computadores, instruções da equipe e conectores. |
-| **Bot** | Um colega de IA persistente, com nome, rosto, dono e instruções próprias. Mantém uma conversa contínua com você e pode participar de canais da equipe. |
-| **Turno** | Uma rodada de trabalho do Bot: ele lê sua mensagem (ou um gatilho de automação), pensa, usa ferramentas e devolve a resposta. |
-| **Trabalho** | Uma conversa à parte para um pedido pontual que um Bot faz. Pode ser criada manualmente (**Novo trabalho**) ou delegada por um Bot como trabalho auxiliar em segundo plano. |
+| **Equipe** | Espaço compartilhado que reúne pessoas (administrador, editor ou leitor), Agentes, computadores, instruções da equipe e conectores. |
+| **Agente** | Um colega de IA persistente, com nome, rosto, dono e instruções próprias. Mantém uma conversa contínua com você e pode participar de canais da equipe. |
+| **Turno** | Uma rodada de trabalho do Agente: ele lê sua mensagem (ou um gatilho de automação), pensa, usa ferramentas e devolve a resposta. |
+| **Trabalho** | Uma conversa à parte para um pedido pontual que um Agente faz. Pode ser criada manualmente (**Novo trabalho**) ou delegada por um Agente como trabalho auxiliar em segundo plano. |
 | **Tarefa** | Algo que uma pessoa faz. Fica em **Minhas tarefas** ou em **Tarefas compartilhadas**, separada dos Trabalhos. |
-| **Caixa de entrada** | A terceira aba da barra lateral (depois de **Bots** e **Trabalhos**). Reúne somente o que está parado esperando uma ação sua. |
+| **Caixa de entrada** | A terceira aba da barra lateral (depois de **Conversas** e **Trabalhos**). Reúne somente o que está parado esperando uma ação sua. |
 | **Computador** | A máquina física ou remota onde os comandos e ferramentas executam — seu notebook ou um servidor próprio. Veja [Computadores](/pt-br/bots/computers). |
 | **Motor** | A ferramenta de IA instalada no computador (como Claude Code, Codex, OpenCode, Grok Build, Antigravity ou Hermes) que executa os turnos. |
 
@@ -23,14 +23,14 @@ O Mexerica Power organiza o trabalho com agentes de IA em poucas peças simples.
 
 ```mermaid
 flowchart TD
-  A[Você escreve ao Bot] --> B[Turno: lê, planeja e usa ferramentas]
+  A[Você escreve ao Agente] --> B[Turno: lê, planeja e usa ferramentas]
   B -->|resolve direto| R[Responde no chat]
   B -->|você pede delegação| T[Cria trabalho auxiliar em segundo plano]
   B -->|precisa de decisão ou aprovação| Q[Envia item para a Caixa de entrada]
-  T -->|termina ou trava| REP[Relata o resultado ao Bot]
-  REP --> B2[Novo turno do Bot resume para você]
+  T -->|termina ou trava| REP[Relata o resultado ao Agente]
+  REP --> B2[Novo turno do Agente resume para você]
   B2 --> R
-  Q -->|você responde, aprova ou nega| W[Acorda o Bot na hora]
+  Q -->|você responde, aprova ou nega| W[Acorda o Agente na hora]
   W --> B
   G[Automação no horário ou webhook] --> B
 ```
@@ -38,7 +38,7 @@ flowchart TD
 ## Escopo de contexto e permissões
 
 - **Equipe x Pessoal:** instruções, skills e conectores podem valer para toda a equipe ou ficar restritos ao seu escopo pessoal.
-- **Herança em trabalhos auxiliares:** quando um Bot delega um trabalho em segundo plano, o trabalho auxiliar herda as contas liberadas e o modo de permissão daquele Bot.
+- **Herança em trabalhos auxiliares:** quando um Agente delega um trabalho em segundo plano, o trabalho auxiliar herda as contas liberadas e o modo de permissão daquele Agente.
 - **Computador local x Servidor remoto:** um computador pessoal trabalha apenas enquanto está ligado; um servidor remoto mantém os turnos ativos mesmo depois que você fecha o notebook.
 
 <Tip>

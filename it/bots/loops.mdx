@@ -1,24 +1,24 @@
 ---
 title: "Loop"
 sidebarTitle: "Loop"
-description: "Lascia che un Bot ricontrolli automaticamente una questione aperta, tieni traccia della spesa di token e verifica i limiti esatti dei Loop."
+description: "Lascia che un Agente ricontrolli automaticamente una questione aperta, tieni traccia della spesa di token e verifica i limiti esatti dei Loop."
 ---
 
-Un **Loop** è un controllo di follow-up che un Bot programma su se stesso quando aspetta qualcosa di incompleto — una pull request in revisione, un rilascio o una risposta esterna.
+Un **Loop** è un controllo di follow-up che un Agente programma su se stesso quando aspetta qualcosa di incompleto — una pull request in revisione, un rilascio o una risposta esterna.
 
-Il Bot crea il Loop durante la conversazione con un motivo (fino a 200 caratteri), istruzioni di controllo (fino a 1.000 caratteri) e una scadenza (da **1 ora a 30 giorni**, predefinito **7 giorni**).
+L’Agente crea il Loop durante la conversazione con un motivo (fino a 200 caratteri), istruzioni di controllo (fino a 1.000 caratteri) e una scadenza (da **1 ora a 30 giorni**, predefinito **7 giorni**).
 
 ## Chiedere un Loop
 
-Chiedilo nella conversazione del Bot, da qualsiasi app. Per esempio: "Segui questa pull request e avvisami quando viene approvata". Di' anche per quanto tempo deve continuare a provare, se conta. Il primo controllo avviene tra 15 minuti, a meno che tu non chieda un altro orario.
+Chiedilo nella conversazione dell’Agente, da qualsiasi app. Per esempio: "Segui questa pull request e avvisami quando viene approvata". Di' anche per quanto tempo deve continuare a provare, se conta. Il primo controllo avviene tra 15 minuti, a meno che tu non chieda un altro orario.
 
 ## Come funziona e limiti
 
 - **Attesa progressiva:** se non è ancora risolto, i controlli si diradano: **15 minuti → 1 ora → 4 ore → 1 giorno** finché non si risolve, scade o finiscono i controlli (intervallo minimo 10 minuti).
 - **Controlli per Loop:** da **1 a 20 controlli** (predefinito: **8**).
-- **Limiti attivi:** fino a **10 Loop attivi per Bot** e **30 Loop attivi per persona**.
+- **Limiti attivi:** fino a **10 Loop attivi per Agente** e **30 Loop attivi per persona**.
 - **Forse dimenticato:** i Loop attivi che raggiungono **3 o più controlli** senza risolversi vengono segnalati come **Forse dimenticato** per la tua revisione.
-- **Sicurezza:** risvegliare un Loop **non approva mai nuove azioni** — si applicano sempre tutti i permessi degli strumenti. All'ultimo controllo non risolto il Bot lo chiude come **Rinunciato** (esito fino a 300 caratteri).
+- **Sicurezza:** risvegliare un Loop **non approva mai nuove azioni** — si applicano sempre tutti i permessi degli strumenti. All'ultimo controllo non risolto l’Agente lo chiude come **Rinunciato** (esito fino a 300 caratteri).
 - **Conservazione:** i Loop conclusi restano visibili per **30 giorni** prima della pulizia automatica.
 
 ## Il pannello Loop
@@ -31,13 +31,13 @@ Il pannello elenca i Loop attivi e conclusi insieme a **Speso questa settimana**
 | :--- | :--- |
 | **Attivo** | Programmato per controllare di nuovo al prossimo orario previsto. |
 | **In pausa** | Fermo finché non lo riprendi. |
-| **Risolto** | La condizione attesa si è verificata e il Bot ha chiuso il Loop. |
+| **Risolto** | La condizione attesa si è verificata e l’Agente ha chiuso il Loop. |
 | **Rinunciato** | Ha esaurito i controlli o raggiunto la scadenza senza risolversi. |
-| **Rimosso** | Annullato da te o dal Bot. |
+| **Rimosso** | Annullato da te o dall’Agente. |
 
 Se Berga suggerisce di mettere in pausa, riprendere o annullare un Loop, mostra una scheda e aspetta la tua conferma. Se il Loop è cambiato dopo il suggerimento, la proposta viene rifiutata.
 
-Per guardare un indirizzo web una sola volta, senza svegliare il Bot, usa un [controllo singolo](/it/bots/one-time-checks).
+Per guardare un indirizzo web una sola volta, senza svegliare l’Agente, usa un [controllo singolo](/it/bots/one-time-checks).
 
 <Note>
   I Loop dipendono dalle funzionalità del server. Sui server più vecchi il pannello e gli strumenti Loop sono nascosti.

@@ -1,17 +1,17 @@
 ---
 title: "Webhooks"
 sidebarTitle: "Webhooks"
-description: "Tell your systems when a Bot replies, fails or needs you, and wake a Bot when another service calls."
+description: "Tell your systems when an Agent replies, fails or needs you, and wake an Agent when another service calls."
 ---
 
 A webhook is an automatic notice between two systems, sent as an HTTPS call. In Mexerica they work both ways:
 
 - **Outbound:** Mexerica tells your system when something happens in a conversation. A team administrator sets it up.
-- **Inbound (triggers):** another service calls a Mexerica address and wakes a Bot. You ask the Bot to create it.
+- **Inbound (triggers):** another service calls a Mexerica address and wakes an Agent. You ask the Agent to create it.
 
 ## Outbound webhooks
 
-Use them to continue a process outside Mexerica without checking again and again whether the Bot is done. For example: save the reply in your own system, or alert the person on call when a job fails.
+Use them to continue a process outside Mexerica without checking again and again whether the Agent is done. For example: save the reply in your own system, or alert the person on call when a job fails.
 
 <Info>
   Only **team administrators** create and change webhooks. The screen is in the Desktop app.
@@ -46,7 +46,7 @@ Use them to continue a process outside Mexerica without checking again and again
 ### Scope
 
 - **Session-bound (default):** covers only new conversations started through the Mexerica API with `nuphos_ask` and this webhook's `webhook_id`. Jobs opened by that conversation are covered too. See [API and MCP](/en/developers/api-and-mcp).
-- **Team-wide:** covers every conversation shared with the team. Private conversations and conversations with Bots are left out.
+- **Team-wide:** covers every conversation shared with the team. Private conversations and conversations with Agents are left out.
 
 ### Events
 
@@ -140,24 +140,24 @@ Limits: 20 webhooks per team and 10 headers on each.
 
 ## Inbound webhooks
 
-Use them to have a Bot react to something outside: a pull request opened, a payment, a monitoring alert or the end of a process.
+Use them to have an Agent react to something outside: a pull request opened, a payment, a monitoring alert or the end of a process.
 
 ### Create one
 
-1. Open the conversation with your Bot and ask. For example: "Create a webhook for GitHub. When a pull request opens, review it and tell me the risks."
-2. The Bot gives you the address (`https://…/webhooks/…`), the secret and the header to use. The secret is given only at that moment. Keep it somewhere safe.
+1. Open the conversation with your Agent and ask. For example: "Create a webhook for GitHub. When a pull request opens, review it and tell me the risks."
+2. The Agent gives you the address (`https://…/webhooks/…`), the secret and the header to use. The secret is given only at that moment. Keep it somewhere safe.
 3. In the other service, enter the address and the secret.
-4. Ask the Bot to test it, or use **Run now**. If the automation is off, review it and turn it on. See [Automations](/en/bots/automations).
+4. Ask the Agent to test it, or use **Run now**. If the automation is off, review it and turn it on. See [Automations](/en/bots/automations).
 
 Only the owner of the conversation can change, test or delete the webhook and rotate its secret. The **New automation** form creates scheduled automations only.
 
 <Warning>
-  Treat an address with `?secret=` like a password. If the secret leaks, ask the Bot to rotate it. The old one stops working at once.
+  Treat an address with `?secret=` like a password. If the secret leaks, ask the Agent to rotate it. The old one stops working at once.
 </Warning>
 
 ### How the other service identifies itself
 
-**Automatic** mode recognizes the formats below. You can ask the Bot to accept only one; once you do, it cannot go back to automatic.
+**Automatic** mode recognizes the formats below. You can ask the Agent to accept only one; once you do, it cannot go back to automatic.
 
 - **Plain secret:** `X-Webhook-Secret` header. If the service does not support headers, use `?secret=` in the address.
 - **Bearer:** `Authorization: Bearer` with the secret.
@@ -172,14 +172,14 @@ Only the owner of the conversation can change, test or delete the webhook and ro
 
 Stripe, Linear, Sentry, Standard Webhooks and generic HMAC can use the secret created by the service itself.
 
-### Filter what wakes the Bot
+### Filter what wakes the Agent
 
-Ask the Bot to filter. For example: "only when `action` is `opened` or `ready_for_review`". Anything that does not pass the filter neither wakes the Bot nor uses AI.
+Ask the Agent to filter. For example: "only when `action` is `opened` or `ready_for_review`". Anything that does not pass the filter neither wakes the Agent nor uses AI.
 
 - Up to 10 rules, and all of them must hold.
 - Each rule looks at one JSON field and accepts or refuses up to 50 exact values.
 
-You can also ask for a **minimum interval**. Whatever arrives within it is held, up to 20 deliveries, and the Bot gets them together.
+You can also ask for a **minimum interval**. Whatever arrives within it is held, up to 20 deliveries, and the Agent gets them together.
 
 ### What Mexerica answers
 
@@ -203,4 +203,4 @@ The automation in the conversation shows the result of the last webhook, such as
 - **Nothing reaches my system:** look at the last delivery on the card, then check that the webhook is on and that its scope covers that conversation. Private conversations are never part of **Team-wide**.
 - **The signature never matches:** use the raw body and the latest secret. Changing the URL creates a new one.
 - **The service gets 401:** check the secret, the header and the clock of the server that sends.
-- **The service gets 200 but the Bot does not wake:** see whether the answer says `filtered`, `duplicate` or `trigger_disabled`.
+- **The service gets 200 but the Agent does not wake:** see whether the answer says `filtered`, `duplicate` or `trigger_disabled`.
