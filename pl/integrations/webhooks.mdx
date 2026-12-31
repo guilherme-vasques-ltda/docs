@@ -1,17 +1,17 @@
 ---
 title: "Webhooki"
 sidebarTitle: "Webhooki"
-description: "Informuj swoje systemy, gdy Bot odpowiada, coś się nie uda lub Cię potrzebuje, i budź Bota wywołaniem z innej usługi."
+description: "Informuj swoje systemy, gdy Agent odpowiada, coś się nie uda lub Cię potrzebuje, i budź Agenta wywołaniem z innej usługi."
 ---
 
 Webhook to automatyczne powiadomienie między dwoma systemami, wysyłane jako wywołanie HTTPS. W Mexerica działają w obie strony:
 
 - **Wychodzące:** Mexerica informuje Twój system, gdy coś dzieje się w rozmowie. Konfiguruje je administrator zespołu.
-- **Przychodzące (wyzwalacze):** inna usługa wywołuje adres Mexerica i budzi Bota. O utworzenie prosisz Bota.
+- **Przychodzące (wyzwalacze):** inna usługa wywołuje adres Mexerica i budzi Agenta. O utworzenie prosisz Agenta.
 
 ## Webhooki wychodzące
 
-Przydają się, by kontynuować proces poza Mexerica bez ciągłego sprawdzania, czy Bot skończył. Na przykład: zapisać odpowiedź we własnym systemie albo zaalarmować dyżurnego, gdy zlecenie się nie uda.
+Przydają się, by kontynuować proces poza Mexerica bez ciągłego sprawdzania, czy Agent skończył. Na przykład: zapisać odpowiedź we własnym systemie albo zaalarmować dyżurnego, gdy zlecenie się nie uda.
 
 <Info>
   Webhooki tworzą i zmieniają tylko **administratorzy zespołu**. Ekran jest w aplikacji na komputer.
@@ -46,10 +46,11 @@ Przydają się, by kontynuować proces poza Mexerica bez ciągłego sprawdzania,
 ### Zakres
 
 - **Na rozmowę (domyślnie):** obejmuje tylko nowe rozmowy rozpoczęte przez API Mexerica z `nuphos_ask` i `webhook_id` tego webhooka. Zlecenia otwarte przez taką rozmowę też są objęte. Zobacz [API i MCP](/en/developers/api-and-mcp).
-- **Cały zespół:** obejmuje każdą rozmowę udostępnioną zespołowi. Rozmowy prywatne i z Botami są pomijane.
+- **Cały zespół:** obejmuje każdą rozmowę udostępnioną zespołowi. Rozmowy prywatne i z Agentami są pomijane.
 
 ### Zdarzenia
 
+- `session.started` — Wybierz **Rozpoczęto rozmowę**, aby otrzymać zdarzenie, gdy API utworzy rozmowę z tym webhookiem.
 - **Odpowiedź została ukończona** (`session.turn.completed`): rozmowa skończyła odpowiadać.
 - **Odpowiedź nie powiodła się** (`session.turn.failed`): odpowiedź skończyła się błędem.
 - **Potrzebne dane wejściowe** (`session.input_required`): rozmowa czeka na odpowiedź, zatwierdzenie lub logowanie.
@@ -139,24 +140,24 @@ Limity: 20 webhooków na zespół i 10 nagłówków na każdym.
 
 ## Webhooki przychodzące
 
-Używaj ich, by Bot reagował na coś z zewnątrz: otwarty pull request, płatność, alert monitoringu lub koniec procesu.
+Używaj ich, by Agent reagował na coś z zewnątrz: otwarty pull request, płatność, alert monitoringu lub koniec procesu.
 
 ### Utwórz
 
-1. Otwórz rozmowę ze swoim Botem i poproś. Na przykład: „Utwórz webhook dla GitHub. Gdy otworzy się pull request, przejrzyj go i powiedz mi o ryzykach”.
-2. Bot podaje adres (`https://…/webhooks/…`), sekret i nagłówek. Sekret jest podawany tylko wtedy. Zapisz go w bezpiecznym miejscu.
+1. Otwórz rozmowę ze swoim Agentem i poproś. Na przykład: „Utwórz webhook dla GitHub. Gdy otworzy się pull request, przejrzyj go i powiedz mi o ryzykach”.
+2. Agent podaje adres (`https://…/webhooks/…`), sekret i nagłówek. Sekret jest podawany tylko wtedy. Zapisz go w bezpiecznym miejscu.
 3. W drugiej usłudze wpisz adres i sekret.
-4. Poproś Bota o test albo użyj **Uruchom teraz**. Jeśli automatyzacja jest wyłączona, sprawdź ją i włącz. Zobacz [Automatyzacje](/pl/bots/automations).
+4. Poproś Agenta o test albo użyj **Uruchom teraz**. Jeśli automatyzacja jest wyłączona, sprawdź ją i włącz. Zobacz [Automatyzacje](/pl/bots/automations).
 
 Tylko właściciel rozmowy może zmienić, przetestować i usunąć webhook oraz odnowić jego sekret. Formularz **Nowa automatyzacja** tworzy tylko automatyzacje według harmonogramu.
 
 <Warning>
-  Adres z `?secret=` traktuj jak hasło. Jeśli sekret wycieknie, poproś Bota o jego zmianę. Stary przestaje działać od razu.
+  Adres z `?secret=` traktuj jak hasło. Jeśli sekret wycieknie, poproś Agenta o jego zmianę. Stary przestaje działać od razu.
 </Warning>
 
 ### Jak druga usługa się przedstawia
 
-Tryb **Automatyczny** rozpoznaje poniższe formaty. Możesz poprosić Bota, by przyjmował tylko jeden; po tym nie można wrócić do automatycznego.
+Tryb **Automatyczny** rozpoznaje poniższe formaty. Możesz poprosić Agenta, by przyjmował tylko jeden; po tym nie można wrócić do automatycznego.
 
 - **Zwykły sekret:** nagłówek `X-Webhook-Secret`. Jeśli usługa nie obsługuje nagłówków, użyj `?secret=` w adresie.
 - **Bearer:** `Authorization: Bearer` z sekretem.
@@ -171,14 +172,14 @@ Tryb **Automatyczny** rozpoznaje poniższe formaty. Możesz poprosić Bota, by p
 
 Stripe, Linear, Sentry, Standard Webhooks i ogólny HMAC mogą używać sekretu utworzonego przez samą usługę.
 
-### Filtruj, co budzi Bota
+### Filtruj, co budzi Agenta
 
-Poproś Bota o filtr. Na przykład: „tylko gdy `action` to `opened` lub `ready_for_review`”. To, co nie przejdzie filtra, nie budzi Bota i nie zużywa AI.
+Poproś Agenta o filtr. Na przykład: „tylko gdy `action` to `opened` lub `ready_for_review`”. To, co nie przejdzie filtra, nie budzi Agenta i nie zużywa AI.
 
 - Do 10 reguł, wszystkie muszą być spełnione.
 - Każda reguła patrzy na jedno pole JSON i przyjmuje lub odrzuca do 50 dokładnych wartości.
 
-Możesz też poprosić o **minimalny odstęp**. To, co przyjdzie w jego trakcie, jest wstrzymywane, do 20 dostarczeń, i Bot dostaje je razem.
+Możesz też poprosić o **minimalny odstęp**. To, co przyjdzie w jego trakcie, jest wstrzymywane, do 20 dostarczeń, i Agent dostaje je razem.
 
 ### Co odpowiada Mexerica
 
@@ -202,4 +203,4 @@ Automatyzacja w rozmowie pokazuje wynik ostatniego webhooka, na przykład **Uruc
 - **Nic nie dociera do mojego systemu:** sprawdź ostatnie dostarczenie na karcie, potem czy webhook jest włączony i czy jego zakres obejmuje tę rozmowę. Rozmowy prywatne nigdy nie należą do **Cały zespół**.
 - **Podpis nigdy się nie zgadza:** używaj surowej treści i najnowszego sekretu. Zmiana URL tworzy nowy.
 - **Usługa dostaje 401:** sprawdź sekret, nagłówek i zegar serwera, który wysyła.
-- **Usługa dostaje 200, a Bot się nie budzi:** sprawdź, czy odpowiedź mówi `filtered`, `duplicate` lub `trigger_disabled`.
+- **Usługa dostaje 200, a Agent się nie budzi:** sprawdź, czy odpowiedź mówi `filtered`, `duplicate` lub `trigger_disabled`.

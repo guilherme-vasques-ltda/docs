@@ -50,9 +50,9 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 
 Jeike oñeñongatu sistema contraseña ñongatuhápe (Keychain, Credential Manager térã Secret Service).
 
-### Bot token
+### Agente token
 
-`"$MEXERICA_CLI" bots NAME --token` ojapo peteĩ token omba'apóva Bot NAME ramo, péicha script ikatu omoñe'ẽ ha ohai icanal-kuérape. Token ojehechauka peteĩ jey añónte ha oiko Bot oñearchiva peve.
+`"$MEXERICA_CLI" bots NAME --token` ojapo peteĩ token omba'apóva Agente NAME ramo, péicha script ikatu omoñe'ẽ ha ohai icanal-kuérape. Token ojehechauka peteĩ jey añónte ha oiko Agente oñearchiva peve.
 
 ### Peteĩ agente réra ha ta'anga
 
@@ -98,7 +98,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # omoñe'ẽ mensaje entr
 | `1` | Oĩ peteĩ error. |
 | `2` | Peteĩ acción oikotevẽ aprobación ha oñembotove. |
 
-### Ñemongeta, equipo, motor ha Bot
+### Ñemongeta, equipo, motor ha Agente
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # ñemongeta ramoguare térã título jeheka
@@ -110,20 +110,22 @@ cat request.txt | "$MEXERICA_CLI" exec -               # omoñe'ẽ mensaje entr
 "$MEXERICA_CLI" agents NAME --login                    # oike jey peteĩ motor cuenta-pe
 "$MEXERICA_CLI" model --session ID                     # ohechauka trabajo modelo ha esfuerzo
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # omoambue modelo ha esfuerzo
-"$MEXERICA_CLI" bots                                   # ohysýi ne Bot equipo-pe
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # ojapo peteĩ Bot
+"$MEXERICA_CLI" bots                                   # ohysýi ne Agente equipo-pe
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # ojapo peteĩ Agente
 "$MEXERICA_CLI" projects [NAME]                        # ohysýi proyecto térã ohechauka peteĩ
 "$MEXERICA_CLI" triggers [SESSION]                     # peteĩ trabajo trigger térã nde mba'e
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger gasto 7 ára pahápe
 ```
 
+`agents … --login` — Eiporavo papapy térã téra rupive. Emboja pe clave, código térã kundaharape jevyha tuichakue pe tenda kañyhápe añoite. CLI ojoko aravo jepapa rembohovái aja. Pe mba’ejerure ára ikatu opa gueteri.
+
 - `model` `--session`'ỹre ohysýi motor modelo añónte.
 - `--avatar` oipyhy peteĩ Mexeriquinha id, `01-vermeer-girl`-icha.
-- Peteĩ Bot réra oguereko 120 tai peve.
+- Peteĩ Agente réra oguereko 120 tai peve.
 
-### Bot archivo
+### Agente archivo
 
-Ko'ã comando omba'apo servidor oikuave'ẽ jave [Bot archivo](/gn/areas/drive).
+Ko'ã comando omba'apo servidor oikuave'ẽ jave [Agente archivo](/gn/areas/drive).
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # archivo réra, tuichakue, ára ha id
@@ -161,7 +163,7 @@ Llamada ha [ñe'ẽ](/gn/apps/voice) ñemboheko oĩ aplicación-pe.
 
 Peteĩ [Incognito](/gn/bots/incognito) ñemongeta oñecifra extremo a extremo ha oipyhy texto añónte, ojehaíva térã entrada estándar-gui oñemoñe'ẽva, 32 KiB peve mensaje rupi.
 
-- `--device` oiporavo Bot computadora ne Vault oguereko jave peteĩgui hetave ambue tembipuru.
+- `--device` oiporavo Agente computadora ne Vault oguereko jave peteĩgui hetave ambue tembipuru.
 - `--wait` he'i mboy segundo oha'arõta mbohovái. Predeterminado 120.
 - Peteĩha jey, remoañete tembipuru código terminal-pe. `--yes` ndohasái upe ñemoañete.
 
@@ -205,7 +207,7 @@ printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # oñongatu valor entrada
 
 `"$MEXERICA_CLI" vault restart` oñepyrũ Vault pyahu nandi reperde rire opaite tembipuru. Omba'apo servidor oikuave'ẽramo añónte, ha servidor-kuéra oguereko ogue predeterminado-pe.
 
-Reipuru hag̃ua WhatsApp nde voi terminal-pe, rembojoaju'ỹre Bot, ehecha [wacli](/gn/integrations/wacli).
+Reipuru hag̃ua WhatsApp nde voi terminal-pe, rembojoaju'ỹre Agente, ehecha [wacli](/gn/integrations/wacli).
 
 ## Emomichĩ AI mandu'a
 
@@ -217,11 +219,17 @@ Reipuru hag̃ua WhatsApp nde voi terminal-pe, rembojoaju'ỹre Bot, ehecha [wacl
 
 ## Proyecto regla terminal-pe
 
-`mexerica projects NAME` ohechauka avei **Rules in force**, proyecto ojapovaʼekuépe ha privado aja. Regla borrador ndojehechái. Ehecha [Proyecto Bot](/gn/areas/project-bot).
+`mexerica projects NAME` ohechauka avei **Rules in force**, proyecto ojapovaʼekuépe ha privado aja. Regla borrador ndojehechái. Ehecha [Proyecto Agente](/gn/areas/project-bot).
 
 ## Emomba'apo ko computadora motor
 
 `"$MEXERICA_CLI" agent` ojapo computadora-gui peteĩ Mexerica tembipuru, Desktop-icha: Claude Code ha Codex oñemohendámava ojehechauka opaite equipo reimehápe `agent` omba'apo aja.
+
+**Proxy jeporavopyrã** — Remohenda mboyve mba’epytyvõha `agent` rupive, emoĩ HTTP térã HTTPS renda `HTTPS_PROXY` térã `ALL_PROXY`-pe. Eipuru `NO_PROXY` umi renda ohasa’ỹvape proxy rupi. Kuatia’atã hyepypeguápe g̃uarã, ehechauka PEM marandurenda jeroviaha `NODE_EXTRA_CA_CERTS`-pe. Ani emoherakuã proxy ñe’ẽñemi.
+
+Omondo hag̃ua ta’anga Agente ñembohováipe, pe servicio oipuru proxy oñemoĩva hekohápe. Eheja oike Mexerica ha pe marandurenda ñeñongatuhápe. Umi joaju ko máyina ryepýpe ha umi kundaharape oĩva `NO_PROXY` ryepýpe oho directamente.
+
+Komputadóra oñeñangarekóvape, emoĩ `MEXERICA_TOOL_UPDATES=codex` remohenda mboyve mba’epytyvõha reha’ã hag̃ua. Ñembopyahu ijehegui hendýramo ha ndaipóriramo tembiapo, mba’epytyvõha ojapo npm tembipuru kopia ambue ohasa rire pokõi ára oñemoherakuã guive. Oñepyrũ jeývo oipuru pe kopia. Emyatyrõ jey mba’epytyvõha upe variable rehe’ỹ reipuru jey hag̃ua pe ypykue.
 
 - Servidor avave ndoikéihápe, eipuru `"$MEXERICA_CLI" agent --join -` peteĩ jey ojeporúva token reheve, ome'ẽva ambue tembipuru térã self-hosted servidor administrador.
 - Linux-pe systemd reheve, comando omohenda ha oñepyrũ puruhára servicio `mexerica-agent.service`; macOS-pe omohenda LaunchAgent `computer.mexerica.agent`. Servicio ñangarekoha'ỹre (contenedor) omba'apo tenondépe.
@@ -257,7 +265,7 @@ Ko'ã opción omba'apo opaite comando ndive:
 | :--- | :--- |
 | `MEXERICA_API_URL` | Servidor CLI ojoajuha. Ipu'akave jeike oñeñongatúva ha dirección Desktop sign-in pantalla-pe oñeñongatúva-gui. |
 | `MEXERICA_LOGIN_URL` | Navegador sign-in página. Ani emoĩ ndaha'éiramo ne servidor tee. |
-| `MEXERICA_CLI_TOKEN` | Bot token ojeporúva oñeñongatu'ỹre. |
+| `MEXERICA_CLI_TOKEN` | Agente token ojeporúva oñeñongatu'ỹre. |
 | `MEXERICA_JOIN_TOKEN` | Peteĩ jey ojeporúva token `agent`-pe g̃uarã, `--join` rangue. |
 | `MEXERICA_TEAM` | Equipo ojeporútava, `--team`-icha. |
 | `MEXERICA_AGENT_HOME` | Carpeta `agent` oñongatuha idato. |

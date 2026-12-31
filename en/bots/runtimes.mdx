@@ -1,15 +1,15 @@
 ---
 title: "Engines & computers"
 sidebarTitle: "Engines & computers"
-description: "Choose where a Bot runs (your computer, a self-hosted server or a Box) and which AI engine executes its turns."
+description: "Choose where an Agent runs (your computer, a self-hosted server or a Box) and which AI engine executes its turns."
 ---
 
 In Mexerica, **computer** and **engine** are different things:
 
 - **Computer** is the machine where files live and commands run: your Mac, Windows or Linux machine, a server you manage or a cloud **Box**.
-- **Engine** is the AI coding tool installed on that machine (Claude Code, Codex and others) that executes the Bot's turns. In the app it shows as **Engine for this bot**, **Engines** or simply **AI**.
+- **Engine** is the AI coding tool installed on that machine (Claude Code, Codex and others) that executes the Agent's turns. In the app it shows as **Engine for this Agent**, **Engines** or simply **AI**.
 
-To connect, share and look after each machine, see [Computers for your Bots](/en/bots/computers) and [Rented computers](/en/bots/rented-computers). To let a Bot use your Calendar or Notes, see [Device apps](/en/apps/device-apps).
+To connect, share and look after each machine, see [Computers for your Agents](/en/bots/computers) and [Rented computers](/en/bots/rented-computers). To let an Agent use your Calendar or Notes, see [Device apps](/en/apps/device-apps).
 
 ## Supported engines
 
@@ -24,7 +24,11 @@ Mexerica uses adapters that run with the account or credentials you already have
 | **Cursor**, **CodeBuddy** and **MiniMax Code** | Run on Mac and Linux. Not available on Windows. |
 | **Custom ACP** | For developers: connects another ACP-compatible program, on Mac and Linux. |
 
-Inside a conversation you choose the **model** and **effort** offered by the active engine. In **Connect your AI** you connect providers with your own key; the same provider can have several numbered profiles, and an idle Bot can switch profiles without losing its conversation history.
+OpenCode’s shell is off by default. Even when the computer allows approval requests, blocked commands stay blocked. Local restrictions also apply to edits, web requests and tools on connected MCP servers. With OpenCode 2, each approval request names the tool it is for. OpenCode 2.7 does not read web pages on its own here; Mexerica’s page reading is used where the server offers it.
+
+On Windows, if DeepSeek sign-in stops before it finishes, update Mexerica on that computer and sign in again. The update also makes Codex startup errors easier to read in Chinese, Japanese and Korean.
+
+Inside a conversation you choose the **model** and **effort** offered by the active engine. In **Connect your AI** you connect providers with your own key; the same provider can have several numbered profiles, and an idle Agent can switch profiles without losing its conversation history.
 
 ### Vercel Token Pass
 
@@ -34,17 +38,17 @@ If you subscribe to the **Vercel Token Pass**, connect the **Vercel AI Gateway**
 - To never spend extra credits, create the key on Vercel with **Restrict to Token Pass only**. **Test key** accepts this key, which only works with the pass models.
 - See the [Vercel documentation](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
 
-### Default model for new Bots
+### Default model for new Agents
 
-Below the list in **Connect your AI**, the **Default model for new Bots** block sets which connection and model a new Bot starts with when nobody picks a model. It applies to the whole team.
+Below the list in **Connect your AI**, the **Default model for new Agents** block sets which connection and model a new Agent starts with when nobody picks a model. It applies to the whole team.
 
 - Pick a **Connection · Model** option or **No default**.
 - Only a team administrator can change it; other members see the chosen value.
-- The default applies when the new Bot is created on that connection. After that, you change the model in the conversation as usual.
+- The default applies when the new Agent is created on that connection. After that, you change the model in the conversation as usual.
 
 ## Automatic switching between connections
 
-Reordering connections in **AI for Bots** sets the team's order for trying another connection when one fails.
+Reordering connections in **AI for Agents** sets the team's order for trying another connection when one fails.
 
 In Desktop, an administrator can also set up **Equivalent AI models**: pick one model per connection (two to twelve models) and save. When a conversation is using a model from that group, an automatic switch only goes to another model from the group, in the team's usual order. If none is available, the conversation stays where it is.
 
@@ -63,14 +67,18 @@ Gateways such as OpenRouter, **Your own address** and keys in a format Desktop d
 
 **Where it works:** Desktop only (Mac, Windows and Linux), on the computer itself and with an updated server.
 
-The terminal on this computer may already have an AI key for **Claude Code**, **Codex** or **Pi**. If nothing is connected for that program in Mexerica, Desktop asks once whether your Bots may use that key. Choose **Use my key** or **Don't use**.
+The terminal on this computer may already have an AI key for **Claude Code**, **Codex** or **Pi**. If nothing is connected for that program in Mexerica, Desktop asks once whether your Agents may use that key. Choose **Use my key** or **Don't use**.
 
 - **When it is used:** only for your own messages and for automations you created. The cost goes to your account with that AI.
-- **When it is not used:** for teammates' messages, even in a group with your Bot or on a computer you share.
+- **When it is not used:** for teammates' messages, even in a group with your Agent or on a computer you share.
 - **Where it stays:** only on this computer. If you change the key in the terminal, the new one applies the next time the program starts.
 - **What comes first:** whatever you connected in Mexerica always has priority.
 - **To change your mind:** in this computer's settings, turn **Use the AI key from your terminal** on or off.
 - **Not included:** sign-ins through Amazon Bedrock, Google Vertex AI or Microsoft Foundry.
+
+When adding a tool in Desktop, select **Use this computer's sign-in** to link an available terminal account on this computer. Continue with the regular sign-in to keep accounts separate. This links the tool to your terminal account. Changes to the sign-in can affect both.
+
+If a sign-in folder points elsewhere, Desktop skips it and may be unable to confirm sign-out. Check the account in the tool before trying again.
 
 ## Official server images
 
@@ -86,20 +94,20 @@ Published variants include `claude-code`, `codex`, `grok`, `antigravity`, `openc
 
 - **Local computer:** great for working in repositories already on your machine. When the computer sleeps or shuts down, the turn pauses until it returns.
 - **A computer that is always on:** keeps the engine available around the clock for long jobs, scheduled automations and mobile follow-ups. See [Connect a server or VPS](/en/bots/connect-server).
-- **Box:** a cloud Linux computer with its own desktop that runs Bots and jobs 24 hours a day while your laptop is closed. Each Box has its desktop shared with everyone who has access to it; a paused Box does not consume the team's resources.
-- **Idle conversations sleep:** after 30 minutes without activity, a conversation's AI program stops and frees memory on the computer or server. Your next message wakes it with the same history; that first reply can take a few seconds longer. A conversation that is answering, waiting for an approval or working in the background stays awake, and the Bot's schedules still run. It works for chats from every app, except with the AI built into Desktop or running on the iPhone itself. Whoever runs the server can turn it off.
+- **Box:** a cloud Linux computer with its own desktop that runs Agents and jobs 24 hours a day while your laptop is closed. Each Box has its desktop shared with everyone who has access to it; a paused Box does not consume the team's resources.
+- **Idle conversations sleep:** after 30 minutes without activity, a conversation's AI program stops and frees memory on the computer or server. Your next message wakes it with the same history; that first reply can take a few seconds longer. A conversation that is answering, waiting for an approval or working in the background stays awake, and the Agent's schedules still run. It works for chats from every app, except with the AI built into Desktop or running on the iPhone itself. Whoever runs the server can turn it off. In Desktop, starting to write in your own conversation already wakes the AI on your computer, but not a cloud computer.
 
-## What Bots do in your apps (Mac and Windows)
+## What Agents do in your apps (Mac and Windows)
 
-With **Open and use apps** on, your Bots open apps, click, type, use shortcuts, fill in spreadsheets and save files on your computer. You need an up-to-date Desktop app; an older one only reads the screen.
+With **Open and use apps** on, your Agents open apps, click, type, use shortcuts, fill in spreadsheets and save files on your computer. You need an up-to-date Desktop app; an older one only reads the screen.
 
 - **Turning it on or off:** the choice is in this computer's settings, in Mexerica. In a new install on your own computer it starts on.
 - **One window at a time:** every action names one window. If the app cannot confirm that window, nothing is sent.
-- **In the browser:** Bots change tabs and scroll. To work on the page itself, they use the Mexerica Chrome extension or the conversation's own browser.
+- **In the browser:** Agents change tabs and scroll. To work on the page itself, they use the Mexerica Chrome extension or the conversation's own browser.
 - **What is left for you:** password, vault and payment fields, the purchase and payment buttons the app recognizes, and system settings.
-- **Partly hidden window:** if the Bot can see only part of the window, Mexerica checks the whole window before a click or drag. If it still cannot check the destination, the action stops.
-- **Terminals and code editors:** Bots do not type in them. Commands go only through **Use the terminal**.
-- **Ask before each app:** in a new install it starts off, so your own Bots, in a chat you are in, use apps without a card for each one. Other people's Bots and automations always ask.
+- **Partly hidden window:** if the Agent can see only part of the window, Mexerica checks the whole window before a click or drag. If it still cannot check the destination, the action stops.
+- **Terminals and code editors:** Agents do not type in them. Commands go only through **Use the terminal**.
+- **Ask before each app:** in a new install it starts off, so your own Agents, in a chat you are in, use apps without a card for each one. Other people's Agents and automations always ask.
 
 ## Moving between computers or engines
 
@@ -108,5 +116,5 @@ You can move a conversation from one computer or engine to another. The conversa
 When an engine is out of quota, offline or fails a turn, its conversations can move to the engine chosen in **Fallback**, in the AI's details under **Settings → Computers & AI**, and then to that engine's own fallback. History always moves; files in the working directory stay where they were.
 
 <Tip>
-  If the team has no connected computer when you create a Bot, the app tells you to connect an online engine before starting.
+  If the team has no connected computer when you create an Agent, the app tells you to connect an online engine before starting.
 </Tip>

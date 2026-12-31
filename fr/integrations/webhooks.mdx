@@ -1,17 +1,17 @@
 ---
 title: "Webhooks"
 sidebarTitle: "Webhooks"
-description: "Prévenez vos systèmes quand un Bot répond, échoue ou a besoin de vous, et réveillez un Bot quand un autre service appelle."
+description: "Prévenez vos systèmes quand un Agent répond, échoue ou a besoin de vous, et réveillez un Agent quand un autre service appelle."
 ---
 
 Un webhook est un avis automatique entre deux systèmes, envoyé sous forme d’appel HTTPS. Dans Mexerica, ils fonctionnent dans les deux sens :
 
 - **Sortant :** Mexerica prévient votre système quand quelque chose se passe dans une conversation. Un administrateur d’équipe le configure.
-- **Entrant (déclencheurs) :** un autre service appelle une adresse Mexerica et réveille un Bot. Vous demandez au Bot de le créer.
+- **Entrant (déclencheurs) :** un autre service appelle une adresse Mexerica et réveille un Agent. Vous demandez à l’Agent de le créer.
 
 ## Webhooks sortants
 
-Utilisez-les pour poursuivre un processus hors de Mexerica sans vérifier sans cesse si le Bot a fini. Par exemple : enregistrer la réponse dans votre propre système, ou alerter la personne d’astreinte quand un travail échoue.
+Utilisez-les pour poursuivre un processus hors de Mexerica sans vérifier sans cesse si l’Agent a fini. Par exemple : enregistrer la réponse dans votre propre système, ou alerter la personne d’astreinte quand un travail échoue.
 
 <Info>
   Seuls les **administrateurs d’équipe** créent et modifient les webhooks. L’écran se trouve dans l’application Desktop.
@@ -46,10 +46,11 @@ Utilisez-les pour poursuivre un processus hors de Mexerica sans vérifier sans c
 ### Portée
 
 - **Par session (par défaut) :** couvre seulement les nouvelles conversations démarrées via l’API Mexerica avec `nuphos_ask` et le `webhook_id` de ce webhook. Les travaux ouverts par cette conversation sont aussi couverts. Voir [API et MCP](/en/developers/api-and-mcp).
-- **Toute l’équipe :** couvre toutes les conversations partagées avec l’équipe. Les conversations privées et les conversations avec des Bots sont exclues.
+- **Toute l’équipe :** couvre toutes les conversations partagées avec l’équipe. Les conversations privées et les conversations avec des Agents sont exclues.
 
 ### Événements
 
+- `session.started` — Sélectionnez **Conversation démarrée** pour recevoir un événement quand l’API crée une conversation avec ce webhook.
 - **Réponse terminée** (`session.turn.completed`) : la conversation a fini de répondre.
 - **Échec de la réponse** (`session.turn.failed`) : la réponse s’est terminée par une erreur.
 - **Réponse requise** (`session.input_required`) : la conversation attend une réponse, une approbation ou une connexion à un compte.
@@ -139,24 +140,24 @@ Limites : 20 webhooks par équipe et 10 en-têtes chacun.
 
 ## Webhooks entrants
 
-Utilisez-les pour qu’un Bot réagisse à un événement extérieur : une pull request ouverte, un paiement, une alerte de surveillance ou la fin d’un processus.
+Utilisez-les pour qu’un Agent réagisse à un événement extérieur : une pull request ouverte, un paiement, une alerte de surveillance ou la fin d’un processus.
 
 ### En créer un
 
-1. Ouvrez la conversation avec votre Bot et demandez. Par exemple : « Crée un webhook pour GitHub. Quand une pull request est ouverte, relis-la et dis-moi les risques. »
-2. Le Bot vous donne l’adresse (`https://…/webhooks/…`), le secret et l’en-tête à utiliser. Le secret n’est donné qu’à ce moment-là. Conservez-le en lieu sûr.
+1. Ouvrez la conversation avec votre Agent et demandez. Par exemple : « Crée un webhook pour GitHub. Quand une pull request est ouverte, relis-la et dis-moi les risques. »
+2. L’Agent vous donne l’adresse (`https://…/webhooks/…`), le secret et l’en-tête à utiliser. Le secret n’est donné qu’à ce moment-là. Conservez-le en lieu sûr.
 3. Dans l’autre service, saisissez l’adresse et le secret.
-4. Demandez au Bot de le tester, ou utilisez **Exécuter maintenant**. Si l’automatisation est désactivée, vérifiez-la et activez-la. Voir [Automatisations](/fr/bots/automations).
+4. Demandez à l’Agent de le tester, ou utilisez **Exécuter maintenant**. Si l’automatisation est désactivée, vérifiez-la et activez-la. Voir [Automatisations](/fr/bots/automations).
 
 Seul le propriétaire de la conversation peut modifier, tester ou supprimer le webhook et renouveler son secret. Le formulaire **Nouvelle automatisation** ne crée que des automatisations planifiées.
 
 <Warning>
-  Traitez une adresse contenant `?secret=` comme un mot de passe. Si le secret fuite, demandez au Bot de le renouveler. L’ancien cesse aussitôt de fonctionner.
+  Traitez une adresse contenant `?secret=` comme un mot de passe. Si le secret fuite, demandez à l’Agent de le renouveler. L’ancien cesse aussitôt de fonctionner.
 </Warning>
 
 ### Comment l’autre service s’identifie
 
-Le mode **Automatique** reconnaît les formats ci-dessous. Vous pouvez demander au Bot de n’en accepter qu’un ; une fois que c’est fait, il ne peut pas revenir au mode automatique.
+Le mode **Automatique** reconnaît les formats ci-dessous. Vous pouvez demander à l’Agent de n’en accepter qu’un ; une fois que c’est fait, il ne peut pas revenir au mode automatique.
 
 - **Secret simple :** en-tête `X-Webhook-Secret`. Si le service ne gère pas les en-têtes, utilisez `?secret=` dans l’adresse.
 - **Bearer :** `Authorization: Bearer` avec le secret.
@@ -171,14 +172,14 @@ Le mode **Automatique** reconnaît les formats ci-dessous. Vous pouvez demander 
 
 Stripe, Linear, Sentry, Standard Webhooks et le HMAC générique peuvent utiliser le secret créé par le service lui-même.
 
-### Filtrer ce qui réveille le Bot
+### Filtrer ce qui réveille l’Agent
 
-Demandez au Bot de filtrer. Par exemple : « seulement quand `action` vaut `opened` ou `ready_for_review` ». Ce qui ne passe pas le filtre ne réveille pas le Bot et n’utilise pas d’IA.
+Demandez à l’Agent de filtrer. Par exemple : « seulement quand `action` vaut `opened` ou `ready_for_review` ». Ce qui ne passe pas le filtre ne réveille pas l’Agent et n’utilise pas d’IA.
 
 - Jusqu’à 10 règles, qui doivent toutes être respectées.
 - Chaque règle regarde un champ JSON et accepte ou refuse jusqu’à 50 valeurs exactes.
 
-Vous pouvez aussi demander un **intervalle minimum**. Ce qui arrive pendant ce délai est retenu, jusqu’à 20 livraisons, et le Bot les reçoit ensemble.
+Vous pouvez aussi demander un **intervalle minimum**. Ce qui arrive pendant ce délai est retenu, jusqu’à 20 livraisons, et l’Agent les reçoit ensemble.
 
 ### Ce que répond Mexerica
 
@@ -202,4 +203,4 @@ L’automatisation, dans la conversation, affiche le résultat du dernier webhoo
 - **Rien n’arrive à mon système :** regardez la dernière livraison sur la carte, puis vérifiez que le webhook est activé et que sa portée couvre cette conversation. Les conversations privées ne font jamais partie de **Toute l’équipe**.
 - **La signature ne correspond jamais :** utilisez le corps brut et le dernier secret. Changer l’URL en crée un nouveau.
 - **Le service reçoit 401 :** vérifiez le secret, l’en-tête et l’horloge du serveur émetteur.
-- **Le service reçoit 200 mais le Bot ne se réveille pas :** regardez si la réponse indique `filtered`, `duplicate` ou `trigger_disabled`.
+- **Le service reçoit 200 mais l’Agent ne se réveille pas :** regardez si la réponse indique `filtered`, `duplicate` ou `trigger_disabled`.

@@ -4,32 +4,34 @@ sidebarTitle: "Security & permissions"
 description: "Authentication, 2FA and Passkeys, team roles, approvals, Vault, Incognito E2E, sealed notes, and privacy."
 ---
 
-Mexerica layers security clearly so you keep direct control over credentials, connections, and external Bot actions.
+Mexerica layers security clearly so you keep direct control over credentials, connections, and external Agent actions.
 
 ## Authentication, 2FA and Passkeys
 
 - **Email OTP:** 6-digit code valid for **10 minutes** (60 s resend cooldown, max 5 attempts, 10/day per email, 30/hour per IP). Works for both sign-up and sign-in.
 - **Google, Apple and OIDC:** new Google sign-ups are permitted for `@gmail.com` / `@googlemail.com`; other domains sign in with email OTP first and can link Google under **Settings → Privacy and security → Security**.
+- If you started connecting a sign-in method in the app, confirm the code you received by email and return to the same app. Check in Settings that the method is connected.
+- If you’re signing in to the app with another method, return to the app after confirming the email code. If you use two-step verification, finish it in the app.
 - **Two-factor authentication (2FA TOTP):** standard 6-digit 30 s authenticator app + **10 single-use recovery codes**. See [how to turn it on](/en/account#turn-on-two-step-verification).
 - **Passkeys:** up to **10 passkeys** per account, only in the official **Desktop** app. They are not available on iPhone or Android yet. **Requires 2FA (TOTP) enabled first** — passkeys act as an additional second factor, not standalone passwordless login.
 - **Sessions & signed-in devices:** tokens expire after **14 days idle** or **30 days absolute**. Revoke individual devices or sign out all other devices under **Settings → Privacy and security → Signed-in devices**.
 
 ## Roles, approvals and safe triggers
 
-- **Team roles:** **Administrator** (members, connectors, webhooks, custom MCPs, engines), **Editor** (Bots, jobs, projects, skills, memories, triggers), and **Viewer** (chats with Bots and runs read-only queries). See [what each role can do](/en/areas/team#what-each-role-can-do).
-- **Per-Bot connector access:** every new Bot starts with **no external connections**; grant each connector as **Nothing**, **Custom**, or **Everything**.
-- **Approve automatically or ask first:** you choose whether Bots act on their own or wait for your OK. Dangerous commands, such as wiping a disk or deleting a database, always ask. Jobs delegated by Berga never inherit Full Access. See [Action approval](/en/security/action-approval).
-- **Bot-created triggers:** always start **OFF (draft)** — a Bot can never enable a trigger by itself.
+- **Team roles:** **Administrator** (members, connectors, webhooks, custom MCPs, engines), **Editor** (Agents, jobs, projects, skills, memories, triggers), and **Viewer** (chats with Agents and runs read-only queries). See [what each role can do](/en/areas/team#what-each-role-can-do).
+- **Per-Agent connector access:** every new Agent starts with **no external connections**; grant each connector as **Nothing**, **Custom**, or **Everything**.
+- **Approve automatically or ask first:** you choose whether Agents act on their own or wait for your OK. Dangerous commands, such as wiping a disk or deleting a database, always ask. Jobs delegated by Berga never inherit Full Access. See [Action approval](/en/security/action-approval).
+- **Agent-created triggers:** always start **OFF (draft)** — an Agent can never enable a trigger by itself.
 
 ## End-to-end encryption: Vault, Incognito and Sealed notes
 
-- **Vault:** stores secrets and keys end-to-end encrypted solely for your confirmed devices (the server never reads the values; tool outputs show `[vault:NAME]`). An item can never be granted solely to Bots or Boxes — at least one confirmed personal device must remain a reader. See [Vault](/en/areas/vault).
-- **Incognito:** text-only side chat end-to-end encrypted between your device and the Bot's computer — zero tools, outside history, never enters Memory. See [Incognito](/en/bots/incognito).
+- **Vault:** stores secrets and keys end-to-end encrypted solely for your confirmed devices (the server never reads the values; tool outputs show `[vault:NAME]`). An item can never be granted solely to Agents or Boxes — at least one confirmed personal device must remain a reader. See [Vault](/en/areas/vault).
+- **Incognito:** text-only side chat end-to-end encrypted between your device and the Agent's computer — zero tools, outside history, never enters Memory. See [Incognito](/en/bots/incognito).
 - **Project Private Notes (“Only me”):** end-to-end encrypted via Vault (unlike Personal **Notes**, which are server-stored without end-to-end encryption).
 
 <Accordion title="Technical cryptography details">
   - **Vault:** per-device **X25519** keys (private key stored in the OS keychain), **HPKE (RFC 9180)** key wrapping, and **AES-256-GCM** payloads (max **64 KiB** per item; item names are not encrypted).
-  - **Incognito:** per-conversation 32-byte symmetric key wrapped with **HPKE** for your device and the Bot's computer.
+  - **Incognito:** per-conversation 32-byte symmetric key wrapped with **HPKE** for your device and the Agent's computer.
   - **Project Private Notes (“Only me”):** encrypted with **`A256GCM`** via Vault keys.
 </Accordion>
 
@@ -37,24 +39,24 @@ Mexerica layers security clearly so you keep direct control over credentials, co
 
 Each computer has three standing access switches. They are on by default on your own computer and off on a team computer:
 
-- **See the screen:** the bot can look at what is on the screen and read windows. Screenshots can carry what is on screen back to the chat.
-- **Open and use apps:** the bot can click and type in apps on this computer. It can act in your name in whatever is open.
-- **Use the terminal:** the bot can run commands in a terminal on this computer. A command can read, change, or delete files.
+- **See the screen:** the Agent can look at what is on the screen and read windows. Screenshots can carry what is on screen back to the chat.
+- **Open and use apps:** the Agent can click and type in apps on this computer. It can act in your name in whatever is open.
+- **Use the terminal:** the Agent can run commands in a terminal on this computer. A command can read, change, or delete files.
 
-What is on, the bot does by itself, even while you are away. Anything off shows an approval card in the conversation, and nothing runs without your answer. A yes applies only to that conversation: a shared conversation does not inherit someone else's access. The Mac checks the switch again on every action.
+What is on, the Agent does by itself, even while you are away. Anything off shows an approval card in the conversation, and nothing runs without your answer. A yes applies only to that conversation: a shared conversation does not inherit someone else's access. The Mac checks the switch again on every action.
 
 Only the people who manage the computer (the owner and named managers) can change these switches:
 
-- **Desktop:** in **Computers**, open the computer's **⋯** menu and choose **Settings…**. The switches are under **What the bot may do on this computer without asking**.
+- **Desktop:** in **Computers**, open the computer's **⋯** menu and choose **Settings…**. The switches are under **What the Agent may do on this computer without asking**.
 - **iOS and Android:** in your profile, open **Computer access**.
 
-On the computer itself, the Desktop window also shows the **How free your bots are here** card, only to people who can manage access. It does not appear for a Box:
+On the computer itself, the Desktop window also shows the **How free your Agents are here** card, only to people who can manage access. It does not appear for a Box:
 
-- **Keep bots out of browsers:** bots do not read or type in web browsers on this computer. Password and card fields stay off limits either way. Off by default on your own computer.
-- **Ask before each app:** your own bots ask in the chat before they use each app. Guests, other people's bots, and automatic tasks always ask. Off by default on your own computer.
-- **Resume from your phone:** after a pause, you can resume the bots on this computer from your phone too. On by default on your own computer.
+- **Keep Agents out of browsers:** Agents do not read or type in web browsers on this computer. Password and card fields stay off limits either way. Off by default on your own computer.
+- **Ask before each app:** your own Agents ask in the chat before they use each app. Guests, other people's Agents, and automatic tasks always ask. Off by default on your own computer.
+- **Resume from your phone:** after a pause, you can resume the Agents on this computer from your phone too. On by default on your own computer.
 
-While you hold the screen from your phone, the bot pauses. Stopping a turn cuts its access to the computer at once, and turning a switch off closes what is open.
+While you hold the screen from your phone, the Agent pauses. Stopping a turn cuts its access to the computer at once, and turning a switch off closes what is open.
 
 ## Privacy, telemetry and deletion
 
@@ -74,6 +76,10 @@ Before a crash report, error report, diagnostic event or support report leaves D
 - security headers such as `Authorization`, `Cookie` and `Set-Cookie`;
 - well-known key and token formats.
 
+Mexerica also masks recognized keys in titles, quotes and messages when saving or importing conversations. The filter can miss unfamiliar formats. Review the content before sharing.
+
+Desktop hides recognized keys and email addresses in system notifications. Other details may remain visible. If skill storage is slow, Mexerica waits up to three seconds for an update and checks saved copies before use. If a skill is missing, try again later.
+
 Page-view diagnostics never carry the title of a conversation, document or sheet.
 
 This is always on and needs no setting. It does not depend on **“Send crash reports and usage data”**, which is in **Settings → Privacy** and is off by default. On the support report send card, the app says: **“This is exactly what will be sent. Your name in folders, passwords in links and keys were already removed.”** On older servers, the card keeps the older cleaning and shows no such line.
@@ -90,7 +96,7 @@ You can request deletion in the app: open **Areas → Settings → Delete accoun
 
 ### AI run records
 
-We keep the technical record of each Bot run (steps, tools used and results) for 30 days for support and troubleshooting, then delete it. It is also deleted when the team or the account is deleted.
+We keep the technical record of each Agent run (steps, tools used and results) for 30 days for support and troubleshooting, then delete it. It is also deleted when the team or the account is deleted.
 
 ## License and reporting vulnerabilities
 
