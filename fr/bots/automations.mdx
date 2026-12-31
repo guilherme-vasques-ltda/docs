@@ -17,7 +17,7 @@ Les **Automatisations** (**Déclencheurs**) permettent à un Bot d’exécuter d
 ## Filtres, rythme et sécurité
 
 - **Les déclencheurs créés par un Bot démarrent DÉSACTIVÉS (brouillon) :** un Bot peut préparer un déclencheur, mais **ne peut jamais l’activer lui-même** ; une personne doit toujours le vérifier et l’activer.
-- **Pause automatique après des échecs répétés :** après **5 échecs d’affilée**, le serveur met le déclencheur en pause pour arrêter les boucles d’erreurs.
+- **Pause automatique après des échecs répétés :** après **5 échecs d’affilée**, le serveur met le déclencheur en pause pour arrêter les boucles d’erreurs. Si vous arrêtez vous-même une exécution, elle ne compte pas comme un échec.
 - **Serveur éteint à l'heure prévue :** l'automatisation s'exécute une fois, dès le retour du serveur, puis reprend son horaire normal. Un rapport prévu à 8 h peut par exemple arriver à 15 h. Si elle a manqué plusieurs horaires, ou si le suivant arrive avant le début de l'exécution en retard, seule la plus récente a lieu. Si l'exécution en retard est déjà en cours, la suivante a lieu après elle.
 - **Contrôle du rythme :** quand beaucoup d’événements arrivent d’un coup, Mexerica regroupe jusqu’à **20 livraisons** pendant l’intervalle minimum configuré et retient temporairement le surplus.
 - **Filtres, expiration et doublons :** dans la configuration du déclencheur, vous pouvez filtrer les événements par expéditeur ou contenu, ignorer les livraisons en double, fixer une date d’expiration et choisir les identifiants que le Bot peut utiliser quand il s’exécute.
@@ -38,7 +38,17 @@ Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisa
   Le Bot choisit l’identifiant de chaque élément : un identifiant qui change d’une exécution à l’autre peut donc répéter un élément. L’option n’est pas disponible pour les automatisations qui publient seulement dans un canal.
 </Note>
 
+### Un devis par commande
+
+Sur ordinateur, modifiez l’automatisation et activez **Exiger un devis par commande** sous **Un travail par élément**. Seul le propriétaire peut activer cette option, désactivée par défaut, si la destination est le Bot du projet ou un de ses travaux et que le projet permet d’enregistrer des livrables internes.
+
+La liste distingue l’état du travail et celui du devis. **Livré** indique que cette tentative a enregistré un devis interne pour la commande. Sélectionnez **Ouvrir le devis** pour lire la révision associée. Si vous voyez **Devis manquant** ou **Non confirmé**, sélectionnez **Vérifier le travail** si l’action est disponible. Le compte rendu du Bot à lui seul ne confirme pas la livraison.
+
+Chaque tentative peut créer un devis. Vous choisissez d’approuver, d’exporter ou d’envoyer le document. Pour refaire le travail, sélectionnez **Traiter à nouveau**.
+
 ## 7 prochains jours
+
+Sur Desktop, demandez deux fois quelles automatisations sont à venir dans la conversation privée avec votre Bot, puis essayez une fois et confirmez la lecture du calendrier. L’aperçu utilise le calendrier de Power et indique la prochaine exécution de chaque automatisation dans les sept jours. Pour répéter le résumé, choisissez une heure, vérifiez le fuseau horaire et enregistrez.
 
 **Où ça marche :** Desktop.
 
@@ -76,6 +86,10 @@ Une automatisation peut démarrer quand vous arrivez à un lieu ou le quittez, m
 
 ## Calendrier des automatisations
 
+Dans la vue **Mois** sur ordinateur, si une automatisation doit encore s’exécuter au moins quatre fois dans la journée, ses horaires occupent une seule ligne. Cliquez dessus pour voir chaque horaire. Les échecs et les autres rendez-vous restent séparés.
+
+Dans l’application de bureau, sélectionnez **Automatisations** en bas de la barre latérale de l’équipe. Le calendrier s’ouvre dans la zone principale sans modifier la barre latérale. La barre latérale de l’équipe reste accessible même repliée. **Automatisations** reste sélectionné.
+
 L’icône d’agenda dans la barre latérale ouvre le **Calendrier des automatisations**, avec les vues **Mois**, **Semaine** et **jour**. Il réunit :
 
 - les exécutions passées et à venir des automatisations ;
@@ -86,6 +100,8 @@ L’icône d’agenda dans la barre latérale ouvre le **Calendrier des automati
 - les posts programmés dans vos comptes Otto connectés, en lecture seule.
 
 Dans **Filtres**, sur le côté, choisissez ce qui apparaît. En haut se trouvent les onglets **Boucles** et **Vérifications uniques**, quand le serveur les propose. Voir [Loops](/fr/bots/loops) et [Vérifications uniques](/fr/bots/one-time-checks).
+
+Sur Desktop, le calendrier s’ouvre en **Semaine**. Le bouton de filtre ouvre le panneau latéral avec le mini-calendrier et toutes les sources, et l’application se souvient si vous l’avez laissé ouvert. Panneau fermé, les fenêtres larges montrent jusqu’à quatre raccourcis pour masquer ou afficher une source.
 
 **Dans Google Agenda, c’est vous qui décidez :** un Bot ne touche à votre agenda que si vous le demandez dans une conversation directe. Inviter des personnes et supprimer des événements avec invités ne peut être fait que par vous, dans l’application. Certains serveurs demandent une autorisation Google distincte pour que les Bots lisent l’agenda. Dans ce mode, ils ne peuvent ni créer, ni modifier, ni supprimer d’événements.
 
@@ -112,6 +128,10 @@ Dans **Filtres**, sur le côté, choisissez ce qui apparaît. En haut se trouven
 
 ## Modifier une automatisation
 
+Sur ordinateur, ouvrez une de vos automatisations récurrentes et choisissez **Dupliquer** si possible. Sélectionnez une conversation privée, vérifiez le texte, l’heure et le fuseau horaire, puis enregistrez la copie désactivée. Vérifiez les comptes avant de l’activer. Les approbations et l’historique restent avec l’original. Certaines règles empêchent la copie.
+
+La lecture privée est désactivée par défaut pendant le pilote. Sur ordinateur, modifiez une automatisation planifiée. Choisissez séparément la catégorie de Notes, la liste de Mes tâches ou les champs de Personnes. Vérifiez ce que recevra l’IA de l’Agent avant d’autoriser la lecture. Elle peut consommer des crédits. Vous seul voyez le résultat dans l’historique de l’automatisation. Dans ce mode, elle ne peut ni envoyer de message ni modifier vos données. Retirez l’accès à tout moment. Si vous changez les consignes ou la destination, revérifiez les autorisations. L’accès aux notes inclut le texte intégral des notes sélectionnées. Retirer la dernière autorisation met la routine en attente. Confirmez séparément le retour au mode normal.
+
 **Où ça marche :** Desktop. Seul le propriétaire de l’automatisation peut la modifier.
 
 1. Ouvrez l’automatisation dans le panneau latéral de la conversation, dans **Modifier le Bot → Automatisations** ou dans les détails du calendrier.
@@ -122,6 +142,10 @@ Dans **Filtres**, sur le côté, choisissez ce qui apparaît. En haut se trouven
 Enregistrer n’active ni ne désactive l’automatisation, et ses exécutions passées restent là.
 
 La **Durée maximale par exécution** est facultative, de **30 secondes à 30 minutes**. Le chronomètre démarre quand le Bot accepte l’exécution, pas pendant qu’elle attend dans la file. À l’expiration, le Bot s’arrête et l’exécution compte comme un échec. Ce qu’il a déjà fait n’est pas annulé.
+
+Sur ordinateur, insérez un champ et affichez l’exemple pour vérifier la consigne sans enregistrer ni lancer l’automatisation. Pour Gmail, comparez un nouveau message à un groupe. Chaque message a son propre code. Les données manquantes sont soulignées.
+
+Sur ordinateur, vérifiez la prochaine exécution après avoir modifié l’horaire, le fuseau horaire ou l’expiration. Si elle tombe à l’expiration ou plus tard, l’application affiche les deux heures dans votre fuseau. Choisissez **Modifier l’horaire** ou **Modifier l’expiration** pour accéder au champ correspondant.
 
 ## Créer une automatisation par webhook ou événement de compte
 
@@ -135,6 +159,8 @@ La **Durée maximale par exécution** est facultative, de **30 secondes à 30 mi
 Pour un événement Gmail ou Google Agenda, connectez d’abord votre compte Google personnel dans les [Mexerica Plugins](/fr/integrations/mexerica-plugins).
 
 ## Vérifier avant de réveiller
+
+Dans le pilote Contacts, choisissez une tâche privée et entrez le libellé exact de la date. Sélectionnez une personne ou tout le monde. Autorisez et testez. Seuls le jour et le mois sont comparés dans le fuseau horaire de la routine. Le Bot reçoit un signal sans coordonnées. Renouvelez votre accord si vous changez la consigne ou l’horaire.
 
 **Où ça marche :** vous le configurez sur Desktop, pour les automatisations planifiées. C’est disponible par défaut, mais l’administrateur du serveur peut le désactiver.
 
@@ -164,6 +190,10 @@ L’automatisation regarde d’abord vos propres données et ne réveille le Bot
 - **Webhooks et événements de compte :** ils utilisent un événement de test, le Bot peut donc ne rien trouver à faire.
 - **Si le Bot est occupé :** l’exécution attend qu’il ait fini.
 - **Qui peut l’utiliser :** seulement le propriétaire de l’automatisation. Un Bot n’utilise jamais ce bouton.
+
+Si la routine ne démarre pas, consultez le calendrier après 15 minutes pour retrouver l’horaire manqué. Modifier le nom ou les instructions conserve l’alerte. Le décompte reprend à zéro si vous changez l’horaire ou le fuseau horaire, ou si vous réactivez la routine.
+
+Si une automatisation ne démarre pas car un outil est indisponible sur un ordinateur connecté, la première alerte indique l’heure et la raison. Vérifiez l’outil avant de relancer l’automatisation.
 
 ## Avertir seulement quand il y a du nouveau
 
@@ -237,3 +267,12 @@ Après l’exécution, une Box gratuite se met en pause au bout de 30 minutes sa
 - [Workflows](/fr/bots/workflows) : des étapes avec l’approbation d’une personne, et comment réparer une automatisation arrêtée.
 - [Loops](/fr/bots/loops) : le Bot revient vérifier quelque chose tout seul.
 - [Vérifications uniques](/fr/bots/one-time-checks) : consulter une adresse web une fois, sans IA.
+
+
+Sur Desktop, modifiez votre automatisation planifiée et choisissez le solde à réserver et le délai maximal pour une lecture flexible. L’option est désactivée au départ. Pendant l’attente, l’éditeur affiche l’heure prévue de renouvellement. Pour annuler, désactivez l’option et enregistrez. Modifier ou désactiver le programme annule aussi l’attente. Exécuter maintenant conserve son fonctionnement habituel. Le pilote exige une lecture récente du même compte. Si le renouvellement est inconnu ou dépasse le délai, le programme habituel s’applique. L’accès, le compte et les réglages sont vérifiés avant la reprise.
+
+
+Dans le pilote facultatif sur Desktop, la proposition d’agenda hebdomadaire apparaît après des demandes identiques auxquelles il a été répondu à des jours locaux différents dans une semaine. La fermer masque cette proposition pour le même Agent, compte et équipe sur cet appareil pendant 14 jours. Vous pouvez toujours créer vous-même une automatisation.
+
+
+Le pilote concerne les Agents locaux qui demandent avant d’agir et n’ont aucune autorisation d’action automatique. Le renouvellement doit précéder l’échéance et la prochaine exécution. Pendant l’attente, le serveur vérifie à nouveau jusqu’à l’échéance si la lecture est indisponible ou le solde encore faible. Un changement de compte ou de réglages annule l’attente. L’éditeur affiche l’échec ou l’annulation près de l’heure initiale.

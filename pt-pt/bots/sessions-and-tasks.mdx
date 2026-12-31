@@ -18,6 +18,8 @@ No dia a dia, trabalha em três separadores principais na barra lateral: **Bots*
 
 ## Trabalhos, Fork, Planos e Partilha
 
+Com 50 de 54 etapas concluídas, **Progresso** mostra 50 de 54 e as quatro etapas em falta. Se parte da lista estiver indisponível, verá **Lista parcial**.
+
 - **Trabalhos avulsos e delegados:** crie um através de **Novo trabalho** ou deixe o Berga / outro Bot abrir um trabalho auxiliar em segundo plano que reporta quando termina.
 - **Fork (`/fork`):** escolha **Fazer fork do trabalho** (ou **Fazer fork do bot**) no menu da conversa, ou escreva `/fork`, para tentar outro caminho sem alterar o original. Para trabalhar no código em separado, use uma [cópia isolada](/pt-pt/areas/isolated-copies).
 - **Plano de trabalho:** um plano passo a passo com um **Resultado esperado** e até 20 passos. Pode **Aprovar**, **Aprovar passo**, **Pedir alterações**, **Pausar**, **Retomar** ou **Cancelar plano**, e cada passo pode levar provas. Quem pode ler o trabalho vê o plano; aprovar não aciona um Bot sozinho.
@@ -89,6 +91,7 @@ Quando confirma um plano que um Bot envia para um serviço de programação liga
 Um Bot pode iniciar a conversa quando tem algo a dizer sobre o próprio trabalho. Vem desativado em todos os Bots. Abra as definições do Bot (no telemóvel, os detalhes do Bot) e, em **Iniciar conversas**, ative **Deixar este Bot escrever primeiro**.
 
 - **Quando escreve:** uma pergunta está à sua espera há 2 horas, um trabalho terminou há 1 hora e ainda não voltou a ele, ou um prazo termina nas próximas 24 horas. Fora disso, fica em silêncio.
+- O Bot dá prioridade ao prazo mais próximo se terminar antes da próxima verificação. Antes de escrever, confirma se o assunto continua pendente. Mudar de assunto na conversa não oculta um resultado que ainda falta entregar.
 - **Só fala:** nunca age por iniciativa própria. Escreve apenas na sua conversa privada com ele, nunca num grupo.
 - **Limites:** até **4** mensagens por dia de cada Bot e **6** por dia no total de todos. Cada Bot consulta a IA até 4 vezes por dia para decidir se escreve, e isso conta na sua utilização de IA.
 - **Quando fica em silêncio:** em **Horário de silêncio** (das 22h às 8h, até mudar), no modo de foco e em **Não incomodar**.
@@ -96,6 +99,8 @@ Um Bot pode iniciar a conversa quando tem algo a dizer sobre o próprio trabalho
 - **Só no Desktop:** mudar o horário de silêncio, clicar em **Testar** para ver o que diria agora sem enviar nada, ler **Últimas decisões** e abrir **Porque recebi isto?** por baixo de uma mensagem que ele iniciou.
 
 ## Contadores na barra lateral
+
+No computador, quando um Agente afixado pede a sua ajuda com a barra lateral aberta, o fundo muda de cor por instantes. O Agente mantém a posição. Os pedidos anteriores ficam na Caixa de entrada.
 
 Em **Bots**, nos grupos de conversa e na lista recolhida de trabalhos auxiliares de um Bot no Desktop, contadores compactos mostram o que precisa de si: um número laranja para conversas ou trabalhos auxiliares à sua espera (o mesmo laranja do ponto de espera da linha; de `1` a `9`, depois `9+`) e um ícone vermelho de alerta com o número ao lado para as que falharam (de `1` a `9`, depois `9+`). Passar o rato sobre um contador mostra o número completo por extenso, e os leitores de ecrã ouvem o mesmo.
 
@@ -133,11 +138,11 @@ O servidor da sua equipa tem de estar atualizado. O iPhone, o Android e a CLI ai
 
 ## Utilização detalhada da conversa (Desktop)
 
-No Desktop, depois de uma resposta, o pequeno anel à direita da caixa de mensagem mostra quanto do espaço da conversa já foi utilizado. Clique nele (ou foque e prima Enter; o toque também funciona) para abrir o detalhe; Esc fecha.
+No Desktop, a percentagem abaixo da caixa de mensagem mostra quanto do espaço da conversa já foi usado. Clique nela para abrir o detalhe. **Indisponível** quer dizer que não há uma leitura confirmada para esse modelo.
 
 O detalhe mostra a parte usada, quanto falta, **Total utilizado** e, só quando o fornecedor de IA informa: **Lido pela primeira vez** (texto novo que a IA leu na última resposta), **Relido da conversa** (texto anterior que ela leu de novo com custo menor), **Guardado para a próxima resposta** (texto mantido para ser reaproveitado na próxima resposta) e **Escrito na última resposta** (o que a IA escreveu). Quando o fornecedor informa só alguns destes dados, uma nota curta avisa que não informa os outros; um fornecedor ou um servidor mais antigo que não informa nenhum mostra só o total.
 
-Por enquanto, só no Desktop: iOS, Android e CLI não mostram o anel.
+Por enquanto, este detalhe existe só no Desktop.
 
 ## A lista de passos do Bot (Área de trabalho)
 
@@ -215,6 +220,8 @@ A pesquisa (**⌘K** / **Ctrl+K**) também encontra palavras dentro das mensagen
 2. As mensagens encontradas aparecem num grupo próprio, **Mensagens**. Para ver só essas, escolha o filtro **Mensagens**.
 3. Cada resultado mostra a conversa, um excerto curto com as suas palavras destacadas, quem enviou e quando. Clique (ou prima Enter) para abrir a conversa diretamente nessa mensagem.
 
+Na Área de trabalho, quando abre uma mensagem muito antiga de um trabalho, vai diretamente para esse excerto da conversa. O excerto aparece em separado, acima das mensagens recentes. Para voltar à conversa atual, clique em **Ir para o mais recente**.
+
 - **Anexos:** a pesquisa também procura no nome dos ficheiros anexados, e o resultado mostra que ficheiro correspondeu. Para procurar também dentro de PDFs e ficheiros `.zip`, ligue **Procurar também dentro dos ficheiros**, que aparece por baixo dos filtros quando o servidor o oferece. A opção começa desligada e só abrange ficheiros enviados depois de o servidor começar a lê-los.
 - **Onde a pesquisa procura:** só nas conversas e canais que pode abrir neste momento. Se perder o acesso, as mensagens deixam de aparecer. Mensagens apagadas ou retiradas também saem. As conversas arquivadas e a conversa com o Berga ficam de fora.
 - **Limites:** até 200 caracteres por pesquisa. Os resultados vêm de 20 em 20; clique em **Carregar mais** para ver os seguintes.
@@ -227,7 +234,7 @@ O iPhone e o Android também têm pesquisa, e na Área de trabalho ela encontra 
 
 A **Caixa de entrada** guarda apenas itens à espera de si (**Precisa da sua resposta**, **À sua espera**, **Precisa de atenção** e **Menções**):
 
-- **Cartões de decisão e aprovação de ferramentas:** **Aprovar uma vez**, **Recusar**, **Escolher** ou **Dispensar**.
+- **Cartões de decisão e aprovação de ferramentas:** **Aprovar uma vez**, **Recusar**, **Escolher** ou **Dispensar**. No Desktop, depois de a sua decisão ser aceite, o pedido não volta a abrir quando a ligação é restabelecida. Analise cada novo pedido em separado.
 - **Não percebi (Desktop, iPhone e Android):** o Bot explica a mesma pergunta em palavras simples, com o que acontece em cada opção e um exemplo. A explicação aparece no cartão, em **Por outras palavras**. Pedir isto nunca conta como resposta: a pergunta continua aberta, com as mesmas opções. Pode fazê-lo até 3 vezes por pergunta e não aparece em cartões de segredos. Quando o Bot pede permissão para uma ação, esse cartão também tem o botão: a IA do Mexerica ou o seu Claude ligado explica a ação em palavras simples, até 3 vezes por cartão. Pedir isto nunca aprova nem recusa a ação.
 - **Guardar segredo no Vault:** quando um Bot pede uma credencial, o cartão encripta e guarda diretamente no [Vault](/pt-pt/areas/vault) no seu dispositivo — o valor **nunca aparece no chat nem para a IA**.
 - **Menções e pedidos de acesso ao computador.**
@@ -240,3 +247,8 @@ Num **Desktop** mais recente do que o 0.179.0:
 - **Todos / Não lidas:** por baixo de **Ativo / Adiado / Concluído**, veja só as conversas ativas com algo novo. A conversa aberta fica na lista até sair dela.
 - **Espreitar um Bot fixado:** passe o rato por cima para ver a última mensagem e o estado, sem o abrir nem o marcar como lido. **Esc** fecha.
 - **Uma resposta que não pôde ser enviada:** a pergunta volta com o motivo e com o que tinha escolhido ou escrito. Clique em **Enviar** outra vez. Volta vazia se o Bot mudou a pergunta, se recarregou a app, e nas aprovações e segredos.
+
+
+No Desktop, abra Os meus pedidos ao lado da conversa para encontrar e copiar pedidos anteriores. A lista mostra as mensagens carregadas. Carregue mensagens anteriores para as incluir. Ao sair de uma pergunta comum, o texto e as escolhas podem ser recuperados enquanto a mesma janela estiver aberta. Palavras-passe e aprovações ficam de fora. Numa conversa de trabalho, selecione um trecho guardado para esclarecer uma dúvida em privado. A resposta isolada pode consumir saldo. Feche-a ou junte-a ao rascunho antes de enviar.
+
+A recuperação aplica-se à mesma conta, conversa e versão da pergunta. Use **Descartar rascunho** para apagar o texto e as escolhas recuperados.

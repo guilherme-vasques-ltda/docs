@@ -10,6 +10,8 @@ Mexerica superpose clairement les protections pour que vous gardiez le contrôle
 
 - **Code OTP par e-mail :** code à 6 chiffres valable **10 minutes** (60 s avant de pouvoir le renvoyer, 5 tentatives au maximum, 10 par jour par adresse, 30 par heure par IP). Fonctionne pour l’inscription et la connexion.
 - **Google, Apple et OIDC :** les nouvelles inscriptions Google sont autorisées pour `@gmail.com` / `@googlemail.com` ; les autres domaines se connectent d’abord par code OTP et peuvent lier Google dans **Paramètres → Confidentialité et sécurité → Sécurité**.
+- Si vous avez commencé à associer un mode de connexion dans l’application, confirmez le code reçu par e-mail et revenez à la même application. Vérifiez dans les paramètres que le mode de connexion est bien associé.
+- Si vous vous connectez dans l’application avec une autre méthode, revenez dans l’application après avoir confirmé le code reçu par e-mail. Si vous utilisez la validation en deux étapes, terminez-la dans l’application.
 - **Authentification à deux facteurs (2FA TOTP) :** application d’authentification standard à 6 chiffres renouvelés toutes les 30 s et **10 codes de récupération à usage unique**. Voir [comment l’activer](/fr/account#activer-la-validation-en-deux-étapes).
 - **Clés d’accès :** jusqu’à **10 clés d’accès** par compte, seulement dans l’application **Desktop** officielle. Elles ne sont pas encore disponibles sur iPhone ni Android. **La 2FA (TOTP) doit être activée d’abord** : les clés d’accès servent de second facteur supplémentaire, pas de connexion autonome sans mot de passe.
 - **Sessions et appareils connectés :** les jetons expirent après **14 jours d’inactivité** ou **30 jours au total**. Révoquez des appareils un à un ou déconnectez tous les autres dans **Paramètres → Confidentialité et sécurité → Appareils connectés**.
@@ -73,6 +75,10 @@ Avant qu’un rapport de plantage, un rapport d’erreur, un événement de diag
 - les paramètres de lien sensibles comme `token`, `key`, `secret`, `password`, `code`, `signature` et similaires ;
 - les en-têtes de sécurité comme `Authorization`, `Cookie` et `Set-Cookie` ;
 - les formats connus de clés et de jetons.
+
+Quand vous enregistrez ou importez des conversations, Mexerica masque aussi les clés reconnues dans les titres, les citations et les messages. Certains formats peuvent échapper au filtre. Vérifiez le contenu avant de le partager.
+
+Desktop masque les clés et les adresses e-mail reconnues dans les notifications système. D’autres détails peuvent rester visibles. Si le stockage des compétences est lent, Mexerica attend la mise à jour pendant trois secondes au maximum et vérifie les copies locales avant utilisation. Si une compétence manque, réessayez plus tard.
 
 Les diagnostics de consultation de pages ne contiennent jamais le titre d’une conversation, d’un document ou d’une feuille.
 

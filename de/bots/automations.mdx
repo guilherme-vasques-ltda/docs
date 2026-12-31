@@ -17,7 +17,7 @@ description: "Plane wiederkehrende Routinen, starte Bots über Webhooks oder Ere
 ## Filter, Taktung und Sicherheit
 
 - **Von Bots erstellte Auslöser starten AUS (Entwurf):** ein Bot darf einen Auslöser entwerfen, ihn aber **niemals selbst einschalten** — ein Mensch muss ihn immer prüfen und aktivieren.
-- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen.
+- **Automatische Pause bei wiederholten Fehlern:** nach **5 Fehlern in Folge** pausiert der Server den Auslöser automatisch, um Endlosschleifen zu stoppen. Wenn du eine Ausführung selbst stoppst, zählt sie nicht als Fehler.
 - **Server zur geplanten Zeit ausgeschaltet:** die Automatisierung läuft einmal, sobald der Server wieder da ist, und folgt danach wieder ihrem Zeitplan. Ein Bericht für 8:00 Uhr kann also zum Beispiel erst um 15:00 Uhr kommen. Hat sie mehrere Termine verpasst oder kommt der nächste, bevor der verspätete Lauf beginnt, läuft nur der neueste. Ist der verspätete Lauf schon im Gange, startet der nächste danach.
 - **Ratenbegrenzung:** treffen viele Ereignisse gleichzeitig ein, bündelt Mexerica Spitzen von bis zu **20 Zustellungen** innerhalb des konfigurierten Mindestabstands und hält Überschuss vorübergehend zurück.
 - **Filter, Ablauf und Deduplizierung:** in der Einrichtung kannst du Ereignisse nach Absender oder Inhalt filtern, doppelte Zustellungen überspringen, ein Ablaufdatum setzen und festlegen, welche Zugangsdaten der Bot nutzen darf.
@@ -38,7 +38,17 @@ Aktiviere in Mexerica Desktop **Ein Auftrag pro Element**, wenn eine Automatisie
   Der Bot wählt die Kennung jedes Elements. Ändert sie sich zwischen Läufen, kann ein Element doppelt bearbeitet werden. Die Option gibt es nicht für Automatisierungen, die nur in einem Kanal posten.
 </Note>
 
+### Ein Angebot pro Bestellung
+
+Bearbeite am Computer die Automatisierung und schalte unter **Ein Auftrag pro Element** die Option **Ein Angebot pro Bestellung verlangen** ein. Der Eigentümer kann die standardmäßig ausgeschaltete Option aktivieren, wenn das Ziel der Projekt-Bot oder einer seiner Aufträge ist und das Projekt interne Arbeitsergebnisse speichern kann.
+
+Die Liste zeigt den Status von Auftrag und Angebot getrennt. **Geliefert** bedeutet, dass dieser Versuch ein internes Angebot für genau diese Bestellung gespeichert hat. Wähle **Angebot öffnen**, um die verknüpfte Version zu lesen. Bei **Nicht geliefert** oder **Unbestätigt** wähle **Arbeit prüfen**, sofern verfügbar. Der Bericht des Bots allein bestätigt die Lieferung nicht.
+
+Pro Versuch kann ein Angebot entstehen. Du entscheidest, ob du das Dokument genehmigst, exportierst oder verschickst. Wähle **Erneut bearbeiten**, um den Auftrag zu wiederholen.
+
 ## Nächste 7 Tage
+
+Frage auf Desktop im privaten Chat mit deinem Bot zweimal nach deinen nächsten Automatisierungen. Probiere es einmal aus und bestätige das Lesen des Kalenders. Die Vorschau verwendet den Power-Kalender und zeigt den nächsten Lauf jeder Automatisierung innerhalb von sieben Tagen. Um die Zusammenfassung zu wiederholen, wähle eine Uhrzeit, prüfe die Zeitzone und speichere.
 
 **Wo es geht:** Desktop.
 
@@ -76,6 +86,10 @@ Eine Automatisierung kann starten, wenn du an einem Ort ankommst oder ihn verlä
 
 ## Automatisierungskalender
 
+In der **Monatsansicht** am Computer stehen vier oder mehr noch ausstehende Ausführungen derselben Automatisierung am selben Tag in einer Zeile. Klicke darauf, um alle Uhrzeiten zu sehen. Fehlgeschlagene Ausführungen und andere Termine bleiben getrennt.
+
+Wähle auf dem Desktop unten in der Seitenleiste **Automatisierungen**. Der Kalender öffnet sich im Hauptbereich, ohne die Seitenleiste zu verändern. Die Seitenleiste des Teams bleibt auch eingeklappt verfügbar. **Automatisierungen** bleibt ausgewählt.
+
 Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** in den Ansichten **Monat**, **Woche** und **Tag**. Er bündelt:
 
 - vergangene und kommende Automatisierungsläufe;
@@ -86,6 +100,8 @@ Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** 
 - geplante Beiträge aus deinen verbundenen Otto-Konten, nur zum Lesen.
 
 Unter **Filter** an der Seite wählst du, was erscheint. Oben stehen die Reiter **Schleifen** und **Einmalige Prüfungen**, wenn der Server sie anbietet. Siehe [Loops](/de/bots/loops) und [Einmalige Prüfungen](/de/bots/one-time-checks).
+
+Auf dem Desktop öffnet sich der Kalender in der Ansicht **Woche**. Die Filterschaltfläche öffnet die Seitenleiste mit dem Minikalender und allen Quellen, und die App merkt sich, ob du sie offen gelassen hast. Ist sie zu, zeigen breite Fenster bis zu vier Kurzbefehle zum Aus- und Einblenden einer Quelle.
 
 **Beim Google Kalender entscheidest du:** Ein Bot rührt deinen Kalender nur an, wenn du ihn in einem direkten Gespräch darum bittest. Personen einladen und Termine mit Gästen löschen kannst nur du selbst, in der App. Manche Server verlangen eine eigene Google-Freigabe, damit Bots den Kalender lesen. In diesem Modus können sie keine Termine erstellen, ändern oder löschen.
 
@@ -112,6 +128,10 @@ Unter **Filter** an der Seite wählst du, was erscheint. Oben stehen die Reiter 
 
 ## Eine Automatisierung bearbeiten
 
+Öffne am Computer eine eigene wiederkehrende Automatisierung und wähle, falls verfügbar, **Duplizieren**. Wähle eine private Unterhaltung, prüfe Text, Uhrzeit und Zeitzone und speichere die Kopie deaktiviert. Prüfe vor dem Aktivieren die Konten am Ziel. Freigaben und Verlauf bleiben beim Original. Manche Regeln verhindern das Kopieren.
+
+Die Testfunktion für private Lesezugriffe ist anfangs aus. Bearbeite am Computer eine geplante Automatisierung. Wähle einzeln die Notizkategorie, die Liste unter „Meine Aufgaben“ oder die Felder unter „Personen“. Prüfe vor der Freigabe, was die KI des Agenten erhält. Die Abfrage kann Guthaben verbrauchen. Nur du siehst das Ergebnis im Verlauf der Automatisierung. In diesem Modus kann sie weder Nachrichten senden noch deine Daten ändern. Du kannst den Zugriff jederzeit entziehen. Prüfe die Freigabe erneut, wenn du Anweisungen oder Ziel änderst. Der Zugriff auf Notizen umfasst den gesamten Text der ausgewählten Notizen. Nach Entzug der letzten Berechtigung wartet die Routine. Die Rückkehr zum normalen Betrieb muss separat bestätigt werden.
+
 **Wo es geht:** Desktop. Bearbeiten kann sie nur, wer die Automatisierung besitzt.
 
 1. Öffne die Automatisierung in der Seitenleiste des Gesprächs, unter **Bearbeite Bot → Automatisierungen** oder in den Kalenderdetails.
@@ -122,6 +142,10 @@ Unter **Filter** an der Seite wählst du, was erscheint. Oben stehen die Reiter 
 Das Speichern schaltet die Automatisierung weder ein noch aus, und frühere Läufe bleiben erhalten.
 
 **Zeitlimit pro Ausführung** ist optional, von **30 Sekunden bis 30 Minuten**. Die Uhr läuft ab dem Moment, in dem der Bot die Ausführung annimmt, nicht während sie in der Warteschlange steht. Ist die Zeit um, stoppt der Bot und die Ausführung zählt als Fehler. Was er schon getan hat, wird nicht rückgängig gemacht.
+
+Füge am Computer ein Feld ein und prüfe die Anweisung am Beispiel, ohne die Automatisierung zu speichern oder zu starten. Vergleiche bei Gmail eine neue Nachricht mit einer Gruppe. Jede Nachricht hat einen eigenen Code. Fehlende Werte sind unterstrichen.
+
+Prüfe auf dem Desktop nach Änderungen am Zeitplan, an der Zeitzone oder an der Gültigkeit den nächsten Lauf. Liegt er am Ende der Gültigkeit oder danach, zeigt die App beide Uhrzeiten in deiner Zeitzone. Mit **Zeitplan anpassen** oder **Gültigkeit ändern** gelangst du zum passenden Feld.
 
 ## Eine Automatisierung für Webhooks oder Kontoereignisse erstellen
 
@@ -135,6 +159,8 @@ Das Speichern schaltet die Automatisierung weder ein noch aus, und frühere Läu
 Für ein Gmail- oder Google-Kalender-Ereignis verbinde zuerst dein persönliches Google-Konto in [Mexerica Plugins](/de/integrations/mexerica-plugins).
 
 ## Prüfung vor dem Aufwecken
+
+Wähle im Pilot für Personen eine private Aufgabe und gib die genaue Bezeichnung des Datums ein. Wähle eine Person oder alle. Erlaube und teste die Prüfung. Nur Tag und Monat werden in der Zeitzone des Zeitplans verglichen. Der Bot erhält ein Signal ohne Kontaktdaten. Bei Änderungen der Anweisung oder des Zeitplans ist eine neue Freigabe nötig.
 
 **Wo es geht:** Du richtest es auf Desktop ein, für geplante Automatisierungen. Es ist standardmäßig verfügbar, aber der Serveradministrator kann es ausschalten.
 
@@ -164,6 +190,10 @@ Die Automatisierung schaut zuerst selbst in deine Daten und weckt den Bot nur, w
 - **Webhooks und Kontoereignisse:** Sie nutzen ein Testereignis, daher findet der Bot vielleicht nichts zu tun.
 - **Wenn der Bot beschäftigt ist:** Die Ausführung wartet, bis er fertig ist.
 - **Wer es nutzen kann:** nur wer die Automatisierung besitzt. Ein Bot nutzt diese Schaltfläche nie.
+
+Wenn die Automatisierung nicht startet, sieh nach 15 Minuten im Kalender nach dem verpassten Termin. Bei Änderungen am Namen oder an den Anweisungen bleibt der Hinweis erhalten. Bei einem neuen Zeitplan, einer anderen Zeitzone oder einer erneuten Aktivierung beginnt die Zählung von vorn.
+
+Wenn eine Automatisierung wegen eines fehlenden Werkzeugs auf einem verbundenen Computer ausfällt, nennt die erste Meldung Uhrzeit und Grund. Prüfe das Werkzeug vor dem nächsten Start.
 
 ## Nur bei Neuigkeiten benachrichtigen
 
@@ -237,3 +267,12 @@ Nach der Ausführung pausiert eine kostenlose Box nach 30 Minuten ohne Nutzung. 
 - [Arbeitsabläufe](/de/bots/workflows): Schritte mit Freigabe durch eine Person, und wie du eine angehaltene Automatisierung reparierst.
 - [Loops](/de/bots/loops): Der Bot schaut von selbst wieder nach etwas.
 - [Einmalige Prüfungen](/de/bots/one-time-checks): eine Webadresse einmal ansehen, ohne KI.
+
+
+Bearbeite auf Desktop deine geplante Automatisierung und wähle die Guthabenreserve und die maximale Wartezeit für eine flexible Abfrage. Die Option ist zunächst ausgeschaltet. Während der Wartezeit zeigt der Editor die erwartete Erneuerung. Zum Abbrechen schalte die Option aus und speichere. Auch das Ändern oder Deaktivieren des Zeitplans beendet das Warten. Jetzt ausführen bleibt unmittelbar. Der Pilot benötigt einen aktuellen Wert desselben Kontos. Ist die Erneuerung unbekannt oder liegt sie nach der Frist, gilt der normale Zeitplan. Vor der Fortsetzung werden Zugriff, Konto und Einstellungen erneut geprüft.
+
+
+Im optionalen Desktop-Pilot erscheint das Angebot einer Wochenübersicht nach gleichen beantworteten Anfragen an verschiedenen lokalen Tagen innerhalb einer Woche. Ausblenden verbirgt das Angebot für denselben Agenten, dasselbe Konto und Team auf diesem Gerät für 14 Tage. Du kannst weiterhin selbst eine Automatisierung erstellen.
+
+
+Der Pilot gilt für lokale Agenten, die vor Aktionen fragen und keine automatischen Aktionsberechtigungen haben. Die Erneuerung muss vor der Frist und dem nächsten geplanten Lauf liegen. Während des Wartens prüft der Server bis zur Frist erneut, wenn der Wert fehlt oder das Guthaben niedrig bleibt. Änderungen an Konto oder Einstellungen beenden das Warten. Der Editor zeigt Fehler oder Abbruch neben der ursprünglichen Zeit.
