@@ -16,6 +16,8 @@ description: "Schedule recurring routines, trigger Bots via webhooks or connecte
 
 ## Filtering, pacing and safety
 
+On Desktop, open Automations, turn on Watch page changes and enter a public HTTPS address. Choose the schedule and save. The first check saves a reference without starting the Agent. The option can start up to four runs per UTC day. A failed check keeps the last valid reference. This watches the whole page. Pause the automation to stop checking.
+
 - **Bot-created triggers start OFF (draft):** a Bot may draft a trigger, but **can never turn it on by itself** — a human must always review and enable it.
 - **Auto-pause on repeated failure:** after **5 consecutive failures**, the server automatically pauses the trigger to stop runaway error loops. Stopping a run yourself does not count as a failure.
 - **Server off at the scheduled time:** the automation runs once, as soon as the server is back, and then follows its schedule again. An 8:00 report may arrive at 15:00, for example. If it missed several times, or the next time comes before the late run starts, only the newest one runs. If the late run is already working, the next one runs after it.
