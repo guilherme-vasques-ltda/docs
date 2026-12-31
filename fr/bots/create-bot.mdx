@@ -36,11 +36,31 @@ Dans **Nouveau Bot**, cliquez sur **Partir d’un modèle…**, choisissez-en un
 | **Cachopo** | Chronologie et compte rendu d’incident. |
 | **Jamelão** | Passation d’astreinte. |
 
+Il vous faut Desktop 0.182.0 ou une version ultérieure et un serveur qui permet d’installer des paquets de Bots.
+
+Ajoutez **Mexerica Games 1.1** parmi les Bots complets. Sur Desktop, envoyez `/demo` dans la conversation avec le Bot pour obtenir une proposition de jeu en 2D. Avec `/equipe`, le directeur délègue si possible l’écriture du scénario et l’évaluation du jeu. Le Bot vous prévient quand il évalue son propre travail. Dans le **Studio de jeux**, vous pouvez envoyer le projet et les résultats de la partie pour avis sans joindre les fichiers multimédias. Exportez le jeu en HTML pour jouer hors ligne. Pour le modifier plus tard, enregistrez le projet dans un ZIP avec les médias ou en JSON si aucun fichier n’est joint.
+
+Jouez avec les flèches du clavier ou en faisant glisser le doigt. Comparez les modifications, annulez-les ou envoyez `/criticar` pour demander un nouvel avis.
+
 Le même écran propose **OIncognito**, un Bot [réservé](#bot-réservé).
 
-### Importer des Bots depuis Grok Bot
+## Importer des Bots depuis OpenBot ou Grok Bot (Desktop)
 
-Dans **Nouveau Bot**, cliquez sur **Importer depuis Grok Bot…** et suivez les étapes : enregistrez le Skill, demandez l’export à Grok Bot et choisissez le fichier ZIP. Vous vérifiez tout avant la moindre création, et l’aperçu reste disponible 30 minutes. Les planifications restent désactivées, sauf si vous cochez **Activer les planifications**. Les connexions aux comptes, l’accès aux connecteurs et l’historique complet ne sont pas repris.
+Ouvrez **Bots → + → Nouveau Bot → Importer des Bots**. L’importation doit être activée sur le serveur. Le bouton et les instructions restent visibles même si l’importation est désactivée. Si vous essayez de choisir un ZIP, l’application affiche **L’importation de Bots est désactivée.** sans ouvrir le sélecteur de fichiers.
+
+- **OpenBot** — Dans **Paramètres du serveur → Transfert**, exportez les Bots avec leurs paramètres et les fichiers qu’ils utilisent.
+- **Grok Bot** — Utilisez le ZIP de Migrator by OpenBot. Vous pouvez aussi enregistrer le Skill de Mexerica, l’ajouter à un assistant temporaire dans Grok Bot et lui demander le ZIP. Autorisez séparément l’ajout des fichiers.
+
+1. Choisissez le ZIP. Dans l’aperçu local, sélectionnez les Bots, groupes, mémoires, Skills, fichiers et routines. Incluez tous les Bots de chaque groupe.
+2. Vérifiez les instructions et les avertissements sur les éléments exclus. L’historique complet des conversations reste dans l’application d’origine. Mexerica ne copie pas les mémoires du groupe dans celles de chaque Bot.
+3. Vérifiez la destination et envoyez votre sélection au serveur pour validation. Vérifiez le résultat avant de confirmer la création. Avant de confirmer, sélectionnez le modèle d’origine de chaque Bot s’il est disponible à destination. Sinon, le Bot utilise le modèle par défaut.
+4. Les Bots démarrent sans accès complet. Reconnectez les comptes manuellement dans **Connecteurs** et vérifiez les autorisations de chaque Bot.
+
+Les routines compatibles sont en pause. Demandez au Bot de préparer un brouillon avec des données fictives, sans rien envoyer. Vérifiez le résultat et les horaires. Mettez la routine d’origine en pause avant d’activer la copie.
+
+Chaque Bot reçoit uniquement ses propres Skills du ZIP. Vos Skills personnelles restent dans votre bibliothèque. Si le format est trop récent pour le serveur, demandez un export compatible ou une mise à jour du serveur.
+
+Desktop affiche les deux versions. Si une compétence ou un fichier ne se charge pas, Mexerica peut annuler la création de l’Agent et de ses compétences ensemble si rien n’a changé. Les fichiers déjà livrés peuvent rester. Relancez la même importation.
 
 ## Rédiger les instructions
 
@@ -72,7 +92,7 @@ Ouvrez **Paramètres → Réglages des Bots** et choisissez le Bot. Vous y trouv
 
 ## Le partager avec les coéquipiers : Bot public
 
-Cochez **Public** à la création ou dans **Modifier le Bot**. Les personnes de votre équipe, et elles seules, peuvent ajouter le Bot à leurs conversations depuis Desktop.
+Cochez **Public** à la création ou dans **Modifier le Bot**. Les personnes de votre équipe, et elles seules, peuvent ajouter le Bot à leurs conversations depuis Desktop, un iPhone ou un appareil Android.
 
 - **Ce qu’il y fait :** il répond et réagit, rien de plus. Il n’utilise ni vos comptes, ni vos fichiers, outils, mémoire ou conversations. Ses réponses portent la mention **Invité dans ce chat**.
 - **Ce que vous voyez :** ce qui est publié dans ces conversations tant que le Bot y est, sous **Teammates' chats** dans les détails du Bot. Votre coéquipier en est informé avant de l’ajouter.

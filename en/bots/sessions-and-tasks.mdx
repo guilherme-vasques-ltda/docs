@@ -8,6 +8,8 @@ Day to day, you work across three main rail tabs: **Bots**, **Jobs**, and **Inbo
 
 ## Private chats, groups and converting
 
+In a group, everyone can see when a Bot is working on a reply to that group. The indicator does not reveal private messages or work in other chats. It stops when the Bot needs an answer or approval.
+
 On Desktop, asking a Bot about a dashboard panel adds the question after any text already waiting in the chat, including messages that failed to send. Nothing is sent until you select **Send**.
 
 - **Private Bot chat:** direct ongoing conversation between you and one Bot.
@@ -19,6 +21,8 @@ On Desktop, asking a Bot about a dashboard panel adds the question after any tex
 - **[Summarize conversation](/en/bots/summarize):** Get a short summary of the open conversation, with links to the messages it came from.
 
 ## Jobs, Fork, Plans and Sharing
+
+With 50 of 54 steps done, **Progress** shows 50 of 54 and the four remaining steps. If some steps are unavailable, you see **Partial checklist**.
 
 - **Standalone and delegated jobs:** start one via **New job** or let Berga / another Bot spawn a background helper job that reports back when done.
 - **Fork (`/fork`):** choose **Fork job** (or **Fork Bot**) in the conversation menu, or type `/fork`, to try another path without changing the original. To work on code separately, use an [isolated copy](/en/areas/isolated-copies).
@@ -91,6 +95,7 @@ When you confirm a plan that a Bot sends to a coding service connected in **Plug
 A Bot can start the conversation when it has something to say about its own work. It is off for every Bot. Open the Bot's settings (on a phone, the Bot's details) and, under **Start conversations**, turn on **Let this Bot write to you first**.
 
 - **When it writes:** a question has been waiting for you for 2 hours, a job finished 1 hour ago and you have not gone back to it, or a deadline comes within 24 hours. Otherwise, it stays quiet.
+- The Bot gives priority to the nearest deadline if it falls before the next check. Before writing, it checks that the item still needs your attention. Changing the subject in chat keeps undelivered results available.
 - **It only talks:** it never acts on its own. It writes only in your private chat with it, never in a group.
 - **Limits:** up to **4** messages a day from each Bot and **6** a day from all of them together. Each Bot asks the AI up to 4 times a day whether to write, and that counts in your AI usage.
 - **When it stays quiet:** during **Quiet hours** (10 PM to 8 AM until you change them), Focus and **Do not disturb**.
@@ -98,6 +103,8 @@ A Bot can start the conversation when it has something to say about its own work
 - **On Desktop only:** change the quiet hours, click **Test** to see what it would say now without sending anything, read **Latest decisions**, and open **Why did I get this?** below a message it started.
 
 ## Sidebar counters
+
+On Desktop, when a pinned Agent asks for your help while the sidebar is open, its background briefly changes color. The Agent stays in place. Earlier requests are in your Inbox.
 
 In **Bots**, session groups and the folded Bot helper jobs list on Desktop, compact counters show what needs you: an orange count for conversations or helper jobs waiting for you (the same orange as the row's waiting dot; `1` to `9`, then `9+`) and a red alert icon with the count beside it for failed ones (`1` to `9`, then `9+`). Hovering a counter shows the full count in words, and screen readers hear the same.
 
@@ -135,11 +142,11 @@ Your team's server must be up to date. iPhone, Android and the CLI do not show t
 
 ## Detailed conversation usage (Desktop)
 
-In Desktop, after a reply, the small ring at the right of the message box shows how much of the conversation space is used. Click it (or focus it and press Enter; touch works too) to open the detail; Esc closes it.
+On Desktop, the percentage below the message box shows how much of the conversation space is used. Click it to open the detail. **Unavailable** means there is no confirmed reading for that model.
 
 The detail shows the share used, how much is left, **Total used**, and, only when the AI provider reports them: **Read for the first time** (new text the AI read in the last reply), **Reread from the conversation** (earlier text it read again at a lower cost), **Saved for the next reply** (text kept to be reused in the next reply) and **Written in the last reply** (what the AI wrote). When the provider reports only some of these, a short note says it does not report the others; a provider or an older server that reports none shows only the total.
 
-Desktop only for now: iOS, Android and the CLI do not show the ring.
+This detail is only on Desktop for now.
 
 ## The Bot's step list (Desktop)
 
@@ -231,7 +238,7 @@ iPhone and Android have search too, and on Desktop it also finds documents, memo
 
 **Inbox** holds only items waiting on you (**Needs your reply**, **Waiting for you**, **Needs a look**, and **Mentions**):
 
-- **Decision & tool approval cards:** **Approve once**, **Deny**, **Choose**, or **Dismiss**.
+- **Decision & tool approval cards:** **Approve once**, **Deny**, **Choose**, or **Dismiss**. On Desktop, once your decision is accepted, reconnecting does not reopen that request. Review each new request separately.
 - **I don't understand (Desktop, iPhone and Android):** the Bot explains the same question in simple words, with what happens for each option and an example. The explanation appears on the card, under **In other words**. Asking never counts as an answer: the question stays open with the same options. It works up to 3 times per question and does not appear on secret cards. When the Bot asks permission for an action, that card has the button too: Mexerica AI or your connected Claude explains the action in simple words, up to 3 times per card. Asking never approves or denies it.
 - **Save secret to Vault:** when a Bot requests a credential, the card encrypts and stores it directly in [Vault](/en/areas/vault) on your device — the value **never appears in chat or to the AI**.
 - **Mentions and computer-access requests.**
@@ -244,3 +251,8 @@ On a **Desktop** newer than 0.179.0:
 - **All / Unread:** below **Active / Snoozed / Done**, see only active conversations with something new. The open conversation stays in the list until you leave it.
 - **Peek at a pinned Bot:** hover over it to see its latest message and status, without opening it or marking it as read. **Esc** closes it.
 - **An answer that could not be sent:** the question comes back with the reason and with what you had picked or written. Click **Send** again. It comes back empty if the Bot changed the question, if you reloaded the app, and on approvals and secrets.
+
+
+On Desktop, open My requests beside a conversation to find and copy your earlier requests. Only loaded messages appear. Load earlier messages to include them. When you leave an ordinary question, your text and selections can be recovered while the same window stays open. Passwords and approvals are excluded. In a work conversation, select a saved passage to ask about it privately. The isolated answer may use balance. You can close it or add it to your draft before sending.
+
+Recovery only applies to the same account, conversation and version of the question. Use **Discard draft** to clear the recovered text and selections.
