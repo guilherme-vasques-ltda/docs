@@ -36,11 +36,31 @@ W **Nowy Bot** kliknij **Zacznij od szablonu…**, wybierz jeden, przeczytaj **C
 | **Cachopo** | Oś czasu i opis incydentu. |
 | **Jamelão** | Przekazanie dyżuru. |
 
+Potrzebujesz aplikacji Desktop 0.182.0 lub nowszej i serwera, który pozwala instalować pakiety Botów.
+
+Dodaj **Mexerica Games 1.1** z listy kompletnych Botów. W aplikacji Desktop wyślij `/demo` na czacie z Botem, aby otrzymać propozycję gry 2D. Po poleceniu `/equipe` reżyser w miarę możliwości zleci innym napisanie scenariusza i ocenę gry. Bot poinformuje Cię, gdy sam oceni swoją pracę. W sekcji **Studio gier** możesz przesłać projekt i wyniki rozgrywki do oceny bez plików multimedialnych. Wyeksportuj grę do HTML, aby grać offline. Do dalszej edycji zapisz projekt z multimediami w archiwum ZIP lub bez nich w pliku JSON.
+
+Graj za pomocą strzałek lub przeciągaj palcem. Porównaj zmiany, cofnij je lub wyślij `/criticar`, aby poprosić o kolejną ocenę.
+
 Na tym samym ekranie jest **OIncognito**, Bot [zastrzeżony](#bot-zastrzeżony).
 
-### Przenieś Boty z Grok Bot
+## Importowanie Botów z OpenBot lub Grok Bot (Desktop)
 
-W **Nowy Bot** kliknij **Importuj z Grok Bot…** i wykonaj kroki: zapisz skill, poproś Grok Bot o eksport i wybierz ZIP. Przed utworzeniem czegokolwiek wszystko przejrzysz, a podgląd jest ważny 30 minut. Harmonogramy zostają wyłączone, chyba że zaznaczysz **Włącz harmonogramy**. Logowania, dostęp przez konektory i pełna historia się nie przenoszą.
+Otwórz **Boty → + → Nowy Bot → Importuj Boty**. Na serwerze musi być włączony import Botów. Przycisk i instrukcje są widoczne nawet przy wyłączonym imporcie. Gdy spróbujesz wybrać plik ZIP, aplikacja pokaże **Import Botów jest wyłączony.** bez otwierania okna wyboru pliku.
+
+- **OpenBot** — Wybierz **Ustawienia serwera → Transfer**. Wyeksportuj Boty wraz z ustawieniami i plikami, których używają.
+- **Grok Bot** — Użyj pliku ZIP z Migrator by OpenBot. Możesz też zapisać Skill z Mexerica, dodać go do tymczasowego asystenta w Grok Bot i poprosić go o plik ZIP. Osobno zezwól na dołączenie plików roboczych.
+
+1. Wybierz plik ZIP. W lokalnym podglądzie zaznacz Boty, grupy, wspomnienia, Skills, pliki i procedury. Uwzględnij wszystkie Boty z każdej wybranej grupy.
+2. Sprawdź instrukcje i ostrzeżenia o pominiętych elementach. Pełna historia rozmów zostaje w aplikacji źródłowej. Mexerica nie kopiuje wspomnień grupy do pamięci poszczególnych Botów.
+3. Sprawdź miejsce docelowe i wyślij wybrane elementy do weryfikacji na serwerze. Sprawdź wynik i potwierdź utworzenie Botów. Przed zatwierdzeniem wybierz dla każdego Bota jego pierwotny model, jeśli jest dostępny w miejscu docelowym. W przeciwnym razie Bot użyje modelu domyślnego.
+4. Na początku Boty nie mają pełnego dostępu. W sekcji **Konektory** połącz konta ręcznie i sprawdź uprawnienia każdego Bota.
+
+Zgodne procedury są wstrzymane. Poproś Bota o przygotowanie wersji roboczej z przykładowymi danymi bez wysyłania jej. Sprawdź wynik i godziny uruchamiania. Wstrzymaj oryginalną procedurę, zanim włączysz kopię.
+
+Każdy Bot otrzymuje z pliku ZIP tylko własne Skills. Twoje osobiste Skills pozostają w bibliotece. Jeśli format jest zbyt nowy dla serwera, poproś o eksport w zgodnym formacie lub aktualizację serwera.
+
+Desktop pokazuje obie wersje. Jeśli nie uda się wczytać umiejętności lub pliku, Mexerica może cofnąć utworzenie Agenta i jego umiejętności razem, o ile nic się nie zmieniło. Przesłane pliki mogą pozostać. Ponów ten sam import.
 
 ## Napisz instrukcje
 
@@ -72,7 +92,7 @@ Otwórz **Ustawienia → Ustawienia Bot** i wybierz Bota. Znajdziesz tam:
 
 ## Udostępnij współpracownikom: publiczny Bot
 
-Zaznacz **Publiczne** przy tworzeniu albo w **Edytuj Bot**. Osoby z Twojego zespołu, i tylko one, mogą dodać Bota do swoich czatów z komputera.
+Zaznacz **Publiczne** przy tworzeniu albo w **Edytuj Bot**. Osoby z Twojego zespołu, i tylko one, mogą dodać Bota do swoich czatów z komputera, iPhone’a lub urządzenia z Androidem.
 
 - **Co tam robi:** tylko odpowiada i reaguje. Nie używa Twoich kont, plików, narzędzi, pamięci ani rozmów. Jego odpowiedzi mają oznaczenie **Gość na tym czacie**.
 - **Co widzisz:** to, co pojawia się w tych czatach, gdy Bot w nich jest, w czatach współpracowników w szczegółach Bota. Współpracownik dowiaduje się o tym przed dodaniem.

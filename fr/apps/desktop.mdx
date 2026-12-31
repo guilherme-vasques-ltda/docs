@@ -6,11 +6,17 @@ description: "Utilisez Mexerica Desktop sur Mac, Windows ou Linux : Berga, ongle
 
 **Mexerica Desktop** réunit **Berga**, vos Bots spécialistes et les outils d’ingénierie et d’exploitation du quotidien dans une seule fenêtre, sur **macOS (Apple Silicon et Intel)**, **Windows** et **Linux**.
 
+Ouvrez les PDF joints à côté de la conversation. Dans le tableau du projet, téléchargez le fichier HTML pour garder une copie des tâches visibles. Les administrateurs de l’équipe peuvent désactiver la mémoire ou les instructions sans effacer le contenu enregistré.
+
 ## Installer, synchroniser et mettre à jour
+
+Si Desktop se connecte à Mexerica via le proxy HTTP ou HTTPS du système, les outils des Bots utilisent ce même proxy dans les nouvelles sessions. Le proxy que vous configurez dans le terminal est prioritaire. Pour ces outils, utilisez HTTP ou HTTPS plutôt que SOCKS.
 
 Téléchargez l’installateur sur [mexerica.app/download](https://mexerica.app/download). Pour connecter un autre ordinateur ou votre téléphone, installez l’application et **connectez-vous avec le même compte** : vos équipes, Berga, vos Bots et l’historique se synchronisent automatiquement. Si vous préférez, compilez depuis les sources dans [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 Dans **Paramètres → Mises à jour**, vous choisissez **Installer les mises à jour automatiquement**, cherchez une nouvelle version et redémarrez l’application pour l’installer. Sous Linux, après le redémarrage qui installe une mise à jour AppImage, attendez jusqu’à 10 secondes avant de rouvrir Mexerica.
+
+La barre latérale indique quand une mise à jour est disponible, en cours de téléchargement ou prête, et un avis propose de redémarrer tout de suite ou plus tard. Si vous choisissez plus tard, l’avis ne revient pas pour cette version. Avec **Installer les mises à jour automatiquement** activé, ce qui est le réglage par défaut, l’application redémarre seule après 10 minutes sans clavier ni souris, et seulement si rien n’est en cours : aucun Bot qui répond, terminal ouvert, transfert de fichier, enregistrement, appel ou texte non envoyé. Si elle ne peut pas le confirmer, elle ne redémarre pas. Sous Linux, le paquet `.deb` demande toujours un redémarrage manuel.
 
 ## Connecter votre propre serveur
 
@@ -53,7 +59,7 @@ Pour voir votre version, ouvrez **Paramètres → Aide → À propos de Mexerica
 - **Cartes de processus** (`/mapa` / `/map`) : diagrammes de flux et d’architecture (avec un mode 3D isométrique).
 - **Écrans** (`/tela` / `/screen`) : ensembles d’écrans cliquables et prototypes.
 - **Supervision** : disponibilité et contrôles de santé des fournisseurs connectés (Better Stack, Grafana, etc.).
-- **Desktop** : regardez, ou cliquez sur **Prendre le contrôle** de l’écran d’un ordinateur connecté ou d’une Box pendant qu’un Bot y travaille.
+- **Desktop** : regardez, ou cliquez sur **Prendre le contrôle** de l’écran d’un ordinateur connecté ou d’une Box pendant qu’un Bot y travaille. Si l’alerte demande l’enregistrement de l’écran ou l’accessibilité, autorisez l’app indiquée sur le Mac distant dans Réglages Système → Confidentialité et sécurité. Si le partage a été arrêté, attendez deux minutes avant de réessayer.
 
 **Nouvel onglet** montre aussi vos favoris et jusqu’à six destinations récentes. Tapez une adresse pour l’ouvrir dans le navigateur. Les terminaux et la surveillance se trouvent dans **Avancé**. Le nombre d’onglets ouvre la liste des pages, où vous pouvez dupliquer l’onglet actuel, fermer les autres ou rouvrir le dernier fermé.
 
@@ -172,6 +178,8 @@ En haut des **Statistiques**, **Résumé des conversations avec les Bots** dit e
 
 ## Notifications sur l’ordinateur
 
+Quand un Bot publie dans une discussion que vous suivez, Desktop vous prévient même en arrière-plan. Cliquez sur la notification pour ouvrir la discussion. Pour désactiver ces alertes, faites un clic droit sur la discussion et choisissez **Ne plus suivre la discussion**. Les anciens messages et les discussions Slack ne déclenchent pas ces alertes.
+
 L’ordinateur vous prévient quand un Bot termine, échoue ou vous attend, et quand quelqu’un vous mentionne. Si la fenêtre que vous utilisez affiche déjà cette conversation, il n’y a pas de notification.
 
 **Cliquer sur une notification** ouvre l’endroit exact : le message avec la mention, la carte en attente d’approbation dans la **Boîte de réception** ou la dernière réponse du travail.
@@ -199,6 +207,8 @@ Suspendez les alertes un moment, par exemple pendant une réunion. Allez dans **
 - La pause suit votre compte : elle vaut pour toutes vos équipes, vos ordinateurs et vos téléphones.
 
 ## Panneaux GitHub et exploitation
+
+`github_unavailable` (503): GitHub est temporairement indisponible. Réessayez plus tard.
 
 En plus de Kubernetes, Grafana, Linear, GitLab et des bases de données, Desktop affiche l’arborescence des fichiers modifiés, les diffs, l’état des vérifications et les actions de PR **GitHub** (**Approuver**, **Demander des modifications**, **Commentaire** et **Fusionner** via `merge`, `squash` ou `rebase`) avec votre session locale `gh auth login`.
 
@@ -231,6 +241,8 @@ Pour voir les outils utilisés par les Bots dans les discussions d’équipe, ou
 
 ## Ouvrir et télécharger une page du Bot
 
+Sur une page privée, ouvrez la révision des commentaires. Marquez jusqu’à cinq endroits et rédigez une demande pour chacun. Vérifiez les images, modifiez ou supprimez les demandes, puis ajoutez le tout à la conversation d’origine. Vous choisissez quand envoyer le brouillon.
+
 Quand votre Bot affiche une page HTML dans la conversation, elle est aussi conservée dans **Fichiers**, chez le Bot, sous **Artefacts**. Chaque nouvelle version est un fichier à part. Rien n’est publié.
 
 Sur la carte de la page :
@@ -240,3 +252,23 @@ Sur la carte de la page :
 - Si vous voyez **Non enregistré dans Drive**, utilisez **Réessayer**.
 
 Les pages utilisent l’espace de stockage du propriétaire du Bot. Les pages demandées par quelqu’un d’autre ne sont pas conservées.
+
+## Publier une page du Bot sur le web
+
+Si votre serveur publie des pages, la carte propose aussi **Publier**. Rien n’est mis en ligne avant votre confirmation.
+
+- La page reçoit sa propre adresse sur `mexerica.page` et commence en **Vous seul**. Dans **Partager**, choisissez **Toute personne ayant le lien** pour qu’on puisse l’ouvrir sans se connecter.
+- Si la vérification est activée sur votre serveur, la page reste privée jusqu’à l’approbation de la version demandée. La dernière version approuvée reste en ligne pendant la vérification des modifications publiques. Sur Desktop 0.183.0, vérifiez l’état dans **Mes pages** : **En cours de vérification**, **Publication approuvée**, **Publication refusée**. Si un motif de refus est disponible, l’application l’affiche. Les nouvelles photos de profil doivent aussi être approuvées et le serveur refuse les expressions manifestement offensantes dans les noms et noms d’utilisateur. Les mêmes états apparaissent dans votre profil lorsqu’une nouvelle photo est vérifiée.
+- Une nouvelle version du Bot ne change pas la page en ligne. Utilisez **Mettre à jour la page** quand vous le souhaitez. L’adresse reste la même.
+- Chaque compte peut publier 10 nouvelles pages par mois. Les mises à jour ne comptent pas, et supprimer une page n’en rend pas une.
+- Dans **Paramètres → Vous → Mes pages**, ouvrez, partagez, renommez ou supprimez vos pages. Le bouton portant le nom du Bot ouvre sa conversation avec la version la plus récente en pièce jointe. Si ce Bot a été archivé, utilisez **Choisir un Bot**.
+- Les pages publiées expirent au bout de 30 jours. Si Cloud est actif dans l’équipe où vous avez publié la page, elle reste en ligne six mois. L’avis apparaît dans **Mes pages**, où vous pouvez renouveler la page. Une page expirée est hors ligne, mais le renouvellement garde la même adresse.
+- Supprimer une page efface définitivement la publication et son historique. Le HTML d’origine et les versions encore liés à la page dans le Drive du Bot sont aussi supprimés.
+
+## MCP · OAuth
+
+Dans **Apps connectées**, vérifiez la dernière utilisation de chaque client OAuth de `/mcp`. Sélectionnez **Révoquer l’accès** et confirmez. Toutes les sessions de ce client MCP seront fermées.
+
+## Évaluer le résultat d’une modification
+
+Dans vos pages, fixez un objectif pour une page publiée et sélectionnez des pages similaires qui resteront inchangées. Revenez après 14 et 28 jours. Saisissez les mesures sur des durées égales avant et après. Si la version change ou si des données manquent, évitez de conclure. Enregistrez votre décision. Une amélioration ne prouve pas sa cause. L’avis privé ouvre vos pages depuis la boîte de réception et attend pendant le mode concentration.

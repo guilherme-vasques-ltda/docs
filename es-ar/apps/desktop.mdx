@@ -6,11 +6,17 @@ description: "Usá Mexerica Desktop en Mac, Windows o Linux: Berga, pestañas de
 
 **Mexerica Desktop** junta a **Berga**, tus Bots especialistas y las herramientas diarias en una sola ventana en **macOS (Apple Silicon e Intel)**, **Windows** y **Linux**.
 
+Abrí los archivos PDF adjuntos junto al chat. En el tablero del proyecto, descargá el HTML para guardar una copia de las tareas visibles. Los administradores del equipo pueden desactivar la memoria o las instrucciones sin borrar el contenido guardado.
+
 ## Instalar, sincronizar y actualizar
+
+Si Desktop se conecta a Mexerica a través del proxy HTTP o HTTPS del sistema, las herramientas de los Bots usan el mismo proxy en las sesiones nuevas. El proxy que configurás en la terminal tiene prioridad. Para estas herramientas, usá HTTP o HTTPS en lugar de SOCKS.
 
 Descargá el instalador en [mexerica.app/download](https://mexerica.app/download). Para sumar otra computadora o el celular, instalá la app e **iniciá sesión con la misma cuenta** — tus equipos, Berga, Bots e historial se sincronizan solos. Si preferís, compilá desde [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
 
 En **Configuración → Actualizaciones** elegís **Instalar actualizaciones automáticamente**, buscás una versión nueva y reiniciás la app para instalarla. En Linux, después de reiniciar para instalar una actualización de AppImage, esperá hasta 10 segundos antes de volver a abrir Mexerica.
+
+La barra lateral muestra cuando hay una actualización disponible, descargándose o lista, y un aviso ofrece reiniciar en el momento o dejarlo para después. Si lo dejás para después, el aviso no vuelve para esa versión. Con **Instalar actualizaciones automáticamente** activado, que es lo predeterminado, la app se reinicia sola después de 10 minutos sin usar el teclado ni el mouse, y solo si no hay nada en curso: ningún Bot respondiendo, terminal abierta, transferencia de archivos, grabación, llamada ni texto sin enviar. Si no puede confirmarlo, no se reinicia. En Linux, el paquete `.deb` siempre necesita un reinicio manual.
 
 Para ver tu versión, abrí **Configuración → Ayuda → Acerca de Mexerica**, o el botón **?** al final de la barra lateral. **Copiar versión** copia solo el número de versión. La misma pantalla tiene **Buscar actualizaciones**, las descargas, la documentación y los enlaces a los Términos, la privacidad y las licencias.
 
@@ -53,7 +59,7 @@ Al lado de cualquier chat podés abrir pestañas integradas:
 - **Mapas** (`/mapa` / `/map`) — diagramas de flujo y arquitectura (incluye modo 3D isométrico).
 - **Pantallas** (`/tela` / `/screen`) — conjuntos de pantallas clicables y prototipos.
 - **Monitoreo** — chequeos de disponibilidad de proveedores conectados (Better Stack, Grafana, etc.).
-- **Desktop** — mirá o hacé clic en **Tomar el control** en la pantalla de una computadora o Box conectada mientras trabaja un Bot.
+- **Desktop** — mirá o hacé clic en **Tomar el control** en la pantalla de una computadora o Box conectada mientras trabaja un Bot. Si el aviso pide grabación de pantalla o accesibilidad, autorizá la app indicada en Configuración del Sistema → Privacidad y seguridad en la Mac remota. Si alguien dejó de compartir la pantalla, esperá dos minutos antes de volver a intentar.
 
 **Nueva pestaña** también muestra tus favoritos y hasta seis destinos recientes. Escribí una dirección para abrirla en el navegador. Las terminales y el monitoreo están en **Avanzado**. El número de pestañas abre la lista de páginas, donde duplicás la pestaña actual, cerrás las otras o reabrís la última que cerraste.
 
@@ -172,6 +178,8 @@ Arriba de **Estadísticas**, **Resumen de las conversaciones con los Bots** dice
 
 ## Notificaciones en la computadora
 
+Cuando un Bot escribe en un chat que seguís, Desktop te avisa incluso en segundo plano. Hacé clic en el aviso para abrir el chat. Para desactivar estos avisos, hacé clic derecho en el chat y elegí **Dejar de seguir el chat**. Los mensajes viejos y los chats de Slack no generan estos avisos.
+
 La computadora te avisa cuando un Bot termina, falla o te está esperando, y cuando alguien te menciona. Si la ventana que estás usando ya muestra esa conversación, no hay notificación.
 
 **Al hacer clic en una notificación** se abre el lugar exacto: el mensaje con la mención, la tarjeta que espera aprobación en la **Bandeja de entrada** o la última respuesta del trabajo.
@@ -199,6 +207,8 @@ Pausá los avisos por un rato, por ejemplo durante una reunión. Andá a **Confi
 - La pausa sigue a tu cuenta: vale para todos tus equipos de trabajo, computadoras y celulares.
 
 ## GitHub y paneles de operaciones
+
+`github_unavailable` (503): GitHub no está disponible en este momento. Volvé a intentarlo más tarde.
 
 Junto a Kubernetes, Grafana, Linear, GitLab y bases de datos, Desktop muestra árboles de archivos modificados, diffs, chequeos y acciones de PR en **GitHub** (**Aprobar**, **Pedir cambios**, **Comentar** y **Merge** vía `merge`, `squash` o `rebase`) usando tu sesión local `gh auth login`.
 
@@ -231,6 +241,8 @@ Para ver qué herramientas usaron los Bots en los chats del equipo, abrí **Conf
 
 ## Abrir y descargar una página del Bot
 
+En una página privada, abrí la revisión de comentarios. Marcá hasta cinco lugares y escribí un pedido en cada uno. Revisá las imágenes, editá o borrá los pedidos y agregalos juntos al chat original. El borrador espera a que lo envíes.
+
 Cuando tu Bot muestra una página HTML en la conversación, también queda guardada en **Archivos** del Bot, dentro de **Artefactos**. Cada versión nueva es un archivo aparte. No se publica nada.
 
 En la tarjeta de la página:
@@ -240,3 +252,23 @@ En la tarjeta de la página:
 - Si aparece **No se guardó en Drive**, usá **Volver a intentar**.
 
 Las páginas usan el espacio de almacenamiento del dueño del Bot. Las páginas que pide otra persona no se guardan.
+
+## Publicar una página del Bot en la web
+
+Si tu servidor publica páginas, la tarjeta también tiene **Publicar**. Nada queda en línea antes de que confirmes.
+
+- La página recibe su propia dirección en `mexerica.page` y empieza como **Solo vos**. En **Compartir**, elegí **Cualquier persona con el enlace** para que la abran sin iniciar sesión.
+- Si tu servidor tiene activada la revisión previa, la página queda privada hasta que se apruebe la versión solicitada. Los cambios públicos esperan aprobación mientras la última versión aprobada sigue en línea. En Desktop 0.183.0, consultá el estado en **Mis páginas**: **En revisión**, **Aprobada para publicar**, **Rechazada**. Si hay un motivo de rechazo, aparece en la app. Las fotos de perfil nuevas también se revisan y el servidor rechaza expresiones claramente ofensivas en nombres y nombres de usuario. En el perfil aparecen los mismos estados cuando se revisa una foto nueva.
+- Una versión nueva del Bot no cambia la página en línea. Usá **Actualizar página** cuando quieras. La dirección sigue igual.
+- Cada cuenta puede publicar 10 páginas nuevas por mes. Actualizar no cuenta, y eliminar no devuelve una página al mes.
+- En **Configuración → Vos → Mis páginas**, abrí, compartí, renombrá o eliminá tus páginas. El botón con el nombre del Bot abre su chat con la versión más nueva adjunta. Si ese Bot se archivó, usá **Elegir un Bot**.
+- Las páginas publicadas vencen a los 30 días. Si el equipo donde publicaste la página tiene Cloud activo, vence a los seis meses. En **Mis páginas** aparece el aviso y podés renovar. Una página vencida sale de la web, pero se puede renovar en la misma dirección.
+- Si eliminás una página, se borran para siempre la publicación y su historial. También se borran el HTML original y las versiones que siguen vinculados a la página en el Drive del Bot.
+
+## MCP · OAuth
+
+En **Apps conectadas**, revisá el último uso de cada cliente OAuth de `/mcp`. Elegí **Revocar acceso** y confirmá. Esto cierra todas las sesiones de este cliente MCP.
+
+## Revisar el resultado de un cambio
+
+En **Mis páginas**, anotá el objetivo de una página publicada y elegí páginas similares que no van a cambiar. Volvé a los 14 y 28 días. Ingresá datos de períodos iguales antes y después. Si cambió la versión o faltan datos, evitá sacar conclusiones. Guardá tu decisión. Una mejora no prueba la causa. El aviso privado en la bandeja abre Mis páginas y espera durante el modo de concentración.

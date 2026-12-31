@@ -17,7 +17,7 @@ Le **Automazioni** (**trigger**) permettono a un Bot di eseguire routine program
 ## Filtri, ritmo e sicurezza
 
 - **I trigger creati dal Bot partono SPENTI (bozza):** un Bot può preparare un trigger, ma **non può mai attivarlo da solo** — una persona deve sempre controllarlo e abilitarlo.
-- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori.
+- **Pausa automatica in caso di errori ripetuti:** dopo **5 errori consecutivi**, il server mette automaticamente in pausa il trigger per evitare loop di errori. Se interrompi tu un’esecuzione, non conta come errore.
 - **Server spento all'orario previsto:** l'automazione viene eseguita una volta, appena il server torna attivo, e poi riprende il suo orario normale. Un report delle 8:00, per esempio, può arrivare alle 15:00. Se ha saltato più orari, o se quello successivo arriva prima che l'esecuzione in ritardo inizi, viene eseguita solo la più recente. Se l'esecuzione in ritardo è già in corso, la successiva parte dopo.
 - **Controllo del ritmo:** quando arrivano molti eventi insieme, Mexerica raggruppa fino a **20 consegne** entro l'intervallo minimo configurato e trattiene temporaneamente il traffico in eccesso.
 - **Filtri, scadenza e deduplicazione:** nella configurazione del trigger puoi filtrare gli eventi per mittente o contenuto, saltare consegne duplicate, impostare una data di scadenza e scegliere quali credenziali il Bot può usare quando viene eseguito.
@@ -38,7 +38,17 @@ In Mexerica Desktop, attiva **Un lavoro per elemento** quando un'automazione sco
   È il Bot a scegliere l'identificativo di ogni elemento, quindi uno che cambia tra le esecuzioni può ripetere un elemento. L'opzione non è disponibile per le automazioni che pubblicano solo in un canale.
 </Note>
 
+### Un preventivo per ordine
+
+Su desktop, modifica l’automazione e attiva **Richiedi un preventivo per ordine** in **Un lavoro per elemento**. Il proprietario può attivare l’opzione, disattivata per impostazione predefinita, se la destinazione è il Bot del progetto o un suo lavoro e il progetto permette di salvare documenti interni.
+
+L’elenco distingue lo stato del lavoro da quello del preventivo. **Consegnato** indica che il tentativo ha salvato un preventivo interno per quell’ordine. Seleziona **Apri preventivo** per leggere la revisione collegata. Se vedi **Da consegnare** o **Non confermato**, seleziona **Controlla il lavoro** se disponibile. Il solo resoconto del Bot non conferma la consegna.
+
+Ogni tentativo può creare un preventivo. Decidi tu se approvare, esportare o inviare il documento. Seleziona **Gestisci di nuovo** per ripetere il lavoro.
+
 ## Prossimi 7 giorni
+
+Su Desktop, dopo aver chiesto due volte al Bot in privato quali automazioni sono in programma, prova una volta e conferma la lettura del calendario. L’anteprima usa il calendario di Power e mostra la prossima esecuzione di ogni automazione nei sette giorni successivi. Per ripetere il riepilogo, scegli un orario, verifica il fuso e salva.
 
 **Dove funziona:** Desktop.
 
@@ -75,6 +85,10 @@ Un'automazione può partire quando arrivi in un luogo o ne esci, anche con l'app
 - Un Bot non può creare un'automazione per luogo né vedere i tuoi luoghi. L'esportazione del team esclude queste automazioni.
 
 ## Calendario di automazione
+
+Nella vista **Mese** sul computer, se per lo stesso giorno restano almeno quattro esecuzioni della stessa automazione, gli orari occupano una sola riga. Fai clic sulla riga per vedere ogni orario. Gli errori e gli altri impegni restano separati.
+
+Nell’app per desktop, seleziona **Automazioni** in fondo alla barra laterale del team. Il calendario si apre nell’area principale senza modificare la barra laterale. La barra laterale del team resta disponibile anche se ridotta. **Automazioni** rimane selezionato.
 
 L'icona del calendario nella barra laterale apre il **Calendario dell'automazione**, con le viste **Mese**, **Settimana** e **Giorno**. Riunisce:
 
@@ -114,6 +128,10 @@ Su Desktop, il calendario si apre in **Settimana**. Il pulsante del filtro apre 
 
 ## Modificare un'automazione
 
+Sul computer, apri una tua automazione ricorrente e scegli **Duplicato** se disponibile. Scegli una conversazione privata, controlla testo, ora e fuso orario e salva la copia disattivata. Verifica gli account prima di attivarla. Le approvazioni e la cronologia restano nell’originale. Alcune regole impediscono la copia.
+
+La prova di lettura privata è disattivata per impostazione predefinita. Sul computer, modifica un’automazione pianificata. Scegli separatamente la categoria di Note, l’elenco delle tue attività o i campi di Persone. Prima di autorizzare, controlla cosa riceverà l’IA dell’Agente. La lettura può consumare crediti. Solo tu vedi il risultato nella cronologia dell’automazione. In questa modalità non invia messaggi e non modifica i dati. Puoi revocare l’accesso quando vuoi. Se cambi le istruzioni o la destinazione, ricontrolla i permessi. L’accesso alle note include il testo integrale delle note selezionate. Revocando l’ultimo permesso, la routine resta in attesa. Conferma separatamente il ritorno alla modalità normale.
+
 **Dove funziona:** Desktop. Può modificarla solo il proprietario dell'automazione.
 
 1. Apri l'automazione nel pannello laterale della conversazione, in **Modifica Bot → Automazioni** o nei dettagli del calendario.
@@ -124,6 +142,10 @@ Su Desktop, il calendario si apre in **Settimana**. Il pulsante del filtro apre 
 Salvare non attiva né disattiva l'automazione e le esecuzioni passate restano lì.
 
 **Limite di tempo per esecuzione** è facoltativo, da **30 secondi a 30 minuti**. Il tempo parte quando il Bot accetta l'esecuzione, non mentre aspetta in coda. Quando il tempo finisce, il Bot si ferma e l'esecuzione conta come fallita. Ciò che ha già fatto non viene annullato.
+
+Sul computer, inserisci un campo e visualizza l’esempio per controllare le istruzioni senza salvare o avviare l’automazione. Per Gmail, confronta un nuovo messaggio con un gruppo. Ogni messaggio ha il proprio codice. I dati mancanti sono sottolineati.
+
+Su Desktop, controlla la prossima esecuzione dopo aver cambiato orario, fuso orario o scadenza. Se coincide con la scadenza o viene dopo, l’app mostra entrambi gli orari nel tuo fuso. Scegli **Modifica orario** o **Modifica scadenza** per aprire il campo corrispondente.
 
 ## Creare un'automazione webhook o su evento di un account
 
@@ -137,6 +159,8 @@ Salvare non attiva né disattiva l'automazione e le esecuzioni passate restano l
 Per un evento di Gmail o Google Calendar, collega prima il tuo account Google personale in [Mexerica Plugins](/it/integrations/mexerica-plugins).
 
 ## Controllare prima di svegliare
+
+Nella prova di Persone, scegli un’attività privata e inserisci il nome esatto della data. Seleziona una persona o tutti. Autorizza e prova. Si confrontano solo giorno e mese nel fuso orario della routine. Il Bot riceve un avviso senza dati del contatto. Se cambi le istruzioni o l’orario, autorizza di nuovo.
 
 **Dove funziona:** si configura su Desktop, per le automazioni con orario. È disponibile per impostazione predefinita, ma l'amministratore del server può disattivarlo.
 
@@ -166,6 +190,10 @@ L'automazione prima guarda i tuoi dati e sveglia il Bot solo se è cambiato qual
 - **Webhook ed eventi di un account:** usano un evento di prova, quindi il Bot potrebbe non trovare nulla da fare.
 - **Se il Bot è occupato:** l'esecuzione aspetta che finisca.
 - **Chi può usarlo:** solo il proprietario dell'automazione. Un Bot non usa mai questo pulsante.
+
+Se la routine non parte, controlla il calendario dopo 15 minuti per trovare l’orario saltato. Cambiare nome o istruzioni mantiene l’avviso. Il conteggio riparte quando cambi orario o fuso orario, oppure riattivi la routine.
+
+Se un’automazione non parte perché lo strumento non è disponibile sul computer connesso, il primo avviso indica l’ora e il motivo. Controlla lo strumento prima di riprovare.
 
 ## Avvisa solo quando ci sono novità
 
@@ -239,3 +267,12 @@ Dopo l'esecuzione, un Box gratuito va in pausa dopo 30 minuti senza uso. Un Box 
 - [Flussi di lavoro](/it/bots/workflows): passaggi con l'approvazione di una persona, e come riparare un'automazione ferma.
 - [Loop](/it/bots/loops): il Bot ricontrolla qualcosa da solo.
 - [Controlli singoli](/it/bots/one-time-checks): guardare un indirizzo web una volta, senza IA.
+
+
+Su Desktop, modifica la tua automazione pianificata e scegli il saldo da conservare e l’attesa massima per una lettura flessibile. L’opzione è inizialmente disattivata. Durante l’attesa, l’editor mostra il rinnovo previsto. Per annullare, disattiva l’opzione e salva. Anche modificare o disattivare la pianificazione annulla l’attesa. Esegui ora mantiene il comportamento abituale. Il pilota richiede una lettura recente dello stesso account. Se il rinnovo è sconosciuto o successivo alla scadenza, vale la pianificazione normale. Prima di riprendere vengono controllati di nuovo accesso, account e impostazioni.
+
+
+Nel pilota facoltativo su Desktop, la proposta di agenda settimanale appare dopo richieste uguali con risposta in giorni locali diversi entro una settimana. Ignorarla nasconde la proposta per lo stesso Agente, account e team su questo dispositivo per 14 giorni. Puoi comunque creare un’automazione da solo.
+
+
+Il pilota riguarda Agenti locali che chiedono prima di agire e non hanno autorizzazioni automatiche. Il rinnovo deve avvenire prima della scadenza e della prossima esecuzione. Durante l’attesa, il server ricontrolla fino alla scadenza se la lettura è indisponibile o il saldo resta basso. Cambiare account o impostazioni annulla l’attesa. L’editor mostra errore o annullamento accanto all’orario originale.
