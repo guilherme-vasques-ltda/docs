@@ -1,12 +1,12 @@
 ---
-title: "Bots de fora"
-sidebarTitle: "Bots de fora"
+title: "Agentes de fora"
+sidebarTitle: "Agentes de fora"
 description: "Converse com o Grok Bot, o Muse, o Dots, os seus Capitães do Capy e o Devin numa conversa privada do Mexerica, enquanto eles continuam rodando no serviço deles."
 ---
 
-Um **Bot de fora** continua rodando no serviço dele, na sua própria conta de lá. O Mexerica só leva a conversa: você escreve numa conversa privada no Mexerica e a resposta volta para a mesma conversa. Só texto.
+Um **Agente de fora** continua rodando no serviço dele, na sua própria conta de lá. O Mexerica só leva a conversa: você escreve numa conversa privada no Mexerica e a resposta volta para a mesma conversa. Só texto.
 
-Comece em **Bots → +**. Cada opção só aparece quando o seu servidor do Mexerica oferece.
+Comece em **Conversas → +**. Cada opção só aparece quando o seu servidor do Mexerica oferece.
 
 <Note>
 As conversas de fora (Grok, Muse, Dots, Capy e Devin) contam juntas: até 12 por pessoa. Cada uma se renova sozinha enquanto é usada e acaba depois de 30 dias sem uso.
@@ -20,7 +20,7 @@ O Grok Bot pede um plano pago do Grok (o período de teste também serve).
 
 <Steps>
   <Step title="Abra a conexão">
-    Clique em **Bots → + → Conectar Bot externo**. Abre uma conversa privada chamada "Grok" (depois "Grok 2"…) na página **Conexão com o Grok**.
+    Clique em **Conversas → + → Conectar Agente externo**. Abre uma conversa privada chamada "Grok" (depois "Grok 2"…) na página **Conexão com o Grok**.
   </Step>
   <Step title="Adicione o conector no Grok">
     Abra o Grok (**Abrir o Grok aqui** ou **Abrir no navegador**), vá em **Connect apps → Add a custom connector**, dê o nome "Mexerica", escolha **Remote HTTPS** e cole o endereço (**Copiar endereço**). Em **Headers**, escreva `Authorization` e cole o valor (**Copiar valor**). O valor só aparece logo depois de conectar.
@@ -30,7 +30,9 @@ O Grok Bot pede um plano pago do Grok (o período de teste também serve).
   </Step>
 </Steps>
 
-A partir daí, quando você escreve, o Mexerica avisa a rotina. O aviso não leva o conteúdo da mensagem: o Grok busca a mensagem pelo conector e responde na conversa. A chave fica guardada cifrada, nunca volta para o app e é apagada quando você desconecta. Só endereços do próprio site do Grok são aceitos.
+A partir daí, quando você escreve, o Mexerica avisa a rotina. O aviso não leva o conteúdo da mensagem: o Grok busca a mensagem pelo conector e responde na conversa. A chave fica guardada cifrada, nunca volta para o app e é apagada quando você desconecta. Use o endereço que aparece na rotina, não o do conector. Ele pode ser do site do Grok ou ter o formato `https://api2.cursor.sh/automations/webhook/<uuid>`.
+
+Se a rotina não salvar, confira o endereço ou a chave do webhook que o app indicar. Se o servidor não puder guardar a chave, fale com quem o administra.
 
 - **Avisar o Grok quando eu escrever** desliga o aviso. **Testar agora** manda um aviso. **Trocar rotina** cola um endereço e uma chave novos.
 - Se o Grok não vier, o Mexerica avisa de novo algumas vezes dentro da meia hora da mensagem (no máximo 20 avisos por hora por conexão). **O Grok recusou ou não está respondendo?** mostra o que conferir.
@@ -43,7 +45,7 @@ O Muse não tem como ser avisado, então ele passa sozinho a cada 15 minutos. As
 
 <Steps>
   <Step title="Abra a conexão">
-    Clique em **Bots → + → Conectar o Muse**. Abre uma conversa privada chamada "Muse" (depois "Muse 2"…) na página **Conexão com o Muse**.
+    Clique em **Conversas → + → Conectar o Muse**. Abre uma conversa privada chamada "Muse" (depois "Muse 2"…) na página **Conexão com o Muse**.
   </Step>
   <Step title="Adicione o conector no Muse">
     No Muse, adicione um conector chamado "Mexerica" com o endereço (**Copiar endereço**). Em **Headers**, adicione `Authorization` com o valor (**Copiar valor**, que só aparece logo depois de conectar).
@@ -61,11 +63,17 @@ Em servidores mais novos, o Muse usa só um **endereço privado**, sem cabeçalh
 
 O Dots roda no ChatGPT e passa pelo Mexerica em horários marcados: por padrão, de hora em hora, das 9h às 17h (horário de Brasília), todos os dias. Uma mensagem fora desse horário é respondida na próxima passada.
 
-Para conectar, clique em **Bots → + → Conectar o Dots (ChatGPT)** e siga os passos da página **Conexão com o Dots**. Faça isso no computador: o app do ChatGPT no celular não adiciona plugins. O passo a passo completo está em [Canais](/pt-br/integrations/channels).
+Para conectar, clique em **Conversas → + → Conectar o Dots (ChatGPT)** e siga os passos da página **Conexão com o Dots**. Faça isso no computador: o app do ChatGPT no celular não adiciona plugins. O passo a passo completo está em [Canais](/pt-br/integrations/channels).
 
 - **Mudar os horários:** na página da conexão, ajuste **Horários de passagem** e clique em **Salvar horários**. Depois, copie a mensagem de novo e cole para o Dots.
 - **Se ele não passar:** o estado diz, por exemplo, "O Dots não passou às 14:00". Peça no ChatGPT para ele passar no Mexerica agora.
 - **Endereço privado:** funciona como uma senha. Cole só no ChatGPT e use **Gerar novo endereço** se alguém viu.
+
+## Quanto tempo o Grok, o Muse e o Dots têm para responder
+
+Nos servidores atualizados, o **Grok** tem 30 minutos para buscar sua mensagem. O **Muse** tem 60 minutos por padrão. O **Dots** pode buscar a mensagem até 30 minutos depois da segunda visita prevista, mesmo que seja no dia seguinte. Se você mudar os horários, a nova agenda vale para os próximos envios.
+
+Na primeira busca, o prazo recomeça. O Mexerica reserva a mensagem por 10 minutos. Se ainda não houver resposta, o Agente pode buscar a mesma mensagem mais uma vez na próxima visita dentro do prazo. Com a rotina ligada, o Grok pode receber outro aviso. Depois da segunda busca, o Agente tem 30 minutos para responder.
 
 ## Capitães do Capy e Devin
 
@@ -73,7 +81,7 @@ Converse com os seus Capitães do Capy ou com o Devin. O Mexerica manda o que vo
 
 <Steps>
   <Step title="Cole a sua chave">
-    Clique em **Bots → + → Conversar com um Capitão do Capy** (ou **Conversar com o Devin**). Na primeira vez, cole a sua chave. No Capy, ela fica em **Settings › API**. No Devin, em **Settings › API keys**, junto com a sua organização (começa com `org-`). **Testar e salvar** confere a chave antes de guardar.
+    Clique em **Conversas → + → Conversar com um Capitão do Capy** (ou **Conversar com o Devin**). Na primeira vez, cole a sua chave. No Capy, ela fica em **Settings › API**. No Devin, em **Settings › API keys**, junto com a sua organização (começa com `org-`). **Testar e salvar** confere a chave antes de guardar.
   </Step>
   <Step title="Escolha com quem conversar">
     O Capy lista os seus Capitães (os arquivados ficam de fora). **Começar conversa** abre uma conversa privada com o nome do Capitão. Se já existe conversa com esse Capitão, **Abrir conversa** leva até ela. Cada conversa com o Devin é uma sessão nova do Devin.
@@ -82,7 +90,7 @@ Converse com os seus Capitães do Capy ou com o Devin. O Mexerica manda o que vo
 
 - Todas as conversas com Capitães ficam juntas numa linha **Capy** na lista.
 - Só entra o que chega depois da sua primeira mensagem naquela conversa: o histórico anterior do Capitão fica no Capy, por maior que seja. Respostas longas são cortadas em 8.000 caracteres.
-- A chave fica guardada cifrada no servidor do Mexerica, nunca volta para o app nem para os Bots e é apagada quando você desconecta.
+- A chave fica guardada cifrada no servidor do Mexerica, nunca volta para o app nem para os Agentes e é apagada quando você desconecta.
 
 ### Capitães do Capy na barra lateral
 
@@ -92,11 +100,13 @@ Em servidores compatíveis, a barra lateral tem o grupo **Capitães do Capy**. C
 - **Na fila** quer dizer que o Capy aceitou a mensagem. Ainda não é uma resposta.
 - **Trabalhos:** expanda um Capitão para ver os trabalhos ativos e os subagentes dele.
 - A escolha dura até você fechar o app ou trocar de conexão. O uso pode gastar créditos da sua conta do Capy.
+- **Recolher e reordenar (computador):** **Capitães do Capy** abre e fecha pela seta, e o app lembra. **Gerenciar** aparece ao passar o mouse no título ou ao chegar nele pelo teclado. Com os Capitães do Capy na lista, os seus Agentes ficam em **Meus Agentes** mesmo antes de criar um grupo. Arraste uma seção pelo título (Capitães do Capy, um grupo ou **Meus Agentes**) para mudar a ordem, ou use **Mover para cima** e **Mover para baixo** no menu. A ordem dos grupos fica na sua conta; a posição de Capitães do Capy e Meus Agentes fica naquele computador.
 
 ## Estado e desconexão
 
 O estado no topo de cada conversa diz como está a conexão. Clique nele para abrir de novo a página da conexão.
 
 - **Desconectar**, na página da conversa, encerra aquela conversa. No Grok e no Muse, remova também o conector (e a rotina do Grok) no serviço deles. No Dots, remova o plugin no ChatGPT.
-- **O que o estado garante:** "Aviso aceito" só diz que o Grok recebeu o aviso. "Buscou sua mensagem" diz que o Bot pegou o texto. Só "Resposta salva" confirma que a resposta chegou.
+- **O que o estado garante:** "Aviso aceito" só diz que o Grok recebeu o aviso. "Buscou sua mensagem" diz que o Agente pegou o texto. Só "Resposta salva" confirma que a resposta chegou.
+- Nos servidores com bloqueio de equipe para entrega externa, bloquear explicitamente a equipe encerra as conexões de entrega do Grok, do Muse e do Dots e preserva o histórico. Depois de desbloquear, conecte de novo para fazer novos pedidos.
 - **Desconectar o Capy** (ou o Devin), na janela do **+**, apaga a sua chave e encerra todas essas conversas. As conversas continuam no Capy ou no Devin. Apague a chave lá também se não for mais usar.

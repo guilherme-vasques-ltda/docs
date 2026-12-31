@@ -4,15 +4,23 @@ sidebarTitle: "Desktop"
 description: "Usá Mexerica Desktop en Mac, Windows o Linux: Berga, pestañas de trabajo, Drive, Incognito, PRs de GitHub y configuración."
 ---
 
-**Mexerica Desktop** junta a **Berga**, tus Bots especialistas y las herramientas diarias en una sola ventana en **macOS (Apple Silicon e Intel)**, **Windows** y **Linux**.
+**Mexerica Desktop** junta a **Berga**, tus Agentes especialistas y las herramientas diarias en una sola ventana en **macOS (Apple Silicon e Intel)**, **Windows** y **Linux**.
+
+Abrí los archivos PDF adjuntos junto al chat. En el tablero del proyecto, descargá el HTML para guardar una copia de las tareas visibles. Los administradores del equipo pueden desactivar la memoria o las instrucciones sin borrar el contenido guardado.
 
 ## Instalar, sincronizar y actualizar
 
-Descargá el instalador en [mexerica.app/download](https://mexerica.app/download). Para sumar otra computadora o el celular, instalá la app e **iniciá sesión con la misma cuenta** — tus equipos, Berga, Bots e historial se sincronizan solos. Si preferís, compilá desde [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+Si Desktop se conecta a Mexerica a través del proxy HTTP o HTTPS del sistema, las herramientas de los Agentes usan el mismo proxy en las sesiones nuevas. El proxy que configurás en la terminal tiene prioridad. Para estas herramientas, usá HTTP o HTTPS en lugar de SOCKS.
 
-En **Configuración → Actualizaciones** elegís **Instalar actualizaciones automáticamente**, buscás una versión nueva y reiniciás la app para instalarla.
+Descargá el instalador en [mexerica.app/download](https://mexerica.app/download). Para sumar otra computadora o el celular, instalá la app e **iniciá sesión con la misma cuenta** — tus equipos, Berga, Agentes e historial se sincronizan solos. Si preferís, compilá desde [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+En **Configuración → Actualizaciones** elegís **Instalar actualizaciones automáticamente**, buscás una versión nueva y reiniciás la app para instalarla. En Linux, después de reiniciar para instalar una actualización de AppImage, esperá hasta 10 segundos antes de volver a abrir Mexerica.
+
+La barra lateral muestra cuando hay una actualización disponible, descargándose o lista, y un aviso ofrece reiniciar en el momento o dejarlo para después. Si lo dejás para después, el aviso no vuelve para esa versión. Con **Instalar actualizaciones automáticamente** activado, que es lo predeterminado, la app se reinicia sola después de 10 minutos sin usar el teclado ni el mouse, y solo si no hay nada en curso: ningún Agente respondiendo, terminal abierta, transferencia de archivos, grabación, llamada ni texto sin enviar. Si no puede confirmarlo, no se reinicia. En Linux, el paquete `.deb` siempre necesita un reinicio manual.
 
 Para ver tu versión, abrí **Configuración → Ayuda → Acerca de Mexerica**, o el botón **?** al final de la barra lateral. **Copiar versión** copia solo el número de versión. La misma pantalla tiene **Buscar actualizaciones**, las descargas, la documentación y los enlaces a los Términos, la privacidad y las licencias.
+
+Después de actualizar, una ventana muestra una vez qué cambió en cada versión desde la última que usaste. Espera a que no haya nada en curso. Para abrirla otra vez, andá a **Configuración → Ayuda → Novedades**. **Ver las notas completas** abre las [Novedades](/es-ar/changelog).
 
 ### Términos y privacidad
 
@@ -20,7 +28,7 @@ Cuando iniciás sesión, leés los Términos del Servicio y la Política de Priv
 
 ## Conectar tu propio servidor
 
-Para que tus Bots trabajen día y noche, conectá un servidor Linux tuyo. En Desktop, abrí **Configuración → Equipos e IA → Agregar computadora → Tu propio computadora** y elegí una forma:
+Para que tus Agentes trabajen día y noche, conectá un servidor Linux tuyo. En Desktop, abrí **Configuración → Equipos e IA → Agregar computadora → Tu propio computadora** y elegí una forma:
 
 - **SSH:** escribí `usuario@servidor` y hacé clic en **Conectar**. Desktop usa las claves SSH que ya están en tu computadora y nunca las envía a Mexerica. Si nunca entraste a ese servidor, primero ejecutá `ssh usuario@servidor` una vez en una terminal y aceptá su clave.
 - **Comando:** copiá el comando que aparece y ejecutalo en el servidor. Funciona una sola vez y vence en una hora. No lo compartas.
@@ -33,7 +41,7 @@ El servidor necesita Linux (x64 o ARM64) y acceso a internet. Queda solo en tu c
 
 ## Qué hay en la barra lateral
 
-- **Berga, Bots y Trabajos:** charlá con Berga (CEO fijado arriba), Bots especialistas, canales grupales, trabajos e **Incognito** (chat cifrado de extremo a extremo).
+- **Berga, Agentes y Trabajos:** charlá con Berga (CEO fijado arriba), Agentes especialistas, canales grupales, trabajos e **Incognito** (chat cifrado de extremo a extremo).
 - **Bandeja de entrada:** solo lo que espera tu decisión — preguntas, aprobaciones, tarjetas de secretos de la Bóveda, menciones y pedidos de acceso a la computadora.
 - **Drive, Documentos y Wiki:** biblioteca Markdown del equipo con historial de revisiones y **Preguntar sobre la selección** (mirá [Drive y Archivos](/es-ar/areas/drive)).
 - **Proyectos y Tareas compartidas:** repositorios de GitHub agrupados por sistema y tareas 1:1 entre colegas.
@@ -47,24 +55,32 @@ Al lado de cualquier chat podés abrir pestañas integradas:
 
 - **Proyectos** — vista general del proyecto activo y sus trabajos.
 - **Navegador** — pestañas web integradas con **anotaciones con pines** sobre la página y soporte para extensiones (mirá [Navegador integrado](#navegador-integrado)).
-- **Archivos** — archivos de Bot/almacenamiento con Papelera (hasta 100 borrados definitivos por pedido).
+- **Archivos** — archivos de Agente/almacenamiento con Papelera (hasta 100 borrados definitivos por pedido).
 - **Terminal local** — PTY corriendo en tu propia computadora.
 - **Terminal de IA** — terminal en la computadora donde corre la conversación activa.
 - **Mapas** (`/mapa` / `/map`) — diagramas de flujo y arquitectura (incluye modo 3D isométrico).
 - **Pantallas** (`/tela` / `/screen`) — conjuntos de pantallas clicables y prototipos.
 - **Monitoreo** — chequeos de disponibilidad de proveedores conectados (Better Stack, Grafana, etc.).
-- **Desktop** — mirá o hacé clic en **Tomar el control** en la pantalla de una computadora o Box conectada mientras trabaja un Bot.
+- **Desktop** — mirá o hacé clic en **Tomar el control** en la pantalla de una computadora o Box conectada mientras trabaja un Agente. Si el aviso pide grabación de pantalla o accesibilidad, autorizá la app indicada en Configuración del Sistema → Privacidad y seguridad en la Mac remota. Si alguien dejó de compartir la pantalla, esperá dos minutos antes de volver a intentar.
+
+**Nueva pestaña** también muestra tus favoritos y hasta seis destinos recientes. Escribí una dirección para abrirla en el navegador. Las terminales y el monitoreo están en **Avanzado**. El número de pestañas abre la lista de páginas, donde duplicás la pestaña actual, cerrás las otras o reabrís la última que cerraste.
 
 ## Navegador integrado
 
-- **Sonido:** las pestañas que abren los Bots empiezan silenciadas. Las tuyas empiezan con sonido. Usá el botón del parlante, o **Silenciar pestaña** y **Activar el sonido de la pestaña** en el menú de la pestaña. La elección vale solo para esa pestaña, hasta que la cierres.
-- **Las pestañas de los Bots se cierran solas** después de **15 minutos** sin uso. Nunca se cierran la pestaña que estás mirando, una que te está esperando (como un inicio de sesión) ni las tuyas.
-- **Anuncios:** las pestañas de los Bots saltean una lista corta de sitios de anuncios y rastreo. Los sitios que visitás vos no cambian.
-- **Sin interrupciones:** si un Bot quiere mostrarte una página mientras estás en otra parte de la app, espera en la conversación de ese Bot.
+Abrí **Perfiles del navegador** en la barra del navegador. Cada combinación de cuenta y equipo tiene su propio perfil **Personal**. Para usar dos cuentas en el mismo sitio, poné un nombre al perfil de trabajo y hacé clic en **Crear**. Elegí **Temporal** para navegar sin pestañas guardadas ni extensiones. Si aparece **Navegador anterior**, elegilo para vincular los datos que antes se compartían solo a esta cuenta y este equipo.
+
+En **Pestañas del navegador**, guardá o volvé a abrir un grupo de pestañas, importá favoritos desde un archivo HTML o el historial de Chrome desde un archivo JSON. En **Datos del navegador**, usá **Borrar caché** para actualizar los archivos del sitio. **Olvidar sitio** también puede cerrar tu sesión en subdominios relacionados. En sitios HTTPS, podés autorizar el próximo pedido de permiso si llega en un minuto.
+
+Tu Agente tiene un perfil aparte. En la vista previa del chat en esta computadora, elegí **Abrir pestaña** para seguir lo que hace. Para iniciar sesión en privado, elegí primero **Tomar el control**. La imagen desaparece y el Agente queda en pausa aunque cambies de pestaña. Elegí **Devolver al Agente** para continuar o **Cerrar pestaña** para terminar. Desactivá **Vista en vivo** para ocultar la imagen.
+
+- **Sonido:** las pestañas que abren los Agentes empiezan silenciadas. Las tuyas empiezan con sonido. Usá el botón del parlante, o **Silenciar pestaña** y **Activar el sonido de la pestaña** en el menú de la pestaña. La elección vale solo para esa pestaña, hasta que la cierres.
+- **Las pestañas de los Agentes se cierran solas** después de **15 minutos** sin uso. Nunca se cierran la pestaña que estás mirando, una que te está esperando (como un inicio de sesión) ni las tuyas.
+- **Anuncios:** las pestañas de los Agentes saltean una lista corta de sitios de anuncios y rastreo. Los sitios que visitás vos no cambian.
+- **Sin interrupciones:** si un Agente quiere mostrarte una página mientras estás en otra parte de la app, espera en la conversación de ese Agente.
 
 ## Simulador de celular
 
-Mirá el simulador de iPhone o Android al lado de la conversación mientras un Bot trabaja en tu app. En una conversación de un proyecto que está en esta computadora, abrí el menú del proyecto y elegí **Simulador de celular**.
+Mirá el simulador de iPhone o Android al lado de la conversación mientras un Agente trabaja en tu app. En una conversación de un proyecto que está en esta computadora, abrí el menú del proyecto y elegí **Simulador de celular**.
 
 - **iPhone:** necesita una Mac con Xcode. Para tocar la pantalla del iPhone, hacé clic en **Abrir en Simulator**.
 - **Android:** necesita Android Studio.
@@ -79,12 +95,14 @@ Pedile a una IA que describa o lea una imagen y usá la respuesta en tu mensaje.
 3. Elegí el proveedor y el modelo, y decí qué querés saber.
 4. Hacé clic en **Enviar para analizar**, revisá el texto y hacé clic en **Sumar al borrador**.
 
-- Necesita un proveedor con un modelo de imágenes conectado en **Configuración → IA de los Bots**. La imagen va a ese proveedor, que puede cobrarte.
+- Necesita un proveedor con un modelo de imágenes conectado en **Configuración → IA de los Agentes**. La imagen va a ese proveedor, que puede cobrarte.
 - **Reducir imágenes grandes** ajusta la imagen a 1568 px y 5 MB. Desactivalo para mandar una captura larga en su tamaño original, hasta 5 MB.
 
 ## Catálogo
 
 **Catálogo**, en la barra lateral, reúne las pestañas **Conectores**, **Plugins**, **Apps de los dispositivos** y **Marketplace**. Para abrir **Configuración**, hacé clic en tu foto abajo de la barra lateral o usá **⌘,** en Mac y **Ctrl+,** en Windows y Linux.
+
+Las pestañas están en un panel lateral que podés contraer, con las categorías debajo de **Conectores**. El menú al lado de la búsqueda ordena la lista y muestra todos los servicios, solo los **Mexerica Native** o solo los **Mexerica Plugins**. Hasta seis apps conectadas aparecen primero.
 
 ## Agregar un artefacto a Favoritos
 
@@ -97,7 +115,7 @@ Usá la estrella en la pestaña de un artefacto, o **Agregar a Favoritos** en el
 
 ## Mapas en el chat
 
-Cuando un Bot responde con lugares (direcciones, locales, paradas de un recorrido), el mensaje puede incluir un **mapa** con pines numerados, la lista de lugares y un botón **Abrir en el mapa** que abre OpenStreetMap en tu navegador.
+Cuando un Agente responde con lugares (direcciones, locales, paradas de un recorrido), el mensaje puede incluir un **mapa** con pines numerados, la lista de lugares y un botón **Abrir en el mapa** que abre OpenStreetMap en tu navegador.
 
 - El mapa lo dibuja el servidor de Mexerica con imágenes de OpenStreetMap apenas aparece el mensaje. Tu dispositivo solo abre OpenStreetMap cuando hacés clic en **Abrir en el mapa**.
 - Un administrador puede desactivar los mapas del equipo en **Configuración → General → Mapas en el chat**. Si está apagado o no se puede dibujar, el mensaje muestra solo la lista.
@@ -120,19 +138,21 @@ Para desactivarlo, andá a **Configuración → Apariencia → Documentos** y de
 - Activalo en **Configuración → Privacidad y seguridad → Privacidad**, en el menú **Ver**, desde la paleta de comandos (**Cmd/Ctrl+K**) o con **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows y Linux). Mientras está activo, se ve el aviso **Modo transmisión activado** en la esquina de la ventana.
 - Arranca apagado y se guarda en esta computadora.
 
+¿También querés ocultar nombres? En **Términos personalizados para ocultar**, escribí un nombre o término por línea y elegí **Guardar cambios**. Activá el modo y revisá la pantalla. La lista queda en esta computadora y se borra cuando cerrás sesión. El texto copiado sigue incluyendo los nombres.
+
 <Warning>
   El Modo transmisión es **solo visual**. No cambia lo que copiás, escribís o enviás, ni reemplaza la protección del servidor. Tampoco cubre la terminal, páginas del navegador integrado ni bloques muy grandes. Cerrá lo sensible antes de compartir.
 </Warning>
 
-## Deshacer una respuesta del Bot
+## Deshacer una respuesta del Agente
 
-Cuando un Bot que se ejecuta en esta computadora cambia archivos al responder, una línea debajo de la respuesta muestra **Cambios · N archivos**, con la cantidad de archivos creados, modificados y eliminados, y un botón **Deshacer** (bloqueado mientras un Bot trabaja).
+Cuando un Agente que se ejecuta en esta computadora cambia archivos al responder, una línea debajo de la respuesta muestra **Cambios · N archivos**, con la cantidad de archivos creados, modificados y eliminados, y un botón **Deshacer** (bloqueado mientras un Agente trabaja).
 
 - **Deshacer** abre una página en lugar de la conversación. La conversación queda igual; solo los archivos vuelven al estado anterior a la respuesta. Esto incluye todo lo que cambió en la carpeta durante la respuesta, incluso lo que guardaste vos en ese tiempo.
 - Los archivos que se pueden recuperar aparecen con casillas marcadas. Los que **quedan como están** muestran el motivo, por ejemplo: "Modificado en una respuesta posterior. Deshacé esa primero." o "Demasiado grande para guardar (más de 5 MB)."
 - Los archivos creados por la respuesta van a la Papelera. En un sistema sin Papelera, quedan donde están.
 - Justo antes de escribir y otra vez antes de enviar a la Papelera, Mexerica lee cada archivo de nuevo. Si ya no está como lo dejó la respuesta, queda como está en lugar de sobrescribirse.
-- Si funciona, la página muestra cuántos archivos se recuperaron y cuántos fueron a la Papelera. La línea debajo de la respuesta muestra **Deshecho** y tu próximo mensaje le indica al Bot, en una frase fija sin nombres de archivos, que se restauraron archivos.
+- Si funciona, la página muestra cuántos archivos se recuperaron y cuántos fueron a la Papelera. La línea debajo de la respuesta muestra **Deshecho** y tu próximo mensaje le indica al Agente, en una frase fija sin nombres de archivos, que se restauraron archivos.
 - Cuando dos o más respuestas modificaron archivos, **Cambios en esta conversación · N archivos** encima del cuadro de mensaje abre la misma página para toda la conversación.
 
 Límites:
@@ -141,20 +161,20 @@ Límites:
 - Si la línea no aparece justo después de la respuesta (por ejemplo, si saliste de la conversación y volviste), aparece cuando se actualiza la conversación. Los cambios siempre están en la página de la conversación.
 - Los archivos que suelen guardar contraseñas o claves (archivos `.env`, `.pem`, `.key`, `id_rsa` y `.npmrc`) nunca se guardan y siempre quedan como están.
 - En una carpeta muy grande (más de 50.000 elementos), los archivos creados por la respuesta pueden quedar como están en lugar de ir a la Papelera, para no eliminar por error algo que ya existía.
-- Las versiones solo quedan en esta computadora durante 7 días. No se guardan respuestas que cambian una cantidad muy grande de archivos. Los Bots en la nube no están incluidos y las apps de celular todavía no muestran esta función.
-- En **Configuración → Privacidad y seguridad → Seguridad → Versiones de archivos**, desactivá **Guardar versiones de archivos en cada respuesta del Bot** (activado por defecto) o eliminá todas las versiones guardadas con **Borrar versiones**.
+- Las versiones solo quedan en esta computadora durante 7 días. No se guardan respuestas que cambian una cantidad muy grande de archivos. Los Agentes en la nube no están incluidos y las apps de celular todavía no muestran esta función.
+- En **Configuración → Privacidad y seguridad → Seguridad → Versiones de archivos**, desactivá **Guardar versiones de archivos en cada respuesta del Agente** (activado por defecto) o eliminá todas las versiones guardadas con **Borrar versiones**.
 
-## Uso de recursos de los Bots
+## Uso de recursos de los Agentes
 
-Abrí **Uso de recursos de los Bots** cerca del final de la barra lateral para ver el procesador y la memoria que usan los trabajos activos que Mexerica ejecuta directamente en esta computadora.
+Abrí **Uso de recursos de los Agentes** en tu perfil (tus iniciales al final de la barra lateral), arriba de **Estadísticas**, para ver el procesador y la memoria que usan los trabajos activos que Mexerica ejecuta directamente en esta computadora.
 
-- Buscá por nombre de trabajo o Bot y seleccioná una columna para ordenar por mayor uso. El uso del procesador necesita dos lecturas. Podés seleccionar hasta 50 trabajos a la vez.
+- Buscá por nombre de trabajo o Agente y seleccioná una columna para ordenar por mayor uso. El uso del procesador necesita dos lecturas. Podés seleccionar hasta 50 trabajos a la vez.
 - La primera versión no muestra trabajos iniciados por programas instalados por separado o en otras computadoras, aunque sean del mismo equipo, y nunca actúa sobre ellos.
 - Aparece en servidores compatibles y el administrador del servidor puede desactivarla. Las lecturas quedan en esta computadora.
 
 ## Resumen del equipo en Estadísticas
 
-Arriba de **Estadísticas**, **Resumen de las conversaciones con los Bots** dice en una o dos frases cuántas preguntas te esperan y cuántos trabajos se terminaron en los últimos 7 días.
+Arriba de **Estadísticas**, **Resumen de las conversaciones con los Agentes** dice en una o dos frases cuántas preguntas te esperan y cuántos trabajos se terminaron en los últimos 7 días.
 
 - El servidor hace la cuenta, sin IA, usando solo conversaciones que podés abrir.
 - Las preguntas son solo las de tus propias conversaciones. El número puede ser menor que el de la **Bandeja de entrada**, que también muestra aprobaciones y otros pedidos.
@@ -162,7 +182,9 @@ Arriba de **Estadísticas**, **Resumen de las conversaciones con los Bots** dice
 
 ## Notificaciones en la computadora
 
-La computadora te avisa cuando un Bot termina, falla o te está esperando, y cuando alguien te menciona. Si la ventana que estás usando ya muestra esa conversación, no hay notificación.
+Cuando un Agente escribe en un chat que seguís, Desktop te avisa incluso en segundo plano. Hacé clic en el aviso para abrir el chat. Para desactivar estos avisos, hacé clic derecho en el chat y elegí **Dejar de seguir el chat**. Los mensajes viejos y los chats de Slack no generan estos avisos.
+
+La computadora te avisa cuando un Agente termina, falla o te está esperando, y cuando alguien te menciona. Si la ventana que estás usando ya muestra esa conversación, no hay notificación.
 
 **Al hacer clic en una notificación** se abre el lugar exacto: el mensaje con la mención, la tarjeta que espera aprobación en la **Bandeja de entrada** o la última respuesta del trabajo.
 
@@ -184,18 +206,20 @@ Cuando una respuesta tarda más de **10 segundos**, una línea corta puede ense�
 Pausá los avisos por un rato, por ejemplo durante una reunión. Andá a **Configuración → Apariencia → Avisos y enfoque**, hacé clic en **Pausar avisos** y elegí **1 hora**, **2 horas**, hasta las 8 de la mañana o **Hasta que lo desactive**.
 
 - Los avisos vuelven solos a la hora que se muestra. Para que vuelvan antes, hacé clic en **Reanudar avisos ahora**.
-- Te seguimos avisando cuando un Bot necesita tu respuesta o aprobación, y sobre la seguridad de tu cuenta.
+- Te seguimos avisando cuando un Agente necesita tu respuesta o aprobación, y sobre la seguridad de tu cuenta.
 - No se pierde nada: todo queda en la **Bandeja de entrada** y en las conversaciones. Los avisos retenidos no se mandan de nuevo después.
 - La pausa sigue a tu cuenta: vale para todos tus equipos de trabajo, computadoras y celulares.
 
 ## GitHub y paneles de operaciones
+
+`github_unavailable` (503): GitHub no está disponible en este momento. Volvé a intentarlo más tarde.
 
 Junto a Kubernetes, Grafana, Linear, GitLab y bases de datos, Desktop muestra árboles de archivos modificados, diffs, chequeos y acciones de PR en **GitHub** (**Aprobar**, **Pedir cambios**, **Comentar** y **Merge** vía `merge`, `squash` o `rebase`) usando tu sesión local `gh auth login`.
 
 ## Voz, Skyberga y Configuración
 
 - **Voz y Mamute:** dictado, voz **Live**, Berga por voz y transcripción de medios en [Voz y Mamute](/es-ar/apps/voice).
-- **Skyberga (macOS):** barra flotante y pines en pantalla con Apuntar y Preguntar en [Skyberga](/es-ar/apps/skyberga).
+- **Skyberga (macOS):** barra flotante y Señalar y Pedir en [Skyberga](/es-ar/apps/skyberga).
 - **Atajos:** mirá la lista completa en [Atajos de teclado](/es-ar/apps/shortcuts).
 
 ### Qué hay en Configuración
@@ -204,11 +228,51 @@ Algunos ítems aparecen solo cuando tu servidor ofrece la función o cuando admi
 
 - **Vos:** **Perfil**, **Apariencia**, **Memorias e instrucciones**, **Sincronizar mi configuración** y **Archivos y almacenamiento**.
 - **Equipo:** **General**, **Miembros**, **Proyectos**, **Facturación**, **Skills**, **Archivado** y **Registro de auditoría**.
-- **Bots:** **Ajustes de los Bots**.
-- **IA y voz:** **IA de los Bots**, **Voz**, **Búsqueda web** y **Creación de imágenes**.
+- **Agentes:** **Ajustes de los Agentes**.
+- **IA y voz:** **IA de los Agentes**, **Voz**, **Búsqueda web** y **Creación de imágenes**.
 - **Computadoras:** **Esta computadora**, **Apps de los dispositivos**, **Skyberga** y **Equipos e IA**.
 - **Conexiones:** **Webhooks**.
 - **Privacidad y seguridad:** **Seguridad**, **Dispositivos con sesión iniciada**, **Apps conectadas**, **Bóveda**, **Privacidad**, **Aprobación de acciones**, **Aprobaciones automáticas** y la [revisión de órdenes ocultas](/es-ar/security/hidden-order-check).
 - **Actualizaciones**, **Ayuda** y, para quien administra el servidor, **Administración del servidor**.
 
 **Apariencia** tiene el tema, el idioma, el **Formato de hora**, **Avisos y enfoque**, **Documentos**, **Consejos durante la espera** y **Enter inicia una nueva línea**. **Privacidad** tiene los informes de fallas y uso (desactivados por defecto) y **Modo transmisión**.
+
+### Invitaciones al equipo y actividad de los Agentes
+
+Para invitar a alguien, andá a **Configuración** → **Miembros** y elegí **Invitar**. Si una cuenta nueva tiene una invitación, ve **Unirse a un equipo** después del aviso de IA. Elegí **Unirse** y después **Continuar**. Para rechazar una invitación pendiente en tu espacio de trabajo, abrí **Invitaciones de equipo** y elegí **Rechazar**.
+
+Para ver qué herramientas usaron los Agentes en los chats del equipo, abrí **Configuración** → **Registro de auditoría** y elegí **Todos los eventos**. Desactivá **Solo mutaciones** para incluir acciones como leer archivos. Las respuestas de solo texto y los chats de incógnito no aparecen ahí.
+
+## Abrir y descargar una página del Agente
+
+En una página privada, abrí la revisión de comentarios. Marcá hasta cinco lugares y escribí un pedido en cada uno. Revisá las imágenes, editá o borrá los pedidos y agregalos juntos al chat original. El borrador espera a que lo envíes.
+
+Cuando tu Agente muestra una página HTML en la conversación, también queda guardada en **Archivos** del Agente, dentro de **Artefactos**. Cada versión nueva es un archivo aparte. No se publica nada.
+
+En la tarjeta de la página:
+
+- **Abrir** muestra la versión guardada en el navegador de la app. El enlace es privado y dura unos minutos.
+- **Descargar** guarda la página en un único archivo HTML.
+- Si aparece **No se guardó en Drive**, usá **Volver a intentar**.
+
+Las páginas usan el espacio de almacenamiento del dueño del Agente. Las páginas que pide otra persona no se guardan.
+
+## Publicar una página del Agente en la web
+
+Si tu servidor publica páginas, la tarjeta también tiene **Publicar**. Nada queda en línea antes de que confirmes.
+
+- La página recibe su propia dirección en `mexerica.page` y empieza como **Solo vos**. En **Compartir**, elegí **Cualquier persona con el enlace** para que la abran sin iniciar sesión.
+- Si tu servidor tiene activada la revisión previa, la página queda privada hasta que se apruebe la versión solicitada. Los cambios públicos esperan aprobación mientras la última versión aprobada sigue en línea. En Desktop 0.183.0, consultá el estado en **Mis páginas**: **En revisión**, **Aprobada para publicar**, **Rechazada**. Si hay un motivo de rechazo, aparece en la app. Las fotos de perfil nuevas también se revisan y el servidor rechaza expresiones claramente ofensivas en nombres y nombres de usuario. En el perfil aparecen los mismos estados cuando se revisa una foto nueva.
+- Una versión nueva del Agente no cambia la página en línea. Usá **Actualizar página** cuando quieras. La dirección sigue igual.
+- Cada cuenta puede publicar 10 páginas nuevas por mes. Actualizar no cuenta, y eliminar no devuelve una página al mes.
+- En **Configuración → Vos → Mis páginas**, abrí, compartí, renombrá o eliminá tus páginas. El botón con el nombre del Agente abre su chat con la versión más nueva adjunta. Si ese Agente se archivó, usá **Elegir un Agente**.
+- Las páginas publicadas vencen a los 30 días. Si el equipo donde publicaste la página tiene Cloud activo, vence a los seis meses. En **Mis páginas** aparece el aviso y podés renovar. Una página vencida sale de la web, pero se puede renovar en la misma dirección.
+- Si eliminás una página, se borran para siempre la publicación y su historial. También se borran el HTML original y las versiones que siguen vinculados a la página en el Drive del Agente.
+
+## MCP · OAuth
+
+En **Apps conectadas**, revisá el último uso de cada cliente OAuth de `/mcp`. Elegí **Revocar acceso** y confirmá. Esto cierra todas las sesiones de este cliente MCP.
+
+## Revisar el resultado de un cambio
+
+En **Mis páginas**, anotá el objetivo de una página publicada y elegí páginas similares que no van a cambiar. Volvé a los 14 y 28 días. Ingresá datos de períodos iguales antes y después. Si cambió la versión o faltan datos, evitá sacar conclusiones. Guardá tu decisión. Una mejora no prueba la causa. El aviso privado en la bandeja abre Mis páginas y espera durante el modo de concentración.

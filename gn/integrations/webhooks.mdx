@@ -1,17 +1,17 @@
 ---
 title: "Webhooks"
 sidebarTitle: "Webhooks"
-description: "Emombe'u ne sistema-pe peteĩ Bot ombohovái, ndoikói térã oikotevẽ jave nde rehe, ha emombáy peteĩ Bot ambue servicio ohenói jave."
+description: "Emombe'u ne sistema-pe peteĩ Agente ombohovái, ndoikói térã oikotevẽ jave nde rehe, ha emombáy peteĩ Agente ambue servicio ohenói jave."
 ---
 
 Peteĩ webhook ha'e aviso automático mokõi sistema apytépe, oñemondóva HTTPS ñehenói ramo. Mexerica-pe oiko mokõi gotyo:
 
 - **Osẽva (outbound):** Mexerica omombe'u ne sistema-pe oiko jave peteĩ mba'e peteĩ ñemongetápe. Peteĩ equipo administrador omohenda.
-- **Oikéva (trigger):** ambue servicio ohenói peteĩ Mexerica dirección ha omombáy peteĩ Bot. Ejerure Bot-pe ojapo.
+- **Oikéva (trigger):** ambue servicio ohenói peteĩ Mexerica dirección ha omombáy peteĩ Agente. Ejerure Agente-pe ojapo.
 
 ## Webhook osẽva
 
-Eipuru resegi hag̃ua peteĩ proceso Mexerica okápe rehecha'ỹre jey jey opápa Bot. Ejemplo: eñongatu mbohovái ne sistema tee-pe, térã emomarandu oĩva turno-pe peteĩ trabajo ndoikói jave.
+Eipuru resegi hag̃ua peteĩ proceso Mexerica okápe rehecha'ỹre jey jey opápa Agente. Ejemplo: eñongatu mbohovái ne sistema tee-pe, térã emomarandu oĩva turno-pe peteĩ trabajo ndoikói jave.
 
 <Info>
   **Equipo administrador** añónte ojapo ha omoambue webhook. Pantalla oĩ Desktop aplicación-pe.
@@ -46,10 +46,11 @@ Eipuru resegi hag̃ua peteĩ proceso Mexerica okápe rehecha'ỹre jey jey opáp
 ### Alcance
 
 - **Session-bound (default):** ojapyhy ñemongeta pyahu añónte oñepyrũva Mexerica API rupive `nuphos_ask` ha ko webhook `webhook_id` ndive. Upe ñemongeta trabajo oipe'áva avei oike. Ehecha [API ha MCP](/en/developers/api-and-mcp).
-- **Team-wide:** ojapyhy opa ñemongeta ocompartíva equipo ndive. Ñemongeta privado ha ñemongeta Bot ndive ndoikéi.
+- **Team-wide:** ojapyhy opa ñemongeta ocompartíva equipo ndive. Ñemongeta privado ha ñemongeta Agente ndive ndoikéi.
 
 ### Evento-kuéra
 
+- `session.started` — Eiporavo **Ñomongeta oñepyrũ** rehupyty hag̃ua marandu API omoñepyrũvo ñomongeta ko webhook ndive.
 - **Reply finished** (`session.turn.completed`): ñemongeta ombohovái pama.
 - **Reply failed** (`session.turn.failed`): mbohovái opa jejavy reheve.
 - **Input needed** (`session.input_required`): ñemongeta oha'arõ mbohovái, aprobación térã jeike.
@@ -139,24 +140,24 @@ Límite: 20 webhook equipo-pe ha 10 header peteĩteĩme.
 
 ## Webhook oikéva
 
-Eipuru peteĩ Bot oreacciona hag̃ua mba'e okapegua rehe: pull request ojepe'áva, pago, monitoreo alerta térã proceso paha.
+Eipuru peteĩ Agente oreacciona hag̃ua mba'e okapegua rehe: pull request ojepe'áva, pago, monitoreo alerta térã proceso paha.
 
 ### Ejapo peteĩ
 
-1. Eipe'a ñemongeta ne Bot ndive ha ejerure. Ejemplo: "Ejapo peteĩ webhook GitHub-pe g̃uarã. Peteĩ pull request ojepe'a jave, ehecha ha emombe'u chéve riesgo."
-2. Bot ome'ẽ ndéve dirección (`https://…/webhooks/…`), secreto ha header eipurútava. Secreto oñeme'ẽ upe jave añónte. Eñongatu tenda seguro-pe.
+1. Eipe'a ñemongeta ne Agente ndive ha ejerure. Ejemplo: "Ejapo peteĩ webhook GitHub-pe g̃uarã. Peteĩ pull request ojepe'a jave, ehecha ha emombe'u chéve riesgo."
+2. Agente ome'ẽ ndéve dirección (`https://…/webhooks/…`), secreto ha header eipurútava. Secreto oñeme'ẽ upe jave añónte. Eñongatu tenda seguro-pe.
 3. Ambue servicio-pe, emoinge dirección ha secreto.
-4. Ejerure Bot-pe oproba, térã eipuru **Run now**. Automatización mbogue ramo, ehecha jey ha emyendy. Ehecha [Automatización](/gn/bots/automations).
+4. Ejerure Agente-pe oproba, térã eipuru **Run now**. Automatización mbogue ramo, ehecha jey ha emyendy. Ehecha [Automatización](/gn/bots/automations).
 
 Ñemongeta jára añónte ikatu omoambue, oproba térã ombogue webhook ha omoambue isecreto. Formulario **New automation** ojapo automatización programada añónte.
 
 <Warning>
-  Eñangareko dirección `?secret=` reheve rehe contraseña-icha. Secreto osẽramo, ejerure Bot-pe omoambue. Ymaguare ndoikovéima upe jave voi.
+  Eñangareko dirección `?secret=` reheve rehe contraseña-icha. Secreto osẽramo, ejerure Agente-pe omoambue. Ymaguare ndoikovéima upe jave voi.
 </Warning>
 
 ### Mba'éichapa ambue servicio ohechauka ijeheguiete
 
-**Automatic** modo oikuaa formato iguýpe oĩva. Ikatu ejerure Bot-pe omoneĩ peteĩ añónte; rejapo rire, ndaikatúi ojevy automático-pe.
+**Automatic** modo oikuaa formato iguýpe oĩva. Ikatu ejerure Agente-pe omoneĩ peteĩ añónte; rejapo rire, ndaikatúi ojevy automático-pe.
 
 - **Secreto simple:** `X-Webhook-Secret` header. Servicio ndosostenéiramo header, eipuru `?secret=` dirección-pe.
 - **Bearer:** `Authorization: Bearer` secreto ndive.
@@ -171,14 +172,14 @@ Eipuru peteĩ Bot oreacciona hag̃ua mba'e okapegua rehe: pull request ojepe'áv
 
 Stripe, Linear, Sentry, Standard Webhooks ha HMAC genérico ikatu oipuru secreto servicio voi ojapóva.
 
-### Efiltra mba'épa omombáy Bot
+### Efiltra mba'épa omombáy Agente
 
-Ejerure Bot-pe efiltra. Ejemplo: "`action` ha'e jave `opened` térã `ready_for_review` añónte". Filtro ndohasáiva nomombáyi Bot ni ndoipurúi AI.
+Ejerure Agente-pe efiltra. Ejemplo: "`action` ha'e jave `opened` térã `ready_for_review` añónte". Filtro ndohasáiva nomombáyi Agente ni ndoipurúi AI.
 
 - 10 regla peve, ha opavave ojejapo va'erã.
 - Cada regla ohecha peteĩ JSON campo ha omoneĩ térã omboyke 50 valor exacto peve.
 
-Ikatu avei ejerure **intervalo mínimo**. Og̃uahẽva ipype ojejoko, 20 envío peve, ha Bot ohupyty oñondive.
+Ikatu avei ejerure **intervalo mínimo**. Og̃uahẽva ipype ojejoko, 20 envío peve, ha Agente ohupyty oñondive.
 
 ### Mba'épa ombohovái Mexerica
 
@@ -202,4 +203,4 @@ Automatización ñemongetápe ohechauka webhook paha resultado, **Fired**, **Fil
 - **Mba'eve ndog̃uahẽi che sistema-pe:** ehecha envío paha tarjeta-pe, upéi ehecha webhook hendýpa ha ialcance ojapyhýpa upe ñemongeta. Ñemongeta privado araka'eve ndoikéi **Team-wide**-pe.
 - **Firma araka'eve nombojoajúi:** eipuru cuerpo crudo ha secreto ipyahuvéva. URL ñemoambue ojapo pyahu.
 - **Servicio ohupyty 401:** ehecha secreto, header ha servidor omondóva reloj.
-- **Servicio ohupyty 200 ha katu Bot nopáyi:** ehecha mbohovái he'ípa `filtered`, `duplicate` térã `trigger_disabled`.
+- **Servicio ohupyty 200 ha katu Agente nopáyi:** ehecha mbohovái he'ípa `filtered`, `duplicate` térã `trigger_disabled`.
