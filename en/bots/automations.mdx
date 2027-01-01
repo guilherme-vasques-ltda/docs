@@ -101,7 +101,7 @@ The calendar icon in the rail opens the **Automation calendar**, in **Month**, *
 
 In **Filters**, on the side, choose what appears. At the top are the **Loops** and **One-time checks** tabs, when the server offers them. See [Loops](/en/bots/loops) and [One-time checks](/en/bots/one-time-checks).
 
-On Desktop, the calendar opens in **Week**. The filter button opens the side panel with the mini calendar and all sources, and the app remembers whether you left it open. With the panel closed, wide windows show up to four shortcuts to hide or show a source.
+On Desktop, the calendar opens in **Week**. The filter button opens the side panel with the mini calendar and all sources, and the app remembers whether you left it open. With the panel closed, wide windows show up to four shortcuts to hide or show a source. In narrower windows, **Week** shows three to five days in a row around the date you select, or only that day when three do not fit.
 
 **In Google Calendar, you decide:** an Agent only touches your calendar when you ask in a direct conversation. Inviting people and deleting events with guests can only be done by you, in the app. Some servers require a separate Google authorization for Agents to read the calendar. In that mode, they cannot create, change or delete events.
 
@@ -125,6 +125,8 @@ On Desktop, the calendar opens in **Week**. The filter button opens the side pan
 - In **Month** view, clicking a day opens that day.
 - The form lists only your own conversations and is only for schedules. For a webhook or an account event, ask an Agent in the chat.
 - Each team has a limit of active automations. When you reach it, pause or delete one.
+
+On Desktop, while **Description** is empty, **Use example** fills it with a request you can edit: every Monday at 9:00, summarize overdue orders in this conversation and send nothing to the team. Filling or editing it asks no Agent, schedules nothing and sends nothing.
 
 ## Edit an automation
 
@@ -260,6 +262,8 @@ In the automation's **Edit**, use **Stop and ask me before…** to say where the
 ## Automations on a paused Box
 
 If the conversation runs on a rented Box that is paused, the server wakes the Box about 2 minutes before the set time. Automations with a check do not wake the Box early, because the run may be skipped. Your own computer is never woken: the run waits for it to come back.
+
+If other computers in the team are using all the vCPUs in the plan, the run waits up to 15 minutes for room. If there is still none, it does not run, and the conversation says so.
 
 After the run, a free Box pauses after 30 minutes without use. A Box on a plan stays on until someone pauses it.
 
