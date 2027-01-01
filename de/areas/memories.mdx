@@ -23,7 +23,7 @@ Wenn Drive aktiviert ist, öffne **Einstellungen → Team → Team-Wiki**. Unter
 | :--- | :--- |
 | **Persönlich → Erinnerungen** | Fakten über dich innerhalb des gewählten Teams. Ein neues Team startet mit einem eigenen Satz. |
 | **Persönlich → Persönliche Anweisungen** | Deine Regeln für deine Agenten und Aufträge in diesem Team. Nutzt du **Synchronisiere mein Setup**, erscheint hier auch der Text deiner `CLAUDE.md`. |
-| **Persönlich → Präferenzen** | Pause, blockierte Quellen, temporäre Aufträge, regelmäßige Prüfungen und der Zustand der Erinnerungen. |
+| **Persönlich → Präferenzen** | Pause, blockierte Quellen, temporäre Aufträge, regelmäßige Prüfungen und der Zustand der Erinnerungen. Außerdem **Automatisch speichern**, **Nächtliche Prüfung** und **Modell für Erinnerungen**. |
 | **Team → Erinnerungen** | Gemeinsame Fakten und **Playbooks** für das Team. Die KI muss vor der Nutzung prüfen, ob ein Eintrag noch aktuell ist. |
 | **Team → Teamanweisungen** | Regeln für alle. Mitglieder lesen sie; nur Administratoren und Herausgeber ändern sie. |
 | **Notizbücher** | **Agent**-Notizen (Agent und Eigentümer; privat für den Eigentümer) und interne **Kanal**-Notizen (Entscheidungen, Zusammenfassungen, Fristen, Zuständigkeiten und offene Punkte). |
@@ -96,6 +96,27 @@ Team-Erinnerungen haben diese Filter nicht.
 ## Zustand der Erinnerungen
 
 Unter **Persönlich → Präferenzen** zeigt **Zustand der Erinnerungen**, ob die **Suche nach Bedeutung** funktioniert. Damit finden Agenten eine Erinnerung auch bei anderen Wörtern. Steht dort **Wird vorbereitet**, **Im Moment nicht verfügbar** oder **Auf diesem Server ausgeschaltet**, finden sie nur Erinnerungen mit passenden Wörtern. Nichts geht verloren. Einschalten kann das die Person, die den Server betreibt.
+
+## Automatisches Speichern und nächtliche Prüfung
+
+**Wo es funktioniert:** Desktop, mit aktualisiertem Server.
+
+Beide Optionen findest du unter **Persönlich → Präferenzen**. Sie sind anfangs ausgeschaltet. Jede erscheint nur, wenn der Server sie anbietet.
+
+- **Automatisch speichern:** In privaten Unterhaltungen können Agenten Vorlieben als Erinnerung, Entscheidungen in **Notizen** und Kontakte in **Menschen** speichern.
+- **Nächtliche Prüfung:** Nach Mitternacht wird bei laufendem Server eine Auswahl deiner Nachrichten vom Vortag mit einem Teil deiner persönlichen Erinnerungen verglichen. Vorschläge erscheinen unter **Prüfungen**, und du entscheidest, was übernommen wird.
+
+## Modell für Erinnerungen
+
+**Wo es funktioniert:** Desktop, mit aktualisiertem Server.
+
+Unter **Persönlich → Präferenzen** legst du bei **Modell für Erinnerungen** die Felder **Anbieter**, **Modell** und **Begründung** fest. Das Modell hilft, wenn eine private Suche in deinen persönlichen Erinnerungen nichts findet. Es erhält nur den Suchtext und kürzt ihn für einen weiteren Versuch. Es erhält deine gespeicherten Erinnerungen nicht und ändert nicht das Modell, das die Antworten schreibt.
+
+- Am Anfang steht **Automatisch**: Verwendet wird der API-Schlüssel, den du zuletzt mit einem Agenten benutzt hast, über dein Konto. Findet der Server keinen nutzbaren Schlüssel von dir, hilft **Muse** von Mexerica, für dich kostenlos.
+- Die Ansicht zeigt immer, welches Modell verwendet wird und welches Unternehmen den Suchtext erhält. Statt eines teuren Modells hilft das günstigste desselben Unternehmens in dieser Verbindung. Ist die Verbindung offline, läuft die Suche ohne diese Hilfe weiter.
+- Der Suchtext geht an den Anbieter des Modells und kann persönliche Daten enthalten. Wähle **Lokal**, damit er nicht gesendet wird.
+- **Lokal** schaltet diese Hilfe aus.
+- Der Bereich erscheint nur, wenn der Server deinem Konto ein Modell anbietet.
 
 ## Kanal-Notizbücher
 

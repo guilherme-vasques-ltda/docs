@@ -23,7 +23,7 @@ Com o Drive ativo, abra **Definições → Equipa → Wiki da equipa**. Em **Pá
 | :--- | :--- |
 | **Pessoal → Memórias** | Factos sobre si dentro da equipa selecionada. Uma nova equipa começa com um conjunto separado. |
 | **Pessoal → Instruções pessoais** | As suas regras para os seus Agentes e trabalhos nesta equipa. Se usar **Sync my setup**, o texto do seu `CLAUDE.md` também aparece aqui. |
-| **Pessoal → Preferências** | Pausa, fontes bloqueadas, trabalhos temporários, revisões periódicas e estado da memória. |
+| **Pessoal → Preferências** | Pausa, fontes bloqueadas, trabalhos temporários, revisões periódicas e estado da memória. Também **Guardar automaticamente**, **Dreaming (revisão noturna)** e **Modelo de memória**. |
 | **Equipa → Memórias** | Factos partilhados e **Playbooks** da equipa. A IA deve confirmar se um registo está atualizado antes de o usar. |
 | **Equipa → Instruções da equipa** | Regras para todos. Os membros leem-nas; só os administradores e editores as alteram. |
 | **Cadernos** | Notas de **Agente** (o Agente e o seu dono; privadas ao dono) e notas internas de **canal** (decisões, resumos, prazos, responsáveis e pendentes). |
@@ -96,6 +96,27 @@ Por baixo de uma resposta, abra **Looked up N memories** para ver o que o Agente
 ## Estado da memória
 
 Em **Pessoal → Preferências**, o **Estado da memória** mostra se a **Pesquisa por sentido** está a funcionar. Com ela, os Agentes encontram uma memória mesmo quando usa palavras diferentes. Se disser **A preparar**, **Indisponível agora** ou **Desligada neste servidor**, só encontram memórias com palavras coincidentes. Nada se perde. Quem a ativa é quem gere o servidor.
+
+## Guardar automaticamente e Dreaming
+
+**Onde funciona:** Área de trabalho, com o servidor atualizado.
+
+As duas opções estão em **Pessoal → Preferências** e começam desligadas. Cada uma só aparece quando o servidor a suporta.
+
+- **Guardar automaticamente:** em conversas privadas, os Agentes podem guardar preferências na memória, decisões em **Notas** e contactos em **Pessoas**.
+- **Dreaming (revisão noturna):** depois da meia-noite, com o servidor ligado, compara uma amostra das suas mensagens do dia anterior com parte das suas memórias pessoais. As sugestões vão para **Revisões**, e é você quem decide o que aplicar.
+
+## Modelo de memória
+
+**Onde funciona:** Área de trabalho, com o servidor atualizado.
+
+Em **Pessoal → Preferências**, **Modelo de memória** define o **Provedor**, o **Modelo** e o **Raciocínio** que ajudam quando uma pesquisa privada nas suas memórias pessoais não encontra nada. O modelo recebe apenas a frase da pesquisa e encurta-a para mais uma tentativa. Não recebe as suas memórias guardadas nem muda o modelo que escreve as respostas.
+
+- Começa em **Automático**: usa a chave de API que usou por último com um Agente, na sua conta. Se o servidor não encontrar uma chave sua que possa usar, quem ajuda é o **Muse**, do Mexerica, sem custo para si.
+- O ecrã diz sempre qual o modelo em uso e que empresa recebe a frase. Um modelo caro dá lugar ao mais barato da mesma empresa nessa ligação. Se a ligação estiver offline, a pesquisa continua sem esta ajuda.
+- A frase da pesquisa vai para o provedor do modelo e pode conter dados pessoais. Escolha **Local** para que não seja enviada.
+- **Local** desliga esta ajuda.
+- A secção só aparece quando o servidor disponibiliza um modelo para a sua conta.
 
 ## Cadernos de canal
 
