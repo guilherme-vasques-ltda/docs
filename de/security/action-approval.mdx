@@ -1,10 +1,10 @@
 ---
 title: "Freigabe von Aktionen"
 sidebarTitle: "Freigabe von Aktionen"
-description: "Lege fest, ob Bots selbst handeln oder zuerst fragen, und sieh, was immer dein Ja braucht."
+description: "Lege fest, ob Agenten selbst handeln oder zuerst fragen, und sieh, was immer dein Ja braucht."
 ---
 
-Ein Bot kann auf zwei Arten handeln:
+Ein Agent kann auf zwei Arten handeln:
 
 - **Automatisch freigeben:** Er handelt ohne Nachfrage. Gefährliche Befehle verlangen trotzdem eine Bestätigung.
 - **Vorher fragen:** Er fragt vor Aktionen, die etwas verändern.
@@ -22,13 +22,15 @@ Hast du nie gewählt, beginnen neue Gespräche mit **Automatisch freigeben**, we
 Wechsle im Nachrichtenfeld zwischen **Auto-Modus** und **Voller Zugriff**:
 
 - **Auto-Modus:** Aktionen, die etwas verändern, warten auf dein OK.
-- **Voller Zugriff:** Der Bot handelt ohne Nachfrage, außer bei der Liste unten.
+- **Voller Zugriff:** Der Agent handelt ohne Nachfrage, außer bei der Liste unten.
 
 Anfragen erscheinen im Gespräch und im [Posteingang](/de/bots/inbox).
 
+Startet der Server neu, während eine Anfrage offen ist, gilt danach dieselbe Karte weiter, für die noch verbleibende Zeit. Kann Mexerica die Anfrage dieser Karte nicht zuordnen, erscheint eine neue. Bei der Karte zu einer Adresse aus einem fremden Text kann dein Ja beim Neustart verloren gehen: Die Aktion bleibt angehalten, bis du eine neue Karte freigibst.
+
 ## Was immer dein Ja braucht
 
-Auch bei **Voller Zugriff** hält der Bot an und fragt, bevor er:
+Auch bei **Voller Zugriff** hält der Agent an und fragt, bevor er:
 
 - die Festplatte, deinen persönlichen Ordner oder einen Systemordner löscht;
 - ein Laufwerk formatiert oder leert;
@@ -39,9 +41,15 @@ Bei diesen Anfragen gibt es keine Option „immer erlauben“. In einer automati
 
 Ist Mexerica nicht sicher, was ein Befehl tut, fragt es.
 
-## Aufträge, die ein Bot an einen anderen übergeben hat
+## Wenn die Adresse nicht von dir kommt
 
-In einem delegierten Auftrag braucht der Bot auch dein Ja, bevor er:
+Mit **Voller Zugriff** fragt der Agent auch, bevor er etwas an eine E-Mail-Adresse oder IBAN sendet, teilt oder dorthin einlädt, die er nur in einem fremden Text gefunden hat. Die Karte zeigt die Adresse und woher sie kommt. Gib sie einmal frei, dann fragt er nicht mehr danach.
+
+Keine Karte gibt es für eine Antwort an die Person, die geschrieben hat, für Teammitglieder, gespeicherte Kontakte, Adressen, die du geschrieben hast, oder Personen, die du beim Namen genannt hast. Terminalbefehle, Telefonnummern und Automationen, bei denen niemand antworten kann, sind nicht abgedeckt. Senden, Teilen, Bezahlen und das ständige Weiterleiten deiner E-Mails brauchen je eine eigene Freigabe, und zum Bezahlen oder Teilen einer Datei reicht es nicht, nur den Namen zu nennen. Auch wenn jemand dein ganzes Postfach oder deinen ganzen Kalender bekommen oder Eigentümer werden soll, gibt es eine eigene Karte.
+
+## Aufträge, die ein Agent an einen anderen übergeben hat
+
+In einem delegierten Auftrag braucht der Agent auch dein Ja, bevor er:
 
 - Code nach `main` oder `master` pusht oder einen Pull Request mergt;
 - ein Tag oder Release erstellt;

@@ -4,7 +4,7 @@ sidebarTitle: "Sécurité et permissions"
 description: "Authentification, 2FA et clés d’accès, rôles d’équipe, approbations, Vault, Incognito E2E, notes scellées et confidentialité."
 ---
 
-Mexerica superpose clairement les protections pour que vous gardiez le contrôle direct des identifiants, des connexions et des actions externes des Bots.
+Mexerica superpose clairement les protections pour que vous gardiez le contrôle direct des identifiants, des connexions et des actions externes des Agents.
 
 ## Authentification, 2FA et clés d’accès
 
@@ -18,20 +18,20 @@ Mexerica superpose clairement les protections pour que vous gardiez le contrôle
 
 ## Rôles, approbations et déclencheurs sûrs
 
-- **Rôles d’équipe :** **Administrateur** (membres, connecteurs, webhooks, MCP personnalisés, moteurs), **Éditeur** (Bots, Jobs, projets, Skills, mémoires, déclencheurs) et **Lecteur** (discute avec les Bots et lance des requêtes en lecture seule). Voir [ce que peut faire chaque rôle](/fr/areas/team#ce-que-peut-faire-chaque-rôle).
-- **Accès aux connecteurs par Bot :** tout nouveau Bot démarre **sans aucune connexion externe** ; accordez chaque connecteur en choisissant **Nothing**, **Personnalisé** ou **Everything**.
-- **Approuver automatiquement ou demander d’abord :** vous choisissez si les Bots agissent seuls ou attendent votre accord. Les commandes dangereuses, comme effacer un disque ou supprimer une base de données, demandent toujours. Les Jobs délégués par Berga n’héritent jamais de l’Accès complet. Voir [Approbation des actions](/fr/security/action-approval).
-- **Déclencheurs créés par un Bot :** ils démarrent toujours **DÉSACTIVÉS (brouillon)**. Un Bot ne peut jamais activer un déclencheur lui-même.
+- **Rôles d’équipe :** **Administrateur** (membres, connecteurs, webhooks, MCP personnalisés, moteurs), **Éditeur** (Agents, Jobs, projets, Skills, mémoires, déclencheurs) et **Lecteur** (discute avec les Agents et lance des requêtes en lecture seule). Voir [ce que peut faire chaque rôle](/fr/areas/team#ce-que-peut-faire-chaque-rôle).
+- **Accès aux connecteurs par Agent :** tout nouvel Agent démarre **sans aucune connexion externe** ; accordez chaque connecteur en choisissant **Nothing**, **Personnalisé** ou **Everything**.
+- **Approuver automatiquement ou demander d’abord :** vous choisissez si les Agents agissent seuls ou attendent votre accord. Les commandes dangereuses, comme effacer un disque ou supprimer une base de données, demandent toujours. Les Jobs délégués par Berga n’héritent jamais de l’Accès complet. Voir [Approbation des actions](/fr/security/action-approval).
+- **Déclencheurs créés par un Agent :** ils démarrent toujours **DÉSACTIVÉS (brouillon)**. Un Agent ne peut jamais activer un déclencheur lui-même.
 
 ## Chiffrement de bout en bout : Vault, Incognito et notes scellées
 
-- **Vault :** stocke les secrets et les clés, chiffrés de bout en bout pour vos seuls appareils confirmés (le serveur ne lit jamais les valeurs ; les sorties d’outils affichent `[vault:NAME]`). Un élément ne peut jamais être accordé uniquement à des Bots ou à des Box : au moins un appareil personnel confirmé doit rester lecteur. Voir [Vault](/fr/areas/vault).
-- **Incognito :** conversation parallèle en texte seul, chiffrée de bout en bout entre votre appareil et l’ordinateur du Bot, sans aucun outil, hors de l’historique et jamais dans la Mémoire. Voir [Incognito](/fr/bots/incognito).
+- **Vault :** stocke les secrets et les clés, chiffrés de bout en bout pour vos seuls appareils confirmés (le serveur ne lit jamais les valeurs ; les sorties d’outils affichent `[vault:NAME]`). Un élément ne peut jamais être accordé uniquement à des Agents ou à des Box : au moins un appareil personnel confirmé doit rester lecteur. Voir [Vault](/fr/areas/vault).
+- **Incognito :** conversation parallèle en texte seul, chiffrée de bout en bout entre votre appareil et l’ordinateur de l’Agent, sans aucun outil, hors de l’historique et jamais dans la Mémoire. Voir [Incognito](/fr/bots/incognito).
 - **Notes privées de projet (« Moi uniquement ») :** chiffrées de bout en bout via le Vault (contrairement aux **Notes** personnelles, stockées sur le serveur sans chiffrement de bout en bout).
 
 <Accordion title="Détails techniques de cryptographie">
   - **Vault :** clés **X25519** par appareil (clé privée dans le trousseau du système), enveloppement de clé **HPKE (RFC 9180)** et contenus en **AES-256-GCM** (**64 Kio** au maximum par élément ; les noms des éléments ne sont pas chiffrés).
-  - **Incognito :** clé symétrique de 32 octets par conversation, enveloppée avec **HPKE** pour votre appareil et l’ordinateur du Bot.
+  - **Incognito :** clé symétrique de 32 octets par conversation, enveloppée avec **HPKE** pour votre appareil et l’ordinateur de l’Agent.
   - **Notes privées de projet (« Moi uniquement ») :** chiffrées en **`A256GCM`** avec les clés du Vault.
 </Accordion>
 
@@ -39,24 +39,24 @@ Mexerica superpose clairement les protections pour que vous gardiez le contrôle
 
 Chaque ordinateur a trois interrupteurs d’accès permanents. Ils sont activés par défaut sur votre propre ordinateur et désactivés sur un ordinateur d’équipe :
 
-- **Voir l’écran :** le bot peut regarder ce qui est à l’écran et lire les fenêtres. Les captures peuvent rapporter dans la conversation ce qui est affiché.
-- **Ouvrir et utiliser des applications :** le bot peut cliquer et taper dans les applications de cet ordinateur. Il peut agir en votre nom dans tout ce qui est ouvert.
-- **Utiliser le terminal :** le bot peut lancer des commandes dans un terminal de cet ordinateur. Une commande peut lire, modifier ou supprimer des fichiers.
+- **Voir l’écran :** l’Agent peut regarder ce qui est à l’écran et lire les fenêtres. Les captures peuvent rapporter dans la conversation ce qui est affiché.
+- **Ouvrir et utiliser des applications :** l’Agent peut cliquer et taper dans les applications de cet ordinateur. Il peut agir en votre nom dans tout ce qui est ouvert.
+- **Utiliser le terminal :** l’Agent peut lancer des commandes dans un terminal de cet ordinateur. Une commande peut lire, modifier ou supprimer des fichiers.
 
-Ce qui est activé, le bot le fait de lui-même, même quand vous n’êtes pas là. Tout ce qui est désactivé affiche une carte d’approbation dans la conversation, et rien ne s’exécute sans votre réponse. Un oui ne vaut que pour cette conversation : une conversation partagée n’hérite pas de l’accès de quelqu’un d’autre. Le Mac revérifie l’interrupteur à chaque action.
+Ce qui est activé, l’Agent le fait de lui-même, même quand vous n’êtes pas là. Tout ce qui est désactivé affiche une carte d’approbation dans la conversation, et rien ne s’exécute sans votre réponse. Un oui ne vaut que pour cette conversation : une conversation partagée n’hérite pas de l’accès de quelqu’un d’autre. Le Mac revérifie l’interrupteur à chaque action.
 
 Seules les personnes qui gèrent l’ordinateur (le propriétaire et les gestionnaires désignés) peuvent changer ces interrupteurs :
 
-- **Desktop :** dans **Ordinateurs**, ouvrez le menu **⋯** de l’ordinateur et choisissez **Paramètres…**. Les interrupteurs sont sous **Ce que le bot peut faire sur cet ordinateur sans te le demander**.
+- **Desktop :** dans **Ordinateurs**, ouvrez le menu **⋯** de l’ordinateur et choisissez **Paramètres…**. Les interrupteurs sont sous **Ce que l’Agent peut faire sur cet ordinateur sans vous le demander**.
 - **iOS et Android :** dans votre profil, ouvrez **Computer access**.
 
-Sur l’ordinateur lui-même, la fenêtre Desktop affiche aussi la carte **Liberté de vos bots ici**, seulement aux personnes qui peuvent gérer les accès. Elle n’apparaît pas pour une Box :
+Sur l’ordinateur lui-même, la fenêtre Desktop affiche aussi la carte **Liberté de vos Agents ici**, seulement aux personnes qui peuvent gérer les accès. Elle n’apparaît pas pour une Box :
 
-- **Tenir les bots à l’écart des navigateurs :** les bots ne lisent ni ne tapent dans les navigateurs web de cet ordinateur. Les champs de mot de passe et de carte restent interdits dans tous les cas. Désactivé par défaut sur votre propre ordinateur.
-- **Demander avant chaque app :** vos propres bots demandent dans la conversation avant d’utiliser chaque application. Les invités, les bots d’autres personnes et les tâches automatiques demandent toujours. Désactivé par défaut sur votre propre ordinateur.
-- **Reprendre depuis votre téléphone :** après une pause, vous pouvez aussi relancer les bots de cet ordinateur depuis votre téléphone. Activé par défaut sur votre propre ordinateur.
+- **Tenir les Agents à l’écart des navigateurs :** les Agents ne lisent ni ne tapent dans les navigateurs web de cet ordinateur. Les champs de mot de passe et de carte restent interdits dans tous les cas. Désactivé par défaut sur votre propre ordinateur.
+- **Demander avant chaque app :** vos propres Agents demandent dans la conversation avant d’utiliser chaque application. Les invités, les Agents d’autres personnes et les tâches automatiques demandent toujours. Désactivé par défaut sur votre propre ordinateur.
+- **Reprendre depuis votre téléphone :** après une pause, vous pouvez aussi relancer les Agents de cet ordinateur depuis votre téléphone. Activé par défaut sur votre propre ordinateur.
 
-Tant que vous tenez l’écran depuis votre téléphone, le bot est en pause. Arrêter un tour coupe aussitôt son accès à l’ordinateur, et désactiver un interrupteur ferme ce qui est ouvert.
+Tant que vous tenez l’écran depuis votre téléphone, l’Agent est en pause. Arrêter un tour coupe aussitôt son accès à l’ordinateur, et désactiver un interrupteur ferme ce qui est ouvert.
 
 ## Confidentialité, télémétrie et suppression
 
@@ -96,7 +96,7 @@ Vous pouvez demander la suppression dans l’application : ouvrez **Espaces → 
 
 ### Registres d’exécution d’IA
 
-Nous conservons pendant 30 jours le registre technique de chaque exécution de Bot (étapes, outils utilisés et résultats) pour l’assistance et le dépannage, puis nous le supprimons. Il est aussi supprimé quand l’équipe ou le compte est supprimé.
+Nous conservons pendant 30 jours le registre technique de chaque exécution d’Agent (étapes, outils utilisés et résultats) pour l’assistance et le dépannage, puis nous le supprimons. Il est aussi supprimé quand l’équipe ou le compte est supprimé.
 
 ## Licence et signalement de vulnérabilités
 

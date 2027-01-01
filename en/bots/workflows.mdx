@@ -1,22 +1,22 @@
 ---
 title: "Workflows"
 sidebarTitle: "Workflows"
-description: "Set up a short sequence of steps in a project: a Bot works, a person approves, and the result is posted in the conversation."
+description: "Set up a short sequence of steps in a project: an Agent works, a person approves, and the result is posted in the conversation."
 ---
 
-A **workflow** is a short sequence of steps inside a project. A Bot does the work, and a person approves when needed. Use one when the same process repeats, such as fixing a problem, asking for approval and announcing that it is done.
+A **workflow** is a short sequence of steps inside a project. An Agent does the work, and a person approves when needed. Use one when the same process repeats, such as fixing a problem, asking for approval and announcing that it is done.
 
 **Where it works:** Desktop (Mac, Windows and Linux), with an updated server. It is on by default, but the server administrator can turn it off. iPhone and Android do not have the workflows page.
 
 ## Create a workflow
 
-First, open at least one conversation with a Bot of yours in that project. The workflow uses that conversation.
+First, open at least one conversation with an Agent of yours in that project. The workflow uses that conversation.
 
 1. Open the project and click **Workflows**. The button only appears when the server offers the feature.
 2. Click **New workflow**.
 3. Choose a **Template**. Its steps appear right below.
 4. Check the **Workflow name**.
-5. In **Bot conversation**, choose the Bot that will do the work.
+5. In **Agent conversation**, choose the Agent that will do the work.
 6. In **Maximum runs at once (1 to 10)**, choose the limit. The default is 2.
 7. Click **Create workflow**.
 
@@ -24,10 +24,10 @@ Every workflow starts from a template. You cannot build your own steps or edit t
 
 ## The templates
 
-- **Triage, fix and approve a PR:** the Bot reads the issue or pull request, makes the fix, waits for a person to approve and posts the result in the conversation.
-- **Triage an incident:** the Bot reads the incident, waits for approval and posts an update in the conversation.
-- **Review and publish:** the Bot reviews the changes, waits for approval and posts that they are ready to publish. The workflow does not publish anything by itself.
-- **Stopped automation:** the Bot finds out why an automation of yours stopped. See [Repair a stopped automation](#repair-a-stopped-automation).
+- **Triage, fix and approve a PR:** the Agent reads the issue or pull request, makes the fix, waits for a person to approve and posts the result in the conversation.
+- **Triage an incident:** the Agent reads the incident, waits for approval and posts an update in the conversation.
+- **Review and publish:** the Agent reviews the changes, waits for approval and posts that they are ready to publish. The workflow does not publish anything by itself.
+- **Stopped automation:** the Agent finds out why an automation of yours stopped. See [Repair a stopped automation](#repair-a-stopped-automation).
 
 ## Start and follow a run
 
@@ -35,17 +35,21 @@ In a project's **Workflows**, Power can show whether a run is waiting for a slot
 
 1. On the workflow's card, check that it is **On**.
 2. Click **Start run**.
-3. Follow the steps right there. **Last output** shows what the Bot last reported.
+3. Follow the steps right there. **Last output** shows what the Agent last reported.
 
-You can also ask the Bot to start the workflow. It can only do that from the workflow's own conversation, and only if the workflow is on.
+You can also ask the Agent to start the workflow. It can only do that from the workflow's own conversation, and only if the workflow is on.
 
-- **Pause** and **Resume:** resuming starts the current step again. The Bot is called again, and what it says about the earlier call does not count.
-- **Cancel:** the next steps do not start. A Bot that is already working may still finish its step. To stop the Bot, use **Stop** in its conversation.
+- **Pause** and **Resume:** resuming starts the current step again. The Agent is called again, and what it says about the earlier call does not count.
+- **Cancel:** the next steps do not start. An Agent that is already working may still finish its step. To stop the Agent, use **Stop** in its conversation.
 - **Remove the workflow:** open the card's menu and choose **Remove**. This cannot be undone. If it has open runs, finish or cancel them first.
 
 After you cancel, the step the run was on shows what happened: **Did not start**, **May still finish**, **Finished after the cancel** or **No answer**.
 
-**Total time** on a finished run includes time in the queue and time waiting for decisions. Select **View result** on a completed Bot step for the available summary and its timestamp. A result may be withheld, empty or unrecorded. If the original steps are unavailable, retry before approving.
+**Total time** on a finished run includes time in the queue and time waiting for decisions. Select **View result** on a completed Agent step for the available summary and its timestamp. A result may be withheld, empty or unrecorded. If the original steps are unavailable, retry before approving.
+
+Before approving, check which step produced the result. A skipped step or one without a summary does not inherit the previous step’s checks. Ask for new evidence if you cannot verify the source.
+
+**Waiting for an external confirmation (Desktop):** while a run of a workflow you created waits for an external service, a card above the message field shows the step, the state, the deadline and, if you added it in **What you need to do (optional)**, what is left to do. It appears in the workflow's conversation and, when the workflow uses an Agent, in your private chat with it, never in a group or shared chat. If you added a **Link to act on (optional)** when starting the run, choose **Open link**. Opening the link does not confirm: only the service's confirmation does.
 
 ### When the list loads only partly
 
@@ -58,29 +62,34 @@ If none of the returned workflows can be shown, **New workflow** stays hidden un
 When a run reaches an approval, it shows **Waiting for your approval** and waits. It costs nothing while it waits.
 
 - **Approve:** the next step starts.
-- **Ask for changes:** refuses the step and ends the run as **Failed**. The Bot does not start over by itself. Tell it what to change in the conversation and start another run.
+- **Ask for changes:** refuses the step and ends the run as **Failed**. The Agent does not start over by itself. Tell it what to change in the conversation and start another run.
 
 The approval also appears in your **Inbox**, under **Needs a look**, with **Approve** and **Open workflow**. **Dismiss** only removes the notice from this device.
 
+If the Inbox says the result was withheld, open the workflow and ask for new evidence before approving.
+
 ## When a step fails
 
-When a Bot cannot finish a step, the run shows **A step failed** and waits for a person. What is already done is kept. It shows the reason and what the Bot said, and you choose how to go on:
+If time runs out after the step was sent to the Agent, the run pauses. Check whether the action already happened before retrying. No Agent starts another step once the budget is spent.
 
-- **Try again:** the same Bot starts the step over. You can write guidance of up to **500 characters**, such as doing only the first part. The field appears only if you can write to that Bot. If the step sends or publishes something, check first whether it already went out.
-- **Hand to another Bot:** another of your Bots does only this step.
+When an Agent cannot finish a step, the run shows **A step failed** and waits for a person. What is already done is kept. It shows the reason and what the Agent said, and you choose how to go on:
+
+- **Try again:** the same Agent starts the step over. You can write guidance of up to **500 characters**, such as doing only the first part. The field appears only if you can write to that Agent. If the step sends or publishes something, check first whether it already went out.
+- **Hand to another Agent:** another of your Agents does only this step.
 - **I checked it, go on:** the step counts as done and the next one starts.
 - **Skip this step:** the next step is told that this one has no result.
 - **Cancel run:** ends the run.
 
-A Bot never makes this choice. The run waits until someone answers.
+An Agent never makes this choice. The run waits until someone answers.
 
-### Hand to another Bot
+### Hand to another Agent
 
-- **Which Bot:** only a conversation of yours with a Bot, in the same project. The next steps go back to the Bot of the workflow.
-- **What it gets:** the instructions of the step, which you see before confirming, what the run started with, the last result and your guidance. It does not read the other conversation.
-- **Who reads it:** everyone who sees the project reads what the Bot reports. Only you see which conversation has the step.
-- **If someone else wrote the workflow:** your Bot cannot use your Chrome in this step.
-- **If you lose access to the project:** your Bot is not called, the step fails, and someone else chooses how to go on.
+- **Which Agent:** only a conversation of yours with an Agent, in the same project. The next steps go back to the Agent of the workflow.
+- **Before confirming**, check the step instructions. If a preview is available, check how much of the original request and previous result will be sent. Add any missing constraint to your guidance, which is sent in full. The Agent cannot read the other conversation.
+- **Earlier failure:** the Agent can get a short excerpt of the previous report if everyone who can read its conversation can still read the original one. If the audience or destination changes before the step starts, the excerpt is left out.
+- **Who reads it:** everyone who sees the project reads what the Agent reports. Only you see which conversation has the step.
+- **If someone else wrote the workflow:** your Agent cannot use your Chrome in this step.
+- **If you lose access to the project:** your Agent is not called, the step fails, and someone else chooses how to go on.
 
 ## Repair a stopped automation
 
@@ -88,7 +97,7 @@ An automation turns itself off after failing 5 times in a row. The **Stopped aut
 
 1. Create the workflow with the **Stopped automation** template, in a conversation only you can read.
 2. Click **Start run** and choose the automation.
-3. The Bot reads its settings and latest runs and reports the likely cause. It changes nothing.
+3. The Agent reads its settings and latest runs and reports the likely cause. It changes nothing.
 4. The run waits for you and shows how the automation is now and how it will be.
 5. Choose **Turn on** or **Leave off**.
 
@@ -105,16 +114,18 @@ An automation turns itself off after failing 5 times in a row. The **Stopped aut
 - **Create, turn on, turn off or remove:** anyone who can edit the project.
 - **Start, pause, resume, approve, cancel or choose after a failure:** anyone who sees the project, except people with view-only access.
 
-A workflow calls the Bot of the person who created it. If that person loses access to the project, or takes the Bot conversation out of it, an open run stops at its next Bot step and someone else can hand it to a Bot of their own. A new run does not start: create another workflow. Deleting the project cancels its open runs.
+A workflow calls the Agent of the person who created it. If that person loses access to the project, or takes the Agent conversation out of it, an open run stops at its next Agent step and someone else can hand it to an Agent of their own. A new run does not start: create another workflow. Deleting the project cancels its open runs.
 
 ## Limits
 
 - Up to **10 runs at once** per team.
 - Up to **20 open runs** per workflow, counting the ones that wait for you.
 - Ended runs stay in the list for **7 days**.
-- **After reading a plugin:** if you asked the Bot, in the same conversation, to read data through Mexerica Plugins and have not written to it since, its next steps can only read, and the run does not show its summary. This protects your data, because other people in the project read the run. Write to the Bot to go back to normal.
+- **After reading a plugin:** if you asked the Agent, in the same conversation, to read data through Mexerica Plugins and have not written to it since, its next steps can only read, and the run does not show its summary. This protects your data, because other people in the project read the run. Write to the Agent to go back to normal.
 
 
 On Desktop, search the project’s Workflows before creating a new one. Choose New draft to arrange Agent and approval steps, then review and save. The draft starts off. Turn it on before starting a run. In your private project conversation, you can ask the Agent to save an authorized draft. Only the creator can edit it. If another window saved first, reopen the editor. Existing runs keep their steps. Duplicating does not copy connections.
 
 If the version changed, review the steps again before starting from the app or the conversation. Compare the old and new instructions side by side.
+
+When reviewing the draft, mark steps that can change the result. If no approval follows the last marked change, reorder the steps or add an approval. The marks last only until you close the editor. You can still save.

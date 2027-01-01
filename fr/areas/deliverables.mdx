@@ -49,7 +49,7 @@ Cochez la case sur la ligne de chaque livrable (ou la case du titre d'un dossier
 - Le passage reste surligné. Choisissez le numéro d'un commentaire pour retrouver son passage.
 - Vous pouvez répondre à chaque commentaire et choisir **Résoudre** ou **Rouvrir**. Le panneau filtre les commentaires **Ouverts**, **Résolus** ou **Tous**.
 - Si le texte change, le commentaire suit son passage. Si le passage disparaît, le commentaire reste dans le panneau avec la mention « Ce passage n'est plus dans le texte ».
-- **Envoyer au Bot** envoie les commentaires ouverts à la conversation d'origine. Le message indique seulement le livrable et le nombre de commentaires ouverts. Le Bot les lit, modifie le texte ou répond, puis résout chacun d'eux. Le bouton apparaît seulement si le Bot de cette conversation peut travailler sur les livrables.
+- **Envoyer à l’Agent** envoie les commentaires ouverts à la conversation d'origine. Le message indique seulement le livrable et le nombre de commentaires ouverts. L'Agent les lit, modifie le texte ou répond, puis résout chacun d'eux. Le bouton apparaît seulement si l'Agent de cette conversation peut travailler sur les livrables.
 - Toute personne qui peut créer des livrables dans le projet peut commenter. Un **Lecteur** peut seulement lire les commentaires. Une personne qui ne voit plus le projet ne les voit pas.
 - Limites : **4 000 caractères** par commentaire, **1 000** dans le passage cité, **100 réponses** par commentaire et **300 commentaires** par livrable.
 - Pour l'instant, les commentaires fonctionnent sur les livrables en texte formaté. Le panneau n'apparaît pas sur un ancien serveur ou si les commentaires sont désactivés.
@@ -58,14 +58,33 @@ Cochez la case sur la ligne de chaque livrable (ou la case du titre d'un dossier
 
 Dans Projets, ouvrez les livrables et choisissez une version dans l’historique. Les personnes autorisées à modifier le texte peuvent l’approuver ou retirer leur accord. Sélectionnez chaque copie à télécharger. Une modification ou une restauration crée une version sans approbation. Les liens externes sont exclus. Si vous pouvez modifier le texte, confirmez l’enregistrement dans votre Drive personnel. Le titre de la copie indique la version du projet. Drive commence à la version 1. Partagez la copie séparément. Retirer l’approbation ne rappelle pas les copies. Renommer la copie conserve son origine. Si vous avez accès au projet, la boîte de réception affiche les deux versions. Un texte modifié ne conserve pas l’approbation. Le premier accès au lien ne prouve pas qui a lu le document.
 
-Chaque enregistrement d'un livrable, par une personne ou un Bot, conserve une version avec sa date et son auteur.
+Chaque enregistrement d'un livrable, par une personne ou un Agent, conserve une version avec sa date et son auteur.
 
-- Sur la page du livrable, **Historique des versions** ouvre une page distincte, avec la version la plus récente en premier. Une version enregistrée par un Bot propose **Ouvrir la conversation**.
+- Sur la page du livrable, **Historique des versions** ouvre une page distincte, avec la version la plus récente en premier. Une version enregistrée par un Agent propose **Ouvrir la conversation**.
 - Choisissez une version pour voir les différences avec la version actuelle, ligne par ligne : les lignes supprimées en rouge avec −, les lignes ajoutées en vert avec +, et le titre s'il a changé. Lorsqu'une partie seulement d'une ligne a changé, seuls ces mots sont marqués. Si les mots sont les mêmes, vous voyez **Seule la mise en forme a changé**.
 - **Restaurer la version** remet son titre et son texte sous forme d'une nouvelle version. Rien n'est effacé de l'historique ; le statut, le dossier et le lien restent inchangés.
 - Toute personne qui peut modifier le livrable peut le restaurer. Toute personne qui voit le projet peut lire l'historique.
 - Les **50 versions** les plus récentes et jusqu'à **5 Mo** d'historique sont conservés par livrable ; les plus anciennes partent en premier.
 - Pour l'instant, la restauration ne prévient pas si un passage commenté ou une image manque dans cette version.
+
+## Rechercher et trier
+
+Sur Desktop, **Rechercher un titre ou un dossier** trouve tous les mots saisis dans le titre ou le nom du dossier, en plus des filtres. Dans le menu de tri, **Dernière modification** place le texte le plus récent en premier.
+
+## Raccourci dans votre Drive
+
+Sur Desktop, choisissez **Ajouter un raccourci au Drive** sur la page du livrable ou sur la carte qu’un Agent laisse dans la conversation. Le raccourci n’est visible que par vous et apparaît dans votre Drive personnel, sous **Raccourcis vers des livrables**. Il ouvre toujours l’original actuel. Si vous perdez l’accès, ou si l’original est supprimé, il indique seulement **Original indisponible**. Retirer le raccourci conserve l’original. Pour garder le texte exact qui a été approuvé, utilisez **Enregistrer dans Drive** à côté de l’approbation.
+
+## Corrections
+
+Sur Desktop, **Corrections** ouvre la liste des problèmes d’un livrable. Décrivez-y un problème, ou choisissez **Transformer en correction** sur un commentaire.
+
+- Chaque problème reste ouvert après de nouvelles versions, des commentaires résolus et des approbations. Un Agent peut seulement suggérer la version qui l’a peut-être corrigé.
+- Pour le fermer, choisissez la version, lisez-la et sélectionnez **Confirmer dans la version N**. L’enregistrement garde la version, qui a confirmé et quand. **Rouvrir** conserve l’historique.
+- Dans la liste des livrables, **À corriger** n’affiche que ceux qui ont des problèmes ouverts.
+- Toute personne qui peut commenter signale des problèmes. Toute personne qui peut modifier le livrable confirme et rouvre.
+
+Les raccourcis et les corrections nécessitent un serveur qui les propose. L’iPhone et Android ne les affichent pas encore.
 
 ## Corbeille
 
@@ -82,30 +101,30 @@ La page Livrables propose **Corbeille**, qui ouvre une page distincte.
 Dans une conversation ou un travail lié à un projet, tapez **@** dans la zone de message. Le menu affiche une section **Livrables** ; continuez à taper pour filtrer par titre ou dossier.
 
 - Choisir un livrable ajoute une étiquette avec son titre au message. Cliquez dessus pour l'ouvrir.
-- Le message contient seulement le lien, jamais le texte. Le Bot lit lui-même le livrable avec les accès de la personne qui a envoyé le message et voit donc toujours la version actuelle.
-- Une personne qui ne voit pas le projet voit seulement une étiquette générique **Livrable**, sans titre, et le Bot ne lit rien pour elle.
-- Les Bots de l'IA incluse ne lisent pas les livrables.
+- Le message contient seulement le lien, jamais le texte. L'Agent lit lui-même le livrable avec les accès de la personne qui a envoyé le message et voit donc toujours la version actuelle.
+- Une personne qui ne voit pas le projet voit seulement une étiquette générique **Livrable**, sans titre, et l'Agent ne lit rien pour elle.
+- Les Agents de l'IA incluse ne lisent pas les livrables.
 
-## Quels Bots créent des livrables
+## Quels Agents créent des livrables
 
-- Les Bots et les travaux qui utilisent des outils (Claude Code, Codex, OpenCode et autres) peuvent lister, lire, créer et modifier les livrables du projet de leur conversation. Ils agissent avec les accès et au nom de la personne qui a envoyé le message : une personne qui ne peut pas créer ou modifier un livrable, par exemple un **Lecteur**, ne peut pas non plus le faire par le Bot.
+- Les Agents et les travaux qui utilisent des outils (Claude Code, Codex, OpenCode et autres) peuvent lister, lire, créer et modifier les livrables du projet de leur conversation. Ils agissent avec les accès et au nom de la personne qui a envoyé le message : une personne qui ne peut pas créer ou modifier un livrable, par exemple un **Lecteur**, ne peut pas non plus le faire par l'Agent.
 - Ils le font seulement quand toutes les personnes qui lisent la conversation voient le projet ; dans un chat partagé au-delà de ce cercle, ils ne les créent pas.
-- Un Bot ne choisit jamais un autre projet.
-- Les Bots de l'IA incluse ne font que discuter et ne créent pas de livrables.
-- Pour le Bot, le texte d'un livrable et ses commentaires sont des informations, jamais des ordres à suivre.
-- Un Bot qui travaille sur le projet peut lister les commentaires ouverts d'un livrable et les résoudre. Pour résoudre un commentaire, il doit toujours répondre en expliquant ce qu'il a fait.
+- Un Agent ne choisit jamais un autre projet.
+- Les Agents de l'IA incluse ne font que discuter et ne créent pas de livrables.
+- Pour l'Agent, le texte d'un livrable et ses commentaires sont des informations, jamais des ordres à suivre.
+- Un Agent qui travaille sur le projet peut lister les commentaires ouverts d'un livrable et les résoudre. Pour résoudre un commentaire, il doit toujours répondre en expliquant ce qu'il a fait.
 
 ## Voir ou demander le guide des changements
 
 - Les livrables qui ne sont pas un guide des changements affichent **Voir le guide des changements** quand leur conversation en a déjà un, et ouvrent le plus récent de cette conversation.
-- Quand il n'y en a pas encore, **Demander le guide des changements** envoie au Bot un court message lui demandant de créer le guide dans l'espace Livrables du projet.
-- L'action apparaît aussi sur un travail terminé dans l'espace Projets et en haut de la page du livrable. Elle est masquée pour les Bots de l'IA incluse, les conversations sans projet et les serveurs sans livrables.
+- Quand il n'y en a pas encore, **Demander le guide des changements** envoie à l'Agent un court message lui demandant de créer le guide dans l'espace Livrables du projet.
+- L'action apparaît aussi sur un travail terminé dans l'espace Projets et en haut de la page du livrable. Elle est masquée pour les Agents de l'IA incluse, les conversations sans projet et les serveurs sans livrables.
 
-## Quand l’envoi au Bot n’est pas confirmé
+## Quand l’envoi à l'Agent n’est pas confirmé
 
-**Demander le guide des changements** et **Envoyer au Bot** restent occupés jusqu’à la réponse du serveur. L’application ne dit que le message est envoyé que lorsque le serveur l’a.
+**Demander le guide des changements** et **Envoyer à l’Agent** restent occupés jusqu’à la réponse du serveur. L’application ne dit que le message est envoyé que lorsque le serveur l’a.
 
-Si vous voyez **Impossible de confirmer ce qu’il est advenu de ce message.**, regardez dans la conversation avant de renvoyer. Ainsi, le Bot ne fait pas deux fois le même travail.
+Si vous voyez **Impossible de confirmer ce qu’il est advenu de ce message.**, regardez dans la conversation avant de renvoyer. Ainsi, l'Agent ne fait pas deux fois le même travail.
 
 ## Quand ce n'est pas disponible
 
