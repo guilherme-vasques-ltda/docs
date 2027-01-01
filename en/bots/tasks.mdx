@@ -22,6 +22,29 @@ Each row's indicator shows whether the job is running, stopped, errored, or wait
 
 To get a job's push notifications, right-click its row and choose **Watch job**. To stop them, choose **Unwatch job**.
 
+### See the whole tree of helper jobs
+
+**Where it works:** Mexerica Desktop versions after 0.186.1. The model line also needs an updated server.
+
+Open the job summary (**⌘I** or **Ctrl+I**). **Helper jobs** shows the jobs started from this one, and the jobs those started, up to ten levels deep. You only see jobs you can open.
+
+- **Fold and unfold** a branch with the arrow beside it or with the arrow keys. A folded branch says whether something inside is waiting for you, failed or is running.
+- **Status:** **Waiting for you**, **Waiting**, **Running**, **Failed**, **Blocked**, **Ready for review**, **Done** or **Unconfirmed**. The status is about the last turn. If a finished job gets one more message and that turn fails, the job shows **Failed**.
+- **Unconfirmed** means Mexerica has no proof of how the job ended. Open it to check.
+
+### Check the model and computer of each step
+
+The second line of each row says what is known about the model:
+
+| Label | What it means |
+| :--- | :--- |
+| **Confirmed** | The provider's response named this model. |
+| **Configured** | The connection was set to this model, but does not confirm which one answered. This is the case for Claude Code and Codex. |
+| **Asked** | This model was requested when the job was delegated. It does not prove what ran. |
+| **Model not reported** | The connection said nothing about the model. |
+
+Choose the details button on the row, or press **Shift+F10**, to compare what was asked with what was reported and see the computer. Effort and fast mode are never confirmed. This line says nothing about price or billing.
+
 ## Organize jobs
 
 On Desktop, right-click a job to see the available actions:
