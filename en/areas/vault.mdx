@@ -45,6 +45,7 @@ In **Items**, give the secret a name and a value and choose who to share it with
 - Agents need access to the item on the computer where they run.
 - The Claude Code engine can be signed in with an access code from the Vault: the engine reads the item each time it starts. First, use **Add to Vault…** to put the computer in the Vault and share the item with it. Then, when signing in the engine, choose **Use an access code from the Vault**.
 - The agent checks the value by name; tool output shows `[vault:NAME]` instead of the secret.
+- When an Agent opens an item on a computer, the file with the value is removed when that request ends, or sooner if someone else writes in the conversation. If the computer loses its connection, it removes the file by itself after 10 minutes. A copy the Agent made meanwhile is not removed.
 
 ## From the CLI
 

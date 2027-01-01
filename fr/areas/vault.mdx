@@ -45,6 +45,7 @@ Dans **Éléments**, donnez un nom et une valeur au secret et choisissez avec qu
 - Les Agents doivent avoir accès à l'élément sur l'ordinateur où ils tournent.
 - Le moteur Claude Code peut se connecter avec un code d’accès du Vault : il lit l’élément à chaque démarrage. Utilisez d’abord **Ajouter au Vault…** pour mettre l’ordinateur dans le Vault et partager l’élément avec lui. Ensuite, à la connexion du moteur, choisissez **Use an access code from the Vault**.
 - L'IA appelle la valeur par nom ; les sorties d'outils affichent `[vault:NAME]` au lieu du secret.
+- Quand un Agent ouvre un élément sur un ordinateur, le fichier contenant la valeur est supprimé à la fin de cette demande, ou plus tôt si une autre personne écrit dans la conversation. Si l’ordinateur perd sa connexion, il supprime lui-même le fichier au bout de 10 minutes. Une copie faite entre-temps par l’Agent n’est pas supprimée.
 
 ## Depuis la CLI
 
