@@ -118,6 +118,7 @@ Vous pouvez retirer chaque droit. La liste des fichiers fait partie de toute inv
 - Un fichier renommé ou copié à partir de l’un d’eux, enregistré dans Git ou non. De même un nouveau fichier très semblable à un fichier hors du dossier, ou tout fichier qui reprend une ligne d’un fichier ignoré ou secret.
 - Les liens symboliques et tout ce qui se trouve dans un dossier ayant son propre dépôt Git.
 - Le contenu des fichiers supprimés. Les invités ne voient que leur nom.
+- Un fichier de plus de 5 Mo. Les invités ne voient que son nom.
 
 Le serveur retient aussi le contenu d’un fichier où il détecte un secret. Si Git échoue, rien n’est publié. Une copie avec plusieurs dépôts et une copie créée pour écrire un plan ne peuvent pas être partagées.
 
@@ -125,6 +126,7 @@ Les invités n’ouvrent jamais le terminal, n’exécutent aucune commande, ne 
 
 <Warning>
   Certaines choses peuvent passer inaperçues : un mot de passe écrit dans un fichier ordinaire, et le contenu d’un fichier ignoré que Git n’a jamais enregistré, déplacé ou réécrit sans autre copie à comparer. Les petits morceaux ne sont pas reconnus non plus : une ligne de moins de 12 caractères tirée d’un fichier secret ou ignoré, ou moins de la moitié d’un fichier extérieur au dossier. Vérifiez l’aperçu avant de publier.
+  Le contenu d'une autre branche, d'un autre dépôt ou d'un autre endroit de l'ordinateur n'est pas comparé.
 </Warning>
 
 ## Limites

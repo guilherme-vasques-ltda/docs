@@ -118,6 +118,7 @@ You can switch each right off. Every invitation includes the list of files.
 - A file renamed or copied from one of those, saved in Git or not. Also a new file very similar to one outside the folder, or any file that repeats a line of an ignored or secret file.
 - Symbolic links and everything inside a folder with its own Git repository.
 - The content of deleted files. Guests see only the name.
+- A file over 5 MB. Guests see only its name.
 
 The server also withholds the content of a file where it detects a secret. If Git fails, nothing is published. A copy with several repositories and a copy made to write a plan can't be shared.
 
@@ -125,6 +126,7 @@ Guests never open the terminal, run commands, see the Vault or talk to the Agent
 
 <Warning>
   Some things can go unnoticed: a password written in an ordinary file, and the content of an ignored file that Git never saved, moved or rewritten with no other copy to compare. Small pieces are not recognized either: a line shorter than 12 characters taken from a secret or ignored file, or less than half of a file from outside the folder. Check the preview before publishing.
+  Content from another branch, another repository or elsewhere on the computer isn't compared.
 </Warning>
 
 ## Limits
