@@ -29,11 +29,13 @@ Se a pré-visualização desaparecer por alteração das permissões, confirme q
 ## Criar um projeto
 
 1. Na Área de trabalho, abra **Trabalhos → Adicionar projeto → Projeto do GitHub**. Também pode usar **Novo projeto** na área **Projetos** ou em **Definições → Equipa → Projetos**. No telemóvel, abra **Trabalhos → Projetos**.
-2. Dê um nome ao projeto.
-3. Em **Vincular um repositório do GitHub**, escreva parte do nome e escolha o repositório. Confirme o ramo.
-4. Escreva as **Instruções do projeto**, se quiser.
-5. Em **Quem vê**, escolha quem tem acesso.
-6. Clique em **Criar projeto**.
+2. Escolha **Simples** (campanha, evento, conteúdo, estudo; vem selecionado) ou **Com código** (um ou mais repositórios do GitHub).
+3. Preencha **Nome** e, se quiser, **O que precisam os Agentes de saber?**
+4. Só em **Com código**. Em **Vincular um repositório do GitHub**, escreva parte do nome e escolha o repositório. Confirme o ramo. Para começar um repositório novo, assinale **Começar do zero**.
+5. Em **Quem vê**, o projeto começa em **Só eu**. Pode escolher **Pessoas que eu escolher** ou **Toda a equipa**.
+6. Clique em **Criar projeto**. O projeto abre. Um projeto privado abre na conversa com o respetivo Agente.
+
+No Desktop, com o Drive da equipa ligado, o projeto recebe também uma pasta, **Projetos / nome do projeto**. Com **Só eu**, fica no seu Drive pessoal: só você a abre, e mais ninguém recebe o caminho, mesmo que partilhe o projeto mais tarde. Com **Toda a equipa**, fica no Drive da equipa e toda a equipa a abre. Com **Pessoas que eu escolher**, não é criada nenhuma, porque o Drive não guarda uma pasta só para algumas pessoas. Em **Mais opções** define a **Categoria**, usa **Escolher outra pasta** do Drive da equipa ou marca **Sem pasta**.
 
 | Campo | Limite e comportamento |
 | :--- | :--- |
@@ -76,17 +78,32 @@ Um trabalho clona o repositório na primeira vez que precisa dele. Também o pod
 - **Clonar agora** transfere o repositório para este computador. **Parar** interrompe, e **Tentar de novo** repete depois de uma falha.
 - **Clonar pela ligação** aceita uma ligação do GitHub, como `github.com/owner/repo`. Se o repositório não estava no projeto, é adicionado.
 - **Escolher pasta…** usa outra pasta neste computador. **Usar a pasta predefinida** volta a `~/Mexerica/<nome>`.
+- **Localizar…** (em cada repositório; **Trocar pasta…** quando já está pronto) usa a pasta onde já tem o repositório. O Mexerica confere o endereço do GitHub na configuração do Git e recusa a pasta de outro repositório, uma que tenha vários ou toda a sua pasta pessoal. Nada é movido nem copiado: o projeto recebe um atalho, e os trabalhos que abre no projeto neste computador alteram a sua própria pasta. Uma cópia que já esteja na pasta do projeto permanece, e o atalho recebe outro nome, como `site-2`.
+- **Desvincular** retira apenas o atalho; a pasta e os ficheiros ficam. Se a pasta foi movida ou eliminada, aparece **A pasta já não está lá. Localize-a novamente.**
+- **Pasta encontrada sozinha:** quando abre a conversa de um projeto seu que é **Só eu**, o Mexerica procura os repositórios em falta entre as pastas que registou neste computador: as que localizou para outro projeto seu e as que clonou a partir do Desktop 0.188.0. Não pesquisa o computador. Uma linha na conversa diz o que foi vinculado, com **Desfazer**; com duas ou mais pastas, pergunta qual, ou **Nenhuma destas**. Depois de **Desfazer**, **Desvincular** ou **Nenhuma destas**, use **Localizar…**. Num projeto com outras pessoas, nada é vinculado sozinho.
 - **Publicar no GitHub** aparece numa pasta Git que ainda não está no GitHub. O repositório começa privado. A app recusa pastas com ficheiros que pareçam segredos.
 
 Se vir **The folder moved. Choose it again.**, os trabalhos novos do projeto não começam nesse computador até escolher a pasta outra vez.
 
 **Os seus outros computadores** mostra apenas o estado de cada um. Para mudar a pasta de um computador, use a Área de trabalho nele. Desligar **Git pela aplicação** esconde os botões de clonar, começar do zero e publicar.
 
+## Chaves que o projeto pode usar
+
+**Onde funciona:** Desktop, em **Definições do projeto → Cofre**. Num projeto que outras pessoas veem, é o botão **Cofre**, ao lado de **Wiki**, na página do projeto.
+
+Escolha as chaves do [Cofre](/pt-pt/areas/vault) que os Agentes deste projeto podem usar. Só aparecem os nomes, nunca os valores.
+
+- **Adicionar chave** usa uma do seu Cofre ou guarda uma nova. **Colar várias** aceita um `NOME=valor` por linha. Uma chave que já está no seu Cofre não é alterada. O **X** retira a chave do projeto e mantém-na no Cofre.
+- **Partilhadas:** quem vê o projeto pode usar a chave, e vê o nome dela e que é sua. A página diz quem são essas pessoas antes de confirmar. Se alguém que não vê o projeto escreveu no pedido, ou se o texto veio de fora, a chave não é usada. Um programa com o seu acesso pessoal, como a CLI ou uma app ligada por MCP, conta como você.
+- Quem passar a ver o projeto depois espera até premir **Permitir**. Num projeto de toda a equipa, quem entrar depois na equipa também a pode usar.
+- **Só minhas:** usadas apenas nos seus próprios pedidos, e mais ninguém as vê aqui. Os projetos novos começam sem nada ligado.
+- Num projeto em que já participava, tudo continua como antes até escolher. **Manter todas, só para mim** faz essa escolha com um clique.
+- Se um projeto **Só eu** passar a ser visto por outras pessoas, as chaves dele param até escolher.
+- Ligar uma chave não a partilha com um computador. Faça isso em **Definições → Privacidade e segurança → Cofre**. A escolha também não separa Agentes que correm no mesmo computador.
+
 ## Pasta no Drive
 
-**Pasta no Drive** guarda um atalho para uma pasta do [Drive](/pt-pt/areas/drive) da equipa. Quem pode editar o projeto escolhe-a, muda-a ou retira-a.
-
-O atalho não muda quem pode abrir a pasta e não dá acesso aos Agentes. Se alguém mudar o nome da pasta, escolha-a outra vez. Não é possível usar pastas pessoais, de grupo ou de Agentes.
+A **Pasta no Drive** de um projeto guardado está em **Definições do projeto** → **Biblioteca**, ou na página de definições de um projeto partilhado. **Abrir pasta** abre-a com o seu próprio acesso ao [Drive](/pt-pt/areas/drive). Um projeto sem pasta, incluindo os antigos, tem **Criar pasta** e **Escolher pasta**. Só quem pode editar o projeto a altera. Mudar quem vê o projeto não move nem partilha ficheiros. **Remover** apenas retira o atalho para uma pasta da equipa, e eliminar o projeto mantém a pasta e os ficheiros. A pasta não é entregue aos Agentes do projeto. Não acompanha mudanças de nome: se a página disser que a pasta está vazia ou mudou de nome, crie ou escolha outra. Pastas pessoais, de grupos e de Agentes não podem ser escolhidas à mão.
 
 ## Memória e notas
 
@@ -117,6 +134,50 @@ A área **Projetos** mostra os trabalhos do projeto em lista ou em cartões, por
 - Limites: até **50 grupos**, com nomes de até 80 caracteres, e **2000 itens colocados**.
 
 O administrador do servidor pode desligar esta área.
+
+## Issues do Linear
+
+**Onde funciona:** Desktop. Chega na próxima versão, em servidores que disponibilizam a função. Aparece em todos os Projetos que pode abrir: só seus, com pessoas escolhidas ou com toda a equipa.
+
+Num Projeto partilhado, os separadores **Trabalhos** e **Issues** ficam por baixo do nome, e **Issues** abre a lista e o quadro completos. Num Projeto só seu, o painel ao lado da conversa tem dois separadores, **Trabalhos** e **Issues**. O separador **Issues** lista as issues abertas por estado, cada uma com o Trabalho ligado ou **Iniciar Trabalho**. Clique numa issue para abrir a sua página, ou em **Ver lista e quadro** para ver tudo.
+
+### Ligar o Projeto
+
+- Primeiro ligue a sua conta do Linear em **Conectores → Linear**.
+- Você clica em **Ligar ao Linear** e escolhe **Uma equipa**, **Um projeto** ou **Tudo**.
+- Para anular, abra **Linear neste projeto** e clique em **Desligar do Linear**.
+
+### O que vê
+
+- Vê apenas o que a sua própria conta do Linear permite.
+- A conta da equipa só lê. Para alterar algo, ligue a sua conta.
+- O que altera à mão vai para o Linear com a sua conta.
+
+### O que o Agente atualiza sozinho
+
+Depois de dizer sim, o Linear acompanha o trabalho dos seus Trabalhos:
+
+- Quando um Trabalho começa, a issue passa para em curso. Se ninguém for responsável, fica consigo.
+- O pull request é ligado à issue. A issue passa para revisão se a sua equipa do Linear tiver um estado para isso.
+- Quando o trabalho é integrado, a issue é concluída.
+- Se só uma parte foi integrada, ou o Trabalho terminou sem pull request, a issue recebe um comentário curto e fixo e continua aberta.
+- Um Trabalho que começa sem issue recebe uma nova, com o título do Trabalho, quando a ligação aponta para uma única equipa. Caso contrário, é você que escolhe a issue. Trabalhos abertos por automações ou delegados por outro Trabalho não recebem issue nova. Isto também precisa do sim para criar issues, abaixo.
+- A issue só avança. O que se diz na conversa não é escrito no Linear.
+
+### Dizer sim ou desligar
+
+- Responde a **Os seus Trabalhos podem atualizar o Linear em seu nome?** Ligar o Projeto já conta como sim. Quando o Projeto já cria issues, essa pergunta avisa que o sim abrange também a criação. Se disse sim sem esse aviso, recebe uma vez a pergunta **Os seus Trabalhos podem criar issues em seu nome?** Até responder, os seus Trabalhos continuam a atualizar as issues em que já estão e nenhuma é criada em seu nome. O sim vale para os Trabalhos começados depois dele. Se for você a ligar a criação, a pergunta não aparece.
+- Em **Linear neste projeto**, pode desligar **O Agente mantém o Linear atualizado** ou **Criar uma issue para cada Trabalho novo**.
+- Pode desligar **Usar a minha conta nos meus Trabalhos**. Enquanto o Projeto cria issues, também pode desligar **Criar issues em meu nome**.
+- O que não permite a um Agente em **Conectores → Linear** também não é feito nos Trabalhos dele.
+
+### Subissues e O Agente divide
+
+- Na página de uma issue cria subissues (uma por linha), liga as existentes, move e solta.
+- **O Agente divide** sugere as partes. Edite, acrescente ou desmarque. Nada é criado antes de confirmar.
+- Também pode ligar **Começar um Trabalho em cada uma** e escolher o Agente.
+- Usa apenas uma IA que você mesmo ligou: o Claude Code no seu computador, ou a sua própria chave.
+- Cada pessoa pode dividir até 50 vezes por dia, e cada issue é dividida por um pedido de cada vez.
 
 ## Fluxos de trabalho
 

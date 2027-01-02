@@ -26,6 +26,7 @@ With 50 of 54 steps done, **Progress** shows 50 of 54 and the four remaining ste
 
 - **Standalone and delegated jobs:** start one via **New job** or let Berga / another Agent spawn a background helper job that reports back when done.
 - **Fork (`/fork`):** choose **Fork job** (or **Fork Agent**) in the conversation menu, or type `/fork`, to try another path without changing the original. To work on code separately, use an [isolated copy](/en/areas/isolated-copies).
+- **See the plan first**, next to Send in a new job, makes an Agent on Claude Code, Codex or OpenCode show its plan before changing your project. You approve it, ask for changes or give up.
 - **Download conversation**, in a job’s menu and in the sidebar menu of any conversation, saves a text file with who wrote, when, and the names of the attachments.
 - If you already use **Claude Code** or **Codex** on this computer, the first screen and a new job offer to continue one of those conversations in Mexerica.
 - **Job plan:** a step-by-step plan with an **Expected result** and up to 20 steps. You can **Approve**, **Accept step**, **Request changes**, **Pause**, **Resume**, or **Cancel plan**, and each step can carry evidence. Anyone who can read the job sees the plan; approving does not trigger an Agent by itself.
@@ -53,6 +54,7 @@ When you no longer need an archived Agent, you can delete it for good and free t
 
 - When the AI reports it, an idle conversation shows **`{percent}% of the conversation space used`**.
 - **Automatic pruning:** once conversation history passes **96 KB**, older tool outputs are trimmed automatically (keeping the **2 most recent steps** intact) so long sessions stay responsive.
+- **When it does not fit even shortened:** the conversation says it is too long, and your next message continues in it from its recent part. If it happens again, send a shorter message or choose a model that takes longer conversations.
 - **Adjust the summary:** type `/auto-compact` on Desktop to open **Automatic conversation summaries**.
 
 - **`/compact`:** send it alone in any chat with an AI to shorten what the AI keeps in memory. It is never sent as a message, and your messages stay in the chat. Mexerica says it worked only when the AI confirms it. When Mexerica finds no way to compact an AI, it asks first whether to start a new session with only the recent messages: the AI loses the older details, and this cannot be undone. If you cancel, nothing changes. In a direct chat it acts on the Agent's own memory, which its other chats share; in a group, only on your own Agents. It works on Desktop, iPhone, Android, the Chrome extension and the CLI (`mexerica compact --session ID`).
@@ -183,6 +185,12 @@ An AI can write only so much at once. When a reply reaches that limit, a line un
 In a Job, if the Agent finishes without writing anything, Mexerica asks it for the answer once, by itself. If nothing comes, the Job shows that there is no answer, and the work already done stays.
 
 If the connection drops and Desktop cannot tell what happened, click **Refresh conversation**. It looks for the saved reply without sending your message again.
+
+If the Agent's computer loses its connection for a few seconds, you do not need to do anything. A message the Agent has not received yet waits and goes by itself. A reply in progress goes on from where it stopped, if Mexerica on that computer is up to date. If the computer does not come back in time, the conversation says the message was not sent.
+
+If your AI runs out of usage in the middle of a request, what the Agent already did is not run again. When the limit renews, it goes on by itself from where it stopped. If it cannot go on, the conversation lists the steps already run and asks you to tell it to continue. If the conversation moves to the next AI in your fallback list, that AI is asked to go on right away, without waiting.
+
+If a request fails for another reason after the Agent has already written, sent or published something, or run a command, nothing is run again by itself. The conversation lists the steps already run and asks you to tell it to continue. Reading and searching do not count.
 
 ## Comment on a line the Agent changed (Desktop)
 

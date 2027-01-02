@@ -29,11 +29,13 @@ Si la vista previa desaparece porque cambiaron los permisos, revisá quién pued
 ## Crear un proyecto
 
 1. En Desktop, abrí **Trabajos → Agregar proyecto → Proyecto de GitHub**. También podés usar **Nuevo proyecto** en el área de **Proyectos** o en **Configuración → Equipo → Proyectos**. En el celular, abrí **Trabajos → Proyectos**.
-2. Ponele nombre al proyecto.
-3. En **Vincular un repositorio de GitHub**, escribí parte del nombre y elegí el repositorio. Revisá la rama.
-4. Escribí las **Instrucciones del proyecto**, si querés.
-5. En **Quién lo ve**, elegí quién tiene acceso.
-6. Hacé clic en **Crear proyecto**.
+2. Elegí **Simple** (campaña, evento, contenido, estudio; viene elegido) o **Con código** (uno o más repositorios de GitHub).
+3. Completá **Nombre** y, si querés, **¿Qué tienen que saber los Agentes?**
+4. Solo en **Con código**. En **Vincular un repositorio de GitHub**, escribí parte del nombre y elegí el repositorio. Revisá la rama. Para empezar un repositorio nuevo, marcá **Empezar desde cero**.
+5. En **Quién lo ve**, el proyecto empieza en **Solo yo**. Podés elegir **Personas que elijo** o **Todo el equipo**.
+6. Hacé clic en **Crear proyecto**. Se abre el proyecto. Uno privado se abre en la conversación con su Agente.
+
+En Desktop, con el Drive del equipo activado, el proyecto también recibe una carpeta, **Proyectos / nombre del proyecto**. Con **Solo yo**, está en tu Drive personal: solo vos la abrís y nadie más recibe la ruta, aunque después compartas el proyecto. Con **Todo el equipo**, está en el Drive del equipo y la abre todo el equipo. Con **Personas que elijo**, no se crea ninguna, porque Drive no guarda una carpeta solo para algunas personas. En **Más opciones** definís la **Categoría**, usás **Elegir otra carpeta** del Drive del equipo o marcás **Sin carpeta**.
 
 | Campo | Límite y comportamiento |
 | :--- | :--- |
@@ -76,17 +78,32 @@ Un trabajo clona el repositorio la primera vez que lo necesita. También podés 
 - **Clonar ahora** descarga el repositorio en esta computadora. **Detener** lo interrumpe, y **Volver a intentar** lo repite después de una falla.
 - **Clonar por enlace** recibe un enlace de GitHub, como `github.com/owner/repo`. Si el repositorio no estaba en el proyecto, se agrega.
 - **Elegir carpeta…** usa otra carpeta de esta computadora. **Usar la carpeta predeterminada** vuelve a `~/Mexerica/<name>`.
+- **Buscar…** (en cada repositorio; **Cambiar carpeta…** cuando ya está listo) usa la carpeta donde ya lo tenés. Mexerica revisa la dirección de GitHub en la configuración de Git y rechaza la carpeta de otro repositorio, una que tenga varios o toda tu carpeta personal. No se mueve ni se copia nada: el proyecto recibe un atajo, y los trabajos que abrís en el proyecto en esta computadora cambian tu propia carpeta. Una copia que ya esté en la carpeta del proyecto queda, y el atajo recibe otro nombre, como `site-2`.
+- **Desvincular** solo quita el atajo; la carpeta y sus archivos quedan. Si la carpeta se movió o se borró, aparece **La carpeta ya no está ahí. Ubicala de nuevo.**
+- **Carpeta encontrada sola:** cuando abrís la conversación de un proyecto tuyo que es **Solo yo**, Mexerica busca los repositorios que faltan entre las carpetas que anotó en esta computadora: las que ubicaste para otro proyecto tuyo y las que clonó desde Desktop 0.188.0. No revisa la computadora. Una línea en la conversación dice qué vinculó, con **Deshacer**; con dos carpetas o más, pregunta cuál, o **Ninguna de estas**. Después de **Deshacer**, **Desvincular** o **Ninguna de estas**, usá **Buscar…**. En un proyecto con otras personas, no se vincula nada solo.
 - **Publicar en GitHub** aparece para una carpeta Git que todavía no está en GitHub. El repositorio empieza privado. La app rechaza carpetas con archivos que parecen secretos.
 
 Si ves **La carpeta se movió. Elegila de nuevo.**, los trabajos nuevos del proyecto no arrancan en esa computadora hasta que elijas la carpeta otra vez.
 
 **Tus otras computadoras** muestra solo el estado de cada una. Para cambiar la carpeta de una computadora, usá Desktop en ella. Desactivar **Git desde la app** oculta los botones para clonar, empezar desde cero y publicar.
 
+## Claves que el proyecto puede usar
+
+**Dónde funciona:** Desktop, en **Configuración del proyecto → Bóveda**. En un proyecto que ven otras personas, es el botón **Bóveda**, al lado de **Wiki**, en la página del proyecto.
+
+Elegí las claves de la [Bóveda](/es-ar/areas/vault) que pueden usar los Agentes de este proyecto. Solo se ven los nombres, nunca los valores.
+
+- **Agregar clave** usa una de tu Bóveda o guarda una nueva. **Pegar varias** acepta un `NOMBRE=valor` por línea. Una clave que ya está en tu Bóveda no cambia. La **X** saca la clave del proyecto y la deja en la Bóveda.
+- **Compartidas:** quien ve el proyecto puede usar la clave, y ve su nombre y que es tuya. La página dice quiénes son antes de que confirmes. Si alguien que no ve el proyecto escribió en el pedido, o si el texto vino de afuera, la clave no se usa. Un programa con tu acceso personal, como la CLI o una app conectada por MCP, cuenta como vos.
+- Quien pase a ver el proyecto después espera hasta que toques **Permitir**. En un proyecto de todo el equipo, quien se sume al equipo después también puede usarla.
+- **Solo mías:** se usan solo en tus propios pedidos, y nadie más las ve acá. Los proyectos nuevos empiezan sin nada activado.
+- En un proyecto en el que ya participabas, todo sigue como antes hasta que elijas. **Mantener todas, solo para mí** hace esa elección con un clic.
+- Si un proyecto **Solo yo** pasa a ser visible para otras personas, sus claves se detienen hasta que elijas.
+- Activar una clave no la comparte con una computadora. Hacelo en **Configuración → Privacidad y seguridad → Bóveda**. La elección tampoco separa a los Agentes que corren en la misma computadora.
+
 ## Carpeta en Drive
 
-**Carpeta en Drive** guarda un acceso directo a una carpeta del [Drive](/es-ar/areas/drive) del equipo. Quien puede editar el proyecto la elige, cambia o quita.
-
-El acceso directo no cambia quién puede abrir la carpeta ni les da acceso a los Agentes. Si alguien cambia el nombre de la carpeta, elegila de nuevo. Las carpetas personales, de grupo y de Agentes no se pueden usar.
+La **Carpeta en Drive** de un proyecto guardado está en **Configuración del proyecto** → **Biblioteca**, o en la página de configuración de un proyecto compartido. **Abrir carpeta** la abre con tu propio acceso al [Drive](/es-ar/areas/drive). Un proyecto sin carpeta, incluidos los anteriores, tiene **Crear carpeta** y **Elegir carpeta**. Solo quien puede editar el proyecto la cambia. Cambiar quién ve el proyecto no mueve ni comparte archivos. **Quitar** solo saca el atajo a una carpeta del equipo, y borrar el proyecto conserva la carpeta y sus archivos. La carpeta no se entrega a los Agentes del proyecto. No sigue un cambio de nombre: si la página dice que la carpeta está vacía o cambió de nombre, creá o elegí otra. Las carpetas personales, de grupos y de Agentes no se pueden elegir a mano.
 
 ## Memoria y notas
 
@@ -117,6 +134,50 @@ El área de **Proyectos** muestra los trabajos del proyecto como lista o como ta
 - Límites: hasta **50 grupos**, con nombres de hasta 80 caracteres, y **2.000 ítems ubicados**.
 
 El administrador del servidor puede desactivar esta área.
+
+## Issues de Linear
+
+**Dónde funciona:** Desktop. Llega con la próxima versión, en servidores que la ofrecen. Aparece en todos los proyectos que podés abrir: solo tuyos, con personas elegidas o con todo el equipo.
+
+En un proyecto compartido, las pestañas **Trabajos** e **Issues** están debajo de su nombre, e **Issues** abre la lista y el tablero completos. En un proyecto que solo ves vos, el panel al lado de la conversación tiene dos pestañas, **Trabajos** e **Issues**. **Issues** lista las issues abiertas por estado, cada una con su Trabajo vinculado o **Iniciar trabajo**. Hacé clic en una issue para abrir su página, o en **Ver lista y tablero** para ver todo.
+
+### Vincular el proyecto
+
+- Primero conectá tu cuenta de Linear en **Conectores → Linear**.
+- Hacés clic en **Vincular con Linear** y elegís **Un equipo**, **Un proyecto** o **Todo**.
+- Para deshacerlo, abrí **Linear en este proyecto** y hacé clic en **Desvincular de Linear**.
+
+### Qué ves
+
+- Ves solo lo que permite tu propia cuenta de Linear.
+- La cuenta del equipo solo lee. Para cambiar algo, conectá tu cuenta.
+- Lo que cambiás a mano va a Linear con tu cuenta.
+
+### Qué actualiza el Agente por su cuenta
+
+Cuando decís que sí, Linear acompaña el trabajo de tus Trabajos:
+
+- Cuando empieza un Trabajo, la issue pasa a en curso. Si nadie la tiene, queda a tu nombre.
+- El pull request se vincula a la issue. La issue pasa a revisión si tu equipo de Linear tiene un estado para eso.
+- Cuando el trabajo se integra, la issue se completa.
+- Si solo se integró una parte, o el Trabajo terminó sin pull request, la issue recibe un comentario corto y fijo y sigue abierta.
+- Un Trabajo que empieza sin issue recibe una nueva, con el título del Trabajo, cuando el vínculo apunta a un solo equipo. Si no, elegís vos la issue. Los Trabajos abiertos por automatizaciones o delegados por otro Trabajo no reciben una issue nueva. Para esto también hace falta el sí a crear issues, más abajo.
+- La issue solo avanza. Lo que se dice en la conversación no se escribe en Linear.
+
+### Decir que sí o apagarlo
+
+- Respondés **¿Pueden tus Trabajos actualizar Linear en tu nombre?**. Vincular el proyecto ya cuenta como un sí. Cuando el proyecto ya crea issues, esa pregunta avisa que el sí también vale para crearlas. Si dijiste que sí sin ese aviso, se te pregunta una vez **¿Pueden tus Trabajos crear issues en tu nombre?** Hasta que respondas, tus Trabajos siguen actualizando las issues en las que ya están y no se crea ninguna en tu nombre. El sí vale para los Trabajos que empiecen después. Si activás vos la creación, no se te pregunta.
+- En **Linear en este proyecto**, podés apagar **El Agente mantiene Linear al día** o **Crear una issue para cada Trabajo nuevo**.
+- Podés apagar **Usar mi cuenta en mis Trabajos**. Mientras el proyecto crea issues, también podés apagar **Crear issues en mi nombre**.
+- Lo que no le permitís a un Agente en **Conectores → Linear** tampoco se hace en sus Trabajos.
+
+### Sub-issues y Dividir con el Agente
+
+- En la página de una issue creás sub-issues (una por línea), vinculás las que ya existen, las movés y las soltás.
+- **Dividir con el Agente** sugiere las partes. Editá, agregá o desmarcá. No se crea nada hasta que confirmes.
+- También podés activar **Iniciar un Trabajo en cada una** y elegir el Agente.
+- Usa solo una IA que conectaste vos: Claude Code en tu computadora, o tu propia clave.
+- Cada persona puede dividir hasta 50 veces por día, y cada issue se divide con un pedido a la vez.
 
 ## Flujos de trabajo
 

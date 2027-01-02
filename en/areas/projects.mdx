@@ -29,11 +29,13 @@ If the preview disappears after access changes, check who can read the conversat
 ## Create a project
 
 1. On Desktop, open **Jobs → Add project → GitHub project**. You can also use **New project** in the **Projects** area or in **Settings → Team → Projects**. On a phone, open **Jobs → Projects**.
-2. Name the project.
-3. Under **Link a GitHub repository**, type part of the name and pick the repository. Check the branch.
-4. Write the **Project instructions**, if you want.
-5. Under **Who sees it**, choose who has access.
-6. Click **Create project**.
+2. Choose **Simple** (campaign, event, content, study; selected at first) or **With code** (one or more GitHub repositories).
+3. Fill in **Name** and, if you want, **What do Agents need to know?**
+4. Only for **With code**. Under **Link a GitHub repository**, type part of the name and pick the repository. Check the branch. To begin a new repository, check **Start from scratch**.
+5. Under **Who sees it**, the project starts at **Only me**. You can choose **People I choose** or **Everyone in the team**.
+6. Click **Create project**. The project opens. A private one opens in the conversation with its Agent.
+
+On Desktop, with the team’s Drive on, the project also gets a folder, **Projects / project name**. With **Only me**, it is in your personal Drive: only you open it, and nobody else gets its path, even if you share the project later. With **Everyone in the team**, it is in the team’s Drive and the whole team opens it. With **People I choose**, none is made, because Drive cannot keep a folder for only some people. Under **More options** you can set the **Category**, **Choose another folder** from the team’s Drive or pick **No folder**.
 
 | Field | Limit and behavior |
 | :--- | :--- |
@@ -76,17 +78,32 @@ A job clones the repository the first time it needs it. You can also get it read
 - **Clone now** downloads the repository to this computer. **Stop** interrupts it, and **Try again** repeats it after a failure.
 - **Clone by link** takes a GitHub link, such as `github.com/owner/repo`. If the repository was not in the project, it is added.
 - **Choose folder…** uses another folder on this computer. **Use the default folder** goes back to `~/Mexerica/<name>`.
+- **Locate…** (on each repository; **Change folder…** once it is ready) uses the folder where you already have it. Mexerica checks the GitHub address in its Git settings and refuses the folder of another repository, one that holds several, or your whole home folder. Nothing is moved or copied: the project gets a shortcut, and the jobs you open in the project on this computer change your folder itself. A copy already in the project’s folder stays, and the shortcut gets another name, such as `site-2`.
+- **Unlink** only removes the shortcut; the folder and its files stay. If the folder was moved or deleted, you see **The folder is no longer there. Locate it again.**
+- **Found by itself:** when you open the conversation of a project of yours that is **Only me**, Mexerica looks for the missing repositories among the folders it has written down on this computer: those you located for another of your projects and those it cloned from Desktop 0.188.0 on. It does not search the computer. A line in the conversation says what it linked, with **Undo**; with two or more folders, it asks which one, or **None of these**. After **Undo**, **Unlink** or **None of these**, use **Locate…**. In a project with other people, nothing is linked by itself.
 - **Publish to GitHub** shows for a Git folder that is not on GitHub yet. The repository starts private. The app refuses folders with files that look like secrets.
 
 If you see **The folder moved. Choose it again.**, the project's new jobs do not start on that computer until you choose the folder again.
 
 **Your other computers** shows only the state of each one. To change a computer's folder, use Desktop on it. Turning **Git from the app** off hides the buttons to clone, start from scratch and publish.
 
+## Keys the project may use
+
+**Where it works:** Desktop, in **Project settings → Vault**. In a project other people see, it is the **Vault** button beside **Wiki** on the project's page.
+
+Choose the [Vault](/en/areas/vault) keys that Agents working in this project may use. Only names show, never values.
+
+- **Add key** uses one from your Vault or saves a new one. **Paste several** takes one `NAME=value` per line. A key your Vault already has is not changed. **X** takes a key out of the project and keeps it in the Vault.
+- **Shared:** whoever sees the project can use the key, and sees its name and that it is yours. The page says who before you confirm. If someone who does not see the project wrote in the request, or the text came from outside, the key is not used. A program signed in with your own access, such as the CLI or an app connected through MCP, counts as you.
+- Someone who comes to see the project later waits until you press **Allow**. In a project for the whole team, whoever joins the team later can use it too.
+- **Only mine:** used only in your own requests, and nobody else sees them here. New projects start with nothing on.
+- In a project you were already in, everything stays as before until you choose. **Keep them all, only for me** makes that choice in one click.
+- If an **Only me** project becomes visible to other people, its keys stop until you choose.
+- Turning a key on does not share it with a computer. Do that in **Settings → Privacy and security → Vault**. The choice also does not separate Agents that run on the same computer.
+
 ## Drive folder
 
-**Drive folder** keeps a shortcut to a folder in the team's [Drive](/en/areas/drive). Whoever can edit the project chooses, changes or removes it.
-
-The shortcut does not change who can open the folder and gives the Agents no access. If someone renames the folder, choose it again. Personal, group and Agent folders cannot be used.
+**Drive folder** of a saved project is in **Project settings** → **Library**, or on the settings page of a shared project. **Open folder** opens it with your own [Drive](/en/areas/drive) access. A project without one, older projects included, has **Create folder** and **Choose folder**. Only people who can edit the project change it. Changing who sees the project moves and shares no file. **Remove** only takes away the shortcut to a team folder, and deleting the project keeps the folder and its files. The folder is not given to the project’s Agents. It does not follow a rename: if the page says the folder is empty or was renamed, create or choose another. Personal, group and Agent folders cannot be chosen by hand.
 
 ## Memory and notes
 
@@ -117,6 +134,50 @@ The **Projects** area shows the project's jobs as a list or as cards, by group o
 - Limits: up to **50 groups**, with names of up to 80 characters, and **2,000 placed items**.
 
 The server administrator can turn this area off.
+
+## Linear issues
+
+**Where it works:** Desktop. It arrives with the next version, on servers that offer it. It shows in every Project you can open: yours alone, shared with chosen people or with the whole team.
+
+In a shared Project, the tabs **Jobs** and **Issues** are under its name, and **Issues** opens the full list and board. In a Project only you see, the panel beside the chat has two tabs, **Jobs** and **Issues**. **Issues** lists the open issues by state, each with its linked Job or **Start Job**. Click an issue to open its page, or **See list and board** for the full list and board.
+
+### Link the Project
+
+- First connect your Linear account in **Connectors → Linear**.
+- You click **Link to Linear** and choose **One team**, **One project** or **Everything**.
+- To undo it, open **Linear in this project** and click **Unlink from Linear**.
+
+### What you see
+
+- You see only what your own Linear account allows.
+- The team workspace account only reads. To change anything, connect your own account.
+- What you change by hand goes to Linear with your account.
+
+### What the Agent updates by itself
+
+Once you say yes, Linear follows the work of your Jobs:
+
+- When a Job starts, the issue moves to in progress. If nobody has it, it is assigned to you.
+- A pull request is linked to the issue. The issue moves to review if your Linear team has a state for it.
+- When the work is merged, the issue is completed.
+- If only part was merged, or the Job ended without a pull request, the issue gets a short fixed comment and stays open.
+- A Job that starts without an issue gets a new one with the Job's title, when the link points to a single team. Otherwise you choose the issue. Jobs opened by automations or delegated by another Job get no new issue. This also needs the yes to creating issues, below.
+- Issues only move forward. What is said in the conversation is not written to Linear.
+
+### Say yes, or turn it off
+
+- You answer **Can your Jobs update Linear in your name?** Linking the Project already counts as yes. When the Project is already creating issues, that question says that a yes covers creating too. If you said yes without being told that, you are asked once, **Can your Jobs create issues in your name?** Until you answer, your Jobs keep updating the issues they are on and none is created in your name. Your yes counts for Jobs started after it. Turning creation on yourself does not ask you.
+- In **Linear in this project**, you can turn off **The Agent keeps Linear up to date** or **Create an issue for each new Job**.
+- You can turn off **Use my account for my Jobs**. While the Project creates issues, you can also turn off **Create issues in my name**.
+- What you do not allow an Agent to do in **Connectors → Linear** is not done for its Jobs either.
+
+### Sub-issues and Split with Agent
+
+- On an issue's page you can create sub-issues (one per line), link existing ones, move them and take them out.
+- **Split with Agent** suggests the parts. Edit, add or untick them. Nothing is created until you confirm.
+- You can also turn on **Start a Job on each one** and choose the Agent.
+- It uses only an AI you connected yourself: Claude Code on your computer, or your own key.
+- Each person can split up to 50 times a day, and each issue is split by one request at a time.
 
 ## Workflows
 
