@@ -56,12 +56,12 @@ Poproś w czacie. Agent może go uruchomić, zatrzymać, utworzyć, zmienić roz
 
 - **Zawsze najpierw pyta, nawet przy Pełnym dostępie:** przy usuwaniu Boxa, usuwaniu kopii i przywracaniu kopii. Może to zrobić tylko właściciel i nie da się tego cofnąć.
 - **Zmiana rozmiaru** najpierw wyłącza Box. To, co działało, zostaje zatrzymane.
-- **Tworzenie i zmiana rozmiaru** mieszczą się w limitach konta zespołu. Powyżej nich Agent pyta. Na własnym koncie instabox zespołu pyta zawsze.
+- **Tworzenie i zmiana rozmiaru** mieszczą się w limitach konta zespołu. Na własnym koncie instabox zespołu pyta zawsze.
 - Działa tylko w rozmowie, którą zaczynasz i w której uczestniczysz. W automatyzacjach Agent nigdy nie tworzy ani nie usuwa Boxów.
 
 ## Konta komputerów
 
-Zespół może podłączyć własne konta u dostawców komputerów i ustawić limity. Strona jest w **Konektory → Konta komputerów** w wersji na komputer i widać ją tylko, gdy serwer oferuje dostawcę. Dziś żaden nie jest włączony domyślnie.
+Zespół może podłączyć własne konta u dostawców komputerów i ustawić limity. Strona jest w **Konektory → Konta komputerów** w wersji na komputer i widać ją tylko, gdy serwer oferuje dostawcę.
 
 Tylko administrator podłącza, zmienia i usuwa konto. Limity to:
 
@@ -71,7 +71,15 @@ Tylko administrator podłącza, zmienia i usuwa konto. Limity to:
 - **Dozwolone rozmiary** (puste pozwala na każdy);
 - **Dolarów dziennie (opcjonalnie)**, gdy dostawca raportuje wydatki.
 
-W ramach limitów Agent tworzy bez pytania. Powyżej nich albo bez konta prosi o potwierdzenie. Jeśli nikogo nie ma, żeby odpowiedzieć, nie tworzy komputera. Konta, które nadal ma komputery, nie można usunąć.
+Aby utworzyć komputer na innym podłączonym koncie, wybierz dostawcę i konto w rozmowie. Administrator musi zatwierdzić utworzenie nawet w ramach limitów. Dostawca może obciążyć zespół kosztami. Konta, które nadal ma komputery, nie można usunąć.
+
+## Uruchamianie krótkiego polecenia
+
+Zapytaj, gdzie uruchomić polecenie. Narzędzie `sandbox_targets` sugeruje dostępne miejsca i niczego nie tworzy.
+
+Wybierz `auto`, aby zdać się na automatyczny wybór, `cheapest` dla najniższej znanej stawki godzinowej, `fastest` dla najmniejszego znanego opóźnienia lub `private`, aby użyć wyłącznie własnej infrastruktury.
+
+Przed zatwierdzeniem sprawdź polecenie i miejsce wykonania. Narzędzie `sandbox_run` wykonuje polecenie przez maksymalnie 20 sekund. Środowisko jest domyślnie izolowane. Na odpowiednio skonfigurowanym serwerze VPS polecenie działa w jednorazowym kontenerze bez dostępu do sieci. Korzystanie z konta zespołu wymaga zgody administratora, podlega limitom i może wiązać się z opłatami.
 
 ## Plan i vCPU
 

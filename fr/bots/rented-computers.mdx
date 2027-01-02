@@ -56,12 +56,12 @@ Demandez dans la conversation. L’Agent peut la démarrer, l’arrêter, la cr�
 
 - **Vous demande toujours d’abord, même en Accès complet :** supprimer la Box, supprimer une copie et revenir à une copie. Seul le propriétaire peut le faire, et ces actions sont irréversibles.
 - **Le redimensionnement** éteint d’abord la Box. Ce qui tournait s’arrête.
-- **La création et le redimensionnement** respectent les limites du compte de l’équipe. Au-delà, l’Agent demande. Sur le compte instabox de l’équipe, il demande toujours.
+- **La création et le redimensionnement** respectent les limites du compte de l’équipe. Sur le compte instabox de l’équipe, il demande toujours.
 - Cela ne fonctionne que dans une conversation que vous avez lancée et à laquelle vous participez. Dans les automatisations, l’Agent ne crée ni ne supprime jamais de Box.
 
 ## Comptes d’ordinateurs
 
-Une équipe peut connecter ses propres comptes chez des fournisseurs d’ordinateurs et fixer des limites. La page se trouve sous **Connecteurs → Comptes d’ordinateurs** sur Desktop et n’apparaît que si le serveur propose un fournisseur. Aucun n’est activé par défaut aujourd’hui.
+Une équipe peut connecter ses propres comptes chez des fournisseurs d’ordinateurs et fixer des limites. La page se trouve sous **Connecteurs → Comptes d’ordinateurs** sur Desktop et n’apparaît que si le serveur propose un fournisseur.
 
 Seul un administrateur connecte, modifie ou retire un compte. Les limites sont :
 
@@ -71,7 +71,15 @@ Seul un administrateur connecte, modifie ou retire un compte. Les limites sont :
 - les **Tailles autorisées** (vide : toutes) ;
 - les **Dollars par jour (facultatif)**, quand le fournisseur indique les dépenses.
 
-Dans les limites, l’Agent crée sans demander. Au-delà, ou sans compte, il demande confirmation. Si personne n’est là pour répondre, il ne crée rien. Un compte qui possède encore des ordinateurs ne peut pas être retiré.
+Pour créer un ordinateur sur un autre compte connecté, choisissez le fournisseur et le compte dans la conversation. Un administrateur doit approuver la création même si elle respecte les limites. Le fournisseur peut facturer votre équipe. Un compte qui possède encore des ordinateurs ne peut pas être retiré.
+
+## Exécuter une commande courte
+
+Demandez où exécuter votre commande. L’outil `sandbox_targets` propose des destinations disponibles sans rien créer.
+
+Utilisez `auto` pour une sélection automatique, `cheapest` pour le tarif horaire connu le plus bas, `fastest` pour la latence connue la plus faible ou `private` pour utiliser uniquement votre propre infrastructure.
+
+Vérifiez la commande et la destination avant de confirmer. L’outil `sandbox_run` exécute la commande pendant 20 secondes au maximum. L’environnement est isolé par défaut. Sur un VPS configuré à cet effet, la commande s’exécute dans un conteneur jetable sans accès au réseau. L’utilisation du compte de l’équipe nécessite l’accord d’un administrateur, respecte les limites et peut entraîner des frais.
 
 ## Forfait et vCPU
 
