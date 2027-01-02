@@ -73,6 +73,65 @@ Para las otras opciones, entrá en **Configuración** → **Apariencia** → **C
 - **Muestra el botón para pedir al Agente que corrija conflictos en las copias aisladas.**
 - **Permite que una copia aislada nueva incluya varios repositorios cuando la carpeta del proyecto tiene más de uno.**
 
+## Invitados externos
+
+Dejá que alguien de afuera del equipo lea lo que cambió en una copia aislada. Abre una página web y no necesita cuenta.
+
+La opción está en la app Desktop para Mac, Windows y Linux. Solo quienes editan o administran el equipo y son dueños de la conversación pueden publicar e invitar. Si el servidor tiene la función apagada, la opción no aparece.
+
+### Publicá los cambios
+
+1. Abrí **Invitados externos** en **Administrar copia aislada** o en el menú de la conversación.
+2. Hacé clic en **Ver vista previa de los cambios** y revisá los archivos. La vista previa también dice cuántos archivos se ocultaron por seguridad.
+3. Hacé clic en **Publicar esta versión**. Solo se envía lo que viste en la vista previa. Si la copia cambió mientras tanto, revisá la vista previa otra vez.
+
+Nada se envía solo. Publicá de nuevo para actualizar lo que ven los invitados.
+
+### Invitá a alguien
+
+1. Hacé clic en **Invitar a alguien** y poné un nombre de hasta 80 caracteres. Lo elegís vos: no prueba quién abre el enlace.
+2. Elegí el nivel y los límites.
+3. Copiá el enlace en el momento. Solo se muestra cuando lo creás y funciona una vez. La vista previa de enlaces en una app de chat no lo gasta.
+
+- **Ver:** lee los cambios.
+- **Opinar:** también envía mensajes.
+- **Colaborar:** también puede marcar un mensaje como pedido para el Agente.
+
+Podés apagar cada permiso. Todas las invitaciones incluyen la lista de archivos.
+
+- **Mensajes:** de 1 a 200 por día (20 de forma predeterminada, contados por día UTC) y de 1 a 2.000 en total (200 de forma predeterminada), de hasta 2.000 caracteres cada uno.
+- **Vigencia:** 7, 30 (predeterminado) o 90 días.
+- Hasta 10 invitaciones activas por conversación.
+- **Nuevo enlace** crea otro enlace y cierra la sesión del navegador que usó el anterior.
+
+### Leé los mensajes y finalizá el acceso
+
+- Los mensajes y pedidos aparecen en la misma ventana. Un pedido nunca le llega solo al Agente. **Preparar mensaje** lo pone en el campo de mensaje para que lo leas, lo cambies y lo envíes.
+- **Finalizar acceso** se aplica en el próximo clic del invitado. Una página abierta se cierra en unos 30 segundos.
+- El acceso también termina cuando vence, cuando archivás la conversación, cuando salís del equipo o cuando se apaga la función. Si perdés tu rol, igual podés finalizar un acceso.
+- Terminar o descartar la copia aislada no finaliza el acceso. La versión publicada queda hasta que el acceso termine. Lo que el invitado ya leyó no se puede retirar.
+- **Actividad de los invitados** muestra cuándo entró cada uno, qué abrió, qué envió y qué cambiaste vos. Se guarda 180 días.
+
+### Lo que nunca sale de tu computadora
+
+- Los archivos que Git ignora, incluso los que el repositorio sigue, e incluidas las reglas de tu configuración personal o condicional de Git.
+- Los archivos con nombre de secreto, como `.env`, claves y archivos de credenciales.
+- Todo lo que esté fuera de la carpeta del proyecto de la conversación.
+- Un archivo renombrado o copiado de uno de esos, guardado en Git o no. También un archivo nuevo muy parecido a uno de afuera de la carpeta, o cualquier archivo que repita una línea de un archivo ignorado o secreto.
+- Los enlaces simbólicos y todo lo que está dentro de una carpeta con su propio repositorio Git.
+- El contenido de los archivos borrados. Los invitados ven solo el nombre.
+- Un archivo de más de 5 MB. Los invitados ven solo el nombre.
+- Un cambio que borra o reemplaza una línea protegida. Los invitados solo ven el nombre del archivo.
+
+El servidor también retiene el contenido de un archivo donde detecta un secreto. Si Git falla, no se publica nada. Una copia con varios repositorios y una copia hecha para escribir un plan no se pueden compartir.
+
+Los invitados nunca abren la terminal, ejecutan comandos, ven la Bóveda ni hablan con el Agente, y nunca llegan a tu computadora.
+
+<Warning>
+  Algunas cosas pueden pasar sin que se noten: una contraseña escrita en un archivo común y el contenido de un archivo ignorado que Git nunca guardó, movido o reescrito sin otra copia para comparar. Tampoco se reconocen los pedazos chicos: una línea de menos de 12 caracteres sacada de un archivo secreto o ignorado, o menos de la mitad de un archivo de afuera de la carpeta. Revisá la vista previa antes de publicar.
+  El contenido de otra branch, de otro repositorio o de otro lugar de la computadora no se compara.
+</Warning>
+
 ## Límites
 
 - Solo podés crear copias aisladas en la app de escritorio. Las apps para celulares y la CLI no las crean.

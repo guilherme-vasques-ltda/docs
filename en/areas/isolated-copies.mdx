@@ -73,6 +73,65 @@ For the other options, go to **Settings** → **Appearance** → **Isolated copi
 - **Shows the button to ask the Agent to fix conflicts in isolated copies.**
 - **Lets a new isolated copy include several repositories when the project folder has more than one.**
 
+## External guests
+
+Let someone outside your team read what changed in an isolated copy. They open a web page and don't need an account.
+
+You find it in the Desktop app on Mac, Windows and Linux. Only team editors and administrators who own the conversation can publish and invite. If the server has the feature off, the option doesn't appear.
+
+### Publish the changes
+
+1. Open **External guests** in **Manage isolated copy** or in the conversation menu.
+2. Click **Preview changes** and check the files. The preview also says how many files were hidden for safety.
+3. Click **Publish this version**. Only what you previewed is sent. If the copy changed in the meantime, check the preview again.
+
+Nothing is sent on its own. Publish again to update what guests see.
+
+### Invite someone
+
+1. Click **Invite a guest** and give a name, up to 80 characters. You choose it: it doesn't prove who opens the link.
+2. Choose the level and the limits.
+3. Copy the link right away. It is shown only when you create it and works once. A link preview in a chat app doesn't use it up.
+
+- **View:** reads the changes.
+- **Comment:** also sends messages.
+- **Collaborate:** can also mark a message as a request for the Agent.
+
+You can switch each right off. Every invitation includes the list of files.
+
+- **Messages:** 1 to 200 per day (20 by default, counted on the UTC day) and 1 to 2,000 in total (200 by default), up to 2,000 characters each.
+- **Validity:** 7, 30 (default) or 90 days.
+- Up to 10 active invitations per conversation.
+- **New link** makes another link and signs out the browser that used the old one.
+
+### Read messages and end access
+
+- Messages and requests appear in the same window. A request never reaches the Agent on its own. **Prepare message** puts it in the message field for you to read, change and send.
+- **End access** applies on the guest's next click. An open page leaves within about 30 seconds.
+- Access also ends when it expires, when you archive the conversation, when you leave the team or when the feature is turned off. If you lose your role, you can still end an access.
+- Finishing or discarding the isolated copy doesn't end access. The published version stays until the access ends. What a guest already read can't be taken back.
+- **Guest activity** shows when each guest entered, what they opened, what they sent and what you changed. It is kept for 180 days.
+
+### What never leaves your computer
+
+- Files Git ignores, even ones the repository tracks, including rules from your personal or conditional Git settings.
+- Files with secret names, such as `.env`, keys and credential files.
+- Anything outside the conversation's project folder.
+- A file renamed or copied from one of those, saved in Git or not. Also a new file very similar to one outside the folder, or any file that repeats a line of an ignored or secret file.
+- Symbolic links and everything inside a folder with its own Git repository.
+- The content of deleted files. Guests see only the name.
+- A file over 5 MB. Guests see only its name.
+- A change that removes or replaces a protected line. Guests see only the file’s name.
+
+The server also withholds the content of a file where it detects a secret. If Git fails, nothing is published. A copy with several repositories and a copy made to write a plan can't be shared.
+
+Guests never open the terminal, run commands, see the Vault or talk to the Agent, and never reach your computer.
+
+<Warning>
+  Some things can go unnoticed: a password written in an ordinary file, and the content of an ignored file that Git never saved, moved or rewritten with no other copy to compare. Small pieces are not recognized either: a line shorter than 12 characters taken from a secret or ignored file, or less than half of a file from outside the folder. Check the preview before publishing.
+  Content from another branch, another repository or elsewhere on the computer isn't compared.
+</Warning>
+
 ## Limits
 
 - You can create isolated copies only in the Desktop app. The mobile apps and the CLI don't create them.

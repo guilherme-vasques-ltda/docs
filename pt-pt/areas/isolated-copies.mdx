@@ -73,6 +73,65 @@ Para as outras opções, vá a **Definições** → **Aparência** → **Cópias
 - **Mostra o botão para pedir ao Agente que corrija conflitos nas cópias isoladas.**
 - **Permite que uma nova cópia isolada inclua vários repositórios quando a pasta do projeto tem mais do que um.**
 
+## Convidados externos
+
+Permita que alguém de fora da equipa leia o que mudou numa cópia isolada. A pessoa abre uma página web e não precisa de conta.
+
+A opção está na aplicação Desktop para Mac, Windows e Linux. Só os editores e administradores da equipa que são donos da conversa podem publicar e convidar. Se o servidor tiver a funcionalidade desativada, a opção não aparece.
+
+### Publique as alterações
+
+1. Abra **Convidados externos** em **Gerir cópia isolada** ou no menu da conversa.
+2. Clique em **Pré-visualizar alterações** e verifique os ficheiros. A pré-visualização também indica quantos ficheiros foram ocultados por segurança.
+3. Clique em **Publicar esta versão**. Só é enviado o que viu na pré-visualização. Se a cópia entretanto mudou, verifique novamente a pré-visualização.
+
+Nada é enviado sozinho. Publique de novo para atualizar o que os convidados veem.
+
+### Convide alguém
+
+1. Clique em **Convidar uma pessoa** e indique um nome, até 80 caracteres. É você que o escolhe: não prova quem abre a ligação.
+2. Escolha o nível e os limites.
+3. Copie logo a ligação. Só é mostrada quando a cria e funciona uma única vez. A pré-visualização de ligações numa aplicação de conversa não a gasta.
+
+- **Ver:** lê as alterações.
+- **Comentar:** também envia mensagens.
+- **Colaborar:** também pode marcar uma mensagem como pedido para o Agente.
+
+Pode desativar cada permissão. Todos os convites incluem a lista de ficheiros.
+
+- **Mensagens:** de 1 a 200 por dia (20 por predefinição, contadas pelo dia em UTC) e de 1 a 2.000 no total (200 por predefinição), até 2.000 caracteres cada.
+- **Validade:** 7, 30 (predefinição) ou 90 dias.
+- Até 10 convites ativos por conversa.
+- **Nova ligação** cria outra ligação e termina a sessão do navegador que usou a antiga.
+
+### Leia as mensagens e termine o acesso
+
+- As mensagens e os pedidos aparecem na mesma janela. Um pedido nunca chega sozinho ao Agente. **Preparar mensagem** coloca-o no campo de mensagem para o ler, alterar e enviar.
+- **Terminar acesso** aplica-se no clique seguinte do convidado. Uma página aberta sai em cerca de 30 segundos.
+- O acesso também termina quando expira, quando arquiva a conversa, quando sai da equipa ou quando a funcionalidade é desativada. Se perder a sua função, continua a poder terminar um acesso.
+- Concluir ou descartar a cópia isolada não termina o acesso. A versão publicada mantém-se até o acesso terminar. O que o convidado já leu não pode ser retirado.
+- **Atividade dos convidados** mostra quando cada um entrou, o que abriu, o que enviou e o que você alterou. É guardada durante 180 dias.
+
+### O que nunca sai do computador
+
+- Ficheiros que o Git ignora, mesmo os que o repositório acompanha, incluindo regras das suas definições pessoais ou condicionais do Git.
+- Ficheiros com nome de segredo, como `.env`, chaves e ficheiros de credenciais.
+- Tudo o que está fora da pasta do projeto da conversa.
+- Um ficheiro renomeado ou copiado de um desses, guardado no Git ou não. Também um ficheiro novo muito semelhante a um de fora da pasta, ou qualquer ficheiro que repita uma linha de um ficheiro ignorado ou secreto.
+- Ligações simbólicas e tudo dentro de uma pasta com o seu próprio repositório Git.
+- O conteúdo de ficheiros eliminados. Os convidados veem apenas o nome.
+- Um ficheiro com mais de 5 MB. Os convidados veem só o nome.
+- Uma alteração que apaga ou substitui uma linha protegida. Os convidados veem apenas o nome do ficheiro.
+
+O servidor também retém o conteúdo de um ficheiro onde detete um segredo. Se o Git falhar, nada é publicado. Uma cópia com vários repositórios e uma cópia criada para escrever um plano não podem ser partilhadas.
+
+Os convidados nunca abrem o terminal, executam comandos, veem o Cofre nem falam com o Agente, e nunca chegam ao seu computador.
+
+<Warning>
+  Algumas coisas podem passar despercebidas: uma palavra-passe escrita num ficheiro comum e o conteúdo de um ficheiro ignorado que o Git nunca guardou, movido ou reescrito sem outra cópia para comparar. Pequenos excertos também não são reconhecidos: uma linha com menos de 12 caracteres retirada de um ficheiro secreto ou ignorado, ou menos de metade de um ficheiro de fora da pasta. Verifique a pré-visualização antes de publicar.
+  O conteúdo de outra branch, de outro repositório ou de outro local do computador não é comparado.
+</Warning>
+
 ## Limites
 
 - Só pode criar cópias isoladas na aplicação Desktop. As aplicações móveis e a CLI não as criam.

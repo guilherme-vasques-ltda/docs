@@ -73,6 +73,65 @@ Pozostałe opcje są w **Ustawienia** → **Wygląd** → **Izolowane kopie**. O
 - **Pokazuje przycisk poproszenia Agenta o poprawienie konfliktów w izolowanych kopiach.**
 - **Pozwala nowej izolowanej kopii obejmować kilka repozytoriów, gdy folder projektu ma ich więcej niż jedno.**
 
+## Goście zewnętrzni
+
+Pozwól osobie spoza zespołu przeczytać, co zmieniło się w izolowanej kopii. Otwiera stronę internetową i nie potrzebuje konta.
+
+Opcja jest w aplikacji Desktop na Mac, Windows i Linux. Publikować i zapraszać mogą tylko edytorzy i administratorzy zespołu, którzy są właścicielami rozmowy. Jeśli serwer ma tę funkcję wyłączoną, opcja się nie pojawia.
+
+### Opublikuj zmiany
+
+1. Otwórz **Goście zewnętrzni** w **Zarządzaj izolowaną kopią** albo w menu rozmowy.
+2. Kliknij **Podgląd zmian** i sprawdź pliki. Podgląd pokazuje też, ile plików ukryto ze względów bezpieczeństwa.
+3. Kliknij **Opublikuj tę wersję**. Wysyłane jest tylko to, co było w podglądzie. Jeśli kopia w międzyczasie się zmieniła, sprawdź podgląd jeszcze raz.
+
+Nic nie jest wysyłane samo. Opublikuj ponownie, aby zaktualizować to, co widzą goście.
+
+### Zaproś kogoś
+
+1. Kliknij **Zaproś gościa** i podaj nazwę, do 80 znaków. To Ty ją wybierasz: nie dowodzi, kto otwiera link.
+2. Wybierz poziom i limity.
+3. Od razu skopiuj link. Widać go tylko przy tworzeniu i działa jeden raz. Podgląd linku w komunikatorze go nie zużywa.
+
+- **Podgląd:** czyta zmiany.
+- **Komentowanie:** może też wysyłać wiadomości.
+- **Współpraca:** może też oznaczyć wiadomość jako prośbę do Agenta.
+
+Każde uprawnienie można wyłączyć. Lista plików jest w każdym zaproszeniu.
+
+- **Wiadomości:** od 1 do 200 dziennie (domyślnie 20, liczone według dnia UTC) i od 1 do 2000 łącznie (domyślnie 200), do 2000 znaków każda.
+- **Ważność:** 7, 30 (domyślnie) lub 90 dni.
+- Do 10 aktywnych zaproszeń na rozmowę.
+- **Nowy link** tworzy kolejny link i wylogowuje przeglądarkę, która użyła starego.
+
+### Czytaj wiadomości i zakończ dostęp
+
+- Wiadomości i prośby pojawiają się w tym samym oknie. Prośba nigdy nie trafia do Agenta sama. **Przygotuj wiadomość** wstawia ją do pola wiadomości, abyś ją przeczytał, zmienił i wysłał.
+- **Zakończ dostęp** działa od następnego kliknięcia gościa. Otwarta strona zamyka się po około 30 sekundach.
+- Dostęp kończy się też, gdy wygaśnie, gdy zarchiwizujesz rozmowę, opuścisz zespół albo funkcja zostanie wyłączona. Jeśli stracisz rolę, nadal możesz zakończyć dostęp.
+- Zakończenie lub odrzucenie izolowanej kopii nie kończy dostępu. Opublikowana wersja zostaje do końca dostępu. Tego, co gość już przeczytał, nie da się cofnąć.
+- **Aktywność gości** pokazuje, kiedy każdy wszedł, co otworzył, co wysłał i co zmieniłeś. Jest przechowywana przez 180 dni.
+
+### Co nigdy nie opuszcza komputera
+
+- Pliki ignorowane przez Git, nawet śledzone przez repozytorium, także według reguł z Twoich osobistych lub warunkowych ustawień Git.
+- Pliki o poufnych nazwach, takie jak `.env`, klucze i pliki z danymi logowania.
+- Wszystko spoza folderu projektu rozmowy.
+- Plik powstały przez zmianę nazwy lub skopiowanie jednego z nich, zapisany w Git lub nie. Także nowy plik bardzo podobny do pliku spoza folderu oraz każdy plik, który powtarza linię z pliku ignorowanego lub poufnego.
+- Dowiązania symboliczne i wszystko w folderze z własnym repozytorium Git.
+- Treść usuniętych plików. Goście widzą tylko nazwę.
+- Plik większy niż 5 MB. Goście widzą tylko jego nazwę.
+- Zmiana, która usuwa lub zastępuje chroniony wiersz. Goście widzą tylko nazwę pliku.
+
+Serwer wstrzymuje też treść pliku, w którym wykryje sekret. Jeśli Git zawiedzie, nic nie zostanie opublikowane. Kopii z kilkoma repozytoriami i kopii utworzonej do napisania planu nie można udostępnić.
+
+Goście nigdy nie otwierają terminala, nie uruchamiają poleceń, nie widzą Skarbca, nie rozmawiają z Agentem i nie mają dostępu do Twojego komputera.
+
+<Warning>
+  Niektóre rzeczy mogą pozostać niezauważone: hasło zapisane w zwykłym pliku oraz treść ignorowanego pliku, którego Git nigdy nie zapisał, przeniesionego lub przepisanego bez innej kopii do porównania. Małe fragmenty też nie są rozpoznawane: linia krótsza niż 12 znaków z pliku poufnego lub ignorowanego albo mniej niż połowa pliku spoza folderu. Sprawdź podgląd przed publikacją.
+  Treść z innej gałęzi, innego repozytorium lub innego miejsca na komputerze nie jest porównywana.
+</Warning>
+
 ## Ograniczenia
 
 - Izolowane kopie możesz tworzyć tylko w aplikacji komputerowej. Aplikacje mobilne i CLI ich nie tworzą.

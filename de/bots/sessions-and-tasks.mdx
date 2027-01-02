@@ -199,6 +199,18 @@ Schlägt eine Anfrage aus einem anderen Grund fehl, nachdem der Agent schon etwa
 
 Arbeiten zwei deiner Aufträge gleichzeitig im selben Ordner auf demselben Computer, kann Mexerica einem Agenten sagen, dass ein anderer eine Datei bearbeitet hat, die er gelesen oder geändert hat. Der Hinweis geht an den Agenten und verhindert die Änderung nicht. Um sie ganz zu trennen, nutze [isolierte Kopien](/de/areas/isolated-copies).
 
+## Grenzen für Fragen zwischen Agenten
+
+Deine Agenten können einander Fragen stellen. Grenzen verhindern, dass sich das im Kreis dreht.
+
+- Eine Frage kann in einer Kette bis zu dreimal weitergegeben werden. Ein Agent kann dem Fragenden trotzdem antworten. Nachdem ein Agent eine Frage beantwortet hat, zählt jede weitere Nachricht an den Fragenden als neue Frage. Hat derselbe Agent mehrere Fragen gesendet, bekommt jede ihre eigene freie Antwort.
+- Standardmäßig kann jeder Agent anderen Agenten bis zu 200 Fragen pro Tag stellen. Die Zählung beginnt um Mitternacht UTC neu. Antworten und Berichte von Hilfsaufträgen zählen nicht. Eine Frage, die ein Hilfsauftrag an einen anderen Agenten sendet, zählt dagegen.
+- Eine neue Nachricht von dir in der angemeldeten App, in Slack, Telegram oder WhatsApp beginnt eine neue Kette, auch wenn sie in der Warteschlange wartet. Das gilt auch für eine neue GitHub-Zustellung oder einen Automatisierungslauf. In der App zählt es auch, nur eine Datei oder ein Bild zu senden.
+- Ein neuer Versuch, ein fortgesetzter Durchgang, eine Erinnerung, eine Antwort auf eine Entscheidung oder eine Nachricht eines Agenten oder der CLI behält die Zählung.
+- Die Serveradministration kann die Tageszahl ändern oder die Grenzen abschalten.
+
+Wird eine Frage abgelehnt, zeigen Desktop, Web, iPhone und Android den Grund im sendenden Gespräch. Möglich sind: zu oft weitergegeben, Tageslimit erreicht, Ziel nicht gefunden oder gelöscht, Ziel kann nicht laufen, oder der Agent hat sich selbst gefragt. In einem geteilten Auftrag siehst du den Namen des empfangenden Agenten nur, wenn du ihn öffnen kannst. In der CLI und der Chrome-Erweiterung erhält der Agent den Grund.
+
 ## Tipps während der Wartezeit
 
 Am Computer zeigt eine kurze Zeile unter der Wartezeile etwas, das die App kann, wenn eine Antwort länger als 10 Sekunden dauert, zum Beispiel ein Tastaturkürzel oder wie du einen Teil einer Nachricht zitierst. Pro Antwort siehst du einen Tipp. Er verschwindet, wenn die Antwort fertig ist, fehlschlägt oder der Agent dich braucht.

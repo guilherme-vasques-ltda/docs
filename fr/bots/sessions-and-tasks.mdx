@@ -200,6 +200,18 @@ Dans un Job, ouvrez **Ce que l’Agent a modifié**, cliquez sur une ligne modif
 
 Si deux de vos Jobs travaillent dans le même dossier sur le même ordinateur en même temps, Mexerica peut prévenir un Agent qu’un autre a modifié un fichier qu’il avait lu ou changé. L’avis va à l’Agent et n’empêche pas la modification. Pour les séparer complètement, utilisez des [copies isolées](/fr/areas/isolated-copies).
 
+## Limites des questions entre Agents
+
+Vos Agents peuvent se poser des questions. Des limites évitent qu’ils tournent en rond.
+
+- Une question peut être transmise jusqu’à trois fois en chaîne. Un Agent peut toujours répondre à celui qui l’a interrogé. Après qu’un Agent a répondu à une question, tout autre message qu’il envoie à celui qui l’a interrogé compte comme une nouvelle question. Si le même Agent a envoyé plusieurs questions, chacune a droit à sa propre réponse libre.
+- Par défaut, chaque Agent peut poser jusqu’à 200 questions par jour à d’autres Agents. Le compte repart à minuit UTC. Les réponses et les rapports de travaux auxiliaires ne comptent pas. Une question qu’un travail auxiliaire envoie à un autre Agent compte.
+- Un nouveau message de votre part dans l’application connectée, Slack, Telegram ou WhatsApp démarre une nouvelle chaîne, même s’il attend dans la file. Il en va de même d’une nouvelle livraison GitHub ou exécution d’automatisation. Dans l’application, envoyer seulement un fichier ou une image compte aussi.
+- Une nouvelle tentative, un tour repris, un rappel, une réponse à une décision ou un message envoyé par un Agent ou la CLI conserve le compte.
+- L’administrateur du serveur peut modifier le nombre quotidien ou désactiver les limites.
+
+Quand une question est refusée, Desktop, le web, iPhone et Android affichent la raison dans la conversation qui l’a envoyée. La raison peut être : transmise trop de fois, limite quotidienne atteinte, destinataire introuvable ou supprimé, destinataire incapable de s’exécuter, ou Agent qui s’est interrogé lui-même. Dans un travail partagé, vous ne voyez le nom de l’Agent destinataire que si vous pouvez l’ouvrir. Dans la CLI et l’extension Chrome, c’est l’Agent qui reçoit la raison.
+
 ## Astuces pendant l’attente
 
 Sur Desktop, quand une réponse prend plus de 10 secondes, une courte ligne sous la ligne de travail montre une chose que l’application sait faire, comme un raccourci clavier ou la façon de citer une partie d’un message. Vous voyez une astuce par réponse. Elle disparaît quand la réponse se termine, échoue ou que l’Agent a besoin de vous.
