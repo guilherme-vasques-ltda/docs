@@ -1,0 +1,34 @@
+---
+title: "Persönlicher Posteingang auf dem Server"
+sidebarTitle: "Persönlicher Posteingang auf dem Server"
+description: "Richte die Slack- und Asana-Apps ein, die der Bereich Persönlicher Posteingang nutzt, mit Variablen, Adressen und Berechtigungen."
+---
+
+Der Bereich **Persönlicher Posteingang** nutzt eigene Apps, getrennt von den Slack- und Asana-Apps der Agenten. Jede Person verbindet ihr eigenes Konto und sieht die Einträge im **Posteingang** auf Desktop. Eine Quelle ohne Zugangsdaten erscheint nicht. Die Gebrauchsanleitung steht unter [Persönlicher Posteingang](/de/integrations/personal-inbox).
+
+Die Slack-App des Persönlichen Posteingangs hat keinen Bot und ist getrennt vom Slack der Agenten.
+
+## Variablen
+
+| Dienst | Variablen |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Adressen
+
+- **Rückkehr der Anmeldung, Slack und Asana:** `/mexerica/personal-inbox/oauth/callback`, unter der öffentlichen Adresse des Backends.
+- **Slack-Ereignisse:** `/mexerica/personal-inbox/slack/events`, unter der öffentlichen Adresse des Backends. Aktiviere in der Slack-App die Ereignisse `message.channels`, im Namen der Person, `tokens_revoked` und `app_uninstalled`.
+
+## Berechtigungen
+
+- **Slack, Benutzerbereiche:** `channels:history`, `channels:read` und `users:read`. Zum Antworten `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` und `stories:read`. Zum Kommentieren `stories:write`.
+
+## Slack-Limits außerhalb des Marktplatzes
+
+Außerhalb des Slack-Marktplatzes liest eine an Kunden verteilte App den Verlauf einmal pro Minute pro Arbeitsbereich, 15 Nachrichten auf einmal. Eine interne App im eigenen Arbeitsbereich hat dieses Limit nicht. Siehe [Slack-Limitänderungen für Nicht-Marktplatz-Apps](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Ausschalten
+
+Um den Persönlichen Posteingang auf dem Server auszuschalten, setze `MEXERICA_PERSONAL_INBOX=false`.

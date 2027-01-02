@@ -1,0 +1,34 @@
+---
+title: "Posta personale sul server"
+sidebarTitle: "Posta personale sul server"
+description: "Configura le app Slack e Asana usate dalla Posta personale, con variabili, indirizzi e autorizzazioni."
+---
+
+La **Posta personale** usa app proprie, separate dalle app Slack e Asana degli Agenti. Ogni persona collega il proprio account e vede gli elementi nella **Posta in arrivo** su Desktop. Una fonte senza credenziali non compare. La guida all’uso è in [Posta personale](/it/integrations/personal-inbox).
+
+L’app Slack della Posta personale non ha bot ed è separata dallo Slack degli Agenti.
+
+## Variabili
+
+| Servizio | Variabili |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Indirizzi
+
+- **Ritorno dell’accesso, Slack e Asana:** `/mexerica/personal-inbox/oauth/callback`, all’indirizzo pubblico del backend.
+- **Eventi Slack:** `/mexerica/personal-inbox/slack/events`, all’indirizzo pubblico del backend. Nell’app Slack, attiva gli eventi `message.channels`, a nome dell’utente, `tokens_revoked` e `app_uninstalled`.
+
+## Autorizzazioni
+
+- **Slack, scope utente:** `channels:history`, `channels:read` e `users:read`. Per rispondere, `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` e `stories:read`. Per commentare, `stories:write`.
+
+## Limiti Slack fuori dallo store
+
+Fuori dallo Slack Marketplace, un’app distribuita ai clienti legge la cronologia una volta al minuto per spazio di lavoro, 15 messaggi alla volta. Un’app interna, nel proprio spazio di lavoro, non ha questo limite. Vedi [modifiche ai limiti di Slack per app fuori dallo store](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Disattivare
+
+Per disattivare la Posta personale sul server, usa `MEXERICA_PERSONAL_INBOX=false`.

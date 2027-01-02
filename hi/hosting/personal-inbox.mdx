@@ -1,0 +1,34 @@
+---
+title: "सर्वर पर निजी इनबॉक्स"
+sidebarTitle: "सर्वर पर निजी इनबॉक्स"
+description: "निजी इनबॉक्स के Slack और Asana ऐप सेट करें: वेरिएबल, पते और अनुमतियाँ।"
+---
+
+**निजी इनबॉक्स** अपने ऐप इस्तेमाल करता है, जो एजेंट्स के Slack और Asana ऐप से अलग हैं। हर व्यक्ति अपना खाता जोड़ता है और Desktop के **इनबॉक्स** में आइटम देखता है। बिना क्रेडेंशियल का स्रोत नहीं दिखता। उपयोग गाइड [निजी इनबॉक्स](/hi/integrations/personal-inbox) में है।
+
+निजी इनबॉक्स का Slack ऐप बिना बॉट का है और एजेंट्स के Slack से अलग है।
+
+## वेरिएबल
+
+| सेवा | वेरिएबल |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## पते
+
+- **लॉगिन वापसी, Slack और Asana:** `/mexerica/personal-inbox/oauth/callback`, बैकएंड के सार्वजनिक पते पर।
+- **Slack इवेंट:** `/mexerica/personal-inbox/slack/events`, बैकएंड के सार्वजनिक पते पर। Slack ऐप में `message.channels` (उपयोगकर्ता की ओर से), `tokens_revoked` और `app_uninstalled` इवेंट चालू करें।
+
+## अनुमतियाँ
+
+- **Slack, उपयोगकर्ता स्कोप:** `channels:history`, `channels:read` और `users:read`। जवाब के लिए `chat:write`।
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` और `stories:read`। टिप्पणी के लिए `stories:write`।
+
+## Slack स्टोर के बाहर की सीमाएँ
+
+Slack स्टोर के बाहर, ग्राहकों को दिया गया ऐप हर वर्कस्पेस में एक मिनट में एक बार इतिहास पढ़ता है, एक बार में 15 संदेश। अपने ही वर्कस्पेस में चलने वाले आंतरिक ऐप पर यह सीमा नहीं है। देखें [Slack स्टोर के बाहर वाले ऐप्स के लिए Slack की सीमा में बदलाव](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/)।
+
+## बंद करें
+
+सर्वर पर निजी इनबॉक्स बंद करने के लिए `MEXERICA_PERSONAL_INBOX=false` सेट करें।

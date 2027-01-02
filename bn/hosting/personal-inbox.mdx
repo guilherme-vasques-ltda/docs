@@ -1,0 +1,34 @@
+---
+title: "সার্ভারে ব্যক্তিগত ইনবক্স"
+sidebarTitle: "সার্ভারে ব্যক্তিগত ইনবক্স"
+description: "ব্যক্তিগত ইনবক্স যে Slack ও Asana অ্যাপ ব্যবহার করে তা সেট করুন: ভেরিয়েবল, ঠিকানা ও অনুমতি।"
+---
+
+**ব্যক্তিগত ইনবক্স** নিজের অ্যাপ ব্যবহার করে, যা এজেন্টদের Slack ও Asana অ্যাপ থেকে আলাদা। প্রত্যেকে নিজের অ্যাকাউন্ট যুক্ত করে এবং Desktop-এর **ইনবক্স**-এ আইটেম দেখে। ক্রেডেনশিয়াল ছাড়া সূত্র দেখায় না। ব্যবহারের গাইড [ব্যক্তিগত ইনবক্স](/bn/integrations/personal-inbox)-এ আছে।
+
+ব্যক্তিগত ইনবক্সের Slack অ্যাপে বট নেই এবং তা এজেন্টদের Slack থেকে আলাদা।
+
+## ভেরিয়েবল
+
+| সেবা | ভেরিয়েবল |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## ঠিকানা
+
+- **লগইন ফেরত, Slack ও Asana:** `/mexerica/personal-inbox/oauth/callback`, ব্যাকএন্ডের পাবলিক ঠিকানায়।
+- **Slack ইভেন্ট:** `/mexerica/personal-inbox/slack/events`, ব্যাকএন্ডের পাবলিক ঠিকানায়। Slack অ্যাপে ব্যবহারকারীর পক্ষ থেকে `message.channels`, `tokens_revoked` ও `app_uninstalled` ইভেন্ট চালু করুন।
+
+## অনুমতি
+
+- **Slack, ব্যবহারকারী স্কোপ:** `channels:history`, `channels:read` ও `users:read`। উত্তর দিতে `chat:write`।
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` ও `stories:read`। মন্তব্য করতে `stories:write`।
+
+## Slack স্টোরের বাইরের সীমা
+
+Slack স্টোরের বাইরে গ্রাহকদের জন্য বিতরণ করা অ্যাপ প্রতি ওয়ার্কস্পেসে মিনিটে একবার ইতিহাস পড়ে, একবারে ১৫টি বার্তা। নিজের ওয়ার্কস্পেসেই থাকা অভ্যন্তরীণ অ্যাপের এমন সীমা নেই। দেখুন [Slack স্টোরের বাইরের অ্যাপের জন্য Slackের সীমা পরিবর্তন](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/)।
+
+## বন্ধ করুন
+
+সার্ভারে ব্যক্তিগত ইনবক্স বন্ধ করতে `MEXERICA_PERSONAL_INBOX=false` দিন।

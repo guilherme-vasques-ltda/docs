@@ -1,0 +1,34 @@
+---
+title: "Skrzynka osobista na serwerze"
+sidebarTitle: "Skrzynka osobista na serwerze"
+description: "Skonfiguruj aplikacje Slack i Asana używane przez Skrzynkę osobistą, wraz ze zmiennymi, adresami i uprawnieniami."
+---
+
+**Skrzynka osobista** używa własnych aplikacji, oddzielnych od aplikacji Slack i Asana Agentów. Każda osoba łączy własne konto i widzi pozycje w **Skrzynce odbiorczej** w Desktop. Źródło bez danych dostępowych się nie pojawia. Poradnik użytkowania jest w [Skrzynka osobista](/pl/integrations/personal-inbox).
+
+Aplikacja Slacka Skrzynki osobistej nie ma bota i jest oddzielna od Slacka Agentów.
+
+## Zmienne
+
+| Usługa | Zmienne |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Adresy
+
+- **Powrót po zalogowaniu, Slack i Asana:** `/mexerica/personal-inbox/oauth/callback`, pod publicznym adresem backendu.
+- **Zdarzenia Slacka:** `/mexerica/personal-inbox/slack/events`, pod publicznym adresem backendu. W aplikacji Slack włącz zdarzenia `message.channels`, w imieniu użytkownika, `tokens_revoked` i `app_uninstalled`.
+
+## Uprawnienia
+
+- **Slack, zakresy użytkownika:** `channels:history`, `channels:read` i `users:read`. Do odpowiadania `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` i `stories:read`. Do komentowania `stories:write`.
+
+## Limity Slacka poza sklepem
+
+Poza sklepem Slacka aplikacja dystrybuowana klientom odczytuje historię raz na minutę na przestrzeń roboczą, po 15 wiadomości naraz. Aplikacja wewnętrzna, w swojej przestrzeni roboczej, nie ma takiego limitu. Zobacz [zmiany limitów Slacka dla aplikacji spoza sklepu](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Wyłączyć
+
+Aby wyłączyć Skrzynkę osobistą na serwerze, ustaw `MEXERICA_PERSONAL_INBOX=false`.

@@ -1,0 +1,34 @@
+---
+title: "Ñe’ẽmondo ryru teete servidor-pe"
+sidebarTitle: "Ñe’ẽmondo ryru teete servidor-pe"
+description: "Emboheko Slack ha Asana app umi Ñe’ẽmondo ryru teete oiporúva, variable, dirección ha permiso reheve."
+---
+
+**Ñe’ẽmondo ryru teete** oipuru nde app tee, umi Agente Slack ha Asana app-gui iñambuéva. Cada tapicha ombojoaju isãso cuenta ha ohecha ítem umi Desktop **Bandeja de entrada**-pe. Peteĩ fuente ndorekóiva credencial ndojehechaukái. Guía de uso oĩ [Ñe’ẽmondo ryru teete](/gn/integrations/personal-inbox)-pe.
+
+Ñe’ẽmondo ryru teete Slack app ndorekói bot ha iñambue umi Agente Slack-gui.
+
+## Variable
+
+| Servicio | Variable |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Dirección
+
+- **Login retorno, Slack ha Asana:** `/mexerica/personal-inbox/oauth/callback`, backend dirección pública-pe.
+- **Slack evento:** `/mexerica/personal-inbox/slack/events`, backend dirección pública-pe. Slack app-pe, emyandy `message.channels`, usuario rérape, `tokens_revoked` ha `app_uninstalled` evento-kuéra.
+
+## Permiso
+
+- **Slack, usuario alcance:** `channels:history`, `channels:read` ha `users:read`. Embohovái hag̃ua, `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` ha `stories:read`. Eñe'ẽ hag̃ua, `stories:write`.
+
+## Slack límite tienda okápe
+
+Slack tienda okápe, gua'u cliente-pe oñeme'ẽva app omoñe'ẽ historia peteĩ jey cada minuto cada espacio de trabajo-pe, 15 marandu peteĩ jey. Peteĩ app interno, oĩva iespacio de trabajo-pe, ndorekói upe límite. Ehecha [Slack límite ñemoambue app tienda okápe](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Embogue
+
+Servidor-pe Ñe’ẽmondo ryru teete embogue hag̃ua, emoĩ `MEXERICA_PERSONAL_INBOX=false`.

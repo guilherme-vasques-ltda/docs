@@ -1,0 +1,34 @@
+---
+title: "Особисті вхідні на сервері"
+sidebarTitle: "Особисті вхідні на сервері"
+description: "Налаштуйте застосунки Slack і Asana для Особистих вхідних: змінні, адреси та дозволи."
+---
+
+**Особисті вхідні** використовують власні застосунки, окремі від застосунків Slack і Asana Агентів. Кожна людина підключає власний обліковий запис і бачить пункти у **Вхідних** у Desktop. Джерело без облікових даних не показується. Посібник користувача — у [Особисті вхідні](/uk/integrations/personal-inbox).
+
+Застосунок Slack для Особистих вхідних не має бота й відокремлений від Slack Агентів.
+
+## Змінні
+
+| Служба | Змінні |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Адреси
+
+- **Повернення після входу, Slack і Asana:** `/mexerica/personal-inbox/oauth/callback`, за публічною адресою backend.
+- **Події Slack:** `/mexerica/personal-inbox/slack/events`, за публічною адресою backend. У застосунку Slack увімкніть події `message.channels`, від імені користувача, `tokens_revoked` і `app_uninstalled`.
+
+## Дозволи
+
+- **Slack, області користувача:** `channels:history`, `channels:read` і `users:read`. Для відповідей `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` і `stories:read`. Для коментарів `stories:write`.
+
+## Ліміти Slack поза магазином
+
+Поза магазином Slack застосунок, розповсюджений серед клієнтів, читає історію раз на хвилину на робочий простір, по 15 повідомлень за раз. Внутрішній застосунок у власному робочому просторі такого ліміту не має. Дивіться [зміни лімітів Slack для застосунків поза магазином](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Вимкнути
+
+Щоб вимкнути Особисті вхідні на сервері, задайте `MEXERICA_PERSONAL_INBOX=false`.

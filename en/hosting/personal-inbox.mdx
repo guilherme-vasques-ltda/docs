@@ -1,0 +1,34 @@
+---
+title: "Personal Inbox on the server"
+sidebarTitle: "Personal Inbox on the server"
+description: "Set up the Slack and Asana apps that the Personal Inbox uses, with variables, addresses and permissions."
+---
+
+The **Personal Inbox** uses its own apps, separate from the Slack and Asana apps your Agents use. Each person connects their own account and sees the items in the Desktop **Inbox**. A source without credentials does not show. The usage guide is in [Personal Inbox](/en/integrations/personal-inbox).
+
+The Personal Inbox Slack app has no bot and is separate from the Agents’ Slack.
+
+## Variables
+
+| Service | Variables |
+| :--- | :--- |
+| Slack | `SLACK_INBOX_CLIENT_ID`, `SLACK_INBOX_CLIENT_SECRET`, `SLACK_INBOX_SIGNING_SECRET` |
+| Asana | `ASANA_INBOX_CLIENT_ID`, `ASANA_INBOX_CLIENT_SECRET` |
+
+## Addresses
+
+- **Login return, Slack and Asana:** `/mexerica/personal-inbox/oauth/callback`, at the backend’s public address.
+- **Slack events:** `/mexerica/personal-inbox/slack/events`, at the backend’s public address. In the Slack app, turn on the events `message.channels`, on behalf of the user, `tokens_revoked` and `app_uninstalled`.
+
+## Permissions
+
+- **Slack user scopes:** `channels:history`, `channels:read` and `users:read`. To reply, `chat:write`.
+- **Asana:** `users:read`, `workspaces:read`, `projects:read`, `tasks:read` and `stories:read`. To comment, `stories:write`.
+
+## Slack limits outside the marketplace
+
+Outside the Slack marketplace, an app distributed to customers reads history once a minute per workspace, 15 messages at a time. An internal app, in its own workspace, has no such limit. See [Slack rate limit changes for non-marketplace apps](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/).
+
+## Turn it off
+
+To turn off the Personal Inbox on the server, set `MEXERICA_PERSONAL_INBOX=false`.
