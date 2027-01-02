@@ -25,49 +25,66 @@ Grok Bot necesita un plan pago de Grok (también sirve una prueba gratis).
   <Step title="Agregá el conector en Grok">
     Abrí Grok (**Abrir Grok acá** o **Abrir en el navegador**), andá a **Connect apps → Add a custom connector**, ponele "Mexerica", elegí **Remote HTTPS** y pegá la dirección (**Copiar dirección**). En **Headers**, escribí `Authorization` y pegá el valor (**Copiar valor**). El valor se muestra solo justo después de conectar.
   </Step>
+  <Step title="Hacé una consulta manual">
+    Mandá un pedido en la conversación de Mexerica. Usá **Copiar consulta manual** y pegá la frase en tu conversación con Grok. Confirmá que Grok retiró el pedido antes de configurar la rutina.
+  </Step>
   <Step title="Dejá que Mexerica despierte a Grok (activado por defecto)">
     Hacé clic en **Copiar mensaje para Grok** y pegalo en tu chat con Grok. Le explica a Grok qué puede hacer (leer y responder tus mensajes de Mexerica; para lo demás necesita tu OK) y le pide crear una rutina llamada "Mexerica" con un disparador por webhook. Pegá la dirección y la clave del webhook de la sección **Webhook** de la rutina y hacé clic en **Guardar rutina**.
   </Step>
 </Steps>
 
-Desde entonces, cuando escribís, Mexerica avisa a la rutina. El aviso no lleva el contenido del mensaje: Grok busca el mensaje por el conector y responde en el chat. La clave se guarda cifrada, nunca vuelve a la app y se borra al desconectar. Usá la dirección que aparece en la rutina, no la del conector. Puede ser del sitio de Grok o tener el formato `https://api2.cursor.sh/automations/webhook/<uuid>`.
+Si ya usás una rutina en Grok, copiá la instrucción actualizada de Mexerica y reemplazá el texto de la rutina. En cada consulta se revisan las Salas autorizadas con pedidos pendientes, aunque la conversación privada esté vacía.
+
+Con la rutina activa, Mexerica puede avisarle a Grok que hay un mensaje en espera. El aviso solo indica que hay un mensaje en espera. Grok puede retirarlo por el conector y responder en la conversación. La clave se guarda cifrada, nunca vuelve a la app y se borra al desconectar. Usá la dirección que aparece en la rutina, no la del conector. Puede ser del sitio de Grok o tener el formato `https://api2.cursor.sh/automations/webhook/<uuid>`.
 
 Si no podés guardar la rutina, revisá la dirección o la clave del webhook que te indique la app. Si el servidor no puede guardar la clave, consultá a quien lo administra.
 
-- **Avisar a Grok cuando yo escriba** apaga el aviso. **Probar ahora** manda un aviso. **Cambiar rutina** permite pegar una dirección y una clave nuevas.
+- **Avisar a Grok cuando yo escriba** controla los avisos. **Probar ahora** pone un aviso de prueba en la cola sin crear un pedido. **Prueba programada** confirma que quedó en la cola. **Aviso aceptado** aparece cuando el webhook acepta el aviso. En **Cambiar rutina**, podés pegar una dirección y una clave nuevas.
 - Si Grok no viene, Mexerica vuelve a avisar algunas veces dentro de la media hora del mensaje (como máximo 20 avisos por hora por conexión). **¿Grok dijo que no o no responde?** lista qué revisar.
 - Sin la rutina, Grok responde solo cuando se lo pedís ahí: "revisá mis mensajes en Mexerica".
 - Cada mensaje espera a Grok hasta 30 minutos, y pueden esperar hasta 40 mensajes a la vez.
 
 ## Muse
 
-A Muse no hay forma de avisarle, así que pasa solo cada 15 minutos. Las respuestas tardan un rato.
+Muse consulta los mensajes por el conector. Empezá con una consulta manual.
 
 <Steps>
   <Step title="Abrí la conexión">
     Hacé clic en **Conversaciones → + → Conectar Muse**. Se abre un chat privado llamado "Muse" (después "Muse 2"…) en la página de conexión con Muse.
   </Step>
   <Step title="Agregá el conector en Muse">
-    En Muse, agregá un conector llamado "Mexerica" con la dirección (**Copiar dirección**). En **Headers**, agregá `Authorization` con el valor (**Copiar valor**, que se muestra solo justo después de conectar).
+    En Muse, usá el nombre del conector que muestra la página de conexión y pegá la dirección de **Copiar dirección**. Si la página muestra un encabezado, agregá `Authorization` en **Headers** y pegá el valor de **Copiar valor**. El valor aparece solo al conectar.
   </Step>
-  <Step title="Pedile a Muse que pase">
-    Hacé clic en **Copiar mensaje para Muse** y pegalo en tu chat con Muse. Le pide que pase cada 15 minutos, busque tus mensajes y responda en el chat.
+  <Step title="Copiar consulta manual">
+    Hacé clic en **Copiar consulta manual** y pegá el mensaje en tu conversación con Muse. Pide una consulta y una respuesta a los mensajes en espera.
   </Step>
 </Steps>
 
-El estado muestra cada cuánto pasa Muse y cuándo fue la última vez, por ejemplo "Muse pasó hace 5 min".
+Después de la primera consulta, usá **Copiar pedido de programación** para pedirle a Muse que consulte cada 15 minutos. Las consultas periódicas dependen de Muse. El encabezado muestra la última consulta confirmada en esta conversación.
 
 En servidores más nuevos, Muse usa solo una **dirección privada**, sin encabezado. Funciona como una contraseña: pegala solo en Muse. Si se filtra, hacé clic en **Generar nueva dirección**; la anterior deja de funcionar enseguida.
 
 ## Dots (ChatGPT)
 
-Dots corre en ChatGPT y pasa a horas fijas: por defecto, cada hora de 9 a 17 (hora de Brasilia), todos los días. Un mensaje fuera de ese horario se responde en la siguiente pasada.
+El horario sugerido para Dots es cada hora, de 9 a 17, hora de Brasilia, todos los días. El pedido queda disponible hasta el vencimiento, aunque lo mandes fuera de ese horario.
+
+Con el servidor y Desktop actualizados, el encabezado muestra la última consulta confirmada en esta conversación y los pedidos pendientes. Debajo de cada mensaje ves si lo retiraron, lo contestaron o venció, aunque llegue otra respuesta primero. Una consulta privada confirma actividad en esa conversación. Para confirmar una consulta en una Sala, mirá el estado en esa Sala. La confirmación de la última consulta depende de un servidor compatible. El aviso de demora aparece cuando pasan al menos 20 minutos del horario previsto sin una nueva consulta. Si el servidor registra un cambio de horarios, el aviso solo considera los horarios posteriores al guardado. La última consulta sigue visible.
 
 Para conectarlo, hacé clic en **Conversaciones → + → Conectar Dots (ChatGPT)** y seguí los pasos de la página de conexión con Dots. Hacelo en una computadora: la app de ChatGPT del teléfono no puede agregar plugins. Los pasos completos están en [Canales](/es-ar/integrations/channels).
 
-- **Cambiar los horarios:** en la página de conexión, configurá **Horarios de paso** y hacé clic en **Guardar horarios**. Después copiá el mensaje de nuevo y pegáselo a Dots.
-- **Si no pasa:** el estado dice, por ejemplo, "Dots no pasó a las 14:00". En ChatGPT, pedile que pase ahora por Mexerica.
+- Después de la primera consulta, en **Pedido de programación**, elegí la primera y la última hora y la zona horaria. Si cambiás los horarios o la zona horaria, hacé clic en **Guardar horarios**. Usá **Copiar pedido de programación** y pegá el pedido en ChatGPT. Las consultas periódicas dependen de ChatGPT.
+- Si Dots todavía no consultó, pedile una consulta manual en ChatGPT.
 - **Dirección privada:** funciona como una contraseña. Pegala solo en ChatGPT y usá **Generar nueva dirección** si alguien la vio.
+
+## Probar una pregunta y su respuesta
+
+La prueba es opcional. En la página de conexión de Grok, Muse o Dots, leé la pregunta de ejemplo y hacé clic en **Enviar pregunta**. Si el Agente no viene solo, usá **Copiar consulta manual** y pegá el texto en tu chat con él.
+
+Cada paso se marca solo cuando el servidor lo confirma: el Agente abrió la conversación, buscó la pregunta y respondió. Al final, compará **Respuesta esperada** con **Respuesta que llegó**. Para repetir, hacé clic en **Probar de nuevo**.
+
+La prueba vale solo para esa vez. Para que el Agente vuelva solo, la rutina de Grok o la agenda de Muse o Dots tiene que estar activada en su servicio.
+
+**Dónde funciona:** Desktop, con un servidor actualizado.
 
 ## Cuánto tiempo tienen Grok, Muse y Dots para responder
 
@@ -143,6 +160,7 @@ En servidores que lo ofrecen, la app de Desktop muestra cuándo un Capitán o un
 El estado arriba de cada chat dice cómo está la conexión. Hacé clic en él para volver a abrir la página de conexión.
 
 - **Desconectar** en la página de un chat frena ese chat. En Grok y Muse, quitá también el conector (y la rutina de Grok) en su servicio. En Dots, quitá el plugin en ChatGPT.
-- **Qué prueba el estado:** "Aviso aceptado" solo dice que Grok recibió el aviso. "Buscó tu mensaje" dice que el Agente tomó el texto. Solo "Respuesta guardada" confirma que llegó la respuesta.
-- En los servidores que admiten el bloqueo de entrega externa por equipo, bloquear explícitamente el equipo cierra las conexiones de entrega de Grok, Muse y Dots y conserva el historial. Después de desbloquear el equipo, volvé a conectar para hacer nuevos pedidos.
+- **Qué prueba el estado:** **Aviso aceptado** solo dice que Grok recibió el aviso. **Mensaje retirado** dice que el Agente tomó el texto. Solo **Respuesta guardada** confirma que llegó la respuesta.
+- Cada pedido tiene su propio estado. Puede quedar disponible para un retiro más o vencer antes del retiro o sin respuesta. Si la conexión sigue activa, usá **Preparar nuevo pedido** para preparar un borrador y revisarlo antes de enviar.
 - **Desconectar Capy** (o Devin) en el diálogo de **+** borra tu clave y frena todos esos chats. Las conversaciones quedan en Capy o Devin. Borrá la clave ahí también si no la usás más.
+- En los servidores que admiten el bloqueo de entrega externa por equipo, bloquear explícitamente el equipo cierra las conexiones de entrega de Grok, Muse y Dots y conserva el historial. Después de desbloquear el equipo, volvé a conectar para hacer nuevos pedidos.

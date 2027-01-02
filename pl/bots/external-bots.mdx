@@ -25,49 +25,66 @@ Grok Bot wymaga płatnego planu Grok (darmowy okres próbny też działa).
   <Step title="Dodaj konektor w Grok">
     Otwórz Grok (**Otwórz Grok tutaj** lub **Otwórz w przeglądarce**), przejdź do **Connect apps → Add a custom connector**, nazwij go „Mexerica”, wybierz **Remote HTTPS** i wklej adres (**Skopiuj adres**). W **Headers** wpisz `Authorization` i wklej wartość (**Skopiuj wartość**). Wartość widać tylko zaraz po połączeniu.
   </Step>
+  <Step title="Poproś o ręczne sprawdzenie">
+    Wyślij zapytanie w rozmowie Mexerica. Użyj **Kopiuj prośbę o sprawdzenie** i wklej zdanie w rozmowie z Grokiem. Zanim skonfigurujesz rutynę, sprawdź, czy Grok odebrał zapytanie.
+  </Step>
   <Step title="Pozwól Mexerica budzić Grok (domyślnie włączone)">
     Kliknij **Kopiuj wiadomość dla Grok** i wklej ją w czacie z Grok. Mówi ona Grok, co wolno mu robić (czytać Twoje wiadomości z Mexerica i na nie odpowiadać; wszystko inne wymaga Twojego OK), i prosi o utworzenie rutyny „Mexerica” z wyzwalaczem webhook. Wklej adres i klucz webhooka rutyny z sekcji **Webhook** i kliknij **Zapisz rutynę**.
   </Step>
 </Steps>
 
-Od tej pory, gdy napiszesz, Mexerica powiadamia rutynę. Powiadomienie nie zawiera treści wiadomości: Grok pobiera ją przez konektor i odpowiada w czacie. Klucz jest przechowywany zaszyfrowany, nigdy nie wraca do aplikacji i jest usuwany po rozłączeniu. Użyj adresu widocznego w rutynie, a nie adresu konektora. Może to być adres w witrynie Grok lub adres w formacie `https://api2.cursor.sh/automations/webhook/<uuid>`.
+Jeśli masz już rutynę w Groku, skopiuj zaktualizowaną instrukcję z Mexerica i zastąp tekst rutyny. Każde sprawdzenie obejmuje autoryzowane pokoje z oczekującymi prośbami, nawet gdy rozmowa prywatna jest pusta.
+
+Przy aktywnej rutynie Mexerica może powiadomić Groka o oczekującej wiadomości. Powiadomienie mówi tylko o tym, że wiadomość czeka. Grok może odebrać ją przez konektor i odpowiedzieć w rozmowie. Klucz jest przechowywany zaszyfrowany, nigdy nie wraca do aplikacji i jest usuwany po rozłączeniu. Użyj adresu widocznego w rutynie, a nie adresu konektora. Może to być adres w witrynie Grok lub adres w formacie `https://api2.cursor.sh/automations/webhook/<uuid>`.
 
 Jeśli nie można zapisać rutyny, sprawdź adres lub klucz webhooka wskazany przez aplikację. Jeśli serwer nie może zapisać klucza, skontaktuj się z jego administratorem.
 
-- **Powiadamiaj Grok, gdy piszę** wyłącza powiadomienie. **Testuj teraz** wysyła jedno. **Zmień rutynę** wkleja nowy adres i klucz.
+- **Powiadamiaj Grok, gdy piszę** steruje powiadomieniami. **Testuj teraz** umieszcza próbne powiadomienie w kolejce bez tworzenia zapytania. **Zaplanowano test** potwierdza dodanie do kolejki. **Przyjęto powiadomienie** pojawia się, gdy webhook zaakceptuje powiadomienie. **Zmień rutynę** pozwala wkleić nowy adres i klucz.
 - Jeśli Grok nie przychodzi, Mexerica powiadamia jeszcze kilka razy w ciągu pół godziny od wiadomości (najwyżej 20 powiadomień na godzinę na połączenie). **Grok odmówił czy nie odpowiada?** pokazuje, co sprawdzić.
 - Bez rutyny Grok odpowiada tylko, gdy poprosisz go tam: „sprawdź moje wiadomości w Mexerica”.
 - Każda wiadomość czeka na Grok do 30 minut, a jednocześnie może czekać do 40 wiadomości.
 
 ## Muse
 
-Muse nie da się powiadomić, więc sam zagląda co 15 minut. Odpowiedzi trochę trwają.
+Muse sprawdza wiadomości przez konektor. Zacznij od ręcznego sprawdzenia.
 
 <Steps>
   <Step title="Otwórz połączenie">
     Kliknij **Rozmowy → + → Połącz Muse**. Na stronie **Connection with Muse** otwiera się prywatny czat „Muse” (potem „Muse 2”…).
   </Step>
   <Step title="Dodaj konektor w Muse">
-    W Muse dodaj konektor „Mexerica” z adresem (**Skopiuj adres**). W **Headers** dodaj `Authorization` z wartością (**Skopiuj wartość**, widoczna tylko zaraz po połączeniu).
+    W Muse użyj nazwy konektora ze strony połączenia i wklej adres skopiowany za pomocą **Skopiuj adres**. Jeśli strona podaje nagłówek, dodaj `Authorization` w **Headers** i wklej wartość z **Skopiuj wartość**. Wartość pojawia się tylko zaraz po połączeniu.
   </Step>
-  <Step title="Poproś Muse, żeby zaglądał">
-    Kliknij **Kopiuj wiadomość dla Muse** i wklej ją w czacie z Muse. Prosi ona Muse, by zaglądał co 15 minut, pobierał Twoje wiadomości i odpowiadał w czacie.
+  <Step title="Kopiuj prośbę o sprawdzenie">
+    Kliknij **Kopiuj prośbę o sprawdzenie** i wklej wiadomość w rozmowie z Muse. Wiadomość zawiera prośbę o jednorazowe sprawdzenie i odpowiedź na oczekujące wiadomości.
   </Step>
 </Steps>
 
-Status pokazuje, jak często Muse zagląda i kiedy był ostatnio, na przykład że zajrzał 5 minut temu.
+Po pierwszym sprawdzeniu użyj **Kopiuj prośbę o harmonogram**, aby poprosić Muse o sprawdzanie co 15 minut. Cykliczne sprawdzanie zależy od Muse. Nagłówek pokazuje ostatnie potwierdzone sprawdzenie tej rozmowy.
 
 Na nowszych serwerach Muse używa tylko **prywatnego adresu**, bez nagłówka. Działa jak hasło: wklej go wyłącznie w Muse. Jeśli wycieknie, kliknij **Utwórz nowy adres**; stary przestaje działać od razu.
 
 ## Dots (ChatGPT)
 
-Dots działa w ChatGPT i zagląda o ustalonych porach: domyślnie co godzinę od 9:00 do 17:00 (czas brazylijski), codziennie. Wiadomość poza tymi godzinami dostaje odpowiedź przy następnym zajrzeniu.
+Sugerowany harmonogram Dots obejmuje każdą pełną godzinę od 9:00 do 17:00 czasu Brasílii, codziennie. Zapytanie jest dostępne do upływu terminu, nawet jeśli wyślesz je w innych godzinach.
+
+Z aktualnym serwerem i aplikacją Desktop nagłówek pokazuje ostatnie potwierdzone sprawdzenie tej rozmowy i oczekujące zapytania. Pod każdą wiadomością zobaczysz, czy ją odebrano, czy nadeszła odpowiedź lub czy zapytanie wygasło, nawet jeśli inna odpowiedź nadeszła wcześniej. Sprawdzenie prywatnej rozmowy potwierdza aktywność w tej rozmowie. Aby potwierdzić sprawdzenie Pokoju, zobacz stan w danym Pokoju. Ostatnie sprawdzenie potwierdza zgodny serwer. Ostrzeżenie o spóźnieniu pojawia się co najmniej 20 minut po przewidzianej godzinie, jeśli nie nastąpiło kolejne sprawdzenie. Jeśli serwer zapisuje zmianę harmonogramu, ostrzeżenie uwzględnia tylko godziny po zapisie. Ostatnie sprawdzenie pozostaje widoczne.
 
 Aby połączyć, kliknij **Rozmowy → + → Połącz Dots (ChatGPT)** i wykonaj kroki na stronie **Connection with Dots**. Zrób to na komputerze: aplikacja ChatGPT na telefon nie pozwala dodawać pluginów. Pełne kroki są w [Kanałach](/pl/integrations/channels).
 
-- **Zmiana godzin:** na stronie połączenia ustaw **Godziny zaglądania** i kliknij **Zapisz godziny**. Potem skopiuj wiadomość ponownie i wklej ją Dots.
-- **Jeśli nie zagląda:** status mówi na przykład, że Dots nie zajrzał o 14:00. W ChatGPT poproś go, żeby teraz sprawdził Mexerica.
+- Po pierwszym sprawdzeniu w sekcji **Prośba o harmonogram** wybierz pierwszą i ostatnią godzinę oraz strefę czasową. Jeśli zmienisz godziny lub strefę czasową, kliknij **Zapisz godziny**. Użyj **Kopiuj prośbę o harmonogram** i wklej prośbę w ChatGPT. Cykliczne sprawdzanie zależy od ChatGPT.
+- Jeśli Dots jeszcze nie sprawdził wiadomości, poproś go o ręczne sprawdzenie w ChatGPT.
 - **Adres prywatny:** działa jak hasło. Wklejaj go tylko w ChatGPT i użyj **Utwórz nowy adres**, jeśli ktoś go zobaczył.
+
+## Sprawdź pytanie i odpowiedź
+
+Test jest opcjonalny. Na stronie połączenia z Grokiem, Muse lub Dots przeczytaj przykładowe pytanie i kliknij **Wyślij pytanie**. Jeśli Agent nie zgłosi się sam, użyj **Kopiuj prośbę o sprawdzenie** i wklej tekst do rozmowy z nim.
+
+Każdy krok zostaje zaznaczony dopiero wtedy, gdy potwierdzi go serwer: Agent otworzył rozmowę, odebrał pytanie i odpowiedział. Na koniec porównaj pola **Oczekiwana odpowiedź** i **Otrzymana odpowiedź**. Aby powtórzyć, kliknij **Przetestuj ponownie**.
+
+Test dotyczy tylko tego jednego razu. Aby Agent wracał sam, rutyna Groka albo harmonogram Muse lub Dots musi być włączony w jego usłudze.
+
+**Gdzie działa:** komputer, z aktualnym serwerem.
 
 ## Ile czasu na odpowiedź mają Grok, Muse i Dots
 
@@ -143,6 +160,7 @@ Na serwerach, które to oferują, aplikacja Desktop pokazuje, kiedy Kapitan lub 
 Status u góry każdego czatu mówi, w jakim stanie jest połączenie. Kliknij go, aby znów otworzyć stronę połączenia.
 
 - **Rozłącz** na stronie czatu zatrzymuje ten czat. Dla Grok i Muse usuń też konektor (i rutynę Grok) w ich usłudze. Dla Dots usuń plugin w ChatGPT.
-- **Co dowodzi status:** przyjęte powiadomienie mówi tylko, że Grok je dostał. Pobrana wiadomość oznacza, że Agent odebrał tekst. Dopiero zapisana odpowiedź potwierdza, że dotarła.
-- Na serwerach z obsługą blokowania dostarczania zewnętrznego dla zespołu jawne zablokowanie zespołu zamyka połączenia dostarczania Grok, Muse i Dots. Historia rozmów zostaje zachowana. Po odblokowaniu ponownie nawiąż połączenia, aby wysyłać nowe zapytania.
+- **Co potwierdza status:** **Przyjęto powiadomienie** mówi tylko, że Grok dostał powiadomienie. **Odebrano wiadomość** oznacza, że Agent odebrał tekst. Dopiero **Zapisano odpowiedź** potwierdza, że odpowiedź dotarła.
+- Każde zapytanie ma własny stan. Może być dostępne do ponownego odbioru lub wygasnąć przed odbiorem albo bez odpowiedzi. Przy aktywnym połączeniu użyj **Przygotuj nowe zapytanie**, aby przygotować treść i przejrzeć ją przed wysłaniem.
 - Rozłączenie Capy (lub Devina) w oknie **+** usuwa Twój klucz i zatrzymuje wszystkie te czaty. Rozmowy zostają w Capy lub Devinie. Usuń klucz także tam, jeśli już go nie używasz.
+- Na serwerach z obsługą blokowania dostarczania zewnętrznego dla zespołu jawne zablokowanie zespołu zamyka połączenia dostarczania Grok, Muse i Dots. Historia rozmów zostaje zachowana. Po odblokowaniu ponownie nawiąż połączenia, aby wysyłać nowe zapytania.
