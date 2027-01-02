@@ -95,9 +95,10 @@ When an Agent is using the computer, click **Stop Agents** to stop all of them t
 - **Protect against low memory** (on by default):
   - above 80% memory, it stops idle AIs. They come back on the next message;
   - above 90%, it stops the processes they started;
-  - above 95%, it restarts all AIs and interrupts replies in progress.
+  - above 95%, on Mac and Linux, it stops one conversation at a time instead of all of them. The Agent goes on by itself from where it stopped.
 - **Also stop all Docker containers above 90%:** optional. It includes containers you started yourself.
 - **Hold new conversations when memory is high** (on by default, at 90%): above the limit, nothing new starts. What is already running goes on. Pick from 70% to 95% in **Memory limit**.
+- On Linux, when a computer has no free memory for one more conversation, your message waits in the queue with a notice and starts by itself when there is room. Conversations at rest close first and come back with your next message.
 
 When a message is held, choose **Wait and send** or **Pick another machine**. If you wait, it goes out by itself once memory frees up.
 
