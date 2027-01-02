@@ -54,6 +54,7 @@ Cuando ya no necesitás un Agente archivado, podés eliminarlo para siempre y li
 
 - Cuando la IA lo informa, una conversación inactiva muestra **`{percent}% del espacio de la conversación usado`**.
 - **Limpieza automática:** cuando el historial supera los **96 KB**, las salidas viejas de herramientas se recortan solas (manteniendo intactos los **2 pasos más recientes**) para que las sesiones largas sigan ágiles.
+- **Cuando no entra ni resumida:** la conversación avisa que es demasiado larga, y tu próximo mensaje sigue en ella desde la parte reciente. Si vuelve a pasar, enviá un mensaje más corto o elegí un modelo que acepte conversaciones más largas.
 - **Ajustar el resumen:** escribí `/auto-compact` en Desktop para abrir **Resúmenes automáticos de la conversación**.
 
 - **`/compact`:** mandalo solo en cualquier chat con IA para acortar lo que la IA guarda en la memoria. Nunca se envía como mensaje, y tus mensajes siguen en el chat. Mexerica solo dice que funcionó cuando la IA lo confirma. Cuando Mexerica no encuentra cómo compactar una IA, primero te pregunta si querés empezar una sesión nueva solo con los mensajes recientes: la IA pierde los detalles más viejos, y esto no se puede deshacer. Si cancelás, no cambia nada. En un chat directo actúa sobre la memoria del propio Agente, que comparten sus otros chats; en un grupo, solo sobre tus Agentes. Funciona en Desktop, iPhone, Android, la extensión de Chrome y la CLI (`mexerica compact --session ID`).
@@ -184,6 +185,10 @@ Una IA solo puede escribir una cantidad de una vez. Cuando una respuesta llega a
 En un Trabajo, si el Agente termina sin escribir nada, Mexerica le pide la respuesta una vez, por su cuenta. Si no llega nada, el Trabajo muestra que no hay respuesta, y lo ya hecho queda.
 
 Si se corta la conexión y Desktop no puede saber qué pasó, hacé clic en **Actualizar conversación**. Busca la respuesta guardada sin volver a mandar tu mensaje.
+
+Si la computadora del Agente pierde la conexión unos segundos, no tenés que hacer nada. Un mensaje que el Agente todavía no recibió espera y sale solo. Una respuesta que estaba en curso sigue donde quedó, si el Mexerica de esa computadora está actualizado. Si no vuelve a tiempo, la conversación avisa que el mensaje no se envió.
+
+Si se te acaba el uso de la IA en medio de un pedido, lo que el Agente ya hizo no se ejecuta de nuevo. Cuando el límite se renueva, sigue solo desde donde quedó. Si no puede seguir, la conversación muestra los pasos ya hechos y te pide que le digas que continúe.
 
 ## Comentar una línea que cambió el Agente (Desktop)
 

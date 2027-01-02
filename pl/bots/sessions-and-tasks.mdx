@@ -54,6 +54,7 @@ Gdy nie potrzebujesz już zarchiwizowanego Agenta, możesz go trwale usunąć i 
 
 - Gdy AI to podaje, bezczynna rozmowa pokazuje, jaki procent miejsca rozmowy jest zajęty.
 - **Automatyczne przycinanie:** gdy historia rozmowy przekroczy **96 KB**, starsze wyniki narzędzi są przycinane automatycznie (**2 ostatnie kroki** zostają w całości), aby długie sesje pozostały szybkie.
+- **Gdy nie mieści się nawet po skróceniu:** rozmowa informuje, że jest za długa, a Twoja następna wiadomość kontynuuje ją od ostatniej części. Jeśli to się powtórzy, wyślij krótszą wiadomość albo wybierz model, który przyjmuje dłuższe rozmowy.
 - **Ustawianie streszczenia:** wpisz `/auto-compact` na komputerze, aby otworzyć **Automatyczne podsumowania rozmowy**.
 - **`/compact`:** wyślij to polecenie osobno w dowolnym czacie z AI, aby skrócić to, co AI przechowuje w pamięci. Nigdy nie jest wysyłane jako wiadomość, a Twoje wiadomości zostają w czacie. Mexerica informuje o powodzeniu tylko wtedy, gdy AI je potwierdzi. Gdy Mexerica nie znajdzie sposobu na skompaktowanie AI, najpierw pyta, czy zacząć nową sesję tylko z ostatnimi wiadomościami: AI traci starsze szczegóły i nie można tego cofnąć. Jeśli anulujesz, nic się nie zmieni. W czacie bezpośrednim działa na pamięć samego Agenta, wspólną dla jego innych czatów; w grupie tylko na Twoich Agentów. Działa na Desktopie, iPhonie, Androidzie, w rozszerzeniu Chrome i w CLI (`mexerica compact --session ID`).
 
@@ -183,6 +184,10 @@ AI może naraz napisać tylko tyle. Gdy odpowiedź dojdzie do tego limitu, wiers
 W zleceniu, jeśli Agent skończy, nic nie napisawszy, Mexerica sama raz prosi go o odpowiedź. Jeśli nic nie przyjdzie, zlecenie pokazuje brak odpowiedzi, a wykonana praca zostaje.
 
 Jeśli połączenie się zerwie i aplikacja na komputer nie wie, co się stało, odśwież rozmowę. Szuka wtedy zapisanej odpowiedzi bez ponownego wysyłania wiadomości.
+
+Jeśli komputer Agenta straci połączenie na kilka sekund, nie musisz nic robić. Wiadomość, której Agent jeszcze nie otrzymał, czeka i wysyła się sama. Rozpoczęta odpowiedź jest kontynuowana od miejsca, w którym się zatrzymała, jeśli Mexerica na tym komputerze jest aktualna. Jeśli komputer nie wróci na czas, rozmowa informuje, że wiadomość nie została wysłana.
+
+Jeśli limit użycia Twojej AI skończy się w trakcie prośby, to, co Agent już zrobił, nie zostanie wykonane ponownie. Gdy limit się odnowi, Agent sam kontynuuje od miejsca, w którym się zatrzymał. Jeśli nie może kontynuować, rozmowa pokazuje wykonane kroki i prosi, aby powiedzieć mu, żeby kontynuował.
 
 ## Komentowanie wiersza zmienionego przez Agenta (komputer)
 

@@ -54,6 +54,7 @@ Quand vous n’avez plus besoin d’un Agent archivé, vous pouvez le supprimer 
 
 - Quand l’IA l’indique, une conversation au repos affiche **`{percent}% of the conversation space used`**.
 - **Élagage automatique :** quand l’historique de la conversation dépasse **96 Ko**, les anciennes sorties d’outils sont raccourcies automatiquement (les **2 étapes les plus récentes** restent intactes) pour que les longues sessions restent réactives.
+- **Quand elle ne tient pas, même raccourcie :** la conversation indique qu’elle est trop longue, et votre prochain message la poursuit à partir de sa partie récente. Si cela se reproduit, envoyez un message plus court ou choisissez un modèle qui accepte des conversations plus longues.
 - **Ajuster le résumé :** tapez `/auto-compact` sur Desktop pour ouvrir **Résumés automatiques de la conversation**.
 
 - **`/compact` :** envoyez-le seul dans n’importe quelle conversation avec une IA pour raccourcir ce que l’IA garde en mémoire. Il n’est jamais envoyé comme message, et vos messages restent dans la conversation. Mexerica n’annonce la réussite que si l’IA la confirme. Quand Mexerica ne trouve aucun moyen de compacter une IA, il demande d’abord s’il faut commencer une nouvelle session avec seulement les messages récents : l’IA perd les détails plus anciens, et c’est irréversible. Si vous annulez, rien ne change. Dans une conversation directe, il agit sur la mémoire de l’Agent lui-même, partagée par ses autres conversations ; dans un groupe, seulement sur vos propres Agents. Il fonctionne sur Desktop, iPhone, Android, l’extension Chrome et la CLI (`mexerica compact --session ID`).
@@ -184,6 +185,10 @@ Une IA ne peut écrire qu’une certaine quantité à la fois. Quand une répons
 Dans un Job, si l’Agent termine sans rien écrire, Mexerica lui demande la réponse une fois, de lui-même. Si rien ne vient, le Job indique qu’il n’y a pas de réponse, et le travail déjà fait reste.
 
 Si la connexion tombe et que Desktop ne sait pas ce qui s’est passé, cliquez sur **Actualiser la conversation**. Il cherche la réponse enregistrée sans renvoyer votre message.
+
+Si l’ordinateur de l’Agent perd la connexion quelques secondes, vous n’avez rien à faire. Un message que l’Agent n’a pas encore reçu attend et part tout seul. Une réponse en cours reprend là où elle s’était arrêtée, si Mexerica est à jour sur cet ordinateur. S’il ne revient pas à temps, la conversation indique que le message n’a pas été envoyé.
+
+Si l’utilisation de votre IA s’épuise au milieu d’une demande, ce que l’Agent a déjà fait n’est pas exécuté à nouveau. Quand la limite se renouvelle, il reprend tout seul là où il s’était arrêté. S’il ne peut pas reprendre, la conversation indique les étapes déjà faites et vous demande de lui dire de continuer.
 
 ## Commenter une ligne modifiée par l’Agent (Desktop)
 
