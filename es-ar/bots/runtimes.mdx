@@ -1,15 +1,17 @@
 ---
 title: "Motores y computadoras"
 sidebarTitle: "Motores y computadoras"
-description: "Elegí dónde corre un Bot (tu computadora, un servidor propio o una Box) y qué motor de IA ejecuta sus turnos."
+description: "Elegí dónde corre un Agente (tu computadora, un servidor propio o una Box) y qué motor de IA ejecuta sus turnos."
 ---
 
 En Mexerica, **computadora** y **motor** son dos cosas distintas:
 
 - **Computadora** es la máquina donde viven los archivos y corren los comandos: tu Mac, Windows o Linux, un servidor propio o una **Box** en la nube.
-- **Motor** es la herramienta de IA instalada en esa máquina (Claude Code, Codex y otros) que ejecuta los turnos del Bot. En la app aparece como **Motor para este Bot**, **Motores** o simplemente **IA**.
+- **Motor** es la herramienta de IA instalada en esa máquina (Claude Code, Codex y otros) que ejecuta los turnos del Agente. En la app aparece como **Motor de este Agente**, **Motores** o simplemente **IA**.
 
-Para conectar, compartir y cuidar cada máquina, mirá [Computadoras para tus Bots](/es-ar/bots/computers) y [Computadoras alquiladas](/es-ar/bots/rented-computers). Para que un Bot use tu Agenda o tus Notas, mirá [Apps del dispositivo](/es-ar/apps/device-apps).
+Para conectar, compartir y cuidar cada máquina, mirá [Computadoras para tus Agentes](/es-ar/bots/computers) y [Computadoras alquiladas](/es-ar/bots/rented-computers). Para que un Agente use tu Agenda o tus Notas, mirá [Apps del dispositivo](/es-ar/apps/device-apps).
+
+Si Claude devuelve una acción incompleta o no válida, la conversación explica por qué falló. Si tu IA ya recibe imágenes en la conversación, podés referirte a ellas por número, aunque alguna quede afuera.
 
 ## Motores compatibles
 
@@ -24,9 +26,17 @@ Mexerica usa adaptadores que corren con la cuenta o credenciales que ya tenés e
 | **Cursor**, **CodeBuddy** y **MiniMax Code** | Corren en Mac y Linux. No están disponibles en Windows. |
 | **ACP personalizado** | Para desarrolladores: conecta otro programa compatible con ACP, en Mac y Linux. |
 
-El shell de OpenCode viene desactivado. Aunque la computadora permita pedir autorización, los comandos bloqueados siguen bloqueados. Las restricciones locales también se aplican a las ediciones, las solicitudes web y las herramientas de los servidores MCP conectados.
+Si tu computadora todavía usa OpenCode 1, Desktop puede pasarla a OpenCode 2: abrí **Configuración › IA de los Agentes** y elegí **Pasar a OpenCode 2**. Esto también cambia el OpenCode de tu terminal. Tus conversaciones anteriores se pasan una sola vez. Podés volver a OpenCode 1, pero sin las conversaciones creadas en el 2. Si el cambio falla, OpenCode 1 sigue ahí. El botón aparece cuando OpenCode se instaló con npm o, en Mac y Linux, con su propio instalador.
 
-Dentro de una conversación elegís el **modelo** y el **esfuerzo** que ofrece el motor activo. En **Conectá tu IA** vinculás proveedores con tu propia clave; el mismo proveedor puede tener varios perfiles numerados, y un Bot inactivo puede cambiar de perfil sin perder el historial.
+El shell de OpenCode viene desactivado. Aunque la computadora permita pedir autorización, los comandos bloqueados siguen bloqueados. Las restricciones locales también se aplican a las ediciones, las solicitudes web y las herramientas de los servidores MCP conectados. En OpenCode 2, cada pedido de autorización dice para qué herramienta es. Acá, OpenCode 2.7 no lee páginas web por su cuenta; se usa la lectura de páginas de Mexerica, donde el servidor la ofrece. Las automatizaciones propias de OpenCode 2 y sus herramientas para abrir otras sesiones están desactivadas en Mexerica; el trabajo se programa con las automatizaciones de Mexerica.
+
+Las reglas que escribiste en la configuración del propio OpenCode también valen en Mexerica, incluso para los ayudantes que inicia. Lo que negás ahí sigue negado. Lo que permitís ahí igual pasa por las aprobaciones de Mexerica.
+
+Cuando el servicio de IA deja de aceptar el inicio de sesión de un Agente, Desktop lo muestra sin sesión iniciada y avisa una vez a su dueño. Igual podés enviar un mensaje: si funciona, el aviso desaparece. Esto no se aplica a OpenCode ni a Pi, que pueden usar varias conexiones.
+
+Si el inicio de sesión de DeepSeek en Windows queda a mitad de camino, actualizá Mexerica en esa computadora y volvé a entrar. La actualización también corrige caracteres ilegibles en los errores de inicio de Codex en chino, japonés y coreano.
+
+Dentro de una conversación elegís el **modelo** y el **esfuerzo** que ofrece el motor activo. En **Conectá tu IA** vinculás proveedores con tu propia clave; el mismo proveedor puede tener varios perfiles numerados, y un Agente inactivo puede cambiar de perfil sin perder el historial.
 
 ### Vercel Token Pass
 
@@ -36,17 +46,17 @@ Si estás suscripto a **Vercel Token Pass**, conectá la tarjeta **Vercel AI Gat
 - Para no gastar nunca créditos extra, creá la clave en Vercel con **Restrict to Token Pass only**. **Probar clave** acepta esta clave, que solo funciona con los modelos del pase.
 - Mirá la [documentación de Vercel](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
 
-### Modelo predeterminado para nuevos Bots
+### Modelo predeterminado para nuevos Agentes
 
-Debajo de la lista en **Conectá tu IA**, el bloque **Modelo predeterminado para nuevos Bots** define con qué conexión y modelo arranca un Bot nuevo cuando nadie elige uno. Aplica a todo el equipo.
+Debajo de la lista en **Conectá tu IA**, el bloque **Modelo predeterminado para Agentes nuevos** define con qué conexión y modelo arranca un Agente nuevo cuando nadie elige uno. Aplica a todo el equipo.
 
 - Elegí una opción **Conexión · Modelo** o **Sin predeterminado**.
 - Solo un administrador del equipo puede cambiarlo; los demás miembros ven el valor elegido.
-- El valor predeterminado aplica cuando se crea el Bot nuevo en esa conexión. Después cambiás el modelo en el chat como siempre.
+- El valor predeterminado aplica cuando se crea el Agente nuevo en esa conexión. Después cambiás el modelo en el chat como siempre.
 
 ## Cambio automático entre conexiones
 
-Al ordenar las conexiones en **IA de los Bots**, definís el orden del equipo para probar otra conexión cuando una falla.
+Al ordenar las conexiones en **IA de los Agentes**, definís el orden del equipo para probar otra conexión cuando una falla.
 
 En Desktop, un administrador también puede configurar **Modelos de IA equivalentes**: elegí un modelo por conexión (de dos a doce modelos) y guardá. Cuando una conversación usa un modelo de ese grupo, el cambio automático solo pasa a otro modelo del grupo, en el orden habitual del equipo. Si ninguno está disponible, la conversación permanece donde está.
 
@@ -65,10 +75,10 @@ Gateways como OpenRouter, **Tu propia dirección** y claves con un formato que D
 
 **Dónde funciona:** solo en Desktop (Mac, Windows y Linux), en la propia computadora y con un servidor actualizado.
 
-La terminal de esta computadora puede tener ya una clave de IA para **Claude Code**, **Codex** o **Pi**. Si no hay nada conectado para ese programa en Mexerica, Desktop te pregunta una vez si tus Bots pueden usar esa clave. Elegí **Usar mi clave** o **No usar**.
+La terminal de esta computadora puede tener ya una clave de IA para **Claude Code**, **Codex** o **Pi**. Si no hay nada conectado para ese programa en Mexerica, Desktop te pregunta una vez si tus Agentes pueden usar esa clave. Elegí **Usar mi clave** o **No usar**.
 
 - **Cuándo se usa:** solo en tus propios mensajes y en las automatizaciones que creaste. El gasto va a tu cuenta en esa IA.
-- **Cuándo no se usa:** en los mensajes de tus compañeros, aunque estén en un grupo con tu Bot o en una computadora que compartís.
+- **Cuándo no se usa:** en los mensajes de tus compañeros, aunque estén en un grupo con tu Agente o en una computadora que compartís.
 - **Dónde queda:** solo en esta computadora. Si cambiás la clave en la terminal, la nueva vale la próxima vez que arranque el programa.
 - **Qué va primero:** lo que conectaste en Mexerica siempre tiene prioridad.
 - **Para cambiar de idea:** en la configuración de esta computadora, prendé o apagá **Usar la clave de IA de tu terminal**.
@@ -92,20 +102,20 @@ Las variantes publicadas incluyen `claude-code`, `codex`, `grok`, `antigravity`,
 
 - **Computadora local:** ideal para trabajar en repositorios que ya están en tu máquina. Si la computadora se suspende o se apaga, el turno se pausa hasta que vuelva.
 - **Una computadora que está siempre encendida:** mantiene el motor disponible todo el día para trabajos largos, automatizaciones programadas y seguimiento desde el celular. Mirá [Conectar un servidor o una VPS](/es-ar/bots/connect-server).
-- **Box:** una computadora Linux en la nube con escritorio propio que corre Bots y trabajos las 24 horas mientras tu notebook está cerrada. Cada Box comparte su escritorio con quienes tienen acceso; una Box en pausa no consume recursos del equipo.
-- **Las conversaciones inactivas se duermen:** después de 30 minutos sin actividad, el programa de IA de la conversación se detiene y libera la memoria de la computadora o del servidor. Tu próximo mensaje la despierta con el mismo historial; esa primera respuesta puede tardar unos segundos más. Una conversación que está respondiendo, esperando una aprobación o trabajando en segundo plano sigue despierta, y los horarios del Bot siguen funcionando. Vale para los chats de todas las apps, salvo con la IA integrada en Desktop o la que corre en el propio iPhone. Quien maneja el servidor puede desactivarlo.
+- **Box:** una computadora Linux en la nube con escritorio propio que corre Agentes y trabajos las 24 horas mientras tu notebook está cerrada. Cada Box comparte su escritorio con quienes tienen acceso; una Box en pausa no consume recursos del equipo.
+- **Las conversaciones inactivas se duermen:** después de 30 minutos sin actividad, el programa de IA de la conversación se detiene y libera la memoria de la computadora o del servidor. Tu próximo mensaje la despierta con el mismo historial; esa primera respuesta puede tardar unos segundos más. Una conversación que está respondiendo, esperando una aprobación o trabajando en segundo plano sigue despierta, y los horarios del Agente siguen funcionando. Vale para los chats de todas las apps, salvo con la IA integrada en Desktop o la que corre en el propio iPhone. Quien maneja el servidor puede desactivarlo. En Desktop, empezar a escribir en una conversación tuya ya despierta la IA en tu computadora, pero no una computadora en la nube.
 
-## Qué hacen los Bots en tus apps (Mac y Windows)
+## Qué hacen los Agentes en tus apps (Mac y Windows)
 
-Con **Abrir y usar aplicaciones** activado, tus Bots abren apps, hacen clic, escriben, usan atajos, completan planillas y guardan archivos en tu computadora. Necesitás la app Desktop actualizada; una más vieja solo lee la pantalla.
+Con **Abrir y usar aplicaciones** activado, tus Agentes abren apps, hacen clic, escriben, usan atajos, completan planillas y guardan archivos en tu computadora. Necesitás la app Desktop actualizada; una más vieja solo lee la pantalla.
 
 - **Activar o desactivar:** la opción está en los ajustes de esta computadora, en Mexerica. En una instalación nueva en tu propia computadora, empieza activada.
 - **Una ventana por vez:** cada acción nombra una ventana. Si la app no puede confirmar esa ventana, no se envía nada.
-- **En el navegador:** los Bots cambian de pestaña y desplazan la página. Para trabajar en la página misma, usan la extensión de Mexerica para Chrome o el navegador de la conversación.
+- **En el navegador:** los Agentes cambian de pestaña y desplazan la página. Para trabajar en la página misma, usan la extensión de Mexerica para Chrome o el navegador de la conversación.
 - **Lo que queda para vos:** los campos de contraseña, de bóveda y de pago, los botones de compra y pago que la app reconoce, y los ajustes del sistema.
-- **Ventana tapada en parte:** si el Bot ve solo una parte de la ventana, Mexerica revisa la ventana entera antes de un clic o un arrastre. Si igual no puede comprobar el destino, la acción se detiene.
-- **Terminales y editores de código:** los Bots no escriben ahí. Los comandos pasan solo por **Usar la terminal**.
-- **Preguntar antes de cada app:** en una instalación nueva empieza desactivado, y tus propios Bots, en un chat en el que estás, usan las apps sin una tarjeta para cada una. Los Bots de otras personas y las automatizaciones siempre preguntan.
+- **Ventana tapada en parte:** si el Agente ve solo una parte de la ventana, Mexerica revisa la ventana entera antes de un clic o un arrastre. Si igual no puede comprobar el destino, la acción se detiene.
+- **Terminales y editores de código:** los Agentes no escriben ahí. Los comandos pasan solo por **Usar la terminal**.
+- **Preguntar antes de cada app:** en una instalación nueva empieza desactivado, y tus propios Agentes, en un chat en el que estás, usan las apps sin una tarjeta para cada una. Los Agentes de otras personas y las automatizaciones siempre preguntan.
 
 ## Mover entre computadoras o motores
 
@@ -114,5 +124,5 @@ Podés mover una conversación de una computadora o motor a otro. El historial v
 Cuando un motor se queda sin cuota, queda offline o falla un turno, sus conversaciones pueden pasar al motor elegido en **Respaldo**, en los detalles de la IA en **Configuración → Equipos e IA**, y luego al respaldo de ese motor. El historial siempre viaja; los archivos en la carpeta de trabajo quedan donde estaban.
 
 <Tip>
-  Si el equipo no tiene ninguna computadora conectada al crear un Bot, la app te avisa que conectes un motor online antes de empezar.
+  Si el equipo no tiene ninguna computadora conectada al crear un Agente, la app te avisa que conectes un motor online antes de empezar.
 </Tip>

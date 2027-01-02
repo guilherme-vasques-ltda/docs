@@ -1,10 +1,10 @@
 ---
 title: "Vault"
 sidebarTitle: "Vault"
-description: "Conserva i segreti cifrati sui tuoi dispositivi, condividi le voci con i tuoi Bot e recupera o rimuovi un dispositivo dal Vault."
+description: "Conserva i segreti cifrati sui tuoi dispositivi, condividi le voci con i tuoi Agenti e recupera o rimuovi un dispositivo dal Vault."
 ---
 
-Il **Vault** custodisce i tuoi segreti — token, chiavi API, password — cifrati sui tuoi dispositivi. Il server salva solo dati cifrati e non può mai aprire una voce. I Bot usano un elemento per nome e il valore viene mascherato come `[vault:NAME]` quando l'IA lo usa.
+Il **Vault** custodisce i tuoi segreti — token, chiavi API, password — cifrati sui tuoi dispositivi. Il server salva solo dati cifrati e non può mai aprire una voce. Gli Agenti usano un elemento per nome e il valore viene mascherato come `[vault:NAME]` quando l'IA lo usa.
 
 Il Vault si trova in **Impostazioni → Privacy e sicurezza → Vault**. Funziona anche su iPhone e Android, e ogni dispositivo entra nel Vault separatamente.
 
@@ -27,7 +27,11 @@ In **Impostazioni → Privacy e sicurezza → Vault** puoi creare una **password
 
 ## Voci
 
-In **Voci**, dai al segreto un nome e un valore e scegli con chi condividerlo.
+Tutto è in un solo elenco, diviso per tipo: **Password**, **Chiavi di accesso**, **Documenti**, **Dati personali** e **Note**. Fai clic su **Aggiungi**, scegli che cosa vuoi salvare e compila il modulo. In **Chiavi di accesso**, scegli **Per i tuoi Agenti** per una chiave usata dai tuoi Agenti oppure **Per i programmi e il terminale** per una salvata per nome, letta dalla CLI e dai motori.
+
+I dispositivi e la password del Caveau sono in **Dispositivi e sicurezza**, in fondo alla pagina.
+
+Per una voce salvata per nome:
 
 - Il valore viene cifrato su questo computer prima di lasciarlo.
 - Ogni valore può essere di massimo 64 KiB.
@@ -38,13 +42,14 @@ In **Voci**, dai al segreto un nome e un valore e scegli con chi condividerlo.
 - Nell'elenco usa **Mostra** e **Nascondi** per controllare un valore.
 - Su un Mac, il Mac ti chiede di confermare che sei tu (Touch ID, Apple Watch o la password del Mac) prima di mostrare o copiare un valore, o di condividere una voce con un dispositivo in più. Una conferma vale 5 minuti e finisce quando lo schermo si blocca o chiudi l'app. Se annulli, non viene mostrato nulla. Togliere un accesso non chiede mai conferma. Sugli altri computer, il Vault funziona come prima.
 - **Elimina** rimuove la voce da ogni dispositivo e non può essere annullato.
-- Un segreto inviato direttamente in chat è visibile all'IA. Per far usare un segreto ai Bot senza che lo conoscano, salvalo nel Vault e di' all'IA di usarlo per nome.
+- Un segreto inviato direttamente in chat è visibile all'IA. Per far usare un segreto agli Agenti senza che lo conoscano, salvalo nel Vault e di' all'IA di usarlo per nome.
 
-## Usarlo con Bot e motori
+## Usarlo con Agenti e motori
 
-- I Bot devono avere accesso alla voce sul computer su cui girano.
+- Gli Agenti devono avere accesso alla voce sul computer su cui girano.
 - Il motore Claude Code può accedere con un codice di accesso del Vault: il motore legge la voce ogni volta che si avvia. Prima usa **Aggiungi al Vault…** per mettere il computer nel Vault e condividere la voce con lui. Poi, quando accedi al motore, scegli **Usa un codice di accesso dal Vault**.
 - L'IA richiama il valore per nome; l'output degli strumenti mostra `[vault:NAME]` al posto del segreto.
+- Quando un Agente apre un elemento su un computer, il file con il valore viene eliminato al termine di quella richiesta, o prima se un’altra persona scrive nella conversazione. Se il computer perde la connessione, elimina da solo il file dopo 10 minuti. Una copia fatta nel frattempo dall’Agente non viene eliminata. Una chiave condivisa in un progetto resta aperta se anche chi ha scritto vede il progetto.
 
 ## Dalla CLI
 

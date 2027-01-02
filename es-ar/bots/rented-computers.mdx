@@ -1,10 +1,10 @@
 ---
 title: "Computadoras alquiladas (Box)"
 sidebarTitle: "Computadoras alquiladas"
-description: "Creá una computadora Linux en la nube para tus Bots, elegí quién la usa, pausala, reanudala y controlá el gasto."
+description: "Creá una computadora Linux en la nube para tus Agentes, elegí quién la usa, pausala, reanudala y controlá el gasto."
 ---
 
-Un **Box** es una computadora Linux en la nube con su propia pantalla. Los Bots siguen trabajando en ella con tu notebook cerrada. Viene con Claude Code, Codex, OpenCode y otras IA.
+Un **Box** es una computadora Linux en la nube con su propia pantalla. Los Agentes siguen trabajando en ella con tu notebook cerrada. Viene con Claude Code, Codex, OpenCode y otras IA.
 
 <Note>
   Lo ves solo cuando el servidor lo ofrece. Puede ser una computadora alquilada a Mexerica o una computadora de la cuenta de **instabox** de tu equipo. Los planes de Mexerica todavía no están a la venta.
@@ -34,7 +34,7 @@ Todos con quienes se comparte un Box pueden abrir su pantalla, no solo quienes l
 ## Pausar y reanudar
 
 - **Pausar:** en el menú **⋯** del Box. Deja de contar para el límite de vCPU del plan.
-- **Reanudar:** en el mismo menú. Un mensaje a un Bot que corre ahí también despierta el Box.
+- **Reanudar:** en el mismo menú. Un mensaje a un Agente que corre ahí también despierta el Box.
 - **Mientras despierta:** la tarjeta muestra **Reanudando…** y, si tarda mucho, **Está tardando más de lo normal…**. A los 2 minutos aparece **Volver a intentar**. Tus mensajes esperan en orden. Volver a intentar no arranca el Box dos veces.
 
 Estos pasos solo se muestran en Desktop.
@@ -50,18 +50,20 @@ Para cambiarlo, abrí **⋯ → Configuración…** y usá **Pausar cuando nadie
 - **Si el Box aloja un sitio con visitas:** elegí **Nunca**. Un sitio no abre mientras el Box está pausado. Encendido todo el mes son unas 730 horas que cobra instabox.
 - **Un Box creado antes de esta regla:** un aviso muestra la fecha en que empiezan las pausas.
 
-## Qué puede hacer un Bot con un Box
+## Qué puede hacer un Agente con un Box
 
-Pedilo en el chat. El Bot puede arrancar, frenar, crear, cambiar el tamaño, guardar una copia de los discos (snapshot), volver a una copia o borrar.
+Pedilo en el chat. El Agente puede arrancar, frenar, crear, cambiar el tamaño, guardar una copia de los discos (snapshot), volver a una copia o borrar.
 
 - **Siempre te pregunta antes, incluso con Acceso total:** borrar el Box, borrar una copia y volver a una copia. Solo el dueño puede hacerlo, y no se puede deshacer.
 - **Cambiar el tamaño** apaga antes el Box. Lo que estaba corriendo se frena.
-- **Crear y cambiar de tamaño** respetan los límites de la cuenta del equipo. Si los superan, el Bot pregunta. En la cuenta de instabox propia del equipo, siempre pregunta.
-- Funciona solo en una conversación que empezaste y en la que estás. En las automatizaciones, el Bot nunca crea ni borra Boxes.
+- **Crear y cambiar de tamaño** respetan los límites de la cuenta del equipo. En la cuenta de instabox propia del equipo, siempre pregunta.
+- Funciona solo en una conversación que empezaste y en la que estás. En las automatizaciones, el Agente nunca crea ni borra Boxes.
+
+**Antes de eliminar una Box**, la app cuenta los archivos y commits que existen solo ahí y no se enviaron a GitHub. Si la Box está dormida o no responde, la app dice que no pudo comprobarlo. Los archivos fuera de un proyecto no se cuentan.
 
 ## Cuentas de computadoras
 
-Un equipo puede conectar sus propias cuentas con proveedores de computadoras y fijar límites. La página está en **Conectores → Cuentas de computadoras** en Desktop, y aparece solo cuando el servidor ofrece un proveedor. Hoy ninguno viene activado.
+Un equipo puede conectar sus propias cuentas con proveedores de computadoras y fijar límites. La página está en **Conectores → Cuentas de computadoras** en Desktop, y aparece solo cuando el servidor ofrece un proveedor.
 
 Solo un administrador conecta, cambia o quita una cuenta. Los límites son:
 
@@ -71,7 +73,15 @@ Solo un administrador conecta, cambia o quita una cuenta. Los límites son:
 - **Tamaños permitidos** (vacío permite cualquiera);
 - **Dólares por día (opcional)**, cuando el proveedor informa el gasto.
 
-Dentro de los límites, el Bot crea sin preguntar. Si los supera, o no hay cuenta, pide confirmación. Si no hay nadie para responder, no crea ninguna. Una cuenta que todavía tiene computadoras no se puede quitar.
+Para crear una computadora en otra cuenta conectada, elegí el proveedor y la cuenta en la conversación. Un administrador debe aprobar la creación incluso dentro de los límites. El proveedor puede cobrarle al equipo. Una cuenta que todavía tiene computadoras no se puede quitar.
+
+## Ejecutá un comando corto
+
+Pedí una sugerencia para ejecutar el comando. La herramienta `sandbox_targets` muestra las opciones disponibles sin crear nada.
+
+Usá `auto` para la selección automática, `cheapest` para la menor tarifa por hora conocida, `fastest` para la menor latencia conocida o `private` para usar solo infraestructura propia.
+
+Revisá el comando y el destino antes de confirmar. La herramienta `sandbox_run` ejecuta el comando durante un máximo de 20 segundos. El entorno está aislado de forma predeterminada. En un VPS configurado para esta función, el comando se ejecuta en un contenedor descartable sin red. Usar la cuenta del equipo requiere aprobación de un administrador, respeta los límites y puede generar cargos.
 
 ## Plan y vCPU
 

@@ -6,9 +6,13 @@ description: "The Mac screen assistant: it sees, listens, points where to click 
 
 **Skyberga** is Mexerica's screen assistant on macOS. It appears as a floating panel (**HUD**) over any application, sees the screen, listens to you, points where to click and acts for you on this Mac. You are always in control.
 
-<Note>This page describes **Desktop** 0.182.0. Older versions still ask before some steps.</Note>
+<Note>This page describes **Desktop** newer than 0.187.1. Versions older than 0.182.0 still ask before some steps.</Note>
 
 This guide covers macOS, where Skyberga is on by default. On means its face on the side bar and the settings are in sight: no session and no microphone starts until you ask. To turn it off, go to **Settings → Computers → Skyberga**. If you had already turned it off, it stays off.
+
+If you’ve enabled the Windows preview, you can ask Skyberga to read headings, table cells, and field names on the current page in Edge. You can also ask Skyberga to rename or move files in Desktop, Documents and Downloads without opening File Explorer. You can ask Skyberga to open a web address in Edge even when the browser is closed.
+
+When preparing a message, Skyberga only confirms the recipient if the conversation heading and the message field show the same name. Check the draft before sending.
 
 ## Open Skyberga
 
@@ -21,10 +25,10 @@ From **Desktop** 0.182.0 on, Skyberga's face on the side bar is the only way in.
 
 ## Skyberga's own conversation
 
-What you write, say or point at in the panel goes to a conversation that belongs to Skyberga, and the answer appears there. Nothing goes to the Bot's conversation on the screen. There is one for each Mac in each team, only you see it, and it stays out of the conversation list and search. It needs your team's server to be updated.
+What you write, say or point at in the panel goes to a conversation that belongs to Skyberga, and the answer appears there. Nothing goes to the Agent's conversation on the screen. There is one for each Mac in each team, only you see it, and it stays out of the conversation list and search. It needs your team's server to be updated.
 
 - **One request at a time:** what you ask while it works waits its turn. **Stop** ends the current request and drops the ones waiting.
-- **Your connected accounts stay out:** for those, ask Skyberga to pass the request to Berga or to one of your Bots.
+- **Your connected accounts stay out:** for those, ask Skyberga to pass the request to Berga or to one of your Agents.
 
 ## Turn it on
 
@@ -32,6 +36,12 @@ What you write, say or point at in the panel goes to a conversation that belongs
 - **Allow the modes that act** is on by default. On, Skyberga opens in the mode you last chose, or in **Act** if you never chose one, and a mode turns on at the click. Off, Skyberga only shows.
 - macOS asks for three permissions: **Screen Recording** (to see what you point at; reopen the app after granting it), **Accessibility** (to point, click and type) and **Microphone** (for **Live** and to talk to the panel).
 - Under **Protected apps**, you see the always-protected apps that ship with Mexerica (password managers, System Settings, banking apps and sites, and Mexerica itself) and can add up to 100 of your own with **Add app**. In protected apps Skyberga does not read the screen, point or act. With a protected screen in front, you can still ask it to open another app or site.
+
+## Watch a window
+
+In **Background** mode, ask “Let me know when you see ‘Export complete’”. Choose the window and how long to watch. Skyberga only notifies you; it does not click or type. You can stop from the bar.
+
+After the Mac wakes, the watch stays paused. Choose **Resume** or **Stop** in the bar. Skyberga starts comparing from a fresh reading.
 
 ## Show me, Background and Act
 
@@ -51,7 +61,7 @@ In **Act** and **Background**, Skyberga acts right away, without asking for appr
 - **Vault**;
 - **Payment**: buttons and links it recognizes as finishing a purchase or sending money, such as "Buy now", on any site or app; payment and banking sites and apps; and card fields (number, CVV, expiry).
 
-At a password or in the Vault, Skyberga does not type and tells you that part is yours. A payment goes on only when your last request in the Skyberga panel asked to buy or pay: it counts **3 seconds**, with **Cancel**, and each request pays once. Otherwise, that step is left to you.
+At a password or in the Vault, Skyberga does not type and tells you that part is yours. A payment that Skyberga recognizes goes on only when your last request in the Skyberga panel asked to buy or pay: the bar asks first, and each request pays once. Otherwise, that step is left to you. On a website, Skyberga may not recognize every button or link that pays, so follow a purchase to the end. In a purchase with several pages, the button that pays may be left to you.
 
 Moving the mouse or using the keyboard does not pause a session you opened. To pause, press **Esc twice**: Skyberga then shows **Continue**. If the connection drops, it pauses and goes on by itself when the connection returns, without repeating what may already have been sent. If you paused it yourself, it waits for **Continue**. Before it goes on, it checks that the window and the button or field are still the same.
 
@@ -66,7 +76,7 @@ When two buttons on the screen look alike, a fast AI can help Skyberga choose th
 3. Turn on **Send screen labels to Jev**. Check **See an example of what is sent** first.
 4. Click **Test connection**.
 
-What you typed is never sent. When you change provider, Skyberga asks for the permission again. It never switches provider by itself.
+Jev does not receive what you type. When you change provider, Skyberga asks for the permission again. It never switches provider by itself.
 
 ## Skyberga Live
 
@@ -106,29 +116,49 @@ Pausing Skyberga also takes Live off the air. **Continue** brings both back, wit
 
 On **Desktop** newer than 0.179.0, a bar at the top of the screen shows what Skyberga is doing, what it needs from you, and **Pause** or **Continue**.
 
-- After **5 seconds** without use, the bar shrinks. **Pause** stays one click away, and the bar opens by itself when Skyberga needs you or something fails.
+- After **5 seconds** without use, the bar shrinks. **Point** and **Pause** stay one click away, and the bar opens by itself when Skyberga needs you or something fails.
 - The arrow, or **Control+Shift+Space**, opens the conversation, where you write and choose the mode.
 - Drag the bar to move it: it remembers its place on each screen. A double-click sends it back to the top.
 - A microphone or screen icon means Live is sending it right now.
-- **Pause** also stops what a Bot is doing in your Chrome because you asked for it in this conversation. The bar says **Pausing…** until that work stops, then **Paused**. If it cannot confirm that Chrome stopped, it asks you to check there. **Continue** and **Stop** still work.
+- **Pause** also stops what an Agent is doing in your Chrome because you asked for it in this conversation. The bar says **Pausing…** until that work stops, then **Paused**. If it cannot confirm that Chrome stopped, it asks you to check there. **Continue** and **Stop** still work.
 
 ### What is left and what did not work
 
 - **A request with several steps:** when you pause, the bar shows what is still left to send, save or delete. At the end, it lists how each one went.
-- **Got it** only closes the notice. A step that was not confirmed comes back until you click **Got it** or the session ends.
+- **Pause and continue:** in a request with several steps, after **Continue** Skyberga checks the window and tab, goes on from where it stopped and asks again before sending. A field cut by your pause is not typed again: if it is complete, Skyberga goes on; if it can’t tell, the bar asks you to check. If a form field changed during the pause or can’t be read, nothing is sent: press the button yourself. **Press Continue before you write:** a new message, even with only a file or a crop, drops what was left to do. If you paused and your request needs the screen, the Agent asks you to press **Continue**.
+- **Got it** only closes the notice. An unconfirmed send, save or deletion comes back until you click **Got it** or the session ends.
+- **Longer requests:** progress and results show in the panel itself, below the bar. Skyberga checks the result without repeating any step. A step in doubt shows as **Not confirmed**: check in the app before you ask again. **Got it** closes only that request’s result. The notice also closes when you pause, ask for something else or end the session. It needs your team's server to be updated.
+- **When a form goes out:** the bar says **The page responded** when the same site shows new words of confirmation, with no error beside them. It is not a receipt: check the site when it matters.
 - **Password, Vault or payment:** when Skyberga stops at one of these, that step is not done. The bar asks you to do that part and then ask for the rest.
+- **Stopped partway:** if the window changes or can’t be read partway through a request with several steps, the bar says **I could not go on**. Check the app before you ask again.
 - **Scrolling without stopping:** the bar says how to stop. It offers “say stop” only when that works: **Answer when I say “Skyberga”** on, the app in English or Portuguese, and Live off.
 - **Close to the Live cap:** at 80%, the bar asks whether to allow US\$1 more for this session or **Keep the cap**. With no answer, the cap stands. It never goes past US\$20.
 
 ## Ask for several things at once
 
-In **Act** or **Background**, one request can go through several apps and sites, such as “send Ana this reference and save it in my open note”. The Bot does the steps it already knows in order. If it has to read something new along the way, it may need another message from you.
+In **Act** or **Background**, one request can go through several apps and sites, such as “send Ana this reference and save it in my open note”. The Agent does the steps it already knows in order. If it has to read something new along the way, it may need another message from you.
 
+- **Finding the button:** Skyberga also looks at a button’s description, not only its name. If it finds no clear match, ask again with the full name.
+- **Forms on pages with many links:** on Mac, in Safari, Skyberga gets to the end of forms on pages with many links. On a very large page it can take a few seconds longer. If the page is too large, it fills the first field, tells you, and you finish.
+- **Longer forms:** Skyberga can type longer text and fill more fields across open windows. It can still leave a field for you to finish.
+- **Safari and the right tab:** on Mac, Skyberga stops less often on a Safari form when only the browser around the page changes. In Safari and Chrome, it checks which tab it is in before filling in and sending. If it notices another tab, it stops.
+- **One field at a time:** on Mac, in **Act** mode, Skyberga can send a web form even when it filled one field at a time. It reads back what it wrote, before the question and after your yes. If something changed or can’t be read, nothing is sent: press the button yourself. If the site was opened again, it fills in the fields again first. If a pause or a lost connection came after a field was filled in, check the fields and press the button yourself.
+- **Order or receipt number:** it shows only when the screen makes clear which number it is. If it doesn’t show, check in the app.
+- **When the browser needs you:** some browser actions are left to you. Do the step yourself in the browser, then ask Skyberga to continue with the rest. There is nothing to approve in the panel.
 - **The right person:** before writing and sending a message, the window must show the name of the person or group you asked for. If it shows another name, or none, nothing is sent.
-- **3 seconds to cancel:** before sending or deleting for good, the bar counts down and shows **Cancel**. Several sends in a row share one countdown. After a pause, Skyberga checks the destination and counts again.
+- **One question before sending, deleting or paying:** the bar asks with the name of the thing, such as “Send to Ana?” or “Delete report.txt?”. The buttons say what they do: **Don't send** or **Send message**/**Send**, **Don't delete** or **Delete**, **Don't pay** or **Pay**. You can also write yes or no. By voice, no always counts. Yes counts only with the microphone button: press it after the question appears, say yes and let go. After “Skyberga” or in **Live**, a spoken yes confirms nothing: click the button or write “yes”. On Mac, the question about a message also shows its text; a long one is cut, with **See all**. If the text changes before it goes, Skyberga asks again. If it seems to hold a password or a code, you see **It has a password or a code. Check it in the window.** The question comes without the text for a form, when the app does not let it be read, and for a single click on a send button when Skyberga did not write the message just before. When it asks, nothing happens without a yes, and after 60 seconds with no answer the step is dropped. Anything else you say becomes your next request. Moving something to the Trash also asks. Renaming and moving between folders don’t. Pressing Return in a text field asks too, even for something you left written there. A search box and a writing app such as Notes don’t. In the Windows preview, this step is left to you. On a website, Skyberga may not recognize every button or link that pays, so follow a purchase to the end. In a purchase with several pages, the button that pays may be left to you.
+- **Editing is not sending:** editing a draft doesn’t count as a send, and a repeated send that won’t be attempted isn’t counted again.
 - **The right window:** if you open another app or conversation, nothing is sent or deleted there.
+- **Saving to the Desktop:** on Mac, in TextEdit’s Save dialog, Skyberga can choose the **Desktop**. Choosing the folder does not save the file yet.
+- **Notes and TextEdit:** on Mac, Skyberga types in these apps even when the title looks like a terminal, such as “SSH keys”.
+- **Renaming in Finder:** on Mac, Skyberga can rename a file. It selects the name, types the new one and confirms with **Return**. If the name field closes first, it stops, and what was left to type or erase doesn’t reach the selected file.
+- **Choosing a file in Finder:** on Mac, in **Act** and **Background**, Skyberga chooses a file seen as an icon, in a list or in columns, and checks that only that one is chosen.
+- **Working behind your window:** on Mac, in **Background**, when a request names an app that is already open, Skyberga presses its buttons without bringing it to the front. Menu items work that way when the app keeps them on. Typing, scrolling and using a browser still bring the app to the front, and some apps come forward by themselves.
+- **Opening a file from TextEdit:** on Mac, in **Act**, Skyberga chooses the file in the Open window, as an icon, in a list or in columns, and opens it.
 - **Sent or saved:** Skyberga says so only when the app shows it. If the result is uncertain, check the app before asking again. Sent does not mean the person received or read it. If a click or a key press was interrupted and may already have worked, Skyberga does not repeat it in that window until you ask again.
-- **Changed your mind?** Stop the Bot or write to it, and the steps left are dropped.
+- For a form with one field, Skyberga checks the heading, field label and button. For a new TextEdit document, it can confirm the file name and whether the file was saved directly to the Desktop. Other folder names stay private.
+- **Renaming and moving files:** ask with the file, its folder and the new name or destination, such as “rename report.txt on the Desktop to January”. Skyberga does it without opening Finder, only inside **Desktop**, **Documents** and **Downloads**. It creates the folder if it is missing and never replaces a file that is already there. Needs **Desktop** 0.188.0 or newer.
+- **Changed your mind?** Stop the Agent or write to it, and the steps left are dropped.
 - **What it needs:** **Open and use apps** turned on and an up-to-date server. In Live, in **Act**, you can ask by voice, except with Gemini Live Duplex and GPT-Live 1.2.
 
 ## Stop
@@ -139,17 +169,46 @@ In **Act** or **Background**, one request can go through several apps and sites,
 - The session closes by itself after **30 minutes** without use. While you use it, it stays open.
 - If a step fails, the session goes on: the panel says why, and you can ask for something else right away.
 
+## Click by number (Mac)
+
+Say “show numbers”, or choose **Show numbers** in the bar. Each button, field and link of the front window gets a number. Then say or type the number, as in “click 7”. Skyberga clicks it in **Act** mode and the numbers go away. The bar also has a box to write the number in. A button with no name gets no number.
+
+You see 30 at a time: say “next” or “previous”. If the window scrolls or changes, the numbers are made again. Before it sends, deletes or pays, Skyberga asks. On a website, Skyberga may not recognize every button or link that pays, so follow a purchase to the end.
+
+To leave, say “hide numbers” or press **Esc**. To turn it off: **Settings › Skyberga › Numbers to choose by**. Available from Desktop 0.188.0.
+
 ## Point and Ask
 
 Hold **Control+Shift** and click what you want, or drag over an area. Or choose **Point** in the bar, with no keys: the next click or drag picks, and **Esc** leaves.
 
+Keep the window you’re pointing at in front until you release. If the preview doesn’t appear, point again.
+
 - Holding the keys over something and letting go also picks it. The click never reaches the app below.
-- You check the crop and write the question. Nothing leaves the Mac before you send it.
+- You check the crop and write the question. Nothing leaves the Mac before you send it. Press Return once to send the question with the crop. On the Mac, in Safari and Chrome, the crop you pointed at with Skyberga stays when the page only changes its title, such as a counter of messages. Changing tabs still erases it.
 - The answer appears in a popup and can be **Copied**, **Pasted into the app** or opened in the **conversation**.
 - In **Background**, the answer is not pasted into the app: use **Copy** or switch to **Act**.
 - **If nothing is picked,** the bar says why: a macOS permission is off, a password field is in use, the click was on Mexerica, the app or page is protected, or the window could not be read. If a permission is missing, a button opens the right macOS screen.
 - In protected apps the shield appears instead of the highlight; it does not read or paste there.
 - **Listen while you point** (on): while you hold the shortcut, what you say becomes the text of the question, and you check it before sending. It works once you have allowed the microphone; pointing never asks for that permission. If you had already turned it off, it stays off.
+- **Just the crop:** to send it with no question, leave the question blank and click **Send with the crop**. Skyberga no longer waits for a question. If you write one, it goes with the crop, in a single message.
+- **After you send:** the panel shows **Sending the crop** during the transfer and **Thinking** while it waits for the answer.
+
+## Saved requests
+
+**Where it works:** Mac, in **Act** mode.
+
+Skyberga keeps a request under a name and does the same steps again, without AI.
+
+- **Save:** ask for something, then say or write “save this as good morning”, or choose **Save request**. You can also choose **New request** in **Settings → Skyberga → Saved requests**.
+- **Do it again:** say or write the name, or choose **Do it now** in Settings. The bar shows each step. Say “stop” to pause and choose **Continue** to go on.
+- **Sending:** a saved request can send a message or a form. It keeps who it goes to and asks before each send, every time. Nothing goes out without your yes. The question names the button about to be pressed and, when it can, the line or card it is in. Your yes is for that button only: if it changed, nothing is pressed. The buttons are **Don't send** and **Send message**; for a form, **Don't send** and **Send**. On Mac, the question about a message also shows its text; a long one is cut, with **See all**. If the text changes before it goes, Skyberga asks again. If it seems to hold a password or a code, you see **It has a password or a code. Check it in the window.** The question comes without the text for a form, when the app does not let it be read, and for a single click on a send button when Skyberga did not write the message just before.
+- **Approving:** before a button such as “Approve”, “Authorize”, “Accept” or “Decline”, it asks every time, with the name shown on the screen, such as “Approve (8)”. Answer **Yes** or **No**.
+- **Password in the middle:** nothing about the password is kept. The request stops and shows “Type the password on the page, then choose Continue”. Type it and click **Continue**. In Safari and Chrome, Skyberga then presses the sign-in button. In other browsers, sign in yourself before you choose **Continue**.
+- **Passwords and codes:** a request is refused when Skyberga sees one written in it, even in an ordinary message. It cannot know every way to write one, so read the steps before you save.
+- **What is not saved:** requests that pay or delete, that send without saying to whom, or that had a step you did by hand in a protected app. On a website, Skyberga may not recognize every button or link that pays, so follow a purchase to the end.
+- **Delete:** in **Saved requests**. It does not ask first; **Undo** brings back the last one for a few minutes, while the app stays open.
+
+The list stays on this Mac, locked with its Keychain, for your account only. Signing out keeps it locked. Erasing your account removes it.
 
 ## Skyberga Quick
 
@@ -157,6 +216,8 @@ In **Settings → Skyberga**:
 
 - **Draw on screen** (on): arrows, boxes, cards and ink over the window. Visual only: it never clicks, types or opens links.
 - **Instant commands** (on): clear drawings, pause, stop or cancel without calling a model. In **Act**, it also opens a site or an app, scrolls, switches tabs, zooms, goes back and forward, and opens the page search (you type the term). Other commands go to the AI model you chose. You can say the app's everyday name, such as "open Chrome". If no app has that name, some well-known sites, such as YouTube, open in your browser. If Skyberga is not sure which app you mean, it opens none and asks you to open it.
+- **Opening apps and sites:** use the name you see in Finder or a common short name, such as “Chrome”. Skyberga checks the destination before opening it, also in Live and in requests with several steps.
+- **When the browser is closed:** on Mac, Skyberga waits up to about 50 seconds for it to start and load the page, without opening the address twice.
 - **Voice on this Mac** (on): hold the microphone button in the panel, talk and let go. The Mac itself turns your speech into text, and the sound never leaves it. In English and Portuguese, short commands such as "stop" or "scroll down" happen right away; anything else is sent to the conversation as soon as you let go. If Skyberga may have missed part of it, the text stays in the box for you to check and send. The first time, macOS asks for the **Speech Recognition** permission. If the Mac does not understand your language on its own yet, the panel tells you what to do.
 - **Answer when I say “Skyberga”** (off): when you turn it on, the microphone stays open while the panel is open. Say “Skyberga” and then what you want, for example “open the calendar”; you have up to **6 seconds** after the name to start, and the panel tells you if it heard no request. A command happens right away, and anything else is sent to the conversation without waiting for you to check it. A request longer than **15 seconds** is not sent: the text stays in the box, with a notice, for you to check and send. While Skyberga is doing steps for you, just “stop” or “pause” pauses it, without the name, with the app in English or Portuguese and Live off. Anything else said without the name is thrown away on the Mac. **Any voice near the Mac counts, even one in a video.** The microphone closes when Live starts, the session ends, the screen locks or the Mac sleeps.
 
@@ -165,13 +226,14 @@ In **Settings → Skyberga**:
 These need a **Desktop** newer than 0.179.0. The phrases work in English and Portuguese, with the microphone button, after “Skyberga” or written in the panel.
 
 - **Pause, continue, end:** “stop” or “pause” pauses at once and keeps the work. “Continue” goes on. “End session” ends it. They work even with **Instant commands** off.
-- **Find something on the screen:** “where is Save?”, “show me Settings” or “circle Save” marks those words in the window in front with a box or a circle and an arrow, for about 6 seconds. It never clicks, and the Mac reads the window itself. It finds written words, not icons without a name. If it finds none, or more than four, the request goes to the conversation. It works in **Show me** and **Act**, with **Instant commands** and **Draw on screen** on.
+- **Find something on the screen:** “where is Save?”, “show me Settings” or “circle Save” marks those words in the window in front with a box or a circle and an arrow, for about 6 seconds. It never clicks, and the Mac reads the window itself. It finds written words, not icons without a name. If it finds none, or more than four, the request goes to the conversation. It works in **Show me** and **Act**, with **Instant commands** and **Draw on screen** on. The arrow and the mark don’t cover the words.
 - **Volume:** in **Act**, “turn up the volume”, “turn it down”, “mute” and “unmute” change the sound of the Mac. Some monitors and speakers have no volume the Mac can change.
 - In **Act**, ask it to “keep scrolling until I say stop”. Say or write “faster”, “slower” or “stop”.
 - Also in **Act**, “click this” clicks what is under the mouse. You can also ask it to close the browser tab in front. On Safari pages, “click this” sometimes does not work. In that case, Skyberga tells you and clicks nothing.
 - The Mac's sound goes down while you talk to Skyberga through this Mac's microphone, then comes back. To turn this off, open **Settings → Skyberga**.
 - In **Settings → Skyberga**, list the names of people, places and projects you often say, so voice on this Mac takes them into account. Up to 50.
-- **Again:** “again” repeats the scroll, tab, zoom, back or volume command you gave just before. If that command failed or cannot be repeated, the panel says so and nothing goes to the Bot.
+- **Undo:** on Mac, in **Act**, “undo” puts back the text Skyberga just replaced in a field, for up to 10 minutes. Ask again to go back one more change. It only works while the field still has exactly what Skyberga wrote. It does not undo clicks, sends or saved files, and after Skyberga presses a button in that window there is nothing to put back. If a page moves the cursor by itself at that very moment, the text may land in another field, or what is selected there may be erased: the bar says it could not confirm, so check the screen. Password fields are never read.
+- **Again:** “again” repeats the scroll, tab, zoom, back or volume command you gave just before. If that command failed or cannot be repeated, the panel says so and nothing goes to the Agent.
 - **Everyday phrases:** “scroll down a bit”, “go back” or “can you open Notes?” work too.
 - **Changed your mind?** Slide off the microphone button before letting go: what you said is thrown away.
 - **After “Skyberga”:** a short, complete command, such as “scroll down”, waits less before it runs. Opening an app or a site waits a little longer, because the name may still be going on.
@@ -189,5 +251,18 @@ You can record other shortcuts in **Settings → Computers → Skyberga**. Use a
 ## Privacy
 
 - The panel and overlay stay out of the capture: what Skyberga sees is only the window it needs to show or annotate.
-- Nothing you typed is sent. In Settings, you choose whether filtered screen labels — button and field names, with personal data and secrets covered before leaving the Mac — can be sent to help decide between similar targets.
+- During an active Skyberga session, the AI in its own conversation can read a short excerpt from a document or text field in the front window, for example to copy an address. Password fields, verification codes, the Vault and protected apps stay out.
+- In Settings, you choose whether filtered screen labels — button and field names, with personal data and secrets covered before leaving the Mac — can be sent to help decide between similar targets.
 - In Live, the screen goes to the voice provider you chose, and only while Live is on.
+
+## Corner browser on Mac
+
+In **Act** mode, say or type `Corner browser: open` and the site’s HTTPS address. The window has separate sign-ins and does not use Chrome.
+
+Use **Take control** to sign in, then **Give back control**. Some sites ask you to sign in again every time the browser closes. Sites that open a separate sign-in window may not work here. `Corner browser: clear data` closes the window and erases its saved sign-ins without touching Chrome.
+
+`Corner browser: read` shows a short quote from the page. Open the page to see the rest.
+
+Turn off **Corner browser** in Skyberga settings to close the window and stop new requests from opening it.
+
+Take control to send, delete, or pay. When Skyberga recognizes one of these steps, it leaves it to you. The site may see what you type before you submit it. On a website, Skyberga may not recognize every button or link that pays, so follow a purchase to the end.

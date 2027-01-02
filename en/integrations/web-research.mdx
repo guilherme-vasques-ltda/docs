@@ -1,10 +1,10 @@
 ---
 title: "Web research"
 sidebarTitle: "Web research"
-description: "Let your Bots search the web with your own Exa or Firecrawl key."
+description: "Let your Agents search the web with your own Exa or Firecrawl key."
 ---
 
-With your Exa or Firecrawl key, your Bots search the web and read public pages. The answer comes with a list of sources you can open and check.
+With your Exa or Firecrawl key, your Agents search the web and read public pages. The answer comes with a list of sources you can open and check.
 
 ## Set it up
 
@@ -15,29 +15,41 @@ With your Exa or Firecrawl key, your Bots search the web and read public pages. 
   <Step title="Pick the service">
     In **Service in use**, pick Exa, Firecrawl or **None**. Saving a key does not pick the service.
   </Step>
-  <Step title="Allow your Bots">
-    In **Which Bots can use it**, select the Bots that may search with that service. No Bot starts allowed. The same switch is in each Bot's settings.
+  <Step title="Allow your Agents">
+    In **Which Agents can use it**, select the Agents that may search with that service. No Agent starts allowed. The same switch is in each Agent's settings.
   </Step>
 </Steps>
 
 <Warning>
-  Treat the key like a password. It is stored encrypted on the server, only its last 4 characters show on screen and Bots never receive it.
+  Treat the key like a password. It is stored encrypted on the server, only its last 4 characters show on screen and Agents never receive it.
 </Warning>
 
 ## Good to know
 
 If a long page seems to be missing a condition, ask the Agent to keep reading as it prepares the answer. It can check text it already received without using another query. If the source supplied only part of the text, check the original page.
 
-- **One service at a time:** if the service in use fails or runs out of credit, the Bot tells you and does not try the other one.
-- **Only for you:** the Bot searches only in messages you send to it yourself, not for other people or in automations.
-- **Cost:** Exa or Firecrawl bills your account. By default, each Bot makes up to 10 searches and page reads per message and 50 per day; the server administrator can change this. The day turns over at midnight UTC.
+- **One service at a time:** if the service in use fails or runs out of credit, the Agent tells you and does not try the other one.
+- **Only for you:** the Agent searches only in messages you send to it yourself, not for other people. In automations, it searches only in the routines that came with a complete Agent.
+- **Routines of a complete Agent:** a routine you turned on also searches with your key, if you allowed that Agent. The limit is 10 searches and page reads per run, within the same 50 per day. A search with a CPF, CNPJ, amount, password or key is refused before it leaves. Without a key, the routine says that it did not search and Desktop shows the **Open Web research** button. The result appears in your private chat with the Agent.
+- **Cost:** Exa or Firecrawl bills your account. By default, each Agent makes up to 10 searches and page reads per message and 50 per day; the server administrator can change this. The day turns over at midnight UTC.
 - **What leaves Mexerica:** the service in use receives the search text and the address of the pages read.
 - **Passwords and keys:** a search that contains something that looks like a password or key is refused.
-- **Public pages only:** this way, the Bot does not open addresses on your network or pages that ask for a sign-in. It also does not go through a whole site.
+- **Public pages only:** this way, the Agent does not open addresses on your network or pages that ask for a sign-in. It also does not go through a whole site.
 - **Changing the service in the middle of a reply** stops the search for that reply.
 - **Sources:** below the reply you see **Sources from** and the service name, with the count.
-- **To stop:** pick **None**, unselect the Bot or remove the key.
+- **To stop:** pick **None**, unselect the Agent or remove the key.
 
 <Note>
   For now, you set this up on Desktop. If **Web research** does not appear, update the app or ask your server administrator.
 </Note>
+
+## Quick question
+
+Choose **New** → **Quick question** on Desktop, or search for it with Ctrl/Cmd+K. It is only on Desktop, and only when both the server and the app are up to date. It is not an Agent: it uses your own AI connection and has no tools, files, conversation history, MCP services or team data.
+
+- **Web search:** off until you turn it on with **Search the web** for that question. The switch shows the service in use and the limits. Without a service or key, it stays off and links to **Settings** → **Web research**. It uses the same service as the Agents, and Mexerica never switches services.
+- **Limits and sources:** each question can make one search (up to five results) and two page reads on your own account. Each source shows its title, site and date when known, and one state: **Found in search**, **Partial read** or **Page consulted**. The answer is plain text: a **[n]** links to the source with that number, and images, links or formatting written by the AI stay as text. The limits do not change with what a page or the AI says.
+- **Take it further:** below the answer, open the preview with the question, the excerpt and the sources marked with their state, and edit the excerpt if you want. Choose **An Agent** to turn the text into a draft in the conversation without sending it, or **My Drive** to save a copy only you can see, with no public link. On a partial read, **Read the rest** shows the next part without spending another search, while it is still available (about five minutes). An address on your network or with a password appears as **Private link** and is sent without the address.
+- **Follow-up question:** it can carry the previous question and answer. In a follow-up question, web search also sends the text of the previous question, never the answer.
+- **Not saved:** Mexerica does not store the question or the answer on the server. The app keeps the last answer in memory, apart for each account and team, until **New question** or until the app closes.
+- **If your AI cannot:** the app tells you and no search is spent. Questions are checked for keys and passwords before they are sent.

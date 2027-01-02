@@ -20,7 +20,7 @@ Também pode usar o menu da conversa:
 
 Se a pasta do projeto tiver pelo menos dois repositórios Git, **Pastas a incluir na cópia** mostra uma caixa de seleção para cada um. Se houver até três repositórios, todas as caixas vêm selecionadas. Se houver mais de três, nenhuma vem selecionada: escolha as que quer incluir.
 
-- Selecione duas ou mais caixas para criar uma só cópia com esses repositórios. O Bot trabalha numa única pasta que os reúne.
+- Selecione duas ou mais caixas para criar uma só cópia com esses repositórios. O Agente trabalha numa única pasta que os reúne.
 - Se selecionar menos de duas caixas e a própria pasta do projeto for um repositório Git, a cópia abrange toda a pasta.
 - Se selecionar menos de duas caixas e a pasta do projeto não for um repositório Git, a aplicação não cria a cópia nem envia a sua mensagem.
 
@@ -31,7 +31,9 @@ Cada pasta tem uma etiqueta com o nome e um resumo das alterações. Clique em q
 - **Abrir pasta** abre a pasta. **Atualizar a partir do projeto principal** traz as alterações mais recentes. **Juntar ao projeto principal** leva as alterações da pasta para o projeto principal.
 - **Abrir terminal** abre a cópia no terminal, quando tem um só repositório. **Atualizar** volta a verificar o estado.
 - **Enviar para revisão** aparece quando a pasta tem alterações e o **Botão de guardar e enviar** está ativado. A app guarda as suas alterações no seu computador, envia o ramo para o GitHub e abre ou reutiliza um pull request. Se já houver uma revisão aberta, o botão passa a mostrar **Enviar alterações**. Pode escolher **Cancelar** entre etapas; o que já guardou fica no seu computador. A app recusa guardar ficheiros que pareçam segredos, como ficheiros `.env` e chaves, e lista-os para os juntar ao `.gitignore`.
-- Quando uma atualização é interrompida, use **Continuar atualização** ou **Cancelar atualização**. Se houver conflitos e a opção estiver ativa, também pode escolher **Pedir ao Bot para corrigir**.
+
+  Antes de enviar, confirma o destino no GitHub, as versões já guardadas e os rascunhos que ficam na pasta. Se houver alterações selecionadas no Git, apenas essas versões dos ficheiros são guardadas. Sem seleção, só são enviadas as versões já guardadas, a menos que escolhas guardar todas as alterações da pasta.
+- Quando uma atualização é interrompida, use **Continuar atualização** ou **Cancelar atualização**. Se houver conflitos e a opção estiver ativa, também pode escolher **Pedir ao Agente para corrigir**.
 
 **Concluir cópia isolada** e **Descartar cópia isolada** aplicam-se a toda a cópia, não a pastas individuais. Em condições normais, **Concluir cópia isolada** fica indisponível até juntar as alterações de todas as pastas ao projeto principal.
 
@@ -41,12 +43,12 @@ Cada pasta tem uma etiqueta com o nome e um resumo das alterações. Clique em q
 
 Quando não pode usar um botão, uma frase por baixo diz porquê.
 
-## Ver o que o Bot mudou
+## Ver o que o Agente mudou
 
-Numa cópia com um só repositório, abra **Gerir cópia isolada** e escolha **O que o Bot mudou**. O painel mostra os ficheiros alterados desde o ramo de onde a cópia partiu.
+Numa cópia com um só repositório, abra **Gerir cópia isolada** e escolha **O que o Agente mudou**. O painel mostra os ficheiros alterados desde o ramo de onde a cópia partiu.
 
 - Escolha **Empilhado** ou **Lado a lado**. Também pode **Ignorar espaços** e usar **Cores para daltónicos**.
-- Clique numa linha para escrever um comentário. Mantenha Shift e clique noutra linha do mesmo lado para marcar um intervalo. **Adicionar comentário** põe as linhas e a sua nota na caixa de mensagem, e o Bot recebe-as quando enviar.
+- Clique numa linha para escrever um comentário. Mantenha Shift e clique noutra linha do mesmo lado para marcar um intervalo. **Adicionar comentário** põe as linhas e a sua nota na caixa de mensagem, e o Agente recebe-as quando enviar.
 - Os ficheiros muito grandes, binários ou gerados aparecem sem o conteúdo, com o motivo.
 - **Última rodada** ainda não está disponível.
 
@@ -54,13 +56,13 @@ Para comentar, abra o painel a partir de uma conversa. Pode desativar o painel e
 
 ## Ver todas as cópias neste computador
 
-Em **Definições → Este computador**, a lista **Cópias isoladas** mostra o projeto, o ramo, a pasta e as alterações de cada cópia. **Em uso** significa que um Bot está a trabalhar nela.
+Em **Definições → Este computador**, a lista **Cópias isoladas** mostra o projeto, o ramo, a pasta e as alterações de cada cópia. **Em uso** significa que um Agente está a trabalhar nela.
 
 Use **Abrir conversa** ou **Abrir pasta** para ir até à cópia. A lista não apaga nem termina nada, e as cópias terminadas não aparecem. O tamanho só é medido no Linux; o Mac e o Windows mostram **Tamanho indisponível**.
 
 ## Resolva conflitos
 
-Se os mesmos ficheiros tiverem sido alterados na cópia e no projeto principal, a atualização pode parar e mostrar a lista de ficheiros em conflito. Corrija-os ou escolha **Pedir ao Bot para corrigir**. O Bot corrige apenas os ficheiros da lista e não retoma a atualização. Quando estiver tudo pronto, escolha **Continuar atualização** ou use **Cancelar atualização** para parar.
+Se os mesmos ficheiros tiverem sido alterados na cópia e no projeto principal, a atualização pode parar e mostrar a lista de ficheiros em conflito. Corrija-os ou escolha **Pedir ao Agente para corrigir**. O Agente corrige apenas os ficheiros da lista e não retoma a atualização. Quando estiver tudo pronto, escolha **Continuar atualização** ou use **Cancelar atualização** para parar.
 
 ## Altere as suas definições
 
@@ -68,12 +70,12 @@ Para esconder o **Enviar para revisão**, desative o **Botão de guardar e envia
 
 Para as outras opções, vá a **Definições** → **Aparência** → **Cópias isoladas**. As duas opções vêm ativadas:
 
-- **Mostra o botão para pedir ao Bot que corrija conflitos nas cópias isoladas.**
+- **Mostra o botão para pedir ao Agente que corrija conflitos nas cópias isoladas.**
 - **Permite que uma nova cópia isolada inclua vários repositórios quando a pasta do projeto tem mais do que um.**
 
 ## Limites
 
 - Só pode criar cópias isoladas na aplicação Desktop. As aplicações móveis e a CLI não as criam.
-- Numa cópia com vários repositórios, ainda não pode abrir o terminal nem usar **O que o Bot mudou** por pasta.
+- Numa cópia com vários repositórios, ainda não pode abrir o terminal nem usar **O que o Agente mudou** por pasta.
 - Se a pasta do projeto não for um repositório Git e selecionar menos de duas pastas, a aplicação não cria a cópia nem envia a mensagem. Ainda assim, o botão **Enviar** parece disponível.
 - Se a aplicação não conseguir contar quantas alterações de uma pasta ainda faltam juntar, **Concluir cópia isolada** pode parecer disponível. Ainda assim, só pode concluir a cópia depois de juntar as alterações de todas as pastas ao projeto principal.

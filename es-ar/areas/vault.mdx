@@ -1,10 +1,10 @@
 ---
 title: "Bóveda"
 sidebarTitle: "Bóveda"
-description: "Guardá secretos cifrados en tus propios dispositivos, compartí ítems con tus Bots y recuperá o quitá un dispositivo de la Bóveda."
+description: "Guardá secretos cifrados en tus propios dispositivos, compartí ítems con tus Agentes y recuperá o quitá un dispositivo de la Bóveda."
 ---
 
-La **Bóveda** (Vault) guarda tus secretos — tokens, claves de API, contraseñas — cifrados en tus propios dispositivos. El servidor guarda únicamente datos cifrados y nunca puede abrir un ítem. Los Bots usan un ítem por nombre y el valor aparece enmascarado como `[vault:NAME]` cuando la IA lo usa.
+La **Bóveda** (Vault) guarda tus secretos — tokens, claves de API, contraseñas — cifrados en tus propios dispositivos. El servidor guarda únicamente datos cifrados y nunca puede abrir un ítem. Los Agentes usan un ítem por nombre y el valor aparece enmascarado como `[vault:NAME]` cuando la IA lo usa.
 
 La Bóveda está en **Configuración → Privacidad y seguridad → Bóveda**. También funciona en iPhone y Android, y cada dispositivo entra en la Bóveda por separado.
 
@@ -27,7 +27,11 @@ En **Configuración → Privacidad y seguridad → Bóveda** podés crear una **
 
 ## Ítems
 
-En **Elementos**, ponele nombre y valor al secreto y elegí con quién compartirlo.
+Todo está en una sola lista, agrupada por tipo: **Contraseñas**, **Claves de acceso**, **Documentos**, **Datos personales** y **Notas**. Hacé clic en **Agregar**, elegí qué querés guardar y completá el formulario. En **Claves de acceso**, elegí **Para tus Agentes** para una clave que usan tus Agentes o **Para programas y la terminal** para una guardada por nombre, que leen la CLI y los motores.
+
+Los dispositivos y la contraseña de la Bóveda están en **Dispositivos y seguridad**, al final de la página.
+
+Para un elemento guardado por nombre:
 
 - El valor se cifra en esta computadora antes de salir.
 - Cada valor puede tener hasta 64 KiB.
@@ -38,13 +42,14 @@ En **Elementos**, ponele nombre y valor al secreto y elegí con quién compartir
 - En la lista, usá **Mostrar** y **Ocultar** para revisar un valor.
 - En una Mac, la Mac te pide que confirmes que sos vos (Touch ID, Apple Watch o la contraseña de la Mac) antes de mostrar o copiar un valor, o de compartir un ítem con un dispositivo más. Una confirmación dura 5 minutos y se termina cuando se bloquea la pantalla o cerrás la app. Si cancelás, no se muestra nada. Quitar acceso nunca pregunta. En otras computadoras, la Bóveda sigue igual que antes.
 - **Eliminar** borra el ítem de todos los dispositivos y no se puede deshacer.
-- Un secreto pegado directo en el chat lo ve la IA. Para que los Bots usen un secreto sin verlo, guardalo en la Bóveda y pediles que lo usen por nombre.
+- Un secreto pegado directo en el chat lo ve la IA. Para que los Agentes usen un secreto sin verlo, guardalo en la Bóveda y pediles que lo usen por nombre.
 
-## Usarla con Bots y motores
+## Usarla con Agentes y motores
 
-- Los Bots necesitan acceso al ítem en la computadora donde corren.
+- Los Agentes necesitan acceso al ítem en la computadora donde corren.
 - El motor Claude Code puede iniciar sesión con un código de acceso de la Bóveda: el motor lee el ítem cada vez que arranca. Primero, usá **Agregar al Vault…** para sumar la computadora a la Bóveda y compartirle el ítem. Después, al iniciar sesión en el motor, elegí **Use an access code from the Vault**.
 - La IA consulta el valor por nombre; la salida de la herramienta muestra `[vault:NAME]` en vez del secreto.
+- Cuando un Agente abre un ítem en una computadora, el archivo con el valor se borra al terminar ese pedido, o antes si otra persona escribe en la conversación. Si la computadora se queda sin conexión, ella misma borra el archivo después de 10 minutos. Una copia que el Agente haya hecho mientras tanto no se borra. Una clave compartida en un proyecto sigue abierta si quien escribió también ve el proyecto.
 
 ## Desde la CLI
 

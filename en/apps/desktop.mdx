@@ -4,25 +4,41 @@ sidebarTitle: "Desktop"
 description: "Use Mexerica Desktop on Mac, Windows, or Linux: Berga, workspace tabs, Drive, Incognito, GitHub PRs, and settings."
 ---
 
-**Mexerica Desktop** brings **Berga**, your specialist Bots, and everyday engineering and operations tools into a single window on **macOS (Apple Silicon and Intel)**, **Windows**, and **Linux**.
+**Mexerica Desktop** brings **Berga**, your specialist Agents, and everyday engineering and operations tools into a single window on **macOS (Apple Silicon and Intel)**, **Windows**, and **Linux**.
 
 You can open PDF attachments beside the chat. In a project board, choose **Download HTML** to save a copy of the visible tasks. Team administrators can turn off memory or instructions without deleting saved content.
 
 ## Install, sync and update
 
-Download the installer at [mexerica.app/download](https://mexerica.app/download). To connect another computer or your phone, install the app and **sign in with the same account** — your teams, Berga, Bots, and history sync automatically. If you prefer, build from source in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+If Desktop connects to Mexerica through your system’s HTTP or HTTPS proxy, Agent tools use the same proxy in new sessions. A proxy you set in your shell takes priority. For these tools, use HTTP or HTTPS instead of SOCKS.
 
-Under **Settings → Updates** you choose **Install updates automatically**, look for a new version and restart the app to install it. On Linux, after you restart to install an AppImage update, wait up to 10 seconds before you open Mexerica again.
+Download the installer at [mexerica.app/download](https://mexerica.app/download). To connect another computer or your phone, install the app and **sign in with the same account** — your teams, Berga, Agents, and history sync automatically. If you prefer, build from source in [mexerica-power](https://github.com/guilherme-vasques-ltda/mexerica-power).
+
+Click your profile photo at the bottom of the sidebar and choose **Help** → **Check for updates**. The window checks on open and shows the installed version and download progress. When an update is ready, a dot appears next to the menu item. To restart and install it, choose **Restart now** and confirm. If you use your own server, the window only offers a link to download the installer. On Linux, after you restart to install an AppImage update, wait up to 10 seconds before you open Mexerica again.
+
+The sidebar shows when an update is available, downloading or ready, and a notice offers **Restart now** or **Later**. **Later** hides the notice for that version. With **Install updates automatically** on, which is the default, the app restarts by itself after 10 minutes without keyboard or mouse input, and only if nothing is running: no Agent replying, open terminal, file transfer, recording, call or unsent text. If it can't confirm that, it doesn't restart. Linux packages in the `.deb` format always need a manual restart.
 
 To see your version, open **Settings → Help → About Mexerica**, or the **?** button at the bottom of the sidebar. **Copy version** copies only the version number. The same screen has **Check for updates**, the downloads, the documentation and the links to Terms, privacy and licenses.
+
+After an update, a window shows once what changed in each version since the last one you used. It waits until nothing is in progress. Open it again in **Settings → Help → What's new**. **See the full notes** opens [What's new](/en/changelog).
 
 ### Terms and privacy
 
 When you sign in, you read the Terms of Service and the Privacy Policy and check one box for each. When there is a new required version, the screen appears again over what you are doing. Nothing you were writing is lost. In your account, you can see the status, version and date of each acceptance. Older self-hosted servers do not show this screen.
 
+## Agents do not open on Windows
+
+If Mexerica opens but Agents do not reply on this computer, a Microsoft component may be missing: **Visual C++**. Windows does not come with it.
+
+1. Download the [official Microsoft installer](https://aka.ms/vs/17/release/vc_redist.x64.exe) for 64-bit Windows.
+2. Open the file and follow the steps.
+3. Close Mexerica completely and open it again.
+
+If you need another version, see the [Microsoft page](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist).
+
 ## Connect your own server
 
-To keep your Bots working around the clock, connect a Linux server of yours. In Desktop, open **Settings → Computers & AI → Add computer → Your own computer** and choose one way:
+To keep your Agents working around the clock, connect a Linux server of yours. In Desktop, open **Settings → Computers & AI → Add computer → Your own computer** and choose one way:
 
 - **SSH:** type `user@server` and click **Connect**. Desktop uses the SSH keys already on your computer and never sends them to Mexerica. If you have never connected to that server, first run `ssh user@server` once in a terminal and accept its key.
 - **Command:** copy the command shown and run it on the server. It works once and expires in one hour. Do not share it.
@@ -35,7 +51,7 @@ The server needs Linux (x64 or ARM64) and internet access. It stays only in your
 
 ## What lives in the rail
 
-- **Berga, Bots and Jobs:** chat with Berga (CEO pinned on top), specialist Bots, group channels, jobs, and **Incognito** (end-to-end encrypted side chat).
+- **Berga, Agents and Jobs:** chat with Berga (CEO pinned on top), specialist Agents, group channels, jobs, and **Incognito** (end-to-end encrypted side chat).
 - **Inbox:** only items waiting on your decision — questions, approvals, Vault secret cards, mentions, and computer-access requests.
 - **Drive, Documents and Wiki:** team Markdown library with revision snapshots and **Ask about selection** (see [Drive & Files](/en/areas/drive)).
 - **Projects and Shared tasks:** GitHub repos grouped per system plus 1:1 teammate tasks.
@@ -49,15 +65,17 @@ Beside any conversation, open integrated workspace tabs:
 
 - **Projects** — active project overview and jobs.
 - **Browser** — built-in web tabs with **pin annotations** directly on the page and extension support (see [Built-in browser](#built-in-browser)).
-- **Files** — Bot/storage files with Trash (up to 100 permanent deletions per request).
+- **Files** — Agent/storage files with Trash (up to 100 permanent deletions per request).
 - **Local terminal** — PTY running on your own computer.
 - **AI terminal** — terminal on the computer where the active conversation runs.
 - **Maps** (`/mapa` / `/map`) — flow and architecture diagrams (including isometric 3D mode).
 - **Screens** (`/tela` / `/screen`) — clickable screen sets and prototypes.
 - **Monitoring** — uptime and health checks from connected providers (Better Stack, Grafana, etc.).
-- **Desktop** — watch or click **Take over** on a connected computer or Box screen while a Bot works on it. If the alert says Screen Recording or Accessibility is missing, allow the named app in System Settings → Privacy & Security on the remote Mac. If someone stopped sharing, wait two minutes before trying again.
+- **Desktop** — watch or click **Take over** on a connected computer or Box screen while an Agent works on it. If the alert says Screen Recording or Accessibility is missing, allow the named app in System Settings → Privacy & Security on the remote Mac. If someone stopped sharing, wait two minutes before trying again.
 
-**New tab** also shows your favorites and up to six recent destinations. Type a web address to open it in the browser. Terminals and monitoring are under **Advanced**. The tab count opens the list of pages, where you can duplicate the current tab, close the others or reopen the last one you closed.
+**New tab** also shows your favorites and up to six recent destinations. Type a web address to open it in the browser. Terminals and monitoring are under **Advanced**. The tab count opens the list of pages, where you can duplicate the current tab, close the others or reopen the last one you closed. If you cancel a tab drag with **Esc** or leave the window midway, the tabs keep their order.
+
+To see two conversations side by side, drag one from the sidebar to an edge of the conversation area. If you drag a conversation that is already open to the middle of another pane, the app says which two will swap places before you let go.
 
 ## Built-in browser
 
@@ -65,16 +83,16 @@ Click the profile name on the toolbar to open **Browser profiles**. Each account
 
 In **Browser tabs**, save or reopen a group of tabs, import bookmarks from an HTML file or import Chrome history from a JSON file. In **Browser data**, use **Clear cache** to refresh site resources. **Forget site** can sign you out of related subdomains too. For HTTPS sites, you can allow the next permission request within one minute.
 
-Your Bot has a separate profile. In the chat preview on this computer, choose **Open tab** to follow along. To sign in privately, choose **Take over** first. The preview disappears and the Bot pauses. Switching tabs keeps it paused. Choose **Hand back to the Bot** to continue or **Close tab** to finish. Turn off **Live preview** to hide the picture.
+Your Agent has a separate profile. In the chat preview on this computer, choose **Open tab** to follow along. To sign in privately, choose **Take over** first. The preview disappears and the Agent pauses. Switching tabs keeps it paused. Choose **Hand back to the Agent** to continue or **Close tab** to finish. Turn off **Live preview** to hide the picture.
 
-- **Sound:** tabs that Bots open start muted. Your own start with sound. Use the speaker button, or **Mute tab** and **Unmute tab** in the tab menu. The choice applies only to that tab, until you close it.
-- **Bot tabs close by themselves** after **15 minutes** without use. The tab you are looking at, a tab waiting for you (such as a sign-in) and your own tabs are never closed.
-- **Ads:** Bot tabs skip a short list of ad and tracker sites. The sites you visit do not change.
-- **No interruptions:** if a Bot wants to show you a page while you are elsewhere in the app, it waits in that Bot's conversation.
+- **Sound:** tabs that Agents open start muted. Your own start with sound. Use the speaker button, or **Mute tab** and **Unmute tab** in the tab menu. The choice applies only to that tab, until you close it.
+- **Agent tabs close by themselves** after **15 minutes** without use. The tab you are looking at, a tab waiting for you (such as a sign-in) and your own tabs are never closed.
+- **Ads:** Agent tabs skip a short list of ad and tracker sites. The sites you visit do not change.
+- **No interruptions:** if an Agent wants to show you a page while you are elsewhere in the app, it waits in that Agent's conversation.
 
 ## Mobile simulator
 
-See the iPhone or Android simulator beside the conversation while a Bot works on your app. In a conversation of a project that is on this computer, open the project menu and choose **Mobile simulator**.
+See the iPhone or Android simulator beside the conversation while an Agent works on your app. In a conversation of a project that is on this computer, open the project menu and choose **Mobile simulator**.
 
 - **iPhone:** needs a Mac with Xcode. To touch the iPhone screen, click **Open in Simulator**.
 - **Android:** needs Android Studio.
@@ -89,7 +107,7 @@ Ask an AI to describe or read a picture and use the answer in your message.
 3. Choose the provider and the model, and say what you want to know.
 4. Click **Send for analysis**, check the text and click **Add to draft**.
 
-- It needs a provider with an image model connected in **Settings → AI for Bots**. The picture goes to that provider, which may charge you.
+- It needs a provider with an image model connected in **Settings → AI for Agents**. The picture goes to that provider, which may charge you.
 - **Reduce large images** fits the picture into 1568 px and 5 MB. Turn it off to send a long screenshot at its original size, up to 5 MB.
 
 ## Catalog
@@ -98,11 +116,11 @@ Ask an AI to describe or read a picture and use the answer in your message.
 
 The tabs are in a side panel you can collapse, with the categories below **Connectors**. The menu beside the search sorts the list and shows all services, only **Mexerica Native** or only **Mexerica Plugins**. Up to six connected apps come first.
 
-## Open and download a Bot's page
+## Open and download an Agent's page
 
 On a private page, open the comment review. Mark up to five spots and write a request for each. Check the images, edit or remove requests, then add them together to the original chat. The draft waits for you to send it.
 
-When your Bot shows an HTML page in the conversation, the page is also kept in the Bot's **Files**, inside **Artifacts**. Each new version is a file of its own. Nothing is published.
+When your Agent shows an HTML page in the conversation, the page is also kept in the Agent's **Files**, inside **Artifacts**. Each new version is a file of its own. Nothing is published.
 
 On the page's card:
 
@@ -110,19 +128,19 @@ On the page's card:
 - **Download** saves the page as a single HTML file.
 - If it says **Not saved in Drive**, use **Try again**.
 
-Pages use the storage space of the Bot's owner. Pages asked for by someone else are not kept.
+Pages use the storage space of the Agent's owner. Pages asked for by someone else are not kept.
 
-## Publish a Bot's page on the web
+## Publish an Agent's page on the web
 
 If your server publishes pages, the card also has **Publish**. Nothing goes online before you confirm.
 
 - The page gets its own address at `mexerica.page` and starts as **Only you**. In **Share**, choose **Anyone with the link** to let people open it without signing in.
 - If your server has review enabled, a page stays private until the requested version is approved. Changes to a public page wait for approval while the last approved version stays live. On Desktop 0.183.0, check the review status in **My pages**: **In review**, **Approved for publication**, **Rejected for publication**. If a reason for rejection is available, it appears in the app. New profile photos also need approval, and the server rejects names and usernames with clearly offensive language. The same statuses appear in your profile when a new photo is reviewed.
-- A new version from the Bot does not change the page online. Use **Update page** when you want to. The address stays the same.
+- A new version from the Agent does not change the page online. Use **Update page** when you want to. The address stays the same.
 - Each account can publish 10 new pages a month. Updating does not count, and deleting does not give one back.
-- In **Settings → You → My pages**, open, share, rename or delete your pages. The button with the Bot's name opens its chat with the newest version attached. If that Bot was archived, use **Choose a Bot**.
+- In **Settings → You → My pages**, open, share, rename or delete your pages. The button with the Agent's name opens its chat with the newest version attached. If that Agent was archived, use **Choose an Agent**.
 - Published pages expire after 30 days. They last six months if the team where you published them has active Cloud. The notice is in **My pages**, where you can renew. An expired page goes offline but can be renewed at the same address.
-- Deleting a page permanently removes the publication and its history. It also deletes the files still linked to the page in the Bot’s Drive: the original HTML and its versions.
+- Deleting a page permanently removes the publication and its history. It also deletes the files still linked to the page in the Agent’s Drive: the original HTML and its versions.
 
 ## Favorite an artifact
 
@@ -134,7 +152,7 @@ Use the star on an artifact's tab, or **Add to Favorites** in the tab menu, to k
 - A favorite saved in an earlier version of the app may not know which conversation it came from. Open the conversation, show the artifact, and click the favorite again, or use **Remove from Favorites**.
 ## Maps in chat
 
-When a Bot answers with places (addresses, stores, stops on a route), the message can include a **map** with numbered pins, the list of places, and an **Open in map** button that opens OpenStreetMap in your browser.
+When an Agent answers with places (addresses, stores, stops on a route), the message can include a **map** with numbered pins, the list of places, and an **Open in map** button that opens OpenStreetMap in your browser.
 
 - The map is drawn by the Mexerica server with OpenStreetMap images as soon as the message appears. Your device only opens OpenStreetMap when you click **Open in map**.
 - An administrator can turn maps off for the team under **Settings → General → Maps in chat**. When off, or when the map cannot be drawn, the message shows only the list.
@@ -157,19 +175,34 @@ Sharing your screen or recording? Turn on **Broadcast mode**: it hides emails, I
 - Turn it on under **Settings → Privacy and security → Privacy**, in the **View** menu, from the command palette (**Cmd/Ctrl+K**), or with **Cmd+Shift+B** (macOS) / **Ctrl+Shift+B** (Windows and Linux). While it is on, a **Broadcast mode on** badge shows in the corner of the window.
 - It starts off and is saved on this computer.
 
+Want to hide names too? Under **Custom terms to hide**, write one name or term per line and choose **Save changes**. Turn the mode on and check your screen. The list stays on this computer and is erased when you sign out. Copied text still includes the names.
+
 <Warning>
   Broadcast mode is **visual only**. It does not change the text you copy, type, or send, and it does not replace server-side protection. It also does not cover the terminal, pages open in the built-in browser, or very large blocks. Close anything sensitive before sharing.
 </Warning>
 
-## Undo a Bot reply
+### Images and previews
 
-When a Bot running on this computer changes files while it replies, a line under that reply says **Changes · N files**, with how many files were created, changed and deleted, and an **Undo** button (locked while a Bot is still working).
+**Where it works:** Mexerica Desktop versions after 0.186.1.
+
+While the mode is on, images and previews start covered: pictures and attachments in chats, link, page and file previews, deliverables, the full-size viewer, videos, PDFs and page review captures.
+
+- **Show one item:** choose **Show image**, **Show video**, **Show document** or **Show preview**. Everyone watching your screen will see it. The same place covers it again.
+- **Everything is covered again** when you change account, team or conversation, reload, or turn the mode off and on. Another window does not inherit what you showed.
+- A covered video does not load or play.
+- **Not covered:** the terminal, pages open in the built-in browser, the file name on an attachment without a thumbnail, and everything outside Mexerica.
+
+Copying, downloading and sending work as before. The original file does not change.
+
+## Undo an Agent reply
+
+When an Agent running on this computer changes files while it replies, a line under that reply says **Changes · N files**, with how many files were created, changed and deleted, and an **Undo** button (locked while an Agent is still working).
 
 - **Undo** opens a page in place of the conversation. The conversation stays the same; only the files go back to what they were before that reply. This includes everything that changed in the folder during the reply, even what you saved yourself in that time.
 - Files that can go back are listed with a checkbox, all picked. Files that **stay as they are** say why, for example "Changed in a later reply. Undo that one first." or "Too big to keep (over 5 MB)."
 - Files the reply created go to the Trash. On a system with no Trash, they stay where they are.
 - Right before writing, and again before the Trash, Mexerica reads each file again. If it is no longer what the reply left, it stays as it is instead of being overwritten.
-- When it works, the page says how many files are back and how many went to the Trash. The line under the reply then shows **Undone**, and your next message tells the Bot, in one fixed sentence with no file names, that files were put back.
+- When it works, the page says how many files are back and how many went to the Trash. The line under the reply then shows **Undone**, and your next message tells the Agent, in one fixed sentence with no file names, that files were put back.
 - When two or more replies changed files, **Changes in this conversation · N files** above the message box opens the same page for the whole conversation.
 
 Limits:
@@ -178,20 +211,20 @@ Limits:
 - If the line does not show right after a reply (for example, you left the conversation and came back), it appears once the conversation updates. The changes are always on the conversation's page.
 - Files that usually hold passwords or keys (`.env` files, `.pem`, `.key`, `id_rsa` and `.npmrc`) are never kept, so they always stay as they are.
 - In a very large folder (more than 50,000 items), files the reply created may stay as they are instead of going to the Trash, so nothing that was already there is removed by mistake.
-- Versions stay only on this computer, for 7 days. Replies that change a very large number of files are not kept. Bots that run in the cloud are not included, and the phone apps do not show this yet.
-- In **Settings → Privacy and security → Security → File versions**, turn off **Keep file versions with each Bot reply** (on by default), or erase every kept version with **Erase versions**.
+- Versions stay only on this computer, for 7 days. Replies that change a very large number of files are not kept. Agents that run in the cloud are not included, and the phone apps do not show this yet.
+- In **Settings → Privacy and security → Security → File versions**, turn off **Keep file versions with each Agent reply** (on by default), or erase every kept version with **Erase versions**.
 
-## Bot resource use
+## Agent resource use
 
-Open **Bot resource use** from your profile (your initials at the bottom of the sidebar), above **Stats**, to see the processor and memory in use by active jobs that Mexerica runs directly on this computer.
+Open **Agent resource use** from your profile (your initials at the bottom of the sidebar), above **Stats**, to see the processor and memory in use by active jobs that Mexerica runs directly on this computer.
 
-- Search by job or Bot name, and select a column to put the highest use first. Processor use needs two readings. You can select up to 50 jobs at a time.
+- Search by job or Agent name, and select a column to put the highest use first. Processor use needs two readings. You can select up to 50 jobs at a time.
 - The first version does not show work started by separately installed programs or on other computers, even if they belong to the same team, and it never acts on them.
 - It appears on servers that support it, and the server administrator can turn it off. The readings stay on this computer.
 
 ## Team summary in Stats
 
-At the top of **Stats**, **Summary of Bot conversations** says in one or two sentences how many questions are waiting for you and how many jobs were done in the last 7 days.
+At the top of **Stats**, **Summary of Agent conversations** says in one or two sentences how many questions are waiting for you and how many jobs were done in the last 7 days.
 
 - The server does the counting, without AI, using only conversations you can open.
 - Questions are only the ones in your own conversations. The number can be lower than in the **Inbox**, which also shows approvals and other requests.
@@ -199,7 +232,9 @@ At the top of **Stats**, **Summary of Bot conversations** says in one or two sen
 
 ## Notifications on the computer
 
-The computer tells you when a Bot finishes, fails or is waiting for you, and when someone mentions you. If the window you are using already shows that conversation, there is no notification.
+When an Agent posts in a chat you watch, Desktop notifies you even in the background. Click the notification to open the chat. To stop these alerts, right-click the chat and choose **Unwatch chat**. Old messages and Slack chats do not trigger these alerts.
+
+The computer tells you when an Agent finishes, fails or is waiting for you, and when someone mentions you. If the window you are using already shows that conversation, there is no notification.
 
 **Clicking a notification** opens the exact place: the message with the mention, the card waiting for approval in the **Inbox**, or the last reply of the job.
 
@@ -221,11 +256,13 @@ When a reply takes more than **10 seconds**, a short line can teach you somethin
 Pause alerts for a while, for example during a meeting. Go to **Settings → Appearance → Notices and focus**, click **Pause alerts** and choose **1 hour**, **2 hours**, until 8 in the morning, or **Until I turn it off**.
 
 - Alerts come back on their own at the time shown. To bring them back sooner, click **Resume alerts now**.
-- You still hear when a Bot needs your answer or approval, and about your account security.
+- You still hear when an Agent needs your answer or approval, and about your account security.
 - Nothing is lost: everything stays in the **Inbox** and in the conversations. Held alerts are not sent again later.
 - The pause follows your account: it applies to all your teams, computers, and phones.
 
 ## GitHub and operations panels
+
+`github_unavailable` (503): GitHub is temporarily unavailable. Try again later.
 
 Alongside Kubernetes, Grafana, Linear, GitLab, and databases, Desktop shows changed-file trees, diffs, check status, and **GitHub** PR actions (**Approve**, **Request changes**, **Comment**, and **Merge** via `merge`, `squash`, or `rebase`) using your local `gh auth login` session.
 
@@ -241,8 +278,8 @@ Some items only appear when your server offers the feature or when you manage th
 
 - **You:** **Profile**, **Appearance**, **Memories and instructions**, **Sync my setup** and **Files and storage**.
 - **Team:** **General**, **Members**, **Projects**, **Billing**, **Skills**, **Archived** and **Audit log**.
-- **Bots:** **Bot settings**.
-- **AI and voice:** **AI for Bots**, **Voice**, **Web research** and **Image creation**.
+- **Agents:** **Agent settings**.
+- **AI and voice:** **AI for Agents**, **Voice**, **Web research** and **Image creation**.
 - **Computers:** **This computer**, **Device apps**, **Skyberga** and **Computers & AI**.
 - **Connections:** **Webhooks**.
 - **Privacy and security:** **Security**, **Signed-in devices**, **Connected apps**, **Vault**, **Privacy**, **Action approval**, **Automatic approvals** and the [hidden order check](/en/security/hidden-order-check).
@@ -250,11 +287,11 @@ Some items only appear when your server offers the feature or when you manage th
 
 **Appearance** has the theme, the language, **Time format**, **Notices and focus**, **Documents**, **Tips while you wait** and **Enter starts a new line**. **Privacy** has crash and usage reports (off by default) and **Broadcast mode**.
 
-### Team invitations and Bot activity
+### Team invitations and Agent activity
 
 To invite someone, go to **Settings** → **Members** and select **Invite**. A new account with an invitation sees **Join a team** after the AI notice. Select **Join**, then **Continue**. To decline a pending invitation in your workspace, open **Team invitations** and select **Reject**.
 
-To see the tools Bots used in team chats, open **Settings** → **Audit log** and select **All events**. Turn off **Mutations only** to include actions such as file reads. Text-only replies and incognito chats do not appear here.
+To see the tools Agents used in team chats, open **Settings** → **Audit log** and select **All events**. Turn off **Mutations only** to include actions such as file reads. Text-only replies and incognito chats do not appear here.
 
 ## MCP · OAuth
 

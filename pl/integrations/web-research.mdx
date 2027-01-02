@@ -1,10 +1,10 @@
 ---
 title: "Wyszukiwanie w sieci"
 sidebarTitle: "Wyszukiwanie w sieci"
-description: "Pozwól swoim Bots szukać w sieci z użyciem Twojego własnego klucza Exa lub Firecrawl."
+description: "Pozwól swoim Agentom szukać w sieci z użyciem Twojego własnego klucza Exa lub Firecrawl."
 ---
 
-Z Twoim kluczem Exa lub Firecrawl Twoje Bots szukają w sieci i czytają publiczne strony. Do odpowiedzi dołączona jest lista źródeł, które możesz otworzyć i sprawdzić.
+Z Twoim kluczem Exa lub Firecrawl Twoi Agenci szukają w sieci i czytają publiczne strony. Do odpowiedzi dołączona jest lista źródeł, które możesz otworzyć i sprawdzić.
 
 ## Jak to włączyć
 
@@ -15,29 +15,41 @@ Z Twoim kluczem Exa lub Firecrawl Twoje Bots szukają w sieci i czytają publicz
   <Step title="Wybierz usługę">
     W polu **Używana usługa** wybierz Exa, Firecrawl lub **Żadne**. Zapisanie klucza nie wybiera usługi.
   </Step>
-  <Step title="Zezwól swoim Bots">
-    W sekcji **Które Boty mogą z tego korzystać** zaznacz Bots, które mogą szukać za pomocą tej usługi. Na początku żaden Bot nie ma dostępu. Ten sam przełącznik jest w ustawieniach każdego Bota.
+  <Step title="Zezwól swoim Agentom">
+    W sekcji **Którzy Agenci mogą z tego korzystać** zaznacz Agentów, którzy mogą szukać za pomocą tej usługi. Na początku żaden Agent nie ma dostępu. Ten sam przełącznik jest w ustawieniach każdego Agenta.
   </Step>
 </Steps>
 
 <Warning>
-  Traktuj klucz jak hasło. Jest przechowywany na serwerze w postaci zaszyfrowanej, na ekranie widać tylko 4 ostatnie znaki, a Bots nigdy go nie otrzymują.
+  Traktuj klucz jak hasło. Jest przechowywany na serwerze w postaci zaszyfrowanej, na ekranie widać tylko 4 ostatnie znaki, a Agenci nigdy go nie otrzymują.
 </Warning>
 
 ## Warto wiedzieć
 
 Jeśli na długiej stronie brakuje warunku, poproś Agenta, by czytał dalej podczas przygotowywania odpowiedzi. Może sprawdzić otrzymany tekst bez kolejnego zapytania. Jeśli źródło udostępniło tylko fragment, sprawdź oryginalną stronę.
 
-- **Jedna usługa naraz:** jeśli używana usługa zawiedzie lub skończą się na niej środki, Bot Cię o tym poinformuje i nie spróbuje drugiej.
-- **Tylko dla Ciebie:** Bot szuka tylko w wiadomościach, które sam mu wysyłasz, a nie dla innych osób ani w automatyzacjach.
-- **Koszt:** Exa lub Firecrawl obciąża Twoje konto. Domyślnie każdy Bot wykonuje do 10 wyszukiwań i odczytów stron na wiadomość i 50 dziennie; administrator serwera może to zmienić. Doba zmienia się o północy UTC.
+- **Jedna usługa naraz:** jeśli używana usługa zawiedzie lub skończą się na niej środki, Agent Cię o tym poinformuje i nie spróbuje drugiej.
+- **Tylko dla Ciebie:** Agent szuka tylko w wiadomościach, które sam mu wysyłasz, a nie dla innych osób. W automatyzacjach szuka tylko w rutynach dostarczonych z kompletnym Agentem.
+- **Rutyny kompletnego Agenta:** włączona przez Ciebie rutyna też szuka z Twoim kluczem, jeśli zezwolono na to temu Agentowi. Limit to 10 wyszukiwań i odczytów stron na uruchomienie, w ramach tych samych 50 dziennie. Wyszukiwanie zawierające CPF, CNPJ, kwotę, hasło lub klucz jest odrzucane przed wysłaniem. Bez klucza rutyna informuje, że nie szukała, a Desktop pokazuje przycisk **Otwórz Wyszukiwanie w sieci**. Wynik pojawia się w Twojej prywatnej rozmowie z Agentem.
+- **Koszt:** Exa lub Firecrawl obciąża Twoje konto. Domyślnie każdy Agent wykonuje do 10 wyszukiwań i odczytów stron na wiadomość i 50 dziennie; administrator serwera może to zmienić. Doba zmienia się o północy UTC.
 - **Co opuszcza Mexerica:** używana usługa otrzymuje treść wyszukiwania i adresy czytanych stron.
 - **Hasła i klucze:** wyszukiwanie zawierające coś, co wygląda jak hasło lub klucz, jest odrzucane.
-- **Tylko publiczne strony:** dzięki temu Bot nie otwiera adresów w Twojej sieci ani stron wymagających logowania. Nie przegląda też całej witryny.
+- **Tylko publiczne strony:** dzięki temu Agent nie otwiera adresów w Twojej sieci ani stron wymagających logowania. Nie przegląda też całej witryny.
 - **Zmiana usługi w trakcie odpowiedzi** zatrzymuje wyszukiwanie dla tej odpowiedzi.
 - **Źródła:** pod odpowiedzią widać listę źródeł z nazwą usługi i liczbą.
-- **Aby przestać:** wybierz **Żadne**, odznacz Bot lub usuń klucz.
+- **Aby przestać:** wybierz **Żadne**, odznacz Agenta lub usuń klucz.
 
 <Note>
   Na razie ustawisz to w aplikacji Desktop. Jeśli nie widzisz pozycji **Wyszukiwanie w sieci**, zaktualizuj aplikację lub zapytaj administratora serwera.
 </Note>
+
+## Szybkie pytanie
+
+Wybierz **Nowy** → **Szybkie pytanie** w aplikacji Desktop lub znajdź je skrótem Ctrl/Cmd+K. Pojawia się tylko w aplikacji Desktop i tylko wtedy, gdy serwer i aplikacja są aktualne. To nie Agent: korzysta z Twojego własnego połączenia z AI i nie ma narzędzi, plików, historii rozmów, usług MCP ani danych zespołu.
+
+- **Wyszukiwanie w sieci:** jest wyłączone, dopóki nie włączysz go dla tego pytania przyciskiem **Szukaj w sieci**. Przełącznik pokazuje używaną usługę i limity. Bez usługi lub klucza pozostaje wyłączony i prowadzi do **Ustawienia** → **Wyszukiwanie w sieci**. Korzysta z tej samej usługi co Agenci, a Mexerica nigdy nie zmienia usługi.
+- **Limity i źródła:** każde pytanie wykonuje jedno wyszukiwanie (do pięciu wyników) i dwa odczyty stron na Twoim koncie. Każde źródło pokazuje tytuł, stronę i datę, jeśli są znane, oraz jeden stan: **Znaleziona w wyszukiwaniu**, **Odczyt częściowy** lub **Strona przeczytana**. Odpowiedź to zwykły tekst: **[n]** prowadzi do źródła o tym numerze, a obrazy, linki i formatowanie od AI pozostają tekstem. Limitów nie zmienia to, co mówi strona lub AI.
+- **Idź dalej:** pod odpowiedzią otwórz podgląd z pytaniem, fragmentem i źródłami oznaczonymi swoim stanem; fragment można edytować. Wybierz **Agent**, aby zamienić tekst w wersję roboczą w rozmowie bez wysyłania, lub **Mój Drive**, aby zapisać kopię widoczną tylko dla Ciebie, bez publicznego linku. Przy odczycie częściowym **Przeczytaj resztę** pokazuje kolejną część bez zużywania nowego wyszukiwania, dopóki jest dostępna (około pięciu minut). Adres w Twojej sieci lub z hasłem pojawia się jako **Prywatny link** i jest wysyłany bez adresu.
+- **Pytanie uzupełniające:** może przenieść poprzednie pytanie i odpowiedź. W kolejnym pytaniu wyszukiwanie w sieci wysyła też treść poprzedniego pytania, ale nigdy odpowiedź.
+- **Nie jest zapisywane:** Mexerica nie przechowuje pytania ani odpowiedzi na serwerze. Aplikacja trzyma ostatnią odpowiedź w pamięci, osobno dla każdego konta i zespołu, do **Nowe pytanie** lub do zamknięcia aplikacji.
+- **Jeśli AI nie może:** aplikacja Cię o tym informuje i żadne wyszukiwanie nie jest zużywane. Pytania są sprawdzane pod kątem kluczy i haseł przed wysłaniem.

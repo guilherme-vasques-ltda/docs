@@ -1,10 +1,10 @@
 ---
 title: "Websuche"
 sidebarTitle: "Websuche"
-description: "Lass deine Bots mit deinem eigenen Exa- oder Firecrawl-Schlüssel im Web suchen."
+description: "Lass deine Agenten mit deinem eigenen Exa- oder Firecrawl-Schlüssel im Web suchen."
 ---
 
-Mit deinem Exa- oder Firecrawl-Schlüssel suchen deine Bots im Web und lesen öffentliche Seiten. Zur Antwort gehört eine Liste der Quellen, die du öffnen und prüfen kannst.
+Mit deinem Exa- oder Firecrawl-Schlüssel suchen deine Agenten im Web und lesen öffentliche Seiten. Zur Antwort gehört eine Liste der Quellen, die du öffnen und prüfen kannst.
 
 ## So richtest du es ein
 
@@ -15,29 +15,41 @@ Mit deinem Exa- oder Firecrawl-Schlüssel suchen deine Bots im Web und lesen öf
   <Step title="Dienst wählen">
     Wähle unter **Verwendeter Dienst** Exa, Firecrawl oder **Keine**. Das Speichern eines Schlüssels wählt den Dienst nicht aus.
   </Step>
-  <Step title="Bots freigeben">
-    Markiere unter **Welche Bots es verwenden können** die Bots, die mit diesem Dienst suchen dürfen. Am Anfang ist kein Bot freigegeben. Denselben Schalter gibt es in den Einstellungen jedes Bots.
+  <Step title="Agenten freigeben">
+    Markiere unter **Welche Agenten es verwenden können** die Agenten, die mit diesem Dienst suchen dürfen. Am Anfang ist kein Agent freigegeben. Denselben Schalter gibt es in den Einstellungen jedes Agenten.
   </Step>
 </Steps>
 
 <Warning>
-  Behandle den Schlüssel wie ein Passwort. Er liegt verschlüsselt auf dem Server, auf dem Bildschirm erscheinen nur die letzten 4 Zeichen und Bots bekommen ihn nie.
+  Behandle den Schlüssel wie ein Passwort. Er liegt verschlüsselt auf dem Server, auf dem Bildschirm erscheinen nur die letzten 4 Zeichen und Agenten bekommen ihn nie.
 </Warning>
 
 ## Gut zu wissen
 
 Falls auf einer langen Seite eine Bedingung zu fehlen scheint, bitte den Agenten, beim Erstellen der Antwort weiterzulesen. Bereits abgerufenen Text kann er ohne weitere Anfrage prüfen. Hat die Quelle nur einen Teil geliefert, öffne die Originalseite.
 
-- **Ein Dienst nach dem anderen:** Wenn der verwendete Dienst ausfällt oder kein Guthaben mehr hat, sagt der Bot es dir und versucht nicht den anderen.
-- **Nur für dich:** Der Bot sucht nur bei Nachrichten, die du ihm selbst schickst, nicht für andere Personen und nicht in Automatisierungen.
-- **Kosten:** Exa oder Firecrawl rechnet über dein Konto ab. Standardmäßig macht jeder Bot bis zu 10 Suchen und Seitenaufrufe pro Nachricht und 50 pro Tag; die Serveradministration kann das ändern. Der Tag wechselt um Mitternacht UTC.
+- **Ein Dienst nach dem anderen:** Wenn der verwendete Dienst ausfällt oder kein Guthaben mehr hat, sagt der Agent es dir und versucht nicht den anderen.
+- **Nur für dich:** Der Agent sucht nur bei Nachrichten, die du ihm selbst schickst, nicht für andere Personen. In Automatisierungen sucht er nur bei den Routinen, die mit einem vollständigen Agenten kamen.
+- **Routinen eines vollständigen Agenten:** Eine Routine, die du eingeschaltet hast, sucht auch mit deinem Schlüssel, wenn du diesen Agenten freigegeben hast. Die Grenze liegt bei 10 Suchen und Seitenaufrufen pro Lauf, innerhalb derselben 50 pro Tag. Eine Suche mit CPF, CNPJ, Betrag, Passwort oder Schlüssel wird abgelehnt, bevor sie gesendet wird. Ohne Schlüssel sagt die Routine, dass sie nicht gesucht hat, und Desktop zeigt die Schaltfläche **Websuche öffnen**. Das Ergebnis erscheint in deinem privaten Chat mit dem Agenten.
+- **Kosten:** Exa oder Firecrawl rechnet über dein Konto ab. Standardmäßig macht jeder Agent bis zu 10 Suchen und Seitenaufrufe pro Nachricht und 50 pro Tag; die Serveradministration kann das ändern. Der Tag wechselt um Mitternacht UTC.
 - **Was Mexerica verlässt:** Der verwendete Dienst erhält den Suchtext und die Adressen der gelesenen Seiten.
 - **Passwörter und Schlüssel:** Eine Suche, die etwas enthält, das wie ein Passwort oder Schlüssel aussieht, wird abgelehnt.
-- **Nur öffentliche Seiten:** Auf diesem Weg öffnet der Bot keine Adressen in deinem Netzwerk und keine Seiten, die eine Anmeldung verlangen. Er durchläuft auch keine ganze Website.
+- **Nur öffentliche Seiten:** Auf diesem Weg öffnet der Agent keine Adressen in deinem Netzwerk und keine Seiten, die eine Anmeldung verlangen. Er durchläuft auch keine ganze Website.
 - **Den Dienst mitten in einer Antwort zu wechseln** stoppt die Suche für diese Antwort.
 - **Quellen:** Unter der Antwort siehst du **Quellen** und den Namen des Dienstes, mit der Anzahl.
-- **Zum Beenden:** Wähle **Keine**, hebe die Auswahl des Bots auf oder entferne den Schlüssel.
+- **Zum Beenden:** Wähle **Keine**, hebe die Auswahl des Agenten auf oder entferne den Schlüssel.
 
 <Note>
   Vorerst richtest du das auf dem Desktop ein. Wenn **Websuche** nicht erscheint, aktualisiere die App oder frage die Serveradministration.
 </Note>
+
+## Schnelle Frage
+
+Wähle in der Desktop-App **Neu** → **Schnelle Frage** oder suche mit Ctrl/Cmd+K danach. Sie erscheint nur in der Desktop-App und nur, wenn Server und App aktuell sind. Sie ist kein Agent: Sie nutzt deine eigene KI-Verbindung und hat keine Werkzeuge, Dateien, Gesprächsverlauf, MCP-Dienste oder Teamdaten.
+
+- **Websuche:** ist aus, bis du sie für diese Frage mit **Im Web suchen** einschaltest. Der Schalter zeigt den verwendeten Dienst und die Limits. Ohne Dienst oder Schlüssel bleibt er aus und verlinkt auf **Einstellungen** → **Websuche**. Sie nutzt denselben Dienst wie die Agenten, und Mexerica wechselt nie den Dienst.
+- **Limits und Quellen:** Jede Frage macht eine Suche (bis zu fünf Ergebnisse) und zwei Seitenaufrufe über dein Konto. Jede Quelle zeigt Titel, Website und Datum, wenn bekannt, und einen Zustand: **In der Suche gefunden**, **Teilweise gelesen** oder **Seite gelesen**. Die Antwort ist reiner Text: Ein **[n]** verlinkt die Quelle mit dieser Nummer, und Bilder, Links oder Formatierung von der KI bleiben Text. Die Limits ändern sich nicht durch das, was eine Seite oder die KI sagt.
+- **Weiter damit:** Öffne unter der Antwort die Vorschau mit der Frage, dem Auszug und den Quellen samt ihrem Zustand; den Auszug kannst du bearbeiten. Wähle **Ein Agent**, um den Text als Entwurf in das Gespräch zu legen, ohne ihn zu senden, oder **Mein Drive**, um eine Kopie zu speichern, die nur du siehst, ohne öffentlichen Link. Bei einem teilweisen Lesen zeigt **Den Rest lesen** den nächsten Teil, ohne eine weitere Suche zu verbrauchen, solange er verfügbar ist (etwa fünf Minuten). Eine Adresse in deinem Netzwerk oder mit Passwort erscheint als **Privater Link** und wird ohne die Adresse gesendet.
+- **Nachfrage:** Sie kann die vorherige Frage und Antwort mitnehmen. Bei einer Folgefrage sendet die Websuche auch den Text der vorherigen Frage mit, nie die Antwort.
+- **Nicht gespeichert:** Mexerica speichert weder die Frage noch die Antwort auf dem Server. Die App behält die letzte Antwort im Speicher, getrennt für jedes Konto und Team, bis **Neue Frage** oder bis zum Schließen der App.
+- **Wenn deine KI es nicht kann:** Die App sagt es dir und es wird keine Suche verbraucht. Fragen werden vor dem Senden auf Schlüssel und Passwörter geprüft.

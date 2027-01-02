@@ -1,10 +1,10 @@
 ---
 title: "Vault"
 sidebarTitle: "Vault"
-description: "Bewahre Geheimnisse verschlüsselt auf deinen eigenen Geräten auf, teile Einträge mit deinen Bots und stelle Geräte im Vault wieder her oder entferne sie."
+description: "Bewahre Geheimnisse verschlüsselt auf deinen eigenen Geräten auf, teile Einträge mit deinen Agenten und stelle Geräte im Vault wieder her oder entferne sie."
 ---
 
-Der **Vault** verwahrt deine Geheimnisse — Tokens, API-Schlüssel, Passwörter — verschlüsselt auf deinen eigenen Geräten. Der Server speichert nur verschlüsselte Daten und kann einen Eintrag niemals öffnen. Bots nutzen einen Eintrag über seinen Namen, und der Wert wird als `[vault:NAME]` maskiert, sobald die KI ihn verwendet.
+Der **Vault** verwahrt deine Geheimnisse — Tokens, API-Schlüssel, Passwörter — verschlüsselt auf deinen eigenen Geräten. Der Server speichert nur verschlüsselte Daten und kann einen Eintrag niemals öffnen. Agenten nutzen einen Eintrag über seinen Namen, und der Wert wird als `[vault:NAME]` maskiert, sobald die KI ihn verwendet.
 
 Den Vault findest du unter **Einstellungen → Privatsphäre und Sicherheit → Tresor**. Er funktioniert auch auf iPhone und Android, und jedes Gerät tritt dem Vault einzeln bei.
 
@@ -27,7 +27,11 @@ Unter **Einstellungen → Privatsphäre und Sicherheit → Tresor** kannst du ei
 
 ## Einträge
 
-Unter **Einträge** gibst du dem Geheimnis einen Namen und einen Wert und wählst aus, mit wem du es teilen möchtest.
+Alles steht in einer Liste, nach Art gruppiert: **Passwörter**, **Zugriffsschlüssel**, **Dokumente**, **Persönliche Daten** und **Notizen**. Klicke auf **Hinzufügen**, wähle, was du speichern möchtest, und fülle das Formular aus. Wähle unter **Zugriffsschlüssel** entweder **Für deine Agenten** für einen Schlüssel, den deine Agenten verwenden, oder **Für Programme und das Terminal** für einen unter seinem Namen gespeicherten, den die CLI und die Engines lesen.
+
+Die Geräte und das Tresor-Passwort findest du unter **Geräte und Sicherheit** am Ende der Seite.
+
+Für einen unter seinem Namen gespeicherten Eintrag:
 
 - Der Wert wird auf diesem Computer verschlüsselt, bevor er ihn verlässt.
 - Jeder Wert darf bis zu 64 KiB groß sein.
@@ -38,13 +42,14 @@ Unter **Einträge** gibst du dem Geheimnis einen Namen und einen Wert und wähls
 - In der Liste prüfst du einen Wert mit **Anzeigen** und **Verbergen**.
 - Auf einem Mac bittet dich der Mac zu bestätigen, dass du es bist (Touch ID, Apple Watch oder Mac-Passwort), bevor ein Wert angezeigt oder kopiert oder ein Eintrag mit einem weiteren Gerät geteilt wird. Eine Bestätigung gilt 5 Minuten und endet, wenn der Bildschirm gesperrt wird oder du die App beendest. Abbrechen zeigt nichts an. Zugriff entfernen fragt nie nach. Auf anderen Computern funktioniert der Vault wie bisher.
 - **Löschen** entfernt den Eintrag auf jedem Gerät und kann nicht rückgängig gemacht werden.
-- Ein direkt im Chat gesendetes Geheimnis ist für die KI sichtbar. Damit Bots ein Geheimnis nutzen können, ohne es zu sehen, speichere es im Vault und nenne der KI nur den Namen.
+- Ein direkt im Chat gesendetes Geheimnis ist für die KI sichtbar. Damit Agenten ein Geheimnis nutzen können, ohne es zu sehen, speichere es im Vault und nenne der KI nur den Namen.
 
-## Nutzung mit Bots und Motoren
+## Nutzung mit Agenten und Motoren
 
-- Bots brauchen Zugriff auf den Eintrag auf dem Computer, auf dem sie laufen.
+- Agenten brauchen Zugriff auf den Eintrag auf dem Computer, auf dem sie laufen.
 - Der Motor Claude Code lässt sich mit einem Zugangscode aus dem Vault anmelden: Der Motor liest den Eintrag bei jedem Start. Nutze zuerst **Zum Tresor hinzufügen…**, um den Computer in den Vault zu bringen und den Eintrag mit ihm zu teilen. Wähle dann beim Anmelden des Motors **Verwende einen token aus Vault**.
 - Die KI ruft den Wert per Namen ab; die Werkzeugausgabe zeigt `[vault:NAME]` statt des Geheimnisses.
+- Wenn ein Agent einen Eintrag auf einem Computer öffnet, wird die Datei mit dem Wert entfernt, sobald diese Anfrage endet, oder früher, wenn eine andere Person in der Unterhaltung schreibt. Verliert der Computer die Verbindung, entfernt er die Datei nach 10 Minuten selbst. Eine Kopie, die der Agent in der Zwischenzeit gemacht hat, wird nicht entfernt. Ein in einem Projekt geteilter Schlüssel bleibt offen, wenn die schreibende Person das Projekt ebenfalls sieht.
 
 ## Über die CLI
 

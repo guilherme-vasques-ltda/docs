@@ -1,10 +1,10 @@
 ---
 title: "Vault"
 sidebarTitle: "Vault"
-description: "Gardez vos secrets chiffrés sur vos appareils, partagez-les avec vos Bots et récupérez ou retirez un appareil du Vault."
+description: "Gardez vos secrets chiffrés sur vos appareils, partagez-les avec vos Agents et récupérez ou retirez un appareil du Vault."
 ---
 
-Le **Vault** conserve vos secrets — tokens, clés API, mots de passe — chiffrés sur vos propres appareils. Le serveur stocke uniquement des données chiffrées et ne peut jamais ouvrir un élément. Les Bots utilisent un élément par son nom, et la valeur apparaît masquée sous la forme `[vault:NAME]`.
+Le **Vault** conserve vos secrets — tokens, clés API, mots de passe — chiffrés sur vos propres appareils. Le serveur stocke uniquement des données chiffrées et ne peut jamais ouvrir un élément. Les Agents utilisent un élément par son nom, et la valeur apparaît masquée sous la forme `[vault:NAME]`.
 
 Le Vault se trouve dans **Paramètres → Confidentialité et sécurité → Coffre**. Il fonctionne aussi sur iPhone et Android, et chaque appareil rejoint le Vault séparément.
 
@@ -27,7 +27,11 @@ Dans **Paramètres → Confidentialité et sécurité → Coffre**, créez un **
 
 ## Éléments
 
-Dans **Éléments**, donnez un nom et une valeur au secret et choisissez avec qui le partager.
+Tout se trouve dans une seule liste, regroupée par type : **Mots de passe**, **Clés d’accès**, **Documents**, **Données personnelles** et **Notes**. Cliquez sur **Ajouter**, choisissez ce que vous voulez enregistrer et remplissez le formulaire. Dans **Clés d’accès**, choisissez **Pour vos Agents** pour une clé utilisée par vos Agents, ou **Pour les programmes et le terminal** pour une clé enregistrée par son nom, lue par la CLI et les moteurs.
+
+Les appareils et le mot de passe du Coffre se trouvent dans **Appareils et sécurité**, en bas de la page.
+
+Pour un élément enregistré par son nom :
 
 - La valeur est chiffrée sur cet ordinateur avant tout envoi.
 - Chaque valeur peut atteindre 64 Kio.
@@ -38,13 +42,14 @@ Dans **Éléments**, donnez un nom et une valeur au secret et choisissez avec qu
 - Utilisez **Afficher** et **Masquer** pour vérifier une valeur.
 - Sur un Mac, le Mac vous demande de confirmer que c'est bien vous (Touch ID, Apple Watch ou le mot de passe du Mac) avant d'afficher ou de copier une valeur, ou de partager un élément avec un appareil de plus. Une confirmation dure 5 minutes et prend fin quand l'écran se verrouille ou que vous quittez l'app. Annuler n'affiche rien. Retirer un accès ne demande jamais de confirmation. Sur les autres ordinateurs, le Vault fonctionne comme avant.
 - **Supprimer** retire l'élément de tous les appareils de façon définitive.
-- Un secret envoyé directement dans le chat est vu par l'IA. Enregistrez-le plutôt dans le Vault et demandez au Bot de l'utiliser par son nom.
+- Un secret envoyé directement dans le chat est vu par l'IA. Enregistrez-le plutôt dans le Vault et demandez à l'Agent de l'utiliser par son nom.
 
-## Utilisation avec Bots et moteurs
+## Utilisation avec Agents et moteurs
 
-- Les Bots doivent avoir accès à l'élément sur l'ordinateur où ils tournent.
+- Les Agents doivent avoir accès à l'élément sur l'ordinateur où ils tournent.
 - Le moteur Claude Code peut se connecter avec un code d’accès du Vault : il lit l’élément à chaque démarrage. Utilisez d’abord **Ajouter au Vault…** pour mettre l’ordinateur dans le Vault et partager l’élément avec lui. Ensuite, à la connexion du moteur, choisissez **Use an access code from the Vault**.
 - L'IA appelle la valeur par nom ; les sorties d'outils affichent `[vault:NAME]` au lieu du secret.
+- Quand un Agent ouvre un élément sur un ordinateur, le fichier contenant la valeur est supprimé à la fin de cette demande, ou plus tôt si une autre personne écrit dans la conversation. Si l’ordinateur perd sa connexion, il supprime lui-même le fichier au bout de 10 minutes. Une copie faite entre-temps par l’Agent n’est pas supprimée. Une clé partagée dans un projet reste ouverte si la personne qui a écrit voit aussi le projet.
 
 ## Depuis la CLI
 

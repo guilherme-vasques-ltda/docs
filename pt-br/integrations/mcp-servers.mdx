@@ -1,7 +1,7 @@
 ---
 title: "Servidores MCP"
 sidebarTitle: "Servidores MCP"
-description: "Conecte uma ferramenta interna ou um serviço fora do catálogo aos seus Bots com um servidor MCP remoto."
+description: "Conecte uma ferramenta interna ou um serviço fora do catálogo aos seus Agentes com um servidor MCP remoto."
 ---
 
 **MCP** (Model Context Protocol) é um padrão que permite a uma IA usar ferramentas de outro sistema. Cadastre um servidor MCP quando a equipe usa uma ferramenta interna ou um serviço que não está na [lista de conectores](/pt-br/integrations/connector-catalog).
@@ -28,8 +28,8 @@ description: "Conecte uma ferramenta interna ou um serviço fora do catálogo ao
   <Step title="Teste e salve">
     Clique em **Testar conexão** para ver as ferramentas que o servidor oferece. Depois, clique em **Salvar**. O Mexerica testa a configuração salva. Se o teste falhar, tente de novo ou edite o mesmo servidor. Não é preciso cadastrá-lo outra vez.
   </Step>
-  <Step title="Libere para os Bots">
-    Escolha quais Bots podem usar e o que cada um pode fazer. Veja [Permissões dos Bots](/pt-br/integrations/bot-permissions).
+  <Step title="Libere para os Agentes">
+    Escolha quais Agentes podem usar e o que cada um pode fazer. Veja [Permissões dos Agentes](/pt-br/integrations/bot-permissions).
   </Step>
 </Steps>
 
@@ -45,9 +45,18 @@ description: "Conecte uma ferramenta interna ou um serviço fora do catálogo ao
   Os servidores MCP que você configurou no próprio Claude Code ou Codex continuam no seu computador. Eles não aparecem em **Conectores**.
 </Note>
 
+## Deixar os colegas usarem (Desktop)
+
+Sem esta opção, o Agente só usa o servidor quando você escreve para ele. Para os colegas usarem também, abra as configurações do Agente e ligue **Colegas podem usar os conectores da equipe por este Agente**, abaixo de **Público**. A opção começa desligada e só aparece quando o Agente tem um servidor MCP da equipe.
+
+- Nas conversas deste Agente que você compartilhar, os colegas poderão ver e mudar o que há nos conectores próprios (MCP) que você escolheu para ele, mesmo sem ser Administradores.
+- Quando algo pedir aprovação, quem escreveu é que aprova.
+- Com o Acesso total ligado, nada pede aprovação, nem para os colegas.
+- Só funciona enquanto você for Administrador da equipe.
+
 ## Quando um servidor pede algo para você (Desktop)
 
-Enquanto você conversa com um Bot, um servidor MCP que ele usa pode pausar e pedir uma informação. Aparece um cartão acima da caixa de mensagem com o nome do servidor, um aviso de que o pedido vem de um servidor externo e a pergunta. O cartão pode ser de dois tipos:
+Enquanto você conversa com um Agente, um servidor MCP que ele usa pode pausar e pedir uma informação. Aparece um cartão acima da caixa de mensagem com o nome do servidor, um aviso de que o pedido vem de um servidor externo e a pergunta. O cartão pode ser de dois tipos:
 
 - **Formulário curto:** até 20 campos (texto, número, data, uma escolha ou algumas caixas de seleção). Campos obrigatórios têm um `*`. Clique em **Enviar** para responder ou em **Recusar** para negar.
 - **Link externo:** clique em **Abrir link HTTPS e continuar** ou em **Recusar**. O link só abre no navegador quando você clica, e precisa ser um endereço `https://` da internet pública.
@@ -56,12 +65,23 @@ Bom saber:
 
 - Os formulários nunca pedem senhas, chaves, códigos ou números de cartão. Se um servidor tentar, o pedido é recusado.
 - Se houver vários pedidos esperando, o cartão mostra quantos faltam.
-- A resposta do Bot espera por você enquanto o cartão está aberto. Um pedido sem resposta por 5 minutos é descartado, e parar a resposta do Bot cancela o pedido.
+- A resposta do Agente espera por você enquanto o cartão está aberto. Um pedido sem resposta por 5 minutos é descartado, e parar a resposta do Agente cancela o pedido.
 - Esses cartões só aparecem em conversas em que você mesmo está escrevendo, nunca em automações ou canais. Só você pode responder.
+
+## Quando um Agente pede para pagar algo (Desktop)
+
+O cartão diz em palavras simples quanto é, quem recebe, de onde sai e para quê. Tudo vem do pedido que vai para o serviço, nunca do que o Agente escreveu sobre ele.
+
+- Clique no botão com o valor para pagar, ou em **Não pagar**. Nada é pago antes da sua resposta.
+- O que o pedido não diz aparece como **Não informado**. Sem o valor, a moeda ou quem recebe, o cartão avisa e o botão vira **Pagar mesmo assim**.
+- Se um pagamento igual já foi pedido na conversa, o botão vira **Pagar de novo**.
+- Um sim libera um pagamento, exatamente como o cartão mostrou. Se o pedido mudar, um cartão novo pergunta de novo.
+
+Os campos técnicos ficam em **Ver detalhes**. Cobranças, reembolsos e pedidos com vários pagamentos mostram o cartão de aprovação comum. O iPhone e o Android também.
 
 ## Aviso de descrição estranha (Desktop)
 
-A descrição de uma ferramenta é escrita por quem fez o servidor, e pode tentar dar ordens escondidas ao Bot. Quando o Mexerica desconfia, o pedido de aprovação mostra um aviso.
+A descrição de uma ferramenta é escrita por quem fez o servidor, e pode tentar dar ordens escondidas ao Agente. Quando o Mexerica desconfia, o pedido de aprovação mostra um aviso.
 
 1. Clique em **Ver a descrição da ferramenta** e leia.
 2. Escolha **Aprovar uma vez** ou **Negar**.
@@ -70,7 +90,7 @@ O aviso é só uma dica: a falta dele não garante que a ferramenta é segura. E
 
 ## Prompts MCP no menu `/` (Desktop)
 
-Os prompts oferecidos pelos servidores MCP que um Bot pode usar aparecem no menu `/` da caixa de mensagem, com a etiqueta **MCP** e o nome do servidor.
+Os prompts oferecidos pelos servidores MCP que um Agente pode usar aparecem no menu `/` da caixa de mensagem, com a etiqueta **MCP** e o nome do servidor.
 
 1. Digite `/` na caixa de mensagem e escolha um prompt com a etiqueta **MCP**.
 2. Preencha os campos na janela que abre. Os obrigatórios têm um `*`, e cada um aceita até 2.000 caracteres.

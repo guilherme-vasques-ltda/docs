@@ -1,10 +1,10 @@
 ---
 title: "Trabalhos"
 sidebarTitle: "Trabalhos"
-description: "Como criar, acompanhar, organizar e arquivar trabalhos no Mexerica, inclusive os que seus Bots delegam."
+description: "Como criar, acompanhar, organizar e arquivar trabalhos no Mexerica, inclusive os que seus Agentes delegam."
 ---
 
-Um **Trabalho** é uma conversa isolada focada em um pedido específico que um Bot executa. Os trabalhos ficam na aba **Trabalhos** da barra lateral, ao lado de **Bots** e **Caixa de entrada**. Cada linha mostra o ícone da IA e o título.
+Um **Trabalho** é uma conversa isolada focada em um pedido específico que um Agente executa. Os trabalhos ficam na aba **Trabalhos** da barra lateral, ao lado de **Conversas** e **Caixa de entrada**. Cada linha mostra o ícone da IA e o título.
 
 <Note>
 Até dezembro de 2026, o app chamava os trabalhos de Tarefas. Hoje, **tarefa** é o que uma pessoa faz. Veja [Minhas tarefas](/pt-br/areas/personal).
@@ -14,13 +14,36 @@ Até dezembro de 2026, o app chamava os trabalhos de Tarefas. Hoje, **tarefa** �
 
 Na aba **Trabalhos**, clique em **Novo trabalho**. Escolha uma IA conectada e descreva o pedido na primeira mensagem. No Desktop, você também pode digitar `/new` em uma conversa.
 
-Para trabalhos que um Bot delega, veja [Conversas, trabalhos e Caixa de entrada](/pt-br/bots/sessions-and-tasks). Para os que uma automação inicia, veja [Automações](/pt-br/bots/automations).
+Para trabalhos que um Agente delega, veja [Conversas, trabalhos e Caixa de entrada](/pt-br/bots/sessions-and-tasks). Para os que uma automação inicia, veja [Automações](/pt-br/bots/automations).
 
 ## Acompanhar o andamento
 
 O indicador de cada linha mostra se o trabalho está rodando, parado, com erro ou esperando você. Quando ele precisa de uma resposta ou de uma aprovação, o item vai para a [Caixa de entrada](/pt-br/bots/inbox).
 
 Para receber as notificações push de um trabalho, clique com o botão direito na linha e escolha **Acompanhar trabalho**. Para parar de receber, escolha **Deixar de acompanhar trabalho**.
+
+### Ver a árvore inteira de trabalhos auxiliares
+
+**Onde funciona:** versões do Mexerica Desktop depois da 0.186.1. A linha do modelo também precisa de um servidor atualizado.
+
+Abra o resumo do trabalho (**⌘I** ou **Ctrl+I**). **Trabalhos auxiliares** mostra os trabalhos iniciados por este e os que eles iniciaram, em até dez níveis. Você só vê os trabalhos que pode abrir.
+
+- **Recolha e abra** um ramo com a seta ao lado dele ou com as setas do teclado. Um ramo recolhido diz se algo dentro dele está aguardando você, falhou ou está rodando.
+- **Situação:** **Aguardando você**, **Aguardando**, **Em execução**, **Falhou**, **Bloqueado**, **Pronto para revisão**, **Concluído** ou **Sem confirmação**. Ela fala do último turno. Se um trabalho concluído recebe mais uma mensagem e esse turno falha, ele aparece como **Falhou**.
+- **Sem confirmação** quer dizer que o Mexerica não tem prova de como o trabalho terminou. Abra para conferir.
+
+### Conferir o modelo e o computador de cada etapa
+
+A segunda linha de cada trabalho diz o que se sabe do modelo:
+
+| Indicação | O que quer dizer |
+| :--- | :--- |
+| **Confirmado** | A resposta do provedor disse que foi este modelo. |
+| **Configurado** | A conexão estava ajustada para este modelo, mas não confirma qual respondeu. É o caso do Claude Code e do Codex. |
+| **Pedido** | Este modelo foi pedido ao delegar o trabalho. Não prova o que rodou. |
+| **Modelo não informado** | A conexão não disse nada sobre o modelo. |
+
+Use o botão de detalhes da linha, ou **Shift+F10**, para comparar o que foi pedido com o que foi informado e ver o computador. Esforço e modo rápido nunca são confirmados. Essa linha não diz nada sobre preço ou cobrança.
 
 ## Organizar trabalhos
 
@@ -34,10 +57,10 @@ No Desktop, clique com o botão direito em um trabalho para ver as ações dispo
 | **Marcar como não lida** | Destaca o trabalho na lista para você voltar depois. |
 | **Concluído por agora** e **Adiar** | Tiram o trabalho da lista de ativos sem arquivar. Veja [Organizar conversas](/pt-br/bots/organize). |
 | **Desvincular do pai** | Separa um trabalho auxiliar da conversa que o criou. |
-| **Transformar em Bot** | Transforma um trabalho avulso em um Bot. Não aparece em trabalhos auxiliares. |
+| **Transformar em Agente** | Transforma um trabalho avulso em um Agente. Não aparece em trabalhos auxiliares. |
 | **Sair do trabalho** | Sai do trabalho de outra pessoa. O aplicativo pede confirmação, porque você pode perder o acesso. |
 | **Arquivar trabalho** | Tira o trabalho da lista. Ao arquivar o trabalho de outra pessoa, ele some apenas para você. |
 
 Para retomar um trabalho parado ou arquivado, envie uma nova mensagem nele.
 
-Para compartilhar um trabalho com colegas, veja [Grupos e pessoas na conversa](/pt-br/bots/groups). Para agrupar trabalhos e Bots pelos repositórios GitHub de um sistema, veja [Projetos](/pt-br/areas/projects).
+Para compartilhar um trabalho com colegas, veja [Grupos e pessoas na conversa](/pt-br/bots/groups). Para agrupar trabalhos e Agentes pelos repositórios GitHub de um sistema, veja [Projetos](/pt-br/areas/projects).

@@ -1,10 +1,10 @@
 ---
 title: "Pesquisa na web"
 sidebarTitle: "Pesquisa na web"
-description: "Deixe os seus Bots pesquisarem na web com a sua própria chave da Exa ou do Firecrawl."
+description: "Deixe os seus Agentes pesquisarem na web com a sua própria chave da Exa ou do Firecrawl."
 ---
 
-Com a sua chave da Exa ou do Firecrawl, os seus Bots pesquisam na web e leem páginas públicas. A resposta vem com a lista das fontes, para você abrir e conferir.
+Com a sua chave da Exa ou do Firecrawl, os seus Agentes pesquisam na web e leem páginas públicas. A resposta vem com a lista das fontes, para você abrir e conferir.
 
 ## Como ligar
 
@@ -15,29 +15,41 @@ Com a sua chave da Exa ou do Firecrawl, os seus Bots pesquisam na web e leem pá
   <Step title="Escolha o serviço">
     Em **Serviço em uso**, escolha Exa, Firecrawl ou **Nenhum**. Salvar a chave não escolhe o serviço.
   </Step>
-  <Step title="Libere os Bots">
-    Em **Quais Bots podem usar**, marque os Bots que podem pesquisar com esse serviço. Nenhum Bot começa liberado. Você também encontra essa chave nos ajustes de cada Bot.
+  <Step title="Libere os Agentes">
+    Em **Quais Agentes podem usar**, marque os Agentes que podem pesquisar com esse serviço. Nenhum Agente começa liberado. Você também encontra essa chave nos ajustes de cada Agente.
   </Step>
 </Steps>
 
 <Warning>
-  Trate a chave como uma senha. Ela fica cifrada no servidor, só os 4 últimos caracteres aparecem na tela e os Bots nunca a recebem.
+  Trate a chave como uma senha. Ela fica cifrada no servidor, só os 4 últimos caracteres aparecem na tela e os Agentes nunca a recebem.
 </Warning>
 
 ## Bom saber
 
 Se faltar uma condição numa página longa, peça ao Agente para continuar a leitura durante a mesma resposta. Ele pode conferir as partes já recebidas sem gastar outra consulta. Se a fonte só entregou parte do texto, confira a página original.
 
-- **Um serviço por vez:** se o serviço em uso falhar ou ficar sem crédito, o Bot avisa e não tenta o outro.
-- **Só para você:** o Bot pesquisa só nas mensagens que você mesmo manda para ele, não para outras pessoas nem em automações.
-- **Custo:** a Exa ou o Firecrawl cobra na sua conta. O padrão é até 10 pesquisas e leituras por mensagem e 50 por dia em cada Bot; o administrador do servidor pode mudar. O dia vira à meia-noite no horário UTC.
+- **Um serviço por vez:** se o serviço em uso falhar ou ficar sem crédito, o Agente avisa e não tenta o outro.
+- **Só para você:** o Agente pesquisa só nas mensagens que você mesmo manda para ele, não para outras pessoas. Em automações, só pesquisa nas rotinas que vieram com um Agente completo.
+- **Rotinas de um Agente completo:** a rotina que você ligou também pesquisa com a sua chave, se você liberou aquele Agente. O limite é de 10 pesquisas e leituras por execução, dentro das mesmas 50 por dia. Uma pesquisa com CPF, CNPJ, valor, senha ou chave é recusada antes de sair. Sem chave, a rotina diz que não pesquisou e o Desktop mostra o botão **Abrir Pesquisa na web**. O resultado aparece na sua conversa privada com o Agente.
+- **Custo:** a Exa ou o Firecrawl cobra na sua conta. O padrão é até 10 pesquisas e leituras por mensagem e 50 por dia em cada Agente; o administrador do servidor pode mudar. O dia vira à meia-noite no horário UTC.
 - **O que sai do Mexerica:** o serviço em uso recebe o texto da pesquisa e o endereço das páginas lidas.
 - **Senhas e chaves:** uma pesquisa que contém algo parecido com uma senha ou chave é recusada.
-- **Só páginas públicas:** o Bot não abre endereços da sua rede nem páginas que pedem login por este caminho. Ele também não percorre um site inteiro.
+- **Só páginas públicas:** o Agente não abre endereços da sua rede nem páginas que pedem login por este caminho. Ele também não percorre um site inteiro.
 - **Trocar o serviço no meio de uma resposta** para a pesquisa daquela resposta.
 - **Fontes:** embaixo da resposta aparece **Fontes de** e o nome do serviço, com a quantidade.
-- **Para parar:** escolha **Nenhum**, desmarque o Bot ou remova a chave.
+- **Para parar:** escolha **Nenhum**, desmarque o Agente ou remova a chave.
 
 <Note>
   Por enquanto, a configuração é feita no Desktop. Se **Pesquisa na web** não aparecer, atualize o app ou fale com o administrador do servidor.
 </Note>
+
+## Pergunta rápida
+
+Escolha **Novo** → **Pergunta rápida** no Desktop ou pesquise por ela com Ctrl/Cmd+K. Ela aparece só no Desktop e só quando o servidor e o app estão atualizados. Não é um Agente: usa a sua própria conexão de IA e não tem ferramentas, arquivos, histórico de conversa, serviços MCP nem dados da equipe.
+
+- **Pesquisa na web:** fica desligada até você ativá-la com **Pesquisar na web** naquela pergunta. O interruptor mostra o serviço em uso e os limites. Sem serviço ou chave, fica desligada e mostra um link para **Configurações** → **Pesquisa na web**. Usa o mesmo serviço em uso dos Agentes, e o Mexerica nunca troca de serviço.
+- **Limites e fontes:** cada pergunta faz uma pesquisa (até cinco resultados) e duas leituras de páginas na sua conta. Cada fonte mostra título, site e data quando conhecidos, e um estado: **Encontrada na busca**, **Leitura parcial** ou **Página consultada**. A resposta é texto simples: um **[n]** leva à fonte com esse número, e imagens, links ou formatação escritos pela IA ficam como texto. Os limites não mudam pelo que uma página ou a IA diz.
+- **Levar adiante:** abaixo da resposta, abra a prévia com a pergunta, o trecho e as fontes marcadas com o estado delas, e edite o trecho se quiser. Escolha **Um Agente** para transformar o texto em rascunho na conversa sem enviar, ou **Meu Drive** para guardar uma cópia que só você vê, sem link público. Em uma leitura parcial, **Ler o que faltou** mostra a parte seguinte sem gastar outra pesquisa, enquanto ela estiver disponível (cerca de cinco minutos). Um endereço da sua rede ou com senha aparece como **Link particular** e vai sem o endereço.
+- **Pergunta de acompanhamento:** pode levar a pergunta e a resposta anteriores. Em uma pergunta seguinte, a busca na web leva também o texto da pergunta anterior, mas nunca a resposta.
+- **Não fica salvo:** o Mexerica não guarda a pergunta nem a resposta no servidor. O app mantém a última resposta na memória, separada por conta e equipe, até **Nova pergunta** ou até o app fechar.
+- **Se a sua IA não aceitar:** o app avisa e nenhuma pesquisa é gasta. As perguntas são verificadas para chaves e senhas antes de serem enviadas.

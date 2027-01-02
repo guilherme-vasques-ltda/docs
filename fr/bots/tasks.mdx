@@ -1,10 +1,10 @@
 ---
 title: "Travaux"
 sidebarTitle: "Travaux"
-description: "Créez, suivez, organisez et archivez des travaux dans Mexerica, y compris ceux que vos Bots délèguent."
+description: "Créez, suivez, organisez et archivez des travaux dans Mexerica, y compris ceux que vos Agents délèguent."
 ---
 
-Un **Travail** est une conversation à part, consacrée à une demande précise qu’un Bot exécute. Les travaux se trouvent dans l’onglet **Jobs** de la barre latérale, à côté de **Bots** et **Boîte de réception**. Chaque ligne affiche l’icône de l’IA et le titre.
+Un **Travail** est une conversation à part, consacrée à une demande précise qu’un Agent exécute. Les travaux se trouvent dans l’onglet **Jobs** de la barre latérale, à côté de **Conversations** et **Boîte de réception**. Chaque ligne affiche l’icône de l’IA et le titre.
 
 <Note>
 Jusqu’en décembre 2026, l’application appelait les travaux des tâches. Aujourd’hui, une **tâche** est ce que fait une personne. Voir [Mes tâches](/fr/areas/personal).
@@ -14,13 +14,36 @@ Jusqu’en décembre 2026, l’application appelait les travaux des tâches. Auj
 
 Dans l’onglet **Jobs**, cliquez sur **New job**. Choisissez une IA connectée et décrivez la demande dans le premier message. Sur Desktop, vous pouvez aussi taper `/new` dans une conversation.
 
-Pour les travaux qu’un Bot délègue, voir [Chats, travaux et Boîte de réception](/fr/bots/sessions-and-tasks). Pour ceux qu’une automatisation démarre, voir [Automatisations](/fr/bots/automations).
+Pour les travaux qu’un Agent délègue, voir [Chats, travaux et Boîte de réception](/fr/bots/sessions-and-tasks). Pour ceux qu’une automatisation démarre, voir [Automatisations](/fr/bots/automations).
 
 ## Suivre l’avancement
 
 L’indicateur de chaque ligne montre si le travail est en cours, arrêté, en erreur ou en attente de vous. Quand un travail a besoin d’une réponse ou d’une approbation, l’élément va dans la [Boîte de réception](/fr/bots/inbox).
 
 Pour recevoir les notifications push d’un travail, faites un clic droit sur sa ligne et choisissez **Watch job**. Pour les arrêter, choisissez **Unwatch job**.
+
+### Voir tout l’arbre des travaux auxiliaires
+
+**Où cela fonctionne :** versions de Mexerica Desktop postérieures à la 0.186.1. La ligne du modèle demande aussi un serveur à jour.
+
+Ouvrez le résumé du travail (**⌘I** ou **Ctrl+I**). **Travaux auxiliaires** montre les travaux lancés depuis celui-ci, et ceux que ces derniers ont lancés, jusqu’à dix niveaux. Vous ne voyez que les travaux que vous pouvez ouvrir.
+
+- **Pliez et dépliez** une branche avec la flèche à côté ou avec les touches fléchées. Une branche pliée indique si quelque chose à l’intérieur vous attend, a échoué ou est en cours.
+- **Statut :** **En attente de vous**, **En attente**, **En cours**, **Échec**, **Bloqué**, **Prêt à relire**, **Terminé** ou **Non confirmé**. Le statut concerne le dernier tour. Si un travail terminé reçoit un message de plus et que ce tour échoue, le travail affiche **Échec**.
+- **Non confirmé** signifie que Mexerica n’a pas de preuve de la façon dont le travail s’est terminé. Ouvrez-le pour vérifier.
+
+### Vérifier le modèle et l’ordinateur de chaque étape
+
+La deuxième ligne de chaque travail dit ce que l’on sait du modèle :
+
+| Indication | Ce que cela veut dire |
+| :--- | :--- |
+| **Confirmé** | La réponse du fournisseur a nommé ce modèle. |
+| **Configuré** | La connexion était réglée sur ce modèle, mais ne confirme pas lequel a répondu. C’est le cas de Claude Code et de Codex. |
+| **Demandé** | Ce modèle a été demandé lors de la délégation du travail. Cela ne prouve pas ce qui a tourné. |
+| **Modèle non communiqué** | La connexion n’a rien dit sur le modèle. |
+
+Utilisez le bouton de détails de la ligne, ou **Shift+F10**, pour comparer ce qui a été demandé avec ce qui a été communiqué et voir l’ordinateur. L’effort et le mode rapide ne sont jamais confirmés. Cette ligne ne dit rien sur le prix ni la facturation.
 
 ## Organiser les travaux
 
@@ -34,10 +57,10 @@ Sur Desktop, faites un clic droit sur un travail pour voir les actions disponibl
 | **Marquer comme non lu** | Met le travail en évidence dans la liste pour que vous y reveniez. |
 | **Terminé pour l’instant** et **Reporter** | Retirent le travail de la liste active sans l’archiver. Voir [Organiser les conversations](/fr/bots/organize). |
 | **Dissocier du parent** | Détache un travail annexe de la conversation qui l’a créé. |
-| **En faire un Bot** | Transforme un travail indépendant en Bot. Absent sur les travaux annexes. |
+| **En faire un Agent** | Transforme un travail indépendant en Agent. Absent sur les travaux annexes. |
 | **Leave job** | Quitte le travail d’une autre personne. L’application demande confirmation, car vous pourriez perdre l’accès. |
 | **Archive Job** | Retire le travail de la liste. Archiver le travail d’une autre personne le masque seulement pour vous. |
 
 Pour reprendre un travail arrêté ou archivé, envoyez-lui un nouveau message.
 
-Pour partager un travail avec des coéquipiers, voir [Groupes et personnes dans une conversation](/fr/bots/groups). Pour regrouper travaux et Bots selon les dépôts GitHub d’un système, voir [Projets](/fr/areas/projects).
+Pour partager un travail avec des coéquipiers, voir [Groupes et personnes dans une conversation](/fr/bots/groups). Pour regrouper travaux et Agents selon les dépôts GitHub d’un système, voir [Projets](/fr/areas/projects).

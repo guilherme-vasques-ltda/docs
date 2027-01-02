@@ -1,10 +1,10 @@
 ---
 title: "Jobs"
 sidebarTitle: "Jobs"
-description: "Create, follow, organize, and archive jobs in Mexerica, including the ones your Bots delegate."
+description: "Create, follow, organize, and archive jobs in Mexerica, including the ones your Agents delegate."
 ---
 
-A **Job** is an isolated conversation focused on one specific request that a Bot carries out. Jobs live in the **Jobs** sidebar tab, next to **Bots** and **Inbox**. Each row shows the AI icon and the title.
+A **Job** is an isolated conversation focused on one specific request that an Agent carries out. Jobs live in the **Jobs** sidebar tab, next to **Conversations** and **Inbox**. Each row shows the AI icon and the title.
 
 <Note>
 Until December 2026, the app called jobs Tasks. Today, a **task** is what a person does. See [My tasks](/en/areas/personal).
@@ -14,13 +14,36 @@ Until December 2026, the app called jobs Tasks. Today, a **task** is what a pers
 
 In the **Jobs** tab, click **New job**. Pick a connected AI and describe the request in the first message. On Desktop, you can also type `/new` in a conversation.
 
-For jobs a Bot delegates, see [Chats, jobs and Inbox](/en/bots/sessions-and-tasks). For jobs an automation starts, see [Automations](/en/bots/automations).
+For jobs an Agent delegates, see [Chats, jobs and Inbox](/en/bots/sessions-and-tasks). For jobs an automation starts, see [Automations](/en/bots/automations).
 
 ## Follow progress
 
 Each row's indicator shows whether the job is running, stopped, errored, or waiting on you. When a job needs an answer or an approval, the item goes to the [Inbox](/en/bots/inbox).
 
 To get a job's push notifications, right-click its row and choose **Watch job**. To stop them, choose **Unwatch job**.
+
+### See the whole tree of helper jobs
+
+**Where it works:** Mexerica Desktop versions after 0.186.1. The model line also needs an updated server.
+
+Open the job summary (**⌘I** or **Ctrl+I**). **Helper jobs** shows the jobs started from this one, and the jobs those started, up to ten levels deep. You only see jobs you can open.
+
+- **Fold and unfold** a branch with the arrow beside it or with the arrow keys. A folded branch says whether something inside is waiting for you, failed or is running.
+- **Status:** **Waiting for you**, **Waiting**, **Running**, **Failed**, **Blocked**, **Ready for review**, **Done** or **Unconfirmed**. The status is about the last turn. If a finished job gets one more message and that turn fails, the job shows **Failed**.
+- **Unconfirmed** means Mexerica has no proof of how the job ended. Open it to check.
+
+### Check the model and computer of each step
+
+The second line of each row says what is known about the model:
+
+| Label | What it means |
+| :--- | :--- |
+| **Confirmed** | The provider's response named this model. |
+| **Configured** | The connection was set to this model, but does not confirm which one answered. This is the case for Claude Code and Codex. |
+| **Asked** | This model was requested when the job was delegated. It does not prove what ran. |
+| **Model not reported** | The connection said nothing about the model. |
+
+Choose the details button on the row, or press **Shift+F10**, to compare what was asked with what was reported and see the computer. Effort and fast mode are never confirmed. This line says nothing about price or billing.
 
 ## Organize jobs
 
@@ -34,10 +57,10 @@ On Desktop, right-click a job to see the available actions:
 | **Mark as unread** | Highlights the job in the list so you come back to it. |
 | **Done for now** and **Snooze** | Take the job off the active list without archiving it. See [Organize conversations](/en/bots/organize). |
 | **Unlink from parent** | Detaches a helper job from the conversation that created it. |
-| **Make this a Bot** | Turns a standalone job into a Bot. Not shown on helper jobs. |
+| **Make this an Agent** | Turns a standalone job into an Agent. Not shown on helper jobs. |
 | **Leave job** | Leaves someone else's job. The app asks you to confirm, because you may lose access. |
 | **Archive Job** | Removes the job from the list. Archiving someone else's job hides it only for you. |
 
 To resume a stopped or archived job, send it a new message.
 
-To share a job with teammates, see [Groups and people in a conversation](/en/bots/groups). To group jobs and Bots by a system's GitHub repositories, see [Projects](/en/areas/projects).
+To share a job with teammates, see [Groups and people in a conversation](/en/bots/groups). To group jobs and Agents by a system's GitHub repositories, see [Projects](/en/areas/projects).

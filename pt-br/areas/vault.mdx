@@ -1,10 +1,10 @@
 ---
 title: "Cofre"
 sidebarTitle: "Cofre"
-description: "Guarde segredos cifrados nos seus próprios aparelhos, compartilhe itens com os seus Bots e recupere ou remova um aparelho do Cofre."
+description: "Guarde segredos cifrados nos seus próprios aparelhos, compartilhe itens com os seus Agentes e recupere ou remova um aparelho do Cofre."
 ---
 
-O **Cofre** guarda seus segredos — tokens, chaves de API, senhas — cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Bots usam um item pelo nome, e o valor aparece mascarado como `[vault:NAME]` quando o agente o usa.
+O **Cofre** guarda seus segredos — tokens, chaves de API, senhas — cifrados nos seus próprios aparelhos. O servidor guarda apenas dados cifrados e nunca consegue abrir um item. Os Agentes usam um item pelo nome, e o valor aparece mascarado como `[vault:NAME]` quando o agente o usa.
 
 O Cofre fica em **Configurações → Privacidade e segurança → Cofre**. Também funciona no iPhone e no Android, e cada aparelho entra no Cofre separadamente.
 
@@ -27,7 +27,11 @@ Em **Configurações → Privacidade e segurança → Cofre**, você pode criar 
 
 ## Itens
 
-Em **Itens**, dê um nome e um valor ao segredo e escolha com quem compartilhar.
+Tudo fica em uma lista só, separada por tipo: **Senhas**, **Chaves de acesso**, **Documentos**, **Dados pessoais** e **Notas**. Clique em **Adicionar**, escolha o que quer guardar e preencha o formulário. Em **Chaves de acesso**, escolha **Para seus Agentes** para uma chave que os seus Agentes usam ou **Para programas e o terminal** para uma salva pelo nome, que a CLI e os motores leem.
+
+Os aparelhos e a senha do Cofre ficam em **Aparelhos e segurança**, no fim da página.
+
+Para um item salvo pelo nome:
 
 - O valor é cifrado neste computador antes de sair dele.
 - Cada valor pode ter até 64 KiB.
@@ -38,13 +42,14 @@ Em **Itens**, dê um nome e um valor ao segredo e escolha com quem compartilhar.
 - Na lista, use **Mostrar** e **Ocultar** para conferir um valor.
 - No Mac, o Mac pede para você confirmar que é você (Touch ID, Apple Watch ou a senha do Mac) antes de mostrar ou copiar um valor, ou de compartilhar um item com mais um aparelho. Uma confirmação vale 5 minutos e acaba quando a tela bloqueia ou você fecha o app. Cancelar não mostra nada. Tirar acesso nunca pergunta. Nos outros computadores, o Cofre segue como antes.
 - **Excluir** apaga o item de todos os aparelhos e não pode ser desfeito.
-- Um segredo enviado direto no chat é visto pela IA. Para que os Bots usem o segredo sem conhecê-lo, guarde-o no Cofre e mande o agente usá-lo pelo nome.
+- Um segredo enviado direto no chat é visto pela IA. Para que os Agentes usem o segredo sem conhecê-lo, guarde-o no Cofre e mande o agente usá-lo pelo nome.
 
-## Usar com Bots e motores
+## Usar com Agentes e motores
 
-- Os Bots precisam de acesso ao item no computador onde rodam.
+- Os Agentes precisam de acesso ao item no computador onde rodam.
 - O motor Claude Code pode ser conectado com um código de acesso do Cofre: o motor lê o item a cada início. Primeiro, use **Adicionar ao Vault…** para pôr o computador no Cofre e compartilhe o item com ele. Depois, no login do motor, escolha **Usar um código de acesso do Cofre**.
 - O agente confere o valor pelo nome; a saída das ferramentas mostra `[vault:NAME]` no lugar do segredo.
+- Quando um Agente abre um item em um computador, o arquivo com o valor é apagado quando aquele pedido termina, ou antes, se outra pessoa escrever na conversa. Se o computador ficar sem conexão, ele mesmo apaga o arquivo depois de 10 minutos. Uma cópia que o Agente tenha feito nesse meio-tempo não é apagada. Uma chave compartilhada em um projeto continua aberta se quem escreveu também vê o projeto.
 
 ## Pela CLI
 
