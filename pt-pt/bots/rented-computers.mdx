@@ -1,10 +1,10 @@
 ---
 title: "Computadores alugados (Box)"
 sidebarTitle: "Computadores alugados"
-description: "Crie um computador Linux na cloud para os seus Bots, escolha quem o usa, ponha-no em pausa, retome-o e controle os gastos."
+description: "Crie um computador Linux na cloud para os seus Agentes, escolha quem o usa, ponha-no em pausa, retome-o e controle os gastos."
 ---
 
-Uma **Box** é um computador Linux na cloud, com o seu próprio ecrã. Os Bots continuam a trabalhar nela com o seu portátil fechado. Vem com o Claude Code, o Codex, o OpenCode e outras IAs.
+Uma **Box** é um computador Linux na cloud, com o seu próprio ecrã. Os Agentes continuam a trabalhar nela com o seu portátil fechado. Vem com o Claude Code, o Codex, o OpenCode e outras IAs.
 
 <Note>
   Só a vê quando o servidor a oferece. Pode ser um computador alugado à Mexerica ou um computador na conta **instabox** da sua equipa. Os planos da Mexerica ainda não estão à venda.
@@ -34,7 +34,7 @@ Todas as pessoas com quem uma Box está partilhada podem abrir o ecrã dela, nã
 ## Pausar e retomar
 
 - **Pausar:** no menu **⋯** da Box. Deixa de contar para o limite de vCPU do plano.
-- **Retomar:** no mesmo menu. Uma mensagem para um Bot que corra nela também acorda a Box.
+- **Retomar:** no mesmo menu. Uma mensagem para um Agente que corra nela também acorda a Box.
 - **Enquanto acorda:** o cartão mostra **Retomando…** e, se demorar muito, **Está a demorar mais do que o normal…**. Passados 2 minutos, aparece **Tentar de novo**. As suas mensagens esperam por ordem. Tentar de novo não liga a Box duas vezes.
 
 Estes passos só aparecem na Área de trabalho.
@@ -50,18 +50,18 @@ Para mudar isto, abra **⋯ → Definições…** e use **Pausar quando ninguém
 - **Se a Box aloja um site com visitantes:** escolha **Nunca**. Um site não abre com a Box em pausa. Ligada o mês inteiro, são cerca de 730 horas cobradas pela instabox.
 - **Uma Box criada antes desta regra:** um aviso mostra a data em que a pausa passa a aplicar-se.
 
-## O que um Bot pode fazer com uma Box
+## O que um Agente pode fazer com uma Box
 
-Peça no chat. O Bot pode ligar, parar, criar, redimensionar, guardar uma cópia dos discos (snapshot), voltar a uma cópia ou apagar.
+Peça no chat. O Agente pode ligar, parar, criar, redimensionar, guardar uma cópia dos discos (snapshot), voltar a uma cópia ou apagar.
 
 - **Pergunta-lhe sempre primeiro, mesmo com Acesso total:** apagar a Box, apagar uma cópia e voltar a uma cópia. Só o dono pode fazer isto, e não é possível anular.
 - **Redimensionar** desliga primeiro a Box. O que estava a correr para.
-- **Criar e redimensionar** seguem os limites da conta da equipa. Acima deles, o Bot pergunta. Na conta instabox da própria equipa, pergunta sempre.
-- Só funciona numa conversa que você começou e em que está. Em automações, o Bot nunca cria nem apaga Boxes.
+- **Criar e redimensionar** seguem os limites da conta da equipa. Na conta instabox da própria equipa, pergunta sempre.
+- Só funciona numa conversa que você começou e em que está. Em automações, o Agente nunca cria nem apaga Boxes.
 
 ## Contas de computadores
 
-Uma equipa pode ligar as suas próprias contas em fornecedores de computadores e definir limites. A página está em **Conectores → Contas de computadores** na Área de trabalho, e só aparece quando o servidor oferece um fornecedor. Hoje, nenhum vem ligado por predefinição.
+Uma equipa pode ligar as suas próprias contas em fornecedores de computadores e definir limites. A página está em **Conectores → Contas de computadores** na Área de trabalho, e só aparece quando o servidor oferece um fornecedor.
 
 Só um administrador liga, altera ou remove uma conta. Os limites são:
 
@@ -71,7 +71,15 @@ Só um administrador liga, altera ou remove uma conta. Os limites são:
 - **Tamanhos permitidos** (vazio permite qualquer um);
 - **Dólares por dia (opcional)**, quando o fornecedor informa os gastos.
 
-Dentro dos limites, o Bot cria sem perguntar. Acima deles, ou sem conta, pede confirmação. Se não houver ninguém para responder, não cria. Uma conta que ainda tenha computadores não pode ser removida.
+Para criar um computador noutra conta associada, escolha o fornecedor e a conta na conversa. Um administrador tem de aprovar a criação, mesmo dentro dos limites. O fornecedor pode cobrar à equipa. Uma conta que ainda tenha computadores não pode ser removida.
+
+## Executar um comando curto
+
+Peça uma sugestão de onde executar o comando. A ferramenta `sandbox_targets` mostra as opções disponíveis sem criar nada.
+
+Use `auto` para a escolha automática, `cheapest` para o preço por hora mais baixo conhecido, `fastest` para a menor latência conhecida ou `private` para usar apenas a infraestrutura própria.
+
+Verifique o comando e o destino antes de confirmar. A ferramenta `sandbox_run` executa o comando durante um máximo de 20 segundos. Por predefinição, o ambiente é isolado. Numa VPS configurada para este fim, o comando é executado num contentor descartável sem rede. A utilização da conta da equipa exige aprovação de um administrador, respeita os limites e pode ter custos.
 
 ## Plano e vCPU
 

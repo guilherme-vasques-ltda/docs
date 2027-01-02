@@ -17,7 +17,7 @@ Mexerica Power اوپن سورس (Apache-2.0) ہے اور تیسرے فریق ک
 
 | فائل | مقصد |
 | :--- | :--- |
-| `docker-compose.override.yml` | پروڈکشن پروفائل، Redis، بوٹ کے بعد ری اسٹارٹ، ای میل، کنیکٹرز اور ٹنل آن کرتا ہے۔ |
+| `docker-compose.override.yml` | پروڈکشن پروفائل، Redis، ایجنٹ کے بعد ری اسٹارٹ، ای میل، کنیکٹرز اور ٹنل آن کرتا ہے۔ |
 | `env.exemplo` | آپ کی لوکل `.env` میں شامل اضافی متغیرات کا ٹیمپلیٹ (اصل `.env` کبھی کمٹ نہ کریں)۔ |
 | `cloudflared/config.example.yml` | اسناد کے بغیر Cloudflare Tunnel روٹنگ ٹیمپلیٹ۔ |
 | `producao.md` | رول بیک مراحل کے ساتھ ڈیولپمنٹ سے پروڈکشن میں منتقلی کا مرحلہ وار طریقہ۔ |
@@ -25,8 +25,8 @@ Mexerica Power اوپن سورس (Apache-2.0) ہے اور تیسرے فریق ک
 | `backup/README.md` | S3 سے ہم آہنگ بکٹ میں انکرپٹڈ بیک اپ اور بحالی کی مشق۔ |
 | `conferir-arquivos.sh` | بیک اینڈ شروع ہونے سے پہلے جانچتا ہے کہ ہر اسٹوریج کی منزل اور کلید ملتی ہیں۔ |
 | `stun.compose.yml` اور `stun.md` | WebRTC پر لائیو اسکرین کے لیے اختیاری STUN سرور۔ |
-| `whatsapp.compose.yml` | فی Bot WhatsApp کے لیے اختیاری پل۔ |
-| `whatsapp-turns.compose.yml` | WhatsApp پیغامات پر Bots کے جواب۔ |
+| `whatsapp.compose.yml` | فی ایجنٹ WhatsApp کے لیے اختیاری پل۔ |
+| `whatsapp-turns.compose.yml` | WhatsApp پیغامات پر ایجنٹوں کے جواب۔ |
 | `README.md` | ریسیپی کا جائزہ اور سرور کو ظاہر کرنے سے پہلے کیا جانچیں۔ |
 
 environment variables `deploy/mexerica/env.exemplo` میں ہیں۔ [Environment variables](/en/hosting/environment-variables) صفحہ بتاتا ہے کہ ہر ایک کیا آن کرتا ہے، اس کی پہلے سے مقرر قدر اور اسے کیا چاہیے۔
@@ -51,16 +51,16 @@ environment variables `deploy/mexerica/env.exemplo` میں ہیں۔ [Environment
 | فیچر | متغیر |
 | :--- | :--- |
 | پلگ ان کیٹلاگ، صرف دیکھنے کے لیے | `MEXERICA_PLUGIN_CATALOG` |
-| Mexerica کے اپنے ٹولز پر Bots کی کالز کا ریکارڈ، آڈٹ لاگ میں (Redis چاہیے) | `MEXERICA_MCP_CALL_AUDIT` |
-| آٹومیشن جو Bot کو جگانے سے پہلے آپ کا ڈیٹا جانچتی ہے | `MEXERICA_SCHEDULED_READS_GATES` |
+| Mexerica کے اپنے ٹولز پر ایجنٹوں کی کالز کا ریکارڈ، آڈٹ لاگ میں (Redis چاہیے) | `MEXERICA_MCP_CALL_AUDIT` |
+| آٹومیشن جو ایجنٹ کو جگانے سے پہلے آپ کا ڈیٹا جانچتی ہے | `MEXERICA_SCHEDULED_READS_GATES` |
 | انکوگنیٹو | `MEXERICA_PRIVATE_ROOMS` |
-| Bot مصروف ہو تو پیغام قطار میں انتظار کرتا ہے | `MEXERICA_QUEUE_FIRST` |
+| ایجنٹ مصروف ہو تو پیغام قطار میں انتظار کرتا ہے | `MEXERICA_QUEUE_FIRST` |
 | قطار کی ترتیب بدلنا | `MEXERICA_QUEUE_REORDER` |
 | ردعمل | `MEXERICA_REACTIONS` |
 | Skill پیک | `MEXERICA_SKILL_PACKS` |
-| Bot چیٹ میں اپنی ترتیبات میں تبدیلی تجویز کرتا ہے، اور فیصلہ آپ کرتے ہیں | `MEXERICA_CHAT_SETTINGS` |
+| ایجنٹ چیٹ میں اپنی ترتیبات میں تبدیلی تجویز کرتا ہے، اور فیصلہ آپ کرتے ہیں | `MEXERICA_CHAT_SETTINGS` |
 | ہر کنکشن کا اپنا نام | `MEXERICA_CONNECTION_NAMES` |
-| ڈیوائس ایپس، ہر ایک تمام Bots کے لیے بند، جب تک آپ اجازت نہ دیں | `MEXERICA_DEVICE_APPS` |
+| ڈیوائس ایپس، ہر ایک تمام ایجنٹوں کے لیے بند، جب تک آپ اجازت نہ دیں | `MEXERICA_DEVICE_APPS` |
 
 Kubernetes کلسٹر یا Railway پر چلانے کے لیے [Kubernetes with Helm](/en/hosting/kubernetes) اور [Railway](/en/hosting/railway) دیکھیں۔
 
@@ -69,8 +69,8 @@ Kubernetes کلسٹر یا Railway پر چلانے کے لیے [Kubernetes with 
 - **Client IP:** بیک اینڈ دوبارہ بنانے سے پہلے `.env` میں `CLIENT_IP_SOURCE=cloudflare` مقرر کریں۔ پھر rate limits ٹنل کے بجائے Cloudflare کا بتایا ملاقاتی پتہ استعمال کرتے ہیں۔ اس موڈ میں بیک اینڈ صرف ٹنل سے قابلِ رسائی رکھیں اور اس کا port کبھی براہِ راست شائع نہ کریں۔
 - **نام بدلنے سے پہلے نصب سرور:** Compose پروجیکٹ `nuphos-local` سے `mexerica-local` ہو گیا۔ volumes کے پرانے جسمانی نام (`nuphos-local_*`) رہتے ہیں، اس لیے کوئی ڈیٹا منتقل نہیں ہوتا۔ پہلے سے چلتے سرور پر `.env` میں `COMPOSE_PROJECT_NAME=nuphos-local` شامل کریں تاکہ `docker compose` چلتے containers اور networks ڈھونڈ لے۔ اس کے بغیر دوبارہ بنا بیک اینڈ نئے network پر جاتا ہے، جہاں ڈیٹا بیس، Redis یا ٹنل تک رسائی نہیں۔
 - **Bucket نام:** `ARQUIVOS_S3_ENDPOINT` مقرر ہو تو ٹرانسفرز اور Skills Cloudflare R2 میں پہلے سے مقرر buckets `nuphos-file-transfers` اور `nuphos-skills` میں جاتے ہیں۔ `mexerica-file-transfers` اور `mexerica-skills` پر (`ARQUIVOS_TRANSFERENCIAS_BUCKET` اور `ARQUIVOS_SKILLS_BUCKET` میں) تبھی جائیں جب `arquivos-r2.md` کے مطابق objects کاپی کر لیں۔ ہر ٹرانسفر اپنا bucket نام ڈیٹا بیس میں رکھتا ہے، اس لیے کاپی کے بغیر نام بدلنے سے فائلیں گم ہوتی ہیں۔ audit journal RustFS پر `nuphos-journal` bucket میں رہتا ہے۔
-- **انجن والے اکاؤنٹ کا پاس ورڈ:** انجن join token بنانے والے کے اکاؤنٹ سے سائن ان کرتا ہے۔ وہ شخص پاس ورڈ بدلے تو انجن کا سیشن ختم ہو جاتا ہے۔ نیا token بنائیں، `.env` میں قدر بدلیں اور `runtime` سروس دوبارہ بنائیں۔ وہ نئے کمپیوٹر کے طور پر شامل ہو گا: پرانا ہٹانے سے پہلے اپنے Bots اس پر منتقل کریں۔
-- **عارضی ٹرانسفرز:** ٹرانسفر bucket ہر فائل صرف گزرتے ہوئے رکھتا ہے۔ Bot کا کمپیوٹر ڈاؤن لوڈ کی تصدیق کرے تو بیک اینڈ object حذف کرتا ہے۔ bucket میں lifecycle rule لگائیں جو 1 دن سے پرانے objects حذف کرے، تاکہ کبھی تصدیق نہ ہونے والی فائلیں نہ رہیں۔
+- **انجن والے اکاؤنٹ کا پاس ورڈ:** انجن join token بنانے والے کے اکاؤنٹ سے سائن ان کرتا ہے۔ وہ شخص پاس ورڈ بدلے تو انجن کا سیشن ختم ہو جاتا ہے۔ نیا token بنائیں، `.env` میں قدر بدلیں اور `runtime` سروس دوبارہ بنائیں۔ وہ نئے کمپیوٹر کے طور پر شامل ہو گا: پرانا ہٹانے سے پہلے اپنے ایجنٹ اس پر منتقل کریں۔
+- **عارضی ٹرانسفرز:** ٹرانسفر bucket ہر فائل صرف گزرتے ہوئے رکھتا ہے۔ ایجنٹ کا کمپیوٹر ڈاؤن لوڈ کی تصدیق کرے تو بیک اینڈ object حذف کرتا ہے۔ bucket میں lifecycle rule لگائیں جو 1 دن سے پرانے objects حذف کرے، تاکہ کبھی تصدیق نہ ہونے والی فائلیں نہ رہیں۔
 
 ## اختیاری سہولیات آن کریں
 
@@ -78,7 +78,7 @@ Kubernetes کلسٹر یا Railway پر چلانے کے لیے [Kubernetes with 
 
 ### فائلیں، Drive اور والٹ دستاویزات
 
-بیک اینڈ root کے طور پر نہیں چلتا۔ Bot فائلیں یا ٹائپ شدہ والٹ آئٹمز آن کرنے سے پہلے فولڈرز ایک بار اس کے صارف کو دیں:
+بیک اینڈ root کے طور پر نہیں چلتا۔ ایجنٹ فائلیں یا ٹائپ شدہ والٹ آئٹمز آن کرنے سے پہلے فولڈرز ایک بار اس کے صارف کو دیں:
 
 ```sh
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/bot-storage
@@ -138,7 +138,7 @@ Monid کنیکٹر صرف تب پیش کیا جاتا ہے جب آپ اسے `MEX
 | `backend` | `apps/backend/Dockerfile` سے بنتا ہے | Mexerica بیک اینڈ، ایک replica۔ |
 | `runtime` | `ghcr.io/guilherme-vasques-ltda/mexerica-runtime:${RUNTIME_TAG}` | Claude Code انجن، جو آپ کی ٹیم میں کمپیوٹر کے طور پر شامل ہوتا ہے۔ |
 
-Compose پروجیکٹ کا نام `mexerica-local` ہے، اور اس کے volumes جسمانی نام `nuphos-local_*` رکھتے ہیں، اس لیے موجودہ انسٹالیشن اپنا ڈیٹا رکھتی ہے۔ سارا ڈیٹا لوکل volumes میں ہے۔ Redis نہیں: بیک اینڈ ایک replica والے in-memory موڈ میں چلتا ہے۔ Mongo صرف اندرونی `data` network پر ہے، اور agent کوڈ چلانے والا `runtime` اس network پر نہیں۔
+Compose پروجیکٹ کا نام `mexerica-local` ہے، اور اس کے volumes جسمانی نام `nuphos-local_*` رکھتے ہیں، اس لیے موجودہ انسٹالیشن اپنا ڈیٹا رکھتی ہے۔ سارا ڈیٹا لوکل volumes میں ہے۔ Redis نہیں: بیک اینڈ ایک replica والے in-memory موڈ میں چلتا ہے۔ Mongo صرف اندرونی `data` network پر ہے، اور ایجنٹ کوڈ چلانے والا `runtime` اس network پر نہیں۔
 
 ### پیشگی ضروریات
 

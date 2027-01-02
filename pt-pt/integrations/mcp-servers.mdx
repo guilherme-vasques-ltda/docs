@@ -1,7 +1,7 @@
 ---
 title: "Servidores MCP"
 sidebarTitle: "Servidores MCP"
-description: "Ligue uma ferramenta interna ou um serviço fora do catálogo aos seus Bots com um servidor MCP remoto."
+description: "Ligue uma ferramenta interna ou um serviço fora do catálogo aos seus Agentes com um servidor MCP remoto."
 ---
 
 O **MCP** (Model Context Protocol) é uma norma que deixa uma IA usar ferramentas de outro sistema. Adicione um servidor MCP quando a sua equipa usa uma ferramenta interna ou um serviço que não está na [lista de conectores](/pt-pt/integrations/connector-catalog).
@@ -26,10 +26,10 @@ O **MCP** (Model Context Protocol) é uma norma que deixa uma IA usar ferramenta
     Em **Extra information (headers)**, clique em **Adicionar cabeçalho**. O mais comum é `Authorization` com o valor `Bearer` e a sua chave. Os valores ficam cifrados e nunca mais são mostrados.
   </Step>
   <Step title="Teste e guarde">
-    Clique em **Testar ligação** para ver as ferramentas que o servidor oferece. Depois clique em **Guardar**.
+    Clique em **Testar ligação** para ver as ferramentas que o servidor oferece. Depois clique em **Guardar**. O Mexerica testa a configuração guardada. Se o teste falhar, tente novamente ou edite o mesmo servidor. Não precisa de o adicionar outra vez.
   </Step>
-  <Step title="Autorize os Bots">
-    Escolha que Bots o podem usar e o que cada um pode fazer. Veja [Permissões dos Bots](/pt-pt/integrations/bot-permissions).
+  <Step title="Autorize os Agentes">
+    Escolha que Agentes o podem usar e o que cada um pode fazer. Veja [Permissões dos Agentes](/pt-pt/integrations/bot-permissions).
   </Step>
 </Steps>
 
@@ -45,9 +45,18 @@ O **MCP** (Model Context Protocol) é uma norma que deixa uma IA usar ferramenta
   Os servidores MCP que configurar no próprio Claude Code ou Codex ficam no seu computador. Não aparecem em **Conectores**.
 </Note>
 
+## Deixar os colegas usarem (Desktop)
+
+Sem esta opção, o Agente só usa o servidor quando é você a escrever-lhe. Para os colegas também o usarem, abra as definições do Agente e ligue **Os colegas podem usar os conectores da equipa através deste Agente**, abaixo de **Público**. A opção começa desligada e só aparece quando o Agente tem um servidor MCP da equipa.
+
+- Nas conversas deste Agente que partilhar, os colegas poderão ver e alterar o que há nos conectores próprios (MCP) que escolheu para ele, mesmo sem serem Administradores.
+- Quando algo pedir aprovação, quem escreveu é que aprova.
+- Com o Acesso total ligado, nada pede aprovação, nem para os colegas.
+- Só funciona enquanto for Administrador da equipa.
+
 ## Quando um servidor lhe pergunta alguma coisa (Área de trabalho)
 
-Enquanto conversas com um Bot, um servidor MCP que ele use pode fazer uma pausa e pedir-lhe informação. Aparece um cartão por cima da caixa de mensagem com o nome do servidor, uma nota de que o pedido vem de um servidor externo e a pergunta. Há dois tipos de cartão:
+Enquanto conversas com um Agente, um servidor MCP que ele use pode fazer uma pausa e pedir-lhe informação. Aparece um cartão por cima da caixa de mensagem com o nome do servidor, uma nota de que o pedido vem de um servidor externo e a pergunta. Há dois tipos de cartão:
 
 - **Formulário curto:** até 20 campos (texto, número, data, uma escolha ou algumas caixas de verificação). Os campos obrigatórios têm um `*`. Clique em **Submit** para responder ou em **Recusar**.
 - **Ligação externa:** clique em **Open HTTPS link & continue** ou **Recusar**. A ligação só abre no navegador quando clica, e tem de ser um endereço `https://` na internet pública.
@@ -56,12 +65,12 @@ Convém saber:
 
 - Os formulários nunca pedem palavras-passe, chaves, códigos nem números de cartão. Um servidor que tente é recusado.
 - Se houver vários pedidos à espera, o cartão mostra quantos mais há.
-- A resposta do Bot espera por si enquanto o cartão está aberto. Um pedido sem resposta durante 5 minutos é descartado, e parar a resposta cancela-o.
+- A resposta do Agente espera por si enquanto o cartão está aberto. Um pedido sem resposta durante 5 minutos é descartado, e parar a resposta cancela-o.
 - Estes cartões só aparecem em conversas em que é você a escrever, nunca em automações nem canais. Só você lhes pode responder.
 
 ## Aviso de descrição estranha (Área de trabalho)
 
-A descrição de uma ferramenta é escrita por quem fez o servidor, e pode tentar dar ordens escondidas ao Bot. Quando a Mexerica desconfia, o pedido de aprovação mostra um aviso.
+A descrição de uma ferramenta é escrita por quem fez o servidor, e pode tentar dar ordens escondidas ao Agente. Quando a Mexerica desconfia, o pedido de aprovação mostra um aviso.
 
 1. Clique em **Ver a descrição da ferramenta** e leia-a.
 2. Escolha **Aprovar uma vez** ou **Negar**.
@@ -70,7 +79,7 @@ O aviso é apenas um indício: não haver aviso não prova que a ferramenta é s
 
 ## Prompts MCP no menu `/` (Área de trabalho)
 
-Os prompts oferecidos pelos servidores MCP que um Bot pode usar aparecem no menu `/` da caixa de mensagem, com a etiqueta **MCP** e o nome do servidor.
+Os prompts oferecidos pelos servidores MCP que um Agente pode usar aparecem no menu `/` da caixa de mensagem, com a etiqueta **MCP** e o nome do servidor.
 
 1. Escreva `/` na caixa de mensagem e escolha um prompt com a etiqueta **MCP**.
 2. Preencha os campos na janela que se abre. Os obrigatórios têm um `*`, e cada um aceita até 2000 caracteres.
@@ -82,3 +91,5 @@ As imagens e outras partes que não são texto ficam de fora. Os prompts muito l
 ## No sentido contrário
 
 Para deixar outra app de IA usar a Mexerica através de MCP, veja [API e MCP](/en/developers/api-and-mcp).
+
+Quando outra aplicação usa o Mexerica através do MCP, um token de Agente só pode retirar da fila mensagens enviadas com esse mesmo token. As tarefas automáticas não podem retirar mensagens. Só o utilizador pode responder a perguntas ou aprovar o uso de ferramentas.

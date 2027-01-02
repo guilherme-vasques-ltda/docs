@@ -1,24 +1,24 @@
 ---
 title: "Loopy"
 sidebarTitle: "Loopy"
-description: "Pozwól Botowi automatycznie wracać do otwartej sprawy, śledź zużycie tokenów i sprawdź dokładne limity Loopów."
+description: "Pozwól Agentowi automatycznie wracać do otwartej sprawy, śledź zużycie tokenów i sprawdź dokładne limity Loopów."
 ---
 
-**Loop** to kontrolne sprawdzenie, które Bot sam sobie planuje, gdy czeka na coś nieskończonego — pull request w przeglądzie, wdrożenie albo odpowiedź z zewnątrz.
+**Loop** to kontrolne sprawdzenie, które Agent sam sobie planuje, gdy czeka na coś nieskończonego — pull request w przeglądzie, wdrożenie albo odpowiedź z zewnątrz.
 
-Bot tworzy Loop podczas rozmowy z powodem (do 200 znaków), instrukcją sprawdzenia (do 1 000 znaków) i terminem (**od 1 godziny do 30 dni**, domyślnie **7 dni**).
+Agent tworzy Loop podczas rozmowy z powodem (do 200 znaków), instrukcją sprawdzenia (do 1 000 znaków) i terminem (**od 1 godziny do 30 dni**, domyślnie **7 dni**).
 
 ## Poproś o Loop
 
-Poproś w rozmowie z Botem, w dowolnej aplikacji. Na przykład: „Śledź ten pull request i daj mi znać, gdy zostanie zatwierdzony”. Powiedz też, jak długo ma próbować, jeśli to ważne. Pierwsze sprawdzenie odbywa się po 15 minutach, chyba że poprosisz o inny czas.
+Poproś w rozmowie z Agentem, w dowolnej aplikacji. Na przykład: „Śledź ten pull request i daj mi znać, gdy zostanie zatwierdzony”. Powiedz też, jak długo ma próbować, jeśli to ważne. Pierwsze sprawdzenie odbywa się po 15 minutach, chyba że poprosisz o inny czas.
 
 ## Jak to działa i limity
 
 - **Rosnące odstępy:** jeśli sprawa nadal jest otwarta, sprawdzenia odbywają się rzadziej: **15 minut → 1 godzina → 4 godziny → 1 dzień**, aż do rozwiązania, wygaśnięcia lub wyczerpania prób (minimalny odstęp 10 minut).
 - **Liczba sprawdzeń na Loop:** od **1 do 20 sprawdzeń** (domyślnie: **8**).
-- **Limity aktywnych:** do **10 aktywnych Loopów na Bota** i **30 aktywnych Loopów na osobę**.
+- **Limity aktywnych:** do **10 aktywnych Loopów na Agenta** i **30 aktywnych Loopów na osobę**.
 - **Być może zapomniane:** aktywne Loopy osiągające **3 lub więcej sprawdzeń** bez rozwiązania otrzymują oznaczenie **Być może zapomniane**.
-- **Bezpieczeństwo:** przebudzenie Loopu **nigdy nie zatwierdza nowych akcji** — wszystkie uprawnienia narzędzi nadal obowiązują. Przy ostatnim nierozwiązanym sprawdzeniu Bot zamyka go jako **Poddany** (wynik do 300 znaków).
+- **Bezpieczeństwo:** przebudzenie Loopu **nigdy nie zatwierdza nowych akcji** — wszystkie uprawnienia narzędzi nadal obowiązują. Przy ostatnim nierozwiązanym sprawdzeniu Agent zamyka go jako **Poddany** (wynik do 300 znaków).
 - **Przechowywanie:** zakończone Loopy pozostają widoczne przez **30 dni** przed automatycznym wyczyszczeniem.
 
 ## Panel Loopów
@@ -31,14 +31,19 @@ Panel wyświetla aktywne i zakończone Loopy wraz z **Wydano w tym tygodniu**, w
 | :--- | :--- |
 | **Aktywny** | Zaplanowany do kolejnego sprawdzenia. |
 | **Wstrzymany** | Zatrzymany, dopóki go nie wznowisz. |
-| **Rozstrzygnięty** | Oczekiwany warunek został spełniony i Bot zamknął Loop. |
+| **Rozstrzygnięty** | Oczekiwany warunek został spełniony i Agent zamknął Loop. |
 | **Poddany** | Wyczerpał sprawdzenia lub osiągnął termin bez rozwiązania. |
-| **Usunięty** | Anulowany przez Ciebie lub Bota. |
+| **Usunięty** | Anulowany przez Ciebie lub Agenta. |
 
 Jeśli Berga proponuje wstrzymanie, wznowienie lub anulowanie Loopu, pokazuje kartę i czeka na Twoje potwierdzenie. Jeśli Loop zmienił się po propozycji, propozycja jest odrzucana.
 
-Aby zajrzeć pod adres internetowy tylko raz, bez budzenia Bota, użyj [jednorazowego sprawdzenia](/pl/bots/one-time-checks).
+Aby zajrzeć pod adres internetowy tylko raz, bez budzenia Agenta, użyj [jednorazowego sprawdzenia](/pl/bots/one-time-checks).
 
 <Note>
   Dostępność Loopów zależy od funkcji serwera. Na starszych serwerach panel i narzędzia Loop są ukryte.
 </Note>
+
+
+Na Desktop otwórz Cele w szczegółach Agenta lub kalendarzu automatyzacji. Wybierz wartość, kierunek i termin. W pilotażu licz zaległe zadania z własnej listy albo wpisuj wartości ręcznie. Lista jest sprawdzana przy zapisie, według wybranej częstotliwości, na żądanie i przed terminem. Pauza zatrzymuje sprawdzanie. Po utracie dostępu zostaje ostatnia potwierdzona liczba, a cel jest wstrzymany. Bez kontroli końcowej wynik pozostaje niesprawdzony. Wieża pokazuje cele wymagające uwagi. Odczyt celu nie zużywa środków AI i nie wysyła wiadomości.
+
+Możesz poprawić wartość ręczną w tej samej minucie. Jeśli odczyt się nie powiedzie, poprzednia liczba z datą pozostaje widoczna, ale nie potwierdza wyniku.

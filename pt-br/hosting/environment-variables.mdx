@@ -119,7 +119,7 @@ Cada chave tem 32 bytes, em hexadecimal ou base64. Gere com `openssl rand -hex 3
 
 | Variável | Padrão | O que faz |
 | :--- | :--- | :--- |
-| `MEXERICA_BOT_STORAGE` | Desligado | Liga os arquivos dos Bots. |
+| `MEXERICA_BOT_STORAGE` | Desligado | Liga os arquivos dos Agentes. |
 | `MEXERICA_BOT_STORAGE_SHARED` | Desligado | Liga também os espaços de grupos e da equipe. |
 | `MEXERICA_BOT_STORAGE_DIR` | `~/.mexerica/storage` | Pasta dos arquivos no disco do servidor. A receita usa `/data/bot-storage`. |
 | `MEXERICA_BOT_STORAGE_MAX_FILE_MB` † | `100` | Tamanho máximo de cada arquivo, em MiB, de 1 a 5.120. |
@@ -132,10 +132,10 @@ Cada chave tem 32 bytes, em hexadecimal ou base64. Gere com `openssl rand -hex 3
 | `MEXERICA_BOT_STORAGE_MANAGED_REGION` † | `auto` | Região desse bucket. |
 | `MEXERICA_BOT_STORAGE_FREE_MB` | 1.024 no bucket do servidor; sem limite no disco | Espaço de cada pessoa, em MiB. |
 | `MEXERICA_BOT_STORAGE_ALERT_GB` † | — | Avisa nos registros do servidor quando o total passar desse valor. |
-| `MEXERICA_BOT_STORAGE_DEVICE` | Desligado | Permite guardar os arquivos privados de um Bot no computador do dono. |
+| `MEXERICA_BOT_STORAGE_DEVICE` | Desligado | Permite guardar os arquivos privados de um Agente no computador do dono. |
 | `MEXERICA_DRIVE_SERVER_DISK` | Desligado | Guarda os documentos do Drive no disco do servidor. É o caminho mais simples em um servidor próprio. |
 | `MEXERICA_DRIVE_MANAGED` | Desligado | Guarda os documentos do Drive no bucket do servidor. |
-| `MEXERICA_BOT_DELETION` | Ligado | Permite apagar de vez um Bot arquivado, com os arquivos dele. Precisa dos arquivos ligados. |
+| `MEXERICA_BOT_DELETION` | Ligado | Permite apagar de vez um Agente arquivado, com os arquivos dele. Precisa dos arquivos ligados. |
 | `MEXERICA_SEARCH_IN_FILES` | Ligado | Permite buscar dentro de PDFs e arquivos `.zip` anexados. |
 
 Na receita de produção, antes de ligar `MEXERICA_BOT_STORAGE`, passe a pasta ao usuário do backend uma vez:
@@ -156,7 +156,8 @@ Fora do Compose, preencha estes endereços e chaves. No Compose, a pilha já def
 | `ATLAS_SKILLS_BUCKET`<br />`ATLAS_SKILLS_S3_ACCESS_KEY_ID`<br />`ATLAS_SKILLS_S3_SECRET_ACCESS_KEY`<br />`ATLAS_SKILLS_S3_ENDPOINT` | — | Bucket, chaves e endereço das skills da equipe. Sem bucket, elas ficam desligadas. |
 | `JOURNAL_S3_BUCKET`<br />`JOURNAL_AWS_ACCESS_KEY_ID`<br />`JOURNAL_AWS_SECRET_ACCESS_KEY`<br />`JOURNAL_S3_ENDPOINT` | — | Onde o diário de auditoria é selado. Precisa de Redis. |
 | `JOURNAL_HMAC_KEY` † | — | Chave das marcas usadas no lugar do texto removido do diário. |
-| `JOURNAL_RETENTION_DAYS` † | `400` | Dias que o diário é guardado. |
+| `JOURNAL_RETENTION_DAYS` † | `400` | Dias que as cópias seladas ficam guardadas. |
+| `AGENT_JOURNAL_RETENTION_DAYS` | `0`, guarda tudo; na receita, `30` | Dias que o registro de auditoria guarda o que os Agentes fizeram. Não vale enquanto `JOURNAL_S3_BUCKET` estiver definida, e a receita a define. Para usar o prazo nela, deixe `MEXERICA_JOURNAL_BUCKET` vazia. |
 
 ## Cofre
 
@@ -176,32 +177,33 @@ Na receita de produção, antes de ligar `MEXERICA_VAULT_ENTRIES`, passe a pasta
 docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:bun /data/vault-files
 ```
 
-## Conversas e Bots
+## Conversas e Agentes
 
 | Variável | Padrão | O que faz |
 | :--- | :--- | :--- |
-| `MEXERICA_QUEUE_FIRST` | Ligado | A mensagem espera na fila enquanto o Bot trabalha. |
+| `MEXERICA_QUEUE_FIRST` | Ligado | A mensagem espera na fila enquanto o Agente trabalha. |
 | `MEXERICA_QUEUE_REORDER` | Ligado | Permite mudar a ordem das mensagens na fila. |
 | `MEXERICA_OFFLINE_SEND` | Ligado | Entrega uma vez só as mensagens escritas sem conexão. |
 | `MEXERICA_REACTIONS` | Ligado | Reações nas mensagens. |
-| `MEXERICA_CHAT_SETTINGS` | Ligado | O Bot pode propor mudanças de ajustes na conversa. |
+| `MEXERICA_CHAT_SETTINGS` | Ligado | O Agente pode propor mudanças de ajustes na conversa. |
 | `MEXERICA_CONVERSATION_REWIND` | Ligado | Voltar a conversa a uma resposta anterior. |
 | `MEXERICA_TURN_UNDO` | Ligado | Desfazer as mudanças de arquivos de uma resposta. |
-| `MEXERICA_TURN_PAUSE` | Ligado | Pausa um Bot que fica se repetindo e espera você decidir. Precisa de Redis. |
+| `MEXERICA_TURN_PAUSE` | Ligado | Pausa um Agente que fica se repetindo e espera você decidir. Precisa de Redis. |
 | `MEXERICA_PRIVATE_ROOMS` | Ligado | Conversas em Incógnito. |
-| `MEXERICA_RESERVED_BOTS` | Ligado | Criar Bots reservados. |
-| `MEXERICA_PUBLIC_BOTS` | Ligado | Bots públicos na equipe. Precisa de um endereço público `https://`. |
-| `MEXERICA_PUBLIC_BOTS_DAILY_TURNS` | `20` | Respostas por dia de um Bot público usado sem o dono. `0` desliga. |
+| `MEXERICA_RESERVED_BOTS` | Ligado | Criar Agentes reservados. |
+| `MEXERICA_PUBLIC_BOTS` | Ligado | Agentes públicos na equipe. Precisa de um endereço público `https://`. |
+| `MEXERICA_PUBLIC_BOTS_DAILY_TURNS` | `20` | Respostas por dia de um Agente público usado sem o dono. `0` desliga. |
 | `MEXERICA_BOT_DATA` | Ligado | Números com data guardados no computador da pessoa. |
-| `MEXERICA_DECISION_FILES` | Desligado | Arquivos anexados às perguntas de um Bot. |
+| `MEXERICA_DECISION_FILES` | Desligado | Arquivos anexados às perguntas de um Agente. |
 | `MEXERICA_DEVICE_APPS` | Ligado | Apps do dispositivo, como Calendário e Lembretes. Cada pessoa ainda precisa permitir. |
 | `MEXERICA_MODEL_CATALOG` | Ligado | Lê uma vez por dia duas listas públicas de modelos para marcar os novos. |
 | `MEXERICA_USAGE_SPIKE` | Ligado | Avisa a pessoa quando o uso dela fica muito acima do normal. |
 | `MEXERICA_CUA_ALLOWED_APPS` † | Sem lista | Únicos apps que um agente pode usar no computador, separados por vírgula. |
-| `MEXERICA_ENGINE_ENABLED` | Desligado | Permite usar o motor Mexerica Engine no computador do dono do Bot. |
+| `MEXERICA_ENGINE_ENABLED` | Desligado | Permite usar o motor Mexerica Engine no computador do dono do Agente. |
 | `AGENT_AUTO_ARCHIVE_IDLE_DAYS` † | `7` | Dias parada até uma conversa ser arquivada, até 365. `0` desliga. |
 | `MEXERICA_IDLE_MEMORY_MINUTES` † | `15` | Minutos até reduzir a memória de conversas terminadas, de 1 a 55. `0` desliga. |
 | `MEXERICA_IDLE_HIBERNATION` | Ligado | Para o programa do agente depois de 30 minutos parado e o retoma na próxima mensagem. |
+| `MEXERICA_IDLE_SESSION_HOURS` | `4` | Horas antes de o servidor liberar a memória de uma conversa parada sem encerrá-la. Use de 4 a 720 horas, nunca menos que o prazo da sessão no motor, ou `0` para desligar. Valores de 1 a 3 contam como 4. |
 | `ATLAS_AGENT_MAX_OUTPUT_TOKENS` † | `32000` | Limite de tokens de saída de cada resposta, até 128.000. |
 | `MEXERICA_SHARED_TASKS_READ`<br />`MEXERICA_SHARED_TASKS_WRITE` | Desligado | Tarefas compartilhadas entre pessoas, em teste. Escrever exige ler. |
 
@@ -219,6 +221,10 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_PROJECT_NOTES` | Ligado | Notas e decisões dos projetos. |
 | `MEXERICA_PROJECT_DELIVERABLES` | Ligado | Entregáveis. |
 | `MEXERICA_DELIVERABLE_COMMENTS` | Ligado | Comentários nos entregáveis. |
+| `MEXERICA_DELIVERABLE_SHORTCUTS` | Ligado | Atalhos de entregáveis no Drive de cada pessoa. |
+| `MEXERICA_DELIVERABLE_SHORTCUTS_PILOT` | Vazio | Ids das equipes, separados por vírgula, que têm o recurso acima. Vazio vale para todas. |
+| `MEXERICA_DELIVERABLE_CORRECTIONS` | Ligado | Correções dos entregáveis, confirmadas por uma pessoa. |
+| `MEXERICA_DELIVERABLE_CORRECTIONS_PILOT` | Vazio | Ids das equipes, separados por vírgula, que têm o recurso acima. Vazio vale para todas. |
 | `MEXERICA_WORKFLOWS` | Ligado | Fluxos de trabalho. |
 | `MEXERICA_WORKFLOW_REPAIRS` | Ligado | Modelo que conserta uma automação parada. |
 
@@ -229,8 +235,8 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_LOOPS` | Ligado | Loops. |
 | `MEXERICA_HELD_MESSAGES` | Ligado | Segura para você decidir uma chamada de webhook que parece uma ordem escondida. |
 | `MEXERICA_SCHEDULED_CHECKS` | Ligado | Verificações únicas em um horário marcado. |
-| `MEXERICA_SCHEDULED_READS_GATES` | Ligado | Automações que conferem os dados da própria pessoa antes de acordar o Bot. |
-| `MEXERICA_SCHEDULED_HTTP_GATES` | Desligado | Automações que conferem um endereço da internet antes de acordar o Bot. |
+| `MEXERICA_SCHEDULED_READS_GATES` | Ligado | Automações que conferem os dados da própria pessoa antes de acordar o Agente. |
+| `MEXERICA_SCHEDULED_HTTP_GATES` | Desligado | Automações que conferem um endereço da internet antes de acordar o Agente. |
 | `MEXERICA_SCHEDULED_EXEC_GATES` | Desligado | Automações que rodam um programa permitido no servidor. Ligue só se entender o risco. |
 | `MEXERICA_SCHEDULED_EXEC_GATE_ALLOWLIST` | — | Programas permitidos na opção anterior, separados por vírgula. Vazia, nenhum. |
 | `MEXERICA_SCHEDULED_GATE_MAX_CONCURRENT` | `4` | Verificações ao mesmo tempo, de 1 a 16. |
@@ -240,12 +246,12 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 
 | Variável | Padrão | O que faz |
 | :--- | :--- | :--- |
-| `MEXERICA_BERGA_FULL_ACCESS` | Ligado | O Berga usa as mesmas ferramentas e conexões dos Bots da pessoa. Desligado, só coordena. |
+| `MEXERICA_BERGA_FULL_ACCESS` | Ligado | O Berga usa as mesmas ferramentas e conexões dos Agentes da pessoa. Desligado, só coordena. |
 | `MEXERICA_BERGA_DIRECTOR` | Ligado | Modo Diretor. |
 | `MEXERICA_BERGA_AUTOPILOT_SCHEDULER` | Ligado | Verificações automáticas em segundo plano. Cada pessoa ainda escolhe usar. |
 | `MEXERICA_BERGA_AUTOPILOT_AUTO` | Ligado | Respostas automáticas com limites. Cada pessoa ainda escolhe usar. |
 | `MEXERICA_BERGA_OUTCOMES` | Ligado | Cada etapa termina com um resultado na Torre de controle. |
-| `MEXERICA_BERGA_UNTIL` | Ligado | Pedir que um Bot repita uma etapa até o pull request passar. |
+| `MEXERICA_BERGA_UNTIL` | Ligado | Pedir que um Agente repita uma etapa até o pull request passar. |
 | `MEXERICA_BERGA_DELEGATION_GUIDE` | Ligado | Guia de qual IA usar em cada pedido. |
 
 ## Skills e plugins
@@ -258,7 +264,7 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_SKILL_APPROVAL` | Ligado | Cada equipe decide se skills novas precisam de aprovação. |
 | `MEXERICA_PLUGIN_CATALOG` | Ligado | Catálogo de plugins, só para ver. |
 | `MEXERICA_PLUGIN_PLATFORM` | Desligado | Ferramentas e trabalhos de plugins. |
-| `MEXERICA_BOT_PACKS` | Ligado | Escolher como cada Bot carrega cada conector. |
+| `MEXERICA_BOT_PACKS` | Ligado | Escolher como cada Agente carrega cada conector. |
 | `MEXERICA_MAP_TILE_URL` | OpenStreetMap | Servidor dos mapas no chat, com `{z}`, `{x}` e `{y}` no endereço. |
 
 ## Conectores
@@ -271,20 +277,20 @@ docker compose run --rm --no-deps --user root --entrypoint chown backend -R bun:
 | `MEXERICA_LINEAR`<br />`MEXERICA_CALENDLY` † | Ligado | Linear e Calendly com a conta de cada pessoa. |
 | `MEXERICA_OTTO_ENABLED` † | Ligado | Conector Otto. Precisa de `MEXERICA_OTTO_ENCRYPTION_KEY` ou da chave geral. |
 | `MEXERICA_MAIL` | Ligado | Plugin de e-mail. Precisa de `LINEAR_TOKEN_ENCRYPTION_KEY`. |
-| `MEXERICA_COMPOSIO_API_KEY` | — | Chave do Composio, que liga os serviços do Mexerica Plugins. |
-| `MEXERICA_COMPOSIO_WEBHOOK_SECRET` † | — | Segredo do webhook do Composio, em `/webhooks/composio`. Necessário para gatilhos de e-mail e agenda. |
-| `MEXERICA_COMPOSIO_CATALOG` | Desligado | Catálogo completo do Mexerica Plugins. Precisa da chave do Composio. |
+| `MEXERICA_COMPOSIO_API_KEY` | — | Chave do Mexerica Plugins, que liga os serviços dele. |
+| `MEXERICA_COMPOSIO_WEBHOOK_SECRET` † | — | Segredo do webhook do Mexerica Plugins, em `/webhooks/composio`. Necessário para gatilhos de e-mail e agenda. |
+| `MEXERICA_COMPOSIO_CATALOG` | Desligado | Catálogo completo do Mexerica Plugins. Precisa da chave do Mexerica Plugins. |
 | `MEXERICA_COMPOSIO_CATALOG_GOOGLEDRIVE`<br />`MEXERICA_COMPOSIO_CATALOG_GOOGLECALENDAR`<br />`MEXERICA_COMPOSIO_CATALOG_GMAIL`<br />`MEXERICA_COMPOSIO_CATALOG_FIGMA`<br />`MEXERICA_COMPOSIO_CATALOG_TRELLO` | Desligado | Passam cada serviço para o catálogo. Figma e Trello também precisam das conexões da equipe. |
 | `MEXERICA_COMPOSIO_TEAM` | Desligado | Conexões da equipe no catálogo. |
 | `MEXERICA_COMPOSIO_GENERIC_KEYS` | Desligado | Serviços do catálogo que usam a chave da própria pessoa. |
 | `MEXERICA_COMPOSIO_PROJECT_CONNECTORS` | Desligado | Conectores que valem só para um projeto. |
 | `MEXERICA_CHAT_CONNECT` | Ligado | Conectar um serviço por um cartão na conversa. |
 | `MEXERICA_CONNECTION_NAMES` | Ligado | Nome próprio para cada conexão. |
-| `MEXERICA_GMAIL_ACCOUNTS` | Desligado | Várias contas do Gmail por pessoa, liberadas por Bot. |
-| `MEXERICA_GMAIL_REVIEW` | Desligado | O Bot propõe um e-mail, e o dono revisa e envia. Precisa da chave geral. |
+| `MEXERICA_GMAIL_ACCOUNTS` | Desligado | Várias contas do Gmail por pessoa, liberadas por Agente. |
+| `MEXERICA_GMAIL_REVIEW` | Desligado | O Agente propõe um e-mail, e o dono revisa e envia. Precisa da chave geral. |
 | `MEXERICA_GOOGLE_CALENDAR`<br />`MEXERICA_CALENDAR_FEEDS` | Ligado | Google Agenda de cada pessoa e agendas por link. |
 | `GOOGLE_CALENDAR_OAUTH_CLIENT_ID`<br />`GOOGLE_CALENDAR_OAUTH_CLIENT_SECRET` | — | Cliente OAuth só da agenda. Retorno: `/mexerica/google-calendar/oauth/callback`. |
-| `MEXERICA_GOOGLE_CALENDAR_AGENT` | Desligado | Leitura da agenda pelos Bots. Precisa de outro cliente OAuth, em outro projeto do Google Cloud. |
+| `MEXERICA_GOOGLE_CALENDAR_AGENT` | Desligado | Leitura da agenda pelos Agentes. Precisa de outro cliente OAuth, em outro projeto do Google Cloud. |
 | `GOOGLE_CALENDAR_AGENT_OAUTH_CLIENT_ID`<br />`GOOGLE_CALENDAR_AGENT_OAUTH_CLIENT_SECRET` | — | Esse outro cliente. Retorno: `/mexerica/google-calendar/agent/oauth/callback`. |
 | `CONNECTOR_OAUTH_DEFERRED_BIND` | Desligado | Guarda o acesso de um conector até o aplicativo de quem pediu concluir a conexão. |
 | `MEXERICA_MCP_CALL_AUDIT` | Ligado | Registra as chamadas de ferramentas na auditoria, sem o conteúdo. |
@@ -313,8 +319,8 @@ O endereço de retorno de cada serviço fica no endereço público do backend.
 | `CLOUDFLARE_OAUTH_CLIENT_ID` †<br />`CLOUDFLARE_OAUTH_CLIENT_SECRET` †<br />`CLOUDFLARE_OAUTH_SETUP_REDIRECT` † | — | App OAuth da Cloudflare. |
 | `MEXERICA_CODING_PLUGIN_TEAMS` | Todas as equipes | Equipes que podem conectar Capy, Devin, Cursor, Paradev e T3. |
 | `MEXERICA_CODING_PLUGIN_DISABLED` | — | Quais desses serviços desligar: `capy`, `devin`, `cursor`, `paradev`, `t3`. |
-| `MEXERICA_GROK_BRIDGE_ENABLED` | Ligado em produção | Grok como Bot de fora. |
-| `MEXERICA_BOT_BRIDGE_DOTS` | Ligado | Dots (ChatGPT) como Bot de fora. |
+| `MEXERICA_GROK_BRIDGE_ENABLED` | Ligado em produção | Grok como Agente de fora. |
+| `MEXERICA_BOT_BRIDGE_DOTS` | Ligado | Dots (ChatGPT) como Agente de fora. |
 
 ## WhatsApp
 
@@ -322,12 +328,12 @@ A ligação com o WhatsApp Web não é oficial. Para usar, acrescente `whatsapp.
 
 | Variável | Padrão | O que faz |
 | :--- | :--- | :--- |
-| `MEXERICA_WHATSAPP` | Desligado | Liga o WhatsApp por Bot. |
-| `MEXERICA_WHATSAPP_HOST` | Desligado | Roda a ligação no computador do Bot. As mensagens ficam nele, e o servidor guarda só avisos. |
+| `MEXERICA_WHATSAPP` | Desligado | Liga o WhatsApp por Agente. |
+| `MEXERICA_WHATSAPP_HOST` | Desligado | Roda a ligação no computador do Agente. As mensagens ficam nele, e o servidor guarda só avisos. |
 | `MEXERICA_WHATSAPP_BRIDGE_TOKEN` | — | Segredo entre o servidor e a ponte, com 32 caracteres ou mais. |
 | `MEXERICA_WHATSAPP_SESSION_KEY` | — | Chave de 32 bytes que protege as sessões do WhatsApp. |
-| `MEXERICA_WHATSAPP_KEEP_GROUPS` | Ligado | Guarda mensagens de grupos para o dono ler, mesmo sem o Bot responder. |
-| `MEXERICA_WHATSAPP_RUN_TURNS` | Desligado | O Bot responde às mensagens recebidas, com o motor Claude Code dele. |
+| `MEXERICA_WHATSAPP_KEEP_GROUPS` | Ligado | Guarda mensagens de grupos para o dono ler, mesmo sem o Agente responder. |
+| `MEXERICA_WHATSAPP_RUN_TURNS` | Desligado | O Agente responde às mensagens recebidas, com o motor Claude Code dele. |
 | `MEXERICA_WHATSAPP_TURN_TEAMS` | — | Equipes com respostas ligadas enquanto a opção anterior está desligada. Use com `whatsapp-turns.compose.yml`. |
 | `MEXERICA_WHATSAPP_MCP_URL` | — | Endereço público de `/mexerica-whatsapp-turn/mcp`, usado nas respostas. |
 
@@ -347,11 +353,11 @@ A ligação com o WhatsApp Web não é oficial. Para usar, acrescente `whatsapp.
 | `MEXERICA_VOICE_MAX_CALLS` † | `20` | Chamadas ao mesmo tempo no servidor. `0` desliga as chamadas. |
 | `MEXERICA_VOICE_MAX_CALLS_PER_PERSON` † | `1` | Chamadas ao mesmo tempo por pessoa. |
 | `MEXERICA_VOICE_SILENCE_SECONDS` † | `60` | Silêncio, em segundos, até a chamada desligar. |
-| `MEXERICA_VOICE_BOT_VOICE` | Ligado | Uma voz para cada Bot. |
+| `MEXERICA_VOICE_BOT_VOICE` | Ligado | Uma voz para cada Agente. |
 | `MEXERICA_VOICE_BERGA` | Ligado | Falar com o Berga em uma chamada. |
 | `MEXERICA_VOICE_COST` | Ligado | Custo aproximado do mês e limite opcional. |
-| `MEXERICA_VOICE_AUDIO_TOOLS` | Ligado | Ferramentas de áudio para os Bots. Cada pessoa ainda precisa ligar. |
-| `MEXERICA_VOICE_AUDIO_TOOLS_DAILY_LIMIT` | `20` | Usos por Bot e por dia, de 1 a 1.000. |
+| `MEXERICA_VOICE_AUDIO_TOOLS` | Ligado | Ferramentas de áudio para os Agentes. Cada pessoa ainda precisa ligar. |
+| `MEXERICA_VOICE_AUDIO_TOOLS_DAILY_LIMIT` | `20` | Usos por Agente e por dia, de 1 a 1.000. |
 | `OPENAI_API_KEY` † | — | Chave do servidor para o ditado padrão, com a OpenAI. |
 | `MEXERICA_TRANSCRIPTION` | Desligado | Transcrição dos áudios e vídeos recebidos. |
 | `MEXERICA_TRANSCRIPTION_UPLOAD_HOSTS` | — | Endereços do provedor que podem receber os arquivos. Vazia, nada é enviado. |
@@ -370,7 +376,7 @@ A ligação com o WhatsApp Web não é oficial. Para usar, acrescente `whatsapp.
 | `MEXERICA_RESEARCH` | Ligado | Pesquisa na internet com a chave Exa ou Firecrawl de cada pessoa. |
 | `MEXERICA_RESEARCH_CALLS_PER_TURN` | `10` | Buscas e leituras por resposta. |
 | `MEXERICA_RESEARCH_CALLS_PER_DAY` | `50` | Buscas e leituras por dia. |
-| `MEXERICA_IMAGES` | Ligado | Criação de imagens com a chave fal.ai de cada pessoa. Precisa dos arquivos dos Bots ligados. |
+| `MEXERICA_IMAGES` | Ligado | Criação de imagens com a chave fal.ai de cada pessoa. Precisa dos arquivos dos Agentes ligados. |
 | `MEXERICA_IMAGES_PER_DAY` | `10` | Imagens por dia. |
 | `MEXERICA_OUTSIDE_CHECK` | Ligado | Verificação de ordens escondidas, com as chaves de cada pessoa. Nada é enviado antes de ela ligar. |
 | `MEXERICA_OUTSIDE_CHECK_READS_PER_DAY` | `2000` | Leituras dessa verificação por pessoa e por dia. |
@@ -394,7 +400,7 @@ A ligação com o WhatsApp Web não é oficial. Para usar, acrescente `whatsapp.
 | `RECALL_MAX_DURATION_SECONDS` | `7200` | Tempo máximo em uma reunião, em segundos. |
 | `RECALL_WAITING_ROOM_TIMEOUT_SECONDS`<br />`RECALL_NOONE_JOINED_TIMEOUT_SECONDS` | `300` | Espera na sala de espera e em uma chamada vazia, em segundos. |
 | `RECALL_STT_LANGUAGE` | `multi` | Idioma da transcrição, como `pt-BR`. |
-| `MEETING_GOOGLE_TTS_API_KEY` | — | Chave do Google Cloud para o Bot falar na reunião. |
+| `MEETING_GOOGLE_TTS_API_KEY` | — | Chave do Google Cloud para o Agente falar na reunião. |
 
 ## Computadores na nuvem e tela remota
 
@@ -409,7 +415,7 @@ A ligação com o WhatsApp Web não é oficial. Para usar, acrescente `whatsapp.
 
 ## Mexerica AI
 
-Encaminha pedidos a um Cloudflare AI Gateway seu, com a sua conta e os seus custos. Deixe desligado se os seus Bots usam as contas das próprias pessoas.
+Encaminha pedidos a um Cloudflare AI Gateway seu, com a sua conta e os seus custos. Deixe desligado se os seus Agentes usam as contas das próprias pessoas.
 
 | Variável | Padrão | O que faz |
 | :--- | :--- | :--- |

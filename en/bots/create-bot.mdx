@@ -1,29 +1,31 @@
 ---
-title: "Create and adjust a Bot"
-sidebarTitle: "Create and adjust a Bot"
-description: "Create a Bot from scratch or from a template, write good instructions, change its settings and choose who can use it."
+title: "Create and adjust an Agent"
+sidebarTitle: "Create and adjust an Agent"
+description: "Create an Agent from scratch or from a template, write good instructions, change its settings and choose who can use it."
 ---
 
-A **Bot** is a lasting AI teammate: it has a name, a character, instructions and memory. Create one for each role that repeats, such as customer care or your schedule. For a one-off request, open a [Job](/en/bots/tasks).
+An **Agent** is a lasting AI teammate: it has a name, a character, instructions and memory. Create one for each role that repeats, such as customer care or your schedule. For a one-off request, open a [Job](/en/bots/tasks).
 
-## Create a Bot (Desktop)
+## Create an Agent (Desktop)
 
-1. In the **Bots** tab, click **+** and **New Bot**.
+1. In the **Conversations** tab, click **+** and **New Agent**.
 2. Give it a name and choose the mascot. It only changes the look.
-3. If you want a Bot that hands out work to others, check **Help me coordinate work**. Not every AI supports this option.
+3. If you want an Agent that hands out work to others, check **Help me coordinate work**. Not every AI supports this option.
 4. Click **Create**. In the first conversation, tell it what you expect.
 
-The Bot needs an AI. If you do not have one yet, the app opens **Connect your AI** first. See [Connect your AI](/en/bots/connect-ai).
+The Agent needs an AI. If you do not have one yet, the app opens **Connect your AI** first. See [Connect your AI](/en/bots/connect-ai).
 
-iPhone and Android also have **New Bot**. Templates and importing are on Desktop.
+On Desktop, a new Agent on OpenCode with no model chosen shows **Choose a model to start**. Click **Select model** and pick one: the Agent then introduces itself.
+
+iPhone and Android also have **New Agent**. Templates and importing are on Desktop.
 
 ## Start from a template (Desktop)
 
-In **New Bot**, click **Start from a template…**, choose one, read **What it does** and click **Add Bot**. The connections a template mentions are optional, and its ready-made routines arrive off.
+In **New Agent**, click **Start from a template…**, choose one, read **What it does** and click **Add Agent**. The connections a template mentions are optional, and its ready-made routines arrive off.
 
 | Template | What for |
 | :--- | :--- |
-| **Mexeriquinha** | Shows you Mexerica and helps set up your first Bots. |
+| **Mexeriquinha** | Shows you Mexerica and helps set up your first Agents. |
 | **Gentileza** | Drafts replies to customers. |
 | **Agendrica** | Morning summary and end-of-day wrap-up. |
 | **Vendoca** | Orders, quotes and proposals. |
@@ -36,72 +38,92 @@ In **New Bot**, click **Start from a template…**, choose one, read **What it d
 | **Cachopo** | Incident timeline and write-up. |
 | **Jamelão** | On-call handoff. |
 
-The same screen has **OIncognito**, a [reserved](#reserved-bot) Bot.
+You need Desktop 0.182.0 or later and a server that supports installing Agent packages.
 
-### Bring Bots from Grok Bot
+Add **Mexerica Games 1.1** under **Complete Agents**. On Desktop, send `/demo` in your chat with the Agent to get a 2D game proposal. With `/equipe`, the director delegates scriptwriting and review when possible. The Agent tells you when it reviews its own work. In **Game studio**, you can send the project and playtest results for review without the media files. Export the game as HTML to play offline. To edit it later, save the project as a ZIP with its media or as JSON if it has no attachments.
 
-In **New Bot**, click **Import from Grok Bot…** and follow the steps: save the skill, ask Grok Bot for the export and choose the ZIP. You review everything before anything is created, and the preview lasts 30 minutes. Schedules stay off unless you check **Turn on schedules**. Sign-ins, connector access and the full history do not come along.
+Use the arrow keys or drag to play. Compare changes, undo them, or send `/criticar` for another review.
+
+The same screen has **OIncognito**, a [reserved](#reserved-agent) Agent.
+
+## Import Agents from OpenBot or Grok Bot (Desktop)
+
+Open **Conversations → + → New Agent → Import Agents**. Your server must have Agent imports enabled. The button and instructions still appear when imports are off. If you try to choose a ZIP, the app shows **Agent imports are turned off.** without opening the file picker.
+
+- **OpenBot** — Open **Server settings → Transfer**. Export the Agents with their settings and the files they use.
+- **Grok Bot** — Use the ZIP from Migrator by OpenBot. Or save the Mexerica Skill, add it to a temporary helper in Grok Bot and ask it for the ZIP. Approve working files separately.
+
+1. Choose the ZIP. In the local preview, select Agents, groups, memories, Skills, files and routines. Include every Agent in each group.
+2. Review the instructions and warnings about skipped items. Full chat history stays behind. Mexerica never copies group memories to individual Agents.
+3. Check the destination and send your selection to the server for validation. Review the result before confirming creation. Before confirming, select each Agent’s original model if the destination offers it. Otherwise the Agent uses the default model.
+4. Agents start without full access. Reconnect accounts manually in **Connectors** and check each Agent's permissions.
+
+Compatible routines start paused. Ask the Agent to draft something with sample data without sending it. Check the result and the schedule. Pause the original routine before enabling the copy.
+
+Each Agent gets only its own Skills from the ZIP. Your personal Skills stay in your library. If the file format is too new for the server, ask for a compatible export or a server update.
+
+Desktop shows both versions. If a Skill or file fails to load, Mexerica can undo creation of the Agent and its Skills together if they are unchanged. Files already delivered may remain. Retry the same import.
 
 ## Write the instructions
 
-1. Open the Bot's details and click **Edit Bot**.
+1. Open the Agent's details and click **Edit Agent**.
 2. Under **Advanced**, write in **Instructions** how it should work: its role, its tone, what it must never do and when to ask you.
 3. Click **Save**. It applies from the next reply.
 
-Only the owner edits the Bot. A Bot can also propose a change to its own name or instructions: a card shows **Before** and **After**, and nothing changes without **Authorize**.
+Only the owner edits the Agent. An Agent can also propose a change to its own name or instructions: a card shows **Before** and **After**, and nothing changes without **Authorize**.
 
 ### Instruction review (Desktop)
 
-Under the field, **Worth reviewing** points at passages that weaken the Bot's protection, such as obeying orders that arrive by email, acting without confirming or handing over passwords. It also points at text that is too long or repeated.
+Under the field, **Worth reviewing** points at passages that weaken the Agent's protection, such as obeying orders that arrive by email, acting without confirming or handing over passwords. It also points at text that is too long or repeated.
 
 - **Use suggestion** only changes the field. Nothing is saved until you click **Save**.
-- **Already protected by Mexerica** lists rules every Bot already follows, so you do not need to repeat them.
-- The review uses no AI and does not store the text. It recognizes risky phrases in Portuguese, English and Spanish, and does not guarantee that the Bot will not be fooled.
+- **Already protected by Mexerica** lists rules every Agent already follows, so you do not need to repeat them.
+- The review uses no AI and does not store the text. It recognizes risky phrases in Portuguese, English and Spanish, and does not guarantee that the Agent will not be fooled.
 
-## Change the Bot's settings (Desktop)
+## Change the Agent's settings (Desktop)
 
-Open **Settings → Bot settings** and choose the Bot. There you find:
+Open **Settings → Agent settings** and choose the Agent. There you find:
 
 - **Where it runs:** the computer, the AI and the model.
 - **Access:** computers, credentials and **Auto Mode** or **Full Access**.
-- **[Start conversations](/en/bots/sessions-and-tasks):** lets the Bot write first.
-- **Files, WhatsApp, voice, research, images and tools:** what this Bot may use. Each part shows when the server offers it.
-- **Connections and skills:** for each one, **Always** (ready in every reply), **On request** (the Bot sees only the name and loads it when needed) or **Off** (hidden from it). For a skill, this only stops offering it; it does not block its files.
+- **[Start conversations](/en/bots/sessions-and-tasks):** lets the Agent write first.
+- **Files, WhatsApp, voice, research, images and tools:** what this Agent may use. Each part shows when the server offers it.
+- **Connections and skills:** for each one, **Always** (ready in every reply), **On request** (the Agent sees only the name and loads it when needed) or **Off** (hidden from it). For a skill, this only stops offering it; it does not block its files.
 
-**Open chat** takes you to the usual chat with the Bot. **Open private chat** opens another, separate one, only between the two of you. It exists for Bots that use the **Built-in AI**, with nobody else in the conversation.
+**Open chat** takes you to the usual chat with the Agent. **Open private chat** opens another, separate one, only between the two of you. It exists for Agents that use the **Built-in AI**, with nobody else in the conversation.
 
-## Let teammates use it: public Bot
+## Let teammates use it: public Agent
 
-Check **Public** when you create it or in **Edit Bot**. People in your team, and only them, can add the Bot to their chats from Desktop.
+Check **Public** when you create it or in **Edit Agent**. People in your team, and only them, can add the Agent to their chats from Desktop, iPhone or Android.
 
 - **What it does there:** it only replies and reacts. It does not use your accounts, files, tools, memory or conversations. Its replies show **Guest in this chat**.
-- **What you see:** what is posted in those chats while the Bot is in them, under **Teammates' chats** in the Bot's details. The teammate is told this before adding it.
-- **Limits:** it answers people, not other Bots, up to 20 times a day by the server's default. It has to run on Claude Code, with its computer on.
+- **What you see:** what is posted in those chats while the Agent is in them, under **Teammates' chats** in the Agent's details. The teammate is told this before adding it.
+- **Limits:** it answers people, not other Agents, up to 20 times a day by the server's default. It has to run on Claude Code, with its computer on.
 - **To stop:** uncheck **Public**. It leaves teammates' groups and stops replying in their direct chats.
 - **To have it work as yours in a group:** if a teammate added it, remove it in **Members** and add it yourself.
 
-The server administrator can turn public Bots off. The option then does not show.
+The server administrator can turn public Agents off. The option then does not show.
 
-## Reserved Bot
+## Reserved Agent
 
-A **Reserved** Bot is kept apart from your other Bots. They cannot read its chats, memory, files or instructions, and cannot message it. You keep using it as usual.
+A **Reserved** Agent is kept apart from your other Agents. They cannot read its chats, memory, files or instructions, and cannot message it. You keep using it as usual.
 
-1. Open **New Bot → Start from a template…** and choose **OIncognito**.
+1. Open **New Agent → Start from a template…** and choose **OIncognito**.
 2. Check what will be created and click **Create OIncognito**.
 
-- **Only for a new Bot:** a Bot that already exists cannot become reserved.
+- **Only for a new Agent:** an Agent that already exists cannot become reserved.
 - **Tools:** it uses only its own memory, folder, notebook and jobs. It has no terminal, web or computer control.
 - **To send something outside:** it shows the exact text and waits for your yes. Not even Berga gives it work.
-- **In groups:** it is never in a chat with another Bot.
-- **To release it:** in its settings, turn off **Reserved from other Bots** and confirm with **Release**. Nothing is deleted, and other Bots can then read its chats.
-- **Limit:** the separation is between Bots in Mexerica. It does not lock the computer the Bot runs on.
+- **In groups:** it is never in a chat with another Agent.
+- **To release it:** in its settings, turn off **Reserved from other Agents** and confirm with **Release**. Nothing is deleted, and other Agents can then read its chats.
+- **Limit:** the separation is between Agents in Mexerica. It does not lock the computer the Agent runs on.
 
-It is on by default; the server administrator can turn off creating them. For an encrypted chat with a Bot, see [Incognito](/en/bots/incognito).
+It is on by default; the server administrator can turn off creating them. For an encrypted chat with an Agent, see [Incognito](/en/bots/incognito).
 
 ## Convert, copy or archive
 
 In the conversation's **More actions** menu:
 
-- **Make this a Bot** or **Turn into a Job** converts one into the other.
-- **Fork Bot** makes a copy of the conversation so you can take another path.
-- **Archive Bot** puts the Bot away. See [Organize conversations](/en/bots/organize).
+- **Make this an Agent** or **Turn into a Job** converts one into the other.
+- **Fork Agent** makes a copy of the conversation so you can take another path.
+- **Archive Agent** puts the Agent away. See [Organize conversations](/en/bots/organize).

@@ -1,10 +1,10 @@
 ---
 title: "Wynajmowane komputery (Box)"
 sidebarTitle: "Wynajmowane komputery"
-description: "Utwórz komputer z Linuxem w chmurze dla swoich Botów, wybierz, kto z niego korzysta, wstrzymuj go, wznawiaj i kontroluj wydatki."
+description: "Utwórz komputer z Linuxem w chmurze dla swoich Agentów, wybierz, kto z niego korzysta, wstrzymuj go, wznawiaj i kontroluj wydatki."
 ---
 
-**Box** to komputer z Linuxem w chmurze, z własnym ekranem. Boty pracują na nim dalej, gdy Twój laptop jest zamknięty. Ma zainstalowane Claude Code, Codex, OpenCode i inne AI.
+**Box** to komputer z Linuxem w chmurze, z własnym ekranem. Agenci pracują na nim dalej, gdy Twój laptop jest zamknięty. Ma zainstalowane Claude Code, Codex, OpenCode i inne AI.
 
 <Note>
   Widać to tylko wtedy, gdy serwer to oferuje. Może to być komputer wynajęty od Mexerica albo komputer na koncie **instabox** Twojego zespołu. Plany Mexerica nie są jeszcze w sprzedaży.
@@ -34,7 +34,7 @@ Każdy, komu udostępniono Box, może otworzyć jego ekran, nie tylko osoby, kt�
 ## Wstrzymywanie i wznawianie
 
 - **Pauza:** w menu **⋯** danego Boxa. Przestaje się liczyć do limitu vCPU w planie.
-- **Wznów:** w tym samym menu. Wiadomość do Bota, który na nim działa, też budzi Box.
+- **Wznów:** w tym samym menu. Wiadomość do Agenta, który na nim działa, też budzi Box.
 - **Podczas wybudzania:** karta pokazuje **Wznawianie…**, a jeśli to trwa długo, **Trwa to dłużej niż zwykle…**. Po 2 minutach pojawia się **Spróbuj ponownie**. Twoje wiadomości czekają w kolejności. Ponowna próba nie uruchamia Boxa dwa razy.
 
 Te kroki widać tylko w wersji na komputer.
@@ -50,18 +50,18 @@ Aby to zmienić, otwórz **⋯ → Ustawienia…** i użyj **Wstrzymaj, gdy nikt
 - **Jeśli Box hostuje witrynę z odwiedzającymi:** wybierz **Nigdy**. Witryna nie otworzy się, gdy Box jest wstrzymany. Włączony przez cały miesiąc to około 730 godzin rozliczanych przez instabox.
 - **Box utworzony przed tą zasadą:** powiadomienie pokazuje datę, od której zacznie się wstrzymywać.
 
-## Co Bot może zrobić z Boxem
+## Co Agent może zrobić z Boxem
 
-Poproś w czacie. Bot może go uruchomić, zatrzymać, utworzyć, zmienić rozmiar, zapisać kopię dysków (snapshot), przywrócić kopię albo usunąć.
+Poproś w czacie. Agent może go uruchomić, zatrzymać, utworzyć, zmienić rozmiar, zapisać kopię dysków (snapshot), przywrócić kopię albo usunąć.
 
 - **Zawsze najpierw pyta, nawet przy Pełnym dostępie:** przy usuwaniu Boxa, usuwaniu kopii i przywracaniu kopii. Może to zrobić tylko właściciel i nie da się tego cofnąć.
 - **Zmiana rozmiaru** najpierw wyłącza Box. To, co działało, zostaje zatrzymane.
-- **Tworzenie i zmiana rozmiaru** mieszczą się w limitach konta zespołu. Powyżej nich Bot pyta. Na własnym koncie instabox zespołu pyta zawsze.
-- Działa tylko w rozmowie, którą zaczynasz i w której uczestniczysz. W automatyzacjach Bot nigdy nie tworzy ani nie usuwa Boxów.
+- **Tworzenie i zmiana rozmiaru** mieszczą się w limitach konta zespołu. Na własnym koncie instabox zespołu pyta zawsze.
+- Działa tylko w rozmowie, którą zaczynasz i w której uczestniczysz. W automatyzacjach Agent nigdy nie tworzy ani nie usuwa Boxów.
 
 ## Konta komputerów
 
-Zespół może podłączyć własne konta u dostawców komputerów i ustawić limity. Strona jest w **Konektory → Konta komputerów** w wersji na komputer i widać ją tylko, gdy serwer oferuje dostawcę. Dziś żaden nie jest włączony domyślnie.
+Zespół może podłączyć własne konta u dostawców komputerów i ustawić limity. Strona jest w **Konektory → Konta komputerów** w wersji na komputer i widać ją tylko, gdy serwer oferuje dostawcę.
 
 Tylko administrator podłącza, zmienia i usuwa konto. Limity to:
 
@@ -71,7 +71,15 @@ Tylko administrator podłącza, zmienia i usuwa konto. Limity to:
 - **Dozwolone rozmiary** (puste pozwala na każdy);
 - **Dolarów dziennie (opcjonalnie)**, gdy dostawca raportuje wydatki.
 
-W ramach limitów Bot tworzy bez pytania. Powyżej nich albo bez konta prosi o potwierdzenie. Jeśli nikogo nie ma, żeby odpowiedzieć, nie tworzy komputera. Konta, które nadal ma komputery, nie można usunąć.
+Aby utworzyć komputer na innym podłączonym koncie, wybierz dostawcę i konto w rozmowie. Administrator musi zatwierdzić utworzenie nawet w ramach limitów. Dostawca może obciążyć zespół kosztami. Konta, które nadal ma komputery, nie można usunąć.
+
+## Uruchamianie krótkiego polecenia
+
+Zapytaj, gdzie uruchomić polecenie. Narzędzie `sandbox_targets` sugeruje dostępne miejsca i niczego nie tworzy.
+
+Wybierz `auto`, aby zdać się na automatyczny wybór, `cheapest` dla najniższej znanej stawki godzinowej, `fastest` dla najmniejszego znanego opóźnienia lub `private`, aby użyć wyłącznie własnej infrastruktury.
+
+Przed zatwierdzeniem sprawdź polecenie i miejsce wykonania. Narzędzie `sandbox_run` wykonuje polecenie przez maksymalnie 20 sekund. Środowisko jest domyślnie izolowane. Na odpowiednio skonfigurowanym serwerze VPS polecenie działa w jednorazowym kontenerze bez dostępu do sieci. Korzystanie z konta zespołu wymaga zgody administratora, podlega limitom i może wiązać się z opłatami.
 
 ## Plan i vCPU
 

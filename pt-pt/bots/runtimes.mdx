@@ -1,15 +1,15 @@
 ---
 title: "Motores e computadores"
 sidebarTitle: "Motores e computadores"
-description: "Escolha onde um Bot corre (o seu computador, um servidor próprio ou uma Box) e que motor de IA executa os turnos dele."
+description: "Escolha onde um Agente corre (o seu computador, um servidor próprio ou uma Box) e que motor de IA executa os turnos dele."
 ---
 
 No Mexerica, **computador** e **motor** são coisas diferentes:
 
 - **Computador** é a máquina onde ficam os ficheiros e correm os comandos: o seu Mac, Windows ou Linux, um servidor que gere ou uma **Box** na cloud.
-- **Motor** é a ferramenta de IA para código instalada nessa máquina (Claude Code, Codex e outras) que executa os turnos do Bot. Na app aparece como **Motor deste bot**, **Motores** ou simplesmente **IA**.
+- **Motor** é a ferramenta de IA para código instalada nessa máquina (Claude Code, Codex e outras) que executa os turnos do Agente. Na app aparece como **Motor deste Agente**, **Motores** ou simplesmente **IA**.
 
-Para ligar, partilhar e cuidar de cada máquina, veja [Computadores para os seus Bots](/pt-pt/bots/computers) e [Computadores alugados](/pt-pt/bots/rented-computers). Para deixar um Bot usar o seu Calendário ou as Notas, veja [Apps do dispositivo](/pt-pt/apps/device-apps).
+Para ligar, partilhar e cuidar de cada máquina, veja [Computadores para os seus Agentes](/pt-pt/bots/computers) e [Computadores alugados](/pt-pt/bots/rented-computers). Para deixar um Agente usar o seu Calendário ou as Notas, veja [Apps do dispositivo](/pt-pt/apps/device-apps).
 
 ## Motores suportados
 
@@ -24,7 +24,11 @@ O Mexerica usa adaptadores que correm com a conta ou as credenciais que já tem 
 | **Cursor**, **CodeBuddy** e **MiniMax Code** | Correm no Mac e no Linux. Não disponíveis no Windows. |
 | **Custom ACP** | Para programadores: ligue outro programa compatível com ACP, no Mac e no Linux. |
 
-Dentro de uma conversa, escolha o **modelo** e o **esforço** oferecidos pelo motor ativo. Em **Ligue sua IA**, ligue fornecedores com a sua própria chave; o mesmo fornecedor pode ter vários perfis numerados, e um Bot parado pode mudar de perfil sem perder o histórico da conversa.
+No OpenCode, a shell está desativada por predefinição. Mesmo que o computador permita pedir aprovação, os comandos bloqueados continuam bloqueados. As restrições locais também se aplicam a edições, acessos à Web e ferramentas dos servidores MCP ligados. No OpenCode 2, cada pedido de aprovação indica qual é a ferramenta. Aqui, o OpenCode 2.7 não lê páginas Web por si só; é usada a leitura de páginas do Mexerica, onde o servidor a disponibiliza. As automações do próprio OpenCode 2 e as ferramentas dele para abrir outras sessões estão desligadas no Mexerica; o trabalho é agendado pelas automações do Mexerica.
+
+No Windows, se o início de sessão no DeepSeek ficar a meio, atualize o Mexerica nesse computador e volte a iniciar sessão. A atualização também corrige caracteres trocados nos erros de arranque do Codex em chinês, japonês e coreano.
+
+Dentro de uma conversa, escolha o **modelo** e o **esforço** oferecidos pelo motor ativo. Em **Ligue sua IA**, ligue fornecedores com a sua própria chave; o mesmo fornecedor pode ter vários perfis numerados, e um Agente parado pode mudar de perfil sem perder o histórico da conversa.
 
 ### Vercel Token Pass
 
@@ -34,17 +38,17 @@ Se subscrever o **Vercel Token Pass**, ligue o cartão **Vercel AI Gateway** com
 - Para nunca gastar créditos extra, crie a chave na Vercel com **Restrict to Token Pass only**. **Testar chave** aceita esta chave, que só funciona com os modelos do passe.
 - Veja a [documentação da Vercel](https://vercel.com/docs/ai-gateway/token-pass/getting-started).
 
-### Modelo padrão para Bots novos
+### Modelo padrão para Agentes novos
 
-Abaixo da lista em **Ligue sua IA**, o bloco **Default model for new Bots** define com que ligação e modelo começa um Bot novo quando ninguém escolhe um modelo. Aplica-se a toda a equipa.
+Abaixo da lista em **Ligue sua IA**, o bloco **Modelo predefinido para Agentes novos** define com que ligação e modelo começa um Agente novo quando ninguém escolhe um modelo. Aplica-se a toda a equipa.
 
 - Escolha uma opção **Ligação · Modelo** ou **Sem padrão**.
 - Só um administrador da equipa o pode mudar; os outros membros veem o valor escolhido.
-- O padrão aplica-se quando o Bot novo é criado nessa ligação. Depois disso, mude o modelo na conversa como habitualmente.
+- O padrão aplica-se quando o Agente novo é criado nessa ligação. Depois disso, mude o modelo na conversa como habitualmente.
 
 ## Troca automática entre ligações
 
-Reordenar ligações em **IA dos Bots** define a ordem da equipa para tentar outra ligação quando uma falha.
+Reordenar ligações em **IA dos Agentes** define a ordem da equipa para tentar outra ligação quando uma falha.
 
 Na Área de trabalho, um administrador também pode configurar **Modelos de IA equivalentes**: escolha um modelo por ligação (de dois a doze modelos) e guarde. Quando uma conversa usa um modelo desse grupo, a troca automática só vai para outro modelo do grupo, na ordem habitual da equipa. Se não houver nenhum disponível, a conversa fica onde está.
 
@@ -63,14 +67,18 @@ Os gateways como o OpenRouter, o **Endereço próprio** e chaves num formato que
 
 **Onde funciona:** apenas Área de trabalho (Mac, Windows e Linux), no próprio computador e com um servidor atualizado.
 
-O terminal deste computador pode já ter uma chave de IA para o **Claude Code**, o **Codex** ou o **Pi**. Se não houver nada ligado para esse programa no Mexerica, a Área de trabalho pergunta uma vez se os seus Bots podem usar essa chave. Escolha **Usar minha chave** ou **Não usar**.
+O terminal deste computador pode já ter uma chave de IA para o **Claude Code**, o **Codex** ou o **Pi**. Se não houver nada ligado para esse programa no Mexerica, a Área de trabalho pergunta uma vez se os seus Agentes podem usar essa chave. Escolha **Usar minha chave** ou **Não usar**.
 
 - **Quando é usada:** só nas suas próprias mensagens e nas automações que criou. O custo vai para a sua conta nessa IA.
-- **Quando não é usada:** nas mensagens de colegas, mesmo num grupo com o seu Bot ou num computador que partilha.
+- **Quando não é usada:** nas mensagens de colegas, mesmo num grupo com o seu Agente ou num computador que partilha.
 - **Onde fica:** só neste computador. Se mudar a chave no terminal, a nova aplica-se da próxima vez que o programa arrancar.
 - **O que vem primeiro:** o que ligou no Mexerica tem sempre prioridade.
 - **Para mudar de ideias:** nas definições deste computador, ligue ou desligue **Usar a chave de IA do seu terminal**.
 - **Não incluídos:** inícios de sessão através do Amazon Bedrock, Google Vertex AI ou Microsoft Foundry.
+
+Ao adicionar uma ferramenta no Desktop, escolha **Usar o login deste computador** para associar uma conta disponível no terminal deste computador. Para manter as contas separadas, continue com o início de sessão habitual. A ferramenta usará a conta do terminal. As alterações no início de sessão podem afetar ambos.
+
+Se uma pasta de início de sessão apontar para outro local, o Desktop preserva-a e poderá não conseguir confirmar o fim da sessão. Verifique a conta na ferramenta antes de tentar novamente.
 
 ## Imagens oficiais para servidores
 
@@ -86,20 +94,20 @@ As variantes publicadas incluem `claude-code`, `codex`, `grok`, `antigravity`, `
 
 - **Computador local:** ótimo para trabalhar em repositórios que já estão na sua máquina. Quando o computador suspende ou desliga, o turno fica em pausa até ele voltar.
 - **Um computador sempre ligado:** mantém o motor disponível a toda a hora para trabalhos longos, automações agendadas e acompanhamento no telemóvel. Veja [Ligar um servidor ou VPS](/pt-pt/bots/connect-server).
-- **Box:** um computador Linux na cloud com o seu próprio ambiente de trabalho, que corre Bots e trabalhos 24 horas por dia com o portátil fechado. O ecrã de cada Box é partilhado com todos os que têm acesso a ela; uma Box em pausa não consome recursos da equipa.
-- **Conversas paradas adormecem:** passados 30 minutos sem atividade, o programa de IA de uma conversa para e liberta memória no computador ou servidor. A sua mensagem seguinte acorda-o com o mesmo histórico; essa primeira resposta pode demorar mais uns segundos. Uma conversa que está a responder, à espera de aprovação ou a trabalhar em segundo plano continua acordada, e os agendamentos do Bot continuam a correr. Funciona nas conversas de todas as apps, exceto com a IA incluída na Área de trabalho ou a correr no próprio iPhone. Quem gere o servidor pode desligá-lo.
+- **Box:** um computador Linux na cloud com o seu próprio ambiente de trabalho, que corre Agentes e trabalhos 24 horas por dia com o portátil fechado. O ecrã de cada Box é partilhado com todos os que têm acesso a ela; uma Box em pausa não consome recursos da equipa.
+- **Conversas paradas adormecem:** passados 30 minutos sem atividade, o programa de IA de uma conversa para e liberta memória no computador ou servidor. A sua mensagem seguinte acorda-o com o mesmo histórico; essa primeira resposta pode demorar mais uns segundos. Uma conversa que está a responder, à espera de aprovação ou a trabalhar em segundo plano continua acordada, e os agendamentos do Agente continuam a correr. Funciona nas conversas de todas as apps, exceto com a IA incluída na Área de trabalho ou a correr no próprio iPhone. Quem gere o servidor pode desligá-lo. Na Área de trabalho, começar a escrever numa conversa sua já acorda a IA no seu computador, mas não um computador na nuvem.
 
-## O que os Bots fazem nas suas aplicações (Mac e Windows)
+## O que os Agentes fazem nas suas aplicações (Mac e Windows)
 
-Com **Abrir e usar apps** ligado, os seus Bots abrem aplicações, clicam, escrevem, usam atalhos, preenchem folhas de cálculo e guardam ficheiros no seu computador. Precisa de uma app para Área de trabalho atualizada; uma mais antiga só lê o ecrã.
+Com **Abrir e usar apps** ligado, os seus Agentes abrem aplicações, clicam, escrevem, usam atalhos, preenchem folhas de cálculo e guardam ficheiros no seu computador. Precisa de uma app para Área de trabalho atualizada; uma mais antiga só lê o ecrã.
 
 - **Ligar ou desligar:** a escolha está nas definições deste computador, no Mexerica. Numa instalação nova no seu próprio computador, começa ligado.
 - **Uma janela de cada vez:** cada ação indica uma janela. Se a app não conseguir confirmar essa janela, nada é enviado.
-- **No navegador:** os Bots mudam de separador e fazem scroll. Para trabalhar na própria página, usam a extensão do Mexerica para o Chrome ou o navegador da conversa.
+- **No navegador:** os Agentes mudam de separador e fazem scroll. Para trabalhar na própria página, usam a extensão do Mexerica para o Chrome ou o navegador da conversa.
 - **O que fica para si:** campos de palavras-passe, de cofres e de pagamento, os botões de compra e pagamento que a app reconhece e as definições do sistema.
-- **Janela parcialmente escondida:** se o Bot só conseguir ver parte da janela, a Mexerica verifica a janela inteira antes de um clique ou arrasto. Se mesmo assim não conseguir verificar o destino, a ação para.
-- **Terminais e editores de código:** os Bots não escrevem neles. Os comandos passam apenas por **Usar o terminal**.
-- **Perguntar antes de cada app:** numa instalação nova começa desligado, por isso os seus próprios Bots, numa conversa em que está, usam aplicações sem um cartão para cada uma. Os Bots de outras pessoas e as automações perguntam sempre.
+- **Janela parcialmente escondida:** se o Agente só conseguir ver parte da janela, a Mexerica verifica a janela inteira antes de um clique ou arrasto. Se mesmo assim não conseguir verificar o destino, a ação para.
+- **Terminais e editores de código:** os Agentes não escrevem neles. Os comandos passam apenas por **Usar o terminal**.
+- **Perguntar antes de cada app:** numa instalação nova começa desligado, por isso os seus próprios Agentes, numa conversa em que está, usam aplicações sem um cartão para cada uma. Os Agentes de outras pessoas e as automações perguntam sempre.
 
 ## Mudar entre computadores ou motores
 
@@ -108,5 +116,5 @@ Pode mover uma conversa de um computador ou motor para outro. O histórico da co
 Quando um motor fica sem quota, offline ou falha um turno, as conversas dele podem passar para o motor escolhido em **Alternativa**, nos detalhes da IA em **Definições → Computadores e IA**, e depois para a alternativa desse motor. O histórico vai sempre; os ficheiros na pasta de trabalho ficam onde estavam.
 
 <Tip>
-  Se a equipa não tiver um computador ligado quando criar um Bot, a app diz-lhe para ligar um motor online antes de começar.
+  Se a equipa não tiver um computador ligado quando criar um Agente, a app diz-lhe para ligar um motor online antes de começar.
 </Tip>

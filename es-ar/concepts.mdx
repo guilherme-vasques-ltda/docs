@@ -1,21 +1,21 @@
 ---
 title: "Conceptos principales"
 sidebarTitle: "Conceptos principales"
-description: "Entendé los bloques básicos de Mexerica Power: Equipo, Bot, Turno, Trabajo, Bandeja de entrada, Motor y Computadora."
+description: "Entendé los bloques básicos de Mexerica Power: Equipo, Agente, Turno, Trabajo, Bandeja de entrada, Motor y Computadora."
 ---
 
-Mexerica Power organiza los flujos con agentes de IA alrededor de unos pocos conceptos simples para que puedas coordinar Bots solo o en equipo.
+Mexerica Power organiza los flujos con agentes de IA alrededor de unos pocos conceptos simples para que puedas coordinar Agentes solo o en equipo.
 
 ## Bloques del espacio de trabajo
 
 | Concepto | Qué hace |
 | :--- | :--- |
-| **Equipo** | Espacio compartido con miembros (administrador, editor o lector), Bots, computadoras, instrucciones del equipo y conectores. |
-| **Bot** | Un compañero de IA persistente con nombre, avatar, dueño e instrucciones fijas. Mantiene un chat directo con vos y puede sumarse a canales del equipo. |
-| **Turno** | Un ciclo de trabajo de un Bot: lee tu mensaje (o un disparador automático), razona, usa herramientas y responde. |
-| **Trabajo** | Una conversación separada dedicada a un trabajo puntual. Creada a mano (**Nuevo trabajo**) o delegada por un Bot en segundo plano. |
+| **Equipo** | Espacio compartido con miembros (administrador, editor o lector), Agentes, computadoras, instrucciones del equipo y conectores. |
+| **Agente** | Un compañero de IA persistente con nombre, avatar, dueño e instrucciones fijas. Mantiene un chat directo con vos y puede sumarse a canales del equipo. |
+| **Turno** | Un ciclo de trabajo de un Agente: lee tu mensaje (o un disparador automático), razona, usa herramientas y responde. |
+| **Trabajo** | Una conversación separada dedicada a un trabajo puntual. Creada a mano (**Nuevo trabajo**) o delegada por un Agente en segundo plano. |
 | **Tarea** | Algo que hace una persona. Vive en **Mis tareas** o **Tareas compartidas**, aparte de los trabajos. |
-| **Bandeja de entrada** | La tercera pestaña lateral (después de **Bots** y **Trabajos**). Muestra solo lo que espera tu respuesta o aprobación. |
+| **Bandeja de entrada** | La tercera pestaña lateral (después de **Conversaciones** y **Trabajos**). Muestra solo lo que espera tu respuesta o aprobación. |
 | **Computadora** | La máquina local o remota donde están los archivos y corren los comandos — tu notebook o un servidor propio. Mirá [Computadoras](/es-ar/bots/computers). |
 | **Motor** | La herramienta de IA instalada en esa computadora (Claude Code, Codex, OpenCode, Grok Build, Antigravity o Hermes) que ejecuta los turnos. |
 
@@ -23,14 +23,14 @@ Mexerica Power organiza los flujos con agentes de IA alrededor de unos pocos con
 
 ```mermaid
 flowchart TD
-  A[Le escribís a un Bot] --> B[Turno: lee, planifica y usa herramientas]
+  A[Le escribís a un Agente] --> B[Turno: lee, planifica y usa herramientas]
   B -->|lo resuelve directo| R[Responde en el chat]
   B -->|pedís delegar| T[Crea trabajo auxiliar en segundo plano]
   B -->|necesita decisión o aprobación| Q[Envía ítem a la Bandeja]
-  T -->|termina o se traba| REP[Reporta al Bot padre]
-  REP --> B2[Nuevo turno del Bot te resume]
+  T -->|termina o se traba| REP[Reporta al Agente padre]
+  REP --> B2[Nuevo turno del Agente te resume]
   B2 --> R
-  Q -->|respondés, aprobás o rechazás| W[Despierta al Bot al instante]
+  Q -->|respondés, aprobás o rechazás| W[Despierta al Agente al instante]
   W --> B
   G[Automatización programada o webhook] --> B
 ```
@@ -38,7 +38,7 @@ flowchart TD
 ## Alcance y límites de contexto
 
 - **Equipo vs. ámbito personal:** instrucciones, Skills y conectores pueden compartirse con el equipo o quedar privados en tu área personal.
-- **Herencia en trabajos auxiliares:** cuando un Bot delega un trabajo en segundo plano, el trabajo auxiliar hereda las conexiones activas y el modo de permisos del Bot padre.
+- **Herencia en trabajos auxiliares:** cuando un Agente delega un trabajo en segundo plano, el trabajo auxiliar hereda las conexiones activas y el modo de permisos del Agente padre.
 - **Computadora local vs. servidor remoto:** una notebook personal solo corre mientras está encendida; un servidor remoto mantiene los turnos corriendo aunque cierres la tapa.
 
 <Tip>

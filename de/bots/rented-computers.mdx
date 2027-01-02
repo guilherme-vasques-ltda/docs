@@ -1,10 +1,10 @@
 ---
 title: "Gemietete Computer (Box)"
 sidebarTitle: "Gemietete Computer"
-description: "Erstelle für deine Bots einen Linux-Computer in der Cloud, lege fest, wer ihn nutzt, pausiere ihn, setze ihn fort und behalte die Ausgaben im Griff."
+description: "Erstelle für deine Agenten einen Linux-Computer in der Cloud, lege fest, wer ihn nutzt, pausiere ihn, setze ihn fort und behalte die Ausgaben im Griff."
 ---
 
-Eine **Box** ist ein Linux-Computer in der Cloud mit eigenem Bildschirm. Bots arbeiten darauf weiter, während dein Laptop zugeklappt ist. Claude Code, Codex, OpenCode und weitere KIs sind schon dabei.
+Eine **Box** ist ein Linux-Computer in der Cloud mit eigenem Bildschirm. Agenten arbeiten darauf weiter, während dein Laptop zugeklappt ist. Claude Code, Codex, OpenCode und weitere KIs sind schon dabei.
 
 <Note>
   Du siehst sie nur, wenn der Server sie anbietet. Das kann ein bei Mexerica gemieteter Computer sein oder ein Computer auf dem **instabox**-Konto deines Teams. Die Tarife von Mexerica werden noch nicht verkauft.
@@ -34,7 +34,7 @@ Alle, mit denen eine Box geteilt ist, können ihren Bildschirm öffnen, nicht nu
 ## Pausieren und fortsetzen
 
 - **Pause:** im Menü **⋯** der Box. Sie zählt dann nicht mehr zur vCPU-Grenze des Tarifs.
-- **Fortsetzen:** im selben Menü. Auch eine Nachricht an einen Bot, der darauf läuft, weckt die Box.
+- **Fortsetzen:** im selben Menü. Auch eine Nachricht an einen Agenten, der darauf läuft, weckt die Box.
 - **Während sie aufwacht:** Die Karte zeigt **Fortsetzung...** und, falls es lange dauert, **Dauert länger als üblich…**. Nach 2 Minuten erscheint **Erneut versuchen**. Deine Nachrichten warten der Reihe nach. Ein erneuter Versuch startet die Box nicht doppelt.
 
 Diese Schritte gibt es nur am Desktop.
@@ -50,18 +50,18 @@ Zum Ändern öffne **⋯ → Einstellungen…** und nutze **Pausieren, wenn ihn 
 - **Wenn die Box eine Website mit Besuchern hostet:** Wähle **Niemals**. Eine Website öffnet sich nicht, solange die Box pausiert ist. Den ganzen Monat an sind das etwa 730 Stunden, die instabox berechnet.
 - **Eine vor dieser Regel erstellte Box:** Ein Hinweis zeigt das Datum, ab dem die Pause gilt.
 
-## Was ein Bot mit einer Box tun kann
+## Was ein Agent mit einer Box tun kann
 
-Frag im Chat. Der Bot kann die Box starten, stoppen, erstellen, ihre Größe ändern, eine Kopie der Festplatten (Snapshot) speichern, zu einer Kopie zurückkehren oder sie löschen.
+Frag im Chat. Der Agent kann die Box starten, stoppen, erstellen, ihre Größe ändern, eine Kopie der Festplatten (Snapshot) speichern, zu einer Kopie zurückkehren oder sie löschen.
 
 - **Fragt immer zuerst, auch bei Voller Zugriff:** beim Löschen der Box, beim Löschen einer Kopie und beim Zurückkehren zu einer Kopie. Das kann nur die Person, der sie gehört, und es lässt sich nicht rückgängig machen.
 - **Größe ändern** fährt die Box zuerst herunter. Was lief, wird beendet.
-- **Erstellen und Größe ändern** folgen den Grenzen des Teamkontos. Darüber fragt der Bot. Beim eigenen instabox-Konto des Teams fragt er immer.
-- Es funktioniert nur in einem Gespräch, das du begonnen hast und an dem du teilnimmst. In Automatisierungen erstellt oder löscht der Bot nie Boxes.
+- **Erstellen und Größe ändern** folgen den Grenzen des Teamkontos. Beim eigenen instabox-Konto des Teams fragt er immer.
+- Es funktioniert nur in einem Gespräch, das du begonnen hast und an dem du teilnimmst. In Automatisierungen erstellt oder löscht der Agent nie Boxes.
 
 ## Computer-Konten
 
-Ein Team kann eigene Konten bei Computeranbietern verbinden und Grenzen festlegen. Die Seite liegt am Desktop unter **Konnektoren → Computer-Konten** und erscheint nur, wenn der Server einen Anbieter anbietet. Derzeit ist keiner standardmäßig aktiv.
+Ein Team kann eigene Konten bei Computeranbietern verbinden und Grenzen festlegen. Die Seite liegt am Desktop unter **Konnektoren → Computer-Konten** und erscheint nur, wenn der Server einen Anbieter anbietet.
 
 Nur ein Administrator verbindet, ändert oder entfernt ein Konto. Die Grenzen sind:
 
@@ -71,7 +71,15 @@ Nur ein Administrator verbindet, ändert oder entfernt ein Konto. Die Grenzen si
 - **Erlaubte Größen** (leer erlaubt jede);
 - **Dollar pro Tag (optional)**, wenn der Anbieter Ausgaben meldet.
 
-Innerhalb der Grenzen erstellt der Bot ohne Nachfrage. Darüber oder ohne Konto bittet er um Bestätigung. Ist niemand da, der antwortet, erstellt er keinen. Ein Konto, das noch Computer hat, lässt sich nicht entfernen.
+Um einen Computer über ein anderes verbundenes Konto zu erstellen, wähle im Gespräch Anbieter und Konto aus. Auch innerhalb der Grenzen muss ein Administrator zustimmen. Der Anbieter kann deinem Team Kosten in Rechnung stellen. Ein Konto, das noch Computer hat, lässt sich nicht entfernen.
+
+## Einen kurzen Befehl ausführen
+
+Frag, wo du den Befehl ausführen kannst. Das Werkzeug `sandbox_targets` schlägt verfügbare Ziele vor, ohne etwas zu erstellen.
+
+Wähle `auto` für die automatische Auswahl, `cheapest` für den niedrigsten bekannten Stundenpreis, `fastest` für die niedrigste bekannte Latenz oder `private`, um nur deine eigene Infrastruktur zu nutzen.
+
+Prüfe vor der Bestätigung den Befehl und das Ziel. Das Werkzeug `sandbox_run` führt den Befehl bis zu 20 Sekunden lang aus. Die Umgebung ist standardmäßig isoliert. Auf einem dafür eingerichteten VPS läuft der Befehl in einem Einwegcontainer ohne Netzwerkzugriff. Für das Teamkonto gelten die festgelegten Grenzen. Ein Administrator muss zustimmen und es können Kosten entstehen.
 
 ## Tarif und vCPU
 
