@@ -29,7 +29,8 @@ Com a sua chave da Exa ou do Firecrawl, os seus Agentes pesquisam na Web e leem 
 Se faltar uma condição numa página longa, peça ao Agente para continuar a leitura na mesma resposta. Pode consultar os trechos já recebidos sem gastar outra pesquisa. Se a fonte só forneceu parte do texto, consulte a página original.
 
 - **Um serviço de cada vez:** se o serviço em utilização falhar ou ficar sem crédito, o Agente avisa e não tenta o outro.
-- **Só para si:** o Agente pesquisa apenas nas mensagens que você mesmo lhe envia, não para outras pessoas nem em automações.
+- **Só para si:** o Agente pesquisa apenas nas mensagens que você mesmo lhe envia, não para outras pessoas. Em automações, só pesquisa nas rotinas que vieram com um Agente completo.
+- **Rotinas de um Agente completo:** a rotina que ligou também pesquisa com a sua chave, se autorizou esse Agente. O limite é de 10 pesquisas e leituras por execução, dentro das mesmas 50 por dia. Uma pesquisa com CPF, CNPJ, valor, palavra-passe ou chave é recusada antes de sair. Sem chave, a rotina diz que não pesquisou e o Desktop mostra o botão **Abrir Pesquisa na Web**. O resultado aparece na sua conversa privada com o Agente.
 - **Custo:** a Exa ou a Firecrawl cobra na sua conta. Por predefinição, cada Agente faz até 10 pesquisas e leituras por mensagem e 50 por dia; o administrador do servidor pode alterar. O dia vira à meia-noite UTC.
 - **O que sai do Mexerica:** o serviço em utilização recebe o texto da pesquisa e o endereço das páginas lidas.
 - **Palavras-passe e chaves:** uma pesquisa que contenha algo que pareça uma palavra-passe ou chave é recusada.
@@ -41,3 +42,14 @@ Se faltar uma condição numa página longa, peça ao Agente para continuar a le
 <Note>
   Por agora, a configuração é feita no Desktop. Se **Pesquisa na Web** não aparecer, atualize a aplicação ou fale com o administrador do servidor.
 </Note>
+
+## Pergunta rápida
+
+Escolha **Novo** → **Pergunta rápida** no Desktop ou procure-a com Ctrl/Cmd+K. Só aparece no Desktop e apenas quando o servidor e a aplicação estão atualizados. Não é um Agente: usa a sua própria ligação de IA e não tem ferramentas, ficheiros, histórico de conversa, serviços MCP nem dados da equipa.
+
+- **Pesquisa na Web:** fica desligada até a ativar com **Pesquisar na web** nessa pergunta. O interruptor mostra o serviço em utilização e os limites. Sem serviço ou chave, fica desligada e mostra uma ligação para **Definições** → **Pesquisa na Web**. Usa o mesmo serviço em utilização dos Agentes, e o Mexerica nunca muda de serviço.
+- **Limites e fontes:** cada pergunta faz uma pesquisa (até cinco resultados) e duas leituras de páginas na sua conta. Cada fonte mostra o título, o site e a data quando conhecidos, e um estado: **Encontrada na pesquisa**, **Leitura parcial** ou **Página consultada**. A resposta é texto simples: um **[n]** liga à fonte com esse número, e imagens, ligações ou formatação escritas pela IA ficam como texto. Os limites não mudam com o que uma página ou a IA diz.
+- **Levar adiante:** por baixo da resposta, abra a pré-visualização com a pergunta, o trecho e as fontes marcadas com o estado delas, e edite o trecho se quiser. Escolha **Um Agente** para transformar o texto em rascunho na conversa sem enviar, ou **O meu Drive** para guardar uma cópia que só você vê, sem ligação pública. Numa leitura parcial, **Ler o que faltou** mostra a parte seguinte sem gastar outra pesquisa, enquanto estiver disponível (cerca de cinco minutos). Um endereço da sua rede ou com palavra-passe aparece como **Ligação particular** e vai sem o endereço.
+- **Pergunta de seguimento:** pode levar a pergunta e a resposta anteriores. Numa pergunta seguinte, a pesquisa na Web leva também o texto da pergunta anterior, mas nunca a resposta.
+- **Não fica guardado:** o Mexerica não guarda a pergunta nem a resposta no servidor. A aplicação mantém a última resposta na memória, separada por conta e equipa, até **Nova pergunta** ou até fechar.
+- **Se a sua IA não aceitar:** a aplicação avisa e nenhuma pesquisa é gasta. As perguntas são verificadas quanto a chaves e palavras-passe antes de serem enviadas.

@@ -56,12 +56,12 @@ Ask in the chat. The Agent can start, stop, create, resize, save a copy of the d
 
 - **Always asks you first, even with Full access:** deleting the Box, deleting a copy and going back to a copy. Only the owner can do these, and they cannot be undone.
 - **Resizing** shuts the Box down first. What was running stops.
-- **Creating and resizing** follow the limits of the team's account. Above them, the Agent asks. On the team's own instabox account, it always asks.
+- **Creating and resizing** follow the limits of the team's account. On the team's own instabox account, it always asks.
 - It only works in a conversation you started and are in. In automations, the Agent never creates or deletes Boxes.
 
 ## Computer accounts
 
-A team can connect its own accounts with computer providers and set limits. The page is under **Connectors → Computer accounts** on Desktop, and shows only when the server offers a provider. None is on by default today.
+A team can connect its own accounts with computer providers and set limits. The page is under **Connectors → Computer accounts** on Desktop, and shows only when the server offers a provider.
 
 Only an administrator connects, changes or removes an account. The limits are:
 
@@ -71,7 +71,15 @@ Only an administrator connects, changes or removes an account. The limits are:
 - **Sizes allowed** (empty allows any);
 - **Dollars per day (optional)**, when the provider reports spending.
 
-Within the limits, the Agent creates without asking. Above them, or with no account, it asks for confirmation. If nobody is there to answer, it does not create one. An account that still has computers cannot be removed.
+To create a computer on another connected account, choose the provider and account in the conversation. An administrator must approve creation even within the limits. The provider may charge your team. An account that still has computers cannot be removed.
+
+## Run a short command
+
+Ask where to run your command. The `sandbox_targets` tool suggests available destinations without creating anything.
+
+Use `auto` for automatic selection, `cheapest` for the lowest known hourly rate, `fastest` for the lowest known latency or `private` to use only your own infrastructure.
+
+Check the command and destination before you confirm. The `sandbox_run` tool runs the command for up to 20 seconds. The environment is isolated by default. On a VPS configured for this purpose, the command runs in a disposable container with no network access. Using a team account requires administrator approval, respects the account limits and may incur charges.
 
 ## Plan and vCPU
 

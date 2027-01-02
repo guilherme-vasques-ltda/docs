@@ -26,6 +26,7 @@ Com 50 de 54 etapas concluídas, **Progresso** mostra 50 de 54 e as quatro etapa
 
 - **Trabalhos avulsos e delegados:** crie um através de **Novo trabalho** ou deixe o Berga / outro Agente abrir um trabalho auxiliar em segundo plano que reporta quando termina.
 - **Fork (`/fork`):** escolha **Fazer fork do trabalho** (ou **Fazer fork do Agente**) no menu da conversa, ou escreva `/fork`, para tentar outro caminho sem alterar o original. Para trabalhar no código em separado, use uma [cópia isolada](/pt-pt/areas/isolated-copies).
+- **Ver o plano antes**, ao lado do botão de enviar num trabalho novo, faz o Agente no Claude Code, no Codex ou no OpenCode mostrar o plano antes de mudar o seu projeto. Pode aprovar, pedir mudanças ou desistir.
 - **Transferir conversa**, no menu do trabalho e no menu de qualquer conversa na barra lateral, guarda um ficheiro de texto com quem escreveu, quando e os nomes dos anexos.
 - Se já usa o **Claude Code** ou o **Codex** neste computador, o primeiro ecrã e um trabalho novo oferecem continuar uma dessas conversas no Mexerica.
 - **Plano de trabalho:** um plano passo a passo com um **Resultado esperado** e até 20 passos. Pode **Aprovar**, **Aprovar passo**, **Pedir alterações**, **Pausar**, **Retomar** ou **Cancelar plano**, e cada passo pode levar provas. Quem pode ler o trabalho vê o plano; aprovar não aciona um Agente sozinho.
@@ -53,6 +54,7 @@ Quando já não precisa de um Agente arquivado, pode eliminá-lo de vez e libert
 
 - Quando a IA o informa, uma conversa parada mostra **`{percent}% of the conversation space used`**.
 - **Limpeza automática:** quando o histórico passa de **96 KB**, saídas antigas de ferramentas são reduzidas automaticamente (mantendo os **2 passos mais recentes** intactos) para manter sessões longas rápidas.
+- **Quando nem resumida ela cabe:** a conversa avisa que ficou demasiado longa, e a sua próxima mensagem continua nela a partir da parte recente. Se voltar a acontecer, envie uma mensagem mais curta ou escolha um modelo que aceite conversas mais longas.
 - **Ajustar o resumo:** escreva `/auto-compact` na Área de trabalho para abrir os **Resumos automáticos da conversa**.
 
 - **`/compact`:** envie-o sozinho em qualquer chat com IA para encurtar o que a IA guarda na memória. Nunca é enviado como mensagem, e as suas mensagens continuam no chat. O Mexerica só diz que funcionou quando a IA confirma. Quando o Mexerica não encontra forma de compactar uma IA, pergunta primeiro se deve começar uma sessão nova só com as mensagens recentes: a IA perde os detalhes mais antigos, e isso não pode ser anulado. Se cancelar, nada muda. No chat direto, aplica-se à memória do próprio Agente, que os outros chats dele partilham; num grupo, só aos seus Agentes. Funciona no Desktop, no iPhone, no Android, na extensão do Chrome e na CLI (`mexerica compact --session ID`).
@@ -183,6 +185,12 @@ Uma IA só consegue escrever um certo volume de cada vez. Quando uma resposta ch
 Num Trabalho, se o Agente terminar sem escrever nada, o Mexerica pede-lhe a resposta uma vez, sozinho. Se não vier nada, o Trabalho mostra que não há resposta, e o trabalho já feito mantém-se.
 
 Se a ligação cair e a Área de trabalho não conseguir saber o que aconteceu, clique em **Atualizar conversa**. Procura a resposta guardada sem enviar a sua mensagem outra vez.
+
+Se o computador do Agente perder a ligação por alguns segundos, não precisa de fazer nada. Uma mensagem que o Agente ainda não recebeu espera e segue sozinha. Uma resposta que estava a meio continua de onde parou, se o Mexerica desse computador estiver atualizado. Se ele não voltar a tempo, a conversa avisa que a mensagem não foi enviada.
+
+Se a utilização da sua IA acabar a meio de um pedido, o que o Agente já fez não é executado de novo. Quando o limite é renovado, ele continua sozinho de onde parou. Se não conseguir continuar, a conversa mostra os passos já feitos e pede-lhe que lhe diga para continuar. Se a conversa passar para a IA seguinte da sua lista de reserva, é pedido a essa IA que continue de imediato, sem esperar.
+
+Se um pedido falhar por outro motivo depois de o Agente já ter escrito, enviado ou publicado algo, ou executado um comando, nada é executado de novo sozinho. A conversa mostra os passos já feitos e pede-lhe que lhe diga para continuar. Ler e pesquisar não contam.
 
 ## Comentar uma linha que o Agente mudou (Área de trabalho)
 

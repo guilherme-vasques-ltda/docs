@@ -56,12 +56,12 @@ Pedilo en el chat. El Agente puede arrancar, frenar, crear, cambiar el tamaño, 
 
 - **Siempre te pregunta antes, incluso con Acceso total:** borrar el Box, borrar una copia y volver a una copia. Solo el dueño puede hacerlo, y no se puede deshacer.
 - **Cambiar el tamaño** apaga antes el Box. Lo que estaba corriendo se frena.
-- **Crear y cambiar de tamaño** respetan los límites de la cuenta del equipo. Si los superan, el Agente pregunta. En la cuenta de instabox propia del equipo, siempre pregunta.
+- **Crear y cambiar de tamaño** respetan los límites de la cuenta del equipo. En la cuenta de instabox propia del equipo, siempre pregunta.
 - Funciona solo en una conversación que empezaste y en la que estás. En las automatizaciones, el Agente nunca crea ni borra Boxes.
 
 ## Cuentas de computadoras
 
-Un equipo puede conectar sus propias cuentas con proveedores de computadoras y fijar límites. La página está en **Conectores → Cuentas de computadoras** en Desktop, y aparece solo cuando el servidor ofrece un proveedor. Hoy ninguno viene activado.
+Un equipo puede conectar sus propias cuentas con proveedores de computadoras y fijar límites. La página está en **Conectores → Cuentas de computadoras** en Desktop, y aparece solo cuando el servidor ofrece un proveedor.
 
 Solo un administrador conecta, cambia o quita una cuenta. Los límites son:
 
@@ -71,7 +71,15 @@ Solo un administrador conecta, cambia o quita una cuenta. Los límites son:
 - **Tamaños permitidos** (vacío permite cualquiera);
 - **Dólares por día (opcional)**, cuando el proveedor informa el gasto.
 
-Dentro de los límites, el Agente crea sin preguntar. Si los supera, o no hay cuenta, pide confirmación. Si no hay nadie para responder, no crea ninguna. Una cuenta que todavía tiene computadoras no se puede quitar.
+Para crear una computadora en otra cuenta conectada, elegí el proveedor y la cuenta en la conversación. Un administrador debe aprobar la creación incluso dentro de los límites. El proveedor puede cobrarle al equipo. Una cuenta que todavía tiene computadoras no se puede quitar.
+
+## Ejecutá un comando corto
+
+Pedí una sugerencia para ejecutar el comando. La herramienta `sandbox_targets` muestra las opciones disponibles sin crear nada.
+
+Usá `auto` para la selección automática, `cheapest` para la menor tarifa por hora conocida, `fastest` para la menor latencia conocida o `private` para usar solo infraestructura propia.
+
+Revisá el comando y el destino antes de confirmar. La herramienta `sandbox_run` ejecuta el comando durante un máximo de 20 segundos. El entorno está aislado de forma predeterminada. En un VPS configurado para esta función, el comando se ejecuta en un contenedor descartable sin red. Usar la cuenta del equipo requiere aprobación de un administrador, respeta los límites y puede generar cargos.
 
 ## Plan y vCPU
 

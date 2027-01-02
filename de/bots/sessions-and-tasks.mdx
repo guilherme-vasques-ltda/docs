@@ -26,6 +26,7 @@ Sind 50 von 54 Schritten erledigt, zeigt der Fortschritt 50 von 54 und die vier 
 
 - **Einzelne und delegierte Aufträge:** starte einen über **Neuer Auftrag** oder lass Berga / einen anderen Agenten einen Hilfsauftrag im Hintergrund starten, die sich nach Abschluss zurückmeldet.
 - **Fork (`/fork`):** wähle im Chat-Menü **Auftrag forken** (oder **Agent forken**) oder tippe `/fork`, um einen anderen Weg zu probieren, ohne das Original zu ändern. Um getrennt an Code zu arbeiten, nutze eine [isolierte Kopie](/de/areas/isolated-copies).
+- **Erst den Plan sehen**, neben der Senden-Taste eines neuen Auftrags, lässt den Agenten in Claude Code, Codex oder OpenCode seinen Plan zeigen, bevor er Ihr Projekt ändert. Sie genehmigen ihn, wünschen Änderungen oder verwerfen ihn.
 - **Gespräch herunterladen** im Menü der Arbeit und im Menü jedes Gesprächs in der Seitenleiste speichert eine Textdatei mit Verfasser, Zeitpunkt und den Namen der Anhänge.
 - Wenn du **Claude Code** oder **Codex** schon auf diesem Computer nutzt, bieten der erste Bildschirm und eine neue Arbeit an, eines dieser Gespräche in Mexerica fortzusetzen.
 - **Auftragsplan:** ein Schritt-für-Schritt-Plan mit einem **Erwartetes Ergebnis** und bis zu 20 Schritten. Du kannst **Freigeben**, **Akzeptiere den Schritt**, **Fordre Änderungen an**, **Pause**, **Fortsetzen** oder **Plan kündigen**, und jeder Schritt kann Belege tragen. Jeder mit Leserecht sieht den Plan; eine Freigabe startet noch keinen Agenten von selbst.
@@ -53,6 +54,7 @@ Wenn du einen archivierten Agenten nicht mehr brauchst, kannst du ihn endgültig
 
 - Wenn die KI es meldet, zeigt ein ruhendes Gespräch **`{percent} % des Platzes der Unterhaltung belegt`**.
 - **Automatisches Kürzen:** überschreitet der Chatverlauf **96 KB**, werden ältere Werkzeugausgaben automatisch gekürzt (die **2 jüngsten Schritte** bleiben vollständig erhalten), damit lange Sitzungen flott bleiben.
+- **Wenn sie auch gekürzt nicht passt:** Die Unterhaltung sagt, dass sie zu lang ist, und mit deiner nächsten Nachricht geht sie ab dem letzten Teil weiter. Passiert das erneut, sende eine kürzere Nachricht oder wähle ein Modell, das längere Unterhaltungen annimmt.
 - **Zusammenfassung anpassen:** tippe auf Desktop `/auto-compact`, um **Automatische Gesprächszusammenfassungen** zu öffnen.
 - **`/compact`:** sende es allein in einem beliebigen Chat mit einer KI, um zu kürzen, was die KI im Gedächtnis behält. Es wird nie als Nachricht gesendet, und deine Nachrichten bleiben im Chat. Mexerica meldet den Erfolg nur, wenn die KI ihn bestätigt. Findet Mexerica keinen Weg, eine KI zu komprimieren, fragt es zuerst, ob eine neue Sitzung nur mit den letzten Nachrichten beginnen soll: Die KI verliert ältere Details, und das lässt sich nicht rückgängig machen. Wenn du abbrichst, ändert sich nichts. In einem direkten Chat wirkt es auf das Gedächtnis des Agenten selbst, das seine anderen Chats teilen; in einer Gruppe nur auf deine eigenen Agenten. Es funktioniert auf Desktop, iPhone, Android, in der Chrome-Erweiterung und in der CLI (`mexerica compact --session ID`).
 
@@ -182,6 +184,12 @@ Eine KI kann nur begrenzt viel auf einmal schreiben. Erreicht eine Antwort diese
 Beendet der Agent in einem Auftrag die Arbeit, ohne etwas zu schreiben, bittet Mexerica ihn von selbst einmal um die Antwort. Kommt nichts, zeigt der Auftrag, dass es keine Antwort gibt, und die erledigte Arbeit bleibt.
 
 Bricht die Verbindung ab und Desktop weiß nicht, was passiert ist, klicke auf **Unterhaltung aktualisieren**. Damit wird die gespeicherte Antwort gesucht, ohne deine Nachricht erneut zu senden.
+
+Wenn der Computer des Agenten für ein paar Sekunden die Verbindung verliert, musst du nichts tun. Eine Nachricht, die der Agent noch nicht erhalten hat, wartet und geht von selbst raus. Eine laufende Antwort geht dort weiter, wo sie aufgehört hat, wenn Mexerica auf diesem Computer aktuell ist. Kommt er nicht rechtzeitig zurück, sagt die Unterhaltung, dass die Nachricht nicht gesendet wurde.
+
+Wenn die Nutzung deiner KI mitten in einer Anfrage aufgebraucht ist, wird das, was der Agent schon erledigt hat, nicht noch einmal ausgeführt. Sobald sich das Limit erneuert, macht er von selbst dort weiter, wo er aufgehört hat. Kann er nicht weitermachen, zeigt die Unterhaltung die schon erledigten Schritte und bittet dich, ihm zu sagen, dass er fortfahren soll. Wechselt die Unterhaltung zur nächsten KI in deiner Ersatzliste, wird diese sofort und ohne Warten gebeten, weiterzumachen.
+
+Schlägt eine Anfrage aus einem anderen Grund fehl, nachdem der Agent schon etwas geschrieben, gesendet oder veröffentlicht oder einen Befehl ausgeführt hat, wird nichts von selbst wiederholt. Die Unterhaltung zeigt die schon erledigten Schritte und bittet dich, ihm zu sagen, dass er fortfahren soll. Lesen und Suchen zählen nicht.
 
 ## Eine vom Agenten geänderte Zeile kommentieren (Desktop)
 

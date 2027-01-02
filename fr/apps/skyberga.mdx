@@ -6,9 +6,13 @@ description: "L’assistant d’écran du Mac : il voit, écoute, montre où cli
 
 **Skyberga** est l’assistant d’écran de Mexerica sur macOS. Il apparaît sous forme de panneau flottant (**HUD**) au-dessus de n’importe quelle application, voit l’écran, vous écoute, montre où cliquer et agit pour vous sur ce Mac. Vous gardez toujours la main.
 
-<Note>Cette page décrit le **Desktop** plus récent que 0.186.0. Les versions antérieures à la 0.182.0 demandent encore avant certaines étapes.</Note>
+<Note>Cette page décrit le **Desktop** plus récent que 0.187.1. Les versions antérieures à la 0.182.0 demandent encore avant certaines étapes.</Note>
 
 Ce guide concerne macOS, où Skyberga est activé par défaut. Activé veut dire que son visage dans la barre latérale et les réglages sont visibles : aucune session et aucun micro ne démarre sans que vous le demandiez. Pour le désactiver, allez dans **Paramètres → Ordinateurs → Skyberga**. Si vous l’aviez déjà désactivé, il le reste.
+
+Si vous avez activé l’aperçu Windows, vous pouvez demander à Skyberga de lire les titres, les cellules de tableau et les noms de champs de la page ouverte dans Edge. Vous pouvez aussi demander à Skyberga de renommer ou de déplacer des fichiers dans Bureau, Documents et Téléchargements sans ouvrir l’Explorateur de fichiers. Vous pouvez demander à Skyberga d’ouvrir une adresse web dans Edge même si le navigateur est fermé.
+
+Quand Skyberga prépare un message, elle ne confirme le destinataire que si le titre de la conversation et le champ de saisie affichent le même nom. Vérifiez le brouillon avant de l’envoyer.
 
 ## Ouvrir Skyberga
 
@@ -33,6 +37,12 @@ Ce que vous écrivez, dites ou montrez dans le panneau va dans une conversation 
 - macOS demande trois autorisations : **Enregistrement de l’écran** (pour voir ce que vous montrez ; rouvrez l’application après l’avoir accordée), **Accessibilité** (pour pointer, cliquer et taper) et **Micro** (pour **En direct** et pour parler au panneau).
 - Sous **Protected apps**, vous voyez les applications toujours protégées fournies par Mexerica (gestionnaires de mots de passe, Réglages Système, applications et sites bancaires, et Mexerica lui-même) et pouvez en ajouter jusqu’à 100 des vôtres avec **Add app**. Dans les applications protégées, Skyberga ne lit pas l’écran, ne pointe pas et n’agit pas. Avec un écran protégé au premier plan, vous pouvez quand même lui demander d’ouvrir une autre application ou un autre site.
 
+## Surveiller une fenêtre
+
+En mode **Arrière-plan**, demandez « Préviens-moi quand “Exportation terminée” ». Choisissez la fenêtre et la durée. Skyberga vous avertit, sans cliquer ni écrire. Vous pouvez arrêter la surveillance depuis la barre.
+
+Quand le Mac sort de veille, la surveillance reste en pause. Reprenez-la ou arrêtez-la depuis la barre. Skyberga recommence la comparaison à partir d’une nouvelle lecture.
+
 ## Montrer, Arrière-plan et Agir
 
 Le panneau a trois modes, toujours visibles en bas :
@@ -51,7 +61,7 @@ En **Agir** et en **Arrière-plan**, Skyberga agit tout de suite, sans demander 
 - **Vault** ;
 - **Paiement** : les boutons et liens qu’il reconnaît comme finalisant un achat ou envoyant de l’argent, comme « Acheter maintenant », sur n’importe quel site ou application ; les sites et applications de paiement et de banque ; et les champs de carte (numéro, CVV, expiration).
 
-Devant un mot de passe ou dans le Vault, Skyberga n’écrit rien et vous dit que cette partie vous revient. Un paiement ne continue que si votre dernière demande dans le panneau de Skyberga était d’acheter ou de payer : il compte **3 secondes**, avec **Annuler**, et chaque demande ne paie qu’une fois. Sinon, cette étape vous est laissée.
+Devant un mot de passe ou dans le Vault, Skyberga n’écrit rien et vous dit que cette partie vous revient. Un paiement que Skyberga reconnaît ne continue que si votre dernière demande dans le panneau de Skyberga était d’acheter ou de payer : la barre demande d’abord, et chaque demande ne paie qu’une fois. Sinon, cette étape vous est laissée. Sur un site web, Skyberga peut ne pas reconnaître tous les boutons ou liens qui paient : suivez donc l’achat jusqu’au bout. Dans un achat en plusieurs pages, le bouton qui paie peut vous être laissé.
 
 Bouger la souris ou utiliser le clavier ne met pas en pause une session que vous avez ouverte. Pour la mettre en pause, appuyez **Esc deux fois** : Skyberga affiche alors **Continuer**. Si la connexion est coupée, il se met en pause et reprend seul quand elle revient, sans répéter ce qui a peut-être déjà été envoyé. Si c’est vous qui l’avez mis en pause, il attend **Continuer**. Avant de reprendre, il vérifie que la fenêtre et le bouton ou le champ sont toujours les mêmes.
 
@@ -115,7 +125,7 @@ Sur **Desktop** plus récent que 0.179.0, une barre en haut de l’écran montre
 ### Ce qui reste et ce qui n’a pas marché
 
 - **Une demande en plusieurs étapes :** quand vous mettez en pause, la barre montre ce qu’il reste à envoyer, enregistrer ou supprimer. À la fin, elle indique comment chaque étape s’est passée.
-- **Mettre en pause et continuer :** dans une demande en plusieurs étapes, après **Continuer**, Skyberga vérifie la fenêtre et l’onglet, reprend là où il s’était arrêté et recompte les trois secondes. Un champ coupé par la pause n’est pas saisi de nouveau : s’il est complet, il continue ; s’il ne peut pas le savoir, la barre vous demande de vérifier. Si un champ du formulaire a changé pendant la pause ou ne peut pas être lu, rien n’est envoyé : appuyez vous-même sur le bouton. **Appuyez sur Continuer avant d’écrire :** un nouveau message, même avec seulement un fichier ou une capture, abandonne ce qui restait à faire. Si vous avez mis en pause et que votre demande a besoin de l’écran, l’Agent vous demande d’appuyer sur **Continuer**.
+- **Mettre en pause et continuer :** dans une demande en plusieurs étapes, après **Continuer**, Skyberga vérifie la fenêtre et l’onglet, reprend là où il s’était arrêté et redemande avant d’envoyer. Un champ coupé par la pause n’est pas saisi de nouveau : s’il est complet, il continue ; s’il ne peut pas le savoir, la barre vous demande de vérifier. Si un champ du formulaire a changé pendant la pause ou ne peut pas être lu, rien n’est envoyé : appuyez vous-même sur le bouton. **Appuyez sur Continuer avant d’écrire :** un nouveau message, même avec seulement un fichier ou une capture, abandonne ce qui restait à faire. Si vous avez mis en pause et que votre demande a besoin de l’écran, l’Agent vous demande d’appuyer sur **Continuer**.
 - **Compris** ferme seulement l’avis. Un envoi, un enregistrement ou une suppression sans confirmation revient jusqu’à ce que vous cliquiez sur **Compris** ou que la session se termine.
 - **Demande longue :** la progression et le résultat s’affichent dans le panneau, sous la barre. Skyberga vérifie le résultat sans répéter aucune étape. Une étape douteuse apparaît comme **Sans confirmation** : vérifiez dans l’application avant de redemander. **Compris** ferme seulement le résultat de cette demande. L’avis se ferme aussi quand vous mettez en pause, demandez autre chose ou terminez la session. Le serveur de votre équipe doit être à jour.
 - **Quand un formulaire est envoyé :** la barre indique **La page a répondu** si le même site affiche de nouveaux mots de confirmation, sans erreur à côté. Ce n’est pas un reçu : vérifiez sur le site quand c’est important.
@@ -132,20 +142,22 @@ En **Agir** ou **Arrière-plan**, une seule demande peut passer par plusieurs ap
 - **Formulaires sur les pages avec beaucoup de liens :** sur Mac, dans Safari, Skyberga va au bout des formulaires sur les pages qui comptent beaucoup de liens. Sur une très grande page, cela peut prendre quelques secondes de plus. Si la page est trop grande, elle remplit le premier champ, vous prévient, et vous terminez.
 - **Formulaires longs :** Skyberga peut saisir des textes plus longs et remplir davantage de champs, dans davantage de fenêtres ouvertes. Il peut encore vous laisser un champ à terminer.
 - **Safari et le bon onglet :** sur Mac, Skyberga s’arrête moins souvent sur un formulaire Safari quand seul le navigateur autour de la page change. Dans Safari et Chrome, il vérifie dans quel onglet il se trouve avant de remplir et d’envoyer. S’il remarque qu’il s’agit d’un autre onglet, il s’arrête.
-- **Un champ à la fois :** sur Mac, en mode **Agir**, Skyberga peut envoyer un formulaire web même s’il a rempli un champ à la fois. Il relit ce qu’il a écrit, avant et après les trois secondes. Si quelque chose a changé ou ne peut pas être lu, rien n’est envoyé : appuyez vous-même sur le bouton. Si le site a été rouvert, il remplit d’abord les champs à nouveau. Si une pause ou une coupure de connexion est survenue après le remplissage d’un champ, vérifiez les champs et appuyez vous-même sur le bouton.
+- **Un champ à la fois :** sur Mac, en mode **Agir**, Skyberga peut envoyer un formulaire web même s’il a rempli un champ à la fois. Il relit ce qu’il a écrit, avant la question et après votre oui. Si quelque chose a changé ou ne peut pas être lu, rien n’est envoyé : appuyez vous-même sur le bouton. Si le site a été rouvert, il remplit d’abord les champs à nouveau. Si une pause ou une coupure de connexion est survenue après le remplissage d’un champ, vérifiez les champs et appuyez vous-même sur le bouton.
 - **Numéro de commande ou de reçu :** il n’apparaît que si l’écran indique clairement de quel numéro il s’agit. S’il n’apparaît pas, vérifiez dans l’application.
 - **Quand le navigateur a besoin de vous :** certaines actions dans le navigateur vous reviennent. Faites l’étape dans le navigateur, puis demandez à Skyberga de continuer avec le reste. Il n’y a rien à approuver dans le panneau.
 - **La bonne personne :** avant d’écrire et d’envoyer un message, la fenêtre doit afficher le nom de la personne ou du groupe demandé. Si elle affiche un autre nom, ou aucun, rien n’est envoyé.
-- **3 secondes pour annuler :** avant d’envoyer ou de supprimer définitivement, la barre lance un compte à rebours et affiche **Annuler**. Plusieurs envois à la suite partagent un seul compte à rebours. Après une pause, Skyberga vérifie la destination et recommence le compte.
+- **Une question avant d’envoyer, de supprimer ou de payer :** la barre demande avec le nom de la chose, comme « Envoyer à Ana ? » ou « Supprimer rapport.txt ? ». Les boutons disent ce qu’ils font : **Ne pas envoyer** ou **Envoyer le message**/**Envoyer**, **Ne pas supprimer** ou **Supprimer**, **Ne pas payer** ou **Payer**. Vous pouvez aussi écrire ou dire oui ou non. Sur Mac, la question sur un message affiche aussi son texte ; un texte long est coupé, avec **Tout voir**. Si le texte change avant l’envoi, Skyberga redemande. S’il semble contenir un mot de passe ou un code, vous voyez **Il contient un mot de passe ou un code. Vérifiez-le dans la fenêtre.** La question arrive sans le texte pour un formulaire, quand l’app ne permet pas de le lire, et pour un simple clic sur un bouton d’envoi quand Skyberga n’a pas écrit le message juste avant. Quand il demande, rien ne se passe sans un oui, et après 60 secondes sans réponse l’étape est abandonnée. Toute autre réponse devient votre prochaine demande. Mettre à la corbeille demande aussi. Renommer et déplacer entre dossiers, non. Appuyer sur Entrée dans un champ de texte pose aussi la question, même pour un texte que vous y avez laissé. Pas dans un champ de recherche ni dans une app d’écriture comme Notes. Dans la préversion Windows, cette étape vous revient. Sur un site web, Skyberga peut ne pas reconnaître tous les boutons ou liens qui paient : suivez donc l’achat jusqu’au bout. Dans un achat en plusieurs pages, le bouton qui paie peut vous être laissé.
 - **Modifier n’est pas envoyer :** modifier un brouillon ne compte pas comme un envoi, et un envoi répété qui ne sera pas tenté n’est pas recompté dans le compte à rebours.
 - **La bonne fenêtre :** si vous ouvrez une autre app ou une autre conversation, rien n’y est envoyé ni supprimé.
 - **Enregistrer sur le Bureau :** sur Mac, dans la fenêtre d’enregistrement de TextEdit, Skyberga peut choisir le **Bureau**. Choisir le dossier n’enregistre pas encore le fichier.
 - **Notes et TextEdit :** sur Mac, Skyberga saisit du texte dans ces applications même quand le titre évoque un terminal, comme « SSH keys ».
 - **Renommer dans le Finder :** sur Mac, Skyberga peut renommer un fichier. Il sélectionne le nom, saisit le nouveau et valide avec la touche **Retour**. Si le champ du nom se ferme avant, il s’arrête, et ce qui restait à saisir ou à effacer n’atteint pas le fichier sélectionné.
 - **Choisir un fichier dans le Finder :** sur Mac, en agissant comme en arrière-plan, Skyberga choisit un fichier affiché en icône, en liste ou en colonnes, et vérifie que lui seul est choisi.
+- **Travailler derrière votre fenêtre :** sur Mac, en **Arrière-plan**, quand la demande cite une application déjà ouverte, Skyberga appuie sur ses boutons sans la faire passer devant. Les éléments de menu fonctionnent aussi ainsi lorsque l’application les laisse actifs. Saisir, faire défiler et utiliser un navigateur la font encore passer devant, et certaines applications y viennent d’elles-mêmes.
 - **Ouvrir un fichier depuis TextEdit :** sur Mac, en agissant, Skyberga choisit le fichier dans la fenêtre Ouvrir, en icône, en liste ou en colonnes, et l’ouvre.
 - **Envoyé ou enregistré :** Skyberga ne le dit que lorsque l’app le montre. Si le résultat est incertain, vérifiez dans l’app avant de redemander. Envoyé ne veut pas dire reçu ou lu. Si un clic ou une touche a été interrompu et a peut-être déjà fonctionné, il ne répète pas cette action dans cette fenêtre tant que vous ne le redemandez pas.
 - Pour un formulaire à un seul champ, Skyberga vérifie le titre, le libellé du champ et le bouton. Pour un nouveau document TextEdit, il peut confirmer le nom du fichier et son enregistrement directement sur le Bureau. Les noms des autres dossiers restent sur le Mac.
+- **Renommer et déplacer des fichiers :** indiquez le fichier, son dossier et le nouveau nom ou la destination, par exemple « renomme rapport.txt sur le Bureau en Janvier ». Skyberga le fait sans ouvrir le Finder, uniquement dans **Bureau**, **Documents** et **Téléchargements**. Il crée le dossier s’il n’existe pas et ne remplace jamais un fichier déjà présent. Nécessite **Desktop** 0.188.0 ou une version plus récente.
 - **Vous avez changé d’avis ?** Arrêtez l’Agent ou écrivez-lui, et les étapes restantes sont abandonnées.
 - **Ce qu’il faut :** **Ouvrir et utiliser des applications** activé et un serveur à jour. Dans Live, en **Agir**, vous pouvez demander à la voix, sauf avec Gemini Live Duplex et GPT-Live 1.2.
 
@@ -156,6 +168,14 @@ En **Agir** ou **Arrière-plan**, une seule demande peut passer par plusieurs ap
 - En Live, un seul **Esc** interrompt seulement la parole.
 - La session se ferme d’elle-même après **30 minutes** sans utilisation. Tant que vous l’utilisez, elle reste ouverte.
 - Si une étape échoue, la session continue : le panneau dit pourquoi et vous pouvez demander autre chose tout de suite.
+
+## Cliquer par numéro (Mac)
+
+Choisissez **Afficher les numéros** dans la barre. Chaque bouton, champ et lien de la fenêtre au premier plan reçoit un numéro. Dites ou saisissez ensuite le numéro. Skyberga clique en mode **Agir** et les numéros disparaissent. La barre a aussi un champ pour saisir le numéro. Un bouton sans nom ne reçoit pas de numéro.
+
+Vous en voyez 30 à la fois, avec **Suivants** et **Précédents**. Si la fenêtre défile ou change, les numéros sont refaits. Avant d’envoyer, de supprimer ou de payer, Skyberga demande. Sur un site web, Skyberga peut ne pas reconnaître tous les boutons ou liens qui paient : suivez donc l’achat jusqu’au bout.
+
+Pour quitter, appuyez sur **Esc**. Pour désactiver : **Réglages › Skyberga › Numéros pour choisir**. Disponible à partir de Desktop 0.188.0.
 
 ## Point and Ask
 
@@ -172,6 +192,23 @@ Gardez la fenêtre que vous pointez au premier plan jusqu’à relâcher le bout
 - **Écouter pendant que vous montrez** (activé) : tant que vous maintenez le raccourci, ce que vous dites devient le texte de la question, que vous vérifiez avant de l’envoyer. Cela fonctionne une fois le micro autorisé ; le pointage ne demande jamais cette autorisation. Si vous aviez désactivé l’option, elle le reste.
 - **La capture seule :** pour l’envoyer sans question, laissez le champ vide et cliquez sur **Envoyer avec l’extrait**. Skyberga n’attend plus de question. Si vous en écrivez une, elle part avec la capture, dans un seul message.
 - **Après l’envoi :** le panneau affiche **Envoi de l’extrait** pendant le transfert et **Réflexion** pendant l’attente de la réponse.
+
+## Demandes enregistrées
+
+**Où ça fonctionne :** Mac, en mode **Agir**.
+
+Skyberga garde une demande sous un nom et refait les mêmes étapes, sans IA.
+
+- **Enregistrer :** demandez quelque chose, puis dites ou écrivez « enregistre ça comme bonjour », ou choisissez **Enregistrer la demande**. Vous pouvez aussi choisir **Nouvelle demande** dans **Paramètres → Skyberga → Demandes enregistrées**.
+- **Refaire :** dites ou écrivez le nom, ou choisissez **Faire maintenant** dans les Paramètres. La barre montre chaque étape. Dites « stop » pour mettre en pause et choisissez **Continuer** pour reprendre.
+- **Envoyer :** une demande enregistrée peut envoyer un message ou un formulaire. Elle garde le destinataire et demande avant chaque envoi, à chaque fois. Rien ne part sans votre oui. La question nomme le bouton qui va être pressé et, quand c’est possible, la ligne ou la carte où il se trouve. Votre oui ne vaut que pour ce bouton : s’il a changé, rien n’est pressé. Les boutons sont **Ne pas envoyer** et **Envoyer le message** ; pour un formulaire, **Ne pas envoyer** et **Envoyer**. Sur Mac, la question sur un message affiche aussi son texte ; un texte long est coupé, avec **Tout voir**. Si le texte change avant l’envoi, Skyberga redemande. S’il semble contenir un mot de passe ou un code, vous voyez **Il contient un mot de passe ou un code. Vérifiez-le dans la fenêtre.** La question arrive sans le texte pour un formulaire, quand l’app ne permet pas de le lire, et pour un simple clic sur un bouton d’envoi quand Skyberga n’a pas écrit le message juste avant.
+- **Approuver :** avant un bouton comme « Approuver », « Autoriser », « Accepter » ou « Refuser », elle demande à chaque fois, avec le nom affiché à l’écran, comme « Approuver (8) ». Répondez **Oui** ou **Non**.
+- **Mot de passe en cours de route :** rien du mot de passe n’est gardé. La demande s’arrête et affiche « Saisissez le mot de passe sur la page, puis choisissez Continuer ». Saisissez-le et cliquez sur **Continuer**. Dans Safari et Chrome, Skyberga appuie alors sur le bouton de connexion. Dans les autres navigateurs, connectez-vous avant de choisir **Continuer**.
+- **Mots de passe et codes :** la demande est refusée quand Skyberga en voit un écrit dedans, même dans un message ordinaire. Il ne reconnaît pas toutes les façons de les écrire : relisez les étapes avant d’enregistrer.
+- **Ce qui n’est pas enregistré :** les demandes qui paient ou suppriment, qui envoient sans dire à qui, ou qui ont eu une étape faite à la main dans une app protégée. Sur un site web, Skyberga peut ne pas reconnaître tous les boutons ou liens qui paient : suivez donc l’achat jusqu’au bout.
+- **Supprimer :** dans **Demandes enregistrées**. Aucune question n’est posée ; **Annuler** rétablit la dernière pendant quelques minutes, tant que l’app reste ouverte.
+
+La liste reste sur ce Mac, verrouillée avec son Trousseau, pour votre compte seulement. Après déconnexion, elle reste verrouillée. Si le compte est effacé, la liste l’est aussi.
 
 ## Skyberga Quick
 

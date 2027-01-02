@@ -56,12 +56,12 @@ Chiedilo in chat. L'Agente può avviare, fermare, creare, ridimensionare, salvar
 
 - **Ti chiede sempre prima, anche con Accesso completo:** eliminare il Box, eliminare una copia e tornare a una copia. Può farlo solo il proprietario e non si può annullare.
 - **Ridimensionare** spegne prima il Box. Quello che era in funzione si ferma.
-- **Creare e ridimensionare** rispettano i limiti dell'account del team. Oltre, l'Agente chiede. Sull'account instabox del team, chiede sempre.
+- **Creare e ridimensionare** rispettano i limiti dell'account del team. Sull'account instabox del team, chiede sempre.
 - Funziona solo in una conversazione avviata da te e in cui sei presente. Nelle automazioni, l'Agente non crea né elimina mai Box.
 
 ## Account dei computer
 
-Un team può collegare i propri account con fornitori di computer e impostare dei limiti. La pagina è in **Connettori → Account dei computer** su Desktop e compare solo quando il server offre un fornitore. Oggi nessuno è attivo per impostazione predefinita.
+Un team può collegare i propri account con fornitori di computer e impostare dei limiti. La pagina è in **Connettori → Account dei computer** su Desktop e compare solo quando il server offre un fornitore.
 
 Solo un amministratore collega, modifica o rimuove un account. I limiti sono:
 
@@ -71,7 +71,15 @@ Solo un amministratore collega, modifica o rimuove un account. I limiti sono:
 - **Dimensioni consentite** (vuoto ne permette qualsiasi);
 - **Dollari al giorno (facoltativo)**, quando il fornitore comunica la spesa.
 
-Entro i limiti, l'Agente crea senza chiedere. Oltre, o senza account, chiede conferma. Se non c'è nessuno a rispondere, non crea. Un account che ha ancora computer non si può rimuovere.
+Per creare un computer su un altro account collegato, scegli il fornitore e l’account nella conversazione. Un amministratore deve approvare la creazione anche entro i limiti. Il fornitore può addebitare i costi al team. Un account che ha ancora computer non si può rimuovere.
+
+## Eseguire un comando breve
+
+Chiedi dove eseguire il comando. Lo strumento `sandbox_targets` suggerisce le destinazioni disponibili senza creare nulla.
+
+Usa `auto` per la scelta automatica, `cheapest` per la tariffa oraria più bassa tra quelle note, `fastest` per la latenza più bassa tra quelle note o `private` per usare solo la tua infrastruttura.
+
+Controlla il comando e la destinazione prima di confermare. Lo strumento `sandbox_run` esegue il comando per un massimo di 20 secondi. L’ambiente è isolato per impostazione predefinita. Su un VPS configurato a questo scopo, il comando viene eseguito in un container usa e getta senza accesso alla rete. L’uso dell’account del team richiede l’approvazione di un amministratore, rispetta i limiti e può comportare costi.
 
 ## Piano e vCPU
 
