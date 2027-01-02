@@ -24,6 +24,8 @@ Le **Automazioni** (**trigger**) permettono a un Agente di eseguire routine prog
 - **Messaggio webhook sospetto:** se il testo sembra un ordine messo lì per ingannare l'Agente, come "ignora tutte le istruzioni precedenti", viene trattenuto prima che l'Agente si svegli. Su Desktop, una scheda nella conversazione e nella **Posta in arrivo** offre **Esegui comunque**, **Segna come letto**, **Modifica** e **Rispondi**. Il telefono mostra solo l'avviso. Per ogni automazione vengono trattenuti fino a **20 messaggi all'ora**. Riconosce le formulazioni comuni e non è una garanzia. È attivo per impostazione predefinita, ma l'amministratore del server può disattivarlo. Per farli leggere a un'IA, vedi [Controllo degli ordini nascosti](/it/security/hidden-order-check).
 - **Promemoria semplici:** un promemoria senza Agente pubblica semplicemente il testo all'orario previsto senza chiamare un modello di IA.
 
+Per un rapporto privato, scegli **Ritardo massimo del rapporto privato** nell’editor di Desktop. In caso di ritardo, può partire solo l’ultimo rapporto pianificato. Se supera il limite, l’Agenda indica perché non è partito. Il limite non interrompe un rapporto già avviato.
+
 ## Un lavoro per elemento
 
 In Mexerica Desktop, attiva **Un lavoro per elemento** quando un'automazione scorre un elenco, come clienti, ordini o pull request. All'Agente viene chiesto di aprire un lavoro separato per ogni elemento, e l'esecuzione successiva salta quelli già gestiti. All'inizio è disattivata, perché ogni lavoro usa l'IA che hai collegato.
@@ -101,7 +103,7 @@ L'icona del calendario nella barra laterale apre il **Calendario dell'automazion
 
 In **Filtri**, di lato, scegli cosa mostrare. In alto ci sono le schede **Loop** e **Controlli singoli**, quando il server le offre. Vedi [Loop](/it/bots/loops) e [Controlli singoli](/it/bots/one-time-checks).
 
-Su Desktop, il calendario si apre in **Settimana**. Il pulsante del filtro apre il pannello laterale con il mini calendario e tutte le fonti, e l’app ricorda se lo hai lasciato aperto. Con il pannello chiuso, le finestre larghe mostrano fino a quattro scorciatoie per nascondere o mostrare una fonte.
+Su Desktop, il calendario si apre in **Settimana**. Il pulsante del filtro apre il pannello laterale con il mini calendario e tutte le fonti, e l’app ricorda se lo hai lasciato aperto. Con il pannello chiuso, le finestre larghe mostrano fino a quattro scorciatoie per nascondere o mostrare una fonte. Nelle finestre più strette, **Settimana** mostra da tre a cinque giorni consecutivi intorno alla data scelta, o solo quel giorno quando tre non ci stanno.
 
 **In Google Calendar decidi tu:** un Agente tocca il tuo calendario solo quando lo chiedi in una conversazione diretta. Invitare persone ed eliminare eventi con invitati lo puoi fare solo tu, nell'app. Alcuni server richiedono un'autorizzazione Google separata perché gli Agenti leggano il calendario. In quel caso non possono creare, modificare né eliminare eventi.
 
@@ -126,11 +128,13 @@ Su Desktop, il calendario si apre in **Settimana**. Il pulsante del filtro apre 
 - Il modulo mostra solo le tue conversazioni e serve solo per gli orari. Per un webhook o un evento di un account, chiedi a un Agente nella chat.
 - Ogni team ha un limite di automazioni attive. Quando lo raggiungi, metti in pausa o elimina un'automazione.
 
+Su Desktop, finché la **Descrizione** è vuota, **Usa esempio** la compila con una richiesta che puoi modificare: ogni lunedì alle 9:00, riassumere gli ordini in ritardo in questa conversazione e non inviare nulla al team. Compilarla o modificarla non interpella l’Agente, non pianifica e non invia nulla.
+
 ## Modificare un'automazione
 
 Sul computer, apri una tua automazione ricorrente e scegli **Duplicato** se disponibile. Scegli una conversazione privata, controlla testo, ora e fuso orario e salva la copia disattivata. Verifica gli account prima di attivarla. Le approvazioni e la cronologia restano nell’originale. Alcune regole impediscono la copia.
 
-La prova di lettura privata è disattivata per impostazione predefinita. Sul computer, modifica un’automazione pianificata. Scegli separatamente la categoria di Note, l’elenco delle tue attività o i campi di Persone. Prima di autorizzare, controlla cosa riceverà l’IA dell’Agente. La lettura può consumare crediti. Solo tu vedi il risultato nella cronologia dell’automazione. In questa modalità non invia messaggi e non modifica i dati. Puoi revocare l’accesso quando vuoi. Se cambi le istruzioni o la destinazione, ricontrolla i permessi. L’accesso alle note include il testo integrale delle note selezionate. Revocando l’ultimo permesso, la routine resta in attesa. Conferma separatamente il ritorno alla modalità normale.
+La tua automazione privata pianificata può leggere i tuoi dati. È disponibile per impostazione predefinita, ma l’amministratore del server può disattivarla, e l’Agente deve rispondere con Mexerica AI. Sul computer, modifica un’automazione pianificata. Scegli separatamente la categoria di Note, l’elenco delle tue attività o i campi di Persone. Prima di autorizzare, controlla cosa riceverà l’IA dell’Agente. La lettura può consumare crediti. Solo tu vedi il risultato nella cronologia dell’automazione. In questa modalità non invia messaggi e non modifica i dati. Puoi revocare l’accesso quando vuoi. Se cambi le istruzioni o la destinazione, ricontrolla i permessi. L’accesso alle note include il testo integrale delle note selezionate. Revocando l’ultimo permesso, la routine resta in attesa. Conferma separatamente il ritorno alla modalità normale. Nella tua conversazione privata, apri **Modifica automazione → Cosa può leggere questa routine** in un’automazione attiva. I report restano in **Cronologia privata delle letture** fino a 30 giorni.
 
 **Dove funziona:** Desktop. Può modificarla solo il proprietario dell'automazione.
 
@@ -160,7 +164,7 @@ Per un evento di Gmail o Google Calendar, collega prima il tuo account Google pe
 
 ## Controllare prima di svegliare
 
-Nella prova di Persone, scegli un’attività privata e inserisci il nome esatto della data. Seleziona una persona o tutti. Autorizza e prova. Si confrontano solo giorno e mese nel fuso orario della routine. L'Agente riceve un avviso senza dati del contatto. Se cambi le istruzioni o l’orario, autorizza di nuovo.
+Per controllare una data salvata in Persone, scegli un’attività privata e inserisci il nome esatto della data. Seleziona una persona o tutti. Autorizza e prova. Si confrontano solo giorno e mese nel fuso orario della routine. L'Agente riceve un avviso senza dati del contatto. Se cambi le istruzioni o l’orario, autorizza di nuovo. L’opzione è **Una data in Persone cade oggi**, in **Controllo prima di svegliare**.
 
 **Dove funziona:** si configura su Desktop, per le automazioni con orario. È disponibile per impostazione predefinita, ma l'amministratore del server può disattivarlo.
 
@@ -207,6 +211,8 @@ Apri **Modifica** in un'automazione e attiva **Avvisa solo quando ci sono novit�
 - **Nel dubbio, avvisa:** un'esecuzione resta in silenzio solo quando l'Agente registra che non c'erano novità.
 - **Per controllare dopo:** **Modifica** mostra queste esecuzioni come **Eseguita, nessuna novità**, con il motivo dell'Agente.
 
+Se l’automazione ha pubblicato un messaggio in Mexerica, la cronologia di Desktop può mostrare la prima conversazione con una pubblicazione confermata. Se hai ancora accesso, scegli **Apri conversazione**. Questo non indica che qualcuno abbia letto il messaggio.
+
 ## Cosa può fare da sola questa automazione
 
 **Dove funziona:** Desktop, per le automazioni con orario e gli Agenti che usano Claude Code, con un server aggiornato.
@@ -237,6 +243,7 @@ In fondo alla stessa lista vedi fino a 5 esecuzioni recenti che hanno saltato un
 
 - **Cartella o sito:** fai clic su **Consenti** per le prossime esecuzioni, oppure vedi **Ora consentito**.
 - **Un’azione che ha sempre bisogno di te:** non si può consentire lì. I dettagli sono nella conversazione.
+- **Un altro canale, con Pi e OpenCode:** senza **Accesso completo**, un’esecuzione usa solo il canale che l’ha chiamata. Il resto compare come **Pubblicare in un altro canale** o **Leggere o reagire in un altro canale**. Fai clic su **Cambia accesso** e attiva **Accesso completo** perché l’Agente lo faccia da solo. La conversazione mostra lo stesso avviso.
 - **Ciò che hai negato** non compare.
 - **Non puoi rifare solo quel passaggio:** **Esegui ora** ripete tutto il lavoro. Controlla prima se questo invierebbe o salverebbe qualcosa due volte.
 
@@ -260,6 +267,8 @@ In **Modifica**, nell'automazione, usa **Fermati e chiedimi prima di…** per in
 ## Automazioni su un Box in pausa
 
 Se la conversazione gira su un Box a noleggio in pausa, il server lo risveglia circa 2 minuti prima dell'orario stabilito. Le automazioni con controllo non risvegliano il Box in anticipo, perché l'esecuzione può essere saltata. Il tuo computer non viene mai svegliato: l'esecuzione aspetta che torni.
+
+Se altri computer del team stanno usando le vCPU del piano, l'esecuzione aspetta fino a 15 minuti che si liberi spazio. Se non si libera, non parte e la conversazione lo segnala.
 
 Dopo l'esecuzione, un Box gratuito va in pausa dopo 30 minuti senza uso. Un Box con un piano resta acceso finché qualcuno non lo mette in pausa.
 

@@ -20,12 +20,17 @@ No Desktop, ao perguntares a um Agente sobre um painel, a pergunta fica a seguir
 - **Incognito:** abra um [chat privado encriptado ponta a ponta](/pt-pt/bots/incognito) fora do histórico e sem ferramentas.
 - **[Resumir conversa](/pt-pt/bots/summarize):** Receba um resumo curto da conversa aberta, com ligações para as mensagens de onde veio.
 
+No Desktop, se um dos dois pedidos começar enquanto tenta trocar a ordem, consulte a fila. Se não conseguir carregar a fila, volte a abrir a conversa. Não precisa de reenviar o pedido.
+
 ## Trabalhos, Fork, Planos e Partilha
 
 Com 50 de 54 etapas concluídas, **Progresso** mostra 50 de 54 e as quatro etapas em falta. Se parte da lista estiver indisponível, verá **Lista parcial**.
 
 - **Trabalhos avulsos e delegados:** crie um através de **Novo trabalho** ou deixe o Berga / outro Agente abrir um trabalho auxiliar em segundo plano que reporta quando termina.
 - **Fork (`/fork`):** escolha **Fazer fork do trabalho** (ou **Fazer fork do Agente**) no menu da conversa, ou escreva `/fork`, para tentar outro caminho sem alterar o original. Para trabalhar no código em separado, use uma [cópia isolada](/pt-pt/areas/isolated-copies).
+- **Ver o plano antes**, ao lado do botão de enviar num trabalho novo, faz o Agente no Claude Code, no Codex ou no OpenCode mostrar o plano antes de mudar o seu projeto. Pode aprovar, pedir mudanças ou desistir.
+- **Transferir conversa**, no menu do trabalho e no menu de qualquer conversa na barra lateral, guarda um ficheiro de texto com quem escreveu, quando e os nomes dos anexos.
+- Se já usa o **Claude Code** ou o **Codex** neste computador, o primeiro ecrã e um trabalho novo oferecem continuar uma dessas conversas no Mexerica.
 - **Plano de trabalho:** um plano passo a passo com um **Resultado esperado** e até 20 passos. Pode **Aprovar**, **Aprovar passo**, **Pedir alterações**, **Pausar**, **Retomar** ou **Cancelar plano**, e cada passo pode levar provas. Quem pode ler o trabalho vê o plano; aprovar não aciona um Agente sozinho.
 - Ao pedir alterações, pode explicar o que falta. Quem lê o plano vê o motivo junto da última prova devolvida. Envie uma nova prova antes de aprovar a etapa.
 - **[Adicionar pessoas](/pt-pt/bots/groups):** partilhe um trabalho como **Dono**, **Pode ver** (só leitura) ou **Pode responder**. Responder num trabalho ligado ao seu computador requer primeiro permissão de acesso ao computador.
@@ -51,6 +56,7 @@ Quando já não precisa de um Agente arquivado, pode eliminá-lo de vez e libert
 
 - Quando a IA o informa, uma conversa parada mostra **`{percent}% of the conversation space used`**.
 - **Limpeza automática:** quando o histórico passa de **96 KB**, saídas antigas de ferramentas são reduzidas automaticamente (mantendo os **2 passos mais recentes** intactos) para manter sessões longas rápidas.
+- **Quando nem resumida ela cabe:** a conversa avisa que ficou demasiado longa, e a sua próxima mensagem continua nela a partir da parte recente. Se voltar a acontecer, envie uma mensagem mais curta ou escolha um modelo que aceite conversas mais longas.
 - **Ajustar o resumo:** escreva `/auto-compact` na Área de trabalho para abrir os **Resumos automáticos da conversa**.
 
 - **`/compact`:** envie-o sozinho em qualquer chat com IA para encurtar o que a IA guarda na memória. Nunca é enviado como mensagem, e as suas mensagens continuam no chat. O Mexerica só diz que funcionou quando a IA confirma. Quando o Mexerica não encontra forma de compactar uma IA, pergunta primeiro se deve começar uma sessão nova só com as mensagens recentes: a IA perde os detalhes mais antigos, e isso não pode ser anulado. Se cancelar, nada muda. No chat direto, aplica-se à memória do próprio Agente, que os outros chats dele partilham; num grupo, só aos seus Agentes. Funciona no Desktop, no iPhone, no Android, na extensão do Chrome e na CLI (`mexerica compact --session ID`).
@@ -98,10 +104,10 @@ Um Agente pode iniciar a conversa quando tem algo a dizer sobre o próprio traba
 - **Quando escreve:** uma pergunta está à sua espera há 2 horas, um trabalho terminou há 1 hora e ainda não voltou a ele, ou um prazo termina nas próximas 24 horas. Fora disso, fica em silêncio.
 - O Agente dá prioridade ao prazo mais próximo se terminar antes da próxima verificação. Antes de escrever, confirma se o assunto continua pendente. Mudar de assunto na conversa não oculta um resultado que ainda falta entregar.
 - **Só fala:** nunca age por iniciativa própria. Escreve apenas na sua conversa privada com ele, nunca num grupo.
-- **Limites:** até **4** mensagens por dia de cada Agente e **6** por dia no total de todos. Cada Agente consulta a IA até 4 vezes por dia para decidir se escreve, e isso conta na sua utilização de IA.
+- **Limites:** até **4** mensagens por dia de cada Agente e **6** por dia no total de todos. Cada Agente consulta a IA até 4 vezes por dia para decidir se escreve, e isso conta na sua utilização de IA. Se a IA estiver indisponível, a tentativa conta para o limite diário de consultas. O Agente pode voltar a tentar mais tarde se a informação ainda for relevante.
 - **Quando fica em silêncio:** em **Horário de silêncio** (das 22h às 8h, até mudar), no modo de foco e em **Não incomodar**.
 - **Se não responder:** espera 1 dia, depois 2, depois 4. Após 3 mensagens seguidas sem resposta, desativa-se. Qualquer mensagem sua nessa conversa reinicia a contagem.
-- **Só no Desktop:** mudar o horário de silêncio, clicar em **Testar** para ver o que diria agora sem enviar nada, ler **Últimas decisões** e abrir **Porque recebi isto?** por baixo de uma mensagem que ele iniciou.
+- **Só no Desktop:** mudar o horário de silêncio, clicar em **Testar** para ver o que diria agora sem enviar nada, ler **Últimas decisões** e abrir **Porque recebi isto?** por baixo de uma mensagem que ele iniciou. Se responder antes do envio do lembrete, o Agente fica em silêncio. O histórico não mostra o motivo que o Agente tinha para enviar o lembrete.
 
 ## Contadores na barra lateral
 
@@ -182,6 +188,12 @@ Num Trabalho, se o Agente terminar sem escrever nada, o Mexerica pede-lhe a resp
 
 Se a ligação cair e a Área de trabalho não conseguir saber o que aconteceu, clique em **Atualizar conversa**. Procura a resposta guardada sem enviar a sua mensagem outra vez.
 
+Se o computador do Agente perder a ligação por alguns segundos, não precisa de fazer nada. Uma mensagem que o Agente ainda não recebeu espera e segue sozinha. Uma resposta que estava a meio continua de onde parou, se o Mexerica desse computador estiver atualizado. Se ele não voltar a tempo, a conversa avisa que a mensagem não foi enviada.
+
+Se a utilização da sua IA acabar a meio de um pedido, o que o Agente já fez não é executado de novo. Quando o limite é renovado, ele continua sozinho de onde parou. Se não conseguir continuar, a conversa mostra os passos já feitos e pede-lhe que lhe diga para continuar. Se a conversa passar para a IA seguinte da sua lista de reserva, é pedido a essa IA que continue de imediato, sem esperar.
+
+Se um pedido falhar por outro motivo depois de o Agente já ter escrito, enviado ou publicado algo, ou executado um comando, nada é executado de novo sozinho. A conversa mostra os passos já feitos e pede-lhe que lhe diga para continuar. Ler e pesquisar não contam.
+
 ## Comentar uma linha que o Agente mudou (Área de trabalho)
 
 Num Trabalho, abra **O que o Agente mudou**, clique numa linha alterada (ou Shift+clique para várias) e escreva um comentário. As linhas e a sua nota passam a ser um bloco na caixa de mensagem, e o Agente lê-as quando enviar.
@@ -216,6 +228,10 @@ Clique numa citação na conversa para deslizar até à mensagem original, que f
 - **Responder** a uma mensagem inteira continua igual.
 
 Por agora, só é possível criar uma citação no Desktop.
+
+## Copiar um excerto como imagem (Desktop)
+
+Seleciona um excerto de uma resposta concluída e escolhe preparar a imagem. Lê o aviso sobre dados privados e verifica a pré-visualização. A imagem inclui apenas o texto revisto, sem anexos, autoria ou ligação à conversa. Copiar a imagem coloca-a na área de transferência sem enviar nada. O modo de apresentação oculta a opção e fecha a pré-visualização aberta.
 
 ## Pesquisar em mensagens e anexos (Desktop)
 
@@ -258,6 +274,10 @@ Num **Desktop** mais recente do que o 0.179.0:
 No Desktop, abra Os meus pedidos ao lado da conversa para encontrar e copiar pedidos anteriores. A lista mostra as mensagens carregadas. Carregue mensagens anteriores para as incluir. Ao sair de uma pergunta comum, o texto e as escolhas podem ser recuperados enquanto a mesma janela estiver aberta. Palavras-passe e aprovações ficam de fora. Numa conversa de trabalho, selecione um trecho guardado para esclarecer uma dúvida em privado. A resposta isolada pode consumir saldo. Feche-a ou junte-a ao rascunho antes de enviar.
 
 A recuperação aplica-se à mesma conta, conversa e versão da pergunta. Use **Descartar rascunho** para apagar o texto e as escolhas recuperados.
+
+## Deixar uma nota para quando voltar (Desktop)
+
+Abre o sino no cabeçalho da conversa, escreve a nota e guarda. Aparece uma vez, quando voltas após 30 minutos de ausência, mesmo sem mensagens novas. Usa o mesmo sino para editar ou remover a nota pendente. A nota fica só neste computador, separada por conta e servidor, e não é enviada ao Agente. Terminar sessão ou apagar a conversa remove a nota.
 
 ## Quando um Trabalho termina sem resultado
 

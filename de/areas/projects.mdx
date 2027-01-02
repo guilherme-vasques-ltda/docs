@@ -20,16 +20,22 @@ Markiere Text in einer Aufgabe und wähle **Wiki**. Prüfe vor dem Speichern den
 
 Prüfe den Text, bevor du das Vergessen oder endgültige Löschen einer geteilten Notiz bestätigst. Wenn du abbrichst, bleibt die Notiz unverändert.
 
+Wenn jemand die Notiz ändert oder löscht, während du sie bearbeitest, bleibt dein Text erhalten. Wähle **Speichern**, um deinen Text zu behalten, oder **Abbrechen** für die andere Version. Wurde die Notiz gelöscht, speichert **Hinzufügen** deinen Text als neue Notiz. Auch das Löschen einer Notiz mit **Nur ich** musst du bestätigen.
+
+Was du in einer Regel, einer Notiz oder einer Entscheidung des Projekts nicht gespeichert hast, bleibt auf diesem Computer, auch wenn du die App schließt, und ist da, wenn du zurückkommst. Beim Abmelden wird es gelöscht.
+
 Wenn die Vorschau nach einer Änderung der Zugriffsrechte verschwindet, prüfe, wer das Gespräch lesen darf, und wähle die Stelle erneut aus.
 
 ## Ein Projekt erstellen
 
 1. Öffne am Desktop **Aufträge → Projekt hinzufügen → GitHub-Projekt**. Du kannst auch **Neues Projekt** im Bereich **Projekte** nutzen. Auf dem Telefon öffne **Aufträge → Projekte**.
-2. Gib dem Projekt einen Namen.
-3. Tippe unter **Verknüpfe ein GitHub-Repository** einen Teil des Namens und wähle das Repository. Prüfe den Branch.
-4. Schreibe die **Projektanweisungen**, wenn du möchtest.
-5. Wähle unter **Wer sieht es**, wer Zugriff hat.
-6. Klicke auf **Projekt erstellen**.
+2. Wähle **Einfach** (Kampagne, Veranstaltung, Inhalte, Studium; vorausgewählt) oder **Mit Code** (ein oder mehrere GitHub-Repositorys).
+3. Fülle **Name** aus und, wenn du willst, **Was müssen die Agenten wissen?**
+4. Nur bei **Mit Code**. Tippe unter **Verknüpfe ein GitHub-Repository** einen Teil des Namens und wähle das Repository. Prüfe den Branch. Für ein neues Repository setze den Haken bei **Fange bei Null an**.
+5. Unter **Wer sieht es** beginnt das Projekt mit **Nur ich**. Du kannst **Menschen, die ich wähle** oder **Jeder im Team** wählen.
+6. Klicke auf **Projekt erstellen**. Das Projekt öffnet sich. Ein privates öffnet sich in der Unterhaltung mit seinem Agenten.
+
+Auf dem Desktop bekommt das Projekt bei aktiviertem Team-Drive auch einen Ordner, **Projekte / Projektname**. Mit **Nur ich** liegt er in deinem persönlichen Drive: Nur du öffnest ihn, und niemand sonst erhält den Pfad, auch wenn du das Projekt später teilst. Mit **Jeder im Team** liegt er im Team-Drive und das ganze Team öffnet ihn. Mit **Menschen, die ich wähle** wird keiner erstellt, weil Drive keinen Ordner nur für bestimmte Personen führen kann. Unter **Weitere Optionen** legst du die **Kategorie** fest, nimmst mit **Anderen Ordner wählen** einen aus dem Team-Drive oder wählst **Kein Ordner**.
 
 | Feld | Grenze und Verhalten |
 | :--- | :--- |
@@ -72,17 +78,32 @@ Ein Auftrag klont das Repository, wenn er es zum ersten Mal braucht. Du kannst e
 - **Jetzt klonen** lädt das Repository auf diesen Computer. **Stoppen** bricht ab, und **Erneut versuchen** wiederholt es nach einem Fehler.
 - **Per Link klonen** nimmt einen GitHub-Link wie `github.com/owner/repo`. War das Repository nicht im Projekt, wird es hinzugefügt.
 - **Ordner wählen…** nutzt einen anderen Ordner auf diesem Computer. **Standardordner verwenden** geht zurück zu `~/Mexerica/<name>`.
+- **Suche…** (bei jedem Repository; **Ordner ändern…**, sobald es bereit ist) nutzt den Ordner, in dem du es schon hast. Mexerica prüft die GitHub-Adresse in den Git-Einstellungen und lehnt den Ordner eines anderen Repositorys, einen mit mehreren oder deinen ganzen persönlichen Ordner ab. Nichts wird verschoben oder kopiert: Das Projekt erhält eine Verknüpfung, und die Jobs, die du auf diesem Computer im Projekt öffnest, ändern deinen eigenen Ordner. Eine Kopie, die schon im Projektordner liegt, bleibt, und die Verknüpfung bekommt einen anderen Namen, etwa `site-2`.
+- **Verknüpfung aufheben** entfernt nur die Verknüpfung; Ordner und Dateien bleiben. Wurde der Ordner verschoben oder gelöscht, erscheint **Der Ordner ist nicht mehr da. Wähle ihn erneut aus.**
+- **Von selbst gefunden:** Öffnest du die Unterhaltung eines eigenen Projekts mit **Nur ich**, sucht Mexerica die fehlenden Repositorys unter den Ordnern, die es auf diesem Computer notiert hat: die du für ein anderes deiner Projekte angegeben hast und die es seit Desktop 0.188.0 geklont hat. Es durchsucht den Computer nicht. Eine Zeile in der Unterhaltung nennt die Verknüpfung, mit **Rückgängig machen**; bei zwei oder mehr Ordnern fragt es, welcher, oder **Keiner davon**. Nach **Rückgängig machen**, **Verknüpfung aufheben** oder **Keiner davon** nutze **Suche…**. In einem Projekt mit anderen wird nichts von selbst verknüpft.
 - **Auf GitHub veröffentlichen** erscheint bei einem Git-Ordner, der noch nicht auf GitHub ist. Das Repository ist anfangs privat. Die App lehnt Ordner mit Dateien ab, die wie Geheimnisse aussehen.
 
 Siehst du **The folder moved. Choose it again.**, starten neue Aufträge des Projekts auf diesem Computer erst, wenn du den Ordner erneut wählst.
 
 **Deine anderen Computer** zeigt nur den Stand jedes einzelnen. Um den Ordner eines Computers zu ändern, nutze den Desktop darauf. Wird **Git aus der App** ausgeschaltet, verschwinden die Schaltflächen zum Klonen, Neuanfangen und Veröffentlichen.
 
+## Schlüssel, die das Projekt verwenden darf
+
+**Wo es funktioniert:** Desktop, unter **Projekteinstellungen → Tresor**. In einem Projekt, das andere sehen, ist es die Schaltfläche **Tresor** neben **Wiki** auf der Projektseite.
+
+Wählen Sie die Schlüssel aus dem [Tresor](/de/areas/vault), die Agenten in diesem Projekt verwenden dürfen. Es erscheinen nur Namen, nie Werte.
+
+- **Schlüssel hinzufügen** nimmt einen aus Ihrem Tresor oder speichert einen neuen. **Mehrere einfügen** nimmt ein `NAME=Wert` pro Zeile. Ein Schlüssel, den Ihr Tresor schon hat, wird nicht geändert. **X** nimmt den Schlüssel aus dem Projekt und behält ihn im Tresor.
+- **Geteilt:** Wer das Projekt sieht, kann den Schlüssel verwenden und sieht seinen Namen und dass er Ihnen gehört. Die Seite nennt diese Personen, bevor Sie bestätigen. Hat jemand in der Anfrage geschrieben, der das Projekt nicht sieht, oder kam der Text von außen, wird der Schlüssel nicht verwendet. Ein Programm mit Ihrem persönlichen Zugang, etwa die CLI oder eine über MCP verbundene App, zählt als Sie.
+- Wer das Projekt erst später sieht, wartet, bis Sie auf **Erlauben** klicken. In einem Projekt für das ganze Team kann ihn auch verwenden, wer später zum Team kommt.
+- **Nur meine:** werden nur in Ihren eigenen Anfragen verwendet, und niemand sonst sieht sie hier. In neuen Projekten ist anfangs nichts eingeschaltet.
+- In einem Projekt, in dem Sie schon waren, bleibt alles wie bisher, bis Sie wählen. **Alle behalten, nur für mich** trifft diese Auswahl mit einem Klick.
+- Wird ein Projekt mit **Nur ich** für andere sichtbar, werden seine Schlüssel nicht mehr verwendet, bis Sie wählen.
+- Einen Schlüssel einzuschalten teilt ihn nicht mit einem Computer. Das geht unter **Einstellungen → Schlüssel und Passwörter → Tresor**. Die Auswahl trennt auch keine Agenten, die auf demselben Computer laufen.
+
 ## Drive-Ordner
 
-**Drive-Ordner** hält eine Verknüpfung zu einem Ordner im [Drive](/de/areas/drive) des Teams. Wer das Projekt bearbeiten darf, wählt, ändert oder entfernt sie.
-
-Die Verknüpfung ändert nicht, wer den Ordner öffnen kann, und gibt den Agenten keinen Zugriff. Benennt jemand den Ordner um, wähle ihn neu. Persönliche, Gruppen- und Agent-Ordner lassen sich nicht verwenden.
+Der **Drive-Ordner** eines gespeicherten Projekts steht unter **Projekteinstellungen** → **Bibliothek** oder auf der Einstellungsseite eines geteilten Projekts. **Ordner öffnen** öffnet ihn mit deinem eigenen [Drive](/de/areas/drive)-Zugriff. Ein Projekt ohne Ordner, auch ein älteres, hat **Ordner erstellen** und **Ordner auswählen**. Ändern kann ihn nur, wer das Projekt bearbeiten darf. Wer das Projekt sieht, zu ändern, verschiebt und teilt keine Datei. **Entfernen** nimmt nur die Verknüpfung zu einem Team-Ordner weg, und beim Löschen des Projekts bleiben Ordner und Dateien erhalten. Die Agenten des Projekts erhalten den Ordner nicht. Er folgt keiner Umbenennung: Meldet die Seite, dass der Ordner leer ist oder umbenannt wurde, erstelle oder wähle einen anderen. Persönliche, Gruppen- und Agenten-Ordner lassen sich nicht von Hand wählen.
 
 ## Erinnerungen und Notizen
 
@@ -113,6 +134,50 @@ Der Bereich **Projekte** zeigt die Aufträge des Projekts als Liste oder als Kar
 - Grenzen: bis zu **50 Gruppen** mit Namen von bis zu 80 Zeichen und **2.000 eingeordnete Einträge**.
 
 Die Serveradministration kann diesen Bereich abschalten.
+
+## Linear-Issues
+
+**Wo es funktioniert:** Desktop. Kommt mit der nächsten Version, auf Servern, die es anbieten. Sie erscheinen in jedem Projekt, das Sie öffnen können: nur für Sie, mit ausgewählten Personen oder mit dem ganzen Team.
+
+In einem geteilten Projekt stehen die Tabs **Aufträge** und **Issues** unter seinem Namen, und **Issues** öffnet die vollständige Liste und das Board. In einem Projekt, das nur Sie sehen, hat der Bereich neben der Unterhaltung zwei Tabs, **Aufträge** und **Issues**. **Issues** listet die offenen Issues nach Status, jeweils mit dem verknüpften Auftrag oder **Auftrag starten**. Klicken Sie auf ein Issue, um seine Seite zu öffnen, oder auf **Liste und Board ansehen** für alles.
+
+### Das Projekt verknüpfen
+
+- Verbinden Sie zuerst Ihr Linear-Konto unter **Konnektoren → Linear**.
+- Sie klicken auf **Mit Linear verknüpfen** und wählen **Ein Team**, **Ein Projekt** oder **Alles**.
+- Zum Aufheben öffnen Sie **Linear in diesem Projekt** und klicken auf **Verknüpfung mit Linear lösen**.
+
+### Was Sie sehen
+
+- Sie sehen nur, was Ihr eigenes Linear-Konto erlaubt.
+- Das Teamkonto liest nur. Zum Ändern verbinden Sie Ihr eigenes Konto.
+- Was Sie von Hand ändern, geht mit Ihrem Konto an Linear.
+
+### Was der Agent selbst aktualisiert
+
+Sobald Sie zugestimmt haben, folgt Linear der Arbeit Ihrer Aufträge:
+
+- Beginnt ein Auftrag, wechselt das Issue in Bearbeitung. Hat es niemand, wird es Ihnen zugewiesen.
+- Der Pull-Request wird mit dem Issue verknüpft. Das Issue wechselt ins Review, wenn Ihr Linear-Team dafür einen Status hat.
+- Ist die Arbeit gemergt, wird das Issue abgeschlossen.
+- Wurde nur ein Teil gemergt oder endete der Auftrag ohne Pull-Request, erhält das Issue einen kurzen festen Kommentar und bleibt offen.
+- Ein Auftrag ohne Issue erhält ein neues mit dem Titel des Auftrags, wenn die Verknüpfung auf genau ein Team zeigt. Sonst wählen Sie das Issue. Aufträge aus Automatisierungen oder von einem anderen Auftrag delegierte erhalten keines. Dafür braucht es auch die Zustimmung zum Erstellen von Issues, siehe unten.
+- Issues rücken nur vorwärts. Was in der Unterhaltung gesagt wird, wird nicht nach Linear geschrieben.
+
+### Zustimmen oder ausschalten
+
+- Sie beantworten **Dürfen deine Aufträge Linear in deinem Namen aktualisieren?**. Das Verknüpfen des Projekts gilt bereits als Zustimmung. Erstellt das Projekt bereits Issues, sagt diese Frage, dass die Zustimmung auch für das Erstellen gilt. Haben Sie ohne diesen Hinweis zugestimmt, werden Sie einmal gefragt: **Dürfen deine Aufträge Issues in deinem Namen erstellen?** Bis Sie antworten, aktualisieren Ihre Aufträge weiter ihre Issues, und keines wird in Ihrem Namen erstellt. Die Zustimmung gilt für Aufträge, die danach beginnen. Schalten Sie das Erstellen selbst ein, werden Sie nicht gefragt.
+- Unter **Linear in diesem Projekt** können Sie **Der Agent hält Linear aktuell** oder **Für jeden neuen Auftrag ein Issue erstellen** ausschalten.
+- Sie können **Mein Konto für meine Aufträge verwenden** ausschalten. Solange das Projekt Issues erstellt, können Sie auch **Issues in meinem Namen erstellen** ausschalten.
+- Was Sie einem Agenten unter **Konnektoren → Linear** nicht erlauben, geschieht auch bei seinen Aufträgen nicht.
+
+### Sub-Issues und Mit Agent aufteilen
+
+- Auf der Seite eines Issues legen Sie Sub-Issues an (eines pro Zeile), verknüpfen vorhandene, verschieben und lösen sie.
+- **Mit Agent aufteilen** schlägt die Teile vor. Bearbeiten, ergänzen oder abwählen. Ohne Ihre Bestätigung wird nichts angelegt.
+- Sie können auch **Für jedes einen Auftrag starten** einschalten und den Agenten wählen.
+- Genutzt wird nur eine KI, die Sie selbst verbunden haben: Claude Code auf Ihrem Computer oder Ihr eigener Schlüssel.
+- Jede Person kann bis zu 50 Mal pro Tag aufteilen, und jedes Issue wird von einer Anfrage zur Zeit aufgeteilt.
 
 ## Arbeitsabläufe
 
@@ -190,6 +255,11 @@ Das Terminal-Symbol neben einem Projektordner in der Seitenleiste öffnet **Proj
 - Nach 3 automatischen Neustarts in 60 Sekunden stoppt der Befehl. Nutze **Manuell neu starten**.
 - Jedes Projekt behält bis zu 100 Befehle. **Projektberechtigung entziehen** nimmt die Erlaubnis zurück.
 
+### Kopien am Computer prüfen und entfernen
+
+- Wenn du den Vergleich beim Schreiben eines Kommentars neu lädst, bleibt der Text im geöffneten Bereich. Wenn sich die Zeilen geändert haben, kopiere den Entwurf, bevor du den Bereich schließt.
+- Sieh vor dem Entfernen einer isolierten Kopie nach, welche Ordner lokale Dateien enthalten. Öffne sie zur Kontrolle, ohne das Entfernen zu bestätigen.
+
 ## Projekt-Connectors
 
 Wenn der Server es anbietet, können Connectors wie **Sentry** und **PostHog** für ein einzelnes Projekt gelten, mit eigener Organisation, Region und eigenem Projekt. Diese Option ist auf dem Server standardmäßig aus.
@@ -200,7 +270,7 @@ Wenn der Server es anbietet, können Connectors wie **Sentry** und **PostHog** f
 - Auf iPhone und iPad behält das Speichern beide Änderungen, wenn jemand anderes das Projekt geändert hat, während das Formular offen war.
 - Habt ihr beide dasselbe Feld geändert, wird nichts gespeichert, und die App fragt: **Speichere meine Version**, **Neueste Version laden** (verwirft, was du geschrieben hast) oder **Bearbeite weiter**.
 
-Auf Desktop hält **Speichern** die Projektseite offen, solange eine Notiz noch nicht gespeichert ist. **Schließen** verlässt sie ohne die Notiz.
+Auf Desktop hält **Speichern** die Projektseite offen, solange eine Notiz noch nicht gespeichert ist. **Schließen** verlässt sie, und die Notiz bleibt auf diesem Computer.
 
 ## Über die CLI
 

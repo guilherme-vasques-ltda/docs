@@ -27,7 +27,11 @@ W **Ustawienia → Klucze i hasła → Skarbiec** możesz utworzyć **hasło Vau
 
 ## Wpisy
 
-W sekcji **Wpisy** nadaj sekretowi nazwę i wartość oraz wybierz, komu go udostępnić.
+Wszystko jest na jednej liście, podzielonej według rodzaju: **Hasła**, **Klucze dostępu**, **Dokumenty**, **Dane osobowe** i **Notatki**. Kliknij **Dodaj**, wybierz, co chcesz zapisać, i wypełnij formularz. W grupie **Klucze dostępu** wybierz **Dla Twoich Agentów** dla klucza, którego używają Twoi Agenci, albo **Dla programów i terminala** dla klucza zapisanego pod nazwą, który odczytują CLI i silniki.
+
+Urządzenia i hasło Skarbca są w sekcji **Urządzenia i bezpieczeństwo** na końcu strony.
+
+W przypadku wpisu zapisanego pod nazwą:
 
 - Wartość jest szyfrowana na tym komputerze przed wysłaniem.
 - Każda wartość może mieć do 64 KiB.
@@ -45,6 +49,7 @@ W sekcji **Wpisy** nadaj sekretowi nazwę i wartość oraz wybierz, komu go udos
 - Agenci muszą mieć dostęp do wpisu na komputerze, na którym działają.
 - Silnik Claude Code można zalogować kodem dostępu z Vaultu: silnik odczytuje wpis przy każdym starcie. Najpierw użyj **Dodaj do skarbca…**, aby dodać komputer do Vaultu i udostępnić mu wpis. Potem, logując silnik, wybierz użycie kodu dostępu z Vaultu.
 - AI odwołuje się do wartości po nazwie; wynik narzędzia pokazuje `[vault:NAME]` zamiast sekretu.
+- Gdy Agent otwiera element na komputerze, plik z wartością jest usuwany po zakończeniu tej prośby albo wcześniej, jeśli w rozmowie napisze ktoś inny. Jeśli komputer straci połączenie, sam usunie plik po 10 minutach. Kopia, którą Agent zrobił w tym czasie, nie jest usuwana. Klucz udostępniony w projekcie pozostaje otwarty, jeśli osoba, która napisała, też widzi projekt.
 
 ## Z CLI
 

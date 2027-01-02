@@ -20,12 +20,17 @@ W aplikacji Desktop pytanie do Agenta o panel trafia za tekst, który już czeka
 - **Incognito:** otwórz [szyfrowany end-to-end czat prywatny](/pl/bots/incognito) poza historią i bez narzędzi.
 - **[Podsumuj rozmowę](/pl/bots/summarize):** Otrzymaj krótkie podsumowanie otwartej rozmowy z linkami do wiadomości, z których pochodzi.
 
+Jeśli podczas zmiany kolejności na komputerze ruszy jedno z dwóch zadań, sprawdź kolejkę. Jeśli nie uda się jej odświeżyć, otwórz rozmowę ponownie. Nie musisz ponownie wysyłać prośby.
+
 ## Zlecenia, Fork, Plany i Udostępnianie
 
 Gdy ukończysz 50 z 54 kroków, postęp pokazuje 50 z 54 i cztery pozostałe kroki. Jeśli części kroków brakuje, widzisz **Niepełna lista kontrolna**.
 
 - **Samodzielne i delegowane zlecenia:** rozpocznij nowe przez **Nowe zlecenie** albo pozwól Berga / innemu Agentowi uruchomić zlecenie pomocnicze w tle, które zgłosi się po ukończeniu.
 - **Fork (`/fork`):** w menu rozmowy wybierz fork zlecenia (lub **Utwórz odgałęzienie Agenta**) albo wpisz `/fork`, aby spróbować innej drogi bez zmiany oryginału. Aby pracować nad kodem osobno, użyj [izolowanej kopii](/pl/areas/isolated-copies).
+- **Najpierw pokaż plan**, obok przycisku wysyłania w nowej pracy, sprawia, że Agent w Claude Code, Codex lub OpenCode pokazuje plan, zanim zmieni Twój projekt. Zatwierdzasz go, prosisz o zmiany albo rezygnujesz.
+- **Pobierz rozmowę** w menu pracy i w menu każdej rozmowy na pasku bocznym zapisuje plik tekstowy z autorami, godzinami i nazwami załączników.
+- Jeśli używasz już **Claude Code** lub **Codex** na tym komputerze, pierwszy ekran i nowa praca proponują kontynuowanie jednej z tych rozmów w Mexerica.
 - **Plan zlecenia:** plan krok po kroku z oczekiwanym wynikiem i maksymalnie 20 krokami. Możesz **Zatwierdzić**, **Zaakceptować krok**, **Poprosić o zmiany**, **Wstrzymać**, **Wznowić** lub **Anulować plan**, a każdy krok może mieć dowody. Każdy z dostępem do odczytu widzi plan; samo zatwierdzenie nie uruchamia jeszcze Agenta.
 - Prosząc o zmiany, możesz wyjaśnić, czego brakuje. Każdy, kto czyta plan, widzi powód obok ostatniego zwróconego potwierdzenia. Przed zatwierdzeniem kroku prześlij nowe potwierdzenie.
 - **[Dodaj osoby](/pl/bots/groups):** udostępnij zlecenie jako **Właściciel**, **Może przeglądać** (tylko odczyt) lub **Może odpowiedzieć**. Odpowiadanie w zleceniu powiązanym z Twoim komputerem wymaga najpierw zgody na dostęp do komputera.
@@ -51,6 +56,7 @@ Gdy nie potrzebujesz już zarchiwizowanego Agenta, możesz go trwale usunąć i 
 
 - Gdy AI to podaje, bezczynna rozmowa pokazuje, jaki procent miejsca rozmowy jest zajęty.
 - **Automatyczne przycinanie:** gdy historia rozmowy przekroczy **96 KB**, starsze wyniki narzędzi są przycinane automatycznie (**2 ostatnie kroki** zostają w całości), aby długie sesje pozostały szybkie.
+- **Gdy nie mieści się nawet po skróceniu:** rozmowa informuje, że jest za długa, a Twoja następna wiadomość kontynuuje ją od ostatniej części. Jeśli to się powtórzy, wyślij krótszą wiadomość albo wybierz model, który przyjmuje dłuższe rozmowy.
 - **Ustawianie streszczenia:** wpisz `/auto-compact` na komputerze, aby otworzyć **Automatyczne podsumowania rozmowy**.
 - **`/compact`:** wyślij to polecenie osobno w dowolnym czacie z AI, aby skrócić to, co AI przechowuje w pamięci. Nigdy nie jest wysyłane jako wiadomość, a Twoje wiadomości zostają w czacie. Mexerica informuje o powodzeniu tylko wtedy, gdy AI je potwierdzi. Gdy Mexerica nie znajdzie sposobu na skompaktowanie AI, najpierw pyta, czy zacząć nową sesję tylko z ostatnimi wiadomościami: AI traci starsze szczegóły i nie można tego cofnąć. Jeśli anulujesz, nic się nie zmieni. W czacie bezpośrednim działa na pamięć samego Agenta, wspólną dla jego innych czatów; w grupie tylko na Twoich Agentów. Działa na Desktopie, iPhonie, Androidzie, w rozszerzeniu Chrome i w CLI (`mexerica compact --session ID`).
 
@@ -97,10 +103,10 @@ Agent może zacząć rozmowę, gdy ma coś do powiedzenia o własnej pracy. U ws
 - **Kiedy pisze:** pytanie czeka na ciebie od 2 godzin, praca skończyła się godzinę temu i jeszcze do niej nie wrócono albo termin mija w ciągu 24 godzin. W innych przypadkach milczy.
 - Jeśli najbliższy termin upłynie przed kolejnym sprawdzeniem, Agent daje mu pierwszeństwo. Zanim do ciebie napisze, sprawdza, czy sprawa jest nadal otwarta. Nawet jeśli zmienisz temat rozmowy, Agent może ci przekazać zaległy wynik.
 - **Tylko mówi:** nigdy nie działa sam z siebie. Pisze tylko w twojej prywatnej rozmowie z nim, nigdy w grupie.
-- **Limity:** do **4** wiadomości dziennie od każdego Agenta i **6** dziennie od wszystkich razem. Każdy Agent pyta AI do 4 razy dziennie, czy napisać, i to liczy się do twojego użycia AI.
+- **Limity:** do **4** wiadomości dziennie od każdego Agenta i **6** dziennie od wszystkich razem. Każdy Agent pyta AI do 4 razy dziennie, czy napisać, i to liczy się do twojego użycia AI. Jeśli AI jest niedostępna, próba wlicza się do dziennego limitu zapytań. Agent może spróbować ponownie później, jeśli informacja nadal jest istotna.
 - **Kiedy milczy:** w **Ciche godziny** (od 22 do 8, dopóki tego nie zmienisz), w trybie skupienia i przy **Nie przeszkadzać**.
 - **Jeśli nie odpowiadasz:** czeka 1 dzień, potem 2, potem 4. Po 3 wiadomościach z rzędu bez odpowiedzi sam się wyłącza. Każda twoja wiadomość w tej rozmowie zeruje licznik.
-- **Tylko w Desktop:** zmiana godzin ciszy, kliknięcie **Testuj**, aby zobaczyć, co powiedziałby teraz, bez wysyłania, przeczytanie **Ostatnie decyzje** i otwarcie **Dlaczego to widzę?** pod wiadomością, którą zaczął.
+- **Tylko w Desktop:** zmiana godzin ciszy, kliknięcie **Testuj**, aby zobaczyć, co powiedziałby teraz, bez wysyłania, przeczytanie **Ostatnie decyzje** i otwarcie **Dlaczego to widzę?** pod wiadomością, którą zaczął. Jeśli odpowiesz przed wysłaniem przypomnienia, Agent nic nie wyśle. W historii nie zobaczysz pierwotnego powodu wysłania przypomnienia.
 
 ## Liczniki na pasku bocznym
 
@@ -181,6 +187,12 @@ W zleceniu, jeśli Agent skończy, nic nie napisawszy, Mexerica sama raz prosi g
 
 Jeśli połączenie się zerwie i aplikacja na komputer nie wie, co się stało, odśwież rozmowę. Szuka wtedy zapisanej odpowiedzi bez ponownego wysyłania wiadomości.
 
+Jeśli komputer Agenta straci połączenie na kilka sekund, nie musisz nic robić. Wiadomość, której Agent jeszcze nie otrzymał, czeka i wysyła się sama. Rozpoczęta odpowiedź jest kontynuowana od miejsca, w którym się zatrzymała, jeśli Mexerica na tym komputerze jest aktualna. Jeśli komputer nie wróci na czas, rozmowa informuje, że wiadomość nie została wysłana.
+
+Jeśli limit użycia Twojej AI skończy się w trakcie prośby, to, co Agent już zrobił, nie zostanie wykonane ponownie. Gdy limit się odnowi, Agent sam kontynuuje od miejsca, w którym się zatrzymał. Jeśli nie może kontynuować, rozmowa pokazuje wykonane kroki i prosi, aby powiedzieć mu, żeby kontynuował. Jeśli rozmowa przejdzie na kolejne AI z Twojej listy zapasowej, to AI od razu dostaje prośbę o kontynuowanie, bez czekania.
+
+Jeśli prośba zawiedzie z innego powodu po tym, jak Agent już coś zapisał, wysłał lub opublikował albo uruchomił polecenie, nic nie zostanie samo wykonane ponownie. Rozmowa pokazuje wykonane kroki i prosi, aby powiedzieć mu, żeby kontynuował. Czytanie i wyszukiwanie się nie liczą.
+
 ## Komentowanie wiersza zmienionego przez Agenta (komputer)
 
 W zleceniu otwórz **Co zmienił Agent**, kliknij zmieniony wiersz (albo Shift+klik dla kilku) i napisz komentarz. Wiersze i Twoja uwaga stają się etykietą w polu wiadomości, a Agent czyta je po wysłaniu.
@@ -215,6 +227,10 @@ Kliknij cytat na czacie, aby przewinąć do oryginalnej wiadomości, która na c
 - **Odpowiedz** na całą wiadomość działa tak jak wcześniej.
 
 Na razie cytat możesz utworzyć tylko w aplikacji Desktop.
+
+## Skopiuj fragment jako obraz (Desktop)
+
+Zaznacz część ukończonej odpowiedzi i wybierz przygotowanie obrazu. Przeczytaj ostrzeżenie o danych prywatnych i sprawdź podgląd. Obraz zawiera tylko sprawdzony tekst, bez załączników, autora ani linku do rozmowy. Skopiowanie umieszcza go w schowku i niczego nie wysyła. Tryb prezentacji ukrywa opcję i zamyka podgląd.
 
 ## Wyszukiwanie w wiadomościach i załącznikach (Desktop)
 
@@ -257,6 +273,10 @@ W aplikacji na **komputer** nowszej niż 0.179.0:
 Na Desktop otwórz Moje prośby obok rozmowy, aby znaleźć i skopiować wcześniejsze prośby. Widać tylko załadowane wiadomości. Załaduj starsze, aby je uwzględnić. Po opuszczeniu zwykłego pytania możesz odzyskać tekst i wybory, dopóki to samo okno jest otwarte. Hasła i zatwierdzenia są wyłączone. W rozmowie służbowej zaznacz zapisany fragment, aby zadać prywatne pytanie. Oddzielna odpowiedź może zużyć środki. Zamknij ją lub dodaj do szkicu przed wysłaniem.
 
 Odzyskiwanie działa dla tego samego konta, rozmowy i wersji pytania. Użyj opcji **Odrzuć wersję roboczą**, aby usunąć przywrócony tekst i wybory.
+
+## Zostaw notatkę na powrót (Desktop)
+
+Kliknij dzwonek w nagłówku rozmowy, wpisz notatkę i zapisz. Pojawi się raz po powrocie po 30 minutach nieobecności, nawet bez nowych wiadomości. Tym samym dzwonkiem edytujesz lub usuniesz oczekującą notatkę. Pozostaje ona na tym komputerze, osobno dla każdego konta i serwera, i nie trafia do Agenta. Wylogowanie lub usunięcie rozmowy usuwa notatkę.
 
 ## Gdy Praca kończy się bez wyniku
 

@@ -29,7 +29,8 @@ Avec votre clé Exa ou Firecrawl, vos Agents cherchent sur le web et lisent des 
 Si une condition semble manquer dans une longue page, demandez à l’Agent de poursuivre sa lecture pendant la préparation de la réponse. Il peut relire les passages reçus sans consommer une nouvelle requête. Si la source a fourni un extrait, consultez la page d’origine.
 
 - **Un seul service à la fois :** si le service utilisé échoue ou n’a plus de crédit, l’Agent vous le dit et n’essaie pas l’autre.
-- **Seulement pour vous :** l’Agent ne cherche que dans les messages que vous lui envoyez vous-même, pas pour d’autres personnes ni dans les automatisations.
+- **Seulement pour vous :** l’Agent ne cherche que dans les messages que vous lui envoyez vous-même, pas pour d’autres personnes. Dans les automatisations, il ne cherche que dans les routines fournies avec un Agent complet.
+- **Routines d’un Agent complet :** une routine que vous avez activée cherche aussi avec votre clé, si vous avez autorisé cet Agent. La limite est de 10 recherches et lectures de pages par exécution, dans les mêmes 50 par jour. Une recherche contenant un CPF, un CNPJ, un montant, un mot de passe ou une clé est refusée avant l’envoi. Sans clé, la routine dit qu’elle n’a pas cherché et Desktop affiche le bouton **Ouvrir Recherche web**. Le résultat apparaît dans votre conversation privée avec l’Agent.
 - **Coût :** Exa ou Firecrawl facture votre compte. Par défaut, chaque Agent fait jusqu’à 10 recherches et lectures de pages par message et 50 par jour ; l’administrateur du serveur peut changer ces limites. Le jour bascule à minuit UTC.
 - **Ce qui sort de Mexerica :** le service utilisé reçoit le texte de la recherche et l’adresse des pages lues.
 - **Mots de passe et clés :** une recherche qui contient quelque chose ressemblant à un mot de passe ou à une clé est refusée.
@@ -41,3 +42,14 @@ Si une condition semble manquer dans une longue page, demandez à l’Agent de p
 <Note>
   Pour l’instant, la configuration se fait sur Desktop. Si **Recherche web** n’apparaît pas, mettez l’application à jour ou demandez à l’administrateur de votre serveur.
 </Note>
+
+## Question rapide
+
+Choisissez **Nouveau** → **Question rapide** sur Desktop ou recherchez-la avec Ctrl/Cmd+K. Elle n’apparaît que sur Desktop, et seulement quand le serveur et l’application sont à jour. Ce n’est pas un Agent : elle utilise votre propre connexion IA et n’a ni outils, ni fichiers, ni historique de conversation, ni services MCP, ni données d’équipe.
+
+- **Recherche web :** reste désactivée tant que vous ne l’activez pas avec **Rechercher sur le web** pour cette question. L’interrupteur indique le service utilisé et les limites. Sans service ni clé, elle reste désactivée avec un lien vers **Paramètres** → **Recherche web**. Elle utilise le même service que les Agents, et Mexerica ne change jamais de service.
+- **Limites et sources :** chaque question fait une recherche (jusqu’à cinq résultats) et deux lectures de pages sur votre compte. Chaque source affiche son titre, son site et sa date quand ils sont connus, et un état : **Trouvée par la recherche**, **Lecture partielle** ou **Page consultée**. La réponse est en texte brut : un **[n]** renvoie vers la source portant ce numéro, et les images, liens ou mises en forme écrits par l’IA restent du texte. Les limites ne changent pas selon ce que dit une page ou l’IA.
+- **Aller plus loin :** sous la réponse, ouvrez l’aperçu avec la question, l’extrait et les sources marquées de leur état ; l’extrait se modifie. Choisissez **Un Agent** pour transformer le texte en brouillon dans la conversation sans l’envoyer, ou **Mon Drive** pour enregistrer une copie que vous seul voyez, sans lien public. Sur une lecture partielle, **Lire la suite** affiche la partie suivante sans consommer une autre recherche, tant qu’elle est disponible (environ cinq minutes). Une adresse de votre réseau ou protégée par un mot de passe apparaît comme **Lien privé** et part sans l’adresse.
+- **Question de suivi :** elle peut reprendre la question et la réponse précédentes. Lors d’une question suivante, la recherche web envoie aussi le texte de la question précédente, jamais la réponse.
+- **Non enregistré :** Mexerica ne conserve ni la question ni la réponse sur le serveur. L’application garde la dernière réponse en mémoire, séparément pour chaque compte et équipe, jusqu’à **Nouvelle question** ou jusqu’à sa fermeture.
+- **Si votre IA ne peut pas :** l’application vous le dit et aucune recherche n’est consommée. Les questions sont vérifiées pour les clés et les mots de passe avant d’être envoyées.

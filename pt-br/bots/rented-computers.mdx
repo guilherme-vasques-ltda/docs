@@ -56,12 +56,14 @@ Peça na conversa. O Agente pode ligar, parar, criar, mudar o tamanho, salvar um
 
 - **Sempre pedem o seu sim, mesmo com Acesso total:** excluir a Box, excluir uma cópia e voltar a uma cópia. Só o dono pode, e não dá para desfazer.
 - **Mudar o tamanho** desliga a Box antes. O que estava rodando para.
-- **Criar e mudar o tamanho** seguem os limites da conta da equipe. Acima deles, o Agente pergunta. Na conta do instabox da equipe, ele sempre pergunta.
+- **Criar e mudar o tamanho** seguem os limites da conta da equipe. Na conta do instabox da equipe, ele sempre pergunta.
 - Só vale em uma conversa que você começou e em que você está. Em automações, o Agente não cria nem exclui Boxes.
+
+**Antes de excluir uma Box**, o app conta os arquivos e commits que só existem nela e não foram para o GitHub. Se a Box estiver dormindo ou não responder, o app diz que não conseguiu conferir. Arquivos fora de um projeto não entram na conta.
 
 ## Contas de computadores
 
-Uma equipe pode conectar as próprias contas de provedores de computadores e definir limites. A página fica em **Conectores → Contas de computadores**, no Desktop, e só aparece quando o servidor oferece um provedor. Hoje nenhum vem ligado por padrão.
+Uma equipe pode conectar as próprias contas de provedores de computadores e definir limites. A página fica em **Conectores → Contas de computadores**, no Desktop, e só aparece quando o servidor oferece um provedor.
 
 Só um administrador conecta, altera ou remove uma conta. Os limites são:
 
@@ -71,7 +73,15 @@ Só um administrador conecta, altera ou remove uma conta. Os limites são:
 - **Tamanhos permitidos** (vazio aceita qualquer um);
 - **Dólares por dia (opcional)**, quando o provedor informa gastos.
 
-Dentro dos limites, o Agente cria sem perguntar. Acima deles, ou sem conta, ele pede confirmação. Se não houver ninguém para responder, não cria. Uma conta que ainda tem computadores não pode ser removida.
+Para criar um computador em outra conta conectada, escolha o provedor e a conta na conversa. Um administrador precisa aprovar a criação, mesmo dentro dos limites. O provedor pode cobrar da equipe. Uma conta que ainda tem computadores não pode ser removida.
+
+## Executar um comando curto
+
+Peça uma sugestão de onde executar o comando. A ferramenta `sandbox_targets` mostra as opções disponíveis sem criar nada.
+
+Use `auto` para escolher automaticamente, `cheapest` para o menor preço por hora conhecido, `fastest` para a menor latência conhecida ou `private` para usar apenas a infraestrutura própria.
+
+Confira o comando e o destino antes de confirmar. A ferramenta `sandbox_run` executa o comando por até 20 segundos. Por padrão, o ambiente é isolado. Em uma VPS configurada para isso, o comando roda em um contêiner descartável sem rede. O uso da conta da equipe exige aprovação de um administrador, respeita os limites e pode gerar cobrança.
 
 ## Plano e vCPU
 

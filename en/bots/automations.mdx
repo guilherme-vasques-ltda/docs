@@ -24,6 +24,8 @@ description: "Schedule recurring routines, trigger Agents via webhooks or connec
 - **Suspicious webhook message:** if the text looks like an order planted to trick the Agent, such as "ignore all previous instructions", it is held before the Agent wakes. On Desktop, a card in the conversation and in the **Inbox** offers **Run anyway**, **Mark as read**, **Edit** and **Reply**. Phones show only the notice. Up to **20 messages per hour** are held for each automation. It catches common wording and is not a guarantee. It is on by default, but the server administrator can turn it off. To have an AI read them, see [Hidden order check](/en/security/hidden-order-check).
 - **Plain reminders:** a reminder without an Agent simply posts its text at the scheduled time without calling an AI model.
 
+For a private report, choose **How late the private report can start** in the Desktop editor. After a delay, only the latest scheduled report can start. If it is too late, the schedule shows why it was skipped. This limit does not stop a report that has already started.
+
 ## One job per item
 
 In Mexerica Desktop, turn on **One job per item** when an automation goes through a list, such as clients, orders, or pull requests. The Agent is asked to open a separate job for each item, and the next run skips the ones already handled. It starts off, because each job uses the AI you connected.
@@ -101,7 +103,7 @@ The calendar icon in the rail opens the **Automation calendar**, in **Month**, *
 
 In **Filters**, on the side, choose what appears. At the top are the **Loops** and **One-time checks** tabs, when the server offers them. See [Loops](/en/bots/loops) and [One-time checks](/en/bots/one-time-checks).
 
-On Desktop, the calendar opens in **Week**. The filter button opens the side panel with the mini calendar and all sources, and the app remembers whether you left it open. With the panel closed, wide windows show up to four shortcuts to hide or show a source.
+On Desktop, the calendar opens in **Week**. The filter button opens the side panel with the mini calendar and all sources, and the app remembers whether you left it open. With the panel closed, wide windows show up to four shortcuts to hide or show a source. In narrower windows, **Week** shows three to five days in a row around the date you select, or only that day when three do not fit.
 
 **In Google Calendar, you decide:** an Agent only touches your calendar when you ask in a direct conversation. Inviting people and deleting events with guests can only be done by you, in the app. Some servers require a separate Google authorization for Agents to read the calendar. In that mode, they cannot create, change or delete events.
 
@@ -126,11 +128,13 @@ On Desktop, the calendar opens in **Week**. The filter button opens the side pan
 - The form lists only your own conversations and is only for schedules. For a webhook or an account event, ask an Agent in the chat.
 - Each team has a limit of active automations. When you reach it, pause or delete one.
 
+On Desktop, while **Description** is empty, **Use example** fills it with a request you can edit: every Monday at 9:00, summarize overdue orders in this conversation and send nothing to the team. Filling or editing it asks no Agent, schedules nothing and sends nothing.
+
 ## Edit an automation
 
 On desktop, open a recurring automation you own and choose **Duplicate** if available. Select a private conversation, review the instructions, time and time zone, and save the copy turned off. Check the destination accounts before enabling it. Approvals and history stay with the original. Some special rules prevent copying.
 
-The private reading pilot is off by default. On desktop, edit a scheduled automation. Choose a Notes category, a My tasks list or the People fields separately. Check what the Agent’s AI will receive before granting access. Reads may use credits. See your private result in the automation’s history. In this mode it cannot send messages or change your data. You can revoke access at any time. Review permissions again if you change the instructions or destination. Notes access includes the full text of selected notes. Removing the last permission puts the automation on hold. Confirm separately to return to ordinary runs.
+Your private scheduled automation can read your own data. This is available by default, but the server administrator can turn it off, and you need an Agent that answers with Mexerica AI. On desktop, edit a scheduled automation. Choose a Notes category, a My tasks list or the People fields separately. Check what the Agent’s AI will receive before granting access. Reads may use credits. See your private result in the automation’s history. In this mode it cannot send messages or change your data. You can revoke access at any time. Review permissions again if you change the instructions or destination. Notes access includes the full text of selected notes. Removing the last permission puts the automation on hold. Confirm separately to return to ordinary runs. In your own private conversation, open **Edit automation → What this routine can read** on an enabled schedule. Reports stay in **Private read history** for up to 30 days.
 
 **Where it works:** Desktop. Only the owner of the automation can edit it.
 
@@ -160,7 +164,7 @@ For a Gmail or Google Calendar event, first connect your personal Google account
 
 ## Check before waking
 
-In the People pilot, choose a private task and enter the exact date label. Select one person or everyone. Allow the check and test it. Only the day and month are compared in the schedule’s time zone. The Agent receives a signal without contact details. Renew permission if you change the instruction or schedule.
+To check a date saved in People, choose a private task and enter the exact date label. Select one person or everyone. Allow the check and test it. Only the day and month are compared in the schedule’s time zone. The Agent receives a signal without contact details. Renew permission if you change the instruction or schedule. The option is **A date in People is today**, in **Check before waking**.
 
 **Where it works:** you set it up on Desktop, for scheduled automations. It is available by default, but the server administrator can turn it off.
 
@@ -207,6 +211,8 @@ Open **Edit** on an automation and turn on **Notify only when there is news**. I
 - **When in doubt, it notifies you:** a run stays quiet only when the Agent records that there was nothing new.
 - **To check later:** **Edit** lists those runs as **Ran, nothing new**, with the Agent's reason.
 
+If the automation published a message inside Mexerica, its Desktop history can show the first confirmed conversation. Select **Open conversation** while you still have access. This does not tell you whether anyone read the message.
+
 ## What this automation can do alone
 
 **Where it works:** Desktop, for scheduled automations and Agents that use Claude Code, with an updated server.
@@ -237,6 +243,7 @@ At the end of the same list, you see up to 5 recent runs that skipped a step. Th
 
 - **Folder or site:** click **Allow** for the next runs, or see **Allowed now**.
 - **An action that always needs you:** it cannot be allowed here. The conversation has the details.
+- **Another channel, on Pi and OpenCode:** without **Full Access**, a run only uses the channel that called it. Anything else appears as **Post in another channel** or **Read or react in another channel**. Click **Change access** and turn on **Full Access** to let that Agent do it on its own. The conversation shows the same notice.
 - **What you denied** is not listed.
 - **You cannot redo only that step:** **Run now** repeats the whole job. Check first whether that would send or save something twice.
 
@@ -260,6 +267,8 @@ In the automation's **Edit**, use **Stop and ask me before…** to say where the
 ## Automations on a paused Box
 
 If the conversation runs on a rented Box that is paused, the server wakes the Box about 2 minutes before the set time. Automations with a check do not wake the Box early, because the run may be skipped. Your own computer is never woken: the run waits for it to come back.
+
+If other computers in the team are using all the vCPUs in the plan, the run waits up to 15 minutes for room. If there is still none, it does not run, and the conversation says so.
 
 After the run, a free Box pauses after 30 minutes without use. A Box on a plan stays on until someone pauses it.
 

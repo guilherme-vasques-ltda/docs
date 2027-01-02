@@ -20,16 +20,22 @@ Seleziona il testo di un’attività e scegli **Wiki**. Controlla destinatari e 
 
 Prima di dimenticare o eliminare definitivamente una nota condivisa, rileggi il testo e conferma. Puoi annullare senza modificare la nota.
 
+Se qualcuno cambia o elimina la nota mentre la modifichi, il tuo testo resta lì. Scegli **Salva** per tenere il tuo o **Annulla** per tenere l’altra versione. Se la nota è stata eliminata, **Aggiungi** salva il tuo testo come nuova nota. Anche per eliminare una nota **Solo io** serve la tua conferma.
+
+Ciò che non hai salvato in una regola, una nota o una decisione del progetto ti aspetta su questo computer, anche se chiudi l’app, ed è lì quando torni. Uscire dall’account lo elimina.
+
 Se l’anteprima scompare dopo una modifica dei permessi, controlla chi può leggere la conversazione e seleziona di nuovo il passaggio.
 
 ## Creare un progetto
 
 1. Su Desktop, apri **Lavori → Aggiungi progetto → Progetto GitHub**. Puoi anche usare **Nuovo progetto** nell'area **Progetti**. Su un telefono, apri **Lavori → Progetti**.
-2. Dai un nome al progetto.
-3. In **Collega un repository GitHub**, scrivi parte del nome e scegli il repository. Controlla il branch.
-4. Scrivi le **Istruzioni del progetto**, se vuoi.
-5. In **Chi lo vede**, scegli chi ha accesso.
-6. Fai clic su **Crea progetto**.
+2. Scegli **Semplice** (campagna, evento, contenuto, studio; già selezionato) o **Con codice** (uno o più repository GitHub).
+3. Compila **Nome** e, se vuoi, **Cosa devono sapere gli Agenti?**
+4. Solo con **Con codice**. In **Collega un repository GitHub**, scrivi parte del nome e scegli il repository. Controlla il branch. Per iniziare un nuovo repository, spunta **Inizia da zero**.
+5. In **Chi lo vede**, il progetto parte da **Solo io**. Puoi scegliere **Persone che scelgo** o **Tutti nella squadra**.
+6. Fai clic su **Crea progetto**. Il progetto si apre. Uno privato si apre nella conversazione con il suo Agente.
+
+Su Desktop, con il Drive della squadra attivo, il progetto riceve anche una cartella, **Progetti / nome del progetto**. Con **Solo io** è nel tuo Drive personale: la apri solo tu e nessun altro ne riceve il percorso, anche se in seguito condividi il progetto. Con **Tutti nella squadra** è nel Drive della squadra e la apre tutta la squadra. Con **Persone che scelgo** non ne viene creata nessuna, perché Drive non può riservare una cartella solo ad alcune persone. In **Altre opzioni** imposti la **Categoria**, usi **Scegli un’altra cartella** del Drive della squadra o **Nessuna cartella**.
 
 | Campo | Limite e comportamento |
 | :--- | :--- |
@@ -72,17 +78,32 @@ Un lavoro clona il repository la prima volta che gli serve. Puoi anche prepararl
 - **Clona ora** scarica il repository su questo computer. **Ferma** interrompe, e **Riprova** ripete dopo un errore.
 - **Clona dal link** accetta un link di GitHub, come `github.com/owner/repo`. Se il repository non era nel progetto, viene aggiunto.
 - **Scegli cartella…** usa un'altra cartella su questo computer. **Usa la cartella predefinita** torna a `~/Mexerica/<nome>`.
+- **Individua…** (su ogni repository; **Cambia cartella…** quando è pronto) usa la cartella in cui lo hai già. Mexerica controlla l’indirizzo GitHub nella configurazione Git e rifiuta la cartella di un altro repository, una che ne contiene diversi o l’intera cartella personale. Nulla viene spostato o copiato: il progetto riceve un collegamento, e i lavori che apri nel progetto su questo computer modificano la tua cartella. Una copia già presente nella cartella del progetto resta, e il collegamento prende un altro nome, come `site-2`.
+- **Scollega** toglie solo il collegamento; cartella e file restano. Se la cartella è stata spostata o eliminata, compare **La cartella non è più lì. Individuala di nuovo.**
+- **Cartella trovata da sola:** quando apri la conversazione di un tuo progetto **Solo io**, Mexerica cerca i repository mancanti tra le cartelle che ha annotato su questo computer: quelle che hai individuato per un altro tuo progetto e quelle che ha clonato a partire da Desktop 0.188.0. Non esplora il computer. Una riga nella conversazione dice cosa ha collegato, con **Annulla**; con due o più cartelle chiede quale, o **Nessuna di queste**. Dopo **Annulla**, **Scollega** o **Nessuna di queste**, usa **Individua…**. In un progetto con altre persone non si collega nulla da solo.
 - **Pubblica su GitHub** compare per una cartella Git che non è ancora su GitHub. Il repository nasce privato. L'app rifiuta le cartelle con file che sembrano segreti.
 
 Se vedi **La cartella è stata spostata. Scegliila di nuovo.**, i nuovi lavori del progetto non partono su quel computer finché non scegli di nuovo la cartella.
 
 **I tuoi altri computer** mostra solo lo stato di ciascuno. Per cambiare la cartella di un computer, usa Desktop su quel computer. Disattivare **Git dall'app** nasconde i pulsanti per clonare, iniziare da zero e pubblicare.
 
+## Chiavi che il progetto può usare
+
+**Dove funziona:** Desktop, in **Impostazioni del progetto → Volta**. In un progetto che altre persone vedono, è il pulsante **Volta**, accanto a **Wiki**, nella pagina del progetto.
+
+Scegli le chiavi della [Volta](/it/areas/vault) che gli Agenti di questo progetto possono usare. Si vedono solo i nomi, mai i valori.
+
+- **Aggiungi chiave** ne usa una della tua Volta o ne salva una nuova. **Incolla più chiavi** accetta un `NOME=valore` per riga. Una chiave già presente nella tua Volta non cambia. La **X** toglie la chiave dal progetto e la lascia nella Volta.
+- **Condivise:** chi vede il progetto può usare la chiave, e ne vede il nome e che è tua. La pagina dice chi sono prima della tua conferma. Se nella richiesta ha scritto qualcuno che non vede il progetto, o se il testo è arrivato da fuori, la chiave non viene usata. Un programma con il tuo accesso personale, come la CLI o un’app collegata tramite MCP, conta come te.
+- Chi vede il progetto solo in seguito aspetta finché non premi **Consenti**. In un progetto di tutto il team, può usarla anche chi entra nel team dopo.
+- **Solo mie:** usate solo nelle tue richieste, e nessun altro le vede qui. I progetti nuovi iniziano senza nulla di attivo.
+- In un progetto di cui facevi già parte, tutto resta come prima finché non scegli. **Mantienile tutte, solo per me** fa questa scelta con un clic.
+- Se un progetto **Solo io** diventa visibile ad altre persone, le sue chiavi si fermano finché non scegli.
+- Attivare una chiave non la condivide con un computer. Fallo in **Impostazioni → Privacy e sicurezza → Volta**. La scelta non separa nemmeno gli Agenti che girano sullo stesso computer.
+
 ## Cartella in Drive
 
-**Cartella in Drive** tiene una scorciatoia a una cartella del [Drive](/it/areas/drive) del team. Chi può modificare il progetto la sceglie, la cambia o la toglie.
-
-La scorciatoia non cambia chi può aprire la cartella e non dà accesso agli Agenti. Se qualcuno rinomina la cartella, sceglila di nuovo. Non si possono usare cartelle personali, di gruppo o degli Agenti.
+La **Cartella in Drive** di un progetto salvato è in **Impostazioni del progetto** → **Libreria**, o nella pagina delle impostazioni di un progetto condiviso. **Apri cartella** la apre con il tuo accesso al [Drive](/it/areas/drive). Un progetto senza cartella, compresi quelli precedenti, ha **Crea cartella** e **Scegli la cartella**. La cambia solo chi può modificare il progetto. Cambiare chi vede il progetto non sposta né condivide file. **Rimuovi** toglie solo il collegamento a una cartella della squadra, ed eliminare il progetto conserva cartella e file. La cartella non viene data agli Agenti del progetto. Non segue un cambio di nome: se la pagina dice che la cartella è vuota o è stata rinominata, creane o scegline un’altra. Le cartelle personali, di gruppo e degli Agenti non si possono scegliere a mano.
 
 ## Memoria e note
 
@@ -113,6 +134,50 @@ L'area **Progetti** mostra i lavori del progetto come elenco o come schede, per 
 - Limiti: fino a **50 gruppi**, con nomi fino a 80 caratteri, e **2.000 elementi collocati**.
 
 L'amministratore del server può disattivare quest'area.
+
+## Issue di Linear
+
+**Dove funziona:** Desktop. Arriva con la prossima versione, sui server che la offrono. Compaiono in ogni Progetto che puoi aprire: solo tuo, con persone scelte o con tutto il team.
+
+In un Progetto condiviso, le schede **Lavori** e **Issue** sono sotto il suo nome, e **Issue** apre l’elenco e la bacheca completi. In un Progetto che vedi solo tu, il pannello accanto alla conversazione ha due schede, **Lavori** e **Issue**. **Issue** elenca le issue aperte per stato, ognuna con il Lavoro collegato o **Avvia lavoro**. Fai clic su una issue per aprirne la pagina, o su **Vedi elenco e bacheca** per vedere tutto.
+
+### Collegare il Progetto
+
+- Prima collega il tuo account Linear in **Connettori → Linear**.
+- Fai clic su **Collega a Linear** e scegli **Un team**, **Un progetto** o **Tutto**.
+- Per annullare, apri **Linear in questo progetto** e fai clic su **Scollega da Linear**.
+
+### Cosa vedi
+
+- Vedi solo ciò che il tuo account Linear consente.
+- L’account del team legge soltanto. Per modificare, collega il tuo account.
+- Ciò che modifichi a mano va su Linear con il tuo account.
+
+### Cosa aggiorna l’Agente da solo
+
+Quando dici sì, Linear segue il lavoro dei tuoi Lavori:
+
+- Quando un Lavoro inizia, la issue passa in corso. Se non è di nessuno, viene assegnata a te.
+- La pull request viene collegata alla issue. La issue passa in revisione se il tuo team Linear ha uno stato per questo.
+- Quando il lavoro viene integrato, la issue è completata.
+- Se è stata integrata solo una parte, o il Lavoro è finito senza pull request, la issue riceve un breve commento fisso e resta aperta.
+- Un Lavoro che inizia senza issue ne riceve una nuova, con il titolo del Lavoro, quando il collegamento punta a un solo team. Altrimenti scegli tu la issue. I Lavori aperti da automazioni o delegati da un altro Lavoro non ne ricevono. Serve anche il sì alla creazione delle issue, qui sotto.
+- La issue va solo avanti. Ciò che si dice nella conversazione non viene scritto su Linear.
+
+### Dire sì o disattivare
+
+- Rispondi a **I tuoi lavori possono aggiornare Linear a tuo nome?**. Collegare il Progetto vale già come sì. Quando il Progetto crea già issue, quella domanda avvisa che il sì vale anche per la creazione. Se hai detto sì senza questo avviso, ti viene chiesto una volta **I tuoi lavori possono creare issue a tuo nome?** Finché non rispondi, i tuoi Lavori continuano ad aggiornare le loro issue e nessuna viene creata a tuo nome. Il sì vale per i Lavori iniziati dopo. Se attivi tu la creazione, non ti viene chiesto.
+- In **Linear in questo progetto** puoi disattivare **L’Agente tiene Linear aggiornato** o **Crea una issue per ogni nuovo lavoro**.
+- Puoi disattivare **Usa il mio account per i miei lavori**. Finché il Progetto crea issue, puoi disattivare anche **Crea issue a mio nome**.
+- Ciò che non permetti a un Agente in **Connettori → Linear** non viene fatto nemmeno per i suoi Lavori.
+
+### Sotto-issue e Dividi con l’Agente
+
+- Nella pagina di una issue crei sotto-issue (una per riga), colleghi quelle esistenti, le sposti e le stacchi.
+- **Dividi con l’Agente** suggerisce le parti. Modifica, aggiungi o togli la spunta. Non viene creato nulla senza la tua conferma.
+- Puoi anche attivare **Avvia un Lavoro per ciascuna** e scegliere l’Agente.
+- Usa solo un’IA che hai collegato tu: Claude Code sul tuo computer, o la tua chiave.
+- Ognuno può dividere fino a 50 volte al giorno, e ogni issue viene divisa con una richiesta alla volta.
 
 ## Flussi di lavoro
 
@@ -188,6 +253,11 @@ L'icona del terminale accanto a una cartella di progetto, nella barra laterale, 
 - Dopo 3 riavvii automatici in 60 secondi, il comando si ferma. Usa **Riavviare manualmente**.
 - Ogni progetto tiene fino a 100 comandi. **Revoca l'autorizzazione al progetto** toglie il permesso.
 
+### Controllare e rimuovere copie sul computer
+
+- Se aggiorni il confronto mentre scrivi un commento, il testo resta nel pannello aperto. Se le righe sono cambiate, copia il testo della bozza prima di chiudere il pannello.
+- Prima di rimuovere una copia isolata, guarda quali cartelle contengono file locali. Apri le cartelle per controllarle senza confermare la rimozione.
+
 ## Connettori di progetto
 
 Quando il server lo offre, connettori come **Sentry** e **PostHog** possono valere per un solo progetto, con la propria organizzazione, regione e progetto. Questa opzione è disattivata per impostazione predefinita sul server.
@@ -198,7 +268,7 @@ Quando il server lo offre, connettori come **Sentry** e **PostHog** possono vale
 - Su iPhone e iPad, se qualcun altro ha cambiato il progetto mentre il modulo era aperto, il salvataggio conserva entrambe le modifiche.
 - Se avete cambiato lo stesso campo, non viene salvato nulla e l'app chiede: **Salva la mia versione**, **Carica l'ultima versione**, che elimina ciò che hai scritto, o **Continua a modificare**.
 
-Su Desktop, **Salva** tiene aperta la pagina del progetto finché una nota non è ancora salvata. **Chiudi** esce senza di essa.
+Su Desktop, **Salva** tiene aperta la pagina del progetto finché una nota non è ancora salvata. **Chiudi** esce, e la nota ti aspetta su questo computer.
 
 ## Dalla CLI
 

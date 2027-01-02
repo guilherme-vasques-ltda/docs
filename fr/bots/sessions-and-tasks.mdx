@@ -20,12 +20,17 @@ Sur Desktop, si vous interrogez un Agent à propos d’un panneau, la question s
 - **Incognito :** ouvrez une [conversation privée chiffrée de bout en bout](/fr/bots/incognito), hors de l’historique et sans aucun outil.
 - **[Résumer la conversation](/fr/bots/summarize) :** obtenez un court résumé de la conversation ouverte, avec des liens vers les messages dont il est tiré.
 
+Sur ordinateur, si une des deux demandes démarre pendant que vous changez leur ordre, consultez la file d’attente. Si elle ne s’actualise pas, rouvrez la conversation. Inutile de renvoyer la demande.
+
 ## Jobs, duplication, plans et partage
 
 Si 50 étapes sur 54 sont terminées, la progression indique 50 sur 54 et les quatre étapes restantes. Si une partie des étapes manque, vous voyez **Liste partielle**.
 
 - **Jobs autonomes et délégués :** lancez-en un avec **New job**, ou laissez Berga ou un autre Agent créer un Job d’aide en arrière-plan qui rend compte une fois terminé.
 - **Dupliquer (`/fork`) :** choisissez **Fork job** (ou **Dupliquer l’Agent**) dans le menu de la conversation, ou tapez `/fork`, pour essayer une autre voie sans changer l’originale. Pour travailler séparément sur du code, utilisez une [copie isolée](/fr/areas/isolated-copies).
+- **Voir le plan d’abord**, à côté du bouton d’envoi d’un nouveau travail, demande à l’Agent sur Claude Code, Codex ou OpenCode de montrer son plan avant de modifier votre projet. Vous l’approuvez, demandez des changements ou abandonnez.
+- **Télécharger la conversation**, dans le menu du travail et dans celui de toute conversation de la barre latérale, enregistre un fichier texte avec qui a écrit, quand et les noms des pièces jointes.
+- Si vous utilisez déjà **Claude Code** ou **Codex** sur cet ordinateur, le premier écran et un nouveau travail proposent de reprendre une de ces conversations dans Mexerica.
 - **Plan de travail :** un plan étape par étape avec un **Résultat attendu** et jusqu’à 20 étapes. Vous pouvez **Approuver**, **Valider l’étape**, **Demander des modifications**, **Suspendre**, **Reprendre** ou **Annuler le plan**, et chaque étape peut porter des preuves. Toute personne qui peut lire le Job voit le plan ; approuver ne déclenche pas un Agent à lui seul.
 - Quand vous demandez des modifications, vous pouvez préciser ce qui manque. Les lecteurs du plan voient le motif à côté du dernier justificatif renvoyé. Envoyez un nouveau justificatif avant de valider l’étape.
 - **[Ajouter des personnes](/fr/bots/groups) :** partagez un Job avec les accès **propriétaire**, **Peut consulter** (lecture seule) ou **Peut répondre**. Répondre dans un Job lié à votre ordinateur demande d’abord l’autorisation d’accès à l’ordinateur.
@@ -51,6 +56,7 @@ Quand vous n’avez plus besoin d’un Agent archivé, vous pouvez le supprimer 
 
 - Quand l’IA l’indique, une conversation au repos affiche **`{percent}% of the conversation space used`**.
 - **Élagage automatique :** quand l’historique de la conversation dépasse **96 Ko**, les anciennes sorties d’outils sont raccourcies automatiquement (les **2 étapes les plus récentes** restent intactes) pour que les longues sessions restent réactives.
+- **Quand elle ne tient pas, même raccourcie :** la conversation indique qu’elle est trop longue, et votre prochain message la poursuit à partir de sa partie récente. Si cela se reproduit, envoyez un message plus court ou choisissez un modèle qui accepte des conversations plus longues.
 - **Ajuster le résumé :** tapez `/auto-compact` sur Desktop pour ouvrir **Résumés automatiques de la conversation**.
 
 - **`/compact` :** envoyez-le seul dans n’importe quelle conversation avec une IA pour raccourcir ce que l’IA garde en mémoire. Il n’est jamais envoyé comme message, et vos messages restent dans la conversation. Mexerica n’annonce la réussite que si l’IA la confirme. Quand Mexerica ne trouve aucun moyen de compacter une IA, il demande d’abord s’il faut commencer une nouvelle session avec seulement les messages récents : l’IA perd les détails plus anciens, et c’est irréversible. Si vous annulez, rien ne change. Dans une conversation directe, il agit sur la mémoire de l’Agent lui-même, partagée par ses autres conversations ; dans un groupe, seulement sur vos propres Agents. Il fonctionne sur Desktop, iPhone, Android, l’extension Chrome et la CLI (`mexerica compact --session ID`).
@@ -98,10 +104,10 @@ Un Agent peut lancer la conversation quand il a quelque chose à dire sur son pr
 - **Quand il écrit :** une question vous attend depuis 2 heures, un Job s’est terminé il y a 1 heure et vous n’y êtes pas revenu, ou une échéance arrive dans les 24 heures. Sinon, il se tait.
 - L’Agent donne la priorité à l’échéance la plus proche si elle tombe avant la prochaine vérification. Avant de vous écrire, il vérifie que le sujet est toujours en attente. Même si vous changez de sujet, il peut encore vous transmettre un résultat en attente.
 - **Il ne fait que parler :** il n’agit jamais de lui-même. Il n’écrit que dans votre conversation privée avec lui, jamais dans un groupe.
-- **Limites :** jusqu’à **4** messages par jour pour chaque Agent et **6** par jour tous Agents confondus. Chaque Agent demande à l’IA jusqu’à 4 fois par jour s’il doit écrire, et cela compte dans votre usage d’IA.
+- **Limites :** jusqu’à **4** messages par jour pour chaque Agent et **6** par jour tous Agents confondus. Chaque Agent demande à l’IA jusqu’à 4 fois par jour s’il doit écrire, et cela compte dans votre usage d’IA. Si l’IA est indisponible, la tentative compte dans la limite quotidienne de vérifications. L’Agent peut réessayer plus tard si l’information est toujours pertinente.
 - **Quand il reste silencieux :** pendant les **Heures calmes** (de 22 h à 8 h tant que vous ne les changez pas), en Concentration et en **Ne pas déranger**.
 - **Si vous ne répondez pas :** il attend 1 jour, puis 2, puis 4. Après 3 messages de suite sans réponse, il se désactive. Tout message de votre part dans cette conversation relance le compte.
-- **Sur Desktop uniquement :** changez les heures calmes, cliquez sur **Tester** pour voir ce qu’il dirait maintenant sans rien envoyer, lisez **Dernières décisions** et ouvrez **Pourquoi ai-je reçu ceci ?** sous un message qu’il a lancé.
+- **Sur Desktop uniquement :** changez les heures calmes, cliquez sur **Tester** pour voir ce qu’il dirait maintenant sans rien envoyer, lisez **Dernières décisions** et ouvrez **Pourquoi ai-je reçu ceci ?** sous un message qu’il a lancé. Si vous répondez avant l’envoi du rappel, l’Agent garde le silence. L’historique n’affiche pas la raison pour laquelle il voulait envoyer ce rappel.
 
 ## Compteurs de la barre latérale
 
@@ -182,6 +188,12 @@ Dans un Job, si l’Agent termine sans rien écrire, Mexerica lui demande la ré
 
 Si la connexion tombe et que Desktop ne sait pas ce qui s’est passé, cliquez sur **Actualiser la conversation**. Il cherche la réponse enregistrée sans renvoyer votre message.
 
+Si l’ordinateur de l’Agent perd la connexion quelques secondes, vous n’avez rien à faire. Un message que l’Agent n’a pas encore reçu attend et part tout seul. Une réponse en cours reprend là où elle s’était arrêtée, si Mexerica est à jour sur cet ordinateur. S’il ne revient pas à temps, la conversation indique que le message n’a pas été envoyé.
+
+Si l’utilisation de votre IA s’épuise au milieu d’une demande, ce que l’Agent a déjà fait n’est pas exécuté à nouveau. Quand la limite se renouvelle, il reprend tout seul là où il s’était arrêté. S’il ne peut pas reprendre, la conversation indique les étapes déjà faites et vous demande de lui dire de continuer. Si la conversation passe à l’IA suivante de votre liste de secours, celle-ci reçoit aussitôt la demande de continuer, sans attendre.
+
+Si une demande échoue pour une autre raison alors que l’Agent a déjà écrit, envoyé ou publié quelque chose, ou exécuté une commande, rien n’est relancé automatiquement. La conversation indique les étapes déjà faites et vous demande de lui dire de continuer. Lire et rechercher ne comptent pas.
+
 ## Commenter une ligne modifiée par l’Agent (Desktop)
 
 Dans un Job, ouvrez **Ce que l’Agent a modifié**, cliquez sur une ligne modifiée (ou Maj+clic pour plusieurs) et écrivez un commentaire. Les lignes et votre note deviennent une étiquette dans la zone de saisie, et l’Agent les lit à l’envoi.
@@ -216,6 +228,10 @@ Cliquez sur une citation dans la conversation pour aller au message d’origine,
 - **Répondre** à un message entier fonctionne comme avant.
 
 Pour l’instant, on ne peut créer une citation que sur Desktop.
+
+## Copier un extrait sous forme d’image (Desktop)
+
+Sélectionnez un passage d’une réponse terminée et choisissez de préparer l’image. Lisez l’avertissement sur les données privées et vérifiez l’aperçu. L’image contient uniquement le texte vérifié, sans pièce jointe, auteur ni lien vers la conversation. La copie met l’image dans le presse-papiers sans rien envoyer. Le mode présentation masque l’option et ferme l’aperçu s’il est ouvert.
 
 ## Chercher des messages et des pièces jointes (Desktop)
 
@@ -258,6 +274,10 @@ Sur un **Desktop** plus récent que la 0.179.0 :
 Sur Desktop, ouvrez Mes demandes à côté de la conversation pour retrouver et copier vos demandes précédentes. Seuls les messages chargés apparaissent. Chargez les messages antérieurs pour les inclure. Si vous quittez une question ordinaire, votre texte et vos choix peuvent être récupérés tant que la même fenêtre reste ouverte. Les mots de passe et approbations sont exclus. Dans une conversation de travail, sélectionnez un passage enregistré pour poser une question privée. La réponse isolée peut consommer du solde. Fermez-la ou ajoutez-la au brouillon avant l’envoi.
 
 La récupération est limitée au même compte, à la même conversation et à la même version de la question. Utilisez **Supprimer le brouillon** pour effacer le texte et les choix récupérés.
+
+## Laisser une note pour votre retour (Desktop)
+
+Ouvrez la cloche dans l’en-tête de la conversation, écrivez la note et enregistrez-la. Elle apparaît une fois à votre retour après 30 minutes d’absence, même sans nouveau message. Utilisez la même cloche pour modifier ou supprimer la note en attente. Elle reste sur cet ordinateur, séparée par compte et serveur, et l’Agent ne la reçoit pas. La déconnexion ou la suppression de la conversation efface la note.
 
 ## Quand un Travail se termine sans résultat
 

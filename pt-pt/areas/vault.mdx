@@ -27,7 +27,11 @@ Em **Definições → Chaves e palavras-passe → Cofre** pode criar uma **palav
 
 ## Itens
 
-Em **Itens**, dê um nome e um valor ao segredo e escolha com quem o partilhar.
+Está tudo numa só lista, separada por tipo: **Palavras-passe**, **Chaves de acesso**, **Documentos**, **Dados pessoais** e **Notas**. Clique em **Adicionar**, escolha o que quer guardar e preencha o formulário. Em **Chaves de acesso**, escolha **Para os seus Agentes** para uma chave que os seus Agentes usam ou **Para programas e o terminal** para uma guardada pelo nome, que a CLI e os motores leem.
+
+Os dispositivos e a palavra-passe do Cofre ficam em **Dispositivos e segurança**, no fim da página.
+
+Para um item guardado pelo nome:
 
 - O valor é encriptado neste computador antes de sair dele.
 - Cada valor pode ter até 64 KiB.
@@ -45,6 +49,7 @@ Em **Itens**, dê um nome e um valor ao segredo e escolha com quem o partilhar.
 - Os Agentes precisam de acesso ao item no computador onde correm.
 - O motor Claude Code pode iniciar sessão com um código de acesso do Vault: o motor lê o item cada vez que arranca. Primeiro, use **Adicionar ao Cofre…** para pôr o computador no Vault e partilhar o item com ele. Depois, ao iniciar sessão no motor, escolha **Use an access code from the Vault**.
 - A IA consulta o valor pelo nome; o resultado da ferramenta mostra `[vault:NAME]` em vez do segredo.
+- Quando um Agente abre um item num computador, o ficheiro com o valor é apagado quando esse pedido termina, ou antes, se outra pessoa escrever na conversa. Se o computador ficar sem ligação, ele próprio apaga o ficheiro ao fim de 10 minutos. Uma cópia que o Agente tenha feito entretanto não é apagada. Uma chave partilhada num projeto continua aberta se quem escreveu também vê o projeto.
 
 ## Na CLI
 

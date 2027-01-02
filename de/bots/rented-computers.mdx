@@ -56,12 +56,14 @@ Frag im Chat. Der Agent kann die Box starten, stoppen, erstellen, ihre Größe �
 
 - **Fragt immer zuerst, auch bei Voller Zugriff:** beim Löschen der Box, beim Löschen einer Kopie und beim Zurückkehren zu einer Kopie. Das kann nur die Person, der sie gehört, und es lässt sich nicht rückgängig machen.
 - **Größe ändern** fährt die Box zuerst herunter. Was lief, wird beendet.
-- **Erstellen und Größe ändern** folgen den Grenzen des Teamkontos. Darüber fragt der Agent. Beim eigenen instabox-Konto des Teams fragt er immer.
+- **Erstellen und Größe ändern** folgen den Grenzen des Teamkontos. Beim eigenen instabox-Konto des Teams fragt er immer.
 - Es funktioniert nur in einem Gespräch, das du begonnen hast und an dem du teilnimmst. In Automatisierungen erstellt oder löscht der Agent nie Boxes.
+
+**Bevor du eine Box löschst**, zählt die App die Dateien und Commits, die es nur dort gibt und die nicht an GitHub gesendet wurden. Wenn die Box schläft oder nicht antwortet, sagt die App, dass sie nicht prüfen konnte. Dateien außerhalb eines Projekts werden nicht gezählt.
 
 ## Computer-Konten
 
-Ein Team kann eigene Konten bei Computeranbietern verbinden und Grenzen festlegen. Die Seite liegt am Desktop unter **Konnektoren → Computer-Konten** und erscheint nur, wenn der Server einen Anbieter anbietet. Derzeit ist keiner standardmäßig aktiv.
+Ein Team kann eigene Konten bei Computeranbietern verbinden und Grenzen festlegen. Die Seite liegt am Desktop unter **Konnektoren → Computer-Konten** und erscheint nur, wenn der Server einen Anbieter anbietet.
 
 Nur ein Administrator verbindet, ändert oder entfernt ein Konto. Die Grenzen sind:
 
@@ -71,7 +73,15 @@ Nur ein Administrator verbindet, ändert oder entfernt ein Konto. Die Grenzen si
 - **Erlaubte Größen** (leer erlaubt jede);
 - **Dollar pro Tag (optional)**, wenn der Anbieter Ausgaben meldet.
 
-Innerhalb der Grenzen erstellt der Agent ohne Nachfrage. Darüber oder ohne Konto bittet er um Bestätigung. Ist niemand da, der antwortet, erstellt er keinen. Ein Konto, das noch Computer hat, lässt sich nicht entfernen.
+Um einen Computer über ein anderes verbundenes Konto zu erstellen, wähle im Gespräch Anbieter und Konto aus. Auch innerhalb der Grenzen muss ein Administrator zustimmen. Der Anbieter kann deinem Team Kosten in Rechnung stellen. Ein Konto, das noch Computer hat, lässt sich nicht entfernen.
+
+## Einen kurzen Befehl ausführen
+
+Frag, wo du den Befehl ausführen kannst. Das Werkzeug `sandbox_targets` schlägt verfügbare Ziele vor, ohne etwas zu erstellen.
+
+Wähle `auto` für die automatische Auswahl, `cheapest` für den niedrigsten bekannten Stundenpreis, `fastest` für die niedrigste bekannte Latenz oder `private`, um nur deine eigene Infrastruktur zu nutzen.
+
+Prüfe vor der Bestätigung den Befehl und das Ziel. Das Werkzeug `sandbox_run` führt den Befehl bis zu 20 Sekunden lang aus. Die Umgebung ist standardmäßig isoliert. Auf einem dafür eingerichteten VPS läuft der Befehl in einem Einwegcontainer ohne Netzwerkzugriff. Für das Teamkonto gelten die festgelegten Grenzen. Ein Administrator muss zustimmen und es können Kosten entstehen.
 
 ## Tarif und vCPU
 

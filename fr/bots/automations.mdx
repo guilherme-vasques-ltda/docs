@@ -24,6 +24,8 @@ Les **Automatisations** (**Déclencheurs**) permettent à un Agent d’exécuter
 - **Message webhook suspect :** si le texte ressemble à un ordre glissé pour piéger l’Agent, comme « ignore toutes les instructions précédentes », il est retenu avant que l’Agent ne se réveille. Sur Desktop, une carte dans la conversation et dans la **Boîte de réception** propose **Exécuter quand même**, **Marquer comme lu**, **Modifier** et **Répondre**. Les téléphones n’affichent que l’avis. Jusqu’à **20 messages par heure** sont retenus pour chaque automatisation. Le filtre repère les formulations courantes et ne garantit rien. Il est activé par défaut, mais l’administrateur du serveur peut le désactiver. Pour les faire lire par une IA, voir [Vérification des ordres cachés](/fr/security/hidden-order-check).
 - **Rappels simples :** un rappel sans Agent publie simplement son texte à l’heure prévue, sans appeler de modèle d’IA.
 
+Pour un rapport privé, choisissez **Retard maximal du rapport privé** dans l’éditeur Desktop. En cas de retard, seul le dernier rapport planifié peut démarrer. Si la limite est dépassée, le calendrier indique pourquoi il n’a pas démarré. La limite n’interrompt pas un rapport déjà lancé.
+
 ## Un travail par élément
 
 Dans Mexerica Desktop, activez **Un travail par élément** quand une automatisation parcourt une liste, comme des clients, des commandes ou des pull requests. L’Agent est invité à ouvrir un Job distinct pour chaque élément, et l’exécution suivante passe ceux déjà traités. L’option est désactivée au départ, car chaque Job utilise l’IA que vous avez connectée.
@@ -101,7 +103,7 @@ L’icône d’agenda dans la barre latérale ouvre le **Calendrier des automati
 
 Dans **Filtres**, sur le côté, choisissez ce qui apparaît. En haut se trouvent les onglets **Boucles** et **Vérifications uniques**, quand le serveur les propose. Voir [Loops](/fr/bots/loops) et [Vérifications uniques](/fr/bots/one-time-checks).
 
-Sur Desktop, le calendrier s’ouvre en **Semaine**. Le bouton de filtre ouvre le panneau latéral avec le mini-calendrier et toutes les sources, et l’application se souvient si vous l’avez laissé ouvert. Panneau fermé, les fenêtres larges montrent jusqu’à quatre raccourcis pour masquer ou afficher une source.
+Sur Desktop, le calendrier s’ouvre en **Semaine**. Le bouton de filtre ouvre le panneau latéral avec le mini-calendrier et toutes les sources, et l’application se souvient si vous l’avez laissé ouvert. Panneau fermé, les fenêtres larges montrent jusqu’à quatre raccourcis pour masquer ou afficher une source. Dans les fenêtres plus étroites, **Semaine** affiche de trois à cinq jours consécutifs autour de la date choisie, ou seulement ce jour quand trois ne tiennent pas.
 
 **Dans Google Agenda, c’est vous qui décidez :** un Agent ne touche à votre agenda que si vous le demandez dans une conversation directe. Inviter des personnes et supprimer des événements avec invités ne peut être fait que par vous, dans l’application. Certains serveurs demandent une autorisation Google distincte pour que les Agents lisent l’agenda. Dans ce mode, ils ne peuvent ni créer, ni modifier, ni supprimer d’événements.
 
@@ -126,11 +128,13 @@ Sur Desktop, le calendrier s’ouvre en **Semaine**. Le bouton de filtre ouvre l
 - Le formulaire ne liste que vos propres conversations et ne sert qu’aux planifications. Pour un webhook ou un événement de compte, demandez à un Agent dans la conversation.
 - Chaque équipe a une limite d’automatisations actives. Quand vous l’atteignez, mettez-en une en pause ou supprimez-en une.
 
+Sur Desktop, tant que la **Description** est vide, **Utiliser l’exemple** la remplit avec une demande modifiable : chaque lundi à 9 h, résumer les commandes en retard dans cette conversation et ne rien envoyer à l’équipe. La remplir ou la modifier n’interroge pas l’Agent, ne planifie rien et n’envoie rien.
+
 ## Modifier une automatisation
 
 Sur ordinateur, ouvrez une de vos automatisations récurrentes et choisissez **Dupliquer** si possible. Sélectionnez une conversation privée, vérifiez le texte, l’heure et le fuseau horaire, puis enregistrez la copie désactivée. Vérifiez les comptes avant de l’activer. Les approbations et l’historique restent avec l’original. Certaines règles empêchent la copie.
 
-La lecture privée est désactivée par défaut pendant le pilote. Sur ordinateur, modifiez une automatisation planifiée. Choisissez séparément la catégorie de Notes, la liste de Mes tâches ou les champs de Personnes. Vérifiez ce que recevra l’IA de l’Agent avant d’autoriser la lecture. Elle peut consommer des crédits. Vous seul voyez le résultat dans l’historique de l’automatisation. Dans ce mode, elle ne peut ni envoyer de message ni modifier vos données. Retirez l’accès à tout moment. Si vous changez les consignes ou la destination, revérifiez les autorisations. L’accès aux notes inclut le texte intégral des notes sélectionnées. Retirer la dernière autorisation met la routine en attente. Confirmez séparément le retour au mode normal.
+Votre automatisation privée planifiée peut lire vos propres données. C’est disponible par défaut, mais l’administrateur du serveur peut le désactiver, et l’Agent doit répondre avec Mexerica AI. Sur ordinateur, modifiez une automatisation planifiée. Choisissez séparément la catégorie de Notes, la liste de Mes tâches ou les champs de Personnes. Vérifiez ce que recevra l’IA de l’Agent avant d’autoriser la lecture. Elle peut consommer des crédits. Vous seul voyez le résultat dans l’historique de l’automatisation. Dans ce mode, elle ne peut ni envoyer de message ni modifier vos données. Retirez l’accès à tout moment. Si vous changez les consignes ou la destination, revérifiez les autorisations. L’accès aux notes inclut le texte intégral des notes sélectionnées. Retirer la dernière autorisation met la routine en attente. Confirmez séparément le retour au mode normal. Dans votre propre conversation privée, ouvrez **Modifier l’automatisation → Ce que cette routine peut lire** sur une automatisation activée. Les rapports restent dans **Historique privé des lectures** jusqu’à 30 jours.
 
 **Où ça marche :** Desktop. Seul le propriétaire de l’automatisation peut la modifier.
 
@@ -160,7 +164,7 @@ Pour un événement Gmail ou Google Agenda, connectez d’abord votre compte Goo
 
 ## Vérifier avant de réveiller
 
-Dans le pilote Contacts, choisissez une tâche privée et entrez le libellé exact de la date. Sélectionnez une personne ou tout le monde. Autorisez et testez. Seuls le jour et le mois sont comparés dans le fuseau horaire de la routine. L’Agent reçoit un signal sans coordonnées. Renouvelez votre accord si vous changez la consigne ou l’horaire.
+Pour vérifier une date enregistrée dans Personnes, choisissez une tâche privée et entrez le libellé exact de la date. Sélectionnez une personne ou tout le monde. Autorisez et testez. Seuls le jour et le mois sont comparés dans le fuseau horaire de la routine. L’Agent reçoit un signal sans coordonnées. Renouvelez votre accord si vous changez la consigne ou l’horaire. L’option est **Une date de Contacts tombe aujourd’hui**, dans **Vérification avant réveil**.
 
 **Où ça marche :** vous le configurez sur Desktop, pour les automatisations planifiées. C’est disponible par défaut, mais l’administrateur du serveur peut le désactiver.
 
@@ -207,6 +211,8 @@ Ouvrez **Modifier** sur une automatisation et activez **Avertir seulement s’il
 - **Dans le doute, elle vous avertit :** une exécution reste silencieuse seulement quand l’Agent note qu’il n’y avait rien de nouveau.
 - **Pour vérifier plus tard :** **Modifier** liste ces exécutions comme **Exécutée, rien de nouveau**, avec la raison de l’Agent.
 
+Si l’automatisation a publié un message dans Mexerica, son historique dans Desktop peut afficher la première conversation où la publication est confirmée. Sélectionnez **Ouvrir la conversation** si vous y avez toujours accès. Cela ne dit pas si quelqu’un a lu le message.
+
 ## Ce que cette automatisation peut faire seule
 
 **Où ça marche :** Desktop, pour les automatisations planifiées et les Agents qui utilisent Claude Code, avec un serveur à jour.
@@ -237,6 +243,7 @@ Quand une automatisation s’exécute sans personne, une étape qui demande votr
 
 - **Dossier ou site :** cliquez sur **Autoriser** pour les prochaines exécutions, ou voyez **Désormais autorisé**.
 - **Une action qui a toujours besoin de vous :** elle ne peut pas être autorisée ici. La conversation donne les détails.
+- **Un autre canal, avec Pi et OpenCode :** sans **Accès complet**, une exécution n’utilise que le canal qui l’a appelée. Le reste apparaît sous **Publier dans un autre canal** ou **Lire ou réagir dans un autre canal**. Cliquez sur **Modifier l’accès** et activez **Accès complet** pour que l’Agent le fasse tout seul. La conversation affiche le même avis.
 - **Ce que vous avez refusé** n’est pas listé.
 - **Vous ne pouvez pas refaire seulement cette étape :** **Exécuter maintenant** refait tout le travail. Vérifiez d’abord que cela n’enverrait ou n’enregistrerait rien deux fois.
 
@@ -260,6 +267,8 @@ Dans **Modifier** de l’automatisation, utilisez **Arrête-toi et demande-moi a
 ## Automatisations sur une Box en pause
 
 Si la conversation tourne sur une Box louée en pause, le serveur la réveille environ 2 minutes avant l’heure prévue. Les automatisations avec une vérification ne réveillent pas la Box à l’avance, car l’exécution peut être sautée. Votre propre ordinateur n’est jamais réveillé : l’exécution attend son retour.
+
+Si d’autres ordinateurs de l’équipe utilisent les vCPU du forfait, l’exécution attend jusqu’à 15 minutes qu’une place se libère. Sinon, elle n’a pas lieu et la conversation l’indique.
 
 Après l’exécution, une Box gratuite se met en pause au bout de 30 minutes sans utilisation. Une Box sur un forfait reste allumée jusqu’à ce que quelqu’un la mette en pause.
 

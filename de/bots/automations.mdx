@@ -24,6 +24,8 @@ description: "Plane wiederkehrende Routinen, starte Agenten über Webhooks oder 
 - **Verdächtige Webhook-Nachricht:** Sieht der Text wie ein untergeschobener Befehl aus, der den Agenten täuschen soll, etwa „ignore all previous instructions“, wird er zurückgehalten, bevor der Agent aufwacht. Auf Desktop bietet eine Karte im Gespräch und im **Posteingang** **Trotzdem ausführen**, **Als gelesen markieren**, **Bearbeiten** und **Antworten** an. Handys zeigen nur den Hinweis. Pro Automatisierung werden bis zu **20 Nachrichten pro Stunde** zurückgehalten. Erkannt werden gängige Formulierungen, eine Garantie ist das nicht. Es ist standardmäßig an, aber der Serveradministrator kann es ausschalten. Wenn eine KI sie lesen soll, siehe [Prüfung auf versteckte Befehle](/de/security/hidden-order-check).
 - **Einfache Erinnerungen:** eine Erinnerung ohne Agenten schreibt ihren Text einfach zur geplanten Zeit, ohne ein KI-Modell aufzurufen.
 
+Wähle für einen privaten Bericht im Desktop-Editor **Wie spät der private Bericht starten darf**. Bei einer Verzögerung kann nur der letzte geplante Bericht starten. Wird das Limit überschritten, zeigt der Kalender den Grund an. Ein bereits laufender Bericht wird nicht gestoppt.
+
 ## Ein Auftrag pro Element
 
 Aktiviere in Mexerica Desktop **Ein Auftrag pro Element**, wenn eine Automatisierung eine Liste durchgeht, etwa Kunden, Bestellungen oder Pull Requests. Der Agent wird gebeten, für jedes Element einen eigenen Auftrag zu öffnen, und der nächste Lauf überspringt bereits bearbeitete. Die Option ist anfangs aus, weil jeder Auftrag die von dir verbundene KI nutzt.
@@ -101,7 +103,7 @@ Das Kalendersymbol in der Seitenleiste öffnet den **Automatisierungskalender** 
 
 Unter **Filter** an der Seite wählst du, was erscheint. Oben stehen die Reiter **Schleifen** und **Einmalige Prüfungen**, wenn der Server sie anbietet. Siehe [Loops](/de/bots/loops) und [Einmalige Prüfungen](/de/bots/one-time-checks).
 
-Auf dem Desktop öffnet sich der Kalender in der Ansicht **Woche**. Die Filterschaltfläche öffnet die Seitenleiste mit dem Minikalender und allen Quellen, und die App merkt sich, ob du sie offen gelassen hast. Ist sie zu, zeigen breite Fenster bis zu vier Kurzbefehle zum Aus- und Einblenden einer Quelle.
+Auf dem Desktop öffnet sich der Kalender in der Ansicht **Woche**. Die Filterschaltfläche öffnet die Seitenleiste mit dem Minikalender und allen Quellen, und die App merkt sich, ob du sie offen gelassen hast. Ist sie zu, zeigen breite Fenster bis zu vier Kurzbefehle zum Aus- und Einblenden einer Quelle. In schmaleren Fenstern zeigt **Woche** drei bis fünf aufeinanderfolgende Tage rund um das gewählte Datum, oder nur diesen Tag, wenn keine drei hineinpassen.
 
 **Beim Google Kalender entscheidest du:** Ein Agent rührt deinen Kalender nur an, wenn du ihn in einem direkten Gespräch darum bittest. Personen einladen und Termine mit Gästen löschen kannst nur du selbst, in der App. Manche Server verlangen eine eigene Google-Freigabe, damit Agenten den Kalender lesen. In diesem Modus können sie keine Termine erstellen, ändern oder löschen.
 
@@ -126,11 +128,13 @@ Auf dem Desktop öffnet sich der Kalender in der Ansicht **Woche**. Die Filtersc
 - Das Formular zeigt nur deine eigenen Gespräche und ist nur für Zeitpläne. Für einen Webhook oder ein Kontoereignis frage einen Agenten im Chat.
 - Jedes Team hat eine Grenze für aktive Automatisierungen. Ist sie erreicht, pausiere oder lösche eine.
 
+Am Desktop füllt **Beispiel verwenden** die leere **Beschreibung** mit einer Anfrage, die du bearbeiten kannst: jeden Montag um 9:00 Uhr die überfälligen Bestellungen in diesem Gespräch zusammenfassen und nichts an das Team senden. Ausfüllen oder Bearbeiten fragt keinen Agenten, plant nichts und sendet nichts.
+
 ## Eine Automatisierung bearbeiten
 
 Öffne am Computer eine eigene wiederkehrende Automatisierung und wähle, falls verfügbar, **Duplizieren**. Wähle eine private Unterhaltung, prüfe Text, Uhrzeit und Zeitzone und speichere die Kopie deaktiviert. Prüfe vor dem Aktivieren die Konten am Ziel. Freigaben und Verlauf bleiben beim Original. Manche Regeln verhindern das Kopieren.
 
-Die Testfunktion für private Lesezugriffe ist anfangs aus. Bearbeite am Computer eine geplante Automatisierung. Wähle einzeln die Notizkategorie, die Liste unter „Meine Aufgaben“ oder die Felder unter „Personen“. Prüfe vor der Freigabe, was die KI des Agenten erhält. Die Abfrage kann Guthaben verbrauchen. Nur du siehst das Ergebnis im Verlauf der Automatisierung. In diesem Modus kann sie weder Nachrichten senden noch deine Daten ändern. Du kannst den Zugriff jederzeit entziehen. Prüfe die Freigabe erneut, wenn du Anweisungen oder Ziel änderst. Der Zugriff auf Notizen umfasst den gesamten Text der ausgewählten Notizen. Nach Entzug der letzten Berechtigung wartet die Routine. Die Rückkehr zum normalen Betrieb muss separat bestätigt werden.
+Deine private geplante Automatisierung kann deine eigenen Daten lesen. Das ist standardmäßig verfügbar, die Serververwaltung kann es aber abschalten, und der Agent muss mit Mexerica AI antworten. Bearbeite am Computer eine geplante Automatisierung. Wähle einzeln die Notizkategorie, die Liste unter „Meine Aufgaben“ oder die Felder unter „Personen“. Prüfe vor der Freigabe, was die KI des Agenten erhält. Die Abfrage kann Guthaben verbrauchen. Nur du siehst das Ergebnis im Verlauf der Automatisierung. In diesem Modus kann sie weder Nachrichten senden noch deine Daten ändern. Du kannst den Zugriff jederzeit entziehen. Prüfe die Freigabe erneut, wenn du Anweisungen oder Ziel änderst. Der Zugriff auf Notizen umfasst den gesamten Text der ausgewählten Notizen. Nach Entzug der letzten Berechtigung wartet die Routine. Die Rückkehr zum normalen Betrieb muss separat bestätigt werden. Öffne in deiner eigenen privaten Unterhaltung bei einer aktiven Automatisierung **Automatisierung bearbeiten → Was diese Routine lesen darf**. Berichte bleiben bis zu 30 Tage in **Privater Leseverlauf**.
 
 **Wo es geht:** Desktop. Bearbeiten kann sie nur, wer die Automatisierung besitzt.
 
@@ -160,7 +164,7 @@ Für ein Gmail- oder Google-Kalender-Ereignis verbinde zuerst dein persönliches
 
 ## Prüfung vor dem Aufwecken
 
-Wähle im Pilot für Personen eine private Aufgabe und gib die genaue Bezeichnung des Datums ein. Wähle eine Person oder alle. Erlaube und teste die Prüfung. Nur Tag und Monat werden in der Zeitzone des Zeitplans verglichen. Der Agent erhält ein Signal ohne Kontaktdaten. Bei Änderungen der Anweisung oder des Zeitplans ist eine neue Freigabe nötig.
+Um ein unter „Personen“ gespeichertes Datum zu prüfen, wähle eine private Aufgabe und gib die genaue Bezeichnung des Datums ein. Wähle eine Person oder alle. Erlaube und teste die Prüfung. Nur Tag und Monat werden in der Zeitzone des Zeitplans verglichen. Der Agent erhält ein Signal ohne Kontaktdaten. Bei Änderungen der Anweisung oder des Zeitplans ist eine neue Freigabe nötig. Die Option heißt **Ein Datum unter Personen ist heute** und steht unter **Prüfung vor dem Aufwecken**.
 
 **Wo es geht:** Du richtest es auf Desktop ein, für geplante Automatisierungen. Es ist standardmäßig verfügbar, aber der Serveradministrator kann es ausschalten.
 
@@ -207,6 +211,8 @@ Wenn eine Automatisierung wegen eines fehlenden Werkzeugs auf einem verbundenen 
 - **Im Zweifel wirst du benachrichtigt:** Ein Lauf bleibt nur still, wenn der Agent festhält, dass es nichts Neues gab.
 - **Zum späteren Nachsehen:** **Bearbeiten** zeigt diese Läufe als **Ausgeführt, nichts Neues**, mit dem Grund des Agenten.
 
+Wenn die Automatisierung eine Nachricht in Mexerica veröffentlicht hat, kann ihr Verlauf in Desktop das erste Gespräch mit bestätigter Veröffentlichung anzeigen. Wähle **Gespräch öffnen**, solange du Zugriff hast. Das zeigt nicht, ob jemand die Nachricht gelesen hat.
+
 ## Was diese Automatisierung allein tun darf
 
 **Wo es geht:** Desktop, für Automatisierungen mit Zeitplan und Agenten, die Claude Code nutzen, mit einem aktuellen Server.
@@ -237,6 +243,7 @@ Am Ende derselben Liste siehst du bis zu 5 aktuelle Ausführungen, die einen Sch
 
 - **Ordner oder Website:** Klicke für die nächsten Ausführungen auf **Erlauben**, oder du siehst **Jetzt erlaubt**.
 - **Eine Aktion, die dich immer braucht:** Sie lässt sich hier nicht erlauben. Die Details stehen im Gespräch.
+- **Ein anderer Kanal, bei Pi und OpenCode:** Ohne **Voller Zugriff** nutzt eine Ausführung nur den Kanal, der sie aufgerufen hat. Alles andere erscheint als **In einem anderen Kanal posten** oder **In einem anderen Kanal lesen oder reagieren**. Klicke auf **Zugriff ändern** und schalte **Voller Zugriff** ein, damit der Agent es allein tun kann. Das Gespräch zeigt denselben Hinweis.
 - **Was du abgelehnt hast**, erscheint nicht.
 - **Du kannst nicht nur diesen Schritt wiederholen:** **Jetzt ausführen** wiederholt die ganze Arbeit. Prüfe vorher, ob dadurch etwas doppelt gesendet oder gespeichert würde.
 
@@ -260,6 +267,8 @@ Unter **Bearbeiten** legst du in der Automatisierung mit **Anhalten und mich fra
 ## Automatisierungen auf einer pausierten Box
 
 Läuft das Gespräch auf einer gemieteten Box, die pausiert ist, weckt der Server die Box etwa 2 Minuten vor der geplanten Zeit. Automatisierungen mit einer Prüfung wecken die Box nicht vorab, weil die Ausführung vielleicht ausfällt. Dein eigener Computer wird nie geweckt: Die Ausführung wartet, bis er wieder da ist.
+
+Nutzen andere Computer des Teams gerade die vCPUs des Tarifs, wartet die Ausführung bis zu 15 Minuten auf Platz. Wird keiner frei, läuft sie nicht, und das Gespräch sagt es dir.
 
 Nach der Ausführung pausiert eine kostenlose Box nach 30 Minuten ohne Nutzung. Eine Box mit Tarif bleibt an, bis jemand sie pausiert.
 

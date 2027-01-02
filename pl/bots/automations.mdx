@@ -24,6 +24,8 @@ description: "Planuj powtarzalne rutyny, uruchamiaj Agentów przez webhooki lub 
 - **Podejrzana wiadomość z webhooka:** jeśli tekst wygląda na polecenie podłożone, by oszukać Agenta, na przykład „zignoruj wszystkie poprzednie instrukcje”, jest wstrzymywany, zanim Agent się obudzi. Na komputerze karta w rozmowie i w **Skrzynka odbiorcza** oferuje uruchomienie mimo to, oznaczenie jako przeczytane, **Edytuj** i **Odpowiedz**. Telefony pokazują tylko powiadomienie. Dla każdej automatyzacji wstrzymywanych jest do **20 wiadomości na godzinę**. Wychwytuje typowe sformułowania i nie daje gwarancji. Domyślnie włączone, ale administrator serwera może to wyłączyć. Aby czytała je AI, zobacz [Wykrywanie ukrytych poleceń](/pl/security/hidden-order-check).
 - **Zwykłe przypomnienia:** przypomnienie bez Agenta po prostu publikuje swój tekst o zaplanowanej porze bez wywoływania modelu AI.
 
+W edytorze Desktop wybierz **Maksymalne opóźnienie raportu prywatnego**. Po opóźnieniu może ruszyć tylko ostatni zaplanowany raport. Gdy minie limit, kalendarz pokaże, dlaczego raport się nie rozpoczął. Limit nie zatrzymuje rozpoczętego raportu.
+
 ## Jedno zlecenie na element
 
 W Mexerica Desktop włącz **Jedno zlecenie na element**, gdy automatyzacja przechodzi przez listę, na przykład klientów, zamówień lub pull requestów. Agent dostaje prośbę, aby otworzyć osobne zlecenie dla każdego elementu, a następne uruchomienie pomija już obsłużone. Opcja jest na początku wyłączona, bo każde zlecenie korzysta z połączonej przez Ciebie AI.
@@ -65,7 +67,7 @@ Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** w widokach
 
 W filtrach z boku wybierasz, co się pokazuje. Na górze są karty **Loopy** i **Jednorazowe sprawdzenia**, gdy serwer je oferuje. Zobacz [Loopy](/pl/bots/loops) i [Jednorazowe sprawdzenia](/pl/bots/one-time-checks).
 
-Na Desktopie kalendarz otwiera się w widoku **Tydzień**. Przycisk filtra otwiera panel boczny z małym kalendarzem i wszystkimi źródłami, a aplikacja pamięta, czy był otwarty. Gdy panel jest zamknięty, szerokie okna pokazują do czterech skrótów do ukrywania i pokazywania źródła.
+Na Desktopie kalendarz otwiera się w widoku **Tydzień**. Przycisk filtra otwiera panel boczny z małym kalendarzem i wszystkimi źródłami, a aplikacja pamięta, czy był otwarty. Gdy panel jest zamknięty, szerokie okna pokazują do czterech skrótów do ukrywania i pokazywania źródła. W węższych oknach widok **Tydzień** pokazuje od trzech do pięciu kolejnych dni wokół wybranej daty albo tylko ten dzień, gdy trzy się nie mieszczą.
 
 **W Kalendarzu Google decydujesz Ty:** Agent rusza Twój kalendarz tylko, gdy poprosisz w rozmowie bezpośredniej. Zapraszać osoby i usuwać wydarzenia z gośćmi możesz tylko Ty, w aplikacji. Niektóre serwery wymagają osobnej autoryzacji Google, by Agenci mogli czytać kalendarz. W tym trybie nie mogą tworzyć, zmieniać ani usuwać wydarzeń.
 
@@ -126,11 +128,13 @@ Automatyzacja może ruszyć, gdy przyjdziesz w jakieś miejsce lub z niego wyjdz
 - Formularz pokazuje tylko Twoje rozmowy i służy tylko do harmonogramów. W sprawie webhooka lub zdarzenia z konta poproś Agenta na czacie.
 - Każdy zespół ma limit aktywnych automatyzacji. Po jego osiągnięciu wstrzymaj lub usuń jedną z nich.
 
+W aplikacji na komputer, dopóki **Opis** jest pusty, **Użyj przykładu** wypełnia go prośbą, którą można edytować: w każdy poniedziałek o 9:00 podsumować zaległe zamówienia w tej rozmowie i nic nie wysyłać do zespołu. Wypełnienie i edycja nie pytają Agenta, niczego nie planują i nie wysyłają.
+
 ## Edytuj automatyzację
 
 Na komputerze otwórz własną cykliczną automatyzację i wybierz opcję **Duplikat**, jeśli jest dostępna. Wybierz prywatną rozmowę, sprawdź treść, godzinę i strefę czasową i zapisz wyłączoną kopię. Przed jej włączeniem sprawdź konta. Zgody i historia pozostają w oryginale. Niektóre reguły uniemożliwiają kopiowanie.
 
-Pilotaż prywatnego odczytu jest domyślnie wyłączony. Na komputerze edytuj zaplanowaną automatyzację. Osobno wybierz kategorię notatek, listę swoich zadań lub pola w sekcji Osoby. Przed zezwoleniem sprawdź, co otrzyma AI używana przez Agenta. Odczyt może zużywać kredyty. Tylko Ty widzisz wynik w historii automatyzacji. W tym trybie nie wysyła ona wiadomości ani nie zmienia Twoich danych. Dostęp możesz wycofać w dowolnym momencie. Po zmianie instrukcji lub miejsca docelowego ponownie sprawdź uprawnienia. Dostęp do notatek obejmuje pełną treść wybranych notatek. Po cofnięciu ostatniego uprawnienia automatyzacja czeka. Powrót do zwykłego trybu wymaga osobnego potwierdzenia.
+Twoja prywatna zaplanowana automatyzacja może czytać Twoje dane. Jest to domyślnie dostępne, ale administrator serwera może to wyłączyć, a Agent musi odpowiadać przy użyciu Mexerica AI. Na komputerze edytuj zaplanowaną automatyzację. Osobno wybierz kategorię notatek, listę swoich zadań lub pola w sekcji Osoby. Przed zezwoleniem sprawdź, co otrzyma AI używana przez Agenta. Odczyt może zużywać kredyty. Tylko Ty widzisz wynik w historii automatyzacji. W tym trybie nie wysyła ona wiadomości ani nie zmienia Twoich danych. Dostęp możesz wycofać w dowolnym momencie. Po zmianie instrukcji lub miejsca docelowego ponownie sprawdź uprawnienia. Dostęp do notatek obejmuje pełną treść wybranych notatek. Po cofnięciu ostatniego uprawnienia automatyzacja czeka. Powrót do zwykłego trybu wymaga osobnego potwierdzenia. We własnej prywatnej rozmowie otwórz przy włączonej automatyzacji **Edytuj automatyzację → Co może odczytać ta rutyna**. Raporty pozostają w **Prywatna historia odczytu** do 30 dni.
 
 **Gdzie działa:** komputer. Edytować może tylko właściciel automatyzacji.
 
@@ -160,7 +164,7 @@ Dla zdarzenia z Gmaila lub Kalendarza Google najpierw podłącz swoje osobiste k
 
 ## Sprawdź przed obudzeniem
 
-W pilotażu Osób wybierz prywatne zadanie i wpisz dokładną nazwę daty. Wybierz jedną osobę lub wszystkich. Zezwól na sprawdzenie i je przetestuj. Porównujemy tylko dzień i miesiąc w strefie czasowej harmonogramu. Agent otrzymuje sygnał bez danych kontaktowych. Po zmianie instrukcji lub harmonogramu ponownie wyraź zgodę.
+Aby sprawdzić datę zapisaną w sekcji Osoby, wybierz prywatne zadanie i wpisz dokładną nazwę daty. Wybierz jedną osobę lub wszystkich. Zezwól na sprawdzenie i je przetestuj. Porównujemy tylko dzień i miesiąc w strefie czasowej harmonogramu. Agent otrzymuje sygnał bez danych kontaktowych. Po zmianie instrukcji lub harmonogramu ponownie wyraź zgodę. Opcja nazywa się **Data w sekcji Osoby wypada dziś** i znajduje się w **Sprawdzenie przed wybudzeniem**.
 
 **Gdzie działa:** ustawiasz na komputerze, dla automatyzacji z harmonogramem. Domyślnie dostępne, ale administrator serwera może to wyłączyć.
 
@@ -207,6 +211,8 @@ Otwórz **Edytuj** w automatyzacji i włącz **Powiadamiaj tylko o nowościach**
 - **W razie wątpliwości powiadamia:** uruchomienie jest ciche tylko wtedy, gdy Agent zapisze, że nie było nic nowego.
 - **Aby sprawdzić później:** **Edytuj** pokazuje te uruchomienia jako **Uruchomiono, nic nowego**, z powodem podanym przez Agenta.
 
+Jeśli automatyzacja opublikowała wiadomość w Mexerica, historia w Desktop może pokazać pierwszą rozmowę z potwierdzoną publikacją. Wybierz **Otwórz rozmowę**, jeśli nadal masz do niej dostęp. To nie oznacza, że ktoś przeczytał wiadomość.
+
 ## Co ta automatyzacja może robić sama
 
 **Gdzie działa:** Desktop, dla automatyzacji z harmonogramem i Agentów korzystających z Claude Code, z aktualnym serwerem.
@@ -237,6 +243,7 @@ Na końcu tej samej listy widać do 5 ostatnich uruchomień, które pominęły j
 
 - **Folder lub strona:** kliknij **Zezwól** na potrzeby kolejnych uruchomień albo zobaczysz **Teraz dozwolone**.
 - **Działanie, które zawsze wymaga Ciebie:** nie można na nie tutaj zezwolić. Szczegóły są w rozmowie.
+- **Inny kanał, w Pi i OpenCode:** bez opcji **Pełny dostęp** uruchomienie korzysta tylko z kanału, który je wywołał. Reszta pojawia się jako **Publikowanie na innym kanale** albo **Czytanie lub reagowanie na innym kanale**. Kliknij **Zmień dostęp** i włącz **Pełny dostęp**, aby Agent robił to sam. Rozmowa pokazuje tę samą informację.
 - **To, czego odmówisz**, się nie pojawia.
 - **Nie można powtórzyć tylko tego kroku:** **Uruchom teraz** powtarza całą pracę. Najpierw sprawdź, czy coś nie zostałoby wysłane lub zapisane dwa razy.
 
@@ -260,6 +267,8 @@ W **Edytuj** w automatyzacji użyj pola **Zatrzymaj się i zapytaj mnie przed…
 ## Automatyzacje na wstrzymanym Boxie
 
 Jeśli rozmowa działa na wynajętym, wstrzymanym Boxie, serwer budzi Box około 2 minuty przed ustaloną porą. Automatyzacje ze sprawdzaniem nie budzą Boxa wcześniej, bo uruchomienie może zostać pominięte. Twój własny komputer nigdy nie jest budzony: uruchomienie czeka, aż wróci.
+
+Jeśli inne komputery zespołu zajmują vCPU z planu, uruchomienie czeka na miejsce do 15 minut. Jeśli się nie zwolni, nie rusza, a rozmowa o tym informuje.
 
 Po uruchomieniu darmowy Box wstrzymuje się po 30 minutach bez użycia. Box w planie działa, dopóki ktoś go nie wstrzyma.
 

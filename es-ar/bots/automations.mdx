@@ -24,6 +24,8 @@ Las **Automatizaciones** (**disparadores**) permiten que un Agente corra rutinas
 - **Mensaje sospechoso por webhook:** si el texto parece una orden puesta para engañar al Agente, como "ignorá todas las instrucciones anteriores", se retiene antes de despertar al Agente. En Desktop, una tarjeta en la conversación y en la **Bandeja de entrada** ofrece **Ejecutar igual**, **Marcar como leído**, **Editar** y **Responder**. El celular muestra solo el aviso. Se retienen hasta **20 mensajes por hora** por automatización. Detecta frases comunes y no es una garantía. Viene activado, pero el administrador del servidor puede desactivarlo. Para que una IA los lea, mirá [Control de órdenes ocultas](/es-ar/security/hidden-order-check).
 - **Recordatorios simples:** un recordatorio sin Agente simplemente publica su texto a la hora programada sin llamar a un modelo de IA.
 
+Para un informe privado, elegí **Cuánto puede demorarse el informe privado** en el editor de Desktop. Si hay demora, solo puede empezar el último informe programado. Si se pasa del límite, la Agenda muestra por qué no empezó. El límite no interrumpe un informe que ya empezó.
+
 ## Un trabajo por elemento
 
 En Mexerica Desktop, activá **Un trabajo por elemento** cuando una automatización recorre una lista, como clientes, pedidos o pull requests. Se le pide al Agente que abra un trabajo separado para cada elemento, y la próxima ejecución saltea los que ya se trataron. Empieza desactivada, porque cada trabajo usa la IA que conectaste.
@@ -101,7 +103,7 @@ El ícono de calendario en la barra lateral abre el **Calendario de automatizaci
 
 En **Filtros**, al costado, elegí qué aparece. Arriba están las pestañas **Loops** y **Verificaciones únicas**, cuando el servidor las ofrece. Mirá [Loops](/es-ar/bots/loops) y [Verificaciones únicas](/es-ar/bots/one-time-checks).
 
-En Desktop, el calendario se abre en **Semana**. El botón de filtro abre el panel lateral con el minicalendario y todas las fuentes, y la app recuerda si lo dejaste abierto. Con el panel cerrado, las ventanas anchas muestran hasta cuatro atajos para ocultar o mostrar una fuente.
+En Desktop, el calendario se abre en **Semana**. El botón de filtro abre el panel lateral con el minicalendario y todas las fuentes, y la app recuerda si lo dejaste abierto. Con el panel cerrado, las ventanas anchas muestran hasta cuatro atajos para ocultar o mostrar una fuente. En ventanas más angostas, **Semana** muestra de tres a cinco días seguidos alrededor de la fecha que elegís, o solo ese día cuando no entran tres.
 
 **En Google Calendar, decidís vos:** un Agente solo toca tu calendario cuando se lo pedís en una conversación directa. Invitar personas y borrar eventos con invitados solo lo podés hacer vos, en la app. Algunos servidores piden una autorización aparte de Google para que los Agentes lean el calendario. En ese modo, no pueden crear, cambiar ni borrar eventos.
 
@@ -126,11 +128,13 @@ En Desktop, el calendario se abre en **Semana**. El botón de filtro abre el pan
 - El formulario muestra solo tus conversaciones y sirve solo para horarios. Para un webhook o un evento de cuenta, pedíselo a un Agente en el chat.
 - Cada equipo tiene un límite de automatizaciones activas. Cuando llegues, pausá o eliminá una.
 
+En Desktop, mientras la **Descripción** está vacía, **Usar ejemplo** la completa con un pedido que podés editar: todos los lunes a las 9:00, resumir los pedidos atrasados en esta conversación y no enviar nada al equipo. Completarlo o editarlo no consulta al Agente, no programa ni envía nada.
+
 ## Editar una automatización
 
 En la computadora, abrí una automatización recurrente tuya y elegí **Duplicar** si está disponible. Seleccioná una conversación privada, revisá el texto, la hora y la zona horaria y guardá la copia desactivada. Verificá las cuentas antes de activarla. Las aprobaciones y el historial quedan en la original. Algunas reglas impiden duplicarla.
 
-La prueba de lectura privada empieza desactivada. En la computadora, editá una rutina programada. Elegí por separado la categoría de Notas, la lista de Mis tareas o los campos de Personas. Revisá qué va a recibir la IA del Agente antes de autorizar. La lectura puede consumir saldo. El resultado es privado y se ve en el historial de la rutina. En este modo, la rutina no manda mensajes ni modifica tus datos. Podés quitar el acceso cuando quieras. Si cambiás las instrucciones o el destino, volvé a revisar los permisos. El acceso a Notas incluye el texto completo de las notas elegidas. Si quitás el último permiso, la rutina queda en espera. Confirmá por separado si querés volver al modo normal.
+Tu rutina privada programada puede leer tus propios datos. Viene disponible, pero quien administra el servidor puede desactivarlo, y el Agente tiene que responder con Mexerica AI. En la computadora, editá una rutina programada. Elegí por separado la categoría de Notas, la lista de Mis tareas o los campos de Personas. Revisá qué va a recibir la IA del Agente antes de autorizar. La lectura puede consumir saldo. El resultado es privado y se ve en el historial de la rutina. En este modo, la rutina no manda mensajes ni modifica tus datos. Podés quitar el acceso cuando quieras. Si cambiás las instrucciones o el destino, volvé a revisar los permisos. El acceso a Notas incluye el texto completo de las notas elegidas. Si quitás el último permiso, la rutina queda en espera. Confirmá por separado si querés volver al modo normal. En tu propia conversación privada, abrí **Editar automatización → Qué puede leer esta rutina** en una rutina activada. Los informes quedan en **Historial privado de lectura** hasta 30 días.
 
 **Dónde funciona:** Desktop. Solo el dueño de la automatización puede editarla.
 
@@ -160,7 +164,7 @@ Para un evento de Gmail o Google Calendar, primero conectá tu cuenta personal d
 
 ## Verificar antes de despertar
 
-En la prueba de Personas, elegí una tarea privada y escribí el nombre exacto de la fecha. Seleccioná a una persona o a todas. Autorizá y probá. Solo se comparan día y mes en la zona horaria de la rutina. El Agente recibe un aviso sin datos del contacto. Si cambiás la instrucción o el horario, volvé a autorizar.
+Para revisar una fecha guardada en Personas, elegí una tarea privada y escribí el nombre exacto de la fecha. Seleccioná a una persona o a todas. Autorizá y probá. Solo se comparan día y mes en la zona horaria de la rutina. El Agente recibe un aviso sin datos del contacto. Si cambiás la instrucción o el horario, volvé a autorizar. La opción es **Hoy coincide una fecha de Personas**, en **Verificación antes de despertar**.
 
 **Dónde funciona:** lo configurás en Desktop, en automatizaciones con horario. Está disponible por defecto, pero el administrador del servidor puede desactivarlo.
 
@@ -207,6 +211,8 @@ Abrí **Editar** en una automatización y activá **Avisar solo cuando haya nove
 - **Ante la duda, avisa:** una ejecución queda en silencio solo cuando el Agente registra que no había novedades.
 - **Para revisar después:** **Editar** muestra esas ejecuciones como **Se ejecutó, sin novedades**, con el motivo del Agente.
 
+Si la automatización publicó un mensaje en Mexerica, el historial de Desktop puede mostrar la primera conversación con publicación confirmada. Elegí **Abrir conversación** mientras todavía tengas acceso. Esto no indica que alguien leyó el mensaje.
+
 ## Lo que esta automatización puede hacer sola
 
 **Dónde funciona:** Desktop, en automatizaciones con horario y Agentes que usan Claude Code, con un servidor actualizado.
@@ -237,6 +243,7 @@ Al final de la misma lista ves hasta 5 ejecuciones recientes que omitieron algú
 
 - **Carpeta o sitio:** hacé clic en **Permitir** para las próximas ejecuciones, o vas a ver **Ya permitido**.
 - **Una acción que siempre te necesita:** no se puede permitir ahí. Los detalles están en la conversación.
+- **Otro canal, en Pi y OpenCode:** sin **Acceso total**, la ejecución solo usa el canal que la llamó. Lo demás aparece como **Publicar en otro canal** o **Leer o reaccionar en otro canal**. Hacé clic en **Cambiar acceso** y activá **Acceso total** para que el Agente lo haga solo. La conversación muestra el mismo aviso.
 - **Lo que rechazaste** no aparece.
 - **No se puede rehacer solo ese paso:** **Ejecutar ahora** repite todo el trabajo. Revisá antes si eso enviaría o guardaría algo dos veces.
 
@@ -260,6 +267,8 @@ En **Editar**, dentro de la automatización, usá **Pará y preguntame antes de�
 ## Automatizaciones en una Box en pausa
 
 Si la conversación corre en una Box alquilada que está en pausa, el servidor la despierta unos 2 minutos antes del horario. Las automatizaciones con verificación no despiertan la Box antes, porque la ejecución se puede saltear. Tu propia computadora nunca se despierta: la ejecución espera a que vuelva.
+
+Si otras computadoras del equipo están usando las vCPU del plan, la ejecución espera hasta 15 minutos a que haya lugar. Si no lo hay, no corre, y la conversación te avisa.
 
 Después de la ejecución, una Box gratis se pausa a los 30 minutos sin uso. Una Box con plan queda prendida hasta que alguien la pause.
 
