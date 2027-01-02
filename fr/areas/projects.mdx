@@ -118,6 +118,50 @@ L’espace **Projets** montre les travaux du projet en liste ou en cartes, par g
 
 L’administrateur du serveur peut désactiver cet espace.
 
+## Issues Linear
+
+**Où cela fonctionne :** Desktop. Arrive avec la prochaine version, sur les serveurs qui le proposent. Elles apparaissent dans tous les Projets que vous pouvez ouvrir : les vôtres, ceux partagés avec des personnes choisies ou avec toute l’équipe.
+
+Dans un Projet partagé, les onglets **Travaux** et **Issues** se trouvent sous son nom, et **Issues** ouvre la liste et le tableau complets. Dans un Projet que vous seul voyez, le panneau à côté de la conversation a deux onglets, **Travaux** et **Issues**. **Issues** liste les issues ouvertes par état, chacune avec son Travail lié ou **Démarrer un Travail**. Cliquez sur une issue pour ouvrir sa page, ou sur **Voir la liste et le tableau** pour tout voir.
+
+### Relier le Projet
+
+- Connectez d’abord votre compte Linear dans **Connecteurs → Linear**.
+- Vous cliquez sur **Relier à Linear** et choisissez **Une équipe**, **Un projet** ou **Tout**.
+- Pour revenir en arrière, ouvrez **Linear dans ce projet** et cliquez sur **Dissocier de Linear**.
+
+### Ce que vous voyez
+
+- Vous voyez seulement ce que votre propre compte Linear autorise.
+- Le compte d’équipe lit seulement. Pour modifier, connectez votre compte.
+- Ce que vous modifiez à la main part dans Linear avec votre compte.
+
+### Ce que l’Agent met à jour seul
+
+Une fois que vous avez dit oui, Linear suit le travail de vos Travaux :
+
+- Quand un Travail démarre, l’issue passe en cours. Si personne ne l’a, elle vous est assignée.
+- La pull request est liée à l’issue. L’issue passe en revue si votre équipe Linear a un état pour cela.
+- Quand le travail est fusionné, l’issue est terminée.
+- Si une partie seulement est fusionnée, ou si le Travail finit sans pull request, l’issue reçoit un court commentaire fixe et reste ouverte.
+- Un Travail qui démarre sans issue en reçoit une nouvelle, avec le titre du Travail, quand le lien vise une seule équipe. Sinon, vous choisissez l’issue. Les Travaux ouverts par des automatisations ou délégués par un autre Travail n’en reçoivent pas. Il faut aussi le oui à la création des issues, ci-dessous.
+- Une issue ne fait qu’avancer. Ce qui se dit dans la conversation n’est pas écrit dans Linear.
+
+### Dire oui ou désactiver
+
+- Vous répondez à **Vos Travaux peuvent-ils mettre Linear à jour en votre nom ?**. Relier le Projet vaut déjà un oui. Quand le Projet crée déjà des issues, cette question précise que le oui vaut aussi pour la création. Si vous avez dit oui sans en être averti, la question **Vos Travaux peuvent-ils créer des issues en votre nom ?** vous est posée une fois. Tant que vous n’avez pas répondu, vos Travaux continuent de mettre à jour leurs issues et aucune n’est créée en votre nom. Le oui vaut pour les Travaux démarrés ensuite. Si vous activez vous-même la création, la question ne vous est pas posée.
+- Dans **Linear dans ce projet**, vous pouvez désactiver **L’Agent garde Linear à jour** ou **Créer une issue pour chaque nouveau Travail**.
+- Vous pouvez désactiver **Utiliser mon compte pour mes Travaux**. Tant que le Projet crée des issues, vous pouvez aussi désactiver **Créer des issues en mon nom**.
+- Ce que vous n’autorisez pas à un Agent dans **Connecteurs → Linear** n’est pas fait non plus pour ses Travaux.
+
+### Sous-issues et Découper avec l’Agent
+
+- Sur la page d’une issue, vous créez des sous-issues (une par ligne), liez des issues existantes, les déplacez et les détachez.
+- **Découper avec l’Agent** propose les parties. Modifiez, ajoutez ou décochez. Rien n’est créé sans votre confirmation.
+- Vous pouvez aussi activer **Démarrer un Travail sur chacune** et choisir l’Agent.
+- Seule une IA que vous avez connectée est utilisée : Claude Code sur votre ordinateur, ou votre propre clé.
+- Chacun peut découper jusqu’à 50 fois par jour, et chaque issue est découpée une demande à la fois.
+
 ## Workflows
 
 Un workflow est une suite d’étapes qu’un Agent exécute dans le projet, avec votre approbation quand il le faut.
