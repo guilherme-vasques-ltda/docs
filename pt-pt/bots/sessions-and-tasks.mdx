@@ -192,6 +192,18 @@ Num Trabalho, abra **O que o Agente mudou**, clique numa linha alterada (ou Shif
 
 Se dois dos seus Trabalhos trabalharem na mesma pasta do mesmo computador ao mesmo tempo, o Mexerica pode avisar um Agente de que outro editou um ficheiro que ele leu ou alterou. O aviso vai para o Agente e não impede a edição. Para os manter totalmente separados, use [cópias isoladas](/pt-pt/areas/isolated-copies).
 
+## Limites de perguntas entre Agentes
+
+Os seus Agentes podem fazer perguntas uns aos outros. Os limites evitam que isto ande em círculos.
+
+- Uma pergunta pode ser passada adiante até três vezes em cadeia. Um Agente continua a poder responder a quem lhe perguntou.
+- Por predefinição, cada Agente pode fazer até 200 perguntas por dia a outros Agentes. A contagem recomeça à meia-noite UTC. As respostas e os relatórios de trabalhos auxiliares não contam.
+- Uma nova mensagem sua na aplicação com sessão iniciada, no Slack, no Telegram ou no WhatsApp inicia uma nova cadeia, mesmo que fique em fila. O mesmo acontece com uma nova entrega do GitHub ou execução de automação.
+- Uma nova tentativa, um turno retomado, um lembrete, uma resposta de decisão ou uma mensagem enviada por um Agente ou pela CLI mantém a contagem.
+- O administrador do servidor pode alterar o número diário ou desativar os limites.
+
+Quando uma pergunta é recusada, o Desktop, a web, o iPhone e o Android mostram o motivo na conversa que a enviou. O motivo pode ser: passada adiante demasiadas vezes, limite diário atingido, destino não encontrado ou eliminado, destino sem condições de executar, ou o Agente perguntou a si próprio. Num trabalho partilhado, só vê o nome do Agente que recebeu se o puder abrir. Na CLI e na extensão do Chrome, o Agente recebe o motivo.
+
 ## Sugestões durante a espera
 
 Apenas no computador: quando a resposta demora mais de 10 segundos, uma linha curta por baixo da linha de espera mostra algo que a aplicação faz, como um atalho de teclado ou como citar parte de uma mensagem. Aparece uma sugestão por resposta. Desaparece quando a resposta termina, quando há um erro ou quando o Agente precisa de si.

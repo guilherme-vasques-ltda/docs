@@ -71,6 +71,59 @@ Pour les autres options, allez dans **Paramètres** → **Apparence** → **Copi
 - **Affiche le bouton pour demander à l’Agent de corriger les conflits dans les copies isolées.**
 - **Permet à une nouvelle copie isolée d’inclure plusieurs dépôts quand le dossier du projet en contient plusieurs.**
 
+## Invités externes
+
+Permettez à une personne extérieure à l’équipe de lire ce qui a changé dans une copie isolée. Elle ouvre une page web et n’a pas besoin de compte.
+
+L’option se trouve dans l’application Desktop sur Mac, Windows et Linux. Seuls les éditeurs et administrateurs de l’équipe propriétaires de la conversation peuvent publier et inviter. Si la fonction est désactivée sur le serveur, l’option n’apparaît pas.
+
+### Publiez les modifications
+
+1. Ouvrez **Invités externes** dans **Gérer la copie isolée** ou dans le menu de la conversation.
+2. Cliquez sur **Prévisualiser les modifications** et vérifiez les fichiers.
+3. Cliquez sur **Publier cette version**. Seul ce que vous avez prévisualisé est envoyé. Si la copie a changé entre-temps, vérifiez à nouveau l’aperçu.
+
+Rien n’est envoyé tout seul. Publiez à nouveau pour mettre à jour ce que voient les invités.
+
+### Invitez quelqu’un
+
+1. Cliquez sur **Inviter une personne** et donnez un nom, de 80 caractères au plus. C’est vous qui le choisissez : il ne prouve pas qui ouvre le lien.
+2. Choisissez le niveau et les limites.
+3. Copiez le lien tout de suite. Il n’est affiché qu’à sa création et ne fonctionne qu’une fois. L’aperçu d’un lien dans une messagerie ne le consomme pas.
+
+- **Voir :** lit les modifications.
+- **Commenter :** envoie aussi des messages.
+- **Collaborer :** peut aussi marquer un message comme demande pour l’Agent.
+
+Vous pouvez retirer chaque droit. La liste des fichiers fait partie de toute invitation.
+
+- **Messages :** de 1 à 200 par jour (20 par défaut, comptés sur la journée UTC) et de 1 à 2 000 au total (200 par défaut), de 2 000 caractères au plus chacun.
+- **Validité :** 7, 30 (par défaut) ou 90 jours.
+- Jusqu’à 10 invitations actives par conversation.
+- **Nouveau lien** crée un autre lien et déconnecte le navigateur qui a utilisé l’ancien.
+
+### Lisez les messages et mettez fin à l’accès
+
+- Les messages et les demandes apparaissent dans la même fenêtre. Une demande n’atteint jamais l’Agent toute seule. **Préparer le message** la place dans le champ de message pour que vous la lisiez, la modifiiez et l’envoyiez.
+- **Mettre fin à l’accès** s’applique au prochain clic de l’invité. Une page ouverte se ferme en 30 secondes environ.
+- L’accès prend aussi fin à son expiration, quand vous archivez la conversation, quand vous quittez l’équipe ou quand la fonction est désactivée. Si vous perdez votre rôle, vous pouvez toujours mettre fin à un accès.
+- Terminer ou abandonner la copie isolée ne met pas fin à l’accès. La version publiée reste jusqu’à la fin de l’accès. Ce qu’un invité a déjà lu ne peut pas être repris.
+- **Activité des invités** montre quand chacun est entré, ce qu’il a ouvert, ce qu’il a envoyé et ce que vous avez modifié. Elle est conservée 180 jours.
+
+### Ce qui ne quitte jamais votre ordinateur
+
+- Les fichiers que Git ignore, même ceux que le dépôt suit, y compris selon votre fichier d’exclusion personnel.
+- Les fichiers au nom sensible, comme `.env`, les clés et les fichiers d’identifiants.
+- Tout ce qui est hors du dossier de projet de la conversation, y compris les fichiers déplacés vers ce dossier ou hors de celui-ci.
+
+Le serveur retient aussi le contenu d’un fichier où il détecte un secret. Si Git échoue, rien n’est publié. Une copie avec plusieurs dépôts et une copie créée pour écrire un plan ne peuvent pas être partagées.
+
+Les invités n’ouvrent jamais le terminal, n’exécutent aucune commande, ne voient pas le Coffre, ne parlent pas à l’Agent et n’accèdent jamais à votre ordinateur.
+
+<Warning>
+  Un mot de passe écrit dans un fichier ordinaire peut passer inaperçu. Vérifiez avant de publier.
+</Warning>
+
 ## Limites
 
 - Vous ne pouvez créer des copies isolées que dans l’application de bureau. Les applications mobiles et la CLI ne permettent pas d’en créer.

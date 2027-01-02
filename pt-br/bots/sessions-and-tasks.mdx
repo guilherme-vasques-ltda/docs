@@ -192,6 +192,18 @@ Em um Trabalho, abra **O que o Agente mudou**, clique em uma linha alterada (ou 
 
 Se dois Trabalhos seus mexem na mesma pasta do mesmo computador ao mesmo tempo, o Mexerica pode avisar um Agente de que outro editou um arquivo que ele leu ou mudou. O aviso vai para o Agente e não impede a edição. Para separar de vez, use [cópias isoladas](/pt-br/areas/isolated-copies).
 
+## Limites de perguntas entre Agentes
+
+Seus Agentes podem fazer perguntas uns aos outros. Os limites evitam que isso fique dando voltas.
+
+- Uma pergunta pode ser passada adiante até três vezes em cadeia. Um Agente ainda pode responder a quem perguntou.
+- Por padrão, cada Agente pode fazer até 200 perguntas por dia a outros Agentes. A conta zera à meia-noite UTC. Respostas e relatórios de trabalhos auxiliares não contam.
+- Uma mensagem nova sua no app conectado, no Slack, no Telegram ou no WhatsApp começa uma cadeia nova, mesmo que espere na fila. O mesmo vale para uma nova entrega do GitHub ou execução de automação.
+- Uma nova tentativa, um turno retomado, um lembrete, uma resposta de decisão ou uma mensagem enviada por um Agente ou pela CLI mantém a contagem.
+- O administrador do servidor pode mudar o número diário ou desligar os limites.
+
+Quando uma pergunta é recusada, Desktop, web, iPhone e Android mostram o motivo na conversa que a enviou. O motivo pode ser: passada adiante vezes demais, limite diário atingido, destino não encontrado ou apagado, destino sem condições de rodar, ou o Agente perguntou a si mesmo. Num trabalho compartilhado, você só vê o nome do Agente que recebeu se puder abri-lo. Na CLI e na extensão do Chrome, o Agente recebe o motivo.
+
 ## Dicas durante a espera
 
 Só no computador: quando a resposta demora mais de 10 segundos, uma linha curta abaixo da linha de espera mostra uma coisa que o app faz, como um atalho de teclado ou como citar um trecho de uma mensagem. Aparece uma dica por resposta. Ela some quando a resposta termina, quando dá erro ou quando o Agente precisa de você.

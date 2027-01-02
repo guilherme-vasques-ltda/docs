@@ -71,6 +71,59 @@ Die anderen Optionen findest du unter **Einstellungen** → **Aussehen** → **I
 - **Zeigt die Schaltfläche, um den Agenten zu bitten, Konflikte in isolierten Kopien zu beheben.**
 - **Erlaubt einer neuen isolierten Kopie, mehrere Repositorys einzuschließen, wenn der Projektordner mehr als eines hat.**
 
+## Externe Gäste
+
+Lass eine Person außerhalb deines Teams lesen, was sich in einer isolierten Kopie geändert hat. Sie öffnet eine Webseite und braucht kein Konto.
+
+Du findest das in der Desktop-App für Mac, Windows und Linux. Nur Bearbeiter und Administratoren des Teams, denen das Gespräch gehört, können veröffentlichen und einladen. Hat der Server die Funktion abgeschaltet, erscheint die Option nicht.
+
+### Änderungen veröffentlichen
+
+1. Öffne **Externe Gäste** unter **Isolierte Kopie verwalten** oder im Menü des Gesprächs.
+2. Klicke auf **Änderungen ansehen** und prüfe die Dateien.
+3. Klicke auf **Diese Version veröffentlichen**. Gesendet wird nur, was du in der Vorschau gesehen hast. Hat sich die Kopie inzwischen geändert, prüfe die Vorschau erneut.
+
+Nichts wird von selbst gesendet. Veröffentliche erneut, um zu aktualisieren, was Gäste sehen.
+
+### Jemanden einladen
+
+1. Klicke auf **Gast einladen** und gib einen Namen mit höchstens 80 Zeichen ein. Du wählst ihn: Er belegt nicht, wer den Link öffnet.
+2. Wähle die Stufe und die Limits.
+3. Kopiere den Link sofort. Er wird nur beim Erstellen angezeigt und funktioniert einmal. Eine Linkvorschau in einer Chat-App verbraucht ihn nicht.
+
+- **Ansehen:** liest die Änderungen.
+- **Kommentieren:** sendet auch Nachrichten.
+- **Mitarbeiten:** kann eine Nachricht auch als Anfrage an den Agenten markieren.
+
+Du kannst jedes Recht abschalten. Die Dateiliste gehört zu jeder Einladung.
+
+- **Nachrichten:** 1 bis 200 pro Tag (Standard 20, gezählt nach UTC-Tag) und 1 bis 2.000 insgesamt (Standard 200), je höchstens 2.000 Zeichen.
+- **Gültigkeit:** 7, 30 (Standard) oder 90 Tage.
+- Bis zu 10 aktive Einladungen pro Gespräch.
+- **Neuer Link** erstellt einen weiteren Link und meldet den Browser ab, der den alten benutzt hat.
+
+### Nachrichten lesen und Zugriff beenden
+
+- Nachrichten und Anfragen erscheinen im selben Fenster. Eine Anfrage erreicht den Agenten nie von selbst. **Nachricht vorbereiten** setzt sie in das Nachrichtenfeld, damit du sie liest, änderst und sendest.
+- **Zugriff beenden** gilt ab dem nächsten Klick des Gastes. Eine offene Seite schließt sich nach etwa 30 Sekunden.
+- Der Zugriff endet auch, wenn er abläuft, wenn du das Gespräch archivierst, das Team verlässt oder die Funktion abgeschaltet wird. Verlierst du deine Rolle, kannst du einen Zugriff trotzdem beenden.
+- Die isolierte Kopie abzuschließen oder zu verwerfen beendet den Zugriff nicht. Die veröffentlichte Version bleibt, bis der Zugriff endet. Was ein Gast schon gelesen hat, lässt sich nicht zurückholen.
+- **Aktivität der Gäste** zeigt, wann jeder Gast beigetreten ist, was er geöffnet und gesendet hat und was du geändert hast. Sie wird 180 Tage aufbewahrt.
+
+### Was deinen Computer nie verlässt
+
+- Dateien, die Git ignoriert, auch vom Repository verfolgte, einschließlich deiner persönlichen Ignore-Datei.
+- Dateien mit vertraulichen Namen wie `.env`, Schlüssel und Zugangsdaten.
+- Alles außerhalb des Projektordners des Gesprächs, auch Dateien, die hinein- oder hinausverschoben wurden.
+
+Der Server hält außerdem den Inhalt einer Datei zurück, in der er ein Geheimnis erkennt. Schlägt Git fehl, wird nichts veröffentlicht. Eine Kopie mit mehreren Repositorys und eine Kopie zum Schreiben eines Plans lassen sich nicht teilen.
+
+Gäste öffnen nie das Terminal, führen keine Befehle aus, sehen den Tresor nicht, sprechen nicht mit dem Agenten und erreichen nie deinen Computer.
+
+<Warning>
+  Ein Passwort in einer gewöhnlichen Datei kann unbemerkt bleiben. Prüfe vor dem Veröffentlichen.
+</Warning>
+
 ## Einschränkungen
 
 - Du kannst isolierte Kopien nur in der Desktop-App erstellen. Die mobilen Apps und die CLI erstellen keine isolierten Kopien.

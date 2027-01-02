@@ -71,6 +71,59 @@ Para as outras opções, acesse **Configurações** → **Aparência** → **Có
 - **Mostra o botão para pedir ao Agente que corrija conflitos nas cópias isoladas.**
 - **Permite que uma nova cópia isolada inclua vários repositórios quando a pasta do projeto tem mais de um.**
 
+## Convidados externos
+
+Deixe alguém de fora da equipe ler o que mudou numa cópia isolada. A pessoa abre uma página na web e não precisa de conta.
+
+A opção fica no app Desktop para Mac, Windows e Linux. Só editores e administradores da equipe que são donos da conversa podem publicar e convidar. Se o servidor estiver com o recurso desligado, a opção não aparece.
+
+### Publique as mudanças
+
+1. Abra **Convidados externos** em **Gerenciar cópia isolada** ou no menu da conversa.
+2. Clique em **Ver prévia das mudanças** e confira os arquivos.
+3. Clique em **Publicar esta versão**. Só o que apareceu na prévia é enviado. Se a cópia mudou nesse meio-tempo, confira a prévia de novo.
+
+Nada é enviado sozinho. Publique de novo para atualizar o que os convidados veem.
+
+### Convide alguém
+
+1. Clique em **Convidar uma pessoa** e dê um nome, de até 80 caracteres. Quem escolhe o nome é você: ele não prova quem abre o link.
+2. Escolha o nível e os limites.
+3. Copie o link na hora. Ele só aparece quando é criado e funciona uma vez. A prévia de link num app de conversa não o gasta.
+
+- **Ver:** lê as mudanças.
+- **Opinar:** também envia mensagens.
+- **Colaborar:** também pode marcar uma mensagem como pedido para o Agente.
+
+Você pode desligar cada permissão. A lista de arquivos vem em todo convite.
+
+- **Mensagens:** de 1 a 200 por dia (20 por padrão, contadas pelo dia em UTC) e de 1 a 2.000 no total (200 por padrão), com até 2.000 caracteres cada.
+- **Validade:** 7, 30 (padrão) ou 90 dias.
+- Até 10 convites ativos por conversa.
+- **Novo link** cria outro link e desconecta o navegador que usou o antigo.
+
+### Leia as mensagens e encerre o acesso
+
+- Mensagens e pedidos aparecem na mesma janela. Um pedido nunca chega ao Agente sozinho. **Preparar mensagem** põe o texto no campo de mensagem para você ler, mudar e enviar.
+- **Encerrar acesso** vale no próximo clique do convidado. Uma página aberta sai em cerca de 30 segundos.
+- O acesso também acaba quando vence, quando você arquiva a conversa, quando sai da equipe ou quando o recurso é desligado. Se você perder o papel, ainda pode encerrar um acesso.
+- Concluir ou descartar a cópia isolada não encerra o acesso. A versão publicada fica até o acesso acabar. O que o convidado já leu não tem volta.
+- **Atividade dos convidados** mostra quando cada um entrou, o que abriu, o que enviou e o que você mudou. Fica guardada por 180 dias.
+
+### O que nunca sai do computador
+
+- Arquivos que o Git ignora, mesmo os que o repositório acompanha, incluindo o seu arquivo pessoal de ignorados.
+- Arquivos com nome de segredo, como `.env`, chaves e arquivos de credenciais.
+- Tudo o que está fora da pasta do projeto da conversa, incluindo arquivos movidos para dentro ou para fora dela.
+
+O servidor também segura o conteúdo de um arquivo onde detecta um segredo. Se o Git falhar, nada é publicado. Uma cópia com vários repositórios e uma cópia feita para escrever um plano não podem ser compartilhadas.
+
+Convidados nunca abrem o terminal, rodam comandos, veem o Cofre nem falam com o Agente, e nunca chegam ao seu computador.
+
+<Warning>
+  Uma senha escrita num arquivo comum pode passar sem ser notada. Confira antes de publicar.
+</Warning>
+
 ## Limites
 
 - Você só pode criar cópias isoladas no app Desktop. Os apps de celular e a CLI não criam essas cópias.
