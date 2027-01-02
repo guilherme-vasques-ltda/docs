@@ -1,32 +1,32 @@
 ---
 title: "Automatyzacje i wyzwalacze"
 sidebarTitle: "Automatyzacje i wyzwalacze"
-description: "Planuj powtarzalne rutyny, uruchamiaj Boty przez webhooki lub zdarzenia połączonych kont i sprawdzaj wszystko w Kalendarzu automatyzacji."
+description: "Planuj powtarzalne rutyny, uruchamiaj Agentów przez webhooki lub zdarzenia połączonych kont i sprawdzaj wszystko w Kalendarzu automatyzacji."
 ---
 
-**Automatyzacje** (**wyzwalacze**) pozwalają Botowi wykonywać zaplanowane rutyny lub reagować na zdarzenia zewnętrzne bez wpisywania promptu za każdym razem. Wszystkie śledzisz w **Kalendarzu automatyzacji**, a każdą edytujesz w jej rozmowie.
+**Automatyzacje** (**wyzwalacze**) pozwalają Agentowi wykonywać zaplanowane rutyny lub reagować na zdarzenia zewnętrzne bez wpisywania promptu za każdym razem. Wszystkie śledzisz w **Kalendarzu automatyzacji**, a każdą edytujesz w jej rozmowie.
 
 ## Typy wyzwalaczy
 
-- **Harmonogram:** uruchamia Bota w wybrane dni i godziny w Twojej strefie czasowej (np. przeglądanie otwartych spraw każdego ranka lub podsumowanie zaległych zadań).
-- **[Webhook](/pl/integrations/webhooks):** budzi Bota, gdy zewnętrzna usługa wywoła unikalny adres wyzwalacza z sekretem wygenerowanym przy konfiguracji (obsługuje też podpisane powiadomienia AWS SNS).
+- **Harmonogram:** uruchamia Agenta w wybrane dni i godziny w Twojej strefie czasowej (np. przeglądanie otwartych spraw każdego ranka lub podsumowanie zaległych zadań).
+- **[Webhook](/pl/integrations/webhooks):** budzi Agenta, gdy zewnętrzna usługa wywoła unikalny adres wyzwalacza z sekretem wygenerowanym przy konfiguracji (obsługuje też podpisane powiadomienia AWS SNS).
 - **Zdarzenia połączonych kont:** obsługuje **5 zdarzeń** z połączonych kont:
   - **Gmail:** otrzymano nową wiadomość e-mail.
   - **Kalendarz Google:** utworzono, zaktualizowano, odwołano lub wkrótce zaczyna się wydarzenie.
 
 ## Filtrowanie, tempo i bezpieczeństwo
 
-- **Wyzwalacze tworzone przez Bota startują WYŁĄCZONE (szkic):** Bot może przygotować wyzwalacz, ale **nigdy nie może go sam włączyć** — człowiek zawsze musi go sprawdzić i włączyć.
-- **Automatyczna pauza przy powtarzających się błędach:** po **5 kolejnych błędach** serwer automatycznie wstrzymuje wyzwalacz, aby zatrzymać pętle błędów.
+- **Wyzwalacze tworzone przez Agenta startują WYŁĄCZONE (szkic):** Agent może przygotować wyzwalacz, ale **nigdy nie może go sam włączyć** — człowiek zawsze musi go sprawdzić i włączyć.
+- **Automatyczna pauza przy powtarzających się błędach:** po **5 kolejnych błędach** serwer automatycznie wstrzymuje wyzwalacz, aby zatrzymać pętle błędów. Jeśli samodzielnie zatrzymasz uruchomienie, nie liczy się ono jako błąd.
 - **Serwer wyłączony o zaplanowanej porze:** automatyzacja uruchamia się raz, gdy tylko serwer wróci, a potem działa dalej według harmonogramu. Na przykład raport z 8:00 może przyjść o 15:00. Jeśli przepadło kilka terminów albo kolejny nadejdzie, zanim spóźnione uruchomienie się zacznie, wykona się tylko najnowsze. Jeśli spóźnione uruchomienie już trwa, następne wykona się po nim.
 - **Kontrola tempa:** gdy jednocześnie napływa wiele zdarzeń, Mexerica łączy serie do **20 dostarczeń** w ustawionym minimalnym odstępie i chwilowo wstrzymuje nadmiarowy ruch.
-- **Filtry, wygasanie i deduplikacja:** w konfiguracji wyzwalacza możesz filtrować zdarzenia według nadawcy lub treści, pomijać duplikaty, ustawiać datę wygaśnięcia i wybierać, jakich poświadczeń Bot może używać podczas działania.
-- **Podejrzana wiadomość z webhooka:** jeśli tekst wygląda na polecenie podłożone, by oszukać Bota, na przykład „zignoruj wszystkie poprzednie instrukcje”, jest wstrzymywany, zanim Bot się obudzi. Na komputerze karta w rozmowie i w **Skrzynka odbiorcza** oferuje uruchomienie mimo to, oznaczenie jako przeczytane, **Edytuj** i **Odpowiedz**. Telefony pokazują tylko powiadomienie. Dla każdej automatyzacji wstrzymywanych jest do **20 wiadomości na godzinę**. Wychwytuje typowe sformułowania i nie daje gwarancji. Domyślnie włączone, ale administrator serwera może to wyłączyć. Aby czytała je AI, zobacz [Wykrywanie ukrytych poleceń](/pl/security/hidden-order-check).
-- **Zwykłe przypomnienia:** przypomnienie bez Bota po prostu publikuje swój tekst o zaplanowanej porze bez wywoływania modelu AI.
+- **Filtry, wygasanie i deduplikacja:** w konfiguracji wyzwalacza możesz filtrować zdarzenia według nadawcy lub treści, pomijać duplikaty, ustawiać datę wygaśnięcia i wybierać, jakich poświadczeń Agent może używać podczas działania.
+- **Podejrzana wiadomość z webhooka:** jeśli tekst wygląda na polecenie podłożone, by oszukać Agenta, na przykład „zignoruj wszystkie poprzednie instrukcje”, jest wstrzymywany, zanim Agent się obudzi. Na komputerze karta w rozmowie i w **Skrzynka odbiorcza** oferuje uruchomienie mimo to, oznaczenie jako przeczytane, **Edytuj** i **Odpowiedz**. Telefony pokazują tylko powiadomienie. Dla każdej automatyzacji wstrzymywanych jest do **20 wiadomości na godzinę**. Wychwytuje typowe sformułowania i nie daje gwarancji. Domyślnie włączone, ale administrator serwera może to wyłączyć. Aby czytała je AI, zobacz [Wykrywanie ukrytych poleceń](/pl/security/hidden-order-check).
+- **Zwykłe przypomnienia:** przypomnienie bez Agenta po prostu publikuje swój tekst o zaplanowanej porze bez wywoływania modelu AI.
 
 ## Jedno zlecenie na element
 
-W Mexerica Desktop włącz **Jedno zlecenie na element**, gdy automatyzacja przechodzi przez listę, na przykład klientów, zamówień lub pull requestów. Bot dostaje prośbę, aby otworzyć osobne zlecenie dla każdego elementu, a następne uruchomienie pomija już obsłużone. Opcja jest na początku wyłączona, bo każde zlecenie korzysta z połączonej przez Ciebie AI.
+W Mexerica Desktop włącz **Jedno zlecenie na element**, gdy automatyzacja przechodzi przez listę, na przykład klientów, zamówień lub pull requestów. Agent dostaje prośbę, aby otworzyć osobne zlecenie dla każdego elementu, a następne uruchomienie pomija już obsłużone. Opcja jest na początku wyłączona, bo każde zlecenie korzysta z połączonej przez Ciebie AI.
 
 - **Zmienione elementy:** zmieniony element jest obsługiwany ponownie, o ile źródło podaje jego wersję, na przykład czas ostatniej aktualizacji.
 - **Limit:** do **20 zleceń na uruchomienie**. Reszta czeka na następne.
@@ -35,14 +35,14 @@ W Mexerica Desktop włącz **Jedno zlecenie na element**, gdy automatyzacja prze
 - **Co jest przechowywane:** identyfikator elementu, wersja, zlecenie i daty, nigdy treść. Listę widzisz tylko Ty.
 
 <Note>
-  Identyfikator każdego elementu wybiera Bot, więc identyfikator zmieniający się między uruchomieniami może powtórzyć element. Opcja nie działa w automatyzacjach, które tylko publikują na kanale.
+  Identyfikator każdego elementu wybiera Agent, więc identyfikator zmieniający się między uruchomieniami może powtórzyć element. Opcja nie działa w automatyzacjach, które tylko publikują na kanale.
 </Note>
 
 ### Jedna wycena na zamówienie
 
-Na komputerze otwórz edycję automatyzacji i włącz **Wymagaj jednej wyceny na zamówienie** w sekcji **Jedno zlecenie na element**. Opcja jest domyślnie wyłączona. Właściciel może ją włączyć, jeśli celem automatyzacji jest Bot projektu lub jedno z jego zleceń, a projekt pozwala zapisywać wewnętrzne dokumenty.
+Na komputerze otwórz edycję automatyzacji i włącz **Wymagaj jednej wyceny na zamówienie** w sekcji **Jedno zlecenie na element**. Opcja jest domyślnie wyłączona. Właściciel może ją włączyć, jeśli celem automatyzacji jest Agent projektu lub jedno z jego zleceń, a projekt pozwala zapisywać wewnętrzne dokumenty.
 
-Lista osobno pokazuje stan zlecenia i stan wyceny. **Dostarczona** oznacza, że w tej próbie zapisano wewnętrzną wycenę dla danego zamówienia. Wybierz **Otwórz wycenę**, aby przeczytać powiązaną wersję. Jeśli widzisz **Brak wyceny** lub **Niepotwierdzona**, wybierz **Sprawdź pracę**, o ile ta opcja jest dostępna. Sam raport Bot nie potwierdza dostarczenia.
+Lista osobno pokazuje stan zlecenia i stan wyceny. **Dostarczona** oznacza, że w tej próbie zapisano wewnętrzną wycenę dla danego zamówienia. Wybierz **Otwórz wycenę**, aby przeczytać powiązaną wersję. Jeśli widzisz **Brak wyceny** lub **Niepotwierdzona**, wybierz **Sprawdź pracę**, o ile ta opcja jest dostępna. Sam raport Agenta nie potwierdza dostarczenia.
 
 W każdej próbie może powstać jedna wycena. Ty decydujesz, czy zatwierdzić, wyeksportować lub wysłać dokument. Wybierz **Obsłuż ponownie**, aby powtórzyć zlecenie.
 
@@ -50,7 +50,7 @@ W każdej próbie może powstać jedna wycena. Ty decydujesz, czy zatwierdzić, 
 
 W widoku **Miesiąc** na komputerze co najmniej cztery nadchodzące uruchomienia tej samej automatyzacji w jednym dniu zajmują jeden wiersz. Kliknij go, aby zobaczyć wszystkie godziny. Błędy i inne wydarzenia widać osobno.
 
-W Desktop zapytaj dwa razy swojego Bot w prywatnej rozmowie o nadchodzące automatyzacje. Wypróbuj raz i potwierdź odczyt harmonogramu. Podgląd korzysta z kalendarza Power i pokazuje termin następnego uruchomienia każdej automatyzacji w ciągu siedmiu dni. Aby powtarzać podsumowanie, wybierz godzinę, sprawdź strefę czasową i zapisz.
+W Desktop zapytaj dwa razy swojego Agenta w prywatnej rozmowie o nadchodzące automatyzacje. Wypróbuj raz i potwierdź odczyt harmonogramu. Podgląd korzysta z kalendarza Power i pokazuje termin następnego uruchomienia każdej automatyzacji w ciągu siedmiu dni. Aby powtarzać podsumowanie, wybierz godzinę, sprawdź strefę czasową i zapisz.
 
 W aplikacji komputerowej wybierz **Automatyka** u dołu paska bocznego zespołu. Kalendarz otworzy się w głównej części okna, a pasek boczny pozostanie bez zmian. Pasek boczny zespołu jest dostępny także po zwinięciu. Opcja **Automatyka** pozostaje zaznaczona.
 
@@ -65,21 +65,21 @@ Ikona kalendarza na pasku bocznym otwiera **Kalendarz automatyzacji** w widokach
 
 W filtrach z boku wybierasz, co się pokazuje. Na górze są karty **Loopy** i **Jednorazowe sprawdzenia**, gdy serwer je oferuje. Zobacz [Loopy](/pl/bots/loops) i [Jednorazowe sprawdzenia](/pl/bots/one-time-checks).
 
-Na Desktopie kalendarz otwiera się w widoku **Tydzień**. Przycisk filtra otwiera panel boczny z małym kalendarzem i wszystkimi źródłami, a aplikacja pamięta, czy był otwarty. Gdy panel jest zamknięty, szerokie okna pokazują do czterech skrótów do ukrywania i pokazywania źródła.
+Na Desktopie kalendarz otwiera się w widoku **Tydzień**. Przycisk filtra otwiera panel boczny z małym kalendarzem i wszystkimi źródłami, a aplikacja pamięta, czy był otwarty. Gdy panel jest zamknięty, szerokie okna pokazują do czterech skrótów do ukrywania i pokazywania źródła. W węższych oknach widok **Tydzień** pokazuje od trzech do pięciu kolejnych dni wokół wybranej daty albo tylko ten dzień, gdy trzy się nie mieszczą.
 
-**W Kalendarzu Google decydujesz Ty:** Bot rusza Twój kalendarz tylko, gdy poprosisz w rozmowie bezpośredniej. Zapraszać osoby i usuwać wydarzenia z gośćmi możesz tylko Ty, w aplikacji. Niektóre serwery wymagają osobnej autoryzacji Google, by Boty mogły czytać kalendarz. W tym trybie nie mogą tworzyć, zmieniać ani usuwać wydarzeń.
+**W Kalendarzu Google decydujesz Ty:** Agent rusza Twój kalendarz tylko, gdy poprosisz w rozmowie bezpośredniej. Zapraszać osoby i usuwać wydarzenia z gośćmi możesz tylko Ty, w aplikacji. Niektóre serwery wymagają osobnej autoryzacji Google, by Agenci mogli czytać kalendarz. W tym trybie nie mogą tworzyć, zmieniać ani usuwać wydarzeń.
 
 **Na Androidzie:** otwórz **Obszary → Agenda automatyzacji**, w widokach **Miesiąc** i **Dzień**. Stuknij automatyzację, aby zobaczyć, kiedy się powtarza, włączyć ją lub wstrzymać i otworzyć jej rozmowę. Telefony pokazują tylko automatyzacje.
 
 <Note>
-  Dla rutyn, które muszą działać nawet przy zamkniętym laptopie, uruchamiaj Bota na stale włączonym komputerze albo w Boxie. Zobacz [Komputery](/pl/bots/computers). Jednorazowe sprawdzenia planowane przez samego Bota opisuje [Loopy](/pl/bots/loops).
+  Dla rutyn, które muszą działać nawet przy zamkniętym laptopie, uruchamiaj Agenta na stale włączonym komputerze albo w Boxie. Zobacz [Komputery](/pl/bots/computers). Jednorazowe sprawdzenia planowane przez samego Agenta opisuje [Loopy](/pl/bots/loops).
 </Note>
 
 ## Następne 7 dni
 
 **Gdzie działa:** komputer.
 
-W **Kalendarzu automatyzacji** przełącz z **Tydzień** na **Następne 7 dni**, aby zobaczyć, co Boty i Berga uruchomią od teraz do końca szóstego dnia po dzisiejszym. Boty wybierasz z boku.
+W **Kalendarzu automatyzacji** przełącz z **Tydzień** na **Następne 7 dni**, aby zobaczyć, co Agenci i Berga uruchomią od teraz do końca szóstego dnia po dzisiejszym. Agentów wybierasz z boku.
 
 - Rutyna uruchamiana kilka razy dziennie zajmuje jeden wiersz, z liczbą pozostałych uruchomień i następną godziną.
 - Wstrzymane rutyny i przeszłe uruchomienia się nie pojawiają.
@@ -91,9 +91,9 @@ Otwórz **Obszary → Automatyzacje**, aby zobaczyć wszystkie, pogrupowane **We
 
 1. Dotknij **+**.
 2. Wybierz **O wybranej godzinie**, **Gdy przybywam** lub **Gdy wychodzę**.
-3. Wybierz swojego Bota i napisz, co ma robić.
+3. Wybierz swojego Agenta i napisz, co ma robić.
 
-Harmonogram, którego formularz nie potrafi pokazać, np. jeden dzień miesiąca, zostaje bez zmian. Zmień go na komputerze lub poproś Bota.
+Harmonogram, którego formularz nie potrafi pokazać, np. jeden dzień miesiąca, zostaje bez zmian. Zmień go na komputerze lub poproś Agenta.
 
 ## Automatyzacje według miejsca
 
@@ -108,23 +108,25 @@ Automatyzacja może ruszyć, gdy przyjdziesz w jakieś miejsce lub z niego wyjdz
 - **Bez powtórek:** ponowne przekroczenie tej samej granicy w ciągu 10 minut liczy się jako ta sama wizyta.
 - **Wstrzymana na iPhonie i włączona z innego urządzenia?** Otwórz raz aplikację na iPhonie, aby znów mogła ruszać według miejsca.
 - **Limity:** do **20 miejsc**, około 200 metrów wokół każdego.
-- **Uprawnienia Bota:** przyjście ani wyjście niczego nie zatwierdza. Automatyzacja używa tylko tego, na co już pozwolono.
-- Bot nie może utworzyć automatyzacji według miejsca ani zobaczyć Twoich miejsc. Eksport zespołu pomija te automatyzacje.
+- **Uprawnienia Agenta:** przyjście ani wyjście niczego nie zatwierdza. Automatyzacja używa tylko tego, na co już pozwolono.
+- Agent nie może utworzyć automatyzacji według miejsca ani zobaczyć Twoich miejsc. Eksport zespołu pomija te automatyzacje.
 
 ## Utwórz automatyzację w kalendarzu
 
-**Gdzie działa:** Desktop (Mac, Windows i Linux). Na iPhonie i Androidzie poproś Bota na czacie o utworzenie automatyzacji.
+**Gdzie działa:** Desktop (Mac, Windows i Linux). Na iPhonie i Androidzie poproś Agenta na czacie o utworzenie automatyzacji.
 
 1. Otwórz **Kalendarz automatyzacji** w widoku **Tydzień** lub **Dzień** i kliknij pustą godzinę.
 2. Wybierz **Co tydzień** (w ten dzień), **Dni powszednie** lub **Każdego dnia**.
-3. Wpisz nazwę, co ma zrobić Bot, i wybierz rozmowę. Najbliższe uruchomienia widać przed zapisaniem.
+3. Wpisz nazwę, co ma zrobić Agent, i wybierz rozmowę. Najbliższe uruchomienia widać przed zapisaniem.
 4. Kliknij **Utwórz automatyzację**. Wcześniej nic nie powstaje.
 
 - **Nowa automatyzacja** u góry otwiera ten sam formularz, ustawiony na każdy dzień o 9:00.
 - Z połączonym kontem Google menu tej godziny oferuje też **Nowe wydarzenie**.
 - W widoku **Miesiąc** kliknięcie dnia otwiera ten dzień.
-- Formularz pokazuje tylko Twoje rozmowy i służy tylko do harmonogramów. W sprawie webhooka lub zdarzenia z konta poproś Bota na czacie.
+- Formularz pokazuje tylko Twoje rozmowy i służy tylko do harmonogramów. W sprawie webhooka lub zdarzenia z konta poproś Agenta na czacie.
 - Każdy zespół ma limit aktywnych automatyzacji. Po jego osiągnięciu wstrzymaj lub usuń jedną z nich.
+
+W aplikacji na komputer, dopóki **Opis** jest pusty, **Użyj przykładu** wypełnia go prośbą, którą można edytować: w każdy poniedziałek o 9:00 podsumować zaległe zamówienia w tej rozmowie i nic nie wysyłać do zespołu. Wypełnienie i edycja nie pytają Agenta, niczego nie planują i nie wysyłają.
 
 ## Edytuj automatyzację
 
@@ -134,14 +136,14 @@ Pilotaż prywatnego odczytu jest domyślnie wyłączony. Na komputerze edytuj za
 
 **Gdzie działa:** komputer. Edytować może tylko właściciel automatyzacji.
 
-1. Otwórz automatyzację w panelu bocznym rozmowy, w **Edytuj Bot → Automatyzacje** albo w szczegółach kalendarza.
+1. Otwórz automatyzację w panelu bocznym rozmowy, w **Edytuj Agenta → Automatyzacje** albo w szczegółach kalendarza.
 2. Kliknij **Edytuj**.
 3. Zmień nazwę, instrukcje, datę wygaśnięcia albo, dla automatyzacji z harmonogramem, harmonogram i strefę czasową.
 4. Kliknij **Zapisz zmiany**.
 
 Zapisanie nie włącza ani nie wyłącza automatyzacji, a wcześniejsze uruchomienia zostają.
 
-**Limit czasu na uruchomienie** jest opcjonalny, od **30 sekund do 30 minut**. Zegar rusza, gdy Bot przyjmie uruchomienie, nie gdy czeka w kolejce. Po upływie czasu Bot się zatrzymuje, a uruchomienie liczy się jako błąd. Tego, co już zrobił, nie cofa się.
+**Limit czasu na uruchomienie** jest opcjonalny, od **30 sekund do 30 minut**. Zegar rusza, gdy Agent przyjmie uruchomienie, nie gdy czeka w kolejce. Po upływie czasu Agent się zatrzymuje, a uruchomienie liczy się jako błąd. Tego, co już zrobił, nie cofa się.
 
 Na komputerze wstaw pole i wyświetl przykład, aby sprawdzić instrukcję bez zapisywania ani uruchamiania automatyzacji. W Gmailu porównaj nową wiadomość z grupą wiadomości. Każda ma własny kod. Brakujące dane są podkreślone.
 
@@ -149,35 +151,36 @@ Na komputerze sprawdź następne uruchomienie po zmianie harmonogramu, strefy cz
 
 ## Utwórz automatyzację z webhookiem lub zdarzeniem z konta
 
-**Gdzie działa:** poproś w rozmowie z Botem, w dowolnej aplikacji.
+**Gdzie działa:** poproś w rozmowie z Agentem, w dowolnej aplikacji.
 
-1. Powiedz Botowi, co ma go budzić i co ma zrobić. Na przykład: „Utwórz automatyzację z webhookiem, która podsumowuje każde nowe zamówienie”.
+1. Powiedz Agentowi, co ma go budzić i co ma zrobić. Na przykład: „Utwórz automatyzację z webhookiem, która podsumowuje każde nowe zamówienie”.
 2. Zapisz sekret. Jest pokazywany **tylko raz**. Jeśli go zgubisz, poproś o nowy.
 3. W drugiej usłudze ustaw adres automatyzacji i wysyłaj sekret w nagłówku `X-Webhook-Secret`.
-4. Sprawdź szkic i włącz automatyzację. Bot nie może jej włączyć za Ciebie.
+4. Sprawdź szkic i włącz automatyzację. Agent nie może jej włączyć za Ciebie.
 
 Dla zdarzenia z Gmaila lub Kalendarza Google najpierw podłącz swoje osobiste konto Google w [Mexerica Plugins](/pl/integrations/mexerica-plugins).
 
 ## Sprawdź przed obudzeniem
 
-W pilotażu Osób wybierz prywatne zadanie i wpisz dokładną nazwę daty. Wybierz jedną osobę lub wszystkich. Zezwól na sprawdzenie i je przetestuj. Porównujemy tylko dzień i miesiąc w strefie czasowej harmonogramu. Bot otrzymuje sygnał bez danych kontaktowych. Po zmianie instrukcji lub harmonogramu ponownie wyraź zgodę.
+W pilotażu Osób wybierz prywatne zadanie i wpisz dokładną nazwę daty. Wybierz jedną osobę lub wszystkich. Zezwól na sprawdzenie i je przetestuj. Porównujemy tylko dzień i miesiąc w strefie czasowej harmonogramu. Agent otrzymuje sygnał bez danych kontaktowych. Po zmianie instrukcji lub harmonogramu ponownie wyraź zgodę.
 
 **Gdzie działa:** ustawiasz na komputerze, dla automatyzacji z harmonogramem. Domyślnie dostępne, ale administrator serwera może to wyłączyć.
 
-Automatyzacja najpierw patrzy na Twoje dane i budzi Bota tylko, gdy coś się zmieniło. Bez zmian nic nie rusza i nie zużywa się tokenów.
+Automatyzacja najpierw patrzy na Twoje dane i budzi Agenta tylko, gdy coś się zmieniło. Bez zmian nic nie rusza i nie zużywa się tokenów.
 
 1. W **Edytuj** otwórz sprawdzanie przed obudzeniem i wybierz odczyt z Twoich danych.
 2. Dodaj do **4 kroków**: nowe wiadomości w rozmowie, zmienione notatki albo zmienione zadanie.
-3. Wybierz, czy Bot budzi się, gdy pasuje którykolwiek krok, czy każdy.
+3. Wybierz, czy Agent budzi się, gdy pasuje którykolwiek krok, czy każdy.
 4. Zaznacz pole zgody i zapisz.
-5. Użyj testu sprawdzania, aby zobaczyć, co by się teraz stało. Test nigdy nie budzi Bota ani nie zużywa tokenów.
+5. Użyj testu sprawdzania, aby zobaczyć, co by się teraz stało. Test nigdy nie budzi Agenta ani nie zużywa tokenów.
 
-- **Pierwsze sprawdzenie:** tylko zapisuje stan. Nie budzi Bota.
+- **Pierwsze sprawdzenie:** tylko zapisuje stan. Nie budzi Agenta.
 - **Gdzie działa:** tylko w rozmowie, której nikt inny nie może czytać, nawet zewnętrzny kanał.
-- **Jeśli Bot jest zajęty:** ten termin jest pomijany, a następna zmiana obudzi Bota.
-- **Jeśli odczyt się nie uda:** Bot się nie budzi. Po **3 błędach z rzędu** automatyzacja jest wstrzymywana i dostajesz powiadomienie.
-- **Aby wyłączyć:** odznacz zgodę i zapisz. W tym stanie Bot też się nie budzi. Aby budzić go zawsze, wybierz **Brak**.
-- **Kto może zmieniać:** tylko Ty. Bot nigdy.
+- Gdy trwa zbyt wiele kontroli, automatyzacja pomija odczyt i zachowuje poprzednią wartość. Jeśli po zapisaniu zmiany rozmowa jest zajęta, automatyzacja pomija to uruchomienie i nie ponawia próby. Po cofnięciu zgody Agent się nie uruchomi.
+- Tylko właściciel automatyzacji widzi powód podczas jej edycji lub w szczegółach wydarzenia w kalendarzu: rozmowa była zajęta albo sprawdzenie lub zgoda straciły ważność.
+- **Jeśli odczyt się nie uda:** Agent się nie budzi. Po **3 błędach z rzędu** automatyzacja jest wstrzymywana i dostajesz powiadomienie.
+- **Aby wyłączyć:** odznacz zgodę i zapisz. W tym stanie Agent też się nie budzi. Aby budzić go zawsze, wybierz **Brak**.
+- **Kto może zmieniać:** tylko Ty. Agent nigdy.
 
 ## Uruchom teraz
 
@@ -187,9 +190,9 @@ Automatyzacja najpierw patrzy na Twoje dane i budzi Bota tylko, gdy coś się zm
 
 - **To prawdziwe uruchomienie:** automatyzacja może wysyłać wiadomości i kosztuje tyle co zawsze. Aplikacja pyta przed startem.
 - **Harmonogram się nie zmienia:** wstrzymana automatyzacja uruchomi się ten jeden raz i pozostanie wstrzymana.
-- **Webhooki i zdarzenia z konta:** używają zdarzenia testowego, więc Bot może nie znaleźć nic do zrobienia.
-- **Jeśli Bot jest zajęty:** uruchomienie czeka, aż skończy.
-- **Kto może użyć:** tylko właściciel automatyzacji. Bot nigdy nie używa tego przycisku.
+- **Webhooki i zdarzenia z konta:** używają zdarzenia testowego, więc Agent może nie znaleźć nic do zrobienia.
+- **Jeśli Agent jest zajęty:** uruchomienie czeka, aż skończy.
+- **Kto może użyć:** tylko właściciel automatyzacji. Agent nigdy nie używa tego przycisku.
 
 Jeśli automatyzacja się nie uruchomi, po 15 minutach sprawdź w kalendarzu pominięty termin. Zmiana nazwy lub instrukcji zachowuje powiadomienie. Zmiana harmonogramu, strefy czasowej lub ponowne włączenie automatyzacji rozpoczyna liczenie od nowa.
 
@@ -203,21 +206,21 @@ Otwórz **Edytuj** w automatyzacji i włącz **Powiadamiaj tylko o nowościach**
 
 - **Gdy nie ma nic nowego:** nie dostajesz powiadomienia, a rozmowa nie jest oznaczana jako nieprzeczytana. Automatyzacja i tak działa i kosztuje tyle samo.
 - **Zawsze dostajesz powiadomienie** o błędzie, pytaniu lub zgodzie, która na ciebie czeka.
-- **W razie wątpliwości powiadamia:** uruchomienie jest ciche tylko wtedy, gdy Bot zapisze, że nie było nic nowego.
-- **Aby sprawdzić później:** **Edytuj** pokazuje te uruchomienia jako **Uruchomiono, nic nowego**, z powodem podanym przez Bota.
+- **W razie wątpliwości powiadamia:** uruchomienie jest ciche tylko wtedy, gdy Agent zapisze, że nie było nic nowego.
+- **Aby sprawdzić później:** **Edytuj** pokazuje te uruchomienia jako **Uruchomiono, nic nowego**, z powodem podanym przez Agenta.
 
 ## Co ta automatyzacja może robić sama
 
-**Gdzie działa:** Desktop, dla automatyzacji z harmonogramem i Botów korzystających z Claude Code, z aktualnym serwerem.
+**Gdzie działa:** Desktop, dla automatyzacji z harmonogramem i Agentów korzystających z Claude Code, z aktualnym serwerem.
 
 Gdy automatyzacja działa pod Twoją nieobecność, krok wymagający Twojej zgody jest pomijany. W **Edytuj** możesz zezwolić tylko na to, czego ta automatyzacja potrzebuje.
 
 - **Na co możesz zezwolić:** **Odczyt plików z folderu**, **Zapis plików w folderze** i **Otwarcie strony**, pojedynczo, do 20. Folder obejmuje podfoldery; ukryte pliki są wyłączone.
-- **Nazwy plików:** wpisz je w instrukcjach, bo Bot nie wyświetla listy plików w folderze.
-- **Co zawsze wymaga Ciebie:** polecenia, wysyłanie, publikowanie, usuwanie, wydatki, hasła i własne pliki instrukcji Bota.
+- **Nazwy plików:** wpisz je w instrukcjach, bo Agent nie wyświetla listy plików w folderze.
+- **Co zawsze wymaga Ciebie:** polecenia, wysyłanie, publikowanie, usuwanie, wydatki, hasła i własne pliki instrukcji Agenta.
 - **Tylko w tej automatyzacji:** nie dotyczy czatu ani innej automatyzacji. Dodanie i usunięcie zgody działa od razu, nawet w trakcie uruchomienia.
 - **Gdy coś się zmieni:** jeśli zmienią się instrukcje, rozmowa lub komputer, zgoda przestaje działać, dopóki nie wybierzesz **Zezwól ponownie**. Zmiana samej nazwy lub godziny nie ma na nią wpływu.
-- **Kto może zezwolić:** tylko właściciel automatyzacji. Bot nigdy nie może.
+- **Kto może zezwolić:** tylko właściciel automatyzacji. Agent nigdy nie może.
 
 ## Zrób próbę
 
@@ -225,7 +228,7 @@ Gdy automatyzacja działa pod Twoją nieobecność, krok wymagający Twojej zgod
 
 **Zrób próbę**, w **Edytuj** obok **Uruchom teraz**, uruchamia automatyzację raz, gdy możesz odpowiadać na pytania. Przy niezapisanych zmianach przycisk nazywa się **Zapisz i zrób próbę**.
 
-- **To prawdziwe uruchomienie, nie symulacja:** Bot zapisuje pliki i otwiera strony.
+- **To prawdziwe uruchomienie, nie symulacja:** Agent zapisuje pliki i otwiera strony.
 - **Jak odpowiadać:** każdy krok, który Cię wymaga, pokazuje kartę w rozmowie i czeka do 2 minut. Bez odpowiedzi zostaje pominięty.
 - **Zawsze w tej automatyzacji:** dodaje tylko folder z karty wraz z podfolderami albo stronę. Nie pojawia się przy krokach, które zawsze muszą pytać.
 - **Jeśli automatyzacja zmieni się podczas próby:** ten przycisk zostanie odrzucony. Zezwól na krok jeden raz albo zrób próbę ponownie.
@@ -243,29 +246,31 @@ Na końcu tej samej listy widać do 5 ostatnich uruchomień, które pominęły j
 
 **Gdzie działa:** punkty wpisujesz na Desktop, z aktualnym serwerem. Odpowiedzieć możesz na Desktop, iPhonie i Androidzie.
 
-W **Edytuj** w automatyzacji użyj pola **Zatrzymaj się i zapytaj mnie przed…**, aby wskazać, gdzie Bot ma się zatrzymać i na Ciebie poczekać, na przykład „Wysłaniem e-maila”. Wpisz jeden punkt w wierszu: do 10 punktów, każdy do 200 znaków.
+W **Edytuj** w automatyzacji użyj pola **Zatrzymaj się i zapytaj mnie przed…**, aby wskazać, gdzie Agent ma się zatrzymać i na Ciebie poczekać, na przykład „Wysłaniem e-maila”. Wpisz jeden punkt w wierszu: do 10 punktów, każdy do 200 znaków.
 
-1. Gdy uruchomienie dojdzie do punktu, Bot jest proszony o pokazanie karty z dokładnym opisem tego, co zamierza zrobić.
+1. Gdy uruchomienie dojdzie do punktu, Agent jest proszony o pokazanie karty z dokładnym opisem tego, co zamierza zrobić.
 2. Karta pojawia się w rozmowie, w Twojej **Skrzynce odbiorczej** i na telefonie.
 3. Zatwierdź, odrzuć albo wpisz zmianę. Praca toczy się dalej od tego miejsca.
 
-- **To prośba, nie blokada:** Bot może przeoczyć punkt. Aby naprawdę uniemożliwić działanie, ogranicz uprawnienia Bota.
-- **Nikt nie odpowiada za Ciebie:** ani Berga, ani inny Bot nie może niczego zatwierdzić w Twoim imieniu. Tekst e-maila lub webhooka nie doda ani nie usunie punktu.
-- **Pozostałe punkty nadal obowiązują:** po Twojej odpowiedzi Bot dostaje o nich przypomnienie.
+- **To prośba, nie blokada:** Agent może przeoczyć punkt. Aby naprawdę uniemożliwić działanie, ogranicz uprawnienia Agenta.
+- **Nikt nie odpowiada za Ciebie:** ani Berga, ani inny Agent nie może niczego zatwierdzić w Twoim imieniu. Tekst e-maila lub webhooka nie doda ani nie usunie punktu.
+- **Pozostałe punkty nadal obowiązują:** po Twojej odpowiedzi Agent dostaje o nich przypomnienie.
 - **Jeśli pytanie zmieni się, gdy je czytasz:** odpowiedź na starą wersję nie zostanie przyjęta. Przeczytaj nowe pytanie i odpowiedz ponownie.
-- **Kto zmienia listę:** tylko Ty. Bot może dodać punkt do szkicu, który sam utworzył, ale nigdy żadnego nie zmienia ani nie usuwa.
+- **Kto zmienia listę:** tylko Ty. Agent może dodać punkt do szkicu, który sam utworzył, ale nigdy żadnego nie zmienia ani nie usuwa.
 - **Od kiedy obowiązuje:** zmiany działają od następnego uruchomienia. Automatyzacje, które tylko publikują na kanale, nie mają tego pola.
 
 ## Automatyzacje na wstrzymanym Boxie
 
 Jeśli rozmowa działa na wynajętym, wstrzymanym Boxie, serwer budzi Box około 2 minuty przed ustaloną porą. Automatyzacje ze sprawdzaniem nie budzą Boxa wcześniej, bo uruchomienie może zostać pominięte. Twój własny komputer nigdy nie jest budzony: uruchomienie czeka, aż wróci.
 
+Jeśli inne komputery zespołu zajmują vCPU z planu, uruchomienie czeka na miejsce do 15 minut. Jeśli się nie zwolni, nie rusza, a rozmowa o tym informuje.
+
 Po uruchomieniu darmowy Box wstrzymuje się po 30 minutach bez użycia. Box w planie działa, dopóki ktoś go nie wstrzyma.
 
 ## Zobacz też
 
 - [Przepływy pracy](/pl/bots/workflows): kroki z zatwierdzeniem przez człowieka i naprawa zatrzymanej automatyzacji.
-- [Loopy](/pl/bots/loops): Bot sam wraca do sprawy.
+- [Loopy](/pl/bots/loops): Agent sam wraca do sprawy.
 - [Jednorazowe sprawdzenia](/pl/bots/one-time-checks): zajrzenie pod adres internetowy raz, bez AI.
 
 
@@ -276,3 +281,15 @@ W opcjonalnym pilotażu na Desktop propozycja tygodniowej agendy pojawia się po
 
 
 Pilotaż obejmuje lokalnych Agentów pytających przed działaniem, bez automatycznych uprawnień. Odnowienie musi nastąpić przed terminem i kolejnym uruchomieniem. Podczas oczekiwania serwer sprawdza ponownie do terminu, jeśli odczyt jest niedostępny lub saldo nadal niskie. Zmiana konta lub ustawień anuluje oczekiwanie. Edytor pokazuje wynik błędu lub anulowania przy pierwotnym czasie.
+
+## Kalendarz i sprawdzanie automatyzacji
+
+Na komputerze w języku portugalskim tytuł nowego wydarzenia w Google Calendar może mówić, kiedy się ono odbywa, na przykład ‘Revisão sexta das 14h às 15h’ lub ‘Jantar 15/01 das 7h às 9h da noite’. Sprawdź proponowany tytuł, datę i godziny, a następnie wybierz **Zastosuj** lub naciśnij Enter w tytule. Wybierz **Odrzuć**, aby zachować oryginał. Gdy dzień lub godziny są niejasne, nie ma propozycji. Sprawdź formularz przed zapisaniem. Imię w tytule nie zaprasza uczestnika.
+
+Na komputerze edytuj aktywną zaplanowaną automatyzację w prywatnej Pracy. Gdy **Powiadamiaj tylko o nowościach** jest włączone i nie ma aktywnego sprawdzania, wybierz **Sprawdź oszczędności automatyzacji**, wskaż otwarte zadanie i zezwól na odczyt jego ukończenia. Automatyzacja nadal działa i korzysta z AI. Pierwsze uruchomienie ustala punkt odniesienia. Kolejne porównują sprawdzanie z rzeczywistym wynikiem. Niepewne wyniki są pomijane. Próba kończy się po 20 terminach lub 30 dniach. Jeśli pominęłaby nowość, zachowaj bieżące ustawienia. Po pasującym uruchomieniu z nowością i bez niej uzupełnij zwykłe sprawdzanie, przejrzyj je i zatwierdź przed zapisem. Jeśli zadanie z próby jest już wykonane, wybierz do śledzenia następne otwarte zadanie. Zapisane sprawdzanie zaczyna od nowego punktu odniesienia. Możesz odrzucić próbę bez zmiany automatyzacji.
+
+Jeśli próba zakończy się bez wystarczającej liczby porównywalnych wyników, zachowaj ustawienia albo odrzuć próbę i rozpocznij nową.
+
+## E-mail po zakończeniu automatyzacji
+
+Na komputerze edytuj prywatną zaplanowaną automatyzację i znajdź **E-mail po zakończeniu**. Wybierz **Włącz**, wpisz jednorazowy kod wysłany na adres konta i wybierz **Potwierdź**. W każdej chwili możesz wybrać **Wyłącz**. Po zmianie adresu potwierdź nowy. E-mail informuje, że wynik jest gotowy. Link w nim otwiera rozmowę w aplikacji, na komputerze lub telefonie. Nie zawiera wyniku, nazw klientów ani tytułu automatyzacji. Tryb Nie przeszkadzać opóźnia wysyłkę o maksymalnie jeden dzień. Dostajesz do 20 takich e-maili dziennie, łącznie dla wszystkich automatyzacji. Edytor pokazuje, czy ostatnie powiadomienie oczekuje, zostało wysłane, nie powiodło się czy przekroczyło dzienny limit. O nieudanej automatyzacji informuje tylko aplikacja. Wynik pozostaje w Mexerica. Serwer musi mieć skonfigurowaną wysyłkę e-maili. Wysyłka na prywatny WhatsApp nie jest tu dostępna.

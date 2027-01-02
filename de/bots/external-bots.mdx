@@ -1,12 +1,12 @@
 ---
-title: "Externe Bots"
-sidebarTitle: "Externe Bots"
+title: "Externe Agenten"
+sidebarTitle: "Externe Agenten"
 description: "Chatte aus einem privaten Chat in Mexerica mit Grok Bot, Muse, Dots, deinen Capy Captains und Devin, während sie in ihrem eigenen Dienst weiterlaufen."
 ---
 
-Ein **external Bot** läuft weiter in seinem eigenen Dienst, mit deinem eigenen Konto dort. Mexerica leitet nur das Gespräch weiter: Du schreibst in einem privaten Chat in Mexerica, und die Antwort kommt in denselben Chat zurück. Nur Text.
+Ein **externer Agent** läuft weiter in seinem eigenen Dienst, mit deinem eigenen Konto dort. Mexerica leitet nur das Gespräch weiter: Du schreibst in einem privaten Chat in Mexerica, und die Antwort kommt in denselben Chat zurück. Nur Text.
 
-Starte unter **Bots → +**. Jede Option erscheint nur, wenn dein Mexerica-Server sie anbietet.
+Starte unter **Gespräche → +**. Jede Option erscheint nur, wenn dein Mexerica-Server sie anbietet.
 
 <Note>
 Externe Chats (Grok, Muse, Dots, Capy und Devin) zählen zusammen: bis zu 12 pro Person. Jeder verlängert sich von selbst, solange er genutzt wird, und endet nach 30 Tagen ohne Nutzung.
@@ -20,7 +20,7 @@ Grok Bot braucht einen bezahlten Grok-Tarif (auch eine kostenlose Testphase funk
 
 <Steps>
   <Step title="Verbindung öffnen">
-    Klicke auf **Bots → + → Externes Bot anschließen**. Ein privater Chat namens „Grok“ (dann „Grok 2“ …) öffnet sich auf der Seite **Verbindung mit Grok**.
+    Klicke auf **Gespräche → + → Externen Agenten verbinden**. Ein privater Chat namens „Grok“ (dann „Grok 2“ …) öffnet sich auf der Seite **Verbindung mit Grok**.
   </Step>
   <Step title="Den Connector in Grok hinzufügen">
     Öffne Grok (**Grok hier öffnen** oder **Im Browser öffnen**), gehe zu **Connect apps → Add a custom connector**, nenne ihn „Mexerica“, wähle **Remote HTTPS** und füge die Adresse ein (**Adresse kopieren**). Gib unter **Zusätzliche Angaben (Header)** `Authorization` ein und füge den Wert ein (**Wert kopieren**). Der Wert wird nur direkt nach dem Verbinden angezeigt.
@@ -45,7 +45,7 @@ Muse kann nicht benachrichtigt werden, deshalb schaut es von selbst alle 15 Minu
 
 <Steps>
   <Step title="Verbindung öffnen">
-    Klicke auf **Bots → + → Muse verbinden**. Ein privater Chat namens „Muse“ (dann „Muse 2“ …) öffnet sich auf der Seite **Connection with Muse**.
+    Klicke auf **Gespräche → + → Muse verbinden**. Ein privater Chat namens „Muse“ (dann „Muse 2“ …) öffnet sich auf der Seite **Connection with Muse**.
   </Step>
   <Step title="Den Connector in Muse hinzufügen">
     Füge in Muse einen Connector namens „Mexerica“ mit der Adresse hinzu (**Adresse kopieren**). Füge unter **Zusätzliche Angaben (Header)** `Authorization` mit dem Wert hinzu (**Wert kopieren**, nur direkt nach dem Verbinden sichtbar).
@@ -63,11 +63,17 @@ Auf neueren Servern nutzt Muse nur eine **private address**, ohne Header. Sie fu
 
 Dots läuft in ChatGPT und schaut zu festen Zeiten vorbei: standardmäßig jede Stunde von 9 bis 17 Uhr (Zeit von Brasília), jeden Tag. Eine Nachricht außerhalb dieser Zeiten wird beim nächsten Vorbeischauen beantwortet.
 
-Zum Verbinden klicke auf **Bots → + → Dots verbinden (ChatGPT)** und folge den Schritten auf der Seite **Connection with Dots**. Mach das an einem Computer: Die ChatGPT-App auf dem Telefon kann keine Plugins hinzufügen. Die vollständigen Schritte stehen unter [Kanäle](/de/integrations/channels).
+Zum Verbinden klicke auf **Gespräche → + → Dots verbinden (ChatGPT)** und folge den Schritten auf der Seite **Connection with Dots**. Mach das an einem Computer: Die ChatGPT-App auf dem Telefon kann keine Plugins hinzufügen. Die vollständigen Schritte stehen unter [Kanäle](/de/integrations/channels).
 
 - **Zeiten ändern:** Stelle auf der Verbindungsseite die **Zeiten fürs Vorbeischauen** ein und klicke auf **Zeiten speichern**. Kopiere dann die Nachricht erneut und füge sie für Dots ein.
 - **Wenn es nicht vorbeischaut:** Der Status sagt zum Beispiel „Dots hat um 14:00 nicht vorbeigeschaut“. Bitte es in ChatGPT, jetzt auf Mexerica nachzusehen.
 - **Private Adresse:** Sie funktioniert wie ein Passwort. Füge sie nur in ChatGPT ein und nutze **Neue Adresse erstellen**, falls jemand sie gesehen hat.
+
+## Wie viel Zeit Grok, Muse und Dots zum Antworten haben
+
+Auf aktualisierten Servern hat **Grok** 30 Minuten Zeit, deine Nachricht abzuholen. **Muse** hat standardmäßig 60 Minuten Zeit. **Dots** kann sie bis 30 Minuten nach dem zweiten geplanten Termin abholen, auch wenn dieser erst am nächsten Tag liegt. Änderungen am Zeitplan gelten für neue Nachrichten.
+
+Beim ersten Abruf beginnt die Frist von vorn. Mexerica reserviert die Nachricht für 10 Minuten. Bleibt die Antwort aus, kann der Agent dieselbe Nachricht beim nächsten Besuch vor Fristablauf genau einmal erneut abrufen. Bei aktiver Routine kann Grok eine weitere Benachrichtigung erhalten. Nach dem zweiten Abruf hat der Agent 30 Minuten Zeit zum Antworten.
 
 ## Capy Captains und Devin
 
@@ -75,7 +81,7 @@ Chatte mit deinen Capy Captains oder mit Devin. Mexerica sendet, was du schreibs
 
 <Steps>
   <Step title="Schlüssel einfügen">
-    Klicke auf **Bots → + → Mit einem Capy-Kapitän sprechen** (oder **Mit Devin sprechen**). Beim ersten Mal fügst du deinen Schlüssel ein. Bei Capy findest du ihn unter **Settings › API**. Bei Devin unter **Settings › API keys**, zusammen mit deiner Organisation (sie beginnt mit `org-`). **Testen und speichern** prüft den Schlüssel vor dem Speichern.
+    Klicke auf **Gespräche → + → Mit einem Capy-Kapitän sprechen** (oder **Mit Devin sprechen**). Beim ersten Mal fügst du deinen Schlüssel ein. Bei Capy findest du ihn unter **Settings › API**. Bei Devin unter **Settings › API keys**, zusammen mit deiner Organisation (sie beginnt mit `org-`). **Testen und speichern** prüft den Schlüssel vor dem Speichern.
   </Step>
   <Step title="Gesprächspartner wählen">
     Capy listet deine Captains auf (archivierte fehlen). **Chat starten** öffnet einen privaten Chat mit dem Namen des Captains. Gibt es schon einen Chat mit diesem Captain, führt dich **Chat öffnen** dorthin. Jeder Chat mit Devin ist eine neue Devin-Sitzung.
@@ -84,22 +90,59 @@ Chatte mit deinen Capy Captains oder mit Devin. Mexerica sendet, was du schreibs
 
 - Alle Captain-Chats stehen zusammen unter einer Zeile **Capy** in der Liste.
 - Übernommen wird nur, was nach deiner ersten Nachricht in diesem Chat kommt: Der frühere Verlauf des Captains bleibt in Capy, egal wie lang er ist. Lange Antworten werden bei 8.000 Zeichen abgeschnitten.
-- Der Schlüssel wird verschlüsselt auf dem Mexerica-Server gespeichert, kommt nie in die App oder zu den Bots zurück und wird beim Trennen gelöscht.
+- Auf dem Desktop mit aktualisiertem Server erscheinen Dateien, die ein Captain liefert, unter der Nachricht. **Auf Drive speichern** legt eine private Kopie in deinem Drive ab.
+- Der Schlüssel wird verschlüsselt auf dem Mexerica-Server gespeichert, kommt nie in die App oder zu den Agenten zurück und wird beim Trennen gelöscht.
 
 ### Capy Captains in der Seitenleiste
 
 Auf kompatiblen Servern hat die Seitenleiste eine Gruppe **Capy-Kapitäne**. Klicke auf **Verwalten**, verbinde deinen Schlüssel und wähle bis zu 10 Captains.
 
 - **Du öffnest das ursprüngliche Capy-Gespräch:** Lies frühere Nachrichten und sende bis zu 4.000 Zeichen. Alle mit Zugriff darauf in Capy lesen auch, was du sendest.
-- **In der Warteschlange** bedeutet, dass Capy die Nachricht angenommen hat. Das ist noch keine Antwort.
 - **Aufträge:** Klappe einen Captain auf, um seine aktiven Aufträge und deren Unteragenten zu sehen.
 - Die Auswahl gilt, bis du die App schließt oder die Verbindung wechselst. Die Nutzung kann Guthaben deines Capy-Kontos verbrauchen.
-- **Einklappen und umordnen (Computer):** **Capy-Kapitäne** klappst du mit dem Pfeil ein, und die App merkt es sich. **Verwalten** erscheint, wenn du auf den Titel zeigst oder ihn mit der Tastatur erreichst. Werden die Capy-Kapitäne angezeigt, stehen deine Bots unter **Mein Bots**, auch bevor du eine Sitzung erstellst. Ziehe einen Abschnitt am Titel (Capy-Kapitäne, eine Sitzung oder **Mein Bots**), um die Reihenfolge zu ändern, oder nutze **Nach oben verschieben** und **Nach unten verschieben** im Menü. Die Reihenfolge der Sitzungen wird in deinem Konto gespeichert; die Position von Capy-Kapitäne und Mein Bots bleibt auf diesem Computer.
+- **Einklappen und umordnen (Computer):** **Capy-Kapitäne** klappst du mit dem Pfeil ein, und die App merkt es sich. **Verwalten** erscheint, wenn du auf den Titel zeigst oder ihn mit der Tastatur erreichst. Werden die Capy-Kapitäne angezeigt, stehen deine Agenten unter **Meine Agenten**, auch bevor du eine Sitzung erstellst. Ziehe einen Abschnitt am Titel (Capy-Kapitäne, eine Sitzung oder **Meine Agenten**), um die Reihenfolge zu ändern, oder nutze **Nach oben verschieben** und **Nach unten verschieben** im Menü. Die Reihenfolge der Sitzungen wird in deinem Konto gespeichert; die Position von Capy-Kapitäne und Meine Agenten bleibt auf diesem Computer.
+
+### Wenn Capy nicht antwortet
+
+Auf Servern, die das anbieten, sagt die App, warum das Lesen aus Capy fehlgeschlagen ist, was zu tun ist und, wenn vorhanden, wann zuletzt aktualisiert wurde. Das gilt für Desktop.
+
+- **Schlüssel abgelehnt:** Füge direkt in der Unterhaltung einen neuen Schlüssel ein.
+- **Kein Zugriff:** Prüfe deinen Zugriff in Capy.
+- **Kapitän nicht verfügbar** (archiviert, verschoben oder entfernt): Wähle einen anderen Kapitän.
+- **Die Verbindung hat sich geändert:** Klicke auf **Neu laden**.
+- **Zu viele Anfragen, oder Capy oder der Mexerica-Server nicht erreichbar:** Die App versucht es von selbst erneut.
+
+Bleiben bei einer vorübergehenden Störung ältere Nachrichten sichtbar, nennt eine Zeile über dem Nachrichtenfeld den Grund und zeigt **Letzte Aktualisierung …**. Sie verschwindet nach dem nächsten erfolgreichen Lesen.
+
+### Wo deine Nachricht ist
+
+Auf Servern, die das anbieten, zeigt die Desktop-App, wie weit deine neueste Nachricht gekommen ist:
+
+- **Senden…:** Die App sendet sie.
+- **In der Warteschlange · Capy**, dann **Capy hat deine Nachricht erhalten.** Capy hat sie. Das ist noch keine Antwort.
+- **Deine Nachricht steht in der Unterhaltung.** Sie erscheint jetzt in der Capy-Unterhaltung.
+- **In der Unterhaltung gibt es eine spätere Nachricht.** Nach deiner Nachricht gibt es eine weitere. Sie ist nicht unbedingt die Antwort darauf.
+- **Es ließ sich nicht bestätigen, was mit dieser Nachricht passiert ist.** Die App weiß nicht, ob die Nachricht angekommen ist.
+
+Die App sendet eine unbestätigte Nachricht nie von selbst erneut. **Versuche es erneut** verwendet dieselbe Anfrage, deshalb entsteht kein Duplikat.
+
+Wenn du den Text änderst, ist es eine neue Nachricht. Die frühere bleibt in einer Liste, mit **Versuche es erneut** und **Verwerfen**. **Verwerfen** entfernt nur die Zeile: Die Nachricht in Capy wird nicht abgebrochen.
+
+### Wenn du gebraucht wirst
+
+Auf Servern, die das anbieten, zeigt die Desktop-App, wann ein Captain oder ein Auftrag dich braucht.
+
+- Eine Hand neben einem Captain oder einem Auftrag bedeutet, dass er dich braucht. In der Unterhaltung sagt ein Streifen, wer dich braucht, und zitiert mit Namen, was der Captain oder der Auftrag geschrieben hat.
+- **Antworten** erscheint nur, wenn Capy eine Antwort in der Unterhaltung erwartet. Für alles andere mach in Capy weiter.
+- Ein Auftrag klappt an Ort und Stelle auf und sagt, dass du ihn in Capy öffnen sollst, weil die App diese Unterhaltung nicht anzeigt.
+- Eine durchgestrichene Wolke, **Nicht aktualisiert**, bedeutet, dass das letzte Lesen fehlgeschlagen ist und das Angezeigte veraltet sein kann.
+- Wenn Capy nicht sagt, auf wen gewartet wird, zeigt die App nur den Status.
 
 ## Status und Trennen
 
 Der Status oben in jedem Chat zeigt, wie es um die Verbindung steht. Klicke darauf, um die Verbindungsseite wieder zu öffnen.
 
 - **Trennen** auf der Seite eines Chats beendet diesen Chat. Bei Grok und Muse entferne außerdem den Connector (und die Routine von Grok) in deren Dienst. Bei Dots entferne das Plugin in ChatGPT.
-- **What the status proves:** „Notice accepted“ sagt nur, dass Grok den Hinweis erhalten hat. „Fetched your message“ sagt, dass der Bot den Text abgeholt hat. Nur „Reply saved“ bestätigt, dass die Antwort angekommen ist.
+- **What the status proves:** „Notice accepted“ sagt nur, dass Grok den Hinweis erhalten hat. „Fetched your message“ sagt, dass der Agent den Text abgeholt hat. Nur „Reply saved“ bestätigt, dass die Antwort angekommen ist.
+- Auf Servern, die das Sperren externer Zustellungen pro Team unterstützen, beendet eine ausdrückliche Teamsperre die Zustellverbindungen von Grok, Muse und Dots. Der Verlauf bleibt erhalten. Nach dem Entsperren verbindest du sie für neue Anfragen erneut.
 - **Disconnect Capy** (oder Devin) im Dialog **+** löscht deinen Schlüssel und beendet alle diese Chats. Die Gespräche bleiben in Capy oder Devin. Lösche den Schlüssel auch dort, wenn du ihn nicht mehr nutzt.

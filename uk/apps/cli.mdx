@@ -50,9 +50,9 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 
 Вхід зберігається у сховищі паролів системи (Keychain, Credential Manager чи Secret Service).
 
-### Token для Bot
+### Token для Агента
 
-`"$MEXERICA_CLI" bots NAME --token` створює token, який діє як Bot NAME, тож скрипт може читати й писати в його каналах. Token показують лише раз, і він працює, доки Bot не архівують.
+`"$MEXERICA_CLI" bots NAME --token` створює token, який діє як Агент NAME, тож скрипт може читати й писати в його каналах. Token показують лише раз, і він працює, доки Агента не архівують.
 
 ### Ім’я та зображення агента
 
@@ -72,7 +72,7 @@ install -m 700 target/release/mexerica "$HOME/.local/share/mexerica/bin/mexerica
 "$MEXERICA_CLI" team NAME          # switches the active team (or /team inside the TUI)
 ```
 
-Всередині TUI комбінація `ctrl+\` (або `ctrl+4` у терміналах без протоколу клавіатури Kitty) показує ваших Bots у розділах **Закріплені**, **Спільні** та **Bots**, а `p` закріплює або відкріплює улюблені. Якщо ви перемкнетеся на іншу розмову, поки відповідь ще надходить, хід продовжить виконуватися на сервері.
+Всередині TUI комбінація `ctrl+\` (або `ctrl+4` у терміналах без протоколу клавіатури Kitty) показує ваших Агентів у розділах **Закріплені**, **Спільні** та **Агенти**, а `p` закріплює або відкріплює улюблені. Якщо ви перемкнетеся на іншу розмову, поки відповідь ще надходить, хід продовжить виконуватися на сервері.
 
 ## Команди для скриптів
 
@@ -98,7 +98,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 | `1` | Сталася помилка. |
 | `2` | Дія потребувала схвалення і була відхилена. |
 
-### Розмови, команди, рушії та Bots
+### Розмови, команди, рушії та Агенти
 
 ```sh
 "$MEXERICA_CLI" conversations [QUERY]                  # recent conversations or title search
@@ -110,8 +110,8 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 "$MEXERICA_CLI" agents NAME --login                    # sign in to an engine's account again
 "$MEXERICA_CLI" model --session ID                     # show a job's model and effort
 "$MEXERICA_CLI" model MODEL --effort E --session ID    # change the model and effort
-"$MEXERICA_CLI" bots                                   # list your Bots in the team
-"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # create a Bot
+"$MEXERICA_CLI" bots                                   # list your Agents in the team
+"$MEXERICA_CLI" bots NAME --create [--agent ENGINE] [--avatar ID]  # create an Agent
 "$MEXERICA_CLI" projects [NAME]                        # list projects or show one
 "$MEXERICA_CLI" triggers [SESSION]                     # a job's triggers or your own
 "$MEXERICA_CLI" triggers usage TRIGGER                 # trigger spending over the last 7 days
@@ -121,11 +121,11 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 
 - `model` без `--session` лише перелічує моделі рушія.
 - `--avatar` приймає id Mexeriquinha, наприклад `01-vermeer-girl`.
-- Ім’я Bot має до 120 символів.
+- Ім’я Агента має до 120 символів.
 
-### Файли Bots
+### Файли Агентів
 
-Ці команди працюють, коли сервер пропонує [файли Bots](/uk/areas/drive).
+Ці команди працюють, коли сервер пропонує [файли Агентів](/uk/areas/drive).
 
 ```sh
 "$MEXERICA_CLI" files list BOT [--folder FOLDER]       # name, size, date and id of the files
@@ -163,7 +163,7 @@ cat request.txt | "$MEXERICA_CLI" exec -               # read the message from s
 
 Розмова [Інкогніто](/uk/bots/incognito) має наскрізне шифрування й приймає лише текст, набраний чи прочитаний зі стандартного вводу, до 32 КіБ на повідомлення.
 
-- `--device` вибирає комп’ютер Bot, коли у вашому Vault є більше одного іншого пристрою.
+- `--device` вибирає комп’ютер Агента, коли у вашому Vault є більше одного іншого пристрою.
 - `--wait` задає, скільки секунд чекати на відповідь. Стандартно 120.
 - Уперше ви підтверджуєте код пристрою в терміналі. `--yes` не пропускає це підтвердження.
 
@@ -207,7 +207,7 @@ printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # save the value from sta
 
 `"$MEXERICA_CLI" vault restart` створює новий порожній Vault, коли ви втратили всі пристрої. Це працює, лише якщо сервер це пропонує, а на серверах це стандартно вимкнено.
 
-Щоб самостійно користуватися WhatsApp у терміналі, не під’єднуючи Bot, див. [wacli](/uk/integrations/wacli).
+Щоб самостійно користуватися WhatsApp у терміналі, не під’єднуючи Агента, див. [wacli](/uk/integrations/wacli).
 
 ## Стискання пам’яті ШІ
 
@@ -219,7 +219,7 @@ printf %s "$VALUE" | "$MEXERICA_CLI" vault set NAME    # save the value from sta
 
 ## Правила проєкту в терміналі
 
-`mexerica projects NAME` також показує **Rules in force** тому, хто створив проєкт, поки він приватний. Чернетки правил не показуються. Дивіться [Bot проєкту](/uk/areas/project-bot).
+`mexerica projects NAME` також показує **Rules in force** тому, хто створив проєкт, поки він приватний. Чернетки правил не показуються. Дивіться [Агент проєкту](/uk/areas/project-bot).
 
 ## Запуск рушіїв цього комп’ютера
 
@@ -265,7 +265,7 @@ tail -f ~/Library/Logs/mexerica-agent.log              # macOS
 | :--- | :--- |
 | `MEXERICA_API_URL` | Сервер, до якого підключається CLI. Важливіша за збережений вхід і адресу, збережену на екрані входу Desktop. |
 | `MEXERICA_LOGIN_URL` | Сторінка входу в браузері. Не задавайте її, якщо вона не веде на ваш власний сервер. |
-| `MEXERICA_CLI_TOKEN` | Token Bot, який використовується без збереження. |
+| `MEXERICA_CLI_TOKEN` | Token Агента, який використовується без збереження. |
 | `MEXERICA_JOIN_TOKEN` | Одноразовий token для `agent`, замість `--join`. |
 | `MEXERICA_TEAM` | Команда, якою користуватися, як `--team`. |
 | `MEXERICA_AGENT_HOME` | Папка, де `agent` зберігає свої дані. |
