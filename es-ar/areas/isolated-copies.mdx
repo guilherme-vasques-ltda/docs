@@ -80,7 +80,7 @@ La opción está en la app Desktop para Mac, Windows y Linux. Solo quienes edita
 ### Publicá los cambios
 
 1. Abrí **Invitados externos** en **Administrar copia aislada** o en el menú de la conversación.
-2. Hacé clic en **Ver vista previa de los cambios** y revisá los archivos.
+2. Hacé clic en **Ver vista previa de los cambios** y revisá los archivos. La vista previa también dice cuántos archivos se ocultaron por seguridad.
 3. Hacé clic en **Publicar esta versión**. Solo se envía lo que viste en la vista previa. Si la copia cambió mientras tanto, revisá la vista previa otra vez.
 
 Nada se envía solo. Publicá de nuevo para actualizar lo que ven los invitados.
@@ -112,16 +112,19 @@ Podés apagar cada permiso. Todas las invitaciones incluyen la lista de archivos
 
 ### Lo que nunca sale de tu computadora
 
-- Los archivos que Git ignora, incluso los que el repositorio sigue, e incluido tu archivo personal de ignorados.
+- Los archivos que Git ignora, incluso los que el repositorio sigue, e incluidas las reglas de tu configuración personal o condicional de Git.
 - Los archivos con nombre de secreto, como `.env`, claves y archivos de credenciales.
-- Todo lo que esté fuera de la carpeta del proyecto de la conversación, incluidos los archivos movidos hacia adentro o hacia afuera.
+- Todo lo que esté fuera de la carpeta del proyecto de la conversación.
+- Un archivo renombrado o copiado de uno de esos, guardado en Git o no. También un archivo nuevo muy parecido a uno de afuera de la carpeta, o cualquier archivo que repita una línea de un archivo ignorado o secreto.
+- Los enlaces simbólicos y todo lo que está dentro de una carpeta con su propio repositorio Git.
+- El contenido de los archivos borrados. Los invitados ven solo el nombre.
 
 El servidor también retiene el contenido de un archivo donde detecta un secreto. Si Git falla, no se publica nada. Una copia con varios repositorios y una copia hecha para escribir un plan no se pueden compartir.
 
 Los invitados nunca abren la terminal, ejecutan comandos, ven la Bóveda ni hablan con el Agente, y nunca llegan a tu computadora.
 
 <Warning>
-  Una contraseña escrita en un archivo común puede pasar sin que se note. Revisá antes de publicar.
+  Algunas cosas pueden pasar sin que se noten: una contraseña escrita en un archivo común y el contenido de un archivo ignorado que Git nunca guardó, movido o reescrito sin otra copia para comparar. Tampoco se reconocen los pedazos chicos: una línea de menos de 12 caracteres sacada de un archivo secreto o ignorado, o menos de la mitad de un archivo de afuera de la carpeta. Revisá la vista previa antes de publicar.
 </Warning>
 
 ## Límites

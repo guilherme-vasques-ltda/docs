@@ -80,7 +80,7 @@ Du findest das in der Desktop-App für Mac, Windows und Linux. Nur Bearbeiter un
 ### Änderungen veröffentlichen
 
 1. Öffne **Externe Gäste** unter **Isolierte Kopie verwalten** oder im Menü des Gesprächs.
-2. Klicke auf **Änderungen ansehen** und prüfe die Dateien.
+2. Klicke auf **Änderungen ansehen** und prüfe die Dateien. Die Vorschau zeigt auch, wie viele Dateien aus Sicherheitsgründen ausgeblendet wurden.
 3. Klicke auf **Diese Version veröffentlichen**. Gesendet wird nur, was du in der Vorschau gesehen hast. Hat sich die Kopie inzwischen geändert, prüfe die Vorschau erneut.
 
 Nichts wird von selbst gesendet. Veröffentliche erneut, um zu aktualisieren, was Gäste sehen.
@@ -112,16 +112,19 @@ Du kannst jedes Recht abschalten. Die Dateiliste gehört zu jeder Einladung.
 
 ### Was deinen Computer nie verlässt
 
-- Dateien, die Git ignoriert, auch vom Repository verfolgte, einschließlich deiner persönlichen Ignore-Datei.
+- Dateien, die Git ignoriert, auch vom Repository verfolgte, einschließlich der Regeln aus deinen persönlichen oder bedingten Git-Einstellungen.
 - Dateien mit vertraulichen Namen wie `.env`, Schlüssel und Zugangsdaten.
-- Alles außerhalb des Projektordners des Gesprächs, auch Dateien, die hinein- oder hinausverschoben wurden.
+- Alles außerhalb des Projektordners des Gesprächs.
+- Eine Datei, die aus einer davon umbenannt oder kopiert wurde, ob in Git gespeichert oder nicht. Ebenso eine neue Datei, die einer Datei außerhalb des Ordners sehr ähnelt, oder jede Datei, die eine Zeile aus einer ignorierten oder geheimen Datei wiederholt.
+- Symbolische Links und alles in einem Ordner mit eigenem Git-Repository.
+- Der Inhalt gelöschter Dateien. Gäste sehen nur den Namen.
 
 Der Server hält außerdem den Inhalt einer Datei zurück, in der er ein Geheimnis erkennt. Schlägt Git fehl, wird nichts veröffentlicht. Eine Kopie mit mehreren Repositorys und eine Kopie zum Schreiben eines Plans lassen sich nicht teilen.
 
 Gäste öffnen nie das Terminal, führen keine Befehle aus, sehen den Tresor nicht, sprechen nicht mit dem Agenten und erreichen nie deinen Computer.
 
 <Warning>
-  Ein Passwort in einer gewöhnlichen Datei kann unbemerkt bleiben. Prüfe vor dem Veröffentlichen.
+  Manches kann unbemerkt bleiben: ein Passwort in einer gewöhnlichen Datei und der Inhalt einer ignorierten, nie in Git gespeicherten Datei, die verschoben oder neu geschrieben wurde und für die es keine Vergleichskopie gibt. Auch kleine Teile werden nicht erkannt: eine Zeile mit weniger als 12 Zeichen aus einer geheimen oder ignorierten Datei oder weniger als die Hälfte einer Datei von außerhalb des Ordners. Prüfe die Vorschau vor dem Veröffentlichen.
 </Warning>
 
 ## Einschränkungen

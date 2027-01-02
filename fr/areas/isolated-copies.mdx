@@ -80,7 +80,7 @@ L’option se trouve dans l’application Desktop sur Mac, Windows et Linux. Seu
 ### Publiez les modifications
 
 1. Ouvrez **Invités externes** dans **Gérer la copie isolée** ou dans le menu de la conversation.
-2. Cliquez sur **Prévisualiser les modifications** et vérifiez les fichiers.
+2. Cliquez sur **Prévisualiser les modifications** et vérifiez les fichiers. L’aperçu indique aussi combien de fichiers ont été masqués par sécurité.
 3. Cliquez sur **Publier cette version**. Seul ce que vous avez prévisualisé est envoyé. Si la copie a changé entre-temps, vérifiez à nouveau l’aperçu.
 
 Rien n’est envoyé tout seul. Publiez à nouveau pour mettre à jour ce que voient les invités.
@@ -112,16 +112,19 @@ Vous pouvez retirer chaque droit. La liste des fichiers fait partie de toute inv
 
 ### Ce qui ne quitte jamais votre ordinateur
 
-- Les fichiers que Git ignore, même ceux que le dépôt suit, y compris selon votre fichier d’exclusion personnel.
+- Les fichiers que Git ignore, même ceux que le dépôt suit, y compris selon les règles de vos réglages Git personnels ou conditionnels.
 - Les fichiers au nom sensible, comme `.env`, les clés et les fichiers d’identifiants.
-- Tout ce qui est hors du dossier de projet de la conversation, y compris les fichiers déplacés vers ce dossier ou hors de celui-ci.
+- Tout ce qui est hors du dossier de projet de la conversation.
+- Un fichier renommé ou copié à partir de l’un d’eux, enregistré dans Git ou non. De même un nouveau fichier très semblable à un fichier hors du dossier, ou tout fichier qui reprend une ligne d’un fichier ignoré ou secret.
+- Les liens symboliques et tout ce qui se trouve dans un dossier ayant son propre dépôt Git.
+- Le contenu des fichiers supprimés. Les invités ne voient que leur nom.
 
 Le serveur retient aussi le contenu d’un fichier où il détecte un secret. Si Git échoue, rien n’est publié. Une copie avec plusieurs dépôts et une copie créée pour écrire un plan ne peuvent pas être partagées.
 
 Les invités n’ouvrent jamais le terminal, n’exécutent aucune commande, ne voient pas le Coffre, ne parlent pas à l’Agent et n’accèdent jamais à votre ordinateur.
 
 <Warning>
-  Un mot de passe écrit dans un fichier ordinaire peut passer inaperçu. Vérifiez avant de publier.
+  Certaines choses peuvent passer inaperçues : un mot de passe écrit dans un fichier ordinaire, et le contenu d’un fichier ignoré que Git n’a jamais enregistré, déplacé ou réécrit sans autre copie à comparer. Les petits morceaux ne sont pas reconnus non plus : une ligne de moins de 12 caractères tirée d’un fichier secret ou ignoré, ou moins de la moitié d’un fichier extérieur au dossier. Vérifiez l’aperçu avant de publier.
 </Warning>
 
 ## Limites

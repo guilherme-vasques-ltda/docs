@@ -80,7 +80,7 @@ L’opzione si trova nell’app Desktop per Mac, Windows e Linux. Solo editor e 
 ### Pubblica le modifiche
 
 1. Apri **Ospiti esterni** in **Gestisci copia isolata** o nel menu della conversazione.
-2. Fai clic su **Anteprima delle modifiche** e controlla i file.
+2. Fai clic su **Anteprima delle modifiche** e controlla i file. L’anteprima indica anche quanti file sono stati nascosti per sicurezza.
 3. Fai clic su **Pubblica questa versione**. Viene inviato solo ciò che hai visto in anteprima. Se nel frattempo la copia è cambiata, ricontrolla l’anteprima.
 
 Nulla viene inviato da solo. Pubblica di nuovo per aggiornare ciò che vedono gli ospiti.
@@ -112,16 +112,19 @@ Puoi disattivare ogni permesso. L’elenco dei file è incluso in ogni invito.
 
 ### Cosa non lascia mai il tuo computer
 
-- I file che Git ignora, anche quelli tracciati dal repository, compreso il tuo file di esclusione personale.
+- I file che Git ignora, anche quelli tracciati dal repository, comprese le regole delle tue impostazioni Git personali o condizionali.
 - I file con nomi riservati, come `.env`, chiavi e file di credenziali.
-- Tutto ciò che è fuori dalla cartella di progetto della conversazione, compresi i file spostati dentro o fuori.
+- Tutto ciò che è fuori dalla cartella di progetto della conversazione.
+- Un file rinominato o copiato da uno di questi, salvato in Git o no. Anche un file nuovo molto simile a uno fuori dalla cartella, o qualsiasi file che ripeta una riga di un file ignorato o segreto.
+- I collegamenti simbolici e tutto ciò che sta in una cartella con un proprio repository Git.
+- Il contenuto dei file eliminati. Gli ospiti vedono solo il nome.
 
 Il server trattiene anche il contenuto di un file in cui rileva un segreto. Se Git fallisce, non viene pubblicato nulla. Una copia con più repository e una copia creata per scrivere un piano non si possono condividere.
 
 Gli ospiti non aprono mai il terminale, non eseguono comandi, non vedono la Volta, non parlano con l’Agente e non raggiungono mai il tuo computer.
 
 <Warning>
-  Una password scritta in un file comune può passare inosservata. Controlla prima di pubblicare.
+  Alcune cose possono passare inosservate: una password scritta in un file comune e il contenuto di un file ignorato che Git non ha mai salvato, spostato o riscritto senza un’altra copia da confrontare. Nemmeno i piccoli frammenti vengono riconosciuti: una riga con meno di 12 caratteri presa da un file segreto o ignorato, o meno di metà di un file esterno alla cartella. Controlla l’anteprima prima di pubblicare.
 </Warning>
 
 ## Limiti

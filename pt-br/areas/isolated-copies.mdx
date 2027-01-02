@@ -80,7 +80,7 @@ A opção fica no app Desktop para Mac, Windows e Linux. Só editores e administ
 ### Publique as mudanças
 
 1. Abra **Convidados externos** em **Gerenciar cópia isolada** ou no menu da conversa.
-2. Clique em **Ver prévia das mudanças** e confira os arquivos.
+2. Clique em **Ver prévia das mudanças** e confira os arquivos. A prévia também diz quantos arquivos foram ocultados por segurança.
 3. Clique em **Publicar esta versão**. Só o que apareceu na prévia é enviado. Se a cópia mudou nesse meio-tempo, confira a prévia de novo.
 
 Nada é enviado sozinho. Publique de novo para atualizar o que os convidados veem.
@@ -112,16 +112,19 @@ Você pode desligar cada permissão. A lista de arquivos vem em todo convite.
 
 ### O que nunca sai do computador
 
-- Arquivos que o Git ignora, mesmo os que o repositório acompanha, incluindo o seu arquivo pessoal de ignorados.
+- Arquivos que o Git ignora, mesmo os que o repositório acompanha, incluindo regras dos seus ajustes pessoais ou condicionais do Git.
 - Arquivos com nome de segredo, como `.env`, chaves e arquivos de credenciais.
-- Tudo o que está fora da pasta do projeto da conversa, incluindo arquivos movidos para dentro ou para fora dela.
+- Tudo o que está fora da pasta do projeto da conversa.
+- Um arquivo renomeado ou copiado de um desses, salvo no Git ou não. Também um arquivo novo muito parecido com um de fora da pasta, ou qualquer arquivo que repita uma linha de um arquivo ignorado ou secreto.
+- Links simbólicos e tudo dentro de uma pasta com o próprio repositório Git.
+- O conteúdo de arquivos apagados. Os convidados veem só o nome.
 
 O servidor também segura o conteúdo de um arquivo onde detecta um segredo. Se o Git falhar, nada é publicado. Uma cópia com vários repositórios e uma cópia feita para escrever um plano não podem ser compartilhadas.
 
 Convidados nunca abrem o terminal, rodam comandos, veem o Cofre nem falam com o Agente, e nunca chegam ao seu computador.
 
 <Warning>
-  Uma senha escrita num arquivo comum pode passar sem ser notada. Confira antes de publicar.
+  Algumas coisas podem passar sem ser notadas: uma senha escrita num arquivo comum e o conteúdo de um arquivo ignorado que o Git nunca salvou, movido ou reescrito sem outra cópia para comparar. Pedaços pequenos também não são reconhecidos: uma linha com menos de 12 caracteres tirada de um arquivo secreto ou ignorado, ou menos da metade de um arquivo de fora da pasta. Confira a prévia antes de publicar.
 </Warning>
 
 ## Limites

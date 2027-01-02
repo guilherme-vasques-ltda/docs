@@ -80,7 +80,7 @@ A opção está na aplicação Desktop para Mac, Windows e Linux. Só os editore
 ### Publique as alterações
 
 1. Abra **Convidados externos** em **Gerir cópia isolada** ou no menu da conversa.
-2. Clique em **Pré-visualizar alterações** e verifique os ficheiros.
+2. Clique em **Pré-visualizar alterações** e verifique os ficheiros. A pré-visualização também indica quantos ficheiros foram ocultados por segurança.
 3. Clique em **Publicar esta versão**. Só é enviado o que viu na pré-visualização. Se a cópia entretanto mudou, verifique novamente a pré-visualização.
 
 Nada é enviado sozinho. Publique de novo para atualizar o que os convidados veem.
@@ -112,16 +112,19 @@ Pode desativar cada permissão. Todos os convites incluem a lista de ficheiros.
 
 ### O que nunca sai do computador
 
-- Ficheiros que o Git ignora, mesmo os que o repositório acompanha, incluindo o seu ficheiro pessoal de exclusões.
+- Ficheiros que o Git ignora, mesmo os que o repositório acompanha, incluindo regras das suas definições pessoais ou condicionais do Git.
 - Ficheiros com nome de segredo, como `.env`, chaves e ficheiros de credenciais.
-- Tudo o que está fora da pasta do projeto da conversa, incluindo ficheiros movidos para dentro ou para fora dela.
+- Tudo o que está fora da pasta do projeto da conversa.
+- Um ficheiro renomeado ou copiado de um desses, guardado no Git ou não. Também um ficheiro novo muito semelhante a um de fora da pasta, ou qualquer ficheiro que repita uma linha de um ficheiro ignorado ou secreto.
+- Ligações simbólicas e tudo dentro de uma pasta com o seu próprio repositório Git.
+- O conteúdo de ficheiros eliminados. Os convidados veem apenas o nome.
 
 O servidor também retém o conteúdo de um ficheiro onde detete um segredo. Se o Git falhar, nada é publicado. Uma cópia com vários repositórios e uma cópia criada para escrever um plano não podem ser partilhadas.
 
 Os convidados nunca abrem o terminal, executam comandos, veem o Cofre nem falam com o Agente, e nunca chegam ao seu computador.
 
 <Warning>
-  Uma palavra-passe escrita num ficheiro comum pode passar despercebida. Verifique antes de publicar.
+  Algumas coisas podem passar despercebidas: uma palavra-passe escrita num ficheiro comum e o conteúdo de um ficheiro ignorado que o Git nunca guardou, movido ou reescrito sem outra cópia para comparar. Pequenos excertos também não são reconhecidos: uma linha com menos de 12 caracteres retirada de um ficheiro secreto ou ignorado, ou menos de metade de um ficheiro de fora da pasta. Verifique a pré-visualização antes de publicar.
 </Warning>
 
 ## Limites

@@ -80,7 +80,7 @@ You find it in the Desktop app on Mac, Windows and Linux. Only team editors and 
 ### Publish the changes
 
 1. Open **External guests** in **Manage isolated copy** or in the conversation menu.
-2. Click **Preview changes** and check the files.
+2. Click **Preview changes** and check the files. The preview also says how many files were hidden for safety.
 3. Click **Publish this version**. Only what you previewed is sent. If the copy changed in the meantime, check the preview again.
 
 Nothing is sent on its own. Publish again to update what guests see.
@@ -112,16 +112,19 @@ You can switch each right off. Every invitation includes the list of files.
 
 ### What never leaves your computer
 
-- Files Git ignores, even ones the repository tracks, including your personal ignore file.
+- Files Git ignores, even ones the repository tracks, including rules from your personal or conditional Git settings.
 - Files with secret names, such as `.env`, keys and credential files.
-- Anything outside the conversation's project folder, including files moved in or out of it.
+- Anything outside the conversation's project folder.
+- A file renamed or copied from one of those, saved in Git or not. Also a new file very similar to one outside the folder, or any file that repeats a line of an ignored or secret file.
+- Symbolic links and everything inside a folder with its own Git repository.
+- The content of deleted files. Guests see only the name.
 
 The server also withholds the content of a file where it detects a secret. If Git fails, nothing is published. A copy with several repositories and a copy made to write a plan can't be shared.
 
 Guests never open the terminal, run commands, see the Vault or talk to the Agent, and never reach your computer.
 
 <Warning>
-  A password written in an ordinary file can go unnoticed. Check before publishing.
+  Some things can go unnoticed: a password written in an ordinary file, and the content of an ignored file that Git never saved, moved or rewritten with no other copy to compare. Small pieces are not recognized either: a line shorter than 12 characters taken from a secret or ignored file, or less than half of a file from outside the folder. Check the preview before publishing.
 </Warning>
 
 ## Limits

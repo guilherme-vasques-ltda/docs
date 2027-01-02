@@ -80,7 +80,7 @@ Opcja jest w aplikacji Desktop na Mac, Windows i Linux. Publikować i zapraszać
 ### Opublikuj zmiany
 
 1. Otwórz **Goście zewnętrzni** w **Zarządzaj izolowaną kopią** albo w menu rozmowy.
-2. Kliknij **Podgląd zmian** i sprawdź pliki.
+2. Kliknij **Podgląd zmian** i sprawdź pliki. Podgląd pokazuje też, ile plików ukryto ze względów bezpieczeństwa.
 3. Kliknij **Opublikuj tę wersję**. Wysyłane jest tylko to, co było w podglądzie. Jeśli kopia w międzyczasie się zmieniła, sprawdź podgląd jeszcze raz.
 
 Nic nie jest wysyłane samo. Opublikuj ponownie, aby zaktualizować to, co widzą goście.
@@ -112,16 +112,19 @@ Każde uprawnienie można wyłączyć. Lista plików jest w każdym zaproszeniu.
 
 ### Co nigdy nie opuszcza komputera
 
-- Pliki ignorowane przez Git, nawet śledzone przez repozytorium, także z Twojego osobistego pliku wykluczeń.
+- Pliki ignorowane przez Git, nawet śledzone przez repozytorium, także według reguł z Twoich osobistych lub warunkowych ustawień Git.
 - Pliki o poufnych nazwach, takie jak `.env`, klucze i pliki z danymi logowania.
-- Wszystko spoza folderu projektu rozmowy, także pliki przeniesione do niego lub z niego.
+- Wszystko spoza folderu projektu rozmowy.
+- Plik powstały przez zmianę nazwy lub skopiowanie jednego z nich, zapisany w Git lub nie. Także nowy plik bardzo podobny do pliku spoza folderu oraz każdy plik, który powtarza linię z pliku ignorowanego lub poufnego.
+- Dowiązania symboliczne i wszystko w folderze z własnym repozytorium Git.
+- Treść usuniętych plików. Goście widzą tylko nazwę.
 
 Serwer wstrzymuje też treść pliku, w którym wykryje sekret. Jeśli Git zawiedzie, nic nie zostanie opublikowane. Kopii z kilkoma repozytoriami i kopii utworzonej do napisania planu nie można udostępnić.
 
 Goście nigdy nie otwierają terminala, nie uruchamiają poleceń, nie widzą Skarbca, nie rozmawiają z Agentem i nie mają dostępu do Twojego komputera.
 
 <Warning>
-  Hasło zapisane w zwykłym pliku może pozostać niezauważone. Sprawdź przed publikacją.
+  Niektóre rzeczy mogą pozostać niezauważone: hasło zapisane w zwykłym pliku oraz treść ignorowanego pliku, którego Git nigdy nie zapisał, przeniesionego lub przepisanego bez innej kopii do porównania. Małe fragmenty też nie są rozpoznawane: linia krótsza niż 12 znaków z pliku poufnego lub ignorowanego albo mniej niż połowa pliku spoza folderu. Sprawdź podgląd przed publikacją.
 </Warning>
 
 ## Ograniczenia
